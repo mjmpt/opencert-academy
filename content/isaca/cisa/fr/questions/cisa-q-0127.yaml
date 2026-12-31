@@ -1,0 +1,20 @@
+id: cisa-q-0127
+exam: cisa
+lang: fr
+scenario: Un administrateur de base de données possède de larges privilèges de production et peut changer des soldes sans revue indépendante.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Si la base utilise une version actuelle
+  - id: b
+    text: Tester les privilèges effectifs et examiner l’activité
+  - id: c
+    text: Seulement le titre de poste
+  - id: d
+    text: La formation annuelle de l’administrateur
+explanation:
+  correct: L’audit doit examiner les capacités réelles et les preuves d’autorisation et de revue.
+  wrong:
+    a: La version compte, mais ne traite pas l’autorité sur les transactions.
+    d: La formation ne remplace pas les contrôles d’accès et d’activité.
+    c: Le titre ne montre pas les permissions effectives.

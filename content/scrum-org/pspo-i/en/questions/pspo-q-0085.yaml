@@ -1,0 +1,49 @@
+id: pspo-q-0085
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A group of users dislikes a new flow, but analytics show faster completion.
+question: What is the best way to learn about the customer need?
+options:
+- id: a
+  text: Inspect affected groups and outcomes before scaling.
+- id: b
+  text: Keep the flow because average completion improved.
+- id: c
+  text: Revert it because any dislike proves failure.
+- id: d
+  text: Stop collecting feedback because analytics are objective.
+answer:
+- a
+explanation:
+  correct: Aggregate analytics and user feedback can reveal different outcomes. Inspect segments and context before a broad
+    product decision.
+  wrong:
+    b: The average may hide users who cannot complete the flow.
+    c: Negative feedback is important but needs context and scale.
+    d: Analytics are not free of interpretation or measurement limits.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

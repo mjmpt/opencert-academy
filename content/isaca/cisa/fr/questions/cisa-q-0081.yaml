@@ -1,0 +1,20 @@
+id: cisa-q-0081
+exam: cisa
+lang: fr
+scenario: Des dossiers de conception et de tests sont séparés, sans trace d’un contrôle opérationnel ou test pour une exigence critique.
+question: Quelle préoccupation d’assurance est la plus directe ?
+options:
+  - id: a
+    text: Le problème est résolu si un utilisateur signe la note de version
+  - id: b
+    text: Tracer les exigences critiques dans la conception, les tests et l’exploitation
+  - id: c
+    text: L’exigence est mise en œuvre parce qu’elle a été approuvée
+  - id: d
+    text: Le projet utilise trop de formats documentaires
+explanation:
+  correct: La traçabilité aide à démontrer que les exigences ont été conçues, testées et intégrées à l’exploitation.
+  wrong:
+    c: L’approbation n’établit ni la mise en œuvre ni la validation.
+    a: Une signature de version ne prouve pas l’exigence.
+    d: Le format est secondaire par rapport à l’exhaustivité des liens.

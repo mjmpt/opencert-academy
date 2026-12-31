@@ -1,0 +1,21 @@
+id: cism-q-0015
+exam: cism
+lang: de
+scenario: Eine Hochrisikoausnahme überschreitet die Freigabegrenze des Produkteigentümers. Der Ablauf leitet sie erneut an
+  dieselbe Person. Das Änderungsfenster endet morgen.
+question: Was sollte als Nächstes geschehen?
+options:
+- id: a
+  text: Belege und Optionen an befugte Führung eskalieren
+- id: b
+  text: Produkteigentümer wegen der Frist genehmigen lassen
+- id: c
+  text: Implementierungsingenieur das Restrisiko annehmen lassen
+- id: d
+  text: Antrag schließen, damit die Freigabegrenze nicht mehr gilt
+explanation:
+  correct: Eine Entscheidung außerhalb delegierter Befugnis muss mit ausreichenden Belegen die nächste zuständige Rolle erreichen.
+  wrong:
+    b: Dringlichkeit erweitert die Freigabebefugnis des Eigentümers nicht.
+    c: Ein Ingenieur kann Machbarkeit beschreiben, verantwortet aber nicht automatisch Geschäftsrisiko.
+    d: Das Schließen des Antrags beseitigt Exposition nicht und umgeht Governance nicht.

@@ -1,0 +1,20 @@
+id: pspo-q-0042
+exam: pspo-i
+lang: ja
+scenario: Product Goalは確実な自宅配達に重点を置きます。マネージャーは競合にあるので顧客バッジをGoalに加えたいと言います。
+question: Product Ownerはこの製品情報にどう応じるべきですか。
+options:
+- id: a
+  text: 競合に合わせてバッジを採用する。
+- id: b
+  text: Backlogの順序変更前に適合性を確認する。
+- id: c
+  text: 二つ目のProduct Goalとして要望を追加する。
+- id: d
+  text: 先にチームへバッジを見積もらせる。
+explanation:
+  correct: 競合機能だけでは十分な証拠になりません。選択肢とProduct Goal、顧客成果を結び付けます。
+  wrong:
+    a: 競合に合わせても製品価値は確立しません。
+    c: Scrum Teamは一度に一つのProduct Goalに集中します。
+    d: 規模だけでは項目が目標を支えるか分かりません。

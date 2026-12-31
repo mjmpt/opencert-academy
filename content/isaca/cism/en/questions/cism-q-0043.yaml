@@ -1,0 +1,49 @@
+id: cism-q-0043
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A control review found that one business unit lacks the required privileged-access approval. Other units show the
+  approval in sampled records.
+question: How should the finding be described?
+options:
+- id: a
+  text: As a confirmed enterprise-wide failure of every access control
+- id: b
+  text: Scope the deficiency to the affected unit
+- id: c
+  text: As a passed control because most units supplied evidence
+- id: d
+  text: As a policy violation by the reviewer who found it
+answer:
+- b
+explanation:
+  correct: The finding should reflect the evidence and scope. The organization can investigate whether the issue is isolated
+    or systemic.
+  wrong:
+    a: Evidence from one unit does not establish failure across all units.
+    c: Passing samples elsewhere do not erase a confirmed gap in the affected unit.
+    d: The reviewer identified a condition; that does not make the reviewer responsible for the control.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - vulnerability and control deficiency analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

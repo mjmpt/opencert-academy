@@ -1,0 +1,20 @@
+id: cisa-q-0094
+exam: cisa
+lang: fr
+scenario: Un service de facturation est en production depuis six mois. Le projet est clos sans revue des incidents, bénéfices ou contrôles.
+question: Que doit évaluer la revue après mise en œuvre ?
+options:
+  - id: a
+    text: Si les utilisateurs se souviennent de la date du lancement
+  - id: b
+    text: Si le fournisseur a envoyé sa dernière facture
+  - id: c
+    text: Examiner les résultats, contrôles, défauts et bénéfices réalisés
+  - id: d
+    text: Seulement le respect du calendrier initial
+explanation:
+  correct: La revue évalue si le système livré répond en exploitation aux objectifs métier et de contrôle.
+  wrong:
+    b: La facture finale ne démontre pas le fonctionnement du système.
+    d: Le calendrier seul ne mesure pas les résultats.
+    a: Se souvenir d’une date n’apporte pas d’assurance.

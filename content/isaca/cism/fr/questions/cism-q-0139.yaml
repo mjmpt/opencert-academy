@@ -1,0 +1,22 @@
+id: cism-q-0139
+exam: cism
+lang: fr
+scenario: Un exercice de continuité a maintenu le service de paie, mais on a demandé aux employés d’envoyer les dossiers à
+  l’équipe de rechange par courriel personnel.
+question: Que doit recommander la revue ?
+options:
+- id: a
+  text: Exercer les communications et dossiers de rechange
+- id: b
+  text: Accepter le courriel personnel puisque la continuité a été assurée
+- id: c
+  text: Arrêter de consigner les changements de paie pendant une panne
+- id: d
+  text: Conserver indéfiniment tous les messages sans propriétaire
+explanation:
+  correct: La continuité maintient le processus sans créer d’exposition informationnelle non gérée. Le parcours de rechange
+    doit être testé.
+  wrong:
+    b: La continuité du service ne justifie pas un canal de données non approuvé.
+    c: Des changements non consignés créent des erreurs de paie et empêchent le rapprochement.
+    d: Une conservation indéfinie sans propriétaire crée une exposition inutile.

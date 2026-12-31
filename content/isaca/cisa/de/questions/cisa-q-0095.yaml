@@ -1,0 +1,22 @@
+id: cisa-q-0095
+exam: cisa
+lang: de
+scenario: Projekt hält Kosten ein, aber Nutzer nutzen Tabellen für einen im neuen System nicht unterstützten
+  Ablauf.
+question: Was soll Prüfung ermitteln?
+options:
+- id: a
+  text: Ob Nutzende Umwege nicht besprechen dürfen.
+- id: b
+  text: Ob Kostenziel zu löschen ist.
+- id: c
+  text: Ob Projektteam aus Erkenntnisrunde auszuschließen ist.
+- id: d
+  text: Betriebslücken und veränderten Nutzen oder Risiken bewerten.
+explanation:
+  correct: Umgehungen zeigen mögliche Lücken in Bedarf, Entwurf, Kontrolle oder Einführung und beeinflussen
+    Wert und Risiko.
+  wrong:
+    a: Unterdrücken verbirgt Belege.
+    b: Kosten bleiben relevant, auch bei schwachem Ergebnis.
+    c: Passende Projektbeteiligte sollen einbezogen sein.

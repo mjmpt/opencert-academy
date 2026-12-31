@@ -1,0 +1,24 @@
+id: cism-q-0129
+exam: cism
+lang: es
+scenario: Un proveedor informa un incidente sospechado. El plan del cliente no explica quién valida hechos
+  ni cómo coordinan equipos internos.
+question: ¿Qué debe hacer el líder de respuesta?
+options:
+- id: a
+  text: Usar la declaración inicial del proveedor como conclusión final del incidente
+- id: b
+  text: Definir contacto del proveedor, validación, funciones y escalamiento
+- id: c
+  text: Esperar a que el proveedor tome todas las decisiones de comunicación del cliente
+- id: d
+  text: Cerrar el caso si el proveedor informa que no hubo interrupción
+explanation:
+  correct: El plan debe coordinar los hechos del proveedor con la investigación interna y las funciones
+    de decisión antes de llegar a conclusiones.
+  wrong:
+    a: La declaración inicial del proveedor puede estar incompleta y debe validarse frente al impacto
+      en el cliente.
+    c: El cliente conserva sus propias responsabilidades de comunicación y decisión empresarial.
+    d: Que no haya interrupción no demuestra que tampoco hubiera un incidente de seguridad o impacto en
+      datos.

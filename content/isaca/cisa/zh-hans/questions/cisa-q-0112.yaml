@@ -1,0 +1,20 @@
+id: cisa-q-0112
+exam: cisa
+lang: zh-hans
+scenario: 处理器容量充足，但用户响应缓慢，因为下游数据库连接池已耗尽。
+question: 容量管理应评估什么？
+options:
+  - id: a
+    text: 运营团队员工人数。
+  - id: b
+    text: 应用程序配色方案。
+  - id: c
+    text: 只检查应用服务器的处理器利用率。
+  - id: d
+    text: 评估整个服务的需求和瓶颈。
+explanation:
+  correct: 容量规划应评估完整服务路径和受限资源。
+  wrong:
+    c: 单个组件指标可能漏掉瓶颈。
+    b: 视觉外观不会影响连接容量。
+    a: 人员可能影响运营，但不是题述技术限制。

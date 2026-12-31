@@ -1,0 +1,25 @@
+id: cisa-q-0004
+exam: cisa
+lang: de
+scenario: Ein Manager widerspricht einer Prüfungsfeststellung und legt einen Workflow-Verlauf
+  vor, der in den ursprünglichen Nachweisen nicht enthalten war.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Den Workflow-Verlauf verwerfen, weil er nach der Feldarbeit einging.
+- id: b
+  text: Die ursprüngliche Feststellung unverändert lassen, um Unabhängigkeit zu demonstrieren.
+- id: c
+  text: Neue Nachweise bewerten und die Schlussfolgerung bei entsprechender Grundlage
+    anpassen.
+- id: d
+  text: Die Feststellung entfernen, weil das Management widerspricht.
+explanation:
+  correct: Objektivität verlangt die Bewertung relevanter Nachweise, einschließlich
+    solcher aus einer Stellungnahme. Die endgültige Schlussfolgerung muss Nachweise
+    und Kriterien widerspiegeln.
+  wrong:
+    b: Unabhängigkeit bedeutet nicht, relevante Nachweise abzulehnen.
+    d: Ein Widerspruch allein widerlegt keine Feststellung.
+    a: Neue Nachweise können relevant sein und müssen bewertet statt automatisch ausgeschlossen
+      werden.

@@ -1,0 +1,20 @@
+id: pspo-q-0051
+exam: pspo-i
+lang: zh-hans
+scenario: 医院希望「医疗数字化」。护士说交班时药物背景信息容易丢失。
+question: 哪种产品方向最符合客户结果和限制？
+options:
+- id: a
+  text: 先选一家供应商的平台。
+- id: b
+  text: 发布数字化项目清单。
+- id: c
+  text: 先定义患者和医疗团队期望的结果。
+- id: d
+  text: 把口号用作Product Goal。
+explanation:
+  correct: 产品方向应指出有意义的收益和受影响的人。拟议技术仍应由证据决定。
+  wrong:
+    a: 供应商选择是实现细节，不是产品目的。
+    b: 项目清单没有把工作与共同结果相连。
+    d: 口号没有定义可检查的未来状态。

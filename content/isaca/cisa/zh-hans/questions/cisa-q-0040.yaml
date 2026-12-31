@@ -1,0 +1,20 @@
+id: cisa-q-0040
+exam: cisa
+lang: zh-hans
+scenario: 组织用安全框架映射证明符合合同控制要求，但对应的框架控制没有覆盖规定的通知时限。
+question: 审计人员应如何回应？
+options:
+  - id: a
+    text: 对照合同要求检查已实施控制。
+  - id: b
+    text: 建议采用框架中的全部控制。
+  - id: c
+    text: 只测试框架映射是否获批。
+  - id: d
+    text: 接受映射作为等效证明。
+explanation:
+  correct: 映射只是起点；应直接评估具体义务及其证据。
+  wrong:
+    b: 采用无关控制不能解决合同缺口。
+    d: 宽泛映射不能证明通知时限已得到处理。
+    c: 仅获批准不能证明实际覆盖。

@@ -1,0 +1,20 @@
+id: cisa-q-0164
+exam: cisa
+lang: fr
+scenario: L’équipe cloud suppose que le fournisseur gère les permissions, mais la console permet aux administrateurs client de rendre des conteneurs publics.
+question: Que doit faire l’auditeur ?
+options:
+  - id: a
+    text: Retirer le service cloud de l’inventaire
+  - id: b
+    text: Clarifier les limites fournisseur et tester les paramètres client
+  - id: c
+    text: Accepter le rapport fournisseur comme preuve de tous les réglages
+  - id: d
+    text: Demander l’approbation fournisseur de chaque fichier
+explanation:
+  correct: La responsabilité partagée doit être précise et les contrôles configurés par le client exigent des preuves directes.
+  wrong:
+    a: L’inventaire est nécessaire à la supervision.
+    d: Approuver chaque fichier n’est pas un contrôle pratique.
+    c: Le rapport fournisseur peut exclure la configuration client.

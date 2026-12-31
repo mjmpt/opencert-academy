@@ -1,0 +1,22 @@
+id: cism-q-0111
+exam: cism
+lang: es
+scenario: El personal de soporte sigue enviando datos sensibles por cuentas personales después de capacitación
+  anual. El proceso aprobado es lento y confuso durante urgencias.
+question: ¿Qué debe hacer primero el responsable de concienciación?
+options:
+- id: a
+  text: Revisar el flujo de trabajo y la conducta antes de repetir la capacitación
+- id: b
+  text: Alargar el curso sin cambiar el proceso de transferencia
+- id: c
+  text: Eliminar la vía de reporte para que el personal no informe errores
+- id: d
+  text: Medir solo cuántos empleados abrieron la página de capacitación
+explanation:
+  correct: La conducta quizá se deba a dificultades en el flujo de trabajo; la persona responsable debe
+    identificar las causas y ofrecer una vía segura y utilizable.
+  wrong:
+    b: Una capacitación más larga no corrige un proceso difícil de usar bajo presión de tiempo.
+    c: Quitar el canal de reporte reduce la visibilidad y no resuelve las transferencias inseguras.
+    d: Las visitas a una página no demuestran que el personal pueda usar el flujo de trabajo correcto.

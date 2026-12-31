@@ -1,0 +1,50 @@
+id: pspo-q-0042
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Product Goal focuses on reliable home deliveries. A manager asks to add customer badges as a goal because a competitor
+  has them.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Adopt the badges to match the competitor.
+- id: b
+  text: Check fit before changing backlog order.
+- id: c
+  text: Add the request as a second Product Goal.
+- id: d
+  text: Ask the team to estimate badges first.
+answer:
+- b
+explanation:
+  correct: A competitor feature is not enough evidence. The Product Owner should connect the option to the Product Goal and
+    customer outcomes.
+  wrong:
+    a: Matching a competitor does not establish product value.
+    c: A Scrum Team focuses on one Product Goal at a time.
+    d: Size does not show whether an item supports the target.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

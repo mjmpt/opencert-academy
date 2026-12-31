@@ -1,0 +1,20 @@
+id: cisa-q-0045
+exam: cisa
+lang: es
+scenario: Un departamento tiene una norma tecnológica aprobada, pero los equipos siguen prácticas locales que no se han evaluado por posibles excepciones ni conflictos.
+question: ¿Qué debe examinar el auditor?
+options:
+  - id: a
+    text: La responsabilidad sobre la política, su implementación y las excepciones.
+  - id: b
+    text: Si la política está guardada en la intranet.
+  - id: c
+    text: Si toda práctica local es idéntica sin importar el contexto.
+  - id: d
+    text: Si la norma tiene un formato de aspecto profesional.
+explanation:
+  correct: La auditoría debe determinar si la regla se entiende, implementa y supervisa, y si las desviaciones se gobiernan.
+  wrong:
+    c: Algunas diferencias pueden justificarse, pero requieren una razón controlada.
+    b: Que esté disponible no demuestra que el personal siga la regla.
+    d: La apariencia del documento no demuestra eficacia.

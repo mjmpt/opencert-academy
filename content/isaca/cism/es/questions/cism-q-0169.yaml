@@ -1,0 +1,20 @@
+id: cism-q-0169
+exam: cism
+lang: es
+scenario: Un proveedor de nube confirma un evento, pero el cliente aún no sabe qué registros fueron consultados.
+question: ¿Qué debe preparar primero la coordinación de comunicaciones?
+options:
+- id: a
+  text: Registro de hechos verificados, obligaciones, responsables, plazos y canales
+- id: b
+  text: Declaración pública con una cifra estimada
+- id: c
+  text: Un aviso idéntico para todos
+- id: d
+  text: Promesa de que ningún dato de cliente fue afectado
+explanation:
+  correct: Un registro estructurado de hechos y obligaciones permite comunicaciones precisas y oportunas.
+  wrong:
+    b: Una cifra estimada puede describir mal el impacto sin respaldo de registros.
+    c: Cada audiencia puede tener obligaciones, plazos y contenido distintos.
+    d: La evidencia no permite afirmar que ningún registro fue afectado.

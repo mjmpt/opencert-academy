@@ -1,0 +1,48 @@
+id: pspo-q-0028
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team repeatedly misses a goal after discovering integration risks late.
+question: What is a useful retrospective outcome?
+options:
+- id: a
+  text: Require each Developer to report more often.
+- id: b
+  text: Add overtime as the standard response.
+- id: c
+  text: Ask the Product Owner to approve every technical task.
+- id: d
+  text: Identify an earlier dependency check and inspect its effect.
+answer:
+- d
+explanation:
+  correct: The Scrum Team can inspect its process and choose an improvement that addresses the cause. The change should be
+    evaluated in later work.
+  wrong:
+    a: More reporting does not necessarily reveal the dependency sooner.
+    b: Overtime does not improve the system and may damage quality.
+    c: Approval of every task does not address the integration learning gap.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

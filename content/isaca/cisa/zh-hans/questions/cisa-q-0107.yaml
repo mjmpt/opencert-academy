@@ -1,0 +1,20 @@
+id: cisa-q-0107
+exam: cisa
+lang: zh-hans
+scenario: API 合约将一个字段从可选改为必填，但没有集成负责人评估下游使用方。
+question: 最相关的控制问题是什么？
+options:
+  - id: a
+    text: 所有使用方一定都会失败。
+  - id: b
+    text: 评估接口变化和下游依赖关系。
+  - id: c
+    text: 立即替换 API。
+  - id: d
+    text: 缩短字段名称。
+explanation:
+  correct: 接口变化需要责任人、影响分析、测试和受控推出。
+  wrong:
+    a: 应评估影响，而不是自行假定。
+    d: 名称长短与兼容性无关。
+    c: 没有证据表明必须替换。

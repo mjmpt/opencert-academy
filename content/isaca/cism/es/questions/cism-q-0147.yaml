@@ -1,0 +1,22 @@
+id: cism-q-0147
+exam: cism
+lang: es
+scenario: Una alerta grave señala inicio de sesión externo en servicio público. No está verificada, pero
+  el servicio contiene registros sensibles.
+question: ¿Qué debe hacer el líder?
+options:
+- id: a
+  text: Escalar con una gravedad provisional mientras el equipo valida la evidencia
+- id: b
+  text: Cerrar la alerta porque el evento no está confirmado
+- id: c
+  text: Publicar un aviso al cliente antes de verificar los hechos del incidente
+- id: d
+  text: Esperar a la próxima reunión mensual de clasificación
+explanation:
+  correct: Un impacto potencialmente alto requiere escalar a tiempo, aunque la clasificación inicial sea
+    provisional mientras se valida la evidencia.
+  wrong:
+    b: La falta de confirmación requiere investigación, no un cierre automático.
+    c: La comunicación externa requiere hechos validados y la vía de aprobación adecuada.
+    d: Un impacto potencial importante no debe esperar a una reunión mensual rutinaria.

@@ -1,0 +1,48 @@
+id: pspo-q-0084
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Product Backlog item has no clear user outcome, but a stakeholder calls it “strategic.”
+question: What backlog action best reflects the stated need and risk?
+options:
+- id: a
+  text: Order it first because it is called strategic.
+- id: b
+  text: Reject it because strategy is not a Scrum artifact.
+- id: c
+  text: Ask Developers to infer the business strategy.
+- id: d
+  text: Ask what choice and product outcome it supports.
+answer:
+- d
+explanation:
+  correct: A strategic label needs a clear connection to business choices and product outcomes before it informs ordering.
+  wrong:
+    a: A label alone is not evidence or rationale.
+    b: Strategy informs product choices even though it is not an artifact.
+    c: Developers contribute options but should not guess hidden business context.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

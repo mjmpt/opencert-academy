@@ -1,0 +1,20 @@
+id: cisa-q-0129
+exam: cisa
+lang: zh-hans
+scenario: 恢复的数据库通过了基础设施检查，但业务负责人没有验证交易总数或应用行为。
+question: 恢复鉴证应要求什么？
+options:
+  - id: a
+    text: 再做一次基础设施检查。
+  - id: b
+    text: 服务器启动后就宣布恢复完成。
+  - id: c
+    text: 验证恢复的数据和优先业务流程。
+  - id: d
+    text: 新建数据库管理员账户。
+explanation:
+  correct: 可用的恢复除基础设施可用外，还需要验证数据和业务功能。
+  wrong:
+    a: 基础设施检查不能证明交易完整。
+    d: 新账户不能验证恢复的数据。
+    b: 服务器运行不能证明服务已就绪。

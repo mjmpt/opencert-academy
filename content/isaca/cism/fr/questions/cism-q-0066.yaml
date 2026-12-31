@@ -1,0 +1,22 @@
+id: cism-q-0066
+exam: cism
+lang: fr
+scenario: Une plateforme de recherche utilise des zones réseau distinctes, mais chaque pipeline partage la même identité de
+  service et peut écrire dans le même dépôt de données.
+question: Quel problème de conception l’architecte sécurité doit-il traiter?
+options:
+- id: a
+  text: Contrôler l’identité des charges de travail et les autorisations de données
+- id: b
+  text: La largeur de chaque zone réseau dans le schéma
+- id: c
+  text: La marque de l’interface utilisateur du projet
+- id: d
+  text: L’ordre des diapositives d’architecture
+explanation:
+  correct: La séparation réseau ne distingue pas les actions des pipelines et ne limite pas l’accès aux données. Les identités
+    et autorisations doivent avoir des frontières définies.
+  wrong:
+    b: La taille des zones peut compter, mais ne traite pas les identités partagées ni l’écriture commune.
+    c: La marque de l’interface n’a aucun lien avec la lacune d’accès décrite.
+    d: L’ordre des diapositives ne change ni les identités ni la protection des données.

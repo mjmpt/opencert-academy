@@ -1,0 +1,21 @@
+id: cism-q-0166
+exam: cism
+lang: de
+scenario: Kompromittiertes Servicekonto wird auf drei Anwendungsservern genutzt. Sofortige Geheimnisrotation kann Auftragsverarbeitung
+  stören.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Zugangsdatenwechsel mit betroffenem Serviceeigentümer koordinieren
+- id: b
+  text: Warten, bis Angreifer Nutzung beendet
+- id: c
+  text: Alle Unternehmensgeheimnisse zugleich rotieren
+- id: d
+  text: Anbieter entscheiden lassen, ob Konto sicher ist
+explanation:
+  correct: Koordinierter Widerruf begrenzt Missbrauch, während Serviceeigentümer geordneten Betriebswechsel steuert.
+  wrong:
+    b: Warten lässt aktive bösartige Sitzungen bestehen.
+    c: Unternehmensweite Rotation erzeugt breite Störung und passt nicht zum bestätigten Konto.
+    d: Anbieter entscheidet nicht über Reaktion des Kunden auf kompromittierte Dienstidentität.

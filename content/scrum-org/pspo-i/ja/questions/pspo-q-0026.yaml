@@ -1,0 +1,20 @@
+id: pspo-q-0026
+exam: pspo-i
+lang: ja
+scenario: 組織共通のDefinition of Doneにはセキュリティ検査が含まれます。Product Ownerがデモ向けに省略したいと言いました。
+question: チームはどうすべきですか。
+options:
+- id: a
+  text: 一般公開しない機能なら検査を省く。
+- id: b
+  text: 組織の最低基準に従い、不適合の作業を除外する。
+- id: c
+  text: ステークホルダーにDefinition of Doneの免除を認める。
+- id: d
+  text: このSprintだけ定義を変更する。
+explanation:
+  correct: Scrum Guideでは組織のDefinition of Done基準はScrum Teamの最低基準です。満たさない作業はIncrementの一部ではありません。
+  wrong:
+    a: デモ用途でも必要な品質境界は変わりません。
+    c: ステークホルダーは適用されるDefinition of Doneを免除できません。
+    d: 一時的に基準を下げると共有された品質基準が損なわれます。

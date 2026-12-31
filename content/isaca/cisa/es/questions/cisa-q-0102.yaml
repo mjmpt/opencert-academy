@@ -1,0 +1,20 @@
+id: cisa-q-0102
+exam: cisa
+lang: es
+scenario: La base de datos de configuración informa que todos los servidores tienen soporte, pero varios ejecutan versiones fuera de soporte.
+question: ¿Cuál es el mejor procedimiento de auditoría?
+options:
+  - id: a
+    text: Aceptar el inventario porque se mantiene de manera centralizada.
+  - id: b
+    text: Esperar al próximo ciclo de renovación.
+  - id: c
+    text: Comparar las versiones reales con el inventario de soporte.
+  - id: d
+    text: Revisar solo los servidores comprados recientemente.
+explanation:
+  correct: Los registros de activos deben validarse contra el estado real y el soporte actual del ciclo de vida.
+  wrong:
+    d: Los activos más antiguos pueden tener un riesgo de ciclo de vida mayor.
+    a: El mantenimiento centralizado no establece la exactitud.
+    b: Los sistemas sin soporte necesitan evaluación y tratamiento actuales.

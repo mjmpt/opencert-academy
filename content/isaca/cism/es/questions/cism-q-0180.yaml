@@ -1,0 +1,21 @@
+id: cism-q-0180
+exam: cism
+lang: es
+scenario: Una acción para probar la ruta de emergencia del proveedor figura como completa, pero no hay registro de prueba
+  ni confirmación del proveedor.
+question: ¿Cómo debe cerrar la acción el responsable de revisión?
+options:
+- id: a
+  text: Aceptar la confirmación verbal del dueño
+- id: b
+  text: Cerrar cuando se aprueben las minutas
+- id: c
+  text: Mantenerla abierta hasta que el equipo documente una prueba satisfactoria del proceso de contacto del proveedor
+- id: d
+  text: Quitarla del registro porque acabó el incidente
+explanation:
+  correct: La acción necesita evidencia de que la ruta del proveedor funciona en las condiciones acordadas.
+  wrong:
+    a: Una confirmación verbal no demuestra que la ruta se probó.
+    b: Las minutas no prueban que el contacto del proveedor funcionó.
+    d: Que termine el incidente no cierra una acción correctiva no verificada.

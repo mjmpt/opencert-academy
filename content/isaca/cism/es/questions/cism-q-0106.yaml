@@ -1,0 +1,23 @@
+id: cism-q-0106
+exam: cism
+lang: es
+scenario: Un ticket de firewall tiene aprobación y cierre, pero una transacción de socio falla tras el
+  despliegue.
+question: ¿Qué prueba evalúa mejor el resultado del control?
+options:
+- id: a
+  text: Comparar la configuración implementada y probar las reglas de tráfico necesarias
+- id: b
+  text: Contar cuántas personas aprobaron el cambio
+- id: c
+  text: Leer la política del cortafuegos sin comprobar el estado de producción
+- id: d
+  text: Cerrar el hallazgo porque el ticket figura como completado
+explanation:
+  correct: La prueba debe verificar que la regla implementada permite el tráfico empresarial necesario
+    y bloquea rutas no autorizadas.
+  wrong:
+    b: Contar aprobadores no demuestra que la implementación sea correcta ni que el servicio funcione
+      como se requiere.
+    c: Una declaración de política no muestra qué se implementó ni cómo opera.
+    d: Completar el ticket no demuestra que el control haya logrado su objetivo.

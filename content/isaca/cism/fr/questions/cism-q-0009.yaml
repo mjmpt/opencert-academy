@@ -1,0 +1,21 @@
+id: cism-q-0009
+exam: cism
+lang: fr
+scenario: Une carte de données montre des dossiers clients chez un sous-traitant absent de la revue fournisseur. Le prestataire
+  principal dit que ses conditions standard le couvrent.
+question: Quelle preuve les achats devraient-ils demander d’abord?
+options:
+- id: a
+  text: Cartographier le service actuel et le traitement des données du sous-traitant
+- id: b
+  text: Une déclaration générale de conformité à la politique du fournisseur
+- id: c
+  text: La présentation marketing du programme vie privée
+- id: d
+  text: La politique interne d’accès du client
+explanation:
+  correct: Il faut une preuve propre au service qui relie le sous-traitant à l’accès et aux obligations contractuelles.
+  wrong:
+    b: Une affirmation générale ne précise pas le périmètre ni les contrôles de ce sous-traitant.
+    c: Le marketing ne prouve pas un flux et une clause précis.
+    d: La politique du client ne montre pas les actes ni obligations du prestataire aval.

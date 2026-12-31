@@ -1,0 +1,21 @@
+id: cism-q-0054
+exam: cism
+lang: fr
+scenario: Une restriction d’accès proposée réduit l’exposition, mais empêche un fournisseur de terminer une maintenance urgente
+  qui soutient un service critique.
+question: Comment comparer les options de traitement?
+options:
+- id: a
+  text: Choisir l’option la plus stricte car un contrôle ne doit jamais affecter les opérations
+- id: b
+  text: Comparer réduction du risque, impact, coût et risque résiduel
+- id: c
+  text: Laisser au fournisseur un accès sans restriction jusqu’à la prochaine revue
+- id: d
+  text: Demander à la sécurité d’accepter le risque opérationnel restant
+explanation:
+  correct: Le traitement examine le risque et l’effet métier, puis soumet l’arbitrage à un responsable autorisé.
+  wrong:
+    a: Un contrôle peut affecter les opérations. Sa conception doit être proportionnée et soutenir le service en sécurité.
+    c: Un accès sans restriction n’est pas justifié simplement parce que la maintenance est urgente.
+    d: La sécurité n’accepte pas automatiquement le risque métier à la place du propriétaire de service.

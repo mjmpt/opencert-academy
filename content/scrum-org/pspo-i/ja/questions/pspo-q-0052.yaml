@@ -1,0 +1,20 @@
+id: pspo-q-0052
+exam: pspo-i
+lang: ja
+scenario: Product Goalは顧客が支援なしに契約更新できることです。新たな証拠で、一部の料金プランには規則上担当者が必要と分かりました。
+question: Product Ownerはこの製品情報にどう応じるべきですか。
+options:
+- id: a
+  text: 例外が一つあるのでProduct Goalを削除する。
+- id: b
+  text: 全プランをセルフサービスに強制する。
+- id: c
+  text: Product Goalを「担当者ボタンの追加」に変える。
+- id: d
+  text: 目標を保ち、セルフサービス経路を明確にする。
+explanation:
+  correct: 証拠に応じて範囲やBacklog案を具体化できます。意図した改善は依然として価値があるかもしれません。
+  wrong:
+    a: 一つの例外だけで将来状態全体が陳腐化したとは言えません。
+    b: 適さない流れを強制すると顧客に害を与える可能性があります。
+    c: ボタンは将来状態ではなく解決策の詳細です。

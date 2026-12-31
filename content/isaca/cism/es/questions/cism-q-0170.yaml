@@ -1,0 +1,21 @@
+id: cism-q-0170
+exam: cism
+lang: es
+scenario: Asesoría legal identifica un plazo anterior a la próxima reunión ejecutiva. El equipo tiene una evaluación preliminar
+  y acotada del impacto.
+question: ¿Qué debe ocurrir?
+options:
+- id: a
+  text: Esperar a que termine todo el análisis técnico
+- id: b
+  text: Usar aprobación delegada para validar y presentar el informe a tiempo
+- id: c
+  text: Pedir al proveedor que presente el informe del cliente
+- id: d
+  text: Publicar la evaluación preliminar sin revisión
+explanation:
+  correct: Debe usarse la ruta autorizada para cumplir el plazo con hechos respaldados.
+  wrong:
+    a: Esperar detalles completos puede incumplir un plazo aplicable a un informe preliminar sustentado.
+    c: El proveedor no presenta en nombre del cliente salvo que la obligación se haya delegado expresamente.
+    d: Sin revisión, la evaluación puede omitir hechos requeridos o exagerar certeza.

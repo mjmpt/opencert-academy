@@ -1,0 +1,21 @@
+id: cism-q-0089
+exam: cism
+lang: de
+scenario: Als vertraulich markierte Datei wird in Projektbereich mit Download für alle Beschäftigte kopiert. Eigentümer sagt,
+  Kennzeichnung definiere Schutz bereits.
+question: Was sollte Sicherheitsleitung empfehlen?
+options:
+- id: a
+  text: Behandlungskontrollen gegen Einstufungsregeln testen
+- id: b
+  text: Bereich akzeptieren, da Dateikennzeichnung sichtbar ist
+- id: c
+  text: Kennzeichnung entfernen, um Verwirrung zu vermeiden
+- id: d
+  text: Internen Zugriff ohne Prüfung des Geschäftszwecks annehmen
+explanation:
+  correct: Einstufung muss Behandlungskontrollen steuern. Organisation prüft, ob Bereichszugriff erforderlichen Schutz erfüllt.
+  wrong:
+    b: Label erzwingt Rechte nicht und verhindert breite Downloads nicht.
+    c: Entfernung verdeckt Sensitivität und behebt Zugriff nicht.
+    d: Interner Ort oder Beschäftigung berechtigt nicht automatisch zum Zugriff.

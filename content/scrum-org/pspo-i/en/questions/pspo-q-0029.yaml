@@ -1,0 +1,49 @@
+id: pspo-q-0029
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer, a support agent, and a regulator describe different risks in a proposed onboarding change.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Compare perspectives and constraints, then explain the order.
+- id: b
+  text: Let the regulator set every backlog item’s order.
+- id: c
+  text: Choose the customer’s suggestion because customers use the product.
+- id: d
+  text: Ask Developers to resolve the stakeholder conflict alone.
+answer:
+- a
+explanation:
+  correct: Stakeholders provide different context. The Product Owner considers the evidence and constraints and remains accountable
+    for ordering.
+  wrong:
+    b: Regulatory constraints matter, but the regulator does not automatically order all product work.
+    c: Customer input matters but may not represent every need or constraint.
+    d: Developers add technical knowledge, but product tradeoffs require Product Owner accountability.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

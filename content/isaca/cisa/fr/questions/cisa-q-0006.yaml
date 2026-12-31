@@ -1,0 +1,20 @@
+id: cisa-q-0006
+exam: cisa
+lang: fr
+scenario: Un projet de rapport omet une exception importante parce qu’elle embarrasserait un cadre supérieur.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Éviter de discuter des résultats avec les responsables des processus.
+  - id: b
+    text: Signaler les faits importants aux parties appropriées.
+  - id: c
+    text: Garder toutes les preuves confidentielles même pour les destinataires autorisés.
+  - id: d
+    text: Respecter le calendrier du projet de l’organisation.
+explanation:
+  correct: Retenir un fait important peut fausser les résultats communiqués. L’auditeur doit communiquer les faits étayés aux parties appropriées.
+  wrong:
+    d: La gestion du calendrier ne justifie pas la suppression d’un résultat important.
+    a: Les auditeurs peuvent communiquer avec les responsables tout en conservant leur jugement indépendant.
+    c: La confidentialité protège contre les divulgations inappropriées, pas contre les rapports autorisés.

@@ -1,0 +1,21 @@
+id: cism-q-0127
+exam: cism
+lang: de
+scenario: Vorfallplan nennt Security, Kommunikation und Recht, legt aber nicht fest, wer Kundenmeldung freigibt oder Fakten
+  liefert.
+question: Welche Aktualisierung ist nötig?
+options:
+- id: a
+  text: Reaktionsrollen und Eskalation zuweisen
+- id: b
+  text: Jede Einsatzkraft ohne Abstimmung senden lassen
+- id: c
+  text: Recht und Kommunikation aus Plan entfernen
+- id: d
+  text: Rollen erst im Vorfall bestimmen
+explanation:
+  correct: Plan bestimmt Faktenlieferung und Freigabe externer Kommunikation samt Vertretung und Eskalation.
+  wrong:
+    b: Unkoordinierte Meldungen können ungeprüfte Fakten oder fehlende Pflichten enthalten.
+    c: Recht und Kommunikation sind für Meldung und Abstimmung relevant.
+    d: Befugnis muss vor zeitkritischem Vorfall bestehen.

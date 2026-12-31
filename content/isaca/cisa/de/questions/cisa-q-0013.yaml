@@ -1,0 +1,21 @@
+id: cisa-q-0013
+exam: cisa
+lang: de
+scenario: Nach einer Übernahme soll das Auditteam ein Zugriffsmodell empfehlen und Rollen konfigurieren.
+question: Was sollte die Prüfungsleitung vor Annahme der Arbeit klären?
+options:
+- id: a
+  text: Beratungsumfang festlegen und spätere Zusicherungsarbeit schützen.
+- id: b
+  text: Bei Beratung können Beleganforderungen entfallen.
+- id: c
+  text: Das Auditteam übernimmt Zugriffsfreigaben.
+- id: d
+  text: Eine spätere Prüfung darf den Entwurf als wirksam annehmen.
+explanation:
+  correct: Das Team definiert Beratungspflichten und behandelt Selbstprüfungsrisiken, falls es den Entwurf
+    später prüft.
+  wrong:
+    d: Ein Entwurf belegt nicht, dass die Kontrolle funktioniert.
+    c: Management behält die Verantwortung für Zugriffsentscheidungen.
+    b: Auch Beratung braucht klaren Umfang und geeignete Arbeitsunterlagen.

@@ -1,0 +1,24 @@
+id: cism-q-0061
+exam: cism
+lang: es
+scenario: Un proveedor cambia la región de alojamiento y añade un proveedor posterior. El tablero conserva
+  la calificación baja de la revisión anterior.
+question: ¿Qué debe hacer el dueño empresarial del riesgo?
+options:
+- id: a
+  text: Reevaluar las premisas modificadas con el responsable
+- id: b
+  text: Mantener la calificación porque el tablero no ha cambiado
+- id: c
+  text: Esperar la revisión anual aunque haya cambiado el manejo de datos
+- id: d
+  text: Sustituir la calificación de riesgo por la puntuación del proveedor sin análisis
+explanation:
+  correct: Un cambio sustancial del proveedor puede invalidar premisas anteriores y debe activar una reevaluación
+    por parte de la persona responsable.
+  wrong:
+    b: El tablero puede estar desactualizado; que su valor no cambie no demuestra que la exposición siga
+      igual.
+    c: Cuando cambian de manera sustancial las premisas, hace falta una revisión motivada por el cambio.
+    d: La puntuación del proveedor es un dato de entrada, no sustituye la evaluación de la exposición
+      del servicio de la organización.

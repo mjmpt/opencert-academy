@@ -1,0 +1,49 @@
+id: cism-q-0010
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retention policy conflicts with a customer deletion clause for one dataset. The service owner asks security to
+  choose which rule to follow so the release can proceed.
+question: What is the best management response?
+options:
+- id: a
+  text: Apply whichever rule is easiest to automate in the current platform
+- id: b
+  text: Resolve legal scope and authority before approval
+- id: c
+  text: Keep the data indefinitely while the teams discuss the issue
+- id: d
+  text: Follow the customer clause without checking other applicable duties
+answer:
+- b
+explanation:
+  correct: The apparent conflict needs qualified interpretation of scope and authority. The organization should document the
+    issue and avoid making an unsupported legal choice.
+  wrong:
+    a: Implementation convenience does not determine which obligation applies.
+    c: Indefinite retention can create additional exposure and may conflict with obligations.
+    d: A contract term must be considered, but it should not be followed without checking other applicable duties.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - legal, regulatory, and contractual requirements
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

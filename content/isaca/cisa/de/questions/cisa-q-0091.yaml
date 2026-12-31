@@ -1,0 +1,21 @@
+id: cisa-q-0091
+exam: cisa
+lang: de
+scenario: Kundenmigration verschiebt Datensätze auf neue Plattform. Projekt vergleicht Zeilensummen, prüft
+  aber weder wichtige Felder noch Beziehungen.
+question: Welche Migrationszusicherung fehlt?
+options:
+- id: a
+  text: Anbieterbestätigung, Migration sei erfolgreich.
+- id: b
+  text: Zweiter Summenbericht.
+- id: c
+  text: Beleg, dass migrierte Daten vollständig und nutzbar sind.
+- id: d
+  text: Neues Oberflächendesign.
+explanation:
+  correct: Summen übersehen Feldfehler, kaputte Beziehungen oder unbrauchbare Datensätze.
+  wrong:
+    a: Anbieterbehauptung braucht unabhängige Bestätigung.
+    d: Oberfläche ist nicht benannte Validierungslücke.
+    b: Wiederholung der Summe prüft semantische Korrektheit nicht.

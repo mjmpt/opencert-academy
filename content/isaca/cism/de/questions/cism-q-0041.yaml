@@ -1,0 +1,21 @@
+id: cism-q-0041
+exam: cism
+lang: de
+scenario: Ein Scanner markiert Sicherungskontrolle als fehlgeschlagen, da sein Konto Repository nicht lesen kann. Betrieb
+  sagt, Aufträge liefen, hat aber keinen Rückspielbeleg geliefert.
+question: Welche erste Schlussfolgerung sollte prüfende Person ziehen?
+options:
+- id: a
+  text: Kontrolle ist fehlgeschlagen, da Scanner Fehler meldet
+- id: b
+  text: Kontrolle hat bestanden, da Betrieb sagt, Aufträge liefen
+- id: c
+  text: Umfang und Zugriff vor Kontrollbewertung validieren
+- id: d
+  text: Geschäftseigentümer akzeptierte Risiko durch geplante Sicherungen
+explanation:
+  correct: Ein Scan ohne Repositoryprüfung belegt weder Scheitern noch Erfolg. Prüfen Sie Testumfang und relevante Betriebsbelege.
+  wrong:
+    a: Scan meldet Sichtbarkeitsproblem, nicht zwingend eine fehlerhafte Sicherungskontrolle.
+    b: Aussage ohne Umfangs- und Rückspielbeleg genügt nicht zum Wirksamkeitsnachweis.
+    d: Geplanter Vorgang belegt keine Annahme des Restrisikos.

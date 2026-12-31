@@ -1,0 +1,49 @@
+id: cism-q-0072
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring provider can triage overnight alerts, but the contract does not state who may isolate a production
+  service or how the customer will review evidence.
+question: What should be defined before the service starts?
+options:
+- id: a
+  text: Define provider boundaries, escalation, and evidence review
+- id: b
+  text: A requirement that the provider resolve every alert without customer input
+- id: c
+  text: A service level for ticket acknowledgment only
+- id: d
+  text: A plan to give the provider permanent administrator access to all systems
+answer:
+- a
+explanation:
+  correct: The organization should define operational responsibilities, decision authority, escalation, and assurance before
+    relying on the provider.
+  wrong:
+    b: The provider cannot make every business decision and may not have authority to isolate production.
+    c: Acknowledgment time does not define action boundaries or whether outcomes are effective.
+    d: Broad permanent access is not a suitable default and creates additional exposure.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program resources
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

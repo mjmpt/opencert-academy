@@ -1,0 +1,20 @@
+id: cisa-q-0138
+exam: cisa
+lang: fr
+scenario: Un test restaure les données avec une ancienne clé de chiffrement, indisponible pendant une panne normale.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: L’exécution des sauvegardes à minuit
+  - id: b
+    text: La brièveté des noms de fichier
+  - id: c
+    text: L’approbation des changements applicatifs par les propriétaires
+  - id: d
+    text: La garde des clés et les dépendances de reprise
+explanation:
+  correct: La reprise exige les clés et autres dépendances nécessaires pour utiliser les données restaurées.
+  wrong:
+    a: L’horaire ne résout pas la disponibilité de clé.
+    b: Le nom de fichier ne détermine pas la récupérabilité.
+    c: L’approbation de changement applicatif est distincte de la reprise des clés.

@@ -1,0 +1,20 @@
+id: cisa-q-0076
+exam: cisa
+lang: de
+scenario: Positives Umsatzmodell eines Self-Service-Portals lässt Support und Identitätsintegration aus.
+question: Welche Investitionssorge ist am wichtigsten?
+options:
+- id: a
+  text: Auditor wählt Anbieter.
+- id: b
+  text: Geschäftsfall enthält zu viele Annahmen.
+- id: c
+  text: Neues Portal wegen Neuheit ablehnen.
+- id: d
+  text: Wesentliche Lebenszykluskosten fehlen.
+explanation:
+  correct: Investition berücksichtigt Kosten, Abhängigkeiten, Nutzen und Annahmen über Lebenszyklus.
+  wrong:
+    b: Annahmen sind zu testen, ihr bloßes Vorhandensein ist nicht Kernproblem.
+    a: Anbieterauswahl obliegt Management und Governance.
+    c: Neuheit allein ist kein Ablehnungsgrund.

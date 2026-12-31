@@ -1,0 +1,21 @@
+id: cism-q-0156
+exam: cism
+lang: de
+scenario: Analysten protokollieren Endpoint-Isolation in Konsole und Geschäftsfreigabe im Ticket. Prüfung kann Befehl nicht
+  mit Freigabe verknüpfen.
+question: Welche Integrationsanforderung schließt Lücke?
+options:
+- id: a
+  text: Freigabe, Belege, Zeitstempel und Aktionen mit Vorfallakte verknüpfen
+- id: b
+  text: Jeden Alarm in denselben Chat senden
+- id: c
+  text: Analysten Ticket nach Eindämmung ändern lassen
+- id: d
+  text: Ticketsystem durch Endpoint-Dashboard ersetzen
+explanation:
+  correct: Verknüpfte Zeitakte erhält Beziehung zwischen Freigabe und Handlung.
+  wrong:
+    b: Gemeinsamer Chat verbindet Isolationsbefehl nicht mit Freigabenachweis.
+    c: Änderung nach Aktion schwächt Integrität der Entscheidungsspur.
+    d: Dashboard ersetzt weder Geschäftsfreigabe noch Fallbeleg.

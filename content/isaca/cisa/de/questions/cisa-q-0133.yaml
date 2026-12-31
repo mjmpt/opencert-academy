@@ -1,0 +1,20 @@
+id: cisa-q-0133
+exam: cisa
+lang: de
+scenario: Unternehmen hat Webserver in zwei Zonen, beide nutzen aber ein Netzgateway und Identitätsdienst.
+question: Was soll Resilienztest untersuchen?
+options:
+- id: a
+  text: Gemeinsame Abhängigkeiten und End-to-End-Ausfallverhalten testen.
+- id: b
+  text: Ob Zonen getrennt abgerechnet sind.
+- id: c
+  text: Ob Server unterschiedliche Namen haben.
+- id: d
+  text: Ob Webseite im Büronetz lädt.
+explanation:
+  correct: Redundanz kann gemeinsame Fehlerpunkte besitzen; Test prüft Dienstpfad und Abhängigkeiten.
+  wrong:
+    d: Ein Bürozugriff testet Ausfallszenario nicht.
+    b: Getrennte Rechnung beweist keine Fehlerunabhängigkeit.
+    c: Namen belegen keine Unabhängigkeit.

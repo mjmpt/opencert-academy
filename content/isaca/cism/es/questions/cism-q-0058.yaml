@@ -1,0 +1,21 @@
+id: cism-q-0058
+exam: cism
+lang: es
+scenario: Un control de identidad compartido sirve a tres productos. El equipo de control opera el conector y cada dueño de
+  producto aprueba roles empresariales.
+question: ¿Cómo representar responsabilidades?
+options:
+- id: a
+  text: Asignar al equipo conector todo riesgo empresarial
+- id: b
+  text: Asignar riesgo a un comité sin persona responsable
+- id: c
+  text: Asignar dueños de riesgo de servicio y del control compartido
+- id: d
+  text: Eliminar dueños de producto porque identidad es central
+explanation:
+  correct: El mapa debe separar riesgo del servicio y operación del control común.
+  wrong:
+    a: Operar el conector no hace al equipo dueño de todos los servicios.
+    b: Un comité sin persona accountable deja autoridad ambigua.
+    d: La identidad central no elimina responsabilidad de cada producto.

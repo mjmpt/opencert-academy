@@ -1,0 +1,20 @@
+id: cisa-q-0081
+exam: cisa
+lang: es
+scenario: Un proyecto mantiene registros de diseño y pruebas separados, pero no se puede rastrear un requisito crítico hasta una prueba o un control operativo.
+question: ¿Qué preocupación de aseguramiento es más directa?
+options:
+  - id: a
+    text: El problema se resuelve si un usuario firma la nota de versión.
+  - id: b
+    text: Rastrear los requisitos críticos en diseño, pruebas y operación.
+  - id: c
+    text: Se debe considerar implementado el requisito porque fue aprobado.
+  - id: d
+    text: El proyecto tiene demasiados formatos de documentación.
+explanation:
+  correct: La trazabilidad ayuda a demostrar que los requisitos se diseñaron, probaron y llevaron a la operación.
+  wrong:
+    c: La aprobación no demuestra implementación ni validación.
+    a: Acusar recibo de una versión no demuestra el requisito de control.
+    d: El formato del documento es secundario a la integridad de los vínculos.

@@ -1,0 +1,22 @@
+id: cism-q-0003
+exam: cism
+lang: de
+scenario: Eine Behörde verlangt von Beschäftigten ein geschütztes Transferportal. Ein neues Leistungsziel belohnt Supportmitarbeitende
+  für schnellen Fallabschluss. Sie senden Dateien nun über persönliche Konten.
+question: Welche Reaktion behandelt das Governance-Problem am besten?
+options:
+- id: a
+  text: Anreize abstimmen und sicheren Transferweg bereitstellen
+- id: b
+  text: Jahresschulung verlängern und Fallziel beibehalten
+- id: c
+  text: Alle Dateiübertragungen bis zum nächsten Leistungszyklus sperren
+- id: d
+  text: Persönliche Transfers als isoliertes Fehlverhalten behandeln und Teamkennzahlen nicht ändern
+explanation:
+  correct: Anreiz und Arbeitsablauf prägen das Verhalten. Governance sollte Erwartungen abstimmen und einen praktikablen sicheren
+    Weg bieten, der den Servicezweck unterstützt.
+  wrong:
+    b: Mehr Schulung löst kein Leistungsziel, das die Umgehung des freigegebenen Prozesses belohnt.
+    c: Eine pauschale Sperre kann legitime Arbeit verhindern und behandelt weder Anreiz noch sichere Alternative.
+    d: Individuelle Handlungen zählen, aber das genannte Ziel trägt systemisch zum Problem bei und muss gesteuert werden.

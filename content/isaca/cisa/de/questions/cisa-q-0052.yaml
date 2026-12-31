@@ -1,0 +1,21 @@
+id: cisa-q-0052
+exam: cisa
+lang: de
+scenario: Risikoregister stuft Anbieterausfall als gering ein, weil Anbieter hohe Verfügbarkeit meldet.
+  Prozess hängt jedoch von diesem Anbieter ab.
+question: Welche Prüfung testet Risikobeurteilung am besten?
+options:
+- id: a
+  text: Einstufung wegen Anbietererfahrung akzeptieren.
+- id: b
+  text: Anbieterangabe mit Geschäftsauswirkung vergleichen.
+- id: c
+  text: Anbieter entfernen, weil extern.
+- id: d
+  text: Bewertung ohne Beleg automatisch erhöhen.
+explanation:
+  correct: Risiko richtet sich nach Organisationswirkung und Abhängigkeit, nicht nur Anbieterverfügbarkeit.
+  wrong:
+    d: Bewertung braucht Beleg und Kontext, keine willkürliche Änderung.
+    c: Externe Abhängigkeit bleibt Unternehmensrisiko.
+    a: Anbieterkennzahl belegt weder Geschäftswirkung noch Erholung.

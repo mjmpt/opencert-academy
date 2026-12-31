@@ -1,0 +1,20 @@
+id: cisa-q-0139
+exam: cisa
+lang: es
+scenario: Un plan de continuidad incluye trabajo remoto, pero el personal no puede acceder a los sistemas requeridos cuando falla el servicio de identidad principal.
+question: ¿Qué debe abordar el plan?
+options:
+  - id: a
+    text: La cantidad de empleados remotos.
+  - id: b
+    text: Proporcionar autenticación alternativa para las operaciones de continuidad.
+  - id: c
+    text: Si el plan tiene una portada.
+  - id: d
+    text: Si las laptops reciben nombres nuevos.
+explanation:
+  correct: Las estrategias de continuidad deben considerar dependencias que puedan fallar durante el mismo evento.
+  wrong:
+    c: La apariencia del documento no habilita el servicio.
+    a: La cantidad de empleados no establece la capacidad.
+    d: Los nombres de dispositivos no resuelven el acceso.

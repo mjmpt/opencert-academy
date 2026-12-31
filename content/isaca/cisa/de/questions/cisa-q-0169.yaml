@@ -1,0 +1,20 @@
+id: cisa-q-0169
+exam: cisa
+lang: de
+scenario: Mobilgerät wird vermisst gemeldet, Verwaltungsprofil meldete sich seit Vorwoche nicht.
+question: Welche Reaktionsfähigkeit sollte getestet werden?
+options:
+- id: a
+  text: Ob Nutzer neues Telefon hat.
+- id: b
+  text: Ob Mobilrichtlinie online verfügbar ist.
+- id: c
+  text: Zugriff eindämmen und Daten auf veraltetem Gerät schützen.
+- id: d
+  text: Ob Gerät kürzlich gekauft wurde.
+explanation:
+  correct: Verlustverfahren berücksichtigt verzögerte Verwaltungskommunikation und Kennungsrisiko.
+  wrong:
+    d: Kaufdatum mindert Zugriff nicht.
+    a: Ersatz begrenzt verlorenes Gerät nicht.
+    b: Richtlinienzugriff setzt Eindämmung nicht um.

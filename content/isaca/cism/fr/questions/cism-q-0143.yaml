@@ -1,0 +1,22 @@
+id: cism-q-0143
+exam: cism
+lang: fr
+scenario: Un site de reprise partage la route réseau de production. La panne pourrait concerner une compromission de cette
+  route, mais l’équipe prévoit de reconnecter immédiatement le service restauré.
+question: Que doivent évaluer les responsables de l’incident et de la reprise ?
+options:
+- id: a
+  text: Vérifier l’existence d’un chemin de reprise fiable ou d’une route de remplacement
+- id: b
+  text: Vérifier si la route porte le même nom affiché que celle de production
+- id: c
+  text: Vérifier si le site de reprise peut utiliser les mêmes identifiants sans contrôle
+- id: d
+  text: Vérifier si l’équipe peut retirer l’incident du tableau de bord
+explanation:
+  correct: Si la route partagée peut être compromise, l’équipe doit valider la confiance et choisir un chemin de connexion
+    sûr avant la restauration.
+  wrong:
+    b: Un nom identique ne prouve pas que la route est sûre.
+    c: Les identifiants peuvent être concernés par l’incident et doivent être validés.
+    d: L’état du tableau de bord ne règle pas la sécurité de la reprise.

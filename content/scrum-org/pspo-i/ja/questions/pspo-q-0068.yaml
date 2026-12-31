@@ -1,0 +1,20 @@
+id: pspo-q-0068
+exam: pspo-i
+lang: ja
+scenario: Developerは二つのデータベース設計から選ぶようProduct Ownerに頼みました。違いは運用費に影響しますが顧客行動には影響しません。
+question: どのScrum上の責任が対応を導きますか。
+options:
+- id: a
+  text: 機能が最も多い設計を選ぶ。
+- id: b
+  text: ステークホルダーにデータベースを投票させる。
+- id: c
+  text: Scrum Masterに設計を承認させる。
+- id: d
+  text: 費用を明確にし、設計はDevelopersが決める。
+explanation:
+  correct: Product Ownerは製品と費用の制約を明確にします。Incrementの作り方はDevelopersが決めます。
+  wrong:
+    a: 機能数は技術上のトレードオフと関係しないかもしれません。
+    b: ステークホルダーは技術実装判断を所有しません。
+    c: Scrum Masterはアーキテクチャを承認しません。

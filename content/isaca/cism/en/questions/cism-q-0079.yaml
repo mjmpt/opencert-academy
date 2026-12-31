@@ -1,0 +1,48 @@
+id: cism-q-0079
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two standards appear to require similar access reviews. One applies to a customer portal, while the other includes
+  privileged supplier accounts.
+question: How should the organization compare the requirements?
+options:
+- id: a
+  text: Compare scope, outcomes, owner, evidence, and tests
+- id: b
+  text: Assume the first standard is sufficient because its title is broader
+- id: c
+  text: Use the same control record for both without checking populations
+- id: d
+  text: Choose the requirement with fewer review steps
+answer:
+- a
+explanation:
+  correct: Similar wording does not establish equivalent coverage. The organization should compare scope and evidence requirements.
+  wrong:
+    b: A broad title does not prove that the supplier population is included.
+    c: One record may be reusable only if its scope and evidence cover both populations.
+    d: Convenience does not determine whether an obligation is satisfied.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security industry standards and frameworks
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

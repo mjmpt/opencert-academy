@@ -1,0 +1,22 @@
+id: cism-q-0027
+exam: cism
+lang: fr
+scenario: Un fournisseur présente une certification de référentiel pour son entreprise d’hébergement. Le contrat client exige
+  une assurance pour l’application de réclamations hébergée, exclue de la certification.
+question: Quelle conclusion est la mieux étayée?
+options:
+- id: a
+  text: La certification respecte le contrat puisque le fournisseur est certifié
+- id: b
+  text: Le client doit supprimer la clause car les référentiels sont facultatifs
+- id: c
+  text: Vérifier que l’assurance couvre le risque de l’application
+- id: d
+  text: L’application a échoué à tous les contrôles de sécurité puisqu’elle est exclue
+explanation:
+  correct: Les preuves ne valent que pour leur périmètre déclaré. L’application exclue exige des preuves supplémentaires ou
+    une autre réponse contractuelle.
+  wrong:
+    a: La certification ne couvre pas un service explicitement exclu.
+    b: Une certification n’amende pas l’engagement contractuel du client.
+    d: Une lacune d’assurance ne prouve pas l’échec de tous les contrôles applicatifs.

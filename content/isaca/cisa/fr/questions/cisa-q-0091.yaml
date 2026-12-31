@@ -1,0 +1,20 @@
+id: cisa-q-0091
+exam: cisa
+lang: fr
+scenario: Une migration déplace des dossiers clients, mais ne compare que le nombre total de lignes, sans tester les champs clés ni les relations.
+question: Quelle assurance de migration manque ?
+options:
+  - id: a
+    text: Une déclaration fournisseur de réussite
+  - id: b
+    text: Un deuxième rapport de comptage
+  - id: c
+    text: Des preuves que les données migrées sont complètes et utilisables
+  - id: d
+    text: Une nouvelle interface
+explanation:
+  correct: Les totaux seuls peuvent manquer des erreurs de champs, des relations rompues ou des données inutilisables.
+  wrong:
+    a: Les affirmations du fournisseur nécessitent des preuves corroborantes.
+    d: L’interface n’est pas la lacune de validation décrite.
+    b: Répéter le comptage ne teste pas le sens des données.

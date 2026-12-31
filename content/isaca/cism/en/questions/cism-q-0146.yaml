@@ -1,0 +1,48 @@
+id: cism-q-0146
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two teams classify the same suspicious login as low-priority activity and a major incident. They use different severity
+  definitions.
+question: What should the incident governance owner establish?
+options:
+- id: a
+  text: Classify by impact, scope, and urgency
+- id: b
+  text: A rule that every alert is a major incident
+- id: c
+  text: Separate local labels with no enterprise mapping
+- id: d
+  text: A severity determined only by the alert vendor score
+answer:
+- a
+explanation:
+  correct: Common criteria support consistent routing and escalation while allowing classification to reflect service context.
+  wrong:
+    b: Treating every alert as major can overwhelm response and obscure priorities.
+    c: Unmapped local labels prevent consistent enterprise reporting.
+    d: A vendor score does not account for business impact, scope, or evidence confidence by itself.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident classification/categorization
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

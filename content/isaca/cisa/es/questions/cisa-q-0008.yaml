@@ -1,0 +1,20 @@
+id: cisa-q-0008
+exam: cisa
+lang: es
+scenario: Un programa de auditoría cita un procedimiento que fue reemplazado antes del período examinado.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Verificar los criterios vigentes durante el período de auditoría y documentar la base.
+  - id: b
+    text: Aplicar el procedimiento más reciente a todas las transacciones anteriores sin revisar las fechas de vigencia.
+  - id: c
+    text: Omitir la prueba del control porque cambiaron los procedimientos.
+  - id: d
+    text: Probar contra el procedimiento anterior porque ya figura en el programa de auditoría.
+explanation:
+  correct: Una conclusión defendible depende de los criterios aplicables al período y al proceso examinados. El auditor debe verificar el requisito vigente.
+  wrong:
+    d: Incluir un criterio en un programa de auditoría no vuelve aplicable un criterio obsoleto.
+    c: Un cambio de procedimiento requiere analizar los criterios, no omitir automáticamente las pruebas.
+    b: Un procedimiento más reciente quizá no rija las transacciones anteriores.

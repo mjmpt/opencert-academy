@@ -1,0 +1,20 @@
+id: cisa-q-0050
+exam: cisa
+lang: fr
+scenario: Une intégration critique n’est pas documentée. Son développeur est parti et le système consommateur reçoit des dossiers incomplets.
+question: Que doit recommander l’auditeur à la direction ?
+options:
+  - id: a
+    text: Établir la responsabilité des interfaces et les contrôles de changement
+  - id: b
+    text: Créer une nouvelle intégration avant d’étudier l’existante
+  - id: c
+    text: Continuer de dépendre d’un comportement non documenté
+  - id: d
+    text: Redémarrer le consommateur après chaque erreur
+explanation:
+  correct: La gouvernance d’architecture doit rendre visibles les interfaces, responsables, attentes de données et dépendances de changement.
+  wrong:
+    c: Un comportement non documenté ne soutient pas une exploitation fiable.
+    d: Le redémarrage peut masquer les symptômes et entraîner une perte de données.
+    b: Remplacer sans comprendre la dépendance peut créer d’autres risques.

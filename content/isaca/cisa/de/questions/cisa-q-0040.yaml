@@ -1,0 +1,21 @@
+id: cisa-q-0040
+exam: cisa
+lang: de
+scenario: Organisation nutzt Framework-Zuordnung, um vertragliche Kontrolle zu behaupten. Zugeordnete
+  Kontrolle ist breiter, behandelt aber Meldefrist nicht.
+question: Was ist die beste Auditorreaktion?
+options:
+- id: a
+  text: Vertragsanforderung mit implementierten Kontrollen vergleichen.
+- id: b
+  text: Stattdessen jede Framework-Kontrolle übernehmen.
+- id: c
+  text: Nur Freigabe der Zuordnung testen.
+- id: d
+  text: Zuordnung als Gleichwertigkeitsbeweis akzeptieren.
+explanation:
+  correct: Zuordnung ist Startpunkt; konkrete Pflicht und Beleg sind direkt zu prüfen.
+  wrong:
+    b: Unverwandte Kontrollen beheben Vertragslücke nicht.
+    d: Breite Zuordnung beweist nicht, dass Frist abgedeckt ist.
+    c: Freigabe allein belegt keine inhaltliche Abdeckung.

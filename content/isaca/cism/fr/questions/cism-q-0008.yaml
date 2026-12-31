@@ -1,0 +1,22 @@
+id: cism-q-0008
+exam: cism
+lang: fr
+scenario: Un contrat client exige de signaler un incident de sécurité suspecté. L’équipe ignore si le déclencheur contractuel
+  diffère de celui du régulateur.
+question: Qui doit interpréter la condition de notification du contrat?
+options:
+- id: a
+  text: Analyste de surveillance, premier destinataire de l’alerte
+- id: b
+  text: Fournisseur qui pourrait envoyer la notification
+- id: c
+  text: Administrateur qui possède les journaux
+- id: d
+  text: Responsable juridique habilité, à partir de faits confirmés
+explanation:
+  correct: Les clauses contractuelles exigent une interprétation qualifiée. Le responsable juridique ou contractuel examine
+    le texte avec les faits confirmés.
+  wrong:
+    a: L’analyste fournit des preuves mais ne doit pas interpréter seul l’obligation.
+    b: Le fournisseur ne remplace pas l’interprétation du client ni son responsable interne.
+    c: L’administrateur fournit des faits techniques, pas l’interprétation du contrat.

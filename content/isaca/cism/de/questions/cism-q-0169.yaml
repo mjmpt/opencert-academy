@@ -1,0 +1,20 @@
+id: cism-q-0169
+exam: cism
+lang: de
+scenario: Cloudanbieter bestätigt Sicherheitsereignis, Kunde hat betroffene Akten jedoch nicht festgestellt.
+question: Was sollte Kommunikationskoordination zuerst vorbereiten?
+options:
+- id: a
+  text: Bestätigte Fakten, Pflichten, Eigentümer, Fristen und Kanäle abbilden
+- id: b
+  text: Öffentliche Aussage mit geschätzter Datensatzanzahl
+- id: c
+  text: Gleiche Mitteilung für alle Zielgruppen
+- id: d
+  text: Versprechen, keine Kundendaten seien betroffen
+explanation:
+  correct: Fakten- und Pflichtübersicht unterstützt genaue, zeitnahe, zielgruppengerechte Kommunikation.
+  wrong:
+    b: Schätzung kann Wirkung ohne Quelldaten falsch darstellen.
+    c: Zielgruppen können verschiedene Pflichten, Fristen und Inhalte haben.
+    d: Belege stützen nicht, dass keine Akten betroffen waren.

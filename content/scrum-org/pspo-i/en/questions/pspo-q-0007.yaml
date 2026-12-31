@@ -1,0 +1,50 @@
+id: pspo-q-0007
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payroll Product Backlog includes a regulatory report due in five months, a labor dashboard request, and intermittent
+  calculation delays near payroll close.
+question: How should the Product Owner order these items?
+options:
+- id: a
+  text: Put the largest customer’s dashboard first without further inspection.
+- id: b
+  text: Order by estimated size so the team clears the smallest items.
+- id: c
+  text: Compare impact, risk, dependencies, evidence, and explain the order.
+- id: d
+  text: Ask all stakeholders to vote and follow the majority.
+answer:
+- c
+explanation:
+  correct: Ordering is a continuing product decision. The Product Owner should consider value, risk, learning, dependencies,
+    and timing, then make the rationale transparent.
+  wrong:
+    a: Customer size alone does not establish the best order.
+    b: Smallest-first can defer high-risk or time-sensitive work without product reasoning.
+    d: A vote may overlook regulatory obligations and product-wide consequences.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

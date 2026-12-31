@@ -1,0 +1,20 @@
+id: cisa-q-0088
+exam: cisa
+lang: zh-hans
+scenario: 开发人员可以直接修改生产配置，并在事后创建工单描述所做工作。
+question: 应处理哪项变更控制弱点？
+options:
+  - id: a
+    text: 工单写得过于详细。
+  - id: b
+    text: 变更可能绕过审批和独立复核。
+  - id: c
+    text: 开发人员具备技术专长。
+  - id: d
+    text: 生产环境已有文档。
+explanation:
+  correct: 高风险变更需要受控授权和可追踪实施，并有适当的紧急例外流程。
+  wrong:
+    a: 详细程度不会削弱流程。
+    d: 文档有用，但不能管理变更过程。
+    c: 能力不能代替授权或监督。

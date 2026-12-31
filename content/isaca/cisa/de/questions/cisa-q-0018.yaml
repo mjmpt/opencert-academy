@@ -1,0 +1,21 @@
+id: cisa-q-0018
+exam: cisa
+lang: de
+scenario: Ein Team prüft eine automatisierte Freigabekontrolle, die Rückerstattungsbeträge gegen delegierte
+  Befugnis abgleicht.
+question: Welchen Designfaktor muss der Auditor vor Wirksamkeitstests festlegen?
+options:
+- id: a
+  text: Gesamtzahl der Anwendungsbildschirme.
+- id: b
+  text: Farbe der Freigabeschaltfläche.
+- id: c
+  text: Zahl der Beschäftigten, denen Oberfläche gefällt.
+- id: d
+  text: Kontrollziel und Genehmigungsschwellen bestimmen.
+explanation:
+  correct: Kontrollziel und Schwellen sind nötig, um zu beurteilen, ob Gestaltung das Risiko adressiert.
+  wrong:
+    a: Bildschirmzahl zeigt nicht, ob Rückerstattung angemessen genehmigt wird.
+    b: Farbe legt Freigabelogik nicht fest.
+    c: Nutzermeinung kann Bedienbarkeit zeigen, nicht Kontrollziel.

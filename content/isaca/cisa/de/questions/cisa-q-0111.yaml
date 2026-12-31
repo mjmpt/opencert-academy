@@ -1,0 +1,21 @@
+id: cisa-q-0111
+exam: cisa
+lang: de
+scenario: Analyst erstellte Access-Datenbank für Anbieterfreigaben. Mehrere Teams nutzen sie, aber Änderungen
+  werden nicht geprüft und Daten nicht mit Einkaufssystem abgeglichen.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Nur Dateigröße der Datenbank.
+- id: b
+  text: Eigentum, Zugriff und Abgleich des Werkzeugs bewerten.
+- id: c
+  text: Ob Analysten kommerzielles Werkzeug bevorzugen.
+- id: d
+  text: Ob Datenbank aussagekräftigen Titel hat.
+explanation:
+  correct: Bei wachsender Nutzung muss Organisation Werkzeug steuern und mit maßgeblichen Unterlagen abgleichen.
+  wrong:
+    c: Vorliebe bestimmt keine Kontrollanforderung.
+    a: Größe misst Kontrollrisiko nicht.
+    d: Titel schafft weder Eigentum noch Integrität.

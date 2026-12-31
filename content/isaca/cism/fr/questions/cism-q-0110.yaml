@@ -1,0 +1,21 @@
+id: cism-q-0110
+exam: cism
+lang: fr
+scenario: Une équipe interne teste son propre contrôle et signale qu’il fonctionne. Le contrôle gère les changements privilégiés
+  d’une base de données client critique.
+question: Quelle assurance supplémentaire convient le mieux ?
+options:
+- id: a
+  text: Faire intervenir un réviseur indépendant pour le périmètre et les preuves
+- id: b
+  text: Demander à l’implémenteur d’affirmer qu’il n’a trouvé aucun problème
+- id: c
+  text: Répéter la même autoévaluation sans revue indépendante
+- id: d
+  text: Compter mensuellement les connexions à la base
+explanation:
+  correct: Un contrôle sensible bénéficie d’un réviseur distinct de la mise en œuvre qui évalue le périmètre et les preuves.
+  wrong:
+    b: La seule déclaration de l’implémenteur n’est pas une preuve indépendante.
+    c: Répéter la même autoévaluation ne règle ni l’indépendance ni les limites de méthode.
+    d: Le nombre de connexions ne teste pas l’efficacité du contrôle des changements privilégiés.

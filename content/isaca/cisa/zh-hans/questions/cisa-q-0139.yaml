@@ -1,0 +1,20 @@
+id: cisa-q-0139
+exam: cisa
+lang: zh-hans
+scenario: 连续性计划包括远程办公方案，但主身份服务故障时员工无法访问必需系统。
+question: 计划应处理什么？
+options:
+  - id: a
+    text: 远程员工人数。
+  - id: b
+    text: 为连续性运营提供替代身份验证方式。
+  - id: c
+    text: 计划是否有封面页。
+  - id: d
+    text: 笔记本是否改了新名称。
+explanation:
+  correct: 连续性策略应考虑可能在同一事件中故障的依赖关系。
+  wrong:
+    c: 文档外观不能启用服务。
+    a: 人数本身不能证明业务能力。
+    d: 设备名称不能解决访问问题。

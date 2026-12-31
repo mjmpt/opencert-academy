@@ -1,0 +1,21 @@
+id: cisa-q-0023
+exam: cisa
+lang: de
+scenario: Eine erfahrene Auditorin prüft Unterlagen eines neuen Teammitglieds. Schritte sind dokumentiert,
+  aber Schlussfolgerung ist nicht klar gestützt.
+question: Was sollte die prüfende Person tun?
+options:
+- id: a
+  text: Belege verlangen, die Tests, Ergebnisse und Schlussfolgerung verbinden.
+- id: b
+  text: Schlussfolgerung ohne Sichtung umschreiben.
+- id: c
+  text: Arbeit wegen Erfahrung genehmigen.
+- id: d
+  text: Prozesseigentümer fragen, ob Test akzeptabel ist.
+explanation:
+  correct: Prüfung stellt sicher, dass Arbeit dokumentiert ist und Schlussfolgerung trägt.
+  wrong:
+    b: Schlussfolgerung kann nicht verantwortungsvoll ohne Belegprüfung umgeschrieben werden.
+    d: Eigentümer ersetzt keine Qualitätsprüfung des Audits.
+    c: Erfahrung ersetzt Belegprüfung nicht.

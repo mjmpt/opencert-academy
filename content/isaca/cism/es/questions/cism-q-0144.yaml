@@ -1,0 +1,22 @@
+id: cism-q-0144
+exam: cism
+lang: es
+scenario: El ejercicio cumplió el tiempo de base de datos, pero la interfaz de almacén no volvió y el
+  personal usó registros temporales de despacho.
+question: ¿Qué debe decir el informe?
+options:
+- id: a
+  text: Mantener abierta la recuperación del servicio y la conciliación
+- id: b
+  text: Declarar recuperado todo el servicio empresarial porque la base de datos está en línea
+- id: c
+  text: Descartar los registros temporales porque terminó la prueba
+- id: d
+  text: Restablecer el objetivo de recuperación a la hora de inicio de la base de datos
+explanation:
+  correct: El informe debe distinguir la recuperación de componentes de la recuperación del servicio empresarial
+    e identificar la conciliación pendiente.
+  wrong:
+    b: La interfaz del almacén no estaba disponible, así que el servicio completo no se recuperó.
+    c: Quizá se necesiten registros temporales para conciliar la actividad de despacho real.
+    d: Cambiar el objetivo ocultaría la dependencia del servicio en vez de resolverla.

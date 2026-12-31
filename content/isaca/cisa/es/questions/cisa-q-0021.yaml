@@ -1,0 +1,20 @@
+id: cisa-q-0021
+exam: cisa
+lang: es
+scenario: Un gerente de auditoría tiene tres encargos que compiten por un especialista en bases de datos. Dos períodos de trabajo de campo coinciden y uno de los informes debe presentarse al comité de auditoría.
+question: ¿Qué acción de gestión es mejor?
+options:
+  - id: a
+    text: Dar las mismas horas a cada encargo sin considerar el riesgo.
+  - id: b
+    text: Asignar recursos calificados según los riesgos y los plazos.
+  - id: c
+    text: Cancelar el encargo cuyo propietario coopera menos.
+  - id: d
+    text: Pedir al especialista que trabaje sin alcance ni supervisión.
+explanation:
+  correct: La asignación de recursos debe reflejar el riesgo, la competencia, los plazos y las necesidades aprobadas del encargo.
+  wrong:
+    c: La cooperación del propietario por sí sola no debe determinar la prioridad de auditoría.
+    d: El trabajo especializado requiere alcance, dirección y revisión.
+    a: Repartir el tiempo por igual puede asignar mal una experiencia escasa.

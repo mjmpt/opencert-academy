@@ -139,6 +139,9 @@ draw('snow-csa','Service records and table administration','teal',windowAnd(dbta
 draw('itil5f','Service requests and support workflow','indigo',pair(156,128,1.09,folder,253,118,1.05,
   pane(109,131,'white',at(54,48,.9,person)+line('M17 90h70m-70 14h41','MAIN',4))+at(47,24,.87,check)))
 draw('pmp','Project milestones and work schedule','gold',windowAnd(roadmap,calendar,.88,true))
+draw('cisa','Inspecting an audit report','gold',windowAnd(report,magnifier,1.04,true))
+draw('cism','Managing the security program','navy',windowAnd(roadmap,shield(),1.15,true))
+draw('pspo-i','Ordering product work against the roadmap','indigo',windowAnd(backlog,pane(157,93,'url(#glass)',roadmap),.81,true))
 draw('psm-i','Sprint backlog and completed work','ocean',windowAnd(backlog,approved,.81,true))
 draw('pl-300','A dashboard with category and trend analysis','gold',pair(156,110,1.14,browser(report,true),270,154,.9,pane(157,93,'url(#glass)',activity)))
 draw('pl-900','Connecting a low code app to a workflow','indigo',pair(223,115,1.15,browser(layout,true),124,160,.8,pane(168,97,'INK',at(4,4,1,releases()))))

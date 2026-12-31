@@ -1,0 +1,48 @@
+id: cism-q-0163
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A laptop may contain evidence of credential theft. The employee is remote, and the device is still powered on and
+  connected.
+question: How should investigators proceed?
+options:
+- id: a
+  text: Collect the evidence under a documented chain of custody
+- id: b
+  text: Ask the employee to email screenshots of open windows
+- id: c
+  text: Reimage the device to remove the suspected malware
+- id: d
+  text: Copy files to an untracked USB drive for later review
+answer:
+- a
+explanation:
+  correct: A controlled acquisition with documented custody protects evidence integrity and preserves useful state.
+  wrong:
+    b: Screenshots omit device state and lack controlled acquisition and custody records.
+    c: Reimaging destroys evidence before investigators can assess it.
+    d: An untracked copy creates a custody gap and may alter the evidence.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident investigation and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

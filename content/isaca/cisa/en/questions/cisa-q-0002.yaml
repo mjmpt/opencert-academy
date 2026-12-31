@@ -1,0 +1,49 @@
+id: cisa-q-0002
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An auditor is assigned to review an access workflow that she designed last year.
+question: Which response best addresses the audit situation?
+options:
+- id: a
+  text: Proceed without disclosure because the workflow is now owned by operations.
+- id: b
+  text: Ask the process owner to approve the audit conclusion.
+- id: c
+  text: Disclose the design role and arrange independent review.
+- id: d
+  text: Limit testing to transactions that passed the workflow.
+answer:
+- c
+explanation:
+  correct: A prior design role creates a self-review concern. The team should disclose it and put an appropriate safeguard
+    in place.
+  wrong:
+    d: Selective testing would bias the result rather than protect objectivity.
+    a: Current process ownership does not remove the auditor's prior responsibility.
+    b: Management can provide facts, but should not approve the auditor's conclusion.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - IS Audit Standards, Guidelines, and Codes of Ethics
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: '2026-12-31'
+  expect:
+  - Perform their duties with objectivity, due diligence and professional care
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

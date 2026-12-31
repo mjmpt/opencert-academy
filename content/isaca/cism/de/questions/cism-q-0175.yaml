@@ -1,0 +1,20 @@
+id: cism-q-0175
+exam: cism
+lang: de
+scenario: Sicherung besteht Prüfsumme, wiederhergestellte Anwendung enthält aber verwundbare Komponente des Vorfalls.
+question: Was sollte Wiederherstellungsteam tun?
+options:
+- id: a
+  text: Normalbetrieb aufnehmen, da Prüfsumme stimmt
+- id: b
+  text: Schwachstelle beheben und Service testen
+- id: c
+  text: Sicherung löschen und vom kompromittierten Host weiterarbeiten
+- id: d
+  text: Kunden fragen, ob sie Problem bemerken
+explanation:
+  correct: Sicherungsintegrität behebt ausnutzbare Schwäche nicht; Korrektur und Servicetest sind nötig.
+  wrong:
+    a: Prüfsumme prüft Sicherungskopie, nicht verbleibende Anwendungsschwäche.
+    c: Kompromittierter Host kann Angreiferänderungen enthalten und ist nicht vertrauenswürdig.
+    d: Kundenbeobachtung ist kein kontrollierter Test von Schwachstelle oder Wiederherstellung.

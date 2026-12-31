@@ -1,0 +1,21 @@
+id: cism-q-0127
+exam: cism
+lang: fr
+scenario: Un plan d’incident liste les rôles sécurité, communications et juridique, mais ne précise pas qui peut autoriser
+  un avis client ni qui fournit les faits à l’appui.
+question: Quelle mise à jour est nécessaire ?
+options:
+- id: a
+  text: Attribuer les rôles de réponse et les parcours d’escalade
+- id: b
+  text: Autoriser tout intervenant à envoyer un avis pour réduire le délai
+- id: c
+  text: Retirer le juridique et les communications du plan
+- id: d
+  text: Attendre un incident pour déterminer les bons rôles
+explanation:
+  correct: Le plan définit qui fournit les faits et qui approuve les communications externes, avec suppléants et escalades.
+  wrong:
+    b: Des avis non coordonnés peuvent contenir des faits non vérifiés ou manquer des exigences.
+    c: Les rôles juridique et communications sont pertinents pour les décisions de notification et de message.
+    d: L’autorité est définie avant un incident urgent.

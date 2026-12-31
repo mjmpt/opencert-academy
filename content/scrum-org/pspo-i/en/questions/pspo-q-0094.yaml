@@ -1,0 +1,48 @@
+id: pspo-q-0094
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Developers discover a report depends on an external schema that changes weekly.
+question: What backlog action best reflects the stated need and risk?
+options:
+- id: a
+  text: Promise the complete report on the current estimate.
+- id: b
+  text: Check schema stability before forecasting.
+- id: c
+  text: Ignore the dependency because the schema is public.
+- id: d
+  text: Ask the customer to order the implementation tasks.
+answer:
+- b
+explanation:
+  correct: The changing dependency affects scope and forecast confidence. Early inspection can inform backlog ordering.
+  wrong:
+    a: A changing schema makes the current estimate uncertain.
+    c: Public availability does not guarantee stability.
+    d: Customers provide needs but do not assign Developer tasks.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

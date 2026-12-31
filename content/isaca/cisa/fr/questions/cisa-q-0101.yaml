@@ -1,0 +1,20 @@
+id: cisa-q-0101
+exam: cisa
+lang: fr
+scenario: Un endpoint retiré est envoyé au recyclage sans preuve d’effacement ni chaîne de garde.
+question: Que doit examiner l’auditeur ?
+options:
+  - id: a
+    text: Si l’utilisateur a reçu un remplacement
+  - id: b
+    text: Si l’endpoint a quitté la file du centre de support
+  - id: c
+    text: Vérifier l’effacement, la garde et les contrôles du recycleur
+  - id: d
+    text: Si l’appareil était sous garantie
+explanation:
+  correct: Le retrait doit protéger les données et contrôler les supports ainsi que le prestataire de destruction.
+  wrong:
+    a: Le remplacement ne traite pas la gestion du support.
+    b: La sortie de la file ne protège pas les données.
+    d: La garantie n’est pas un contrôle de destruction.

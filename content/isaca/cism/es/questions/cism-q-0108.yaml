@@ -1,0 +1,22 @@
+id: cism-q-0108
+exam: cism
+lang: es
+scenario: Un evaluador no puede inspeccionar configuración de producción porque su cuenta de prueba carece
+  de permiso. El dueño ofrece captura de sandbox.
+question: ¿Cómo registrar el resultado?
+options:
+- id: a
+  text: Marcar el resultado como no concluyente y solicitar evidencia del alcance correspondiente
+- id: b
+  text: Marcarlo como aprobado porque la captura del entorno de pruebas parece correcta
+- id: c
+  text: Confirmar un fallo en producción porque se denegó el acceso
+- id: d
+  text: Marcarlo como cerrado porque el responsable colaboró
+explanation:
+  correct: El control de producción no se probó. Hay que registrar la limitación y la siguiente solicitud
+    de evidencia sin afirmar más de lo comprobado.
+  wrong:
+    b: La evidencia del entorno de pruebas quizá no refleje la configuración de producción.
+    c: Una limitación de acceso durante la prueba no demuestra que el control de producción haya fallado.
+    d: La colaboración no demuestra la eficacia del control ni resuelve la brecha de evidencia.

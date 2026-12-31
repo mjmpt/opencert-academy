@@ -1,0 +1,21 @@
+id: cism-q-0109
+exam: cism
+lang: fr
+scenario: Une correction de vulnérabilité a été déployée et le ticket fermé. Un balayage ultérieur trouve le même problème
+  sur un hôte de production qui ne faisait pas partie du périmètre initial.
+question: Que doit faire l’évaluateur ?
+options:
+- id: a
+  text: Vérifier la population et retester le périmètre visé
+- id: b
+  text: Garder le constat fermé puisqu’un système a été corrigé
+- id: c
+  text: Rouvrir tous les constats de sécurité de l’organisation
+- id: d
+  text: Modifier le tableau de bord pour exclure l’hôte
+explanation:
+  correct: L’évaluateur vérifie la population prévue et la couverture complète de la correction avant de décider de la clôture.
+  wrong:
+    b: La correction d’un système ne prouve pas que toute la population touchée a été corrigée.
+    c: Les preuves portent sur un périmètre défini et ne justifient pas de rouvrir des constats sans rapport.
+    d: Exclure un hôte touché masque la lacune au lieu de la résoudre.

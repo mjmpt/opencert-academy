@@ -1,0 +1,21 @@
+id: cism-q-0039
+exam: cism
+lang: es
+scenario: Un nuevo informe de amenazas afecta a un proveedor usado por una unidad adquirida. El servicio no aparece en el
+  tablero empresarial.
+question: ¿Qué debe hacer el equipo de riesgo?
+options:
+- id: a
+  text: Ignorar el asunto hasta próxima auditoría
+- id: b
+  text: Evaluar servicios y dependencias de la unidad adquirida
+- id: c
+  text: Pedir a la unidad que acepte el riesgo sin análisis
+- id: d
+  text: Quitar el proveedor del inventario
+explanation:
+  correct: El servicio adquirido debe incorporarse al análisis empresarial de exposición.
+  wrong:
+    a: Esperar deja una dependencia conocida sin evaluar.
+    c: La unidad no debe aceptar riesgo sin información.
+    d: Eliminarlo del inventario oculta la dependencia.

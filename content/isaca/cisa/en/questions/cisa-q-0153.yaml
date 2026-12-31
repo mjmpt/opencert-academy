@@ -1,0 +1,48 @@
+id: cisa-q-0153
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A manager certifies access for 200 staff, but the review screen shows only usernames and no role or permission context.
+question: What is the review weakness?
+options:
+- id: a
+  text: The review should be delegated to each employee
+- id: b
+  text: The users should be removed automatically
+- id: c
+  text: The review contains too many users by definition
+- id: d
+  text: Reviewers lack the context to assess access
+answer:
+- d
+explanation:
+  correct: Certification needs relevant context so owners can assess whether access matches current duties.
+  wrong:
+    c: Population size alone does not determine review quality.
+    b: Automatic removal without analysis can disrupt valid work.
+    a: Users can provide input but should not replace accountable approval.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Identity and Access Management
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Access Control
+  - Identification and Authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

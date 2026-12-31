@@ -1,0 +1,22 @@
+id: cism-q-0068
+exam: cism
+lang: fr
+scenario: Un événement fournisseur peut modifier l’état d’expédition d’un détaillant. L’architecture ne précise pas comment
+  vérifier l’événement avant qu’il ne change une commande.
+question: Quelle décision de conception faut-il prendre?
+options:
+- id: a
+  text: Vérifier l’intégrité et les contrôles d’accès
+- id: b
+  text: Autoriser l’événement fournisseur à modifier n’importe quelle commande
+- id: c
+  text: Se fier à l’origine réseau comme preuve d’autorisation
+- id: d
+  text: Supprimer la journalisation pour éviter de conserver des données fournisseur
+explanation:
+  correct: La conception précise comment authentifier, autoriser et valider l’événement externe, ainsi que le traitement d’une
+    défaillance.
+  wrong:
+    b: Des droits de modification sans restriction dépassent l’objectif métier indiqué.
+    c: L’origine réseau seule ne prouve pas que l’événement ou l’action est autorisé.
+    d: Supprimer les journaux affaiblit l’enquête et les preuves de contrôle sans résoudre le traitement des données.

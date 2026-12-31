@@ -1,0 +1,20 @@
+id: pspo-q-0048
+exam: pspo-i
+lang: ja
+scenario: PlanningでProduct Ownerがタスクリストと担当者名を持ってきました。
+question: どのScrum上の責任が対応を導きますか。
+options:
+- id: a
+  text: Goalが緊急なので割り当てを維持する。
+- id: b
+  text: 代わりにScrum Masterにタスクを割り当ててもらう。
+- id: c
+  text: ステークホルダーに担当者を選ばせる。
+- id: d
+  text: 製品の背景を共有し、計画はDevelopersに任せる。
+explanation:
+  correct: DevelopersがSprint Backlogの計画を作り、作業方法を決めます。Product Ownerは製品の方向性を伝えます。
+  wrong:
+    a: 緊急性でDevelopersの責任が変わるわけではありません。
+    b: タスク割り当てはScrum Masterの責任ではありません。
+    c: ステークホルダーはDevelopersの内部作業を管理しません。

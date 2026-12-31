@@ -1,0 +1,22 @@
+id: cism-q-0138
+exam: cism
+lang: es
+scenario: Un proveedor ofrece plan de continuidad para su centro de llamadas. El cliente no confirmó si
+  su servicio está incluido en la prueba de recuperación.
+question: ¿Qué debe hacer el dueño del servicio?
+options:
+- id: a
+  text: Confirmar el alcance del servicio mediante un ejercicio pertinente
+- id: b
+  text: Aceptar el plan porque el proveedor tiene un documento de continuidad
+- id: c
+  text: Suponer que el servicio está cubierto porque aparece en el contrato
+- id: d
+  text: Sustituir el plan de continuidad del cliente por el documento del proveedor
+explanation:
+  correct: La persona responsable del servicio debe verificar el alcance y la evidencia reales, no confiar
+    solo en que existe un documento o una referencia contractual amplia.
+  wrong:
+    b: Un plan quizá no cubra el servicio del cliente ni demuestre que se haya probado.
+    c: Una referencia contractual no demuestra que el servicio se incluyera en un ejercicio de recuperación.
+    d: El plan del proveedor no sustituye la responsabilidad del cliente sobre la continuidad de sus procesos.

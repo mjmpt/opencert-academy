@@ -1,0 +1,22 @@
+id: cism-q-0043
+exam: cism
+lang: fr
+scenario: Une revue de contrôle constate qu’une unité métier n’a pas l’approbation requise pour l’accès privilégié. Les autres
+  unités montrent cette approbation dans les dossiers échantillonnés.
+question: Comment décrire le constat?
+options:
+- id: a
+  text: Comme un échec confirmé de tous les contrôles d’accès de l’entreprise
+- id: b
+  text: Délimiter la lacune à l’unité concernée
+- id: c
+  text: Comme un contrôle réussi car la plupart des unités ont fourni des preuves
+- id: d
+  text: Comme une violation de règle commise par l’évaluateur qui l’a trouvée
+explanation:
+  correct: Le constat doit refléter les preuves et le périmètre. L’organisation peut rechercher si le problème est isolé ou
+    systémique.
+  wrong:
+    a: Les preuves d’une unité ne démontrent pas un échec dans toutes les unités.
+    c: Des échantillons réussis ailleurs n’effacent pas une lacune confirmée dans l’unité concernée.
+    d: L’évaluateur a identifié une situation, ce qui ne le rend pas responsable du contrôle.

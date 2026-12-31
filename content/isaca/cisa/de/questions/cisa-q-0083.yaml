@@ -1,0 +1,21 @@
+id: cisa-q-0083
+exam: cisa
+lang: de
+scenario: Entwurfsdokument erlaubt Administratoren, Zahlungssperre im Notfall ohne Freigabe, Protokollierung
+  oder Nachprüfung zu übergehen.
+question: Was ist zentrale Designs­chwäche?
+options:
+- id: a
+  text: Sperre ist unnötig, weil Umgehung existiert.
+- id: b
+  text: Umgehung hat keine Verantwortung und Schutzvorkehrungen.
+- id: c
+  text: Jeden Notfallzugriff entfernen.
+- id: d
+  text: Kontrolle wirkt, solange Administratoren vertrauenswürdig sind.
+explanation:
+  correct: Sensibler Bypass braucht Genehmigung, Zuordnung, Überwachung und Prüfung.
+  wrong:
+    d: Vertrauen ersetzt Beleg und Verantwortung nicht.
+    a: Umgehung ersetzt Basiskontrolle nicht.
+    c: Notzugriff kann nötig, muss aber gesteuert sein.

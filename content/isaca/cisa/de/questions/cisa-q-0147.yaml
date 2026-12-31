@@ -1,0 +1,20 @@
+id: cisa-q-0147
+exam: cisa
+lang: de
+scenario: Organisation schließt teure Sicherheitskontrolle ohne Risikoanalyse oder Vorstandsannahme aus.
+question: Was soll Auditor prüfen?
+options:
+- id: a
+  text: Ob Prüfungsteam sie selbst implementieren kann.
+- id: b
+  text: Ob Kosten unter Vorjahr liegen.
+- id: c
+  text: Ob Branche Kontrolle beliebt findet.
+- id: d
+  text: Ausnahmen mit Risikobehandlung und Prüfung freigeben.
+explanation:
+  correct: Anpassung und Ausnahme brauchen verantwortliche, risikobasierte Begründung und Prüfung.
+  wrong:
+    a: Audit besitzt keine Implementierungsentscheidung.
+    c: Beliebtheit belegt Anwendbarkeit nicht.
+    b: Kosten allein lassen Exposition und Alternativen aus.

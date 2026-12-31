@@ -1,0 +1,48 @@
+id: cism-q-0137
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an outage, staff use local spreadsheets to record payroll changes. The continuity plan does not explain how
+  entries are protected or reconciled later.
+question: What should be added to the continuity process?
+options:
+- id: a
+  text: Protect alternate records and reconcile them later
+- id: b
+  text: A rule to keep local copies permanently
+- id: c
+  text: A requirement to skip employee identity checks during disruption
+- id: d
+  text: A direction to delete all temporary records as soon as the system returns
+answer:
+- a
+explanation:
+  correct: Alternate records need protection, ownership, and a controlled reconciliation process.
+  wrong:
+    b: Permanent copies may create unmanaged retention and access exposure.
+    c: Disruption does not automatically remove the need for appropriate identity verification.
+    d: Immediate deletion may lose information needed to reconcile business transactions.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business continuity plan (bcp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cism-q-0118
+exam: cism
+lang: fr
+scenario: Le fournisseur respecte son niveau de disponibilité, mais un incident client a été retardé parce que l’avis du fournisseur
+  a été envoyé à une boîte partagée non surveillée.
+question: Que doit améliorer le propriétaire du service ?
+options:
+- id: a
+  text: Attribuer les responsabilités de notification, d’escalade et de preuve de livraison
+- id: b
+  text: La palette de couleurs de la page d’état publique du fournisseur
+- id: c
+  text: Le nombre de questionnaires fournisseur envoyés chaque année
+- id: d
+  text: Uniquement la date de renouvellement du contrat
+explanation:
+  correct: La mesure du niveau de service ne couvre pas le traitement des avis d’incident. Le client a besoin d’un parcours
+    interne surveillé et d’une réponse responsable.
+  wrong:
+    b: L’apparence de la page d’état ne corrige pas un avis manqué.
+    c: Le volume de questionnaires ne garantit pas que l’avis atteigne un propriétaire.
+    d: Le calendrier de renouvellement ne règle pas le flux de notification actuel.

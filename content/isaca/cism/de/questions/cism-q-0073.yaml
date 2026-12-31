@@ -1,0 +1,20 @@
+id: cism-q-0073
+exam: cism
+lang: de
+scenario: Security hat Budget für neues Monitoringwerkzeug, aber kein Personal für Integrationen und Untersuchung der Ergebnisse.
+question: Welcher Ressourcenplan ist am besten vertretbar?
+options:
+- id: a
+  text: Werkzeug kaufen und erwarten, dass bestehendes Personal Mehrarbeit auffängt
+- id: b
+  text: Ressourcenoptionen mit Serviceergebnissen vergleichen
+- id: c
+  text: Verbesserung absagen, da heute Personal fehlt
+- id: d
+  text: Erfolg nur an aktivierten Funktionen messen
+explanation:
+  correct: Programm vergleicht gemeinsame Fähigkeiten und Betrieb, statt Technik als alleinige Lösung zu behandeln.
+  wrong:
+    a: Kapazitätsannahme kann Integrationen und Alarme ohne Betreuung lassen.
+    c: Gestufte oder alternative Optionen können Ziel prüfen, statt es aufzugeben.
+    d: Aktivierte Funktionen zeigen nicht, ob Service wirksam erkennt und reagiert.

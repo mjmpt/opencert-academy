@@ -1,0 +1,22 @@
+id: cism-q-0116
+exam: cism
+lang: es
+scenario: Un subcontratista de nube ayuda con un pipeline de producción. El contrato principal no indica
+  cómo se notifican cambios de subcontratista.
+question: ¿Qué deben establecer compras y el dueño del servicio?
+options:
+- id: a
+  text: Mapear el alcance del servicio, las obligaciones y los avisos de cambios posteriores
+- id: b
+  text: Permitir que el subcontratista controle todas las decisiones de riesgo del cliente
+- id: c
+  text: Establecer una política que excluya de la evaluación a los proveedores posteriores
+- id: d
+  text: Enviar un recordatorio de renovación sin datos del servicio ni de los datos
+explanation:
+  correct: Las partes posteriores relevantes pueden afectar los riesgos del servicio y los datos. La organización
+    necesita visibilidad, requisitos y una vía operativa para recibir avisos.
+  wrong:
+    b: El proveedor no puede aceptar automáticamente el riesgo del cliente en su nombre.
+    c: Excluir una dependencia pertinente puede ocultar la exposición en vez de gestionarla.
+    d: Un recordatorio de calendario no define responsabilidades de seguridad ni la gestión de cambios.

@@ -1,0 +1,20 @@
+id: cisa-q-0130
+exam: cisa
+lang: fr
+scenario: Un hôpital qualifie tous ses systèmes de critiques et ne peut prioriser ses ressources lors d’une perturbation régionale.
+question: Que doit clarifier l’analyse d’impact métier ?
+options:
+  - id: a
+    text: Le service qui soumet le plus de tickets
+  - id: b
+    text: Le système au matériel le plus récent
+  - id: c
+    text: L’ordre d’achat des systèmes
+  - id: d
+    text: Classer les activités selon leur impact et priorité de reprise
+explanation:
+  correct: L’analyse distingue conséquences et dépendances métier afin d’établir l’ordre de reprise.
+  wrong:
+    b: L’âge du matériel ne détermine pas la criticité métier.
+    a: Le volume de tickets ne mesure pas tout l’impact.
+    c: L’ordre d’achat ne détermine pas la priorité.

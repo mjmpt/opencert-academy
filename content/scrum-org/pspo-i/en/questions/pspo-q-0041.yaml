@@ -1,0 +1,49 @@
+id: pspo-q-0041
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A coastal ferry operator wants “digital transformation.” Ticket staff need offline tools; passengers want fewer
+  queues.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: Define benefit and constraints.
+- id: b
+  text: Choose a vendor before discussing needs.
+- id: c
+  text: Write an app feature roadmap.
+- id: d
+  text: Set a market leadership target.
+answer:
+- a
+explanation:
+  correct: The direction should explain intended benefit and context, not commit prematurely to one product form.
+  wrong:
+    b: Vendor selection is a solution decision, not a product purpose.
+    c: A roadmap of features does not state why the product exists.
+    d: Leadership is an ambition that may not guide a useful product tradeoff.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

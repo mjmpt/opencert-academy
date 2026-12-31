@@ -1,0 +1,50 @@
+id: cisa-q-0023
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A senior auditor is reviewing workpapers from a new team member. The test steps are recorded, but the support for
+  the conclusion is unclear.
+question: What should the reviewer do?
+options:
+- id: a
+  text: Require evidence linking tests, results, and conclusions
+- id: b
+  text: Rewrite the conclusion without examining the evidence
+- id: c
+  text: Approve the work because the team member is experienced
+- id: d
+  text: Ask the process owner whether the test is acceptable
+answer:
+- a
+explanation:
+  correct: Review should establish whether work is sufficiently documented and supports the conclusion.
+  wrong:
+    b: A conclusion cannot be responsibly rewritten without evaluating the evidence.
+    d: The process owner cannot substitute for audit quality review.
+    c: Experience does not replace evidence review.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Audit Project Management
+  - Apply project management methodologies to the audit process
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - building effective security and privacy assessment plans
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

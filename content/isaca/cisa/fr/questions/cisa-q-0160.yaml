@@ -1,0 +1,20 @@
+id: cisa-q-0160
+exam: cisa
+lang: fr
+scenario: Des sauvegardes chiffrées ne peuvent être restaurées car le propriétaire de clé est parti sans responsable de relève.
+question: Quelle conclusion d’audit convient ?
+options:
+  - id: a
+    text: Gouverner le cycle de vie et la reprise des clés des sauvegardes
+  - id: b
+    text: Augmenter la fréquence des sauvegardes
+  - id: c
+    text: Demander immédiatement le retour de l’ancien employé
+  - id: d
+    text: Les données sont protégées parce qu’elles sont chiffrées
+explanation:
+  correct: Un chiffrement irrécupérable ne répond pas aux besoins de disponibilité et de reprise.
+  wrong:
+    d: La confidentialité ne prouve pas la récupérabilité.
+    b: Plus de sauvegardes ne résout pas l’absence de clés.
+    c: Il faut une responsabilité durable et une reprise contrôlée.

@@ -1,0 +1,21 @@
+id: cism-q-0107
+exam: cism
+lang: de
+scenario: Zugriffsprüfung soll unnötige Rollen entfernen. Sie läuft quartalsweise, Manager genehmigen aber jedes Konto ohne
+  Geschäftsbedarf zu prüfen.
+question: Welche Schlussfolgerung ist am besten belegt?
+options:
+- id: a
+  text: Geplanter Betrieb hat keinen Wirksamkeitsbeleg
+- id: b
+  text: Kontrolle wirksam, da Manager freigaben
+- id: c
+  text: Unternehmensweites Versagen, da ein Manager schnell genehmigte
+- id: d
+  text: Entwurf wirksam, da Prüfung quartalsweise ist
+explanation:
+  correct: Geplanter Review zeigt nicht, dass Geschäftsbedarf geprüft oder unangemessener Zugriff entfernt wurde.
+  wrong:
+    b: Genehmigung ohne echte Prüfung belegt Kontrollziel nicht.
+    c: Verhalten ist einzugrenzen und zu sampeln, nicht aufs ganze Unternehmen zu übertragen.
+    d: Häufigkeit allein belegt weder guten Entwurf noch wirksamen Betrieb.

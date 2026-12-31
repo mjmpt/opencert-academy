@@ -1,0 +1,20 @@
+id: cisa-q-0015
+exam: cisa
+lang: fr
+scenario: Un prestataire de santé prévoit d’examiner sa plateforme de prise de rendez-vous. Des pannes antérieures ont touché les cliniques et un nouveau fournisseur a récemment reçu un accès administratif.
+question: Que doit faire l’auditeur d’abord lors de la planification ?
+options:
+  - id: a
+    text: Évaluer les objectifs, risques, portée et changements récents
+  - id: b
+    text: Demander des identifiants administrateur de production sans restriction
+  - id: c
+    text: Commencer par tester tous les contrôles du dernier audit
+  - id: d
+    text: Choisir la taille de l’échantillon avant d’identifier le processus
+explanation:
+  correct: La planification établit l’objectif, le risque, la portée et les conditions modifiées avant le choix des procédures.
+  wrong:
+    b: L’accès doit être autorisé, nécessaire et limité.
+    c: Les travaux antérieurs peuvent éclairer la planification, mais ne remplacent pas l’évaluation actuelle des risques.
+    d: La conception d’un échantillon dépend de la population et de l’objectif d’audit.

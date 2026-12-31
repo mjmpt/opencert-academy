@@ -1,0 +1,21 @@
+id: cism-q-0123
+exam: cism
+lang: fr
+scenario: Un fournisseur respecte sa cible de délai de réponse, mais les escalades client restent sans résolution, car aucun
+  propriétaire interne n’est disponible hors horaires.
+question: Comment le programme doit-il rapporter ce service ?
+options:
+- id: a
+  text: Rapporter la mesure du fournisseur avec l’impact de la transmission au client
+- id: b
+  text: Rapporter seulement que le fournisseur a respecté sa cible
+- id: c
+  text: Exclure les événements hors horaires sans explication
+- id: d
+  text: Compter toutes les escalades comme résolues dès que le fournisseur les reconnaît
+explanation:
+  correct: Le rapport couvre le résultat de bout en bout et indique la défaillance du processus propre au client.
+  wrong:
+    b: La performance du fournisseur seule omet la transmission client non résolue.
+    c: Une exclusion inexpliquée cache une condition de service importante.
+    d: Un accusé de réception ne signifie pas que le problème métier est résolu.

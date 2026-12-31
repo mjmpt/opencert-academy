@@ -1,0 +1,23 @@
+id: cism-q-0122
+exam: cism
+lang: es
+scenario: El informe dice que hallazgos de impacto alto bajaron a la mitad tras desplegar un escáner nuevo.
+  Cambió el alcance y no se verificó remediación.
+question: ¿Qué debe comunicar la dirección?
+options:
+- id: a
+  text: La reducción demuestra que el riesgo se redujo a la mitad
+- id: b
+  text: El despliegue de la herramienta garantiza la eficacia del control
+- id: c
+  text: Las cifras necesitan un alcance comparable y correcciones verificadas antes de demostrar una reducción
+- id: d
+  text: Eliminar el recuento de hallazgos de todos los informes futuros
+explanation:
+  correct: El cambio de alcance y la falta de una nueva prueba impiden afirmar con respaldo que el riesgo
+    haya disminuido. El informe debe explicar esta limitación.
+  wrong:
+    a: Un recuento menor puede deberse a cambios en el alcance del descubrimiento y no a una reducción
+      de exposición.
+    b: Desplegar una herramienta es una actividad, no evidencia de que los controles funcionen.
+    d: La métrica puede seguir siendo útil cuando se corrijan el alcance y las definiciones.

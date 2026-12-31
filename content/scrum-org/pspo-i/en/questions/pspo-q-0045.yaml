@@ -1,0 +1,50 @@
+id: pspo-q-0045
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A school asks for an attendance dashboard. Staff show the Product Owner that they reconcile three spreadsheets each
+  morning.
+question: What is the best way to learn about the customer need?
+options:
+- id: a
+  text: Investigate the task before selecting a design.
+- id: b
+  text: Build a dashboard with all spreadsheet columns.
+- id: c
+  text: Ask Developers for an estimate before further discussion.
+- id: d
+  text: Reject the request because it is not a user story.
+answer:
+- a
+explanation:
+  correct: The observed task provides context for the need. The Product Owner and Developers can compare product options after
+    understanding it.
+  wrong:
+    b: Reproducing columns may not reduce the work.
+    c: An estimate before understanding the problem can anchor the solution.
+    d: Item format does not determine whether the need matters.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cisa-q-0050
+exam: cisa
+lang: de
+scenario: Kritische Integration ist undokumentiert. Ursprünglicher Entwickler ging; aufrufendes System
+  liefert unvollständige Datensätze.
+question: Was sollte Management einrichten?
+options:
+- id: a
+  text: Eigentum der Schnittstelle und Änderungssteuerung pflegen.
+- id: b
+  text: Neue Integration vor Nachverfolgung der alten bauen.
+- id: c
+  text: Auf undokumentiertes Verhalten vertrauen.
+- id: d
+  text: Verfahren zum Neustart nach jedem Fehler.
+explanation:
+  correct: Architektursteuerung macht Schnittstellen, Eigentümer, Datenannahmen und Änderungsabhängigkeiten
+    sichtbar.
+  wrong:
+    c: Undokumentiertes Verhalten trägt keinen verlässlichen Betrieb.
+    d: Neustart kaschiert Symptome und kann Daten verlieren.
+    b: Ersatz ohne Verständnis von Abhängigkeit kann Risiko schaffen.

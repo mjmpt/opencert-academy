@@ -1,0 +1,21 @@
+id: cism-q-0088
+exam: cism
+lang: fr
+scenario: L’inventaire de données cite une base client mais omet les exports, sauvegardes, journaux et copies analytiques.
+  Le propriétaire affirme que l’inventaire est complet.
+question: Que doit vérifier l’évaluateur?
+options:
+- id: a
+  text: Rapprocher l’inventaire des flux et copies en aval
+- id: b
+  text: Vérifier que chaque base possède la même classification
+- id: c
+  text: Vérifier que l’inventaire a un schéma soigné
+- id: d
+  text: Vérifier que le fournisseur de base a une brochure actuelle
+explanation:
+  correct: L’inventaire couvre les copies et flux qui influencent la gestion, les accès, la conservation et la reprise.
+  wrong:
+    b: Des données et usages différents peuvent exiger des traitements différents; l’uniformité n’est pas un test de complétude.
+    c: La présentation ne prouve pas l’inclusion des copies et flux de données.
+    d: Une brochure ne décrit pas l’inventaire réel de l’organisation.

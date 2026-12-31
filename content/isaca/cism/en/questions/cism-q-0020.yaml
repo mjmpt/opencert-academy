@@ -1,0 +1,49 @@
+id: cism-q-0020
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A bank has three strategic initiatives competing for a limited budget: protect a critical identity path, refresh
+  a low-impact lab, and improve customer-service recovery.'
+question: Which basis should guide prioritization?
+options:
+- id: a
+  text: Which initiative has the most visible technology demonstration
+- id: b
+  text: Which project has the easiest implementation schedule
+- id: c
+  text: Assess objectives, risk appetite, impact, dependencies
+- id: d
+  text: An equal budget split so each team receives the same amount
+answer:
+- c
+explanation:
+  correct: Strategy prioritization should reflect enterprise outcomes, risk, dependencies, and capability rather than visibility
+    or convenience alone.
+  wrong:
+    a: A demonstration may help communicate a project but is not a sound risk or business priority by itself.
+    b: An easy schedule can be attractive while leaving a more important enterprise risk untreated.
+    d: Equal funding does not account for different service impacts or risk levels.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security strategy development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

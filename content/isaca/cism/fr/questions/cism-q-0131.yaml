@@ -1,0 +1,21 @@
+id: cism-q-0131
+exam: cism
+lang: fr
+scenario: Une agence de prestations doit rétablir les inscriptions après une panne de centre d’appels. L’informatique propose
+  le même objectif de reprise pour chaque application.
+question: Que doit d’abord déterminer l’analyse d’impact métier ?
+options:
+- id: a
+  text: Évaluer l’effet de l’interruption sur le processus dans le temps et identifier les dépendances
+- id: b
+  text: Quelles applications disposent du matériel le plus récent
+- id: c
+  text: Combien de serveurs de reprise chaque fournisseur peut fournir
+- id: d
+  text: Quelle équipe a soumis la première demande de reprise
+explanation:
+  correct: L’analyse relie les effets métier et les dépendances aux priorités de reprise.
+  wrong:
+    b: L’âge du matériel peut influer sur la planification technique, mais ne définit pas l’impact métier.
+    c: La capacité fournisseur est un élément de faisabilité, pas le premier fondement des priorités de service.
+    d: L’ordre des demandes ne détermine pas les besoins métier critiques de l’organisation.

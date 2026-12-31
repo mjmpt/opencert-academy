@@ -1,0 +1,20 @@
+id: cisa-q-0056
+exam: cisa
+lang: fr
+scenario: Une équipe veut conserver sans limite des données identifiantes d’événements client, alors que le service n’en a besoin que pendant 90 jours.
+question: Quelle préoccupation d’audit est la plus appropriée ?
+options:
+  - id: a
+    text: L’auditeur doit supprimer les données pendant les travaux
+  - id: b
+    text: Une conservation illimitée est toujours acceptable si le stockage est peu coûteux
+  - id: c
+    text: La durée de conservation n’a pas de finalité documentée
+  - id: d
+    text: Le chiffrement supprime le besoin de limiter la conservation
+explanation:
+  correct: La conservation doit dépendre de la finalité, des obligations et des décisions approuvées sur le cycle de vie.
+  wrong:
+    a: Les auditeurs ne doivent pas réaliser d’actions destructrices non approuvées.
+    b: Un stockage peu coûteux ne justifie pas la conservation inutile de données personnelles.
+    d: Le chiffrement ne traite pas la collecte ou la conservation excessives.

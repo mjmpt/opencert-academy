@@ -1,0 +1,20 @@
+id: cisa-q-0102
+exam: cisa
+lang: fr
+scenario: La base de configuration dit tous les serveurs pris en charge, mais plusieurs exécutent une version en fin de support.
+question: Quelle procédure d’audit convient le mieux ?
+options:
+  - id: a
+    text: Accepter l’inventaire puisqu’il est centralisé
+  - id: b
+    text: Attendre le prochain renouvellement
+  - id: c
+    text: Comparer les versions réelles à l’inventaire de support
+  - id: d
+    text: Examiner seulement les serveurs récents
+explanation:
+  correct: Les dossiers d’actifs doivent être validés par rapport à l’état réel et au support actuel.
+  wrong:
+    d: Les actifs anciens peuvent présenter plus de risques de cycle de vie.
+    a: La maintenance centrale ne garantit pas l’exactitude.
+    b: Les systèmes non pris en charge nécessitent une évaluation actuelle.

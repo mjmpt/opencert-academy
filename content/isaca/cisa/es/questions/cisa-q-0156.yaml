@@ -1,0 +1,20 @@
+id: cisa-q-0156
+exam: cisa
+lang: es
+scenario: Se generan alertas de endpoints, pero los analistas no pueden vincular un evento del dispositivo con una sesión de usuario o acceso a servidores.
+question: ¿Qué mejora de supervisión es pertinente?
+options:
+  - id: a
+    text: Confiar en un inventario anual de activos.
+  - id: b
+    text: Aumentar solo la cantidad de agentes de dispositivos.
+  - id: c
+    text: Correlacionar eventos de dispositivo e identidad para investigarlos.
+  - id: d
+    text: Desactivar alertas de endpoints para reducir el trabajo.
+explanation:
+  correct: El contexto entre fuentes ayuda a los analistas a determinar el alcance y atribuir la actividad.
+  wrong:
+    a: El inventario no reconstruye eventos.
+    b: La cantidad de agentes no garantiza una correlación utilizable.
+    d: Desactivar alertas debilita la detección.

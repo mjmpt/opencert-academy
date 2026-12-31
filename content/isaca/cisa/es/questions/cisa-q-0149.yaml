@@ -1,0 +1,20 @@
+id: cisa-q-0149
+exam: cisa
+lang: es
+scenario: Se prueba una alarma de temperatura, pero la notificación llega durante la noche a un buzón sin supervisión.
+question: ¿Cuál es la principal brecha de control?
+options:
+  - id: a
+    text: El mensaje de alerta usa un formato estándar.
+  - id: b
+    text: El sensor no es físicamente visible.
+  - id: c
+    text: Nadie ha probado cómo responde el personal a una alerta.
+  - id: d
+    text: La sala de servidores tiene un lector de credenciales.
+explanation:
+  correct: La detección necesita un destinatario responsable y un escalamiento que permita actuar.
+  wrong:
+    b: La visibilidad del sensor no es el problema de respuesta.
+    a: El formato no establece que se acuse recibo.
+    d: El control de acceso no aborda la respuesta a temperatura.

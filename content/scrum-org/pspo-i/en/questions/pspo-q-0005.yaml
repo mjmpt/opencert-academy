@@ -1,0 +1,49 @@
+id: pspo-q-0005
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Invoice exports are downloaded 35 percent more often, but accountants still spend hours correcting mismatches.
+question: What does the download increase establish?
+options:
+- id: a
+  text: Downloads rose, but reconciliation improvement is not shown.
+- id: b
+  text: It establishes that the product reduced reconciliation time.
+- id: c
+  text: It establishes that the exports are accurate for all customers.
+- id: d
+  text: It proves that the Product Owner should add more export formats.
+answer:
+- a
+explanation:
+  correct: Downloads are an output signal. They do not prove that the customer outcome improved. The team needs evidence about
+    actual reconciliation effort and mismatch causes.
+  wrong:
+    b: The count does not measure correction time.
+    c: A download count contains no accuracy evidence.
+    d: More use does not establish that format expansion is the best next investment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

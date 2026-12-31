@@ -1,0 +1,22 @@
+id: cism-q-0063
+exam: cism
+lang: fr
+scenario: Un fournisseur envoie à l’équipe achats un avis de changement important de sous-traitant. Le propriétaire du contrat
+  l’archive, mais le responsable du risque de service n’est pas averti.
+question: Quelle amélioration de surveillance faut-il apporter?
+options:
+- id: a
+  text: Transmettre les changements pertinents aux responsables du service et du risque
+- id: b
+  text: Demander aux achats d’archiver les avis sans autre action
+- id: c
+  text: Créer une note de risque automatisée sans revue du responsable
+- id: d
+  text: Examiner tous les avis fournisseur uniquement au renouvellement
+explanation:
+  correct: L’avis doit parvenir aux responsables capables d’évaluer l’effet sur le service et de décider si le traitement
+    du risque doit changer.
+  wrong:
+    b: L’archivage conserve l’avis mais ne déclenche pas la revue du risque.
+    c: Un score automatisé ne remplace pas l’analyse propre au service et la responsabilité.
+    d: Un changement important peut nécessiter un examen avant le renouvellement du contrat.

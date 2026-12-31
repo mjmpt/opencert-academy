@@ -1,0 +1,20 @@
+id: cisa-q-0157
+exam: cisa
+lang: es
+scenario: Una regla DLP bloquea una transferencia de nómina aprobada y los usuarios empiezan a usar almacenamiento personal en la nube.
+question: ¿Qué debe hacer la gerencia?
+options:
+  - id: a
+    text: Proporcionar flujos aprobados y supervisar excepciones de DLP.
+  - id: b
+    text: Permitir el almacenamiento personal como excepción permanente.
+  - id: c
+    text: Sancionar a los usuarios antes de entender la solución provisional.
+  - id: d
+    text: Desactivar todas las reglas DLP.
+explanation:
+  correct: Un control debe permitir trabajo legítimo de forma segura y detectar alternativas inseguras.
+  wrong:
+    b: Una excepción permanente debilita la política y la visibilidad.
+    c: Se debe investigar la solución provisional y tratar las condiciones del proceso.
+    d: Quitar controles puede aumentar la exposición.

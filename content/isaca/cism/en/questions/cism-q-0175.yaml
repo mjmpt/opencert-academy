@@ -1,0 +1,47 @@
+id: cism-q-0175
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A backup passes its checksum, but the restored application still contains the vulnerable component used in the incident.
+question: What should the recovery team do?
+options:
+- id: a
+  text: Resume normal use because the checksum passed
+- id: b
+  text: Remediate the flaw and test restored service
+- id: c
+  text: Delete the backup and continue from the compromised host
+- id: d
+  text: Ask customers whether they notice a problem
+answer:
+- b
+explanation:
+  correct: Integrity of the backup does not address the exploitable weakness; remediation and service testing are required.
+  wrong:
+    a: A checksum verifies the backup copy, not whether the application remains vulnerable.
+    c: The compromised host may retain attacker changes and cannot be treated as a trusted source.
+    d: Customer observations are not a controlled validation of the vulnerability or restoration.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident eradication and recovery
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

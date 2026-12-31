@@ -1,0 +1,20 @@
+id: cisa-q-0017
+exam: cisa
+lang: es
+scenario: Un auditor recibe la solicitud de examinar todas las cuentas de usuario de un servicio grande. La preocupación indicada es el acceso privilegiado indebido después de cambios de rol.
+question: ¿Cómo debe ajustar el auditor el trabajo planificado?
+options:
+  - id: a
+    text: Elegir una cantidad arbitraria de cuentas del directorio completo.
+  - id: b
+    text: Confiar en un panel de gerencia sin validar su población.
+  - id: c
+    text: Revisar solo las cuentas de empleados nuevos.
+  - id: d
+    text: Definir la población y probar los cambios de rol y la eliminación de acceso.
+explanation:
+  correct: Los procedimientos deben abordar el riesgo de acceso otorgado o conservado después de un cambio de rol, considerando que la población esté completa.
+  wrong:
+    c: La preocupación se refiere específicamente a los cambios de rol, no solo a nuevas contrataciones.
+    b: El panel puede ser útil, pero hay que validar la población de origen y su exactitud.
+    a: Una muestra arbitraria puede omitir el riesgo y segmentos pertinentes de la población.

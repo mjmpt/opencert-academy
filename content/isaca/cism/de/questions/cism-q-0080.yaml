@@ -1,0 +1,21 @@
+id: cism-q-0080
+exam: cism
+lang: de
+scenario: Rahmenabgleich zeigt Kontrolle als umgesetzt, doch Eigentümer kann weder jüngsten Testbeleg liefern noch Prüfer
+  von Ausnahmen nennen.
+question: Welcher Status ist am genauesten?
+options:
+- id: a
+  text: Umgesetzt und wirksam, da Rahmenzuordnung besteht
+- id: b
+  text: Betriebsbelege und Eigentümerlücken erfassen
+- id: c
+  text: Unternehmensweit nicht konform ohne weitere Prüfung
+- id: d
+  text: Nicht anwendbar, da Eigentümer keinen Test aufbewahrte
+explanation:
+  correct: Zuordnung besteht, fehlender Test und Ausnahmeeigentümer lassen Beleg- und Betriebslücke.
+  wrong:
+    a: Zuordnung allein belegt aktuellen Betrieb oder Wirksamkeit nicht.
+    c: Vorliegender Beleg betrifft diese Kontrolle und zeigt kein unternehmensweites Versagen.
+    d: Fehlender Beleg macht Kontrolle nicht automatisch unanwendbar.

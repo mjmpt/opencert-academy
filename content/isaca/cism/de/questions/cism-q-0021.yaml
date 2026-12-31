@@ -1,0 +1,22 @@
+id: cism-q-0021
+exam: cism
+lang: de
+scenario: Ein Diagramm zur Cloudmigration zeigt Anwendungen, lässt aber Identitätsanbieter und Kundendatenflüsse aus. Das
+  Team will Zielentwurf genehmigen.
+question: Was sollte die Architekturprüfung vor Freigabe anfordern?
+options:
+- id: a
+  text: Produktvergleich mit mehr Sicherheitsfunktionen je Cloudservice
+- id: b
+  text: Fähigkeiten, Identitäten, Daten und Abhängigkeiten abbilden
+- id: c
+  text: Erklärung, alle Services nutzten Standardnetzkonfiguration
+- id: d
+  text: Projektmeilensteine ohne Systemgrenzen
+explanation:
+  correct: Architekturprüfung braucht Geschäftsfähigkeiten und Abhängigkeiten einschließlich Identität und Informationsfluss,
+    um Sicherheitsgrenzen zu bewerten.
+  wrong:
+    a: Funktionsvergleich zeigt nicht, wie Services und Daten voneinander abhängen.
+    c: Standards passen womöglich nicht zum Servicerisiko und zeigen keine Zielgrenzen.
+    d: Meilensteine zeigen Terminplan, nicht die für Risikobewertung benötigte Architektur.

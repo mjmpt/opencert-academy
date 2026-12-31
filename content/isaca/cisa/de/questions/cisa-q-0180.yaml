@@ -1,0 +1,20 @@
+id: cisa-q-0180
+exam: cisa
+lang: de
+scenario: Forensische Kopie erreicht Ermittler, Transferprotokoll nennt weder Bearbeiter noch Zeitpunkt.
+question: Welche Zusicherung wird geschwächt?
+options:
+- id: a
+  text: Netzverfügbarkeit der Quelle.
+- id: b
+  text: Beweiskette und Herkunft des Belegs.
+- id: c
+  text: Verfügbarer Speicherplatz.
+- id: d
+  text: Gerätegarantie.
+explanation:
+  correct: Verwahrungsaufzeichnung zeigt Handhabung und stützt Vertrauen in Belegintegrität.
+  wrong:
+    c: Speicher zeigt nicht, wer Kopie übertrug.
+    d: Garantie belegt Handhabung nicht.
+    a: Netzverfügbarkeit ist getrennt von Verwahrung.

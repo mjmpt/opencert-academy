@@ -1,0 +1,20 @@
+id: cisa-q-0008
+exam: cisa
+lang: fr
+scenario: Un programme d’audit cite une procédure qui a été remplacée avant la période examinée.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Vérifier les critères applicables pendant la période d’audit et documenter leur fondement.
+  - id: b
+    text: Appliquer la procédure la plus récente à toutes les transactions antérieures sans vérifier les dates d’effet.
+  - id: c
+    text: Omettre le test de contrôle puisque les procédures ont changé.
+  - id: d
+    text: Tester selon l’ancienne procédure parce qu’elle figure déjà dans le programme.
+explanation:
+  correct: Une conclusion défendable dépend des critères applicables à la période et au processus examinés. L’auditeur doit vérifier l’exigence en vigueur.
+  wrong:
+    d: La présence d’un critère dans un programme d’audit ne rend pas applicable un critère obsolète.
+    c: Un changement de procédure nécessite une analyse des critères, pas l’omission automatique des tests.
+    b: Une procédure plus récente ne régit pas nécessairement les transactions antérieures.

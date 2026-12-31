@@ -1,0 +1,21 @@
+id: cism-q-0049
+exam: cism
+lang: es
+scenario: El informe de riesgo mezcla puntajes de portal, nómina e imágenes en un promedio empresarial moderado. Un escenario
+  de imágenes supera la tolerancia del dueño.
+question: ¿Qué debe hacer el informe?
+options:
+- id: a
+  text: Mostrar solo el promedio para facilitar comparación
+- id: b
+  text: Separar escenario, decisión del dueño y contexto de cartera
+- id: c
+  text: Quitar imágenes porque distorsiona el promedio
+- id: d
+  text: Reducir el puntaje de imágenes hasta que la cartera esté en tolerancia
+explanation:
+  correct: El promedio no debe ocultar escenarios materiales ni decisiones de dueños.
+  wrong:
+    a: El promedio oculta el caso que supera la tolerancia.
+    c: Excluir el servicio elimina una exposición importante del informe.
+    d: Modificar el puntaje para ajustarlo a tolerancia falsea el análisis.

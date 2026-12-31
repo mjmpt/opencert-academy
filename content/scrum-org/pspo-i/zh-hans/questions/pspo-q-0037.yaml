@@ -1,0 +1,20 @@
+id: pspo-q-0037
+exam: pspo-i
+lang: zh-hans
+scenario: 团队显示绿色状态，但已知依赖项没有负责人，也没有访问日期。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 公开依赖关系和不确定性。
+- id: b
+  text: 为了避免干扰利益相关者，继续显示绿色。
+- id: c
+  text: 等到依赖失败后再讨论。
+- id: d
+  text: 当前还没有代码被阻塞，所以报告功能已完成。
+explanation:
+  correct: 透明度要求重要工作和风险可见。团队才能检查依赖并调整计划。
+  wrong:
+    b: 用令人安心的状态掩盖不确定性，会削弱检查。
+    c: 拖延已知风险可能让问题扩大。
+    d: 代码未受阻不代表产品结果已经完成。

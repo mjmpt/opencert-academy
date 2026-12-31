@@ -1,0 +1,20 @@
+id: pspo-q-0045
+exam: pspo-i
+lang: zh-hans
+scenario: 学校要求出勤仪表盘。职员向Product Owner展示他们每天早晨要核对三张表。
+question: 了解客户需求的最佳方法是什么？
+options:
+- id: a
+  text: 选择设计前先调查任务。
+- id: b
+  text: 按所有表格列开发仪表盘。
+- id: c
+  text: 进一步讨论前先请Developers估算。
+- id: d
+  text: 因为不是用户故事而拒绝请求。
+explanation:
+  correct: 观察到的任务能提供需求背景。理解之后，Product Owner和Developers可以比较产品方案。
+  wrong:
+    b: 照搬表格列不一定会减少工作。
+    c: 尚未理解问题就估算，可能让方案过早固定。
+    d: 事项格式不能决定需求是否重要。

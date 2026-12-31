@@ -1,0 +1,20 @@
+id: cisa-q-0175
+exam: cisa
+lang: fr
+scenario: Un employé reçoit un appel d’une personne se disant dirigeante qui exige une réinitialisation MFA urgente.
+question: Quelle protection traite le mieux cette attaque ?
+options:
+  - id: a
+    text: Envoyer le code au téléphone fourni
+  - id: b
+    text: Demander le nom du dirigeant
+  - id: c
+    text: Vérifier l’identité indépendamment avant de modifier l’accès
+  - id: d
+    text: Réinitialiser puisque la demande est urgente
+explanation:
+  correct: Une vérification indépendante réduit le risque d’ingénierie sociale lors de la récupération.
+  wrong:
+    a: La destination indiquée peut être contrôlée par l’attaquant.
+    b: Connaître un nom ne prouve pas l’identité.
+    d: L’urgence peut être un moyen de manipulation.

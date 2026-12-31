@@ -1,0 +1,20 @@
+id: pspo-q-0049
+exam: pspo-i
+lang: zh-hans
+scenario: 一个Product Backlog item达到Definition of Done。准备好时团队可在Sprint Review之前发布。
+question: 关于成果物或质量状态，哪项说法正确？
+options:
+- id: a
+  text: Sprint Review不是发布价值的关卡。
+- id: b
+  text: Increment必须等Sprint Review批准。
+- id: c
+  text: 只有Product Owner能决定Increment是否Done。
+- id: d
+  text: 未达到Definition of Done也能发布。
+explanation:
+  correct: Done的Increment可以在Sprint结束前交付。Sprint Review支持检查和适应，但不是发布关卡。
+  wrong:
+    b: Scrum不要求等到Review。
+    c: Developers遵循Definition of Done，Product Owner并非唯一的Done判定者。
+    d: 成为Increment一部分的工作必须达到Definition of Done。

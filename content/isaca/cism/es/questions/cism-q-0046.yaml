@@ -1,0 +1,21 @@
+id: cism-q-0046
+exam: cism
+lang: es
+scenario: Un hospital compara portal de pacientes, nómina e imágenes usando escalas de probabilidad distintas. Los puntajes
+  no se pueden comparar.
+question: ¿Qué debe hacer el responsable antes de priorizar la cartera?
+options:
+- id: a
+  text: Usar método común y conservar supuestos de impacto locales
+- id: b
+  text: Promediar puntajes para dar igual peso a cada servicio
+- id: c
+  text: Elegir el puntaje más alto sin revisar supuestos
+- id: d
+  text: Ordenar por cantidad de vulnerabilidades
+explanation:
+  correct: Un método común permite comparar, pero cada servicio conserva sus consecuencias particulares.
+  wrong:
+    b: El promedio puede ocultar un escenario de alto impacto.
+    c: Ignorar supuestos hace que la comparación sea poco fiable.
+    d: El número de vulnerabilidades no equivale a nivel de riesgo.

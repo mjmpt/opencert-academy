@@ -1,0 +1,21 @@
+id: cisa-q-0153
+exam: cisa
+lang: de
+scenario: Führungskraft bestätigt Zugriffe für 200 Beschäftigte, Prüfungsansicht zeigt nur Nutzernamen
+  ohne Rolle oder Recht.
+question: Was ist Prüfungsschwäche?
+options:
+- id: a
+  text: Prüfung an jeden Nutzer delegieren.
+- id: b
+  text: Nutzer automatisch entfernen.
+- id: c
+  text: Zu viele Nutzer für jede Prüfung.
+- id: d
+  text: Prüfende haben nicht genug Kontext für Zugriffsbewertung.
+explanation:
+  correct: Zertifizierung braucht Kontext, damit Eigentümer Rechte mit aktueller Rolle abgleichen.
+  wrong:
+    c: Populationsgröße allein bestimmt Qualität nicht.
+    b: Automatische Entfernung kann gültige Arbeit stören.
+    a: Nutzer liefern Input, ersetzen aber verantwortliche Freigabe nicht.

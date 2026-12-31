@@ -1,0 +1,21 @@
+id: cisa-q-0154
+exam: cisa
+lang: de
+scenario: Laptop ist im Endpunkttool konform markiert, letzte Meldung ist drei Monate alt, Produktionszugriff
+  bleibt möglich.
+question: Was sollte Auditor testen?
+options:
+- id: a
+  text: Zugriff bei veraltetem Gerätestatus beschränken.
+- id: b
+  text: Ob Laptop neuer als Unternehmensdurchschnitt ist.
+- id: c
+  text: Ob Nutzer Schulung abgeschlossen hat.
+- id: d
+  text: Ob Bildschirm gesperrt ist.
+explanation:
+  correct: Veralteter Zustand ist keine aktuelle Zusicherung für sensiblen Zugriff.
+  wrong:
+    c: Schulung erzwingt Gerätestatus nicht.
+    d: Bildschirmsperre belegt Aktualität nicht.
+    b: Alter ersetzt Konfigurationsbeleg nicht.

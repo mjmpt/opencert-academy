@@ -1,0 +1,49 @@
+id: pspo-q-0065
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer asks for an email notification. Support logs show users already receive emails but miss them in shared
+  inboxes.
+question: What is the best way to learn about the customer need?
+options:
+- id: a
+  text: Investigate the workflow and missed notices.
+- id: b
+  text: Send more frequent emails.
+- id: c
+  text: Reject the request because email already exists.
+- id: d
+  text: Add the request to every customer’s roadmap.
+answer:
+- a
+explanation:
+  correct: Existing email behavior and missed notices point to a workflow need. Explore causes before choosing another message.
+  wrong:
+    b: More frequency may worsen noise without improving visibility.
+    c: The existing channel’s failure does not mean the problem is solved.
+    d: One request does not justify a universal commitment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

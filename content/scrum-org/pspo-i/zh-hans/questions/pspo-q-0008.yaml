@@ -1,0 +1,20 @@
+id: pspo-q-0008
+exam: pspo-i
+lang: zh-hans
+scenario: 客户要求「支持所有合作方的单点登录」，但团队还不知道身份提供方和账号恢复方式。
+question: 精化后最合适的结果是什么？
+options:
+- id: a
+  text: 续约前承诺所有集成。
+- id: b
+  text: 让Product Owner指定一名Developer单独估算。
+- id: c
+  text: 按前端和后端拆分后就标为准备就绪。
+- id: d
+  text: 明确需求和限制，再确定下一步学习或交付方案。
+explanation:
+  correct: 精化能建立共同理解。如果不确定性很大，设计一项调查可能比预测整个方案更合适。
+  wrong:
+    a: 信息不足，无法作出可靠的交付承诺。
+    b: Developers共同提供技术方案，Product Owner不指定个人任务。
+    c: 按技术层拆分不能澄清客户结果或不确定性。

@@ -1,0 +1,20 @@
+id: cism-q-0103
+exam: cism
+lang: de
+scenario: Lieferant sendet signierte Datendatei in interne Pipeline. Pipeline verarbeitet sie trotz fehlender Pflichtfelder.
+question: Welche Integrationsschutzmaßnahme ist nötig?
+options:
+- id: a
+  text: Eingabe validieren und abgelehnte Datensätze überwachen
+- id: b
+  text: Lieferantensignatur als Beweis vollständiger Daten ansehen
+- id: c
+  text: Pipeline fehlende Werte ohne Änderungsprotokoll ergänzen lassen
+- id: d
+  text: Alle Eingabeprüfungen abschalten, um Verarbeitung zu erhalten
+explanation:
+  correct: Empfänger prüft erforderliche Daten und macht Fehler für Eigentümer sichtbar.
+  wrong:
+    b: Signatur belegt Herkunft oder Integrität, nicht Schemaerfüllung.
+    c: Unprotokollierte Änderung kann Geschäftsentscheidung verfälschen und Fehler schwer auffindbar machen.
+    d: Fehlende Validierung erhöht Risiko unvollständiger oder unsicherer Daten.

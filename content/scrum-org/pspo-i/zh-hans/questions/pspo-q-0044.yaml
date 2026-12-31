@@ -1,0 +1,20 @@
+id: pspo-q-0044
+exam: pspo-i
+lang: zh-hans
+scenario: 有五项相互竞争的请求，但没有清楚证据说明哪项影响续约风险。
+question: 哪种Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 选择付费最多的客户提出的请求。
+- id: b
+  text: 不论结果先做最小请求。
+- id: c
+  text: 让每位Developer选一项请求。
+- id: d
+  text: 排序能澄清续约风险的学习工作。
+explanation:
+  correct: 续约影响不确定时，范围有限的学习事项能改善排序判断。
+  wrong:
+    a: 收入背景很重要，但单独不能说明哪项请求能降低风险。
+    b: 规模小并不足以成为价值理由。
+    c: Product Owner对Backlog排序负责。

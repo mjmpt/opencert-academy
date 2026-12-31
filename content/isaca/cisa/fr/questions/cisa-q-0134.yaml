@@ -1,0 +1,20 @@
+id: cisa-q-0134
+exam: cisa
+lang: fr
+scenario: Un test de bascule déplace le trafic avec succès, mais les paiements sont doublés lors des nouvelles tentatives des clients.
+question: Quelle lacune de résilience subsiste ?
+options:
+  - id: a
+    text: Le test ne vaut rien puisqu’il y a eu des doublons
+  - id: b
+    text: La bascule réseau a échoué
+  - id: c
+    text: Interdire toute nouvelle tentative
+  - id: d
+    text: Le test n’a pas établi l’intégrité des transactions
+explanation:
+  correct: La résilience comprend des résultats métier corrects et l’intégrité des données pendant la bascule.
+  wrong:
+    c: Les reprises peuvent être nécessaires, mais doivent être sûres et contrôlées.
+    b: Le trafic a basculé, même si le test a révélé une autre lacune.
+    a: Le test a fourni une preuve utile d’un défaut.

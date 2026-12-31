@@ -1,0 +1,20 @@
+id: cisa-q-0100
+exam: cisa
+lang: es
+scenario: Una empresa compra laptops, pero no registra la garantía, el usuario asignado, el estado del cifrado ni la fecha de retiro.
+question: ¿Qué debilidad del ciclo de vida de activos es más importante?
+options:
+  - id: a
+    text: El inventario tiene demasiadas columnas.
+  - id: b
+    text: Es difícil rastrear la titularidad y el retiro de los activos.
+  - id: c
+    text: La información de garantía es el único control faltante.
+  - id: d
+    text: Las laptops se compraron hace muy poco.
+explanation:
+  correct: La gestión de activos debe respaldar la titularidad y las salvaguardas desde la adquisición hasta el retiro.
+  wrong:
+    d: La fecha de adquisición por sí sola no aborda la supervisión del ciclo de vida.
+    a: Los campos útiles del inventario mejoran la gestión, no la debilitan.
+    c: Faltan varios atributos del ciclo de vida.

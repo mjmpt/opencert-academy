@@ -1,0 +1,22 @@
+id: cism-q-0076
+exam: cism
+lang: fr
+scenario: Le rapport d’assurance d’un fournisseur cite un référentiel mais exclut l’application de sinistres qui stocke des
+  dossiers médicaux. Le responsable estime que le nom du référentiel est reconnu.
+question: Que doit demander le responsable du programme?
+options:
+- id: a
+  text: Utiliser une preuve d’assurance pertinente pour l’application de sinistres
+- id: b
+  text: Une copie du logo du référentiel pour le rapport de direction
+- id: c
+  text: Une déclaration affirmant que tous les services sont couverts car le fournisseur est certifié
+- id: d
+  text: Aucune preuve supplémentaire car le choix du référentiel est facultatif
+explanation:
+  correct: L’organisation a besoin de preuves pertinentes pour le service exclu, pas seulement d’une référence à un cadre
+    connu.
+  wrong:
+    b: Un logo ne démontre ni le périmètre ni les contrôles.
+    c: Le rapport exclut explicitement l’application; une affirmation de couverture complète est injustifiée.
+    d: Un choix volontaire ne supprime pas les besoins contractuels ou d’assurance du risque.

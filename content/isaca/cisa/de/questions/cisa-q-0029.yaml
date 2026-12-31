@@ -1,0 +1,21 @@
+id: cisa-q-0029
+exam: cisa
+lang: de
+scenario: Bei einem Standortbesuch steht die Serverraumtür offen. Leitung erklärt, das sei bei Lieferungen
+  normal.
+question: Wie soll Beobachtung behandelt werden?
+options:
+- id: a
+  text: Unbeteiligte Beschäftigte ohne Genehmigung fotografieren.
+- id: b
+  text: Ignorieren, weil Leitung Erklärung gab.
+- id: c
+  text: Unbefugten Zutritt als erwiesen behaupten.
+- id: d
+  text: Beobachtung dokumentieren und mit Nachweisen bestätigen.
+explanation:
+  correct: Beobachtung wird dokumentiert und anhand Kriterien mit Kontext und Bestätigung bewertet.
+  wrong:
+    c: Offene Tür beweist keinen unbefugten Eintritt.
+    b: Erklärung ist zu bewerten, nicht unbelegt zu akzeptieren.
+    a: Belegsammlung bleibt relevant und genehmigt.

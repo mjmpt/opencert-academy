@@ -1,0 +1,21 @@
+id: cism-q-0177
+exam: cism
+lang: es
+scenario: El servicio cumplió su objetivo de disponibilidad, pero falló la escalada de guardia y el proveedor tardó dos horas
+  en responder.
+question: ¿Qué debe revisar el análisis posterior?
+options:
+- id: a
+  text: Solo si se cumplió el objetivo de tiempo
+- id: b
+  text: Falla de escalamiento, dependencia, cronología e impacto empresarial
+- id: c
+  text: A quién culpar sin analizar el proceso
+- id: d
+  text: Solo la familia de malware
+explanation:
+  correct: El análisis debe explicar fallas de proceso y dependencias, no limitarse a disponibilidad.
+  wrong:
+    a: La disponibilidad omite el fallo de escalamiento y el retraso del proveedor.
+    c: Culpar sin analizar el proceso pierde causas sistémicas corregibles.
+    d: Identificar malware no explica la falla de comunicación y coordinación.

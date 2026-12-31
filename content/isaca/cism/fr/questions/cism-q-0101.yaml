@@ -1,0 +1,22 @@
+id: cism-q-0101
+exam: cism
+lang: fr
+scenario: Les ressources humaines envoient les dates de fin de contrat à la gestion des identités, mais une application reste
+  active parce que l’interface rejette silencieusement les dossiers sans identifiant de responsable.
+question: Que doit modifier le propriétaire du contrôle ?
+options:
+- id: a
+  text: Acheminer les départs rejetés vers un parcours d’exception attribué à un propriétaire
+- id: b
+  text: Demander aux ressources humaines de ne plus envoyer d’événements de prestataire
+- id: c
+  text: Fermer le ticket d’accès applicatif dès que la gestion des identités accepte le dossier
+- id: d
+  text: Utiliser un compte applicatif partagé pour tous les prestataires
+explanation:
+  correct: L’intégration du contrôle rend les échecs visibles et les transmet à un propriétaire capable d’achever ou corriger
+    la transmission.
+  wrong:
+    b: L’événement source est nécessaire. L’arrêter rendrait la désactivation moins fiable.
+    c: L’acceptation par un système en amont ne prouve pas le retrait d’accès dans l’application.
+    d: Les comptes partagés réduisent la responsabilité et ne règlent pas l’événement rejeté.

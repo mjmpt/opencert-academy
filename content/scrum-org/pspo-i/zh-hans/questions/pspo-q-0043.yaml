@@ -1,0 +1,20 @@
+id: pspo-q-0043
+exam: pspo-i
+lang: zh-hans
+scenario: 三个经理对原型评价很好，但没有人实际执行客户任务。
+question: 哪种基于证据的产品决策最有依据？
+options:
+- id: a
+  text: 把经理认可视为用户价值的证明。
+- id: b
+  text: 向所有客户发布原型。
+- id: c
+  text: 收集用户证据并检查行为。
+- id: d
+  text: 因为样本小就丢弃原型。
+explanation:
+  correct: 反馈有用，但来自可能不执行该流程的人。应观察相关用户，再进行推广。
+  wrong:
+    a: 经理认可不能证明用户结果。
+    b: 原型反馈不足以支持广泛发布。
+    d: 即使样本不具代表性，小样本仍有助于发现问题。

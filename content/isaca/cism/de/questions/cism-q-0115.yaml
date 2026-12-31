@@ -1,0 +1,20 @@
+id: cism-q-0115
+exam: cism
+lang: de
+scenario: Arbeitshilfe für sicheren Transfer wurde aktualisiert, Teams nutzen aber alte Fassung in Onboardingordnern weiter.
+question: Was sollte Awareness-Eigentümer tun?
+options:
+- id: a
+  text: Verweise aktualisieren und Nutzung des aktuellen Wegs prüfen
+- id: b
+  text: Annehmen, Beschäftigte suchen bei Bedarf neue Version
+- id: c
+  text: Neue Hilfe zusätzlich zur alten ablegen
+- id: d
+  text: Nur Abschluss des ursprünglichen Kurses messen
+explanation:
+  correct: Lernmaterial braucht kontrollierte Aktualisierung und nutzbaren Weg zur aktuellen Praxis. Adoption ist zu prüfen.
+  wrong:
+    b: Unkontrollierte Suche lässt veraltete Anleitung womöglich aktiv.
+    c: Widersprüchliche Versionen erschweren aktuelle Umsetzung.
+    d: Kursabschluss zeigt nicht, ob aktuelle Arbeitshilfe genutzt wird.

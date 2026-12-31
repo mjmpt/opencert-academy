@@ -1,0 +1,20 @@
+id: cisa-q-0029
+exam: cisa
+lang: es
+scenario: Durante una visita, un auditor observa que la puerta de una sala de servidores está abierta con una cuña. El responsable del sitio dice que es normal durante las entregas.
+question: ¿Cómo debe tratarse la observación?
+options:
+  - id: a
+    text: Fotografiar a empleados ajenos al asunto sin autorización.
+  - id: b
+    text: Ignorarla porque el responsable del sitio dio una explicación.
+  - id: c
+    text: Concluir que entraron personas no autorizadas.
+  - id: d
+    text: Documentar la observación y corroborarla con evidencia.
+explanation:
+  correct: La observación debe documentarse y evaluarse frente a los criterios, considerando el contexto y la corroboración.
+  wrong:
+    c: Una puerta abierta no demuestra que haya ocurrido una entrada no autorizada.
+    b: La explicación debe evaluarse, no aceptarse sin evidencia.
+    a: La recopilación de evidencia debe ser pertinente y autorizada.

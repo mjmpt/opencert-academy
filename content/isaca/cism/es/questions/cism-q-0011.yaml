@@ -1,0 +1,21 @@
+id: cism-q-0011
+exam: cism
+lang: es
+scenario: Tras una adquisición, dos equipos aprueban excepciones de acceso a producción con límites distintos. Ninguno sabe
+  cuándo escalar asuntos entre empresas.
+question: ¿Qué debe establecer el patrocinador ejecutivo?
+options:
+- id: a
+  text: Mapa de derechos de decisión, consultas y escalamiento
+- id: b
+  text: Comité nuevo para revisar toda solicitud sin importar riesgo
+- id: c
+  text: Regla para que seguridad apruebe todas decisiones de negocio
+- id: d
+  text: Buzón compartido para enviar excepciones
+explanation:
+  correct: Un mapa aclara autoridad por nivel, roles consultados y condiciones de escalamiento.
+  wrong:
+    b: Revisar cada solicitud agrega carga sin resolver autoridad y límites.
+    c: Seguridad no sustituye a dueños de negocio en todas las decisiones de acceso.
+    d: Un buzón recibe solicitudes, pero no define quién decide.

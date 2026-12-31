@@ -1,0 +1,20 @@
+id: pspo-q-0028
+exam: pspo-i
+lang: ja
+scenario: 統合リスクを遅く発見し、チームが繰り返しGoalを達成できません。
+question: Retrospectiveの有用な成果は何ですか。
+options:
+- id: a
+  text: 各Developerにもっと頻繁な報告を求める。
+- id: b
+  text: 残業を標準対応にする。
+- id: c
+  text: Product Ownerに技術タスクを全て承認させる。
+- id: d
+  text: 早期に依存を確認し、効果を検査する。
+explanation:
+  correct: Scrum Teamはプロセスを検査し、原因に対応する改善を選べます。後続の作業で変更の効果も評価します。
+  wrong:
+    a: 報告を増やしても依存を早く発見できるとは限りません。
+    b: 残業は仕組みを改善せず、品質を損なうおそれがあります。
+    c: 全タスクの承認は統合に関する学習不足を解決しません。

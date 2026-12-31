@@ -1,0 +1,20 @@
+id: cism-q-0079
+exam: cism
+lang: de
+scenario: Zwei Standards verlangen ähnliche Zugriffsprüfungen. Einer gilt für Kundenportal, anderer für privilegierte Lieferantenkonten.
+question: Wie sollte Organisation Anforderungen vergleichen?
+options:
+- id: a
+  text: Umfang, Ergebnisse, Eigentümer, Belege und Tests vergleichen
+- id: b
+  text: Ersten Standard wegen breiterem Titel als ausreichend ansehen
+- id: c
+  text: Gleiche Kontrollakte ohne Populationsprüfung nutzen
+- id: d
+  text: Anforderung mit weniger Prüfschritten wählen
+explanation:
+  correct: Ähnliche Formulierungen beweisen keine gleiche Abdeckung. Vergleichen Sie Umfang und Beleganforderungen.
+  wrong:
+    b: Breiter Titel beweist nicht, dass Lieferantenpopulation enthalten ist.
+    c: Eine Akte ist nur wiederverwendbar, wenn Umfang und Belege beide Populationen abdecken.
+    d: Bequemlichkeit entscheidet nicht, ob Pflicht erfüllt ist.

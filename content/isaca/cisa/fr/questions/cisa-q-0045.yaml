@@ -1,0 +1,20 @@
+id: cisa-q-0045
+exam: cisa
+lang: fr
+scenario: Un service a une norme technologique approuvée, mais les équipes suivent des pratiques locales sans évaluation des exceptions ou conflits.
+question: Que doit examiner l’auditeur ?
+options:
+  - id: a
+    text: La responsabilité de la politique, sa mise en œuvre et ses exceptions
+  - id: b
+    text: La présence de la politique sur l’intranet
+  - id: c
+    text: L’identité de toutes les pratiques locales sans tenir compte du contexte
+  - id: d
+    text: La présentation professionnelle de la norme
+explanation:
+  correct: L’audit doit déterminer si la règle est comprise, appliquée, surveillée et si les écarts sont gouvernés.
+  wrong:
+    c: Certaines différences peuvent être justifiées, mais nécessitent une raison contrôlée.
+    b: La disponibilité ne prouve pas que le personnel suit la règle.
+    d: L’apparence du document ne prouve pas son efficacité.

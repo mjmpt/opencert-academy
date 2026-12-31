@@ -1,0 +1,20 @@
+id: cisa-q-0135
+exam: cisa
+lang: fr
+scenario: Un site de secours a assez de capacité mais partage le tenant d’identité cloud du site primaire.
+question: Quel scénario la direction doit-elle évaluer ?
+options:
+  - id: a
+    text: La présence de bureaux sur le site secondaire
+  - id: b
+    text: Le stockage supplémentaire du site primaire
+  - id: c
+    text: Des étiquettes identiques sur les sites
+  - id: d
+    text: Tester la panne d’identité partagée entre environnements
+explanation:
+  correct: Une dépendance partagée peut provoquer des pannes ou compromissions corrélées.
+  wrong:
+    a: Les espaces de travail peuvent compter, mais pas ce risque de dépendance.
+    c: Les étiquettes ne prouvent pas l’indépendance opérationnelle.
+    b: Le stockage ne traite pas l’identité.

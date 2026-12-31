@@ -1,0 +1,20 @@
+id: cisa-q-0177
+exam: cisa
+lang: fr
+scenario: Une équipe clôt les tickets après déploiement des correctifs sans vérifier l’installation ni retester les systèmes.
+question: Quel contrôle de test manque ?
+options:
+  - id: a
+    text: Retester dans l’environnement touché
+  - id: b
+    text: Une deuxième licence de scanner
+  - id: c
+    text: Une réunion mensuelle sur les tickets
+  - id: d
+    text: Une nouvelle échelle de gravité
+explanation:
+  correct: La correction doit être validée dans l’environnement cible avant clôture.
+  wrong:
+    b: Plus de licences ne prouvent pas le résultat après correction.
+    c: Une réunion ne prouve pas l’application du correctif.
+    d: Une échelle ne vérifie pas le traitement.

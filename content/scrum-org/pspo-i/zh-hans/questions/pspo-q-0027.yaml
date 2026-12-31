@@ -1,0 +1,20 @@
+id: pspo-q-0027
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint中一位Developer无法继续参加，剩余工作仍支持Sprint Goal。
+question: 谁来调整计划？
+options:
+- id: a
+  text: Product Owner把工作分给可用的Developers。
+- id: b
+  text: Scrum Master按个人能力分配任务。
+- id: c
+  text: Developers调整Sprint Backlog并进行协调。
+- id: d
+  text: 由利益相关者挑选继续工作的Developer。
+explanation:
+  correct: Developers自我管理并调整计划以达成Sprint Goal。Product Owner可以澄清价值和范围，但不分派任务。
+  wrong:
+    a: 这会把任务分配权从Developers手中拿走。
+    b: Scrum Master支持团队效能，但不指挥Developer分工。
+    d: 利益相关者不管理Developers的内部计划。

@@ -1,0 +1,49 @@
+id: pspo-q-0022
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Goal targets easier online appointment booking. A stakeholder requests a new color theme.
+question: What should guide whether the backlog order changes?
+options:
+- id: a
+  text: Whether the stakeholder is senior.
+- id: b
+  text: Check fit with the goal and evidence.
+- id: c
+  text: Whether the team can implement it quickly.
+- id: d
+  text: Whether the item can be described as a user story.
+answer:
+- b
+explanation:
+  correct: The Product Goal gives a target for backlog choices. Ordering should consider value and evidence, not just status,
+    size, or format.
+  wrong:
+    a: Seniority alone does not establish product value.
+    c: A small item may be useful, but speed alone does not justify its order.
+    d: Writing a story does not prove that the item improves the product.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

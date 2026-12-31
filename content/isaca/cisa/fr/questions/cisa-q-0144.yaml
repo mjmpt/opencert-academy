@@ -1,0 +1,20 @@
+id: cisa-q-0144
+exam: cisa
+lang: fr
+scenario: Un test révèle que les identifiants d’urgence sont dans un coffre accessible uniquement par le compte fournisseur défaillant.
+question: Quel défaut du plan est clé ?
+options:
+  - id: a
+    text: Le coffre journalise les accès
+  - id: b
+    text: Les identifiants sont stockés sous forme électronique
+  - id: c
+    text: L’environnement primaire possède un administrateur
+  - id: d
+    text: Les identifiants de reprise dépendent du système en panne
+explanation:
+  correct: L’accès de reprise doit rester disponible lorsque l’identité ou le compte primaire ne l’est pas.
+  wrong:
+    b: Le stockage électronique peut convenir avec des contrôles adaptés.
+    c: Un administrateur ne prouve pas l’existence d’un accès de secours.
+    a: La journalisation est utile, mais ne résout pas la dépendance.

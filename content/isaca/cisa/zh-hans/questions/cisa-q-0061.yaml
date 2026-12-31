@@ -1,0 +1,20 @@
+id: cisa-q-0061
+exam: cisa
+lang: zh-hans
+scenario: 只有一名关键工程师能恢复某重要系统，而他计划下月离职。
+question: 管理层应考虑哪种风险应对？
+options:
+  - id: a
+    text: 从资产清单中删除系统。
+  - id: b
+    text: 转移知识并测试合格的替代恢复能力。
+  - id: c
+    text: 等职位空缺后再规划。
+  - id: d
+    text: 制定政策提醒工程师保持待命。
+explanation:
+  correct: 应通过继任安排、文档和经过测试的替代能力管理单人依赖。
+  wrong:
+    a: 删除系统会掩盖风险，而不是管理风险。
+    c: 应在专业知识流失前规划。
+    d: 政策本身不会产生替代能力。

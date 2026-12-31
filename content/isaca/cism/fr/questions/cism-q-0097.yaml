@@ -1,0 +1,22 @@
+id: cism-q-0097
+exam: cism
+lang: fr
+scenario: Une équipe est évaluée selon le nombre de constats fermés. Elle ferme rapidement les tickets, mais les nouveaux
+  tests révèlent le retour des mêmes lacunes d’accès.
+question: Quel changement réduirait le mieux l’effet indésirable de la mesure ?
+options:
+- id: a
+  text: Vérifier la correction, la récurrence et l’ancienneté du risque
+- id: b
+  text: Récompenser les clôtures rapides indépendamment des nouveaux tests
+- id: c
+  text: Retirer tous les constats des rapports de gestion
+- id: d
+  text: Utiliser la même cible pour chaque service, quel que soit l’impact
+explanation:
+  correct: La mesure doit récompenser une correction efficace et révéler les risques récurrents ou anciens, pas seulement
+    l’activité de clôture.
+  wrong:
+    b: La rapidité sans efficacité encourage les clôtures superficielles.
+    c: Supprimer les rapports cache le risque important aux propriétaires.
+    d: Les impacts différents des services peuvent exiger des priorités et seuils distincts.

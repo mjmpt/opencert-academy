@@ -1,0 +1,22 @@
+id: cism-q-0148
+exam: cism
+lang: es
+scenario: La categoría «incidente de datos» cubre tanto envío accidental como acceso no autorizado confirmado.
+  Los informes no distinguen impacto.
+question: ¿Qué cambio de taxonomía conviene?
+options:
+- id: a
+  text: Definir categorías de eventos y basar la gravedad en el impacto del incidente
+- id: b
+  text: Quitar de los registros de casos todas las descripciones de eventos
+- id: c
+  text: Usar la misma gravedad para todos los eventos relacionados con datos
+- id: d
+  text: Permitir que los analistas inventen una categoría para cada caso
+explanation:
+  correct: Una taxonomía útil distingue tipos de incidentes y apoya decisiones de gravedad según el impacto
+    y la evidencia.
+  wrong:
+    b: Eliminar descripciones reduce la información necesaria para responder y analizar tendencias.
+    c: Una gravedad uniforme ignora diferencias de alcance y consecuencias.
+    d: Las categorías sin control impiden encaminar e informar de forma coherente.

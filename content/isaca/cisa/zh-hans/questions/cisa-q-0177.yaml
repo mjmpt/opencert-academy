@@ -1,0 +1,20 @@
+id: cisa-q-0177
+exam: cisa
+lang: zh-hans
+scenario: 团队在部署补丁后关闭漏洞工单，却没有验证安装或重新测试受影响系统。
+question: 缺少哪项测试控制？
+options:
+  - id: a
+    text: 在受影响环境中重新测试。
+  - id: b
+    text: 再购买一份扫描器许可。
+  - id: c
+    text: 每月举行一次开放工单会议。
+  - id: d
+    text: 制定新的严重性级别。
+explanation:
+  correct: 关闭工单前，应在目标环境验证整改。
+  wrong:
+    b: 增加许可不能提供修复后的证据。
+    c: 会议不能证明补丁已经安装。
+    d: 严重性级别不能验证整改情况。

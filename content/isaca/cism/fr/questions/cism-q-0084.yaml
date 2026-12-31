@@ -1,0 +1,22 @@
+id: cism-q-0084
+exam: cism
+lang: fr
+scenario: Une règle a été révisée, mais plusieurs pages d’intégration et consignes fournisseur renvoient encore à l’ancienne
+  version. Les nouvelles recrues reçoivent des instructions contradictoires.
+question: Quelle correction est la plus importante?
+options:
+- id: a
+  text: Mettre à jour les références contrôlées et avertir les responsables concernés
+- id: b
+  text: Supposer que le personnel trouvera la règle la plus récente en faisant une recherche
+- id: c
+  text: Publier la révision sans date d’entrée en vigueur
+- id: d
+  text: Laisser les consignes fournisseur telles quelles car elles sont externes
+explanation:
+  correct: Une modification exige une publication contrôlée et une communication pour que les opérateurs utilisent l’exigence
+    approuvée actuelle.
+  wrong:
+    b: La recherche ne garantit pas que le personnel ou les fournisseurs trouvent la bonne version.
+    c: Sans date d’effet, les équipes ignorent quelle exigence s’applique.
+    d: Les consignes externes qui gouvernent le service doivent aussi respecter les obligations approuvées.

@@ -1,0 +1,20 @@
+id: cisa-q-0038
+exam: cisa
+lang: es
+scenario: Una función de auditoría interna registra el tiempo hasta emitir informes, pero no si se repiten hallazgos entre encargos.
+question: ¿Qué fortalecería el programa de calidad?
+options:
+  - id: a
+    text: Pedir a los equipos auditados que califiquen si estuvieron de acuerdo con los hallazgos.
+  - id: b
+    text: Emitir informes con más rapidez reduciendo la revisión de supervisión.
+  - id: c
+    text: Medir solo la cantidad de encargos completados.
+  - id: d
+    text: Usar los hallazgos recurrentes para mejorar los métodos de auditoría.
+explanation:
+  correct: La mejora de calidad usa resultados de encargos y problemas recurrentes para mejorar el proceso de auditoría.
+  wrong:
+    b: Reducir la revisión puede debilitar las salvaguardas de calidad.
+    c: El volumen por sí solo dice poco sobre la eficacia de auditoría.
+    a: El acuerdo no es un indicador adecuado de calidad de auditoría.

@@ -1,0 +1,22 @@
+id: cism-q-0042
+exam: cism
+lang: de
+scenario: Ein kritischer Service hat Softwarelücke. Komponente ist nur aus beschränktem Verwaltungsnetz erreichbar, kompensierende
+  Überwachung läuft.
+question: Was sollte Risikoanalyse umfassen?
+options:
+- id: a
+  text: Schwachstellenpfad, Kontrollen, Auswirkung und Beleggrenzen bewerten
+- id: b
+  text: Nur Anzahl der Schwachstellen, da Zugriffskontrolle Exposition nicht ändert
+- id: c
+  text: Nur Patchfrist, da Auswirkung bereits durch Schwerewert bekannt ist
+- id: d
+  text: Wenige Vorfälle als Beweis, dass keine Behandlung nötig ist
+explanation:
+  correct: Nützliche Analyse verbindet Schwäche mit Exposition, Schutz, Auswirkung und Beleg. Eine Anzahl beschreibt Risiko
+    nicht ausreichend.
+  wrong:
+    b: Erreichbarkeit und Kontrollen beeinflussen Exposition und müssen geprüft werden.
+    c: Frist hilft, ersetzt aber keine Geschäfts- und Kontrollanalyse.
+    d: Keine erfassten Vorfälle beweisen weder Harmlosigkeit noch vollständige Kontrolle.

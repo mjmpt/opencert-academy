@@ -1,0 +1,25 @@
+id: cisa-q-0002
+exam: cisa
+lang: de
+scenario: Ein Auditor soll einen Zugriffsworkflow prüfen, den sie im Vorjahr selbst
+  entworfen hat.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Ohne Offenlegung fortfahren, weil der Workflow jetzt dem Betrieb gehört.
+- id: b
+  text: Den Prozessverantwortlichen bitten, die Prüfungsschlussfolgerung zu genehmigen.
+- id: c
+  text: Die frühere Entwurfsrolle offenlegen und eine unabhängige Prüfung veranlassen.
+- id: d
+  text: Die Tests auf Transaktionen beschränken, die den Workflow bestanden haben.
+explanation:
+  correct: Die frühere Entwurfsrolle erzeugt ein Selbstprüfungsrisiko. Das Team sollte
+    sie offenlegen und eine geeignete Schutzmaßnahme einrichten.
+  wrong:
+    d: Eine selektive Prüfung würde das Ergebnis verzerren, statt Objektivität zu
+      schützen.
+    a: Die aktuelle Prozessverantwortung beseitigt die frühere Rolle des Auditors
+      nicht.
+    b: Das Management kann Fakten liefern, sollte aber die Schlussfolgerung des Auditors
+      nicht genehmigen.

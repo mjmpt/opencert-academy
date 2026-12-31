@@ -1,0 +1,20 @@
+id: cisa-q-0084
+exam: cisa
+lang: zh-hans
+scenario: 系统设计会保存审批结果，但不保存审批人身份或时间。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 管理员是否可以导出数据库。
+  - id: b
+    text: 记录谁在何时批准了每项控制操作。
+  - id: c
+    text: 系统是否有用户手册。
+  - id: d
+    text: 审批值以文本还是数字存储。
+explanation:
+  correct: 控制记录应能够识别责任人，并证明决策和时间。
+  wrong:
+    d: 数据类型本身不能证明可审计性。
+    c: 文档不能代替记录本身。
+    a: 导出能力可能相关，但不是核心证据缺口。

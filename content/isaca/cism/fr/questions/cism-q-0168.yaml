@@ -1,0 +1,20 @@
+id: cism-q-0168
+exam: cism
+lang: fr
+scenario: Après l’isolation du terminal, l’alerte s’arrête. L’hôte reste allumé et la collecte forensique n’est pas terminée.
+question: Comment l’équipe doit-elle vérifier le confinement ?
+options:
+- id: a
+  text: Déclarer le confinement réussi parce que l’alerte s’est arrêtée
+- id: b
+  text: Reprendre l’utilisation normale pour voir si l’alerte revient
+- id: c
+  text: Vérifier l’efficacité de l’isolation et surveiller les signes de compromission associés
+- id: d
+  text: Supprimer l’enregistrement du terminal après la mise en quarantaine
+explanation:
+  correct: L’équipe doit confirmer la limite d’isolation et surveiller l’activité associée sans détruire les preuves.
+  wrong:
+    a: L’arrêt d’une alerte peut indiquer une perte de télémétrie plutôt qu’un confinement réussi.
+    b: Reprendre l’utilisation avant de vérifier l’isolation peut exposer le service ou modifier les preuves.
+    d: Supprimer l’enregistrement élimine les preuves nécessaires à l’évaluation du confinement.

@@ -1,0 +1,20 @@
+id: cisa-q-0143
+exam: cisa
+lang: fr
+scenario: Un test restaure un serveur, mais le propriétaire applicatif ne valide ni transactions ni services dépendants.
+question: Quelle preuve manque ?
+options:
+  - id: a
+    text: Une validation de bout en bout du service restauré
+  - id: b
+    text: Une nouvelle catégorie d’incident
+  - id: c
+    text: Un second inventaire de serveurs
+  - id: d
+    text: Un guide technique plus long
+explanation:
+  correct: L’assurance de reprise doit inclure données et fonctions métier, pas seulement la restauration du serveur.
+  wrong:
+    d: La longueur du guide n’établit pas le résultat.
+    c: L’inventaire ne valide pas le service.
+    b: Les étiquettes d’incident ne prouvent pas la reprise.

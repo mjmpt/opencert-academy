@@ -1,0 +1,47 @@
+id: pspo-q-0096
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The team can no longer achieve the Sprint Goal because an emergency regulation replaces the product need.
+question: How should the team respond while preserving self-management?
+options:
+- id: a
+  text: Developers cancel the Sprint by majority vote.
+- id: b
+  text: The Scrum Master extends the Sprint to finish old work.
+- id: c
+  text: Stakeholders assign a new goal directly to Developers.
+- id: d
+  text: The Product Owner may cancel the Sprint if the goal is obsolete.
+answer:
+- d
+explanation:
+  correct: The Product Owner has authority to cancel a Sprint when its Sprint Goal becomes obsolete.
+  wrong:
+    a: Developers adapt the plan but do not hold cancellation authority.
+    b: Scrum Sprints are not extended to complete scope.
+    c: A new Sprint Goal should be established through Scrum planning, not imposed mid-Sprint.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

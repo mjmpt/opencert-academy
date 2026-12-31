@@ -1,0 +1,20 @@
+id: pspo-q-0062
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal旨在让配送状态可靠。新证据显示客户主要需要准确的预计到达时间，而不是更多状态事件。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 继续按原计划添加状态事件。
+- id: b
+  text: 保留有价值的结果，同时调整方案。
+- id: c
+  text: 把Product Goal改为「增加预计到达时间字段」。
+- id: d
+  text: 细节改变了，所以放弃目标。
+explanation:
+  correct: 解决方案改变时目标仍可能有用。团队应检查目标状态是否仍重要。
+  wrong:
+    a: 增加事件可能不能回应客户需求。
+    c: 字段名称是解决方案细节，不是产品未来状态。
+    d: 对解决方案形式的新认识不会自动使Goal失效。

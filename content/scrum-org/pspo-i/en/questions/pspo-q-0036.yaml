@@ -1,0 +1,50 @@
+id: pspo-q-0036
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Product Owner estimates a release date using recent throughput, but half of the next items depend on an external
+  data migration.
+question: What should be added?
+options:
+- id: a
+  text: A promise that throughput will stay constant.
+- id: b
+  text: A demand for Developers to absorb the migration risk.
+- id: c
+  text: A statement that forecasting is impossible.
+- id: d
+  text: A dependency assumption and a point to update the forecast.
+answer:
+- d
+explanation:
+  correct: A forecast should state material assumptions and dependencies. A review point lets stakeholders update decisions
+    when evidence arrives.
+  wrong:
+    a: Past throughput does not guarantee future results, especially with a new dependency.
+    b: The Product Owner should not transfer external risk to Developers as a personal obligation.
+    c: A useful conditional forecast is possible even with uncertainty.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - An Increment is a concrete stepping stone toward the Product Goal
+  - Multiple Increments may be created within a Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

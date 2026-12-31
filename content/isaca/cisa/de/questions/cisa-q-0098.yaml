@@ -1,0 +1,21 @@
+id: cisa-q-0098
+exam: cisa
+lang: de
+scenario: Überwachungswerkzeug wurde ersetzt, aber Service Desk sendet Warnungen weiter ans alte Team.
+question: Welche Betriebskontrolle ist am direktesten betroffen?
+options:
+- id: a
+  text: Einkaufsbudget für Software.
+- id: b
+  text: Schulungsabschluss von Beschäftigten.
+- id: c
+  text: Zuständigkeit und Eskalation für Überwachungsdienst.
+- id: d
+  text: Systementwicklungsmethode.
+explanation:
+  correct: Änderung von Betriebskomponente muss Zuständigkeit aktualisieren, damit Warnung Reagierende
+    erreicht.
+  wrong:
+    d: Entwicklungsmethode ist nicht unmittelbares Betriebsproblem.
+    a: Budget behandelt Routing nicht.
+    b: Schulung repariert Zuständigkeitszuordnung nicht.

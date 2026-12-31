@@ -1,0 +1,20 @@
+id: pspo-q-0042
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal聚焦可靠的上门配送。经理因竞争对手有客户徽章而要求把它加入目标。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 采用徽章以匹配竞争对手。
+- id: b
+  text: 改变Backlog顺序前先检查是否契合。
+- id: c
+  text: 把请求加为第二个Product Goal。
+- id: d
+  text: 先让团队估算徽章。
+explanation:
+  correct: 竞争对手的功能本身不是充分证据。Product Owner应把选项与Product Goal和客户结果联系起来。
+  wrong:
+    a: 匹配竞争者不能证明产品价值。
+    c: Scrum Team一次专注于一个Product Goal。
+    d: 事项规模不能说明它是否支持目标。

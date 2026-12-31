@@ -1,0 +1,21 @@
+id: cisa-q-0061
+exam: cisa
+lang: de
+scenario: Ein wichtiger Ingenieur kann als Einziger kritisches System wiederherstellen und verlässt Unternehmen
+  nächsten Monat.
+question: Welche Risikoreaktion sollte Management erwägen?
+options:
+- id: a
+  text: System aus Inventar entfernen.
+- id: b
+  text: Wissen übertragen und qualifizierte Vertretung testen.
+- id: c
+  text: Planung nach Besetzungslücke beginnen.
+- id: d
+  text: Ingenieur per Richtlinie zur Erreichbarkeit auffordern.
+explanation:
+  correct: Abhängigkeit von Einzelperson verlangt Nachfolge, Dokumentation und getestete Ersatzfähigkeit.
+  wrong:
+    a: Entfernen verbirgt Risiko statt es zu steuern.
+    c: Planung soll vor Verlust des Wissens erfolgen.
+    d: Richtlinie schafft keine Ersatzkapazität.

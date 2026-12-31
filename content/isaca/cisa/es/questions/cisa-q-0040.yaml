@@ -1,0 +1,20 @@
+id: cisa-q-0040
+exam: cisa
+lang: es
+scenario: Una organización usa una correspondencia con un marco de seguridad para afirmar que cumple un requisito contractual de control. El control del marco es más amplio, pero no cubre el plazo de notificación exigido.
+question: ¿Cómo debe responder el auditor?
+options:
+  - id: a
+    text: Comparar los requisitos contractuales con los controles implementados.
+  - id: b
+    text: Recomendar adoptar todos los controles del marco.
+  - id: c
+    text: Probar solo si se aprobó la correspondencia con el marco.
+  - id: d
+    text: Aceptar la correspondencia como prueba de equivalencia.
+explanation:
+  correct: La correspondencia es un punto de partida. Se deben evaluar directamente la obligación específica y su evidencia.
+  wrong:
+    b: Adoptar controles no relacionados no resuelve la brecha contractual.
+    d: Una correspondencia amplia no demuestra que se cubra el plazo exigido.
+    c: La aprobación por sí sola no demuestra cobertura sustantiva.

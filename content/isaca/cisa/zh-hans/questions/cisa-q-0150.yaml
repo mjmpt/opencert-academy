@@ -1,0 +1,20 @@
+id: cisa-q-0150
+exam: cisa
+lang: zh-hans
+scenario: 数据中心发电机通过了每月启动测试，但没有证据表明它能支持当前制冷和服务器负载。
+question: 审计人员应检查什么？
+options:
+  - id: a
+    text: 大楼内办公室的数量。
+  - id: b
+    text: 员工是否能听到发电机运行。
+  - id: c
+    text: 测试发电机容量、维护和负载依赖。
+  - id: d
+    text: 只检查发电机品牌。
+explanation:
+  correct: 启动测试不能证明发电机能持续支持当前关键负载。
+  wrong:
+    d: 品牌不能证明性能。
+    b: 声音不是可靠的负载测试。
+    a: 办公室数量不是相关技术负载。

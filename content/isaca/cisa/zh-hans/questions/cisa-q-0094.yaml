@@ -1,0 +1,20 @@
+id: cisa-q-0094
+exam: cisa
+lang: zh-hans
+scenario: 新计费服务上线六个月。项目在上线后即关闭，没人审查事件、收益或控制表现。
+question: 实施后审查应评估什么？
+options:
+  - id: a
+    text: 用户是否还记得上线日期。
+  - id: b
+    text: 供应商是否开出了最终发票。
+  - id: c
+    text: 审查结果、控制、缺陷和已实现收益。
+  - id: d
+    text: 只检查项目是否遵守最初的进度计划。
+explanation:
+  correct: 实施后审查应评估已交付系统运行时是否实现业务和控制目标。
+  wrong:
+    b: 发票处理完成不能证明系统表现。
+    d: 只看进度无法衡量结果。
+    a: 记得日期不能提供鉴证。

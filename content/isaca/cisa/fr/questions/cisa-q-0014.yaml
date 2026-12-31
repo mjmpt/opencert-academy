@@ -1,0 +1,20 @@
+id: cisa-q-0014
+exam: cisa
+lang: fr
+scenario: Un organisme de réglementation demande des preuves qu’un contrôle précis a fonctionné au trimestre précédent. Le plan d’audit interne prévoit une revue plus large l’année prochaine.
+question: Quelle réponse convient le mieux ?
+options:
+  - id: a
+    text: Demander au propriétaire de certifier le fonctionnement sans corroboration
+  - id: b
+    text: Planifier une mission ciblée avec des critères et une période définis
+  - id: c
+    text: Envoyer le rapport sans rapport de l’année précédente
+  - id: d
+    text: Attendre la revue plus large malgré la demande
+explanation:
+  correct: Une mission ciblée peut examiner le contrôle et la période demandés au moyen de preuves adaptées à la conclusion.
+  wrong:
+    a: La certification peut apporter du contexte, mais ne remplace pas des preuves corroborantes.
+    c: Un rapport sans rapport ne couvre ni la période ni le contrôle demandé.
+    d: Le plan d’audit doit être pris en compte, mais il n’élimine pas un besoin actuel d’assurance.

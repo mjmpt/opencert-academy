@@ -1,0 +1,20 @@
+id: cisa-q-0125
+exam: cisa
+lang: es
+scenario: Un informe del proveedor excluye tickets reclasificados después de su recepción y los casos sin resolver desaparecen de la métrica de respuesta.
+question: ¿Qué evidencia debe comparar el auditor?
+options:
+  - id: a
+    text: Recalcular las métricas con el historial original de tickets.
+  - id: b
+    text: La página de mercadeo del proveedor.
+  - id: c
+    text: Solo el gráfico resumido del proveedor.
+  - id: d
+    text: La cantidad total de empleados del cliente.
+explanation:
+  correct: La confiabilidad de la métrica requiere probar los datos y reglas de origen, incluida la reclasificación y el tratamiento del reloj.
+  wrong:
+    d: La cantidad de empleados no valida las métricas de tickets.
+    c: El gráfico resumido no valida los datos subyacentes.
+    b: Las afirmaciones de mercadeo no son evidencia operativa.

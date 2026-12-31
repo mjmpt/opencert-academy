@@ -1,0 +1,22 @@
+id: cism-q-0005
+exam: cism
+lang: fr
+scenario: La direction d’un fabricant indique que la production sûre est prioritaire. Les opérateurs signalent qu’une nouvelle
+  restriction Endpoint interrompt une opération de maintenance.
+question: Quelle est la meilleure prochaine mesure de gouvernance?
+options:
+- id: a
+  text: Retirer la restriction sur tous les appareils
+- id: b
+  text: Évaluer le processus et approuver exception ou refonte
+- id: c
+  text: Faire signer à nouveau la politique avant la maintenance
+- id: d
+  text: Demander au fournisseur Endpoint d’accepter le risque de production
+explanation:
+  correct: La décision doit se fonder sur la mission de sécurité et le processus réel. Les propriétaires du service et de
+    la sécurité évaluent une conception contrôlée.
+  wrong:
+    a: Retirer largement le contrôle crée une exposition non gérée et ignore une modification plus étroite.
+    c: Une signature ne résout pas un contrôle incompatible avec un besoin opérationnel documenté.
+    d: Le fournisseur ne possède pas le risque de production ni le pouvoir de l’accepter.

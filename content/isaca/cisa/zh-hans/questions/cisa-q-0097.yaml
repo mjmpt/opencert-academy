@@ -1,0 +1,20 @@
+id: cisa-q-0097
+exam: cisa
+lang: zh-hans
+scenario: 关键应用依赖数据库、身份服务、DNS、网络路由和供应商 API，但服务清单只列出了应用服务器。
+question: 运营管理应建立什么？
+options:
+  - id: a
+    text: 应用屏幕清单。
+  - id: b
+    text: 服务依赖关系及负责人的清单。
+  - id: c
+    text: 更多服务器。
+  - id: d
+    text: 供应商发票档案。
+explanation:
+  correct: 服务管理需要了解影响运营和恢复的组件及依赖关系。
+  wrong:
+    c: 服务器数量无法表达服务依赖关系。
+    d: 发票无法识别技术或业务依赖。
+    a: 屏幕不能说明支撑服务的架构。

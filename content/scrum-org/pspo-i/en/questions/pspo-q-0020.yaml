@@ -1,0 +1,49 @@
+id: pspo-q-0020
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A stakeholder wants a separate approval meeting before every Product Backlog item can start.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Accept the meeting as a new Scrum event.
+- id: b
+  text: Let the committee own backlog ordering.
+- id: c
+  text: Ask the Scrum Master to approve the backlog.
+- id: d
+  text: Clarify decision rights and collaborate without adding an approval gate to every item.
+answer:
+- d
+explanation:
+  correct: Stakeholders can advise and inspect outcomes, but the Product Owner remains accountable for backlog management.
+    Scrum events should retain their defined purposes.
+  wrong:
+    a: An organization-specific meeting is not a Scrum event and may create unnecessary delays.
+    b: The Product Owner is one person, not a committee.
+    c: The Scrum Master does not own or approve the Product Backlog.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

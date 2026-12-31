@@ -1,0 +1,22 @@
+id: cism-q-0022
+exam: cism
+lang: fr
+scenario: Deux sociétés de logistique récemment acquises utilisent des systèmes d’identité distincts. La cible est un service
+  partagé, mais la migration prendra six mois et les comptes locaux doivent rester temporairement.
+question: Comment gouverner au mieux cette transition?
+options:
+- id: a
+  text: Garder tous les comptes locaux actifs jusqu’à la fin du système cible
+- id: b
+  text: Migrer immédiatement chaque compte et régler ensuite les plaintes d’accès
+- id: c
+  text: Documenter les protections temporaires, responsables et conditions de sortie
+- id: d
+  text: Traiter le schéma cible comme preuve suffisante des contrôles actuels
+explanation:
+  correct: L’architecture transitoire doit identifier l’exposition provisoire, les responsables, les protections et les conditions
+    de fin de cet état.
+  wrong:
+    a: Des comptes locaux sans revue créent une exposition sans condition d’arrêt définie.
+    b: Une migration précipitée peut interrompre le service et créer des erreurs d’accès sans validation.
+    d: La conception cible ne démontre pas le fonctionnement des contrôles pendant la migration.

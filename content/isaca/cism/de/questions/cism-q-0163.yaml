@@ -1,0 +1,20 @@
+id: cism-q-0163
+exam: cism
+lang: de
+scenario: Laptop kann Belege zu Zugangsdatenraub enthalten. Beschäftigter arbeitet remote, Gerät ist eingeschaltet und verbunden.
+question: Wie sollten Ermittler vorgehen?
+options:
+- id: a
+  text: Belege mit dokumentierter Beweismittelkette sichern
+- id: b
+  text: Beschäftigten Screenshots per E-Mail senden lassen
+- id: c
+  text: Gerät neu abbilden, um Malware zu entfernen
+- id: d
+  text: Dateien auf nicht nachverfolgten USB-Stick kopieren
+explanation:
+  correct: Kontrollierte Erhebung mit dokumentierter Verwahrung schützt Integrität und Zustand.
+  wrong:
+    b: Screenshots zeigen Gerätezustand nicht und haben keine kontrollierte Erhebungskette.
+    c: Neuabbildung zerstört Belege vor Bewertung.
+    d: Nicht verfolgte Kopie schafft Verwahrungslücke und kann Belege verändern.

@@ -1,0 +1,49 @@
+id: pspo-q-0006
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A manufacturer wants predictive maintenance alerts, but sensor readings differ by machine model.
+question: Which proposed experiment is most useful?
+options:
+- id: a
+  text: Build alerts for every machine and measure clicks after launch.
+- id: b
+  text: Test a machine subset before deciding on wider investment.
+- id: c
+  text: Ask sales to estimate the benefit and begin the full rollout.
+- id: d
+  text: Wait until readings are identical across every machine.
+answer:
+- b
+explanation:
+  correct: A bounded test can reduce uncertainty about sensor reliability and technician response before broad investment.
+    It should connect evidence to a decision.
+  wrong:
+    a: A broad build creates cost before the key assumption is tested. Clicks do not show avoided downtime.
+    c: A sales estimate is not evidence that the alert works operationally.
+    d: Waiting for perfect consistency may prevent useful learning. A limited test can establish what is feasible.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

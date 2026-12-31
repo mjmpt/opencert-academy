@@ -1,0 +1,20 @@
+id: cism-q-0160
+exam: cism
+lang: de
+scenario: Ticketsystem protokolliert Ortszeit, Endpoint UTC. Freigabe erscheint nach Isolationsbefehl.
+question: Was sollte Vorfallmanager verlangen?
+options:
+- id: a
+  text: Systemzeiten vor Ereignisreihenfolge normalisieren
+- id: b
+  text: Neue monatliche Alarmzahl
+- id: c
+  text: Zeitstempel aus Zusammenfassung entfernen
+- id: d
+  text: Analysten an Ortszeitunterschiede erinnern
+explanation:
+  correct: Einheitliche Zeitbasis rekonstruiert Entscheidungsreihenfolge systemübergreifend.
+  wrong:
+    b: Alarmvolumen sagt nicht, ob Freigabe vor Isolation lag.
+    c: Entfernte Zeiten verhindern Rekonstruktion der Reihenfolge.
+    d: Analysten sollen keine Chronologie aus inkonsistenten Ortszeiten ableiten müssen.

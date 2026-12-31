@@ -1,0 +1,47 @@
+id: pspo-q-0080
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Scrum Team has separate queues for product, design, and engineering with no shared Sprint Goal.
+question: How should the team respond while preserving self-management?
+options:
+- id: a
+  text: Keep queues separate to maximize utilization.
+- id: b
+  text: Ask the Product Owner to manage each queue.
+- id: c
+  text: Move all work to a committee.
+- id: d
+  text: Create shared focus around a Sprint Goal and coordinate as Developers.
+answer:
+- d
+explanation:
+  correct: The Scrum Team is cohesive and focused on one objective. Developers self-manage the plan toward the Sprint Goal.
+  wrong:
+    a: Local utilization can undermine product flow and collaboration.
+    b: The Product Owner does not manage developers’ individual queues.
+    c: A committee does not replace Scrum Team accountabilities.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

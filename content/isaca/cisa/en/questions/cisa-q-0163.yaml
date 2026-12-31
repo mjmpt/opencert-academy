@@ -1,0 +1,48 @@
+id: cisa-q-0163
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A7
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A certificate inventory lists expiration dates but has no service owners or dependency information.
+question: What operational risk follows?
+options:
+- id: a
+  text: The certificate is automatically invalid today
+- id: b
+  text: Assign owners and dependencies for certificate renewal
+- id: c
+  text: The private key is necessarily compromised
+- id: d
+  text: The inventory is too secure to use
+answer:
+- b
+explanation:
+  correct: Without owners and dependencies, teams may miss renewal and deployment impacts.
+  wrong:
+    a: Expiration date does not show current validity.
+    d: The inventory can be protected while remaining usable.
+    c: Missing ownership does not prove key compromise.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Public Key Infrastructure
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: 'Recommendation for Key Management: Part 1 General'
+  checked: 2026-12-31
+  expect:
+  - public key
+  - cryptographic keying material
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

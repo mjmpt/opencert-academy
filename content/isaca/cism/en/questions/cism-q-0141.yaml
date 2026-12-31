@@ -1,0 +1,48 @@
+id: cism-q-0141
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics database can be restored, but the service also needs identity, DNS, warehouse interfaces, and carrier
+  connections.
+question: What should the recovery lead do?
+options:
+- id: a
+  text: Use dependencies to sequence recovery and verify the restored service
+- id: b
+  text: Declare recovery when the database process starts
+- id: c
+  text: Start every component at once to save time
+- id: d
+  text: Skip identity validation because the database is available
+answer:
+- a
+explanation:
+  correct: A business service depends on multiple components. The sequence and acceptance test should cover the full chain.
+  wrong:
+    b: A running database does not prove that the warehouse or carrier process can operate.
+    c: Parallel startup can create dependency and data consistency problems.
+    d: Identity is part of the service path and must be validated.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - disaster recovery plan (drp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

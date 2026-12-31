@@ -1,0 +1,20 @@
+id: cisa-q-0095
+exam: cisa
+lang: es
+scenario: Un proyecto cumplió su meta de costos, pero los usuarios crearon hojas de cálculo para completar un proceso que el sistema nuevo no admite.
+question: ¿Qué debe determinar la revisión?
+options:
+  - id: a
+    text: Si se puede prohibir a los usuarios hablar de soluciones provisionales.
+  - id: b
+    text: Si se debe eliminar la meta de costos.
+  - id: c
+    text: Si se puede excluir al equipo del proyecto de las lecciones aprendidas.
+  - id: d
+    text: Evaluar brechas operativas y cambios en beneficios o riesgos.
+explanation:
+  correct: Las soluciones provisionales pueden indicar brechas de requisitos, diseño, controles o adopción que afectan el valor y el riesgo realizados.
+  wrong:
+    a: Suprimir la conversación oculta evidencia.
+    b: Los datos de costos siguen siendo pertinentes aunque los resultados sean deficientes.
+    c: Las lecciones aprendidas deben incluir a los participantes adecuados del proyecto.

@@ -1,0 +1,20 @@
+id: pspo-q-0066
+exam: pspo-i
+lang: ja
+scenario: 休暇前の変更凍結前にリリース予定ですが、最も利用者の多い経路の受け入れ検査が未完了です。
+question: どのリリース判断が妥当ですか。
+options:
+- id: a
+  text: 日付が決まっているので凍結前に出す。
+- id: b
+  text: 固定日程前に品質と範囲を確認する。
+- id: c
+  text: 経路をDoneとし、休暇後に検査する。
+- id: d
+  text: 次のSprint Reviewまで判断を待つ。
+explanation:
+  correct: 日付は制約ですが品質と利用可能性も大切です。実現可能な範囲とリスクを検査します。
+  wrong:
+    a: 固定日でも未完了の経路が安全になるわけではありません。
+    c: 未検査作業をDefinition of Done達成と報告してはいけません。
+    d: Reviewをリリースの関門にする必要はありません。

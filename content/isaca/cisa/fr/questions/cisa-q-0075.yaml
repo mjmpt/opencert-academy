@@ -1,0 +1,20 @@
+id: cisa-q-0075
+exam: cisa
+lang: fr
+scenario: Un fournisseur livre un module essentiel, mais personne n’est chargé de tester l’intégration ni d’accepter le résultat.
+question: Que doit établir le propriétaire du projet ?
+options:
+  - id: a
+    text: L’approbation de facture comme seul contrôle final
+  - id: b
+    text: Une annonce publique avant les tests
+  - id: c
+    text: L’acceptabilité du module parce qu’il compile
+  - id: d
+    text: Les responsables des tests d’intégration et de l’acceptation
+explanation:
+  correct: La responsabilité et les critères d’acceptation doivent couvrir les résultats intégrés, y compris les livrables fournisseurs.
+  wrong:
+    a: Le paiement ne prouve pas l’acceptation fonctionnelle ni celle des contrôles.
+    c: La compilation ne prouve pas que les exigences et interfaces fonctionnent.
+    b: La communication ne valide pas le livrable.

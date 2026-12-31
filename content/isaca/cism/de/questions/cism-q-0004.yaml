@@ -1,0 +1,22 @@
+id: cism-q-0004
+exam: cism
+lang: de
+scenario: Eine Regionalbank richtet einen digitalen Dienst für ältere Kunden ein. Der Authentisierungsentwurf setzt voraus,
+  dass alle eine Smartphone-Abfrage abschließen können. Der Geschäftszweck umfasst jedoch unterstützten Zugang.
+question: Wer sollte die Serviceanforderung vor Abschluss der Kontrolle bestätigen?
+options:
+- id: a
+  text: Die Kontrollingenieurin, da Umsetzung den Geschäftsbedarf für Zugriff bestimmt
+- id: b
+  text: Der Produkthersteller, da ihm die Authentisierungsplattform gehört
+- id: c
+  text: Der Sicherheitsauditor, da er später die Kontrolle prüft
+- id: d
+  text: Geschäftseigentümer mit Beiträgen von Security und Barrierefreiheit
+explanation:
+  correct: Der Geschäftseigentümer kennt den Servicezweck und kann unterstützten Zugriff bestätigen. Security und Barrierefreiheit
+    liefern relevante Beratung.
+  wrong:
+    a: Eine Ingenieurin kann Umsetzungsoptionen bewerten, verantwortet aber nicht die Serviceanforderung.
+    b: Der Anbieter kann Plattformmöglichkeiten erklären, aber nicht das Kundendienstziel der Bank festlegen.
+    c: Ein Auditor kann später Belege bewerten, ist jedoch nicht der Eigentümer für den Geschäftsbedarf.

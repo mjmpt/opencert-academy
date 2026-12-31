@@ -1,0 +1,50 @@
+id: cisa-q-0063
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A managed service provider operates a database platform. The organization receives an annual assurance report with
+  a scope that excludes the customer-configured access layer.
+question: What should the auditor do?
+options:
+- id: a
+  text: Review assurance scope and customer-side configuration
+- id: b
+  text: Treat the report as covering all service controls
+- id: c
+  text: Ask the provider to approve the audit conclusion
+- id: d
+  text: Ignore the report and assume the provider has no controls
+answer:
+- a
+explanation:
+  correct: Assurance must be interpreted within its scope, and customer responsibilities need separate evidence.
+  wrong:
+    b: A report does not cover excluded controls.
+    d: The report may provide useful evidence for its covered areas.
+    c: The provider does not approve the auditor conclusion.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - IT Vendor Management
+  - Evaluate whether IT vendor selection and contract management processes meet business, legal, and regulatory requirements
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - risks associated with products and services
+  - risk assessments for products and services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

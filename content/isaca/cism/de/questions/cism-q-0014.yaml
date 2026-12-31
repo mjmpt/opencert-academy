@@ -1,0 +1,21 @@
+id: cism-q-0014
+exam: cism
+lang: de
+scenario: Ein Cloudanbieter führt Vorfalltriage für einen Kundenservice durch. Der Kunde bleibt für die Entscheidung zur Servicesperre
+  verantwortlich, aber der Vertrag nennt keinen internen Entscheidungseigentümer.
+question: Was ist die beste Governance-Korrektur?
+options:
+- id: a
+  text: Anbieter für alle Vorfälle und Geschäftsentscheidungen verantwortlich machen
+- id: b
+  text: Helpdesk anhand des Ticketalters über die Sperre entscheiden lassen
+- id: c
+  text: Alle Vorfälle ungeachtet der Servicewirkung direkt an den Vorstand leiten
+- id: d
+  text: Internen Eigentümer und Anbietergrenzen benennen
+explanation:
+  correct: Die Organisation braucht intern verantwortliche Person und klare Anbieteraufgaben sowie Kundenentscheidungen.
+  wrong:
+    a: Der Anbieter darf Vertragsarbeit durchführen, verantwortet aber nicht automatisch Geschäftsentscheidungen des Kunden.
+    b: Ticketalter belegt weder Servicewirkung noch delegierte Befugnis zum Betriebsstopp.
+    c: Der Vorstand ist nicht die Standardzuständigkeit für jedes Betriebsereignis.

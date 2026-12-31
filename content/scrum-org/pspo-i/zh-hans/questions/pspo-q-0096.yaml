@@ -1,0 +1,20 @@
+id: pspo-q-0096
+exam: pspo-i
+lang: zh-hans
+scenario: 紧急法规取代了原产品需求，团队已无法达成Sprint Goal。
+question: 如何回应才能保持自我管理？
+options:
+- id: a
+  text: Developers以多数投票取消Sprint。
+- id: b
+  text: Scrum Master延长Sprint以完成旧工作。
+- id: c
+  text: 利益相关者直接给Developers分配新目标。
+- id: d
+  text: Goal过时时Product Owner可以取消。
+explanation:
+  correct: Sprint Goal过时后，Product Owner有权取消Sprint。
+  wrong:
+    a: Developers调整计划，但没有取消Sprint的权限。
+    b: 不能通过延长Sprint来完成剩余范围。
+    c: 新的Sprint Goal应通过Scrum计划建立，不能在Sprint中被单方面强加。

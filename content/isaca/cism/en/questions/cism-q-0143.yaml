@@ -1,0 +1,48 @@
+id: cism-q-0143
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A recovery site shares the production network route. The outage may involve a compromise of that route, and the
+  team plans to reconnect the restored service immediately.
+question: What should the incident and recovery leads assess?
+options:
+- id: a
+  text: Verify trusted recovery path or alternate route
+- id: b
+  text: Whether the route has the same display name as production
+- id: c
+  text: Whether the recovery site can use the same credentials without review
+- id: d
+  text: Whether the team can remove the incident from the dashboard
+answer:
+- a
+explanation:
+  correct: If the shared route may be compromised, the team must validate trust and choose a safe connection path before restoration.
+  wrong:
+    b: A matching name does not establish that the route is safe.
+    c: Credentials may be affected by the incident and need validation.
+    d: Dashboard status does not address recovery security.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - disaster recovery plan (drp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

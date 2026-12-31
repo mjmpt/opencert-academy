@@ -1,0 +1,20 @@
+id: cisa-q-0016
+exam: cisa
+lang: es
+scenario: Se programa una auditoría de proyecto justo antes del lanzamiento. El sistema procesa reembolsos, pero el equipo del proyecto no ha conciliado su registro de riesgos con los cambios recientes de diseño.
+question: ¿Qué acción de planificación aborda mejor la preocupación?
+options:
+  - id: a
+    text: Validar los cambios y riesgos con los responsables correspondientes.
+  - id: b
+    text: Probar solo las funciones de bajo riesgo para evitar retrasar el lanzamiento.
+  - id: c
+    text: Usar el calendario del proyecto como única base del alcance de auditoría.
+  - id: d
+    text: Aceptar el registro como completo sin compararlo con el diseño.
+explanation:
+  correct: Los cambios actuales de diseño pueden modificar los riesgos y controles, por lo que el auditor debe validar la situación de riesgo con los responsables.
+  wrong:
+    c: La presión del calendario no define el alcance de auditoría.
+    d: El registro de riesgos debe corroborarse con el diseño actual del sistema.
+    b: El procesamiento de reembolsos de alto impacto no debe excluirse por conveniencia.

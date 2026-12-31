@@ -1,0 +1,20 @@
+id: cism-q-0030
+exam: cism
+lang: de
+scenario: Ein Rahmenabgleich markiert Kontrolle als abgedeckt, doch Beleg stammt aus anderer Region und Serviceperiode.
+question: Was sollte prüfende Person tun?
+options:
+- id: a
+  text: Abgleich akzeptieren, da Kontrollname übereinstimmt
+- id: b
+  text: Belegumfang und Zeitraum vor Nutzung prüfen
+- id: c
+  text: Belegverweis entfernen und Abdeckungsstatus unverändert lassen
+- id: d
+  text: Rahmenzuordnung durch Werkzeuginventar ersetzen
+explanation:
+  correct: Belege müssen für den konkreten Service und Zeitraum der Zuordnung relevant sein. Gleiche Bezeichnung reicht nicht.
+  wrong:
+    a: Kontrollnamen können gleich sein, obwohl Umfang und Betrieb abweichen.
+    c: Beleg zu entfernen und Status zu belassen macht Aussage unbelegt.
+    d: Werkzeugliste zeigt nicht, ob Kontrolle umgesetzt oder wirksam ist.

@@ -1,0 +1,22 @@
+id: cism-q-0033
+exam: cism
+lang: fr
+scenario: Un projet estime une réduction annuelle précise des pertes, mais ses hypothèses sur la fréquence des pannes et l’impact
+  client n’ont pas été validées.
+question: Comment le dossier métier doit-il présenter cette estimation?
+options:
+- id: a
+  text: Comme une économie confirmée parce que le calcul donne un total précis
+- id: b
+  text: Préciser les hypothèses et le plan de validation de l’estimation
+- id: c
+  text: Comme un rendement garanti si la direction approuve le projet
+- id: d
+  text: Omettre l’estimation et ne pas expliquer l’effet du projet sur le risque
+explanation:
+  correct: Une estimation doit révéler ses hypothèses et incertitudes. Le dossier peut proposer une validation plutôt que
+    prétendre à une précision non étayée.
+  wrong:
+    a: Une précision numérique ne rend pas factuelles des hypothèses non validées.
+    c: L’approbation ne garantit pas une réduction incertaine des pertes.
+    d: Le dossier doit expliquer l’effet sur le risque même si les données financières sont incertaines.

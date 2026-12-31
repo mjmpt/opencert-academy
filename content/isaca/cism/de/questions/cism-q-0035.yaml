@@ -1,0 +1,21 @@
+id: cism-q-0035
+exam: cism
+lang: de
+scenario: Ein Sicherheitsprojekt erhält dieses Quartal kein Budget. Risikoeigentümer sagt, Exposition bleibe vorerst innerhalb
+  der Bereitschaft, aber niemand legt Prüfbedingung fest.
+question: Was sollte mit der Finanzierungsentscheidung erfasst werden?
+options:
+- id: a
+  text: Eigentümer des Restrisikos, Schutz und Prüfauslöser dokumentieren
+- id: b
+  text: Notiz, Security prüfe das Thema, sobald Zeit ist
+- id: c
+  text: Erklärung, fehlende Finanzierung beseitige Projektrisiko
+- id: d
+  text: Dauerhaft schließen, da Budgetzyklus endete
+explanation:
+  correct: Risiko bleibt trotz Finanzierungsentscheidung. Befugter Eigentümer und Auslöser halten es sichtbar und gesteuert.
+  wrong:
+    b: Undefinierte spätere Prüfung hat keinen Eigentümer, Termin oder Auslöser.
+    c: Nicht finanzierte Behandlung beseitigt Exposition nicht.
+    d: Budgetabschluss löst Risiko nicht.

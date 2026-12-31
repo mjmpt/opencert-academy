@@ -1,0 +1,20 @@
+id: cism-q-0145
+exam: cism
+lang: de
+scenario: Notfallwiederherstellung erzeugte temporäre Adminzugänge und neue Route. Service ist wieder stabil.
+question: Was sollte Eigentümer vor Abschluss tun?
+options:
+- id: a
+  text: Temporären Zugriff entfernen und Konfiguration abgleichen
+- id: b
+  text: Zugangsdaten unbegrenzt für nächsten Ausfall behalten
+- id: c
+  text: Änderungsakte löschen, da Service stabil ist
+- id: d
+  text: Route ohne Eigentümer bestehen lassen
+explanation:
+  correct: Notfalländerungen sind zu prüfen und temporärer Zugriff zu entfernen oder formell zu genehmigen.
+  wrong:
+    b: Ungeprüfte temporäre Zugangsdaten schaffen dauerhafte Exposition.
+    c: Änderungsakte stützt Rechenschaft und spätere Prüfung.
+    d: Verwaiste Route kann außerhalb Kontrolle und Monitoring bleiben.

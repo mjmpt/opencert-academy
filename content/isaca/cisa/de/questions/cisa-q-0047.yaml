@@ -1,0 +1,21 @@
+id: cisa-q-0047
+exam: cisa
+lang: de
+scenario: Richtlinienverantwortlicher aktualisiert Sicherheitsverfahren, informiert aber betroffene Auftragnehmer
+  nicht und gleicht Schulungsmaterial nicht ab.
+question: Welche Kontrollschwäche ist am direktesten?
+options:
+- id: a
+  text: Auftragnehmer fallen immer aus Organisationspflicht heraus.
+- id: b
+  text: Richtlinie durch Lieferantenvertrag ersetzen.
+- id: c
+  text: Schulungsmaterial ist nach Aktualisierung bedeutungslos.
+- id: d
+  text: Belege für Einführung und Kommunikation fehlen.
+explanation:
+  correct: Änderung braucht gesteuerte Mitteilung und Umsetzung für Betroffene.
+  wrong:
+    a: Pflichten hängen von Beziehung und Vereinbarung ab.
+    c: Schulung und Hilfsmaterial müssen mit aktueller Anforderung übereinstimmen.
+    b: Vertrag kann ergänzen, ersetzt interne Verfahrenssteuerung aber nicht.

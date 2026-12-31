@@ -1,0 +1,20 @@
+id: cisa-q-0057
+exam: cisa
+lang: es
+scenario: Un departamento guarda exportaciones de clientes en un sitio de colaboración. Los archivos tienen etiquetas incoherentes y varios contratistas acceden mediante grupos heredados.
+question: ¿Qué debe hacer primero el propietario de los datos?
+options:
+  - id: a
+    text: Clasificar los datos y revisar el acceso previsto.
+  - id: b
+    text: Confiar en la etiqueta predeterminada del sistema.
+  - id: c
+    text: Pedir a los contratistas que certifiquen por sí mismos su necesidad.
+  - id: d
+    text: Mover todos los archivos a una carpeta pública para simplificar el uso compartido.
+explanation:
+  correct: La titularidad debe establecer la sensibilidad y el uso autorizado antes de ajustar el acceso.
+  wrong:
+    c: La autocertificación no sustituye la aprobación del propietario ni la revisión de acceso.
+    d: Compartir públicamente aumenta la exposición.
+    b: Las etiquetas predeterminadas quizá no reflejen los datos ni el propósito empresarial.

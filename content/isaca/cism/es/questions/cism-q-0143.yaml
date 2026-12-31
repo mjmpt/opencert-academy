@@ -1,0 +1,22 @@
+id: cism-q-0143
+exam: cism
+lang: es
+scenario: El sitio alterno comparte ruta de red con producción. La caída puede implicar compromiso de
+  esa ruta y el equipo planea reconectar enseguida.
+question: ¿Qué deben evaluar los líderes de incidente y recuperación?
+options:
+- id: a
+  text: Verificar que la ruta de recuperación sea confiable o usar una ruta alternativa
+- id: b
+  text: Comprobar si la ruta tiene el mismo nombre visible que producción
+- id: c
+  text: Comprobar si el sitio de recuperación puede usar las mismas credenciales sin revisión
+- id: d
+  text: Comprobar si el equipo puede quitar el incidente del tablero
+explanation:
+  correct: Si la ruta compartida puede estar comprometida, el equipo debe validar la confianza y elegir
+    una conexión segura antes de restaurar.
+  wrong:
+    b: Que el nombre coincida no demuestra que la ruta sea segura.
+    c: El incidente pudo afectar las credenciales, por lo que deben validarse.
+    d: El estado del tablero no resuelve la seguridad de la recuperación.

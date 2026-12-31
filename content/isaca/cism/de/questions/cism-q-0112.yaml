@@ -1,0 +1,21 @@
+id: cism-q-0112
+exam: cism
+lang: de
+scenario: Führungskräfte absolvieren denselben Sicherheitskurs wie alle, aber Vorfallplan verlangt Risikoannahme und externe
+  Kommunikation freizugeben.
+question: Welche Schulungsverbesserung passt zur Rolle?
+options:
+- id: a
+  text: Rollenbezogene Freigabe- und Eskalationsfälle üben
+- id: b
+  text: Führung monatlich allgemeinen Kurs wiederholen lassen
+- id: c
+  text: Security alle Führungsentscheidungen bei Vorfällen treffen lassen
+- id: d
+  text: Vorfallplan durch Teilnahmebescheinigung ersetzen
+explanation:
+  correct: Schulung bereitet jede Rolle auf deren Entscheidungen und Verantwortung vor.
+  wrong:
+    b: Allgemeines Wiederholen übt besondere Befugnisse und Eskalation nicht.
+    c: Security berät, ersetzt aber keine delegierte Führungsbefugnis.
+    d: Schulungsbeleg ersetzt Reaktionsrollen und Abläufe nicht.

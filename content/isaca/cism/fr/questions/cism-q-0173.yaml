@@ -1,0 +1,21 @@
+id: cism-q-0173
+exam: cism
+lang: fr
+scenario: Le fichier exécutable de l’attaquant a été supprimé, mais le compte d’accès à distance exposé reste activé et l’image
+  de reprise n’a pas été validée.
+question: Quelle est la condition préalable à la reprise ?
+options:
+- id: a
+  text: Restaurer immédiatement le service touché
+- id: b
+  text: Clore l’incident puisque le fichier exécutable a disparu
+- id: c
+  text: Corriger la faiblesse d’accès et valider l’image de reprise avant de l’utiliser
+- id: d
+  text: Supprimer tous les journaux après l’analyse antivirus
+explanation:
+  correct: La reprise doit suivre la correction de la cause et la validation de la fiabilité de l’environnement restauré.
+  wrong:
+    a: Restaurer avant de corriger la faiblesse d’accès laisse la même voie ouverte à l’attaquant.
+    b: La suppression d’un fichier exécutable ne prouve pas l’absence de persistance ni de voie de réinfection.
+    d: La suppression des journaux élimine les données nécessaires pour vérifier l’éradication et enquêter sur l’impact.

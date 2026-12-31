@@ -1,0 +1,21 @@
+id: cism-q-0092
+exam: cism
+lang: de
+scenario: Firma ergänzt stärkere Anmeldeprüfung, Kontowiederherstellung lässt Anrufer aber registriertes Telefon nur mit Name
+  und Geburtsdatum ändern.
+question: Welche Designlücke muss bearbeitet werden?
+options:
+- id: a
+  text: Neue Anmeldung nur anhand erfolgreicher Anmeldungen messen
+- id: b
+  text: Wiederherstellungskontrolle prüfen und validieren
+- id: c
+  text: Überwachung entfernen, da Anmeldung stärker ist
+- id: d
+  text: Kontorichtlinie durch längeres Dokument ersetzen
+explanation:
+  correct: Kontrollen sind im Gesamtprozess zu bewerten. Schwacher Wiederherstellungspfad kann stärkere Authentisierung umgehen.
+  wrong:
+    a: Erfolgreiche Anmeldungen zeigen nicht, ob Wiederherstellung missbraucht wird.
+    c: Stärkere Anmeldung beseitigt Überwachungsbedarf nicht.
+    d: Dokumentlänge behebt konkrete Schwäche nicht.

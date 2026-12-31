@@ -1,0 +1,49 @@
+id: pspo-q-0035
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer says a product is “too slow,” while telemetry shows normal response time but high task abandonment.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Dismiss the complaint because telemetry is normal.
+- id: b
+  text: Ask the customer to define a faster response target.
+- id: c
+  text: Observe the task and where users abandon it.
+- id: d
+  text: Order a server upgrade immediately.
+answer:
+- c
+explanation:
+  correct: Telemetry and customer statements measure different things. Observing the task can reveal friction that response-time
+    metrics miss.
+  wrong:
+    a: A normal technical metric does not refute the user’s experience.
+    b: A numerical target may not address the task problem.
+    d: A server upgrade is a solution hypothesis without evidence of a performance cause.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

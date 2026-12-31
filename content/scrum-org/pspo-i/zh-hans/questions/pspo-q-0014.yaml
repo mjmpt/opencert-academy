@@ -1,0 +1,20 @@
+id: pspo-q-0014
+exam: pspo-i
+lang: zh-hans
+scenario: 供应商延迟开放数据，团队计划因此改变。
+question: 哪种行为最能体现自我管理？
+options:
+- id: a
+  text: Product Owner给每位Developer分配新工作。
+- id: b
+  text: Developers围绕Goal调整Sprint Backlog。
+- id: c
+  text: 等管理层编写替代计划。
+- id: d
+  text: 依赖变化时由Product Owner取消Sprint。
+explanation:
+  correct: Developers拥有并调整Sprint Backlog计划。Product Owner可澄清产品影响，并在需要时讨论范围。
+  wrong:
+    a: Product Owner不分配个人实现任务。
+    c: Scrum Team自我管理，管理层无需规定团队计划。
+    d: 依赖变化不会自动使Sprint Goal失效。

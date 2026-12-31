@@ -134,7 +134,9 @@
       [
         "isc2-ccsp",
         "isc2-cissp",
-        "isc2-cgrc"
+        "isc2-cgrc",
+        "cisa",
+        "cism"
       ],
       [
         "sc-100",
@@ -345,6 +347,7 @@
     "project-manager": [
       [
         "psm-i",
+        "pspo-i",
         "itil5f"
       ],
       [
@@ -464,6 +467,15 @@
       "network",
       "containers",
       "security"
+    ],
+    "cisa": [
+      "governance",
+      "security"
+    ],
+    "cism": [
+      "security",
+      "governance",
+      "leadership"
     ],
     "cka": [
       "containers",
@@ -792,6 +804,10 @@
     "psm-i": [
       "service",
       "leadership"
+    ],
+    "pspo-i": [
+      "leadership",
+      "delivery"
     ],
     "python-pcet": [
       "software",

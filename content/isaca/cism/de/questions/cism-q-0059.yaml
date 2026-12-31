@@ -1,0 +1,21 @@
+id: cism-q-0059
+exam: cism
+lang: de
+scenario: Lieferant betreibt Kontrolle und meldet Fehler. Interner Serviceeigentümer glaubt, Anbieter besitze Risiko, da Vertrag
+  Sicherheitsklauseln enthält.
+question: Was sollte Serviceeigentümer verstehen?
+options:
+- id: a
+  text: Interne Risikohoheit trotz Vertragsdelegation behalten
+- id: b
+  text: Anbieter nimmt beim Kontrollbetrieb automatisch alle Folgen an
+- id: c
+  text: Kontrollfehler ist erst bei Verlängerung relevant
+- id: d
+  text: Prüfer wird Risikoeigentümer, wenn er Anbieter testet
+explanation:
+  correct: Anbieter kann Vertragspflichten haben, doch Organisation braucht interne Rechenschaft für Servicerisiko und Entscheidungen.
+  wrong:
+    b: Kontrollbetrieb überträgt nicht alle rechtlichen, betrieblichen und geschäftlichen Folgen.
+    c: Aktueller Fehler ist sofort zu prüfen, nicht erst bei Verlängerung.
+    d: Prüfung bietet Zusicherung, überträgt Risiko aber nicht an Auditor.

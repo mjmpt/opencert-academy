@@ -1,0 +1,48 @@
+id: cism-q-0134
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An agency’s BIA says a reporting application can be unavailable for several days. A new regulation requires reports
+  on a shorter schedule.
+question: What should the continuity owner do?
+options:
+- id: a
+  text: Review impact assumptions with business and legal owners
+- id: b
+  text: Keep the old target because it was approved last year
+- id: c
+  text: Set the fastest possible target without assessing feasibility
+- id: d
+  text: Wait for an actual missed report before revisiting the analysis
+answer:
+- a
+explanation:
+  correct: A changed obligation can invalidate the prior impact and recovery assumptions, so the analysis should be reviewed.
+  wrong:
+    b: Prior approval does not make an outdated assumption current.
+    c: A target should be based on business need and achievable capability.
+    d: Waiting for a breach is not a suitable response to a known change.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

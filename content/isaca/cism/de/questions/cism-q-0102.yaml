@@ -1,0 +1,20 @@
+id: cism-q-0102
+exam: cism
+lang: de
+scenario: Kundenzugriff braucht Managerfreigabe, Ablauf sendet Freigabe aber nach Kontobereitstellung.
+question: Was ist direkteste Kontrollkorrektur?
+options:
+- id: a
+  text: Freigabe vor Zugangserteilung verlangen und Entscheidung protokollieren
+- id: b
+  text: Monatlichen Zugriffsbericht danach ergänzen
+- id: c
+  text: Reihenfolge behalten und Manager Posteingang beobachten lassen
+- id: d
+  text: Freigabepflicht aus Richtlinie entfernen
+explanation:
+  correct: Kontrolle bindet Freigabe vor Zugriff ein, den sie steuern soll.
+  wrong:
+    b: Späterer Bericht entdeckt womöglich Problem, verhindert aber unbefugte Bereitstellung nicht.
+    c: Posteingangsprüfung garantiert keine rechtzeitige Freigabe vor Zugang.
+    d: Kontrolle zu entfernen umgeht Ablaufproblem und schafft Governance-Lücke.

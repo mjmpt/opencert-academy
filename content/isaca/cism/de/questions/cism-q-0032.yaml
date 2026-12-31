@@ -1,0 +1,22 @@
+id: cism-q-0032
+exam: cism
+lang: de
+scenario: Ein Wiederherstellungsprojekt hängt von Netzwerkengineering, Anwendungsteam und Anbieter ab. Diese Teams arbeiten
+  bereits an regulatorischer Frist.
+question: Was sollte Sponsor vor Terminbestätigung tun?
+options:
+- id: a
+  text: Annehmen, dass dieselben Teams beide Prioritäten planmäßig liefern
+- id: b
+  text: Anbieterabhängigkeit aus Plan entfernen, um Termin zu vereinfachen
+- id: c
+  text: Kapazitätskonflikte für Führung sichtbar machen
+- id: d
+  text: Kontrollen ohne Dokumentation verbleibenden Risikos reduzieren
+explanation:
+  correct: Sponsor braucht realistischen Ressourcenplan und Managemententscheidung zu konkurrierenden Prioritäten, bevor Termin
+    zugesagt wird.
+  wrong:
+    a: Annahme ausreichender Kapazität kann unrealistischen Plan und Verzögerung beider Ziele erzeugen.
+    b: Eine reale Abhängigkeit aus Plan zu entfernen, beseitigt sie nicht.
+    d: Kontrollabbau ohne genehmigte Risikoentscheidung schafft ungesteuerte Lücke.

@@ -1,0 +1,22 @@
+id: cism-q-0031
+exam: cism
+lang: de
+scenario: Ein Versorger beantragt zweite Wiederherstellungsumgebung nach einem Ausfall. Finance fragt nach geschütztem Geschäftsservice
+  und weiterlaufenden Betriebskosten.
+question: Welchen Business-Case-Bestandteil sollte man ergänzen?
+options:
+- id: a
+  text: Kosten, Risikominderung, Abhängigkeiten und Serviceergebnisse vergleichen
+- id: b
+  text: Technische Funktionen der Umgebung auflisten
+- id: c
+  text: Prognose mit Annahme, die Umgebung verhindere jeden Ausfall
+- id: d
+  text: Größtes verfügbares Budget anfordern, um künftige Änderungen zu vermeiden
+explanation:
+  correct: Business Case verbindet Investition mit Serviceergebnissen, vergleicht machbare Optionen und beschreibt Kosten
+    sowie Restrisiko.
+  wrong:
+    b: Funktionen erklären weder Geschäftswert und Betriebskosten noch Risikominderung.
+    c: Wiederherstellungsumgebung kann nicht jede Ausfallursache verhindern.
+    d: Eine unbegründete große Budgetforderung ist nicht entscheidungsreif.

@@ -1,0 +1,49 @@
+id: cism-q-0144
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A recovery exercise met the time target for the database, but the warehouse interface remained unavailable and staff
+  used temporary dispatch records.
+question: What should the recovery report state?
+options:
+- id: a
+  text: Keep service recovery and reconciliation open
+- id: b
+  text: The business service fully recovered because the database was online
+- id: c
+  text: The temporary records can be discarded because the test ended
+- id: d
+  text: The recovery target should be reset to the database startup time
+answer:
+- a
+explanation:
+  correct: The report should distinguish component recovery from business service recovery and identify remaining reconciliation
+    work.
+  wrong:
+    b: The warehouse interface was unavailable, so the full service did not recover.
+    c: Temporary records may be needed to reconcile actual dispatch activity.
+    d: Changing the target would hide the service dependency rather than address it.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - disaster recovery plan (drp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

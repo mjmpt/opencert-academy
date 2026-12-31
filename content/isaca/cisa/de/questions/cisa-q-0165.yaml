@@ -1,0 +1,20 @@
+id: cisa-q-0165
+exam: cisa
+lang: de
+scenario: Entwicklungsarbeitslast kann Rolle mit Zugriff auf Produktionskundendaten annehmen.
+question: Was ist direkte Kontrollsorge?
+options:
+- id: a
+  text: Entwicklungsdienst hat zu wenige Nutzende.
+- id: b
+  text: Cloudkonto wird monatlich abgerechnet.
+- id: c
+  text: Rolle hat beschreibenden Namen.
+- id: d
+  text: Entwicklungsidentitäten können Produktionsdaten erreichen.
+explanation:
+  correct: Effektive Rollen verhindern unnötigen Entwicklungszugriff auf Produktionsdaten.
+  wrong:
+    c: Benennung begrenzt Rechte nicht.
+    a: Nutzerzahl belegt Angemessenheit nicht.
+    b: Abrechnungstakt ist keine Zugriffskontrolle.

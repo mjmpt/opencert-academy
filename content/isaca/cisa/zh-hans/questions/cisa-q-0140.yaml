@@ -1,0 +1,20 @@
+id: cisa-q-0140
+exam: cisa
+lang: zh-hans
+scenario: 网络中断期间，员工用纸质订单处理业务，但没有记录唯一交易标识符。
+question: 恢复时会产生什么风险？
+options:
+  - id: a
+    text: 如果中断时间短就没有风险。
+  - id: b
+    text: 客户影响一定会减少。
+  - id: c
+    text: 对账期间出现重复或遗漏交易。
+  - id: d
+    text: 只会增加纸张成本。
+explanation:
+  correct: 备用记录方式应能支持重新录入时核实完整性和唯一性。
+  wrong:
+    a: 短暂中断也可能造成重复或遗漏。
+    d: 成本不是主要对账风险。
+    b: 手动处理可以降低部分影响，但无法保证结果。

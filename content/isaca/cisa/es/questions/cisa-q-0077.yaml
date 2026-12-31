@@ -1,0 +1,20 @@
+id: cisa-q-0077
+exam: cisa
+lang: es
+scenario: Un ejecutivo solicita reemplazar un sistema porque la plataforma actual no es popular. No se prepararon datos del servicio, análisis de riesgos ni opciones alternativas.
+question: ¿Qué deben solicitar quienes toman la decisión?
+options:
+  - id: a
+    text: Solo una demostración del proveedor.
+  - id: b
+    text: Comparar la necesidad, las opciones, los riesgos, los beneficios y la viabilidad.
+  - id: c
+    text: Una arquitectura técnica sin costos ni responsables.
+  - id: d
+    text: Aprobación inmediata para evitar quejas de usuarios.
+explanation:
+  correct: Una decisión de inversión defendible compara alternativas y evalúa valor, riesgo y viabilidad.
+  wrong:
+    c: La arquitectura por sí sola omite el costo, los resultados y la rendición de cuentas.
+    d: Las quejas son evidencia útil, pero no completan el caso.
+    a: Una demostración muestra funciones, no la viabilidad para la organización.

@@ -1,0 +1,20 @@
+id: cisa-q-0161
+exam: cisa
+lang: es
+scenario: Un sistema cifra datos con una clave pública, pero la organización no puede establecer quién controla la clave privada correspondiente ni cómo se reemplaza.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la clave pública aparece en un informe.
+  - id: b
+    text: Gobernar la custodia y recuperación de claves y los certificados.
+  - id: c
+    text: Si los usuarios pueden abrir la página principal del sistema.
+  - id: d
+    text: Si hay suficiente capacidad de almacenamiento.
+explanation:
+  correct: El cifrado y PKI dependen de la custodia y el ciclo de vida gobernados de las claves, incluida la privada.
+  wrong:
+    d: La capacidad no es el problema central.
+    a: Mostrar la clave pública no protege el control de la privada.
+    c: El acceso a la página principal no establece la gobernanza criptográfica.

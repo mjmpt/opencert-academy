@@ -1,0 +1,21 @@
+id: cisa-q-0036
+exam: cisa
+lang: de
+scenario: Ein Team findet ein möglicherweise personenbezogenes Problem mit Drittanbieter.
+question: Wie kommuniziert man am besten?
+options:
+- id: a
+  text: Alle Rohdaten an gesamte Projektliste senden.
+- id: b
+  text: Über genehmigte Kanäle an berechtigte Stellen eskalieren.
+- id: c
+  text: Anbieter entscheiden lassen, ob Organisation eskaliert.
+- id: d
+  text: Bis Jahresbericht warten, weil es sensibel ist.
+explanation:
+  correct: Sensible, möglicherweise wesentliche Themen sind zeitnah und vertraulich an berechtigte Stellen
+    zu geben.
+  wrong:
+    a: Breite Verteilung kann sensible Daten offenlegen.
+    d: Verzögerung kann zeitnahe Risikoreaktion verhindern.
+    c: Organisation bleibt für Eskalationsentscheidung verantwortlich.

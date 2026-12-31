@@ -1,0 +1,21 @@
+id: cism-q-0029
+exam: cism
+lang: de
+scenario: Eine Aufsicht aktualisiert Anforderung, doch Rahmenabgleich hat keinen Eigentümer und verweist noch auf frühere
+  Kontrollausgabe.
+question: Was muss geschehen, bevor Management aktuelle Abdeckung meldet?
+options:
+- id: a
+  text: Alle Zuordnungen der alten Ausgabe als wirksam zählen
+- id: b
+  text: Jedes Team anderen Rahmen für neue Pflicht wählen lassen
+- id: c
+  text: Abdeckung ohne Datum melden, um Verwirrung zu vermeiden
+- id: d
+  text: Änderung bewerten, Zuordnungen aktualisieren und Kontrollen validieren
+explanation:
+  correct: Geänderte Pflicht braucht verantwortete Prüfung und aktualisierten, beleggestützten Abgleich vor Meldung.
+  wrong:
+    a: Frühere Zuordnung kann aktualisierte Pflicht oder aktuelle Umsetzung verfehlen.
+    b: Unkoordinierte Rahmenwahl zersplittert Governance und löst Pflicht nicht.
+    c: Datumsverzicht verbirgt möglicherweise veraltete Belege.

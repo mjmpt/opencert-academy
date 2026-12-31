@@ -1,0 +1,22 @@
+id: cism-q-0029
+exam: cism
+lang: fr
+scenario: Un organisme de réglementation modifie une exigence, mais la correspondance des référentiels de l’entreprise n’a
+  aucun responsable et renvoie à une ancienne édition de contrôle.
+question: Que faut-il faire avant que la direction ne rapporte la couverture actuelle?
+options:
+- id: a
+  text: Compter tous les contrôles de l’édition précédente comme toujours efficaces
+- id: b
+  text: Demander à chaque équipe de choisir un référentiel différent pour la nouvelle exigence
+- id: c
+  text: Rapporter l’ancienne couverture sans date pour éviter toute confusion
+- id: d
+  text: Évaluer le changement, mettre à jour la correspondance et valider les contrôles
+explanation:
+  correct: L’exigence modifiée demande une revue responsable et une correspondance actualisée fondée sur des preuves avant
+    toute déclaration de couverture actuelle.
+  wrong:
+    a: Les anciennes correspondances peuvent ne pas traiter l’exigence actualisée ni l’implémentation actuelle.
+    b: Un choix non coordonné fragmente la gouvernance et ne règle pas l’obligation.
+    c: Omettre la date masque le risque d’obsolescence des preuves.

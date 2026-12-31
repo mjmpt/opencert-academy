@@ -1,0 +1,22 @@
+id: cism-q-0104
+exam: cism
+lang: es
+scenario: Una integración reintenta un evento de baja de acceso. Repetirlo a veces crea tickets duplicados
+  y deja la cuenta activa.
+question: ¿Qué debe ofrecer el diseño?
+options:
+- id: a
+  text: Gestionar los reintentos duplicados y conciliar el estado del acceso
+- id: b
+  text: Aumentar el número de reintentos sin supervisar los resultados
+- id: c
+  text: Ignorar todos los eventos repetidos
+- id: d
+  text: Usar una hoja de cálculo manual en lugar de los registros de origen y destino
+explanation:
+  correct: La integración debe gestionar reintentos de forma segura y verificar que se alcanzó el estado
+    de acceso previsto.
+  wrong:
+    b: Más reintentos pueden repetir el mismo fallo y no demuestran que se haya retirado el acceso.
+    c: Algunos eventos repetidos pueden ser reintentos legítimos que aún deben procesarse.
+    d: Una hoja de cálculo no ofrece por sí sola un control fiable entre el origen y el destino.

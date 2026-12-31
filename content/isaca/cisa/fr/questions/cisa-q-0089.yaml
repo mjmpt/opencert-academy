@@ -1,0 +1,20 @@
+id: cisa-q-0089
+exam: cisa
+lang: fr
+scenario: Un pipeline déploie du code depuis une branche modifiable par tous les développeurs et ne conserve pas les preuves d’approbation.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Contrôler l’accès au code source et tracer les artefacts déployés
+  - id: b
+    text: La concision des notes de version
+  - id: c
+    text: La rapidité du pipeline
+  - id: d
+    text: Le caractère descriptif du nom de branche
+explanation:
+  correct: L’intégrité dépend du contrôle de la source, des approbations et du lien entre livrables et changements autorisés.
+  wrong:
+    c: La vitesse n’établit pas l’intégrité.
+    b: Les notes ne prouvent pas la gouvernance du code ou du déploiement.
+    d: Le nommage ne contrôle pas les changements non autorisés.

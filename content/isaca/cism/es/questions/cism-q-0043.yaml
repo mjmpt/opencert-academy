@@ -1,0 +1,21 @@
+id: cism-q-0043
+exam: cism
+lang: es
+scenario: Una revisión halló que una unidad no obtiene la aprobación requerida para acceso privilegiado. Otras unidades presentan
+  evidencia en sus muestras.
+question: ¿Cómo describir la observación?
+options:
+- id: a
+  text: Como fallo confirmado de todos los controles empresariales
+- id: b
+  text: Limitar la deficiencia a la unidad afectada
+- id: c
+  text: Como control aprobado porque la mayoría presentó evidencia
+- id: d
+  text: Como incumplimiento del revisor que la detectó
+explanation:
+  correct: El hallazgo debe describir el alcance confirmado sin generalizar a otras unidades.
+  wrong:
+    a: La evidencia disponible no demuestra un fallo empresarial generalizado.
+    c: La evidencia de otras unidades no corrige la brecha observada.
+    d: No hay evidencia de que el revisor haya incumplido una regla.

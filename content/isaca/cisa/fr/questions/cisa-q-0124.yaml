@@ -1,0 +1,20 @@
+id: cisa-q-0124
+exam: cisa
+lang: fr
+scenario: Un support fournisseur respecte sa cible de réponse de 20 minutes, mais des transactions critiques restent bloquées des heures.
+question: Que doit évaluer la gouvernance des niveaux de service ?
+options:
+  - id: a
+    text: L’envoi mensuel d’une facture
+  - id: b
+    text: La suppression de la cible de réponse
+  - id: c
+    text: Mesurer les résultats métier et le délai de résolution
+  - id: d
+    text: L’usage d’une cible unique pour toutes les catégories
+explanation:
+  correct: L’accusé de réception ne représente pas nécessairement le rétablissement ou les résultats clients.
+  wrong:
+    d: Des niveaux d’impact différents peuvent nécessiter des cibles distinctes.
+    b: La mesure de réponse peut rester utile avec des mesures de résultat.
+    a: La facturation ne montre pas la performance du service.

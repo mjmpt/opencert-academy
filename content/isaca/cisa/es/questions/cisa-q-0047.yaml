@@ -1,0 +1,20 @@
+id: cisa-q-0047
+exam: cisa
+lang: es
+scenario: El responsable de una política actualiza un procedimiento de seguridad, pero no avisa a los contratistas afectados ni confirma que los materiales de capacitación coincidan.
+question: ¿Qué debilidad de control es más directa?
+options:
+  - id: a
+    text: Los contratistas están fuera de toda responsabilidad de políticas organizacionales.
+  - id: b
+    text: Se debe sustituir la política por un contrato del proveedor.
+  - id: c
+    text: Los materiales de capacitación son irrelevantes después de actualizar una política.
+  - id: d
+    text: Los equipos no tienen evidencia de implementación y comunicación.
+explanation:
+  correct: El cambio de una política requiere comunicación controlada e implementación para las partes afectadas.
+  wrong:
+    a: Las obligaciones de contratistas dependen de la relación y los acuerdos con la organización.
+    c: La capacitación y las guías de trabajo deben corresponder a los requisitos actuales.
+    b: Un contrato puede complementar el procedimiento, pero no reemplaza su gobernanza interna.

@@ -1,0 +1,48 @@
+id: pspo-q-0089
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The Product Owner delegates backlog item writing to an analyst.
+question: Who remains accountable for backlog management?
+options:
+- id: a
+  text: Product Owner remains accountable for the backlog.
+- id: b
+  text: The analyst becomes accountable for ordering.
+- id: c
+  text: The Scrum Master becomes accountable for the backlog.
+- id: d
+  text: Developers become accountable for Product Goal communication.
+answer:
+- a
+explanation:
+  correct: The Product Owner may delegate work but remains accountable for effective Product Backlog management.
+  wrong:
+    b: Delegating work does not transfer accountability.
+    c: The Scrum Master does not own the Product Backlog.
+    d: Developers contribute to product work but the Product Owner communicates the Product Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Sprint Backlog is a plan by and for the Developers
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

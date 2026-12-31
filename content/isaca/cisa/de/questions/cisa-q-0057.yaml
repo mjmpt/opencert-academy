@@ -1,0 +1,21 @@
+id: cisa-q-0057
+exam: cisa
+lang: de
+scenario: Abteilung speichert Kundenexporte auf Kollaborationsseite. Kennzeichnungen sind uneinheitlich,
+  mehrere Auftragnehmer erhalten Zugriff über geerbte Gruppen.
+question: Was sollte Dateneigentümer zuerst tun?
+options:
+- id: a
+  text: Daten klassifizieren und vorgesehenen Zugriff prüfen.
+- id: b
+  text: Auf Standardkennzeichnung vertrauen.
+- id: c
+  text: Auftragnehmer Bedarf selbst bestätigen lassen.
+- id: d
+  text: Alle Dateien öffentlich ablegen.
+explanation:
+  correct: Eigentum klärt Sensibilität und zulässige Nutzung vor Zugriffsanpassung.
+  wrong:
+    c: Selbstauskunft ersetzt Eigentümergenehmigung nicht.
+    d: Öffentliche Freigabe steigert Exposition.
+    b: Standardkennzeichnung passt möglicherweise nicht zu Daten oder Zweck.

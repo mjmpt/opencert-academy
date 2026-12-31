@@ -1,0 +1,21 @@
+id: cism-q-0132
+exam: cism
+lang: de
+scenario: Callcenter hat manuellen Einschreibungsersatz. Analyse nimmt an, dieser bewältige alle Anrufenden, doch wurde er
+  nicht getestet.
+question: Welcher Beleg validiert Annahme?
+options:
+- id: a
+  text: Realistische Personalstärke, Akten und Servicevolumen üben
+- id: b
+  text: Unterschriebene Erklärung, dass Planverantwortung Ersatz für ausreichend hält
+- id: c
+  text: Zahl verfügbarer Bürostühle am Ersatzstandort
+- id: d
+  text: Allgemeine Wiederherstellungsbroschüre des Anbieters
+explanation:
+  correct: Übung prüft, ob Personal und Prozess behauptetes Volumen realistisch bewältigen.
+  wrong:
+    b: Eigentümereinschätzung zählt, braucht aber Belege bei wichtiger Kapazitätsannahme.
+    c: Räume sind Abhängigkeit, Plätze beweisen keinen Durchsatz.
+    d: Broschüre zeigt nicht Behördenkapazität im manuellen Ablauf.

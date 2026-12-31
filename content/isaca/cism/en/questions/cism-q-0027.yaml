@@ -1,0 +1,49 @@
+id: cism-q-0027
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A supplier presents a framework certificate for its hosting company. The customer’s contract requires assurance
+  for the hosted claims application, which the certificate excludes.
+question: What is the most defensible conclusion?
+options:
+- id: a
+  text: The framework certificate satisfies the contract because the supplier is certified
+- id: b
+  text: The customer should delete the contract clause because frameworks are voluntary
+- id: c
+  text: Verify assurance covers the application’s risk
+- id: d
+  text: The application has failed every security control because it is excluded
+answer:
+- c
+explanation:
+  correct: Evidence applies to its stated scope. The excluded application requires additional evidence or another response
+    under the contract.
+  wrong:
+    a: Certification does not extend to an explicitly excluded service.
+    b: A framework certificate does not amend the customer’s contractual commitment.
+    d: An assurance gap does not prove that every application control failed.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information governance frameworks and standards
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

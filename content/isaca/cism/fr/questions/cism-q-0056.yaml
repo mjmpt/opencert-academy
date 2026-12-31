@@ -1,0 +1,22 @@
+id: cism-q-0056
+exam: cism
+lang: fr
+scenario: Une équipe produit exploite les contrôles d’accès d’une base de données client. La sécurité conseille sur les règles,
+  mais aucun rôle n’est désigné pour accepter le risque résiduel.
+question: Que doit attribuer le responsable de gouvernance?
+options:
+- id: a
+  text: Nommer un propriétaire métier autorisé pour le risque
+- id: b
+  text: La boîte aux lettres des règles sécurité comme propriétaire permanent du risque
+- id: c
+  text: L’auditeur externe qui a testé la base pour la dernière fois
+- id: d
+  text: Le fournisseur de la base, quel que soit le périmètre contractuel
+explanation:
+  correct: L’organisation a besoin d’un rôle métier responsable qui peut décider de l’exposition résiduelle. Exploitation
+    et conseil sont distincts.
+  wrong:
+    b: Une boîte aux lettres ne peut pas prendre ni assumer une décision de risque métier.
+    c: Un évaluateur examine les preuves, mais n’accepte pas automatiquement le risque métier.
+    d: Un fournisseur peut exploiter un service sans posséder par défaut le risque du client.

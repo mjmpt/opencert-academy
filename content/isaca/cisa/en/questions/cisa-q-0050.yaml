@@ -1,0 +1,50 @@
+id: cisa-q-0050
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A critical integration is undocumented. Its original developer left, and the consuming system has begun returning
+  incomplete records.
+question: What should the auditor recommend management establish?
+options:
+- id: a
+  text: Maintain interface ownership and change controls
+- id: b
+  text: A new integration before tracing the existing one
+- id: c
+  text: A decision to rely on undocumented behavior
+- id: d
+  text: A procedure to restart the consumer after each error
+answer:
+- a
+explanation:
+  correct: Architecture governance should make interfaces, owners, data expectations, and change dependencies visible.
+  wrong:
+    c: Undocumented behavior cannot support reliable operation.
+    d: Restarting may mask symptoms and lose data.
+    b: Replacement without understanding the dependency may create further risk.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Enterprise Architecture and Considerations
+  - Conduct periodic review of information systems and enterprise architecture
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT Enterprise Governance of Information and Technology
+  checked: 2026-12-31
+  expect:
+  - align governance objectives with business priorities
+  - unique goals, risks and needs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

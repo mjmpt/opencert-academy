@@ -1,0 +1,20 @@
+id: cism-q-0134
+exam: cism
+lang: zh-hans
+scenario: 某机构的 BIA 称报告应用可以停机数日。新法规要求更短的报告时限。
+question: 连续性负责人应怎么做？
+options:
+- id: a
+  text: 与业务和法律负责人复核影响假设
+- id: b
+  text: 去年已批准旧目标，因此保持不变
+- id: c
+  text: 不评估可行性就设定最快目标
+- id: d
+  text: 等到实际漏报后再重新分析
+explanation:
+  correct: 义务变化可能使原有影响和恢复假设失效，因此应复核分析。
+  wrong:
+    b: 先前批准不能使过时假设继续有效。
+    c: 目标应依据业务需求和可实现能力设定。
+    d: 面对已知变化，等待违规并非合适响应。

@@ -1,0 +1,21 @@
+id: cism-q-0015
+exam: cism
+lang: es
+scenario: Una excepción de riesgo alto supera el límite de aprobación del dueño de producto. El flujo actual se la envía de
+  nuevo al mismo dueño y la ventana de cambio cierra mañana.
+question: ¿Qué debe ocurrir ahora?
+options:
+- id: a
+  text: Escalar evidencia y opciones a una autoridad autorizada
+- id: b
+  text: Permitir que el dueño apruebe porque se acerca el plazo
+- id: c
+  text: Pedir al ingeniero que acepte el riesgo restante
+- id: d
+  text: Cerrar la solicitud para que deje de aplicar el límite
+explanation:
+  correct: El límite de delegación exige escalar a la siguiente autoridad con contexto y opciones, aunque el plazo sea corto.
+  wrong:
+    b: La urgencia no amplía la autoridad delegada.
+    c: Implementar el cambio no concede al ingeniero autoridad para aceptar riesgo empresarial.
+    d: Cerrar el registro no resuelve el riesgo ni la aprobación requerida.

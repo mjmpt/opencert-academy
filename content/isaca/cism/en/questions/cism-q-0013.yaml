@@ -1,0 +1,49 @@
+id: cism-q-0013
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A contractor’s account remained active after a departure notice. HR sent the event, but the application team says
+  identity operations owned the final removal.
+question: What should the organization review first?
+options:
+- id: a
+  text: Whether HR should stop sending departure notices
+- id: b
+  text: Confirm owner, task, and failure escalation
+- id: c
+  text: Whether contractors should use shared accounts instead
+- id: d
+  text: Whether the application should disable all accounts automatically without review
+answer:
+- b
+explanation:
+  correct: The failure spans teams, so the organization should clarify responsibility for the end-to-end handoff and exception
+    path.
+  wrong:
+    a: HR provides an authoritative event; stopping notices would remove needed input rather than fix the handoff.
+    c: Shared accounts would make individual access and departure handling less accountable.
+    d: Automation may help, but the process still needs defined validation, ownership, and error handling.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational structures, roles, and responsibilities
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

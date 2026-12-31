@@ -1,0 +1,22 @@
+id: cism-q-0113
+exam: cism
+lang: es
+scenario: La simulación de phishing muestra reportes rápidos, pero supervisores elogian a quienes omiten
+  controles para cumplir metas de respuesta.
+question: ¿Qué problema del programa debe corregirse?
+options:
+- id: a
+  text: Cambiar los incentivos que desalientan a las personas a informar incidentes
+- id: b
+  text: Contar los iconos de la herramienta de reporte
+- id: c
+  text: Revisar solo la fecha de finalización del curso anual
+- id: d
+  text: Aumentar la cantidad de mensajes simulados que envía el equipo de seguridad
+explanation:
+  correct: La conducta de la dirección puede socavar la capacitación. La organización debe alinear los
+    incentivos con la práctica de reporte deseada.
+  wrong:
+    b: La apariencia de la herramienta no es la causa indicada de la conducta contradictoria.
+    c: La fecha del curso no corrige un incentivo del supervisor que recompensa la conducta opuesta.
+    d: Más simulaciones no resuelven las señales de dirección que desalientan los reportes.

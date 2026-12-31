@@ -1,0 +1,20 @@
+id: cisa-q-0168
+exam: cisa
+lang: de
+scenario: Drahtloses Gastnetz kann ins Segment mit Gebäudesteuerungen routen.
+question: Was soll Auditor verifizieren?
+options:
+- id: a
+  text: Ob Gastnetz Willkommensseite hat.
+- id: b
+  text: Ob Gäste Papierhinweise bekommen.
+- id: c
+  text: Trennung zwischen Gast- und Betriebsnetz testen.
+- id: d
+  text: Ob Gebäudegeräte etikettiert sind.
+explanation:
+  correct: Netztrennung ist anhand tatsächlicher Erreichbarkeit und Geschäftsanforderung zu testen.
+  wrong:
+    a: Willkommensseite beschränkt Verkehr nicht.
+    d: Etikett steuert Netzpfad nicht.
+    b: Hinweis erzwingt Segmentierung nicht.

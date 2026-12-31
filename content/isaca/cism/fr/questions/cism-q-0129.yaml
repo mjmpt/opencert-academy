@@ -1,0 +1,22 @@
+id: cism-q-0129
+exam: cism
+lang: fr
+scenario: Un fournisseur informe l’entreprise d’un incident soupçonné. Le plan du client n’indique pas qui valide les faits
+  du fournisseur ni comment les équipes internes se coordonnent.
+question: Que doit faire le responsable de réponse ?
+options:
+- id: a
+  text: Traiter la déclaration initiale du fournisseur comme le constat final
+- id: b
+  text: Définir le contact fournisseur, la validation, les rôles et l’escalade
+- id: c
+  text: Attendre que le fournisseur décide de toutes les communications client
+- id: d
+  text: Clore le cas si le fournisseur signale l’absence de panne
+explanation:
+  correct: Le plan coordonne les faits du fournisseur avec l’enquête et les rôles de décision internes avant les conclusions
+    finales.
+  wrong:
+    a: La déclaration initiale du fournisseur peut être incomplète et doit être validée selon l’impact client.
+    c: Le client conserve ses responsabilités de communication et de décision métier.
+    d: L’absence de panne ne prouve ni l’absence d’incident de sécurité ni l’absence d’impact sur les données.

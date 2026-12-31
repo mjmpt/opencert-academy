@@ -1,0 +1,20 @@
+id: cisa-q-0164
+exam: cisa
+lang: zh-hans
+scenario: 云团队假定存储权限由供应商控制，但控制台显示客户管理员可以将容器设为公开。
+question: 审计人员应怎么做？
+options:
+  - id: a
+    text: 从清单中删除云服务。
+  - id: b
+    text: 明确供应商责任边界并测试客户设置。
+  - id: c
+    text: 把供应商报告视为所有设置的证明。
+  - id: d
+    text: 请供应商批准客户的每个文件。
+explanation:
+  correct: 应具体说明共同责任，客户配置的控制需要直接证据。
+  wrong:
+    a: 清单对监督管理是必要的。
+    d: 逐个批准文件不是实际可行的控制。
+    c: 供应商报告可能不包括客户配置。

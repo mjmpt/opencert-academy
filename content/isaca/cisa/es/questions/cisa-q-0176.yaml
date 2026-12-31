@@ -1,0 +1,20 @@
+id: cisa-q-0176
+exam: cisa
+lang: es
+scenario: Un informe de prueba de penetración enumera varios hallazgos de alto riesgo, pero no identifica los activos probados, las exclusiones ni los métodos.
+question: ¿Qué debe solicitar el auditor?
+options:
+  - id: a
+    text: Documentar el alcance, los métodos y la evidencia de la prueba.
+  - id: b
+    text: Una garantía de que no existe ninguna otra debilidad.
+  - id: c
+    text: Un informe más breve con solo etiquetas de gravedad.
+  - id: d
+    text: Una lista de nombres de evaluadores sin detalles de prueba.
+explanation:
+  correct: Los resultados necesitan contexto y método para respaldar su interpretación y corrección.
+  wrong:
+    b: Ninguna prueba puede garantizar la ausencia de todas las debilidades.
+    c: Las etiquetas de gravedad por sí solas no bastan.
+    d: La identidad del personal por sí sola no describe la evaluación.

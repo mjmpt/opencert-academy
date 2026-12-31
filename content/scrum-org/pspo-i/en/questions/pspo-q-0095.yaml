@@ -1,0 +1,49 @@
+id: pspo-q-0095
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The team observes an increase in failed payments after a release, but the monitoring system also changed.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Attribute the failures to the release.
+- id: b
+  text: Ignore the increase because monitoring changed.
+- id: c
+  text: Inspect measurement and affected paths first.
+- id: d
+  text: Ask the Product Owner to choose a cause.
+answer:
+- c
+explanation:
+  correct: A concurrent monitoring change limits causal interpretation. Inspect the data and product behavior before adapting.
+  wrong:
+    a: Timing alone does not establish cause.
+    b: The signal may still indicate a real problem, so inspect it.
+    d: The Product Owner should use evidence rather than guess.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

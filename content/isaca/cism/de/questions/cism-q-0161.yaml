@@ -1,0 +1,21 @@
+id: cism-q-0161
+exam: cism
+lang: de
+scenario: Abrechnungskonto griff auf geschützte Mitarbeiterakte zu. Auditlog rotiert nachts, Mitarbeiter sagt Zugriff sei
+  Routine.
+question: Was ist beste erste Untersuchungshandlung?
+options:
+- id: a
+  text: Jedes Abrechnungskonto sperren
+- id: b
+  text: Belege sichern und Umfang bestimmen
+- id: c
+  text: Erklärung annehmen und Fall schließen
+- id: d
+  text: Meldung senden, bevor betroffene Daten bestimmt sind
+explanation:
+  correct: Sicherung flüchtiger Belege und Herkunftsdokumentation schützt Untersuchung bei Umfangsbestimmung.
+  wrong:
+    a: Alle Konten zu sperren ist über Belege hinaus und stört Service.
+    c: Aussage des Kontoinhabers ist kein unabhängiger Zugriffsnachweis.
+    d: Betroffene Daten und Meldegrundlage sind noch nicht bestimmt.

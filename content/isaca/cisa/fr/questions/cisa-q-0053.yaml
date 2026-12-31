@@ -1,0 +1,20 @@
+id: cisa-q-0053
+exam: cisa
+lang: fr
+scenario: Une unité accepte pour six mois une lacune d’accès connue. L’exception n’a ni responsable du risque, ni revue d’expiration, ni contrôle compensatoire.
+question: Quelle conclusion l’auditeur doit-il tirer ?
+options:
+  - id: a
+    text: L’exception reste valide jusqu’à ce qu’un utilisateur signale un dommage
+  - id: b
+    text: L’auditeur doit choisir directement un contrôle de remplacement
+  - id: c
+    text: L’acceptation du risque manque de supervision appropriée
+  - id: d
+    text: La lacune est résolue parce que la direction l’a acceptée
+explanation:
+  correct: L’acceptation doit préciser les responsables, la portée, le motif et les conditions de revue ou de traitement.
+  wrong:
+    d: L’acceptation consigne l’exposition mais ne la corrige pas.
+    b: La direction choisit les contrôles; l’auditeur évalue et recommande.
+    a: Attendre un dommage n’est pas un mécanisme de revue raisonnable.

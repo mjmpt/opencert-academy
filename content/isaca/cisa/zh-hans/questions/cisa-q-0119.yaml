@@ -1,0 +1,20 @@
+id: cisa-q-0119
+exam: cisa
+lang: zh-hans
+scenario: 补丁部署显示所有主机都成功，但清单中有些服务器在部署窗口期间处于离线状态。
+question: 审计人员应核实什么？
+options:
+  - id: a
+    text: 验证安装情况并跟进离线系统。
+  - id: b
+    text: 是否发送了部署电子邮件。
+  - id: c
+    text: 服务器是否位于同一房间。
+  - id: d
+    text: 补丁是否获采购部门批准。
+explanation:
+  correct: 应将部署状态与主机实际状态核对，并跟进无法连接的系统。
+  wrong:
+    d: 采购审批不能证明补丁已部署。
+    b: 发送邮件不能证明安装完成。
+    c: 物理位置不能证明补丁状态。

@@ -1,0 +1,48 @@
+id: cism-q-0155
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A notification exercise passed last quarter. Since then, the organization moved customer contact data to a supplier
+  platform with a separate incident escalation path.
+question: What should the program owner do before citing the earlier result?
+options:
+- id: a
+  text: Treat the previous pass as current because the policy has not changed
+- id: b
+  text: Ask the supplier to certify that the exercise remains valid
+- id: c
+  text: Reassess roles and evidence after the dependency change
+- id: d
+  text: Remove supplier communications from the exercise scope
+answer:
+- c
+explanation:
+  correct: The changed dependency may alter timing, evidence, and responsibility, so the prior test needs reassessment.
+  wrong:
+    a: An unchanged policy can still rely on a changed supplier route or dependency.
+    b: Supplier assurance does not test the customer’s own approval and notification workflow.
+    d: Excluding the supplier would omit the new dependency that may affect delivery and escalation.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident management training, testing, and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities
+  checked: 2026-12-31
+  expect:
+  - Guide to Test, Training, and Exercise Programs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

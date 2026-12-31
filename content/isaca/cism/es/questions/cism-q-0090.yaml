@@ -1,0 +1,22 @@
+id: cism-q-0090
+exam: cism
+lang: es
+scenario: Una retención legal cubre algunos registros de clientes mientras la política normal exige borrar
+  copias antiguas.
+question: ¿Qué debe confirmar el dueño antes de eliminarlas?
+options:
+- id: a
+  text: Confirmar la retención de registros y la autoridad para disponer de ellos
+- id: b
+  text: Eliminar todas las copias porque el calendario normal ya venció
+- id: c
+  text: Conservar toda la información indefinidamente sin revisión
+- id: d
+  text: Pedir al administrador de almacenamiento que determine qué obligación se aplica
+explanation:
+  correct: Antes de disponer de la información, la persona responsable debe confirmar con las autoridades
+    pertinentes el alcance de la retención y de la conservación legal.
+  wrong:
+    b: Una conservación legal puede prevalecer sobre la disposición normal de los registros incluidos.
+    c: La retención indefinida puede crear riesgos y exceder los requisitos aprobados.
+    d: El administrador puede localizar copias, pero no tiene autoridad para disponer legalmente de ellas.

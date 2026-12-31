@@ -1,0 +1,20 @@
+id: cisa-q-0064
+exam: cisa
+lang: es
+scenario: Se aprueba a un proveedor para dar soporte a producción, pero el contrato no define cómo quitar el acceso cuando cambia su personal.
+question: ¿Qué control de supervisión es más pertinente?
+options:
+  - id: a
+    text: Permitir el acceso permanente para responder más rápido.
+  - id: b
+    text: Atribuir el acceso del proveedor y conciliar los usuarios activos.
+  - id: c
+    text: Revisar solo las facturas del servicio de soporte.
+  - id: d
+    text: Confiar en que el proveedor recuerde cada salida de empleado.
+explanation:
+  correct: El acceso de terceros debe tener controles de ciclo de vida y evidencia de que se retira cuando deja de ser necesario.
+  wrong:
+    d: La memoria informal no es una gobernanza de acceso confiable.
+    a: El acceso permanente aumenta la exposición y necesita límites claros.
+    c: Las facturas no identifican los privilegios activos.

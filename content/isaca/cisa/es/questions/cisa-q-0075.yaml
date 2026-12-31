@@ -1,0 +1,20 @@
+id: cisa-q-0075
+exam: cisa
+lang: es
+scenario: Un proveedor entrega un módulo clave, pero el equipo del proyecto no asignó responsables para probar la integración ni aceptar el resultado.
+question: ¿Qué debe establecer el propietario del proyecto?
+options:
+  - id: a
+    text: La aprobación de una factura como única comprobación de finalización.
+  - id: b
+    text: Un anuncio público antes de probarlo.
+  - id: c
+    text: Suponer que el módulo es aceptable porque compila.
+  - id: d
+    text: Asignar responsables de pruebas de integración y aceptación.
+explanation:
+  correct: La responsabilidad y los criterios de aceptación deben cubrir los resultados integrados, incluidos los entregables del proveedor.
+  wrong:
+    a: Aprobar el pago no demuestra la aceptación funcional ni de controles.
+    c: Que compile no demuestra que funcionen los requisitos o las interfaces.
+    b: La comunicación no valida el entregable.

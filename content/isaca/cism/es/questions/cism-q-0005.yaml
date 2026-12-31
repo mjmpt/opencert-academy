@@ -1,0 +1,21 @@
+id: cism-q-0005
+exam: cism
+lang: es
+scenario: La dirección de un fabricante prioriza producción segura. Los operadores dicen que una nueva restricción de endpoint
+  interrumpe un proceso de mantenimiento de equipos.
+question: ¿Cuál es la mejor acción de gobierno siguiente?
+options:
+- id: a
+  text: Quitar la restricción de todos los dispositivos
+- id: b
+  text: Evaluar el flujo y aprobar una excepción o rediseño
+- id: c
+  text: Pedir a operadores que firmen de nuevo la política
+- id: d
+  text: Pedir al proveedor de endpoint que acepte el riesgo de producción
+explanation:
+  correct: Hay que evaluar el proceso real y acordar un control que proteja seguridad y mantenimiento.
+  wrong:
+    a: Quitarla en toda la flota abre exposición fuera del proceso afectado.
+    c: Volver a firmar no resuelve la interrupción del flujo.
+    d: El proveedor no acepta el riesgo operativo del fabricante.

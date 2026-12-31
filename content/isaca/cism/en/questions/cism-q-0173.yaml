@@ -1,0 +1,48 @@
+id: cism-q-0173
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The attacker’s executable was removed, but the exposed remote access account remains enabled and the recovery image
+  has not been validated.
+question: What is the recovery gate?
+options:
+- id: a
+  text: Restore the affected service immediately
+- id: b
+  text: Close the incident because the executable disappeared
+- id: c
+  text: Correct the access weakness and validate the recovery image before use
+- id: d
+  text: Delete all logs after the malware scan
+answer:
+- c
+explanation:
+  correct: Recovery should follow cause remediation and validation that the restored environment is trustworthy.
+  wrong:
+    a: Restoring before closing the access weakness leaves the same route open to the attacker.
+    b: Removing one executable does not prove there is no persistence or reinfection path.
+    d: Deleting logs removes records needed to verify eradication and investigate impact.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident eradication and recovery
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

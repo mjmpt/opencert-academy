@@ -1,0 +1,20 @@
+id: cisa-q-0159
+exam: cisa
+lang: zh-hans
+scenario: 一项 DLP 例外允许整个部门为一个供应商项目向外部发送机密数据。
+question: 主要的治理问题是什么？
+options:
+  - id: a
+    text: 供应商有网站。
+  - id: b
+    text: 例外写在电子表格中。
+  - id: c
+    text: 例外超出了声明目的。
+  - id: d
+    text: 政策使用了“机密”一词。
+explanation:
+  correct: 例外应按用途、用户、数据、目的地、时长和保障措施设定范围。
+  wrong:
+    d: 术语本身不能限制权限。
+    b: 电子表格格式不是例外的实质问题。
+    a: 供应商存在并不能证明共享安全。

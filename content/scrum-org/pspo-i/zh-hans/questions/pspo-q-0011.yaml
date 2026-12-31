@@ -1,0 +1,20 @@
+id: pspo-q-0011
+exam: pspo-i
+lang: zh-hans
+scenario: 搜索更新后，服务台工单从240件增至310件，活跃客户也有所增加。
+question: 哪种做法最符合经验主义？
+options:
+- id: a
+  text: 原始工单数上升了，所以回滚。
+- id: b
+  text: 发布已达到Definition of Done，因此忽略工单。
+- id: c
+  text: 行动前检查比率、原因和搜索行为。
+- id: d
+  text: 请执行赞助人选定原因。
+explanation:
+  correct: 原始数量不足以确定原因。调整前要检查定义、客户增长、严重程度和搜索相关证据。
+  wrong:
+    a: 增长可能来自用户增加或报告方式变化，因此立即全面回滚为时过早。
+    b: Done的Increment仍可能产生不理想结果。质量完成不等于价值已得到证明。
+    d: 赞助人可以提供背景，但不能在缺少证据时确立因果关系。

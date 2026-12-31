@@ -1,0 +1,48 @@
+id: cism-q-0046
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital compares a patient portal, payroll, and imaging service using different likelihood scales. The resulting
+  scores cannot be compared.
+question: What should the risk lead do before prioritizing the portfolio?
+options:
+- id: a
+  text: Use common method; retain local impact assumptions
+- id: b
+  text: Average the current scores so every service receives equal weight
+- id: c
+  text: Choose the highest score from each team without reviewing its assumptions
+- id: d
+  text: Rank systems by number of vulnerabilities only
+answer:
+- a
+explanation:
+  correct: Common criteria support comparison, while service-specific assumptions preserve relevant business context.
+  wrong:
+    b: Averaging incompatible scales creates a value without clear meaning.
+    c: Unreviewed scores may use different definitions and evidence.
+    d: Vulnerability count does not capture likelihood, impact, or existing controls.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk assessment and analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: cism-q-0046
+exam: cism
+lang: de
+scenario: Ein Krankenhaus vergleicht Patientenportal, Lohnabrechnung und Bildgebung mit verschiedenen Wahrscheinlichkeitsskalen.
+  Werte sind nicht vergleichbar.
+question: Was sollte Risikoleitung vor Portfoliopriorisierung tun?
+options:
+- id: a
+  text: Gemeinsame Methode nutzen, lokale Wirkungannahmen behalten
+- id: b
+  text: Aktuelle Werte mitteln, damit jedes System gleich gewichtet wird
+- id: c
+  text: Höchsten Teamwert ohne Annahmenprüfung wählen
+- id: d
+  text: Systeme nach Schwachstellenzahl ordnen
+explanation:
+  correct: Gemeinsame Kriterien stützen Vergleich, während Servicespezifische Annahmen Geschäftskontext bewahren.
+  wrong:
+    b: Mittel inkompatibler Skalen hat keine klare Bedeutung.
+    c: Ungeprüfte Werte können andere Begriffe und Belege verwenden.
+    d: Schwachstellenzahl erfasst weder Wahrscheinlichkeit, Wirkung noch bestehende Kontrollen.

@@ -1,0 +1,20 @@
+id: pspo-q-0084
+exam: pspo-i
+lang: zh-hans
+scenario: 某个Product Backlog item没有明确用户结果，但利益相关者称它「具有战略性」。
+question: 哪项Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 因为称作战略事项就排在第一位。
+- id: b
+  text: 战略不是Scrum成果物，所以拒绝。
+- id: c
+  text: 让Developers推断业务战略。
+- id: d
+  text: 询问它支持什么选择和产品结果。
+explanation:
+  correct: 战略标签要能连接业务选择和产品结果，才可以用于排序。
+  wrong:
+    a: 标签本身不是证据或理由。
+    b: 战略虽不是成果物，仍会影响产品选择。
+    c: Developers提出方案，但不应猜测未说明的业务背景。

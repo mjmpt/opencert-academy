@@ -1,0 +1,22 @@
+id: cism-q-0060
+exam: cism
+lang: fr
+scenario: Le registre des risques nomme une responsable partie de l’entreprise depuis six mois. L’équipe de service continue
+  d’exploiter les contrôles, mais personne n’approuve le risque résiduel.
+question: Quelle correction faut-il apporter?
+options:
+- id: a
+  text: Attribuer un propriétaire métier actuel et un délégataire pour les décisions de risque
+- id: b
+  text: Conserver le nom de l’ancienne responsable jusqu’au prochain audit annuel
+- id: c
+  text: Transférer tous les risques ouverts à l’analyste sécurité qui tient le registre
+- id: d
+  text: Clore tous les risques car la responsable nommée est indisponible
+explanation:
+  correct: La responsabilité doit appartenir à un rôle métier actuel disposant de l’autorité nécessaire. La personne qui tient
+    le registre n’accepte pas automatiquement le risque.
+  wrong:
+    b: Un champ de responsable obsolète laisse les décisions actuelles sans responsabilité.
+    c: Tenir les dossiers ne donne pas à l’analyste le pouvoir d’accepter les conséquences métier.
+    d: L’absence d’un propriétaire ne supprime pas l’exposition.

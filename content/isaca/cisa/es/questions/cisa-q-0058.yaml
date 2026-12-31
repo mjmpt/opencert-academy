@@ -1,0 +1,20 @@
+id: cisa-q-0058
+exam: cisa
+lang: es
+scenario: El propietario de un sistema aprueba una extracción de datos para un proveedor. El contrato termina, pero el proveedor conserva copias y no hay evidencia de destrucción.
+question: ¿Cuál es el enfoque de auditoría más sólido?
+options:
+  - id: a
+    text: Comprobar si el proveedor todavía tiene un sitio web.
+  - id: b
+    text: Comprobar si el sistema original sigue disponible.
+  - id: c
+    text: Verificar la devolución, destrucción y el acceso residual del proveedor.
+  - id: d
+    text: Comprobar si la extracción se creó con una hoja de cálculo.
+explanation:
+  correct: La titularidad de los datos incluye compartirlos y conservarlos de forma controlada, devolverlos o destruirlos y gestionar el acceso tras terminar el contrato.
+  wrong:
+    d: El formato del archivo no es el asunto central del ciclo de vida.
+    b: La disponibilidad del sistema no aborda las copias del proveedor.
+    a: Tener un sitio web no demuestra cómo se manejan los datos.

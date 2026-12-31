@@ -1,0 +1,51 @@
+# Professional Scrum Product Owner I (PSPO I). Assessment facts and language
+# availability checked on Scrum.org and scrum.org.cn on 2026-12-31.
+exams:
+  - id: pspo-i
+    vendor: Scrum.org
+    name: "Professional Scrum Product Owner I (PSPO I)"
+    code: PSPO I
+    archetype: gov-mgmt
+    version: "Current PSPO I assessment, based on the most recent English Scrum Guide"
+    target_for_content: true
+    version_notes: "The current assessment page lists the Professional Scrum Competencies and their focus areas. Scrum.org's Scrum Guide page identifies the current guide."
+    exam_languages: [en, ja, zh-hans]
+    language_notes: "Scrum.org lists English and Japanese on the PSPO I assessment page. Simplified Chinese is offered for the assessment through scrum.org.cn. The Chinese listing says codes purchased there support Chinese or English; it does not identify additional country restrictions. Checked 2026-12-31."
+    question_count: "80"
+    question_types: [multiple choice, multiple answer, true/false]
+    duration_minutes: 60
+    passing_score: "85%"
+    aliases: ["PSPO I", "Professional Scrum Product Owner I"]
+    practice: { questions: 80, minutes: 60, scale_min: 0, scale_max: 100, pass: 85, percent: true, estimated: [], note: "Practice timing and scoring mirror the published assessment details." }
+    price_usd: "$200 per attempt"
+    retirement: "not stated; lifetime certification"
+    level: fundamentals
+    checked: 2026-12-31
+    notes: "Course attendance is not a prerequisite. Scrum.org lists multiple choice, multiple answer and true/false items, an 85% passing score and a 60-minute time limit."
+    sources:
+      - https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification
+      - https://www.scrum.org/professional-scrum-competencies/managing-products-with-agility
+      - https://www.scrum.org/pathway/product-owner-learning-path
+      - https://www.scrum.org/resources/scrum-guide
+      - https://www.scrum.org.cn/professional-scrum-certifications/professional-scrum-product-owner-i-certification
+    domains:
+      - id: pspo-framework
+        name: "Understanding and Applying the Scrum Framework"
+        objectives:
+          - { id: pspo-framework-1, name: "Apply empiricism through transparency, inspection and adaptation" }
+          - { id: pspo-framework-2, name: "Explain Scrum accountabilities, events, artifacts and commitments" }
+          - { id: pspo-framework-3, name: "Use the Scrum values and Definition of Done to guide product work" }
+      - id: pspo-teams
+        name: "Developing People and Teams"
+        objectives:
+          - { id: pspo-teams-1, name: "Support self-managing Scrum Teams and clear accountability" }
+          - { id: pspo-teams-2, name: "Collaborate with Developers, Scrum Masters and stakeholders" }
+      - id: pspo-products
+        name: "Managing Products with Agility"
+        objectives:
+          - { id: pspo-products-1, name: "Create and communicate a Product Vision and business strategy" }
+          - { id: pspo-products-2, name: "Define and adapt a Product Goal" }
+          - { id: pspo-products-3, name: "Maximize product value and use evidence to choose outcomes" }
+          - { id: pspo-products-4, name: "Manage, refine and order the Product Backlog" }
+          - { id: pspo-products-5, name: "Engage customers and stakeholders in product decisions" }
+          - { id: pspo-products-6, name: "Forecast and plan releases under uncertainty" }

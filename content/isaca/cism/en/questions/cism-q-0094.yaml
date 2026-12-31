@@ -1,0 +1,49 @@
+id: cism-q-0094
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new access control prevents fraud but causes a large increase in customer support requests. Service staff report
+  that users are taking an unapproved workaround.
+question: What should the service owner do?
+options:
+- id: a
+  text: Remove the control for all users without assessing the fraud path
+- id: b
+  text: Keep the control unchanged because it blocks some attacks
+- id: c
+  text: Compare safe designs and address user workarounds
+- id: d
+  text: Tell support staff to stop recording complaints
+answer:
+- c
+explanation:
+  correct: The owner should review both security effect and service burden, then choose a sustainable design that reduces
+    unsafe workarounds.
+  wrong:
+    a: Removing the control broadly may restore the original fraud exposure without a replacement.
+    b: An effective control can still need redesign when it drives unsafe workarounds.
+    d: Suppressing complaints removes evidence and does not solve the usability issue.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control design and selection
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

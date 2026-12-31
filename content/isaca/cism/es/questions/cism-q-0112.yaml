@@ -1,0 +1,21 @@
+id: cism-q-0112
+exam: cism
+lang: es
+scenario: Los ejecutivos reciben el mismo curso que todo el personal, pero el plan les exige aprobar aceptación
+  de riesgo y comunicación externa.
+question: ¿Qué mejora de capacitación encaja con su rol?
+options:
+- id: a
+  text: Practicar situaciones de aprobación y escalamiento propias de cada rol
+- id: b
+  text: Exigir que los ejecutivos repitan mensualmente el curso general
+- id: c
+  text: Dejar que el equipo de seguridad tome todas las decisiones ejecutivas durante los incidentes
+- id: d
+  text: Sustituir el plan de incidentes por un certificado de capacitación
+explanation:
+  correct: La capacitación debe preparar a cada rol para las decisiones y responsabilidades que debe desempeñar.
+  wrong:
+    b: Repetir contenido general no practica las tareas específicas de autoridad y escalamiento.
+    c: Seguridad puede asesorar, pero no sustituye la autoridad ejecutiva delegada.
+    d: La evidencia de capacitación no sustituye los roles y procedimientos de respuesta.

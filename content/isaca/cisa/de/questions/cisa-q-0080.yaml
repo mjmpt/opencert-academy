@@ -1,0 +1,21 @@
+id: cisa-q-0080
+exam: cisa
+lang: de
+scenario: Entwicklungsvertrag nennt Liefergegenstände, aber nicht Umgang mit Sicherheitsanforderungen,
+  Fehlern und Entwurfsänderungen.
+question: Was ist zu prüfen?
+options:
+- id: a
+  text: Ob alle Anforderungen aus Vertrag entfernbar sind.
+- id: b
+  text: Nur Rechnungsplan.
+- id: c
+  text: Marketingplan des Anbieters.
+- id: d
+  text: Änderungs-, Sicherheits- und Abnahmezuständigkeit festlegen.
+explanation:
+  correct: Lieferzyklus ordnet Verantwortung für Änderungen, Kontrolle, Fehler und Abnahme zu.
+  wrong:
+    a: Anforderungen entfernen schwächt Rechenschaft.
+    c: Marketing ist kein Kontrollkriterium.
+    b: Zahlungstermin behandelt Lieferzusicherung nicht.

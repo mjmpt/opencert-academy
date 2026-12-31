@@ -1,0 +1,20 @@
+id: cisa-q-0174
+exam: cisa
+lang: fr
+scenario: Un scanner trouve un composant ancien dans un test isolé, et le même composant est exposé dans un service critique en production.
+question: Comment la direction doit-elle prioriser ?
+options:
+  - id: a
+    text: Prioriser selon l’exposition et l’impact métier
+  - id: b
+    text: Ignorer le test parce qu’il est isolé
+  - id: c
+    text: Prioriser selon le score seul
+  - id: d
+    text: Traiter les résultats comme identiques puisque la version correspond
+explanation:
+  correct: Le contexte varie selon l’exposition et l’usage métier, même pour la même version.
+  wrong:
+    c: Le score aide, mais ne remplace pas l’analyse de risque.
+    d: Une même version peut présenter des contextes différents.
+    b: Le test peut guider la correction, mais ne couvre pas la production.

@@ -1,0 +1,21 @@
+id: cism-q-0070
+exam: cism
+lang: de
+scenario: Entwurfsprüfung stellt fest, dass Netzsegment Verwaltungswerkzeuge und studentische Forschungslasten teilt. Serviceeigentümer
+  sagt, Segmentierung sei unnötig, da alle Nutzenden Beschäftigte sind.
+question: Was ist die beste Reaktion?
+options:
+- id: a
+  text: Vertrauen und Zugriff über Personen und Workloads hinweg bewerten
+- id: b
+  text: Entwurf akzeptieren, da alle Beschäftigten gleich vertrauenswürdig sind
+- id: c
+  text: Weitere Zone ergänzen, ohne Daten- und Identitätsflüsse abzubilden
+- id: d
+  text: Breiten Zugriff erlauben und auf Jahresschulung vertrauen
+explanation:
+  correct: Architektur bewertet verschiedene Rollen, Workloads und Verwaltungswege statt alle Beschäftigten gleich zu vertrauen.
+  wrong:
+    b: Beschäftigtenstatus begründet weder gleiche Rechte noch gleiches Vertrauen.
+    c: Weitere Zone kann helfen, doch Entwurf muss tatsächlichen Flüssen folgen.
+    d: Schulung ersetzt Zugriffsentwurf und passende Kontrollen nicht.

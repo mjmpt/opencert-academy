@@ -1,0 +1,20 @@
+id: cisa-q-0104
+exam: cisa
+lang: es
+scenario: Un informe programado se ejecuta antes de que termine una carga de datos anterior, por lo que los usuarios reciben resultados incompletos.
+question: ¿Qué control debe revisarse?
+options:
+  - id: a
+    text: Quitar la carga de datos del calendario.
+  - id: b
+    text: Verificar que termine el proceso anterior antes de procesar los datos posteriores.
+  - id: c
+    text: Cambiar el título del informe.
+  - id: d
+    text: Aumentar la frecuencia del informe.
+explanation:
+  correct: La programación debe aplicar dependencias y verificar que terminen las cargas anteriores antes de consumir sus datos.
+  wrong:
+    c: Cambiar el título no afecta la secuencia.
+    a: La carga anterior puede ser necesaria y requiere programación controlada.
+    d: Más ejecuciones pueden repetir resultados incompletos.

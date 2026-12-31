@@ -1,0 +1,22 @@
+id: cism-q-0071
+exam: cism
+lang: fr
+scenario: La file d’alertes d’un détaillant grossit après l’ouverture de nouveaux centres de distribution. La direction peut
+  financer des analystes ou un service de surveillance, mais aucune proposition n’explique l’origine du retard.
+question: Que doit évaluer le responsable du programme avant de choisir une ressource?
+options:
+- id: a
+  text: Analyser les causes du retard, la couverture, les compétences et les coûts
+- id: b
+  text: L’option qui affiche le plus de fonctions dans la présentation fournisseur
+- id: c
+  text: La capacité de l’équipe à signaler davantage d’alertes le trimestre prochain
+- id: d
+  text: La possibilité d’utiliser le même processus partout sans revue locale
+explanation:
+  correct: Le choix des ressources répond à une lacune de capacité réelle et couvre les personnes, processus, technologies
+    et opérations continues.
+  wrong:
+    b: Le nombre de fonctions ne prouve pas que le service traite la cause ou peut être exploité.
+    c: Un nombre d’alertes supérieur ne prouve pas l’amélioration de la couverture du risque.
+    d: Les besoins du site peuvent différer; vérifiez les dépendances locales.

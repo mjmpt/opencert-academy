@@ -1,0 +1,21 @@
+id: cism-q-0081
+exam: cism
+lang: de
+scenario: Unternehmensrichtlinie verlangt Schutz von Kundendaten, doch Regionen nutzen unterschiedliche Schlüsselverfahren
+  und kennen verpflichtende Regel nicht.
+question: Was sollte Dokumenteigentümer tun?
+options:
+- id: a
+  text: Richtlinienhierarchie, Eigentümer und Ausnahmeregeln klären
+- id: b
+  text: Verfahren einer Region ungeprüft in Richtlinie kopieren
+- id: c
+  text: Jedes Team ohne Dokumentation lokal auslegen lassen
+- id: d
+  text: Richtlinie entfernen, damit Verfahren nicht mehr widersprechen
+explanation:
+  correct: Klare Hierarchie verbindet Richtlinienvorgabe mit Pflichtkriterien und lokalen Verfahren samt Ausnahmeeigentümer.
+  wrong:
+    b: Lokales Verfahren bildet Unternehmensvorgabe oder alle Regionen womöglich nicht ab.
+    c: Undokumentierte Auslegung erhält Uneinheitlichkeit und schwächt Rechenschaft.
+    d: Entfernung löst Pflichten und Datenschutz nicht.

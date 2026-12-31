@@ -1,0 +1,21 @@
+id: cisa-q-0059
+exam: cisa
+lang: de
+scenario: Team ist für privilegierte Zugriffsprüfungen unterbesetzt. Auftragnehmer prüfen, aber Kompetenz
+  und Aufsicht wurden nicht bewertet.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Ob Management jede Prüfungsverantwortung vermeiden kann.
+- id: b
+  text: Ob Zugriffsliste kurz ist.
+- id: c
+  text: Ob Auftragnehmer billiger als Beschäftigte sind.
+- id: d
+  text: Qualifiziertes Personal und Anbieteraufsicht sicherstellen.
+explanation:
+  correct: Ressourcenplanung stellt qualifizierte Leistung und Verantwortung auch bei Auslagerung sicher.
+  wrong:
+    b: Auch kurze Liste braucht angemessene Prüfung.
+    c: Kosten belegen keine Kontrollwirksamkeit.
+    a: Management bleibt verantwortlich.

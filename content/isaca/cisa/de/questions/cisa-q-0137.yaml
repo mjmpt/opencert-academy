@@ -1,0 +1,20 @@
+id: cisa-q-0137
+exam: cisa
+lang: de
+scenario: Produktionsadministratoren können aktive Daten und Onlinekopien mit gleichem Konto löschen.
+question: Welche Schutzfrage ist zu prüfen?
+options:
+- id: a
+  text: Ob Administrator Dashboard sieht.
+- id: b
+  text: Ob Richtlinie einen Titel hat.
+- id: c
+  text: Sicherungen von Produktionszugriff und Fehlern trennen.
+- id: d
+  text: Ob Sicherung tagsüber läuft.
+explanation:
+  correct: Gemeinsame Reichweite setzt Sicherungen demselben Angriff oder Löschen aus.
+  wrong:
+    a: Dashboardzugriff ist nicht Kernrisiko.
+    d: Uhrzeit belegt Schutz nicht.
+    b: Richtlinientitel beweist keine Umsetzung.

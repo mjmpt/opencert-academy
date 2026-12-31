@@ -1,0 +1,20 @@
+id: cisa-q-0096
+exam: cisa
+lang: zh-hans
+scenario: 上线后审查发现重复缺陷，但没有指定负责人跟踪纠正措施。
+question: 最重要的下一步是什么？
+options:
+  - id: a
+    text: 指定负责人并验证纠正措施的有效性。
+  - id: b
+    text: 将发现留给下一个项目而不跟踪。
+  - id: c
+    text: 因为已记录缺陷而关闭审查。
+  - id: d
+    text: 让用户决定哪些发现重要。
+explanation:
+  correct: 发现项需要负责人、到期时间和跟进证据，才能推动改进。
+  wrong:
+    b: 推迟跟踪会让风险持续存在。
+    d: 用户可提供证据，但管理层负责排序和采取行动。
+    c: 记录缺陷不等于修复缺陷。

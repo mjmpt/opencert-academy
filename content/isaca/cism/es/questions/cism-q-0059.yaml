@@ -1,0 +1,21 @@
+id: cism-q-0059
+exam: cism
+lang: es
+scenario: Un proveedor informa que falló un control. El dueño interno cree que el proveedor es dueño del riesgo porque el
+  contrato contiene cláusulas de seguridad.
+question: ¿Qué debe comprender el dueño del servicio?
+options:
+- id: a
+  text: Conservar responsabilidad interna del riesgo pese a delegar tareas
+- id: b
+  text: El proveedor acepta automáticamente toda consecuencia al operar un control
+- id: c
+  text: El fallo no importa hasta renovar el contrato
+- id: d
+  text: El auditor que prueba al proveedor se vuelve dueño del riesgo
+explanation:
+  correct: Delegar operación no elimina la responsabilidad interna de evaluar y aceptar riesgo.
+  wrong:
+    b: Las cláusulas no transfieren automáticamente todas las consecuencias.
+    c: El fallo puede afectar el servicio ahora, no solo al renovar.
+    d: Auditoría no asume la propiedad del riesgo del servicio.

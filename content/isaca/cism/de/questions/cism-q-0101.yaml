@@ -1,0 +1,21 @@
+id: cism-q-0101
+exam: cism
+lang: de
+scenario: Personalwesen sendet Vertragsenddaten an Identitätsbetrieb. Eine Anwendung bleibt aktiv, da Schnittstelle Datensätze
+  ohne Manager-ID still ablehnt.
+question: Was sollte Kontrolleigentümer ändern?
+options:
+- id: a
+  text: Abgelehnte Austritte an verantworteten Ausnahmeweg leiten
+- id: b
+  text: Personal sagen, keine Auftragnehmerereignisse mehr zu senden
+- id: c
+  text: Anwendungsticket nach Annahme durch Identitätsdienst schließen
+- id: d
+  text: Ein gemeinsames Anwendungskonto für Auftragnehmer nutzen
+explanation:
+  correct: Integration muss Fehler sichtbar machen und Eigentümer benennen, der Übergabe beendet oder korrigiert.
+  wrong:
+    b: Quellereignis wird gebraucht; sein Stopp macht Austritte unzuverlässiger.
+    c: Annahme durch vorgelagertes System beweist keinen Zugriffsentzug in Anwendung.
+    d: Gemeinsame Konten verringern Rechenschaft und lösen Ablehnung nicht.

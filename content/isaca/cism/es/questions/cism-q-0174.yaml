@@ -1,0 +1,21 @@
+id: cism-q-0174
+exam: cism
+lang: es
+scenario: El equipo informa que los sistemas restaurados están limpios. El dueño del servicio no probó la integridad de transacciones
+  ni aceptó el servicio.
+question: ¿Quién autoriza reanudar la operación normal?
+options:
+- id: a
+  text: El dueño del servicio tras revisar validaciones técnicas y de negocio
+- id: b
+  text: El proveedor de copias según el estado del trabajo
+- id: c
+  text: El comandante sin importar delegaciones
+- id: d
+  text: El primer analista que vea desaparecer la alerta
+explanation:
+  correct: El dueño responsable acepta la restauración según criterios acordados y evidencia técnica.
+  wrong:
+    b: Que termine la copia no valida integridad ni preparación del servicio.
+    c: El comandante no sustituye automáticamente la aceptación delegada del dueño.
+    d: Que desaparezca una alerta no prueba que transacciones y funciones sean correctas.

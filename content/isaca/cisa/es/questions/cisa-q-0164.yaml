@@ -1,0 +1,20 @@
+id: cisa-q-0164
+exam: cisa
+lang: es
+scenario: Un equipo de nube supone que el proveedor controla los permisos de almacenamiento, pero la consola muestra que administradores del cliente pueden hacer públicos los contenedores.
+question: ¿Qué debe hacer el auditor?
+options:
+  - id: a
+    text: Quitar el servicio en la nube del inventario.
+  - id: b
+    text: Aclarar los límites del proveedor y probar la configuración del cliente.
+  - id: c
+    text: Aceptar el informe del proveedor como prueba de toda la configuración.
+  - id: d
+    text: Pedir al proveedor que apruebe cada archivo del cliente.
+explanation:
+  correct: La responsabilidad compartida debe ser específica y los controles configurados por el cliente requieren evidencia directa.
+  wrong:
+    a: El inventario es necesario para la supervisión.
+    d: Aprobar cada archivo no es un diseño de control práctico.
+    c: Los informes del proveedor pueden excluir la configuración del cliente.

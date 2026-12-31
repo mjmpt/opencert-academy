@@ -1,0 +1,22 @@
+id: cism-q-0121
+exam: cism
+lang: es
+scenario: Un informe al consejo muestra cobertura de controles de 96 %, pero excluye una unidad adquirida
+  y no indica la población.
+question: ¿Qué debe hacer el responsable del informe antes de presentarlo?
+options:
+- id: a
+  text: Conciliar la población y revelar la exposición restante
+- id: b
+  text: Mantener la cifra porque el cálculo se usó el trimestre pasado
+- id: c
+  text: Añadir la unidad adquirida como cubierta sin probar sus controles
+- id: d
+  text: Eliminar la métrica e informar el número de diapositivas
+explanation:
+  correct: El informe de dirección necesita una población definida y vigente. Las exclusiones deben quedar
+    visibles para que la junta interprete la cobertura.
+  wrong:
+    b: Un cálculo anterior puede ser engañoso cuando cambia la población empresarial.
+    c: Los servicios no probados no pueden informarse como cubiertos.
+    d: El número de diapositivas no mide resultados del programa ni aporta contexto para decidir.

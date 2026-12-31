@@ -1,0 +1,22 @@
+id: cism-q-0052
+exam: cism
+lang: fr
+scenario: Une unité propose une cyberassurance comme seule réponse à une faiblesse d’accès non résolue. Le propriétaire du
+  système veut cesser la surveillance après la souscription.
+question: Que doit expliquer le responsable des risques?
+options:
+- id: a
+  text: L’assurance transfère une partie des pertes financières, pas les obligations de contrôle
+- id: b
+  text: L’assurance transfère automatiquement toutes les conséquences juridiques et opérationnelles
+- id: c
+  text: La surveillance devient inutile dès que la police est en vigueur
+- id: d
+  text: La faiblesse n’a plus besoin de responsable après la souscription
+explanation:
+  correct: Le transfert de risque peut couvrir certaines pertes définies, mais l’organisation conserve ses obligations et
+    doit surveiller l’exposition résiduelle.
+  wrong:
+    b: Les conditions et exclusions de couverture empêchent l’assurance de transférer toutes les conséquences.
+    c: La surveillance reste nécessaire pour connaître l’exposition et respecter les responsabilités de contrôle.
+    d: Le risque métier et la faiblesse de contrôle nécessitent toujours un responsable.

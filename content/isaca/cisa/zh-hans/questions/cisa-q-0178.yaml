@@ -1,0 +1,20 @@
+id: cisa-q-0178
+exam: cisa
+lang: zh-hans
+scenario: 安全事件来源停止发送数据，但监控控制台仍显示绿色状态。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 来源去年是否生成过事件。
+  - id: b
+    text: 服务是否有书面口号。
+  - id: c
+    text: 监控来源状态并指定摄取缺口的响应责任。
+  - id: d
+    text: 分析人员是否能更改控制台主题。
+explanation:
+  correct: 监控必须发现数据采集故障，并将问题交给有责任的响应人员。
+  wrong:
+    b: 口号无法运行控制。
+    a: 过去有活动不能证明当前正在摄取数据。
+    d: 外观不能反映来源状态。

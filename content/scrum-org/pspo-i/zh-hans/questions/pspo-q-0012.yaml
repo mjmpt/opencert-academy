@@ -1,0 +1,20 @@
+id: pspo-q-0012
+exam: pspo-i
+lang: zh-hans
+scenario: 主管要求Product Owner指定一位Developer负责供应商适配器，并批准实现方案。
+question: 合适的回应是什么？
+options:
+- id: a
+  text: 安排最资深的Developer以确保速度。
+- id: b
+  text: 让Scrum Master选择技术设计。
+- id: c
+  text: 让客户分配实现任务。
+- id: d
+  text: 澄清结果和依赖，由Developers制定计划。
+explanation:
+  correct: Product Owner澄清产品价值和限制。谁在何时以何种方式完成工作由Developers决定。
+  wrong:
+    a: Product Owner不负责给个人分派任务。
+    b: Scrum Master支持Scrum和团队效能，不拥有技术设计。
+    c: 客户提供需求和反馈，但不指挥Developers的内部计划。

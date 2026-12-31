@@ -1,0 +1,22 @@
+id: cism-q-0035
+exam: cism
+lang: fr
+scenario: Un projet de sécurité n’est pas financé ce trimestre. Le propriétaire du risque juge l’exposition tolérable pour
+  le moment, mais aucune condition de revue n’a été fixée.
+question: Que faut-il consigner avec la décision de financement?
+options:
+- id: a
+  text: Le propriétaire du risque résiduel, les protections et le déclencheur de revue
+- id: b
+  text: Une note indiquant que la sécurité reverra le sujet quand elle aura du temps
+- id: c
+  text: Une affirmation que l’absence de financement élimine le risque du projet
+- id: d
+  text: Un statut de clôture définitif car le cycle budgétaire est terminé
+explanation:
+  correct: Le risque subsiste malgré la décision financière. Un responsable autorisé et un déclencheur de revue le gardent
+    visible et gouverné.
+  wrong:
+    b: Une revue future indéfinie n’a ni responsable, ni délai, ni déclencheur.
+    c: Ne pas financer le traitement ne supprime pas l’exposition sous-jacente.
+    d: La clôture budgétaire ne résout ni n’élimine le risque.

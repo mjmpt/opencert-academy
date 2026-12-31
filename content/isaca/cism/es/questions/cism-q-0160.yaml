@@ -1,0 +1,21 @@
+id: cism-q-0160
+exam: cism
+lang: es
+scenario: El sistema de tickets registra hora local y los logs de endpoint usan UTC. Una aprobación parece posterior al comando
+  de aislamiento.
+question: ¿Qué debe exigir el responsable del incidente?
+options:
+- id: a
+  text: Estándar de hora sincronizada y normalización de zona en la cronología
+- id: b
+  text: Un nuevo recuento mensual de alertas
+- id: c
+  text: Quitar las horas del resumen
+- id: d
+  text: Pedir a analistas que recuerden las diferencias horarias
+explanation:
+  correct: Hace falta una base temporal común para reconstruir el orden de eventos entre sistemas.
+  wrong:
+    b: El volumen de alertas no aclara si la aprobación precedió a la contención.
+    c: Quitar horas impide reconstruir la secuencia de eventos.
+    d: No se debe depender de recuerdos para corregir zonas horarias inconsistentes.

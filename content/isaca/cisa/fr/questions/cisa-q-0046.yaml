@@ -1,0 +1,20 @@
+id: cisa-q-0046
+exam: cisa
+lang: fr
+scenario: Une procédure exige un plan de retour arrière pour les déploiements importants. Plusieurs changements de production n’en ont pas de preuve, mais ont été approuvés en urgence.
+question: Quelle réponse d’audit convient le mieux ?
+options:
+  - id: a
+    text: Considérer automatiquement conformes toutes les urgences approuvées
+  - id: b
+    text: Ignorer le problème puisque la procédure ne vise que les changements courants
+  - id: c
+    text: Conclure que chaque changement a causé une panne
+  - id: d
+    text: Évaluer les exceptions d’urgence et les solutions de reprise
+explanation:
+  correct: L’auditeur doit évaluer le traitement du risque lors des changements urgents et le respect du processus d’exception.
+  wrong:
+    a: L’approbation ne prouve pas que toutes les protections requises ont été envisagées.
+    b: Les procédures d’urgence nécessitent aussi des contrôles et une revue définis.
+    c: L’absence de preuve de retour arrière ne prouve pas une panne.

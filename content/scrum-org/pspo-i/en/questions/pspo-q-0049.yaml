@@ -1,0 +1,49 @@
+id: pspo-q-0049
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Backlog item meets the Definition of Done. The team can release it before the Sprint Review if ready.
+question: Which statement about the artifact or quality state is accurate?
+options:
+- id: a
+  text: The Sprint Review is not a gate to releasing value.
+- id: b
+  text: The Increment must wait for Sprint Review approval.
+- id: c
+  text: Only the Product Owner can decide whether the Increment is Done.
+- id: d
+  text: The item can be released without meeting the Definition of Done.
+answer:
+- a
+explanation:
+  correct: A Done Increment may be delivered before the Sprint ends. The Sprint Review supports inspection and adaptation
+    but is not a release gate.
+  wrong:
+    b: Scrum does not require waiting for the Review.
+    c: Developers adhere to the Definition of Done; the Product Owner does not alone declare it.
+    d: Work must meet the Definition of Done to be part of the Increment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Definition of Done is a formal description of the state of the Increment
+  - Work cannot be considered part of an Increment unless it meets the Definition of Done
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/done
+  title: Product Owner Learning Path, Done
+  checked: '2026-12-31'
+  expect:
+  - Done
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0170
+exam: cisa
+lang: es
+scenario: La finalización de la capacitación anual es alta, pero los empleados no saben cómo informar una solicitud de autenticación sospechosa.
+question: ¿Qué deben evaluar los responsables del programa?
+options:
+  - id: a
+    text: Si el panel usa un color de finalización.
+  - id: b
+    text: Enseñar la acción esperada y proporcionar una ruta de notificación.
+  - id: c
+    text: Si todos los empleados reciben los mismos ejemplos.
+  - id: d
+    text: Si el curso dura exactamente una hora.
+explanation:
+  correct: La eficacia del programa incluye comportamientos pertinentes al rol y una ruta de respuesta accesible.
+  wrong:
+    d: La duración no demuestra aprendizaje.
+    c: Distintos roles pueden necesitar ejemplos pertinentes.
+    a: El color no mide el comportamiento.

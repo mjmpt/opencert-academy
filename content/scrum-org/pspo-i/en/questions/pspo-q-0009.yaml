@@ -1,0 +1,49 @@
+id: pspo-q-0009
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance report depends on an unavailable vendor test environment. The board asks for a production date.
+question: What should the Product Owner communicate?
+options:
+- id: a
+  text: State assumptions and a point to revisit the forecast.
+- id: b
+  text: A fixed date based only on the last Sprint’s item count.
+- id: c
+  text: A guaranteed date after asking Developers to work overtime.
+- id: d
+  text: No information until the full report is complete.
+answer:
+- a
+explanation:
+  correct: A forecast should state its assumptions and uncertainty. The missing environment materially affects timing, so
+    stakeholders need an updated view and a review point.
+  wrong:
+    b: Historical throughput may inform a forecast but does not remove a known dependency.
+    c: Overtime does not make uncertain work predictable and can harm quality.
+    d: Stakeholders have a planning need. The Product Owner can communicate what is known and what remains uncertain.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - An Increment is a concrete stepping stone toward the Product Goal
+  - Multiple Increments may be created within a Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

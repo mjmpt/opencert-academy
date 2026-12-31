@@ -1,0 +1,22 @@
+id: cisa-q-0125
+exam: cisa
+lang: de
+scenario: Anbieterbericht schließt nach Eingang umklassifizierte Tickets aus; offene Fälle verschwinden
+  aus Reaktionsmetrik.
+question: Welche Belege soll Auditor vergleichen?
+options:
+- id: a
+  text: Metrik aus Quelldaten der Ticketgeschichte neu berechnen.
+- id: b
+  text: Marketingseite des Anbieters.
+- id: c
+  text: Nur Anbieterübersicht.
+- id: d
+  text: Gesamtzahl der Kundenmitarbeitenden.
+explanation:
+  correct: Zuverlässigkeit verlangt Prüfung von Quelldaten und Regeln einschließlich Umklassifizierung
+    und Zeitmessung.
+  wrong:
+    d: Mitarbeiterzahl validiert Ticketmetrik nicht.
+    c: Übersicht validiert Daten nicht.
+    b: Werbung ist kein Betriebsbeleg.

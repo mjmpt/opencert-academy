@@ -1,0 +1,22 @@
+id: cism-q-0002
+exam: cism
+lang: fr
+scenario: Une équipe de support signale peu d’incidents. Les salariés disent éviter de signaler leurs erreurs, car les responsables
+  accusent la personne qui les remonte.
+question: Quelle preuve aiderait le mieux à évaluer la culture de signalement?
+options:
+- id: a
+  text: Nombre de politiques publiées dans le support
+- id: b
+  text: Nombre de formations annuelles terminées
+- id: c
+  text: Examiner entretiens, tendances et réactions des responsables
+- id: d
+  text: Pourcentage de systèmes avec protection Endpoint
+explanation:
+  correct: La culture se voit dans les comportements. Entretiens, tendances de signalement et réactions managériales distinguent
+    un processus sain du silence imposé.
+  wrong:
+    a: Le volume de politiques indique une documentation, pas si les salariés se sentent en sécurité pour signaler.
+    b: La formation achevée ne montre ni les signalements ni la réaction des responsables.
+    d: La couverture Endpoint mesure un contrôle technique, pas la culture humaine de signalement.

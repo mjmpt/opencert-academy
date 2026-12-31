@@ -1,0 +1,49 @@
+id: pspo-q-0070
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A regulator confirms a reporting field, while customers describe how they use it in practice.
+question: How should the Product Owner use this stakeholder evidence?
+options:
+- id: a
+  text: Follow customer preference and ignore the reporting rule.
+- id: b
+  text: Combine regulatory rules with customer context.
+- id: c
+  text: Follow the regulator and ignore how customers use the field.
+- id: d
+  text: Ask Developers to decide which stakeholder is correct.
+answer:
+- b
+explanation:
+  correct: 'Both sources matter: one establishes a constraint and the other provides product-use context. The Product Owner
+    orders options with this evidence.'
+  wrong:
+    a: Customer preference does not remove a regulatory obligation.
+    c: Compliance does not reveal the best usable workflow by itself.
+    d: Developers contribute technical insight but do not own stakeholder priority.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

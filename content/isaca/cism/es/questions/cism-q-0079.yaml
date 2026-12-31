@@ -1,0 +1,22 @@
+id: cism-q-0079
+exam: cism
+lang: es
+scenario: Dos estándares parecen pedir revisiones similares. Uno aplica al portal de cliente y otro incluye
+  cuentas privilegiadas de proveedores.
+question: ¿Cómo comparar requisitos?
+options:
+- id: a
+  text: Comparar alcance, resultados, responsable, evidencia y pruebas
+- id: b
+  text: Suponer que el primer estándar es suficiente porque su título es más amplio
+- id: c
+  text: Usar el mismo registro de control para ambos sin revisar las poblaciones
+- id: d
+  text: Elegir el requisito que tenga menos pasos de revisión
+explanation:
+  correct: Una redacción similar no demuestra cobertura equivalente. La organización debe comparar el
+    alcance y los requisitos de evidencia.
+  wrong:
+    b: Un título amplio no demuestra que incluya a la población de proveedores.
+    c: Se puede reutilizar un registro solo si su alcance y evidencia cubren ambas poblaciones.
+    d: La comodidad no determina si se satisface una obligación.

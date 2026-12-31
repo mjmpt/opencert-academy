@@ -1,0 +1,22 @@
+id: cism-q-0121
+exam: cism
+lang: fr
+scenario: Un rapport au conseil montre une couverture de contrôle de 96 %, mais le calcul exclut une unité récemment acquise
+  et ne précise pas la population.
+question: Que doit faire le propriétaire du rapport avant de présenter le résultat ?
+options:
+- id: a
+  text: Rapprocher la population et signaler l’exposition restante
+- id: b
+  text: Garder le chiffre parce que le calcul a servi au trimestre précédent
+- id: c
+  text: Inclure l’unité acquise comme couverte sans tester ses contrôles
+- id: d
+  text: Retirer l’indicateur et rapporter le nombre de diapositives
+explanation:
+  correct: Un rapport de gestion exige une population définie et actuelle. Les exclusions doivent être visibles pour permettre
+    au conseil d’interpréter la couverture.
+  wrong:
+    b: Un calcul antérieur peut induire en erreur lorsque la population de l’entreprise change.
+    c: Un service non testé ne peut être rapporté comme couvert.
+    d: Le nombre de diapositives ne mesure pas les résultats du programme et n’éclaire pas une décision.

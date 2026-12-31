@@ -1,0 +1,20 @@
+id: cisa-q-0111
+exam: cisa
+lang: es
+scenario: Un analista creó una base de datos de Access para rastrear aprobaciones de proveedores. Varios equipos dependen de ella, pero nadie revisa los cambios ni la concilia con el sistema de compras.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Solo el tamaño del archivo de base de datos.
+  - id: b
+    text: Evaluar la titularidad, el acceso y la conciliación de la herramienta.
+  - id: c
+    text: Si los analistas prefieren una herramienta comercial.
+  - id: d
+    text: Si la base de datos tiene un título descriptivo.
+explanation:
+  correct: A medida que aumenta la dependencia, la organización debe gobernar la herramienta y conciliarla con registros autoritativos.
+  wrong:
+    c: La preferencia no establece un requisito de control.
+    a: El tamaño no mide el riesgo de control.
+    d: Un título no proporciona titularidad ni integridad.

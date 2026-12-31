@@ -1,0 +1,20 @@
+id: cisa-q-0131
+exam: cisa
+lang: fr
+scenario: Un entrepôt traite les commandes manuellement deux heures, mais l’effectif et le rapprochement ultérieur ne sont pas testés.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Tester capacité, contrôles et rapprochement du contournement
+  - id: b
+    text: Le faible coût des formulaires papier
+  - id: c
+    text: La présence d’une imprimante
+  - id: d
+    text: L’existence antérieure d’une panne
+explanation:
+  correct: Un contournement doit être évalué selon sa capacité pratique, son risque et le retour à l’exploitation normale.
+  wrong:
+    c: La présence d’équipement ne suffit pas.
+    d: Une panne antérieure n’est pas nécessaire pour évaluer la stratégie.
+    b: Le coût seul ne prouve ni l’utilité ni le contrôle.

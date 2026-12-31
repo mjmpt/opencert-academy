@@ -1,0 +1,21 @@
+id: cisa-q-0049
+exam: cisa
+lang: de
+scenario: Vorgeschlagenes System dupliziert Funktion eines anderen Bereichs. Antragsteam nennt einzigartige
+  Anforderungen, hat Schnittstellen und Datenbedarf aber nicht verglichen.
+question: Welche Prüfung ist besonders hilfreich?
+options:
+- id: a
+  text: Nur Kaufpreis vergleichen.
+- id: b
+  text: Unternehmensarchitektur und Wiederverwendung bewerten.
+- id: c
+  text: Lieferanten fragen, ob Duplikat nötig ist.
+- id: d
+  text: Kauf genehmigen, um Verzögerung zu vermeiden.
+explanation:
+  correct: Architekturprüfung beurteilt Wiederverwendung, Integration, Daten und Unternehmensfähigkeit.
+  wrong:
+    a: Preis allein ignoriert Lebenszyklus, Support und Integration.
+    c: Lieferant kann Bedarf des Unternehmens nicht unabhängig feststellen.
+    d: Dringlichkeit beweist nicht, dass Duplikat passt.

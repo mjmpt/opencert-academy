@@ -1,0 +1,22 @@
+id: cism-q-0061
+exam: cism
+lang: de
+scenario: Lieferant wechselt Hostingregion und fügt nachgelagerten Anbieter hinzu. Dashboard zeigt weiter niedrigen Wert aus
+  früherer Beschaffungsprüfung.
+question: Was sollte geschäftlicher Risikoeigentümer tun?
+options:
+- id: a
+  text: Geänderte Annahmen mit Eigentümer neu bewerten
+- id: b
+  text: Wert behalten, da Dashboard unverändert ist
+- id: c
+  text: Trotz geänderter Datenbehandlung Jahresprüfung abwarten
+- id: d
+  text: Risikowert ohne Analyse durch Anbieterwert ersetzen
+explanation:
+  correct: Wesentliche Lieferantenänderung kann frühere Annahmen entkräften und muss Neubewertung durch zuständigen Eigentümer
+    auslösen.
+  wrong:
+    b: Dashboard kann veraltet sein; gleicher Wert belegt keine gleiche Exposition.
+    c: Ereignisbezogene Prüfung ist bei wesentlicher Annahmeänderung nötig.
+    d: Anbieterwert ist Input und ersetzt keine Analyse der eigenen Serviceexposition.

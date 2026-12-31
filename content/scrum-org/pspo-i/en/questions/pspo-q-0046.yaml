@@ -1,0 +1,48 @@
+id: pspo-q-0046
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release window is fixed, but customer migration duration varies widely.
+question: Which release or forecast decision is best supported?
+options:
+- id: a
+  text: Promise the full migration on the fixed date.
+- id: b
+  text: Forecast options and state migration assumptions.
+- id: c
+  text: Stop forecasting until every customer is migrated.
+- id: d
+  text: Ask Developers to work nights to reduce variation.
+answer:
+- b
+explanation:
+  correct: The Product Owner should explain what is known, what depends on migration, and how scope or timing may change.
+  wrong:
+    a: The date does not make variable migration effort predictable.
+    c: A useful forecast can be given with explicit assumptions.
+    d: Overtime does not eliminate dependency risk or protect quality.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

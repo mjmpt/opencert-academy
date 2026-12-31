@@ -1,0 +1,22 @@
+id: cism-q-0066
+exam: cism
+lang: de
+scenario: Forschungsplattform hat getrennte Netzzonen, aber alle Pipelines nutzen gleiche Dienstidentität und schreiben in
+  denselben Datenspeicher.
+question: Welchen Designpunkt sollte Sicherheitsarchitektur bearbeiten?
+options:
+- id: a
+  text: Workloadidentität und Datenberechtigung steuern
+- id: b
+  text: Breite jeder Netzzone im Diagramm
+- id: c
+  text: Projektoberfläche gestalten
+- id: d
+  text: Reihenfolge der Architekturfolien
+explanation:
+  correct: Netztrennung unterscheidet Pipelines nicht und begrenzt Datenzugriff nicht. Workloadidentitäten und Berechtigungen
+    brauchen klare Grenzen.
+  wrong:
+    b: Zonengröße kann relevant sein, behandelt aber weder gemeinsame Identität noch Schreibzugriff.
+    c: Oberflächengestaltung hat mit Zugriffslücke nichts zu tun.
+    d: Präsentationsfolge ändert Identitäts- und Datenschutz nicht.

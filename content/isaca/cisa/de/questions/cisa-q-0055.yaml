@@ -1,0 +1,21 @@
+id: cisa-q-0055
+exam: cisa
+lang: de
+scenario: Kunde verlangt Berichtigung eines Datensatzes. Anwendung lässt sich aktualisieren, nachgelagerte
+  Berichte werden aber nur monatlich erneuert.
+question: Welche Kontrolle soll Auditor beurteilen?
+options:
+- id: a
+  text: Ob Anwendungsdatenbank Änderung annimmt.
+- id: b
+  text: Kunden ohne weitere Nachverfolgung warten lassen.
+- id: c
+  text: Verfahren zur Prüfung und Weitergabe der Berichtigung.
+- id: d
+  text: Nur ob Ticket geschlossen wurde.
+explanation:
+  correct: Berichtigung prüft nachgelagerte Systeme und teilt Abschluss korrekt mit.
+  wrong:
+    b: Verzögerung kann nötig sein, muss aber verfolgt und gelöst werden.
+    a: Datenbankannahme beweist nicht aktualisierte Berichtsbestände.
+    d: Ticketerschluss belegt keine systemübergreifende Korrektur.

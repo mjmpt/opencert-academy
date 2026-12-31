@@ -1,0 +1,48 @@
+id: cism-q-0167
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A suspected command-and-control connection reaches one subnet. Network isolation could also disconnect a monitoring
+  service used for safety alerts.
+question: What is the next containment decision input?
+options:
+- id: a
+  text: The incident commander’s preference without system context
+- id: b
+  text: Assess the evidence of spread and the safety impact at each boundary
+- id: c
+  text: Whether the network team can perform the change fastest
+- id: d
+  text: A decision to block all traffic until investigation ends
+answer:
+- b
+explanation:
+  correct: Containment scope must reflect technical evidence and the consequences of disrupting dependent services.
+  wrong:
+    a: A preference without impact evidence may disconnect a service needed for safe operation.
+    c: Speed alone does not establish that the chosen boundary contains the threat safely.
+    d: Blocking all traffic before assessing dependencies may create avoidable operational harm.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident containment methods
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

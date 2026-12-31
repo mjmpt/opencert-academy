@@ -1,0 +1,21 @@
+id: cism-q-0038
+exam: cism
+lang: de
+scenario: Eine neue KI-Funktion wird für begrenzten Pilot genehmigt. Team hat weder zulässige Daten noch Abbruchbedingungen
+  bestimmt.
+question: Welche Kontrolle sollte vor Pilotstart eingerichtet werden?
+options:
+- id: a
+  text: Zulässige KI-Daten, Zugriff, Überwachung und Stoppregeln festlegen
+- id: b
+  text: Nutzende selbst entscheiden lassen, welche Informationen sicher sind
+- id: c
+  text: Zuerst Produktionsdaten nutzen, damit Ergebnisse realistisch sind
+- id: d
+  text: Allgemeiner Sicherheitsbehauptung des Anbieters vertrauen
+explanation:
+  correct: Pilot braucht Umfang und Schutz, da er Informationen offenlegen oder Geschäftsentscheidungen beeinflussen kann.
+  wrong:
+    b: Individuelles Urteil ohne Regel schafft uneinheitliche und riskante Nutzung.
+    c: Produktionsdaten brauchen Zweck und Schutz, nicht nur Realismus.
+    d: Allgemeine Anbieterbehauptung bestimmt weder Organisationsnutzung noch Abbruchkriterien.

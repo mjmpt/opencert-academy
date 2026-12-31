@@ -1,0 +1,22 @@
+id: cism-q-0007
+exam: cism
+lang: fr
+scenario: Un rapport fournisseur couvre l’hébergement, mais exclut le service analytique qui traite des dossiers clients réglementés.
+  Le contrat exige une assurance sur le service complet.
+question: Quelle conclusion est la mieux étayée?
+options:
+- id: a
+  text: Limiter les conclusions au périmètre du rapport
+- id: b
+  text: Le rapport prouve la conformité du service complet
+- id: c
+  text: Le client peut écarter son contrat parce que le fournisseur suit un cadre reconnu
+- id: d
+  text: Le service entier est non conforme parce qu’un composant est exclu
+explanation:
+  correct: Les preuves d’assurance correspondent au service, à la période et aux contrôles couverts. Le composant exclu exige
+    des preuves ou une autre réponse.
+  wrong:
+    b: Le rapport ne prouve pas les contrôles d’un service explicitement hors périmètre.
+    c: Un cadre ne modifie pas automatiquement un contrat ni le devoir du client.
+    d: La lacune est réelle, mais ne prouve pas l’échec de tous les contrôles.

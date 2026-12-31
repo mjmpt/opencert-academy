@@ -1,0 +1,20 @@
+id: cisa-q-0063
+exam: cisa
+lang: es
+scenario: Un proveedor de servicios administrados opera una plataforma de bases de datos. La organización recibe un informe anual de aseguramiento cuyo alcance excluye la capa de acceso configurada por el cliente.
+question: ¿Qué debe hacer el auditor?
+options:
+  - id: a
+    text: Revisar el alcance del aseguramiento y la configuración del cliente.
+  - id: b
+    text: Tratar el informe como cobertura de todos los controles del servicio.
+  - id: c
+    text: Pedir al proveedor que apruebe la conclusión de auditoría.
+  - id: d
+    text: Ignorar el informe y suponer que el proveedor no tiene controles.
+explanation:
+  correct: El aseguramiento debe interpretarse dentro de su alcance y se necesita evidencia aparte sobre las responsabilidades del cliente.
+  wrong:
+    b: Un informe no cubre los controles excluidos.
+    d: El informe puede aportar evidencia útil sobre las áreas que sí cubre.
+    c: El proveedor no aprueba la conclusión del auditor.

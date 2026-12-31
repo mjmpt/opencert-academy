@@ -1,0 +1,20 @@
+id: cisa-q-0051
+exam: cisa
+lang: fr
+scenario: Un comité des risques reçoit une liste de risques technologiques, mais personne ne les lie aux responsables métier ni ne suit les risques acceptés.
+question: Quelle lacune de gouvernance est la plus évidente ?
+options:
+  - id: a
+    text: Les décisions de risque n’ont ni responsables ni suivi
+  - id: b
+    text: Tout risque doit être éliminé avant la poursuite des activités
+  - id: c
+    text: Le comité se réunit trop souvent
+  - id: d
+    text: Seules les équipes techniques doivent gérer le risque technologique
+explanation:
+  correct: La supervision des risques d’entreprise exige responsabilité, acceptation éclairée et suivi du traitement.
+  wrong:
+    d: Les dirigeants métier restent responsables du risque métier.
+    c: La fréquence des réunions ne constitue pas à elle seule une lacune.
+    b: La gestion équilibre traitement et besoins métier; l’élimination n’est pas toujours possible.

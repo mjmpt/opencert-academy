@@ -1,0 +1,22 @@
+id: cism-q-0147
+exam: cism
+lang: fr
+scenario: Une alerte de gravité élevée concerne une connexion externe à un service public. L’alerte n’est pas vérifiée, mais
+  le service traite des dossiers clients sensibles.
+question: Que doit faire le responsable de l’incident ?
+options:
+- id: a
+  text: Déclencher une escalade avec une gravité provisoire pendant que l’équipe valide les preuves
+- id: b
+  text: Clore l’alerte puisque l’événement n’est pas confirmé
+- id: c
+  text: Publier un avis aux clients avant de vérifier les faits de l’incident
+- id: d
+  text: Attendre la prochaine réunion mensuelle de classification
+explanation:
+  correct: Un impact potentiellement élevé justifie une escalade rapide. La classification initiale peut rester provisoire
+    jusqu’à l’obtention de preuves.
+  wrong:
+    b: L’absence de confirmation appelle une enquête, pas une clôture automatique.
+    c: Une communication externe nécessite des faits validés et le circuit d’approbation approprié.
+    d: Un impact potentiel important ne doit pas attendre une réunion mensuelle de routine.

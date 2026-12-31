@@ -1,0 +1,137 @@
+[
+  [
+    "Vision and direction",
+    "A transit product team must compare its sponsor’s mobile request with rider outcomes and service constraints.",
+    [
+      [
+        "pspo-q-0001",
+        "Product decision",
+        "Commit to the mobile application because the sponsor named it.",
+        "Describe the fare outcome and constraints, then compare implementation options.",
+        "Write a list of mobile screens for the first release.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "A Product Vision should express purpose and intended benefit while leaving room to learn about solutions. The request names one implementation, but tunnel connectivity and boarding delays are product context the team must consider."
+      ]
+    ]
+  ],
+  [
+    "Product value",
+    "A billing product team needs to judge whether output data shows customer benefit.",
+    [
+      [
+        "pspo-q-0005",
+        "Product decision",
+        "It establishes that the product reduced reconciliation time.",
+        "It establishes more export requests, but not that reconciliation became easier.",
+        "It establishes that the exports are accurate for all customers.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "Downloads are an output signal. They do not prove that the customer outcome improved. The team needs evidence about actual reconciliation effort and mismatch causes."
+      ]
+    ]
+  ],
+  [
+    "Empirical inspection",
+    "A product team must separate a signal from its cause before adapting.",
+    [
+      [
+        "pspo-q-0011",
+        "Product decision",
+        "Roll back because the raw ticket count increased.",
+        "Inspect comparable rates, ticket causes, and product behavior before deciding.",
+        "Ignore tickets because the release already met its Definition of Done.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The raw count is an observation without enough context to establish cause. Inspect definitions, customer growth, severity, and search-specific evidence before adapting."
+      ]
+    ]
+  ],
+  [
+    "Backlog and team decisions",
+    "A team needs to order work and preserve clear Scrum accountabilities.",
+    [
+      [
+        "pspo-q-0031",
+        "Product decision",
+        "A more ambitious slogan.",
+        "The customer and product benefit that makes the direction understandable.",
+        "A list of every feature needed to lead the market.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "A vision should communicate purpose and intended benefit to people using the product. The slogan does not guide product decisions."
+      ],
+      [
+        "pspo-q-0012",
+        "Product decision",
+        "Assign the most senior Developer to ensure speed.",
+        "Clarify the outcome and dependency, then let Developers organize the plan.",
+        "Ask the Scrum Master to choose the technical design.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The Product Owner clarifies product value and constraints. Developers decide who does what, when, and how."
+      ]
+    ]
+  ],
+  [
+    "Customer and release choices",
+    "A Product Owner must learn about a customer need and weigh release evidence.",
+    [
+      [
+        "pspo-q-0051",
+        "Product decision",
+        "Choose a vendor platform first.",
+        "Describe the outcome for patients and care teams before selecting technology.",
+        "Publish a list of digitization projects.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The product direction should name a meaningful benefit and affected people. The proposed technology is still open to evidence."
+      ],
+      [
+        "pspo-q-0061",
+        "Product decision",
+        "Select a modern portal template.",
+        "Describe the customer outcome and trust constraint before choosing a feature.",
+        "Promise a redesigned portal in the next release.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The direction should explain intended benefit and important context. A portal template is only one possible response."
+      ]
+    ]
+  ],
+  [
+    "Integrated product decisions",
+    "A Scrum Team balances backlog order, stakeholder input, customer evidence, and self-management.",
+    [
+      [
+        "pspo-q-0071",
+        "Product decision",
+        "Mandate identical screens for every region.",
+        "State a product purpose and account for regional constraints.",
+        "List all customs features for the platform.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "A useful direction explains intended benefit while recognizing meaningful product context."
+      ],
+      [
+        "pspo-q-0081",
+        "Product decision",
+        "Optimize only for fewer review steps.",
+        "Clarify the intended experience and balance speed with appropriate review.",
+        "Add a progress bar to every screen.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The direction needs a meaningful outcome and a constraint that protects appropriate review."
+      ],
+      [
+        "pspo-q-0091",
+        "Product decision",
+        "Build more central office charts.",
+        "Connect the direction to the selected clinic outcome.",
+        "Remove rural clinics from all product decisions.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The product vision should connect strategic choices to the benefit for the intended customers."
+      ],
+      [
+        "pspo-q-0096",
+        "Product decision",
+        "Developers cancel the Sprint by majority vote.",
+        "The Product Owner may cancel the Sprint if the goal is obsolete.",
+        "The Scrum Master extends the Sprint to finish old work.",
+        "Use the Product Goal, evidence, accountabilities, and current constraints to choose a response.",
+        "The Product Owner has authority to cancel a Sprint when its Sprint Goal becomes obsolete."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,20 @@
+id: pspo-q-0054
+exam: pspo-i
+lang: zh-hans
+scenario: 多个Backlog item依赖尚未测试的一项数据迁移。
+question: 哪项Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 把所有依赖功能都排在迁移工作之前。
+- id: b
+  text: 尽早检查共同的迁移风险。
+- id: c
+  text: 等每个功能快完成时再检查。
+- id: d
+  text: 请利益相关者投票决定哪个功能先失败。
+explanation:
+  correct: 依赖关系可能改变可行性和顺序。尽早学习有助于更好地排序Product Backlog。
+  wrong:
+    a: 依赖功能可能受阻或需要重新设计。
+    c: 晚发现会增加返工并降低预测质量。
+    d: 投票无法解决共同的技术风险。

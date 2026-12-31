@@ -1,0 +1,51 @@
+id: cisa-q-0016
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A project audit is scheduled just before release. The system handles refunds, but the project team has not reconciled
+  its risk register with recent design changes.
+question: Which planning action best addresses the concern?
+options:
+- id: a
+  text: Validate changes and risks with accountable owners
+- id: b
+  text: Test only low-risk features to avoid delaying release
+- id: c
+  text: Use the project schedule as the sole basis for audit scope
+- id: d
+  text: Accept the register as complete without comparing it to the design
+answer:
+- a
+explanation:
+  correct: Current design changes can alter risks and controls, so the auditor should validate the risk picture with owners.
+  wrong:
+    c: Schedule pressure does not define audit scope.
+    d: A risk register needs corroboration against current system design.
+    b: High-impact refund processing should not be excluded merely for convenience.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Risk-Based Audit Planning
+  - Conduct audits in accordance with IS audit standards and a risk based IS audit strategy
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - providing senior leaders/executives with the information needed to determine appropriate courses of action in response
+    to identified risks
+  - risk assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

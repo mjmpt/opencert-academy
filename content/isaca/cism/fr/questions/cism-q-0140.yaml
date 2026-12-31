@@ -1,0 +1,22 @@
+id: cism-q-0140
+exam: cism
+lang: fr
+scenario: Après la fin d’un processus temporaire de centre d’appels, certains dossiers d’inscription restent dans des feuilles
+  locales et d’autres ont été saisis dans le système restauré.
+question: Qui doit superviser le rapprochement ?
+options:
+- id: a
+  text: Le propriétaire du processus métier, avec l’appui des équipes système et dossiers
+- id: b
+  text: L’équipe des installations qui a fourni l’autre bureau
+- id: c
+  text: Le fournisseur de téléphonie, qui n’a pas accès aux dossiers de cas
+- id: d
+  text: Tout employé qui repère une entrée en double
+explanation:
+  correct: Le propriétaire du processus métier répond de l’exhaustivité et de l’exactitude des dossiers, avec l’appui des
+    rôles techniques et de tenue des dossiers.
+  wrong:
+    b: Le soutien des installations ne porte pas la responsabilité de l’exhaustivité des transactions d’inscription.
+    c: Le fournisseur de téléphonie ne peut rapprocher des dossiers métier qu’il ne gère pas.
+    d: Les signalements individuels aident, mais un propriétaire nommé coordonne le rapprochement complet.

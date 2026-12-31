@@ -1,0 +1,21 @@
+id: cism-q-0178
+exam: cism
+lang: es
+scenario: El análisis detectó que faltaba la ruta de contacto del proveedor. El responsable de proveedores está disponible
+  y el líder del incidente es dueño del plan.
+question: ¿Quién debe ser responsable de la acción correctiva?
+options:
+- id: a
+  text: Solo el responsable de proveedores
+- id: b
+  text: El líder del incidente actualiza el plan con datos validados por el responsable de proveedores
+- id: c
+  text: El auditor que detectó la brecha
+- id: d
+  text: Nadie porque el servicio ya se restauró
+explanation:
+  correct: El líder del incidente es dueño del plan y el responsable de proveedores aporta y valida contactos.
+  wrong:
+    a: El responsable aporta contactos, pero no es dueño del plan de incidentes del cliente.
+    c: El auditor detecta la brecha, pero no es dueño operativo de corregir el plan.
+    d: La restauración no elimina una brecha identificada del plan.

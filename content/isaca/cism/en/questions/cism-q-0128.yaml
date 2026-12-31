@@ -1,0 +1,48 @@
+id: cism-q-0128
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A response plan can be accessed only through the corporate identity service, which may be unavailable during a cyber
+  incident.
+question: What resilience gap should the plan owner address?
+options:
+- id: a
+  text: Provide responders secure access to current plans
+- id: b
+  text: A larger document that includes every system configuration
+- id: c
+  text: A requirement that all responders memorize the entire plan
+- id: d
+  text: A change that removes all access controls from the plan
+answer:
+- a
+explanation:
+  correct: The plan needs a protected access path that remains available when the normal identity dependency is affected.
+  wrong:
+    b: Document size does not solve access during an identity outage.
+    c: Memorization is not a reliable substitute for current operational instructions.
+    d: Removing access control can expose sensitive response details.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident response plan
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cism-q-0134
+exam: cism
+lang: es
+scenario: El análisis de impacto de una agencia permite que una aplicación de reportes esté caída varios
+  días. Una regulación nueva exige reportar en un plazo menor.
+question: ¿Qué debe hacer continuidad?
+options:
+- id: a
+  text: Revisar las premisas de impacto con responsables del negocio y de asuntos legales
+- id: b
+  text: Mantener el objetivo anterior porque se aprobó el año pasado
+- id: c
+  text: Fijar el objetivo más rápido posible sin evaluar su viabilidad
+- id: d
+  text: Esperar a que se incumpla un informe para revisar el análisis
+explanation:
+  correct: Un cambio de obligación puede invalidar las premisas anteriores de impacto y recuperación,
+    por lo que hay que revisar el análisis.
+  wrong:
+    b: La aprobación anterior no convierte una premisa desactualizada en vigente.
+    c: El objetivo debe basarse en la necesidad del negocio y en la capacidad alcanzable.
+    d: Esperar a que se incumpla una obligación no es una respuesta adecuada a un cambio conocido.

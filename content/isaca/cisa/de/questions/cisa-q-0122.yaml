@@ -1,0 +1,21 @@
+id: cisa-q-0122
+exam: cisa
+lang: de
+scenario: Überwachungsteam sagt, Anwendungsprotokolle würden vollständig gesammelt, aber Ausfall der Aufnahme
+  löst keine Warnung aus.
+question: Welche Kontrolllücke ist am direktesten?
+options:
+- id: a
+  text: Bei Wartung soll Protokollierung stoppen.
+- id: b
+  text: Protokolle sind zwingend falsch.
+- id: c
+  text: Anwendung erzeugt zu viele Ereignisse.
+- id: d
+  text: Sammelausfälle könnten unentdeckt bleiben.
+explanation:
+  correct: Gesundheit der Quelle muss überwacht werden, damit fehlende Ereignisse sichtbar sind.
+  wrong:
+    c: Menge kann Management brauchen, erklärt stillen Verlust aber nicht.
+    b: Nichts belegt Ungenauigkeit erfasster Protokolle.
+    a: Wartungslücke muss genehmigt, sichtbar und behoben sein.

@@ -1,0 +1,22 @@
+id: cism-q-0092
+exam: cism
+lang: fr
+scenario: Une entreprise renforce la vérification à la connexion, mais la récupération du compte permet encore à un appelant
+  de modifier le téléphone enregistré avec seulement un nom et une date de naissance.
+question: Quelle lacune de conception faut-il traiter ?
+options:
+- id: a
+  text: Mesurer le nouveau contrôle de connexion uniquement selon les connexions réussies
+- id: b
+  text: Examiner et valider le contrôle de récupération
+- id: c
+  text: Supprimer la surveillance, puisque la connexion est plus robuste
+- id: d
+  text: Remplacer la politique de compte par un document plus long
+explanation:
+  correct: Les contrôles doivent être évalués sur tout le processus. Un parcours de récupération faible peut contourner une
+    authentification plus forte.
+  wrong:
+    a: Les connexions réussies ne révèlent pas si la récupération peut être détournée.
+    c: Une vérification renforcée à la connexion ne supprime pas le besoin de surveillance.
+    d: La longueur du document ne corrige pas une faiblesse précise de récupération.

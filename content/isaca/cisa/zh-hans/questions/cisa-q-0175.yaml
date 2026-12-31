@@ -1,0 +1,20 @@
+id: cisa-q-0175
+exam: cisa
+lang: zh-hans
+scenario: 帮助台员工接到自称高管者的电话，对方紧急要求重置多因素身份验证。
+question: 哪项保障措施最能处理这一攻击方式？
+options:
+  - id: a
+    text: 将重置码发送到对方提供的电话号码。
+  - id: b
+    text: 让来电者确认高管的姓名。
+  - id: c
+    text: 更改访问权限前独立验证身份。
+  - id: d
+    text: 因为请求紧急而立即完成重置。
+explanation:
+  correct: 在恢复访问流程中独立验证身份，可以降低社会工程风险。
+  wrong:
+    a: 对方提供的目的地可能由攻击者控制。
+    b: 知道姓名不能证明身份。
+    d: 紧急要求可能是操纵手段。

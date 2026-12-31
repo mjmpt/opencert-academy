@@ -1,0 +1,20 @@
+id: cism-q-0172
+exam: cism
+lang: de
+scenario: Genehmigte Kundennachricht über Portal versandt, Zustellbericht zeigt aber mehrere unzustellbare Adressen.
+question: Was sollte Kommunikationsverantwortung als Nächstes tun?
+options:
+- id: a
+  text: Versand als vollständig melden, da Portal Upload akzeptiert
+- id: b
+  text: Genehmigten Ersatzweg für unzustellbare Meldungen nutzen
+- id: c
+  text: Nachricht ungeprüft öffentlich stellen
+- id: d
+  text: Zustellbericht nach Frist löschen
+explanation:
+  correct: Portalannahme belegt nicht Zustellung; offene Empfänger brauchen genehmigten Folgeweg.
+  wrong:
+    a: Portal bestätigt Upload, nicht Zustellung an alle.
+    c: Öffentliche Meldung kann über genehmigtes Publikum und Inhalt hinausgehen.
+    d: Zustellbericht belegt offene Empfänger und bleibt aufbewahrt.

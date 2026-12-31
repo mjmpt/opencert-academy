@@ -1,0 +1,21 @@
+id: cism-q-0043
+exam: cism
+lang: de
+scenario: Kontrollprüfung fand fehlende Freigabe privilegierten Zugriffs in einer Geschäftseinheit. Stichproben anderer Einheiten
+  zeigten Freigabe.
+question: Wie sollte Feststellung beschrieben werden?
+options:
+- id: a
+  text: Als bestätigtes unternehmensweites Versagen aller Zugriffskontrollen
+- id: b
+  text: Defizit auf betroffene Einheit begrenzen
+- id: c
+  text: Als bestandene Kontrolle, da die meisten Einheiten Beleg lieferten
+- id: d
+  text: Als Richtlinienverstoß der prüfenden Person
+explanation:
+  correct: Feststellung entspricht Belegen und Umfang. Organisation kann prüfen, ob Problem isoliert oder systemisch ist.
+  wrong:
+    a: Beleg aus einer Einheit zeigt kein Versagen in allen Einheiten.
+    c: Andere bestandene Stichproben beseitigen bestätigte Lücke nicht.
+    d: Prüfende Person hat Zustand entdeckt und verantwortet Kontrolle deshalb nicht.

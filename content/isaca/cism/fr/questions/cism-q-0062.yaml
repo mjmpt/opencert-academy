@@ -1,0 +1,22 @@
+id: cism-q-0062
+exam: cism
+lang: fr
+scenario: Un tableau de direction rapporte le délai moyen de correction. La moyenne s’est améliorée, mais un constat fournisseur
+  à fort impact est ouvert depuis cinq mois.
+question: Quel ajustement de rapport est le plus utile?
+options:
+- id: a
+  text: Retirer l’ancien constat car il fausse la tendance
+- id: b
+  text: Montrer les exceptions anciennes et à fort impact à côté des moyennes
+- id: c
+  text: Remplacer la moyenne par le nombre de tickets clos
+- id: d
+  text: Rapporter uniquement la note générale du fournisseur
+explanation:
+  correct: Une moyenne peut masquer un cas extrême important. L’âge, l’impact, le périmètre et l’action du responsable apportent
+    le contexte nécessaire.
+  wrong:
+    a: Retirer le cas extrême cache l’exposition au lieu de l’expliquer.
+    c: Le nombre de tickets clos ne montre pas le risque important non résolu.
+    d: Une note générale peut omettre le constat ancien et la réponse nécessaire.

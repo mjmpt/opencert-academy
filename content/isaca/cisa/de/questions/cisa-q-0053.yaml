@@ -1,0 +1,21 @@
+id: cisa-q-0053
+exam: cisa
+lang: de
+scenario: Geschäftsbereich akzeptiert bekannte Zugriffslücke sechs Monate. Ausnahme nennt weder Risikoeigentümer
+  noch Ablaufprüfung oder Kompensation.
+question: Was sollte der Auditor folgern?
+options:
+- id: a
+  text: Ausnahme gilt bis Nutzer Schaden meldet.
+- id: b
+  text: Auditor sollte Ersatzkontrolle selbst auswählen.
+- id: c
+  text: Risikoannahme hat unzureichende Aufsicht.
+- id: d
+  text: Managementannahme behebt Lücke.
+explanation:
+  correct: Risikoannahme nennt Verantwortliche, Umfang, Grund und Prüf- oder Behandlungsbedingungen.
+  wrong:
+    d: Annahme dokumentiert Exposition, beseitigt sie aber nicht.
+    b: Management wählt Kontrollen; Auditor bewertet und empfiehlt.
+    a: Auf Schaden zu warten ist keine angemessene Prüfung.

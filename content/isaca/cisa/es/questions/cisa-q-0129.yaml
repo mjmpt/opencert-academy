@@ -1,0 +1,20 @@
+id: cisa-q-0129
+exam: cisa
+lang: es
+scenario: Una base de datos restaurada supera una comprobación de infraestructura, pero ningún responsable del negocio verifica los totales de transacciones ni el comportamiento de la aplicación.
+question: ¿Qué debe exigir el aseguramiento de recuperación?
+options:
+  - id: a
+    text: Una segunda comprobación de infraestructura.
+  - id: b
+    text: Declarar completa la restauración cuando inicia el servidor.
+  - id: c
+    text: Validar los datos restaurados y los flujos prioritarios del negocio.
+  - id: d
+    text: Una cuenta nueva de administrador de bases de datos.
+explanation:
+  correct: Una recuperación utilizable necesita validar los datos y el negocio además de la disponibilidad de infraestructura.
+  wrong:
+    a: Las comprobaciones de infraestructura no demuestran la integridad de las transacciones.
+    d: Una cuenta nueva no valida los datos restaurados.
+    b: Que el servidor esté activo no demuestra que el servicio esté listo.

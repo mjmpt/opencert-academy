@@ -1,0 +1,20 @@
+id: pspo-q-0062
+exam: pspo-i
+lang: ja
+scenario: Product Goalは配達状況の信頼性を目指します。新しい証拠では、顧客が必要なのは状況イベントの追加ではなく正確な到着時間帯です。
+question: Product Ownerはこの製品情報にどう応じるべきですか。
+options:
+- id: a
+  text: 当初の計画どおり状況イベントを増やす。
+- id: b
+  text: 価値ある成果を保ちながら案を適応する。
+- id: c
+  text: Product Goalを「到着時間欄を追加」に変える。
+- id: d
+  text: 詳細が変わったのでGoalを捨てる。
+explanation:
+  correct: 解決策を変えてもGoalは有用なままかもしれません。目標状態が今も重要かを検査します。
+  wrong:
+    a: イベントを増やしても顧客ニーズに応えない可能性があります。
+    c: 欄の名前は解決策の詳細であり、製品の将来状態ではありません。
+    d: 解決策形式の新しい知見だけでGoalが無効になるわけではありません。

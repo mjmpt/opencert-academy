@@ -1,0 +1,20 @@
+id: cisa-q-0177
+exam: cisa
+lang: es
+scenario: Un equipo cierra tickets de vulnerabilidad cuando despliega parches, pero no verifica la instalación ni vuelve a probar los sistemas afectados.
+question: ¿Qué control de pruebas falta?
+options:
+  - id: a
+    text: Repetir la prueba en el entorno afectado.
+  - id: b
+    text: Una segunda licencia de escáner.
+  - id: c
+    text: Una reunión mensual sobre tickets abiertos.
+  - id: d
+    text: Una escala nueva de gravedad.
+explanation:
+  correct: La corrección debe validarse en el entorno objetivo antes de cerrar el asunto.
+  wrong:
+    b: Más licencias no establecen evidencia posterior a la corrección.
+    c: Las reuniones no demuestran que se haya aplicado el parche.
+    d: Una escala de gravedad no verifica el tratamiento.

@@ -1,0 +1,21 @@
+id: cism-q-0118
+exam: cism
+lang: de
+scenario: Anbieter erfüllt Verfügbarkeit, aber Kundenincident wurde verspätet gemeldet, da Hinweis an unbeobachtetes gemeinsames
+  Postfach ging.
+question: Was sollte Serviceeigentümer verbessern?
+options:
+- id: a
+  text: Zuständigkeit für Meldung, Eskalation und Zustellbeleg zuweisen
+- id: b
+  text: Farbe der öffentlichen Statusseite
+- id: c
+  text: Zahl jährlicher Lieferantenfragebögen erhöhen
+- id: d
+  text: Nur Vertragsverlängerungsdatum ändern
+explanation:
+  correct: Verfügbarkeitswert regelt Meldung nicht. Kunde braucht überwachten internen Weg und verantwortete Reaktion.
+  wrong:
+    b: Darstellung behebt verpasste Meldung nicht.
+    c: Fragebogenanzahl stellt keine Zustellung an Eigentümer sicher.
+    d: Verlängerung löst aktuellen Meldeablauf nicht.

@@ -1,0 +1,20 @@
+id: cisa-q-0046
+exam: cisa
+lang: es
+scenario: Un procedimiento de cambios exige un plan de reversión para implementaciones de alto impacto. Varios cambios de producción no tienen evidencia de reversión, pero se aprobaron como emergencias.
+question: ¿Cuál es la mejor respuesta de auditoría?
+options:
+  - id: a
+    text: Tratar automáticamente como conformes todas las emergencias aprobadas.
+  - id: b
+    text: Ignorar la condición porque el procedimiento solo aplica a cambios rutinarios.
+  - id: c
+    text: Concluir que cada cambio causó una interrupción.
+  - id: d
+    text: Evaluar las excepciones de emergencia y las alternativas de recuperación.
+explanation:
+  correct: El auditor debe evaluar cómo se trató el riesgo en los cambios de emergencia y si se siguió el proceso de excepción.
+  wrong:
+    a: La aprobación por sí sola no demuestra que se consideraran todas las salvaguardas requeridas.
+    b: Las disposiciones de emergencia también requieren controles y revisión definidos.
+    c: La falta de evidencia de reversión no demuestra que hubiera una interrupción.

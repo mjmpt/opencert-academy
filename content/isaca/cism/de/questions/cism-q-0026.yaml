@@ -1,0 +1,21 @@
+id: cism-q-0026
+exam: cism
+lang: de
+scenario: Zwei Geschäftseinheiten ordnen ähnliche Zugriffskontrollen unterschiedlichen Rahmenbegriffen zu. Führungskräfte
+  können Abdeckung nicht vergleichen und eine Zuordnung lässt Lieferantenadministratoren aus.
+question: Was sollte Governance verantworten?
+options:
+- id: a
+  text: Sofort identische Kontrollformulierungen aller Einheiten verlangen
+- id: b
+  text: Ergebnisse, Umfang und Lücken über Rahmen hinweg abgleichen
+- id: c
+  text: Rahmen der größten Einheit wählen, ohne Lücke zu prüfen
+- id: d
+  text: Beide Zuordnungen als vollständig gedeckt melden, da Begriffe ähnlich sind
+explanation:
+  correct: Abgleich vergleicht Ergebnisse, Umfang, Eigentümer und Belege. Ähnliche Begriffe beweisen keine gleichwertige Abdeckung.
+  wrong:
+    a: Einheitliche Begriffe helfen, aber sofortige Standardisierung zeigt nicht gleiche Ergebnisse.
+    c: Verbreitung im Unternehmen löst ausgelassenen Lieferantenumfang nicht.
+    d: Ähnliche Bezeichnungen stützen keine volle Abdeckung, wenn Lieferantenadmins fehlen.

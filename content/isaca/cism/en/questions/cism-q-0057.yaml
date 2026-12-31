@@ -1,0 +1,48 @@
+id: cism-q-0057
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database administrator requests an exception, applies it, and marks the same ticket as independently reviewed.
+  The exception affects access to regulated records.
+question: Which governance change is most suitable?
+options:
+- id: a
+  text: Keep the process because one administrator can act more quickly
+- id: b
+  text: Separate approval and review from implementation
+- id: c
+  text: Ask the administrator to write a longer explanation in the ticket
+- id: d
+  text: Remove the exception record so no conflict exists
+answer:
+- b
+explanation:
+  correct: Sensitive exceptions need clear risk approval and a suitable review separate from implementation where practical.
+  wrong:
+    a: Speed does not remove the need for accountability and review of regulated access.
+    c: More explanation does not create independent approval or evidence review.
+    d: Removing the record hides the decision instead of correcting the control weakness.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk and control ownership
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

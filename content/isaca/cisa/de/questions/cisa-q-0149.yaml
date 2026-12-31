@@ -1,0 +1,20 @@
+id: cisa-q-0149
+exam: cisa
+lang: de
+scenario: Temperaturwarnung wird getestet, Nachricht landet nachts aber in unbeaufsichtigtem Postfach.
+question: Was ist zentrale Kontrolllücke?
+options:
+- id: a
+  text: Warnung hat Standardformat.
+- id: b
+  text: Sensor ist nicht sichtbar.
+- id: c
+  text: Niemand testete Reaktion auf Warnung.
+- id: d
+  text: Serverraum hat Kartenleser.
+explanation:
+  correct: Erkennung braucht zuständige Empfänger und Eskalation, die Handlung auslöst.
+  wrong:
+    b: Sensoransicht ist nicht Reaktionsproblem.
+    a: Format beweist keine Bestätigung.
+    d: Zutritt behandelt Temperaturreaktion nicht.

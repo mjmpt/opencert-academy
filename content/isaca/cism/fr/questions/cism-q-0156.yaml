@@ -1,0 +1,21 @@
+id: cism-q-0156
+exam: cism
+lang: fr
+scenario: Les analystes consignent l’isolation d’un terminal dans une console et l’approbation métier dans un ticket. Lors
+  d’une revue, personne ne peut relier la commande à l’approbation.
+question: Quelle exigence d’intégration des outils répond à cette lacune ?
+options:
+- id: a
+  text: Relier les approbations, les preuves, les horodatages et les actions au dossier d’incident
+- id: b
+  text: Envoyer chaque alerte dans le même canal de discussion
+- id: c
+  text: Autoriser les analystes à modifier le ticket après le confinement
+- id: d
+  text: Remplacer l’outil de tickets par un tableau de bord des terminaux
+explanation:
+  correct: Un dossier lié et synchronisé dans le temps préserve la relation entre l’autorisation et l’action.
+  wrong:
+    b: Un canal de discussion partagé ne relie pas une commande d’isolation à son enregistrement d’autorisation.
+    c: Modifier le ticket après l’action peut affaiblir l’intégrité de la trace de décision.
+    d: Un tableau de bord des terminaux ne remplace ni l’approbation métier ni le dossier de preuves du cas.

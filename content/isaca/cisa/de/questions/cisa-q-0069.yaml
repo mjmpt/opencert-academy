@@ -1,0 +1,21 @@
+id: cisa-q-0069
+exam: cisa
+lang: de
+scenario: Nenner einer Leistungskennzahl ändert sich monatlich mit neuen Systemen; Bericht zeigt steigenden
+  Prozentwert.
+question: Was sollte Auditor tun?
+options:
+- id: a
+  text: Verbesserung wegen Anstieg annehmen.
+- id: b
+  text: Formel und Population der Kennzahl validieren.
+- id: c
+  text: Nur letzten Monat vergleichen.
+- id: d
+  text: Nenner entfernen lassen.
+explanation:
+  correct: Trend braucht stabile oder erklärte Definitionen und Population.
+  wrong:
+    a: Anstieg kann durch Nenneränderung entstehen.
+    d: Nenner ist für interpretierbare Rate nötig.
+    c: Ein Monat zeigt keinen Trend.

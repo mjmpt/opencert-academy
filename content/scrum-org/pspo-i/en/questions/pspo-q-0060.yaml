@@ -1,0 +1,47 @@
+id: pspo-q-0060
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Sprint task takes longer than expected, but the Sprint Goal remains useful.
+question: How should the team respond while preserving self-management?
+options:
+- id: a
+  text: The Product Owner assigns the remaining work to a specialist.
+- id: b
+  text: The Scrum Master extends the Sprint.
+- id: c
+  text: Stakeholders add more people to the team.
+- id: d
+  text: Developers adapt the plan and discuss scope with the Product Owner.
+answer:
+- d
+explanation:
+  correct: Developers adapt the Sprint Backlog plan. Scope may be clarified and renegotiated while protecting the goal.
+  wrong:
+    a: Individual assignment is for Developers to decide.
+    b: The Sprint is not extended to absorb a forecast miss.
+    c: Adding people mid-Sprint is not an automatic solution and does not change the goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

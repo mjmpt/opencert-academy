@@ -1,0 +1,49 @@
+id: cism-q-0058
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared identity control serves three products. The control team owns the connector, while each product owner approves
+  business roles.
+question: How should ownership be represented?
+options:
+- id: a
+  text: Assign the connector team as owner of every product’s business risk
+- id: b
+  text: Assign risk to a committee without naming an accountable role
+- id: c
+  text: Assign service risk and shared control owners
+- id: d
+  text: Remove product owners because identity is centrally managed
+answer:
+- c
+explanation:
+  correct: Shared control ownership does not remove each service’s business accountability. Both the shared control and service
+    risks need clear owners.
+  wrong:
+    a: The connector team operates a control but does not automatically own each product’s business risk.
+    b: A committee may govern decisions, but accountability still needs a named role.
+    d: Central identity management does not eliminate business decisions about product access.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk and control ownership
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: pspo-q-0091
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants to serve small rural clinics, but its product vision focuses only on central office reporting.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: Build more central office charts.
+- id: b
+  text: Remove rural clinics from all product decisions.
+- id: c
+  text: Connect direction to clinic outcomes.
+- id: d
+  text: Set a reporting release date.
+answer:
+- c
+explanation:
+  correct: The product vision should connect strategic choices to the benefit for the intended customers.
+  wrong:
+    a: More reports may not improve the clinic service.
+    b: Excluding the target customers undermines the stated strategy.
+    d: A date does not describe the customer outcome.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

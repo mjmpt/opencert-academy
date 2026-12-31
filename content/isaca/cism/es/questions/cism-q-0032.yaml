@@ -1,0 +1,21 @@
+id: cism-q-0032
+exam: cism
+lang: es
+scenario: El proyecto de recuperación depende de redes, aplicaciones y soporte del proveedor. Los equipos ya tienen un plazo
+  regulatorio comprometido.
+question: ¿Qué debe hacer el patrocinador antes de confirmar fechas?
+options:
+- id: a
+  text: Anunciar la fecha original
+- id: b
+  text: Agregar más tareas al plan
+- id: c
+  text: Presentar capacidad y dependencias para que líderes resuelvan prioridades
+- id: d
+  text: Pedir al proveedor que establezca prioridad empresarial
+explanation:
+  correct: La capacidad y prioridades en conflicto deben resolverse antes de fijar el calendario.
+  wrong:
+    a: Anunciar sin revisar recursos aumenta riesgo de incumplimiento.
+    b: Más tareas no resuelven falta de capacidad.
+    d: El proveedor no decide prioridades empresariales del cliente.

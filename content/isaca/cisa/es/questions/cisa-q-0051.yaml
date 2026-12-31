@@ -1,0 +1,20 @@
+id: cisa-q-0051
+exam: cisa
+lang: es
+scenario: Un comité de riesgos empresariales recibe una lista de riesgos tecnológicos, pero nadie los vincula con responsables del negocio ni hace seguimiento a la exposición aceptada.
+question: ¿Qué brecha de gobernanza es más evidente?
+options:
+  - id: a
+    text: Las decisiones de riesgo carecen de responsables y seguimiento.
+  - id: b
+    text: Todo riesgo debe eliminarse antes de que continúe el negocio.
+  - id: c
+    text: El comité se reúne con demasiada frecuencia.
+  - id: d
+    text: Solo los equipos técnicos deben gestionar el riesgo tecnológico.
+explanation:
+  correct: La supervisión empresarial de riesgos requiere responsables, aceptación informada y seguimiento del tratamiento.
+  wrong:
+    d: Los líderes de negocio conservan la responsabilidad por el riesgo empresarial.
+    c: La frecuencia de reuniones por sí sola no establece una brecha de gobernanza.
+    b: La gestión de riesgos equilibra el tratamiento con las necesidades del negocio. No siempre es posible eliminarlos.

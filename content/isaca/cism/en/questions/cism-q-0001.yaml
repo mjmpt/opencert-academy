@@ -1,0 +1,50 @@
+id: cism-q-0001
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clinic network is standardizing access during a merger. The security team proposes blocking all emergency access
+  outside the main site, while clinical leaders warn that urgent care continues during network outages.
+question: What should the security manager do first?
+options:
+- id: a
+  text: Approve the central rule because consistent controls are the main governance outcome
+- id: b
+  text: Map care needs, then consult the owner
+- id: c
+  text: Ask the identity vendor to decide which emergency access the clinics need
+- id: d
+  text: Delay the decision until the merger has completed every system migration
+answer:
+- b
+explanation:
+  correct: The manager must understand the organization’s care purpose and operating culture before selecting a restrictive
+    control. The clinical owner can validate service needs, while security assesses safeguards.
+  wrong:
+    a: Consistency helps governance, but a rule that blocks urgent care may conflict with the service purpose and has not
+      been assessed against the failure workflow.
+    c: A vendor can explain product behavior but cannot decide the clinic’s business need or accept its risk.
+    d: The risk exists during transition and needs an interim decision, not an automatic delay until migration ends.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational purpose and culture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

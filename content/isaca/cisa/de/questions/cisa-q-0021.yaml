@@ -1,0 +1,21 @@
+id: cisa-q-0021
+exam: cisa
+lang: de
+scenario: Drei Aufträge konkurrieren um einen Datenbankspezialisten. Feldarbeit überschneidet sich, und
+  ein Bericht ist dem Prüfungsausschuss fällig.
+question: Welche Managementmaßnahme ist am besten?
+options:
+- id: a
+  text: Allen Aufträgen unabhängig vom Risiko gleiche Stunden geben.
+- id: b
+  text: Qualifizierte Ressourcen nach Risiko und Frist zuweisen.
+- id: c
+  text: Auftrag mit am wenigsten kooperativem Eigentümer abbrechen.
+- id: d
+  text: Spezialisten ohne Umfang oder Aufsicht arbeiten lassen.
+explanation:
+  correct: Ressourcenzuteilung berücksichtigt Risiko, Kompetenz, Zeit und genehmigten Bedarf.
+  wrong:
+    c: Kooperation allein bestimmt keine Prüfungspriorität.
+    d: Spezialistenarbeit braucht Umfang, Anleitung und Prüfung.
+    a: Gleiche Zeit kann knappe Fachkompetenz falsch verteilen.

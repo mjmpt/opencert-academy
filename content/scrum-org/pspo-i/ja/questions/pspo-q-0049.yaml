@@ -1,0 +1,20 @@
+id: pspo-q-0049
+exam: pspo-i
+lang: ja
+scenario: Product Backlog itemがDefinition of Doneを満たしました。準備できていればSprint Review前にリリースできます。
+question: 成果物や品質状態について正しい説明はどれですか。
+options:
+- id: a
+  text: Sprint Reviewは価値提供の関門ではない。
+- id: b
+  text: IncrementはSprint Reviewの承認まで待たなければならない。
+- id: c
+  text: IncrementがDoneか決められるのはProduct Ownerだけである。
+- id: d
+  text: Definition of Doneを満たさずに項目をリリースできる。
+explanation:
+  correct: DoneのIncrementはSprint終了前にも提供できます。Sprint Reviewは検査と適応を支援しますが、リリースの関門ではありません。
+  wrong:
+    b: ScrumはReviewまで待つことを求めません。
+    c: DevelopersはDefinition of Doneに従います。Product OwnerだけがDoneを宣言するわけではありません。
+    d: Incrementの一部となる作業はDefinition of Doneを満たす必要があります。

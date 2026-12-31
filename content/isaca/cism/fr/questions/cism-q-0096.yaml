@@ -1,0 +1,21 @@
+id: cism-q-0096
+exam: cism
+lang: fr
+scenario: Les dirigeants voient le nombre mensuel d’analyses de sécurité, sans savoir si les services importants sont couverts
+  ni si les constats ont été corrigés.
+question: Quelle conception d’indicateur soutiendrait mieux une décision ?
+options:
+- id: a
+  text: Définir la population, la couverture, les preuves, le propriétaire et le seuil de décision
+- id: b
+  text: Augmenter de 25 % la cible de nombre d’analyses
+- id: c
+  text: Rapporter uniquement le nombre de licences d’analyse achetées
+- id: d
+  text: Additionner les analyses et les formations achevées
+explanation:
+  correct: Une mesure utile précise le périmètre et le résultat, a un propriétaire et relie un seuil à une action de gestion.
+  wrong:
+    b: Faire plus d’analyses ne prouve pas que les services critiques sont couverts ou que les constats sont résolus.
+    c: Le nombre de licences est une ressource, pas une mesure de résultat de sécurité.
+    d: Additionner des volumes d’activité sans rapport produit un total peu utile à la décision.

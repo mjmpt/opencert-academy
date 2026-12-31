@@ -1,0 +1,20 @@
+id: cisa-q-0105
+exam: cisa
+lang: fr
+scenario: Après une alerte, un opérateur relance un traitement sans vérifier si la première exécution s’est terminée en partie.
+question: Quel est le risque clé ?
+options:
+  - id: a
+    text: Les alertes ne doivent pas être envoyées aux opérateurs
+  - id: b
+    text: Toute relance est non autorisée
+  - id: c
+    text: L’opérateur a agi trop vite, quel que soit l’état du traitement
+  - id: d
+    text: Vérifier l’état partiel et les contrôles de reprise avant relance
+explanation:
+  correct: Les procédures de reprise doivent tenir compte d’une exécution partielle et préserver l’intégrité des transactions.
+  wrong:
+    c: La rapidité n’est pas seule en cause; l’état compte.
+    a: Les opérateurs ont besoin d’alertes pour gérer les échecs.
+    b: Une relance peut être autorisée si elle est contrôlée.

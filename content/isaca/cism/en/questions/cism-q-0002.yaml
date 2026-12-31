@@ -1,0 +1,49 @@
+id: cism-q-0002
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support department reports few security incidents. Staff say they avoid reporting mistakes because managers blame
+  the person who raises them.
+question: Which evidence would best help the security manager assess the reporting culture?
+options:
+- id: a
+  text: The number of published policies in the support department
+- id: b
+  text: The count of annual course completions for support staff
+- id: c
+  text: Review interviews, trends, and manager responses
+- id: d
+  text: The percentage of systems covered by endpoint software
+answer:
+- c
+explanation:
+  correct: Culture is reflected in actual behavior. Interviews, reporting patterns, and management responses help distinguish
+    a healthy reporting process from suppressed reporting.
+  wrong:
+    a: Policy volume shows documentation, not whether staff feel safe reporting incidents.
+    b: Course completion does not show whether employees report concerns or how managers respond.
+    d: Endpoint coverage measures technical control scope, not the human reporting culture.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational purpose and culture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

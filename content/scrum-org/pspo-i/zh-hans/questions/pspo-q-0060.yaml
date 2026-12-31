@@ -1,0 +1,20 @@
+id: pspo-q-0060
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint任务耗时超过预期，但Sprint Goal仍然有价值。
+question: 如何回应才能保持自我管理？
+options:
+- id: a
+  text: Product Owner把剩余工作分配给专家。
+- id: b
+  text: Scrum Master延长Sprint。
+- id: c
+  text: 利益相关者增加团队人数。
+- id: d
+  text: Developers调整计划并讨论范围。
+explanation:
+  correct: Developers调整Sprint Backlog计划。团队可以在保护目标的同时澄清并重新协商范围。
+  wrong:
+    a: 个人工作分配由Developers决定。
+    b: 不能通过延长Sprint来吸收预测偏差。
+    c: Sprint中途增加人员并非自动的解决方案，也不会改变目标。

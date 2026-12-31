@@ -1,0 +1,21 @@
+id: cism-q-0053
+exam: cism
+lang: de
+scenario: Lieferantenkontrolle kann Vertragsanforderung bis Verlängerungstermin nicht erfüllen. Serviceeigentümer will Lücke
+  sechs Monate annehmen.
+question: Welche Informationen gehören in Annahmeantrag?
+options:
+- id: a
+  text: Nur gewünschtes Verlängerungsdatum des Anbieters
+- id: b
+  text: Erklärung, Vertrag werde ungeachtet Risiko verlängert
+- id: c
+  text: Service, Restrisiko, Schutz, Eigentümer und Prüfung dokumentieren
+- id: d
+  text: Marketingbeschreibung des Lieferanten
+explanation:
+  correct: Annahmeentscheidung braucht Umfang, Restrisiko, Schutz, Befugnis und Prüfzeitpunkt.
+  wrong:
+    a: Dauer allein beschreibt weder Exposition noch Schutz während Verlängerung.
+    b: Verlängerungsabsicht ist keine Risikoentscheidung.
+    d: Marketingmaterial stützt keine dokumentierte Annahme der Kontrolllücke.

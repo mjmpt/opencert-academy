@@ -1,0 +1,21 @@
+id: cism-q-0024
+exam: cism
+lang: es
+scenario: Un minorista quiere centralizar identidad para aumentar coherencia. El servicio se convertiría en dependencia compartida
+  para todos los almacenes.
+question: ¿Qué debe comparar arquitectura?
+options:
+- id: a
+  text: Solo el precio de licencia de productos de identidad centralizados y locales
+- id: b
+  text: Si el servicio centralizado tiene las funciones más actuales
+- id: c
+  text: La cantidad de administradores necesaria para cada opción
+- id: d
+  text: Comparar coherencia, riesgo de falla, recuperación y responsabilidad operativa
+explanation:
+  correct: Un servicio compartido puede mejorar la coherencia, pero también crear un punto de concentración. La revisión de arquitectura debe comparar los efectos para el negocio y la recuperación.
+  wrong:
+    a: El costo no refleja disponibilidad ni recuperación.
+    b: La actualidad de las funciones no demuestra si la dependencia compartida se ajusta a las necesidades de continuidad del negocio.
+    c: La dotación de personal importa, pero no recoge la principal disyuntiva arquitectónica.

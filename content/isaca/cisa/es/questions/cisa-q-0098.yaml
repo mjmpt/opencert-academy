@@ -1,0 +1,20 @@
+id: cisa-q-0098
+exam: cisa
+lang: es
+scenario: Se reemplaza una herramienta de supervisión de red, pero la mesa de servicio sigue enviando alertas al equipo anterior.
+question: ¿Qué control de operaciones resulta afectado más directamente?
+options:
+  - id: a
+    text: El presupuesto de adquisición de software.
+  - id: b
+    text: La finalización de la capacitación del personal.
+  - id: c
+    text: La titularidad y el escalamiento del servicio de supervisión.
+  - id: d
+    text: La metodología de desarrollo del sistema.
+explanation:
+  correct: Los cambios de componentes operativos deben actualizar responsables y escalamientos para que las alertas lleguen a quienes responden.
+  wrong:
+    d: La metodología de desarrollo no es el problema inmediato de operaciones.
+    a: El presupuesto puede ser pertinente, pero no aborda el enrutamiento.
+    b: La capacitación no corrige la asignación de responsables.

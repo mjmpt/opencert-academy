@@ -1,0 +1,48 @@
+id: cism-q-0104
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A system integration can retry a failed access-removal event. Replaying the same event sometimes creates duplicate
+  tickets and leaves the target account active.
+question: What should the integration design provide?
+options:
+- id: a
+  text: Handle duplicate retries and reconcile access state
+- id: b
+  text: A higher retry count without monitoring outcomes
+- id: c
+  text: A rule that ignores every repeated event
+- id: d
+  text: A manual spreadsheet that replaces source and target records
+answer:
+- a
+explanation:
+  correct: The integration must handle retries safely and verify that the intended access state was achieved.
+  wrong:
+    b: More retries can repeat the same failure and do not establish removal.
+    c: Some repeated events may be legitimate retries that still need processing.
+    d: A spreadsheet does not provide a reliable source-to-target control by itself.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control implementation and integrations
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cism-q-0139
+exam: cism
+lang: es
+scenario: En una prueba de continuidad, nómina siguió funcionando, pero pidieron a empleados enviar registros
+  por correo personal al equipo alterno.
+question: ¿Qué debe recomendar la revisión?
+options:
+- id: a
+  text: Probar comunicaciones y registros alternativos protegidos
+- id: b
+  text: Aceptar el correo personal porque se mantuvo la continuidad
+- id: c
+  text: Dejar de registrar cambios de nómina durante una interrupción
+- id: d
+  text: Conservar todos los mensajes indefinidamente sin asignar responsable
+explanation:
+  correct: La continuidad debe conservar el proceso empresarial sin crear exposición de información no
+    gestionada. Hay que probar la vía alternativa.
+  wrong:
+    b: La continuidad del servicio no justifica un canal de datos sin aprobación.
+    c: Los cambios sin registrar pueden causar errores de nómina e impedir una conciliación posterior.
+    d: La retención indefinida y sin responsable crea exposición innecesaria.

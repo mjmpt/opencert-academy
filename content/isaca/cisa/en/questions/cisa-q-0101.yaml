@@ -1,0 +1,50 @@
+id: cisa-q-0101
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An endpoint is retired from service, but its storage media is sent to recycling without documented sanitization
+  or custody.
+question: What should the auditor examine?
+options:
+- id: a
+  text: Whether the user received a replacement
+- id: b
+  text: Whether the endpoint was removed from the help desk queue
+- id: c
+  text: Verify sanitization, custody, and recycler controls
+- id: d
+  text: Whether the device was under warranty
+answer:
+- c
+explanation:
+  correct: Retirement must protect data and establish control over media and disposal providers.
+  wrong:
+    a: Replacement does not address media handling.
+    b: Queue removal does not protect stored information.
+    d: Warranty status is not a disposal control.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - IT Asset Management
+  - Evaluate the organization's policies and practices related to asset life cycle management
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Media Protection
+  - System and Services Acquisition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

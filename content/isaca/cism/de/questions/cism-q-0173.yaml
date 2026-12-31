@@ -1,0 +1,20 @@
+id: cism-q-0173
+exam: cism
+lang: de
+scenario: Angreiferprogramm wurde entfernt, offenes Fernzugriffskonto bleibt aktiv und Wiederherstellungsabbild ungeprüft.
+question: Was ist Wiederherstellungsfreigabe?
+options:
+- id: a
+  text: Service sofort wiederherstellen
+- id: b
+  text: Vorfall schließen, da Programm verschwunden ist
+- id: c
+  text: Zugriffsschwäche beheben und Abbild vor Nutzung validieren
+- id: d
+  text: Protokolle nach Malware-Scan löschen
+explanation:
+  correct: Wiederherstellung folgt Ursachenbehebung und Prüfung der Vertrauenswürdigkeit.
+  wrong:
+    a: Vor Sperre des Zugangspfads bleibt Angreiferweg offen.
+    b: Entferntes Programm beweist keine fehlende Persistenz oder Neuinfektion.
+    d: Löschung verhindert Verifikation und Wirkungsanalyse.

@@ -1,0 +1,22 @@
+id: cism-q-0176
+exam: cism
+lang: fr
+scenario: Une restauration propre est terminée dans un environnement isolé. Avant la reconnexion en production, l’équipe n’a
+  pas vérifié la surveillance, les contrôles d’accès ni la connexion au fournisseur.
+question: Que faut-il vérifier avant la mise en service ?
+options:
+- id: a
+  text: La disponibilité d’un communiqué de presse
+- id: b
+  text: Uniquement si la restauration s’est terminée dans le délai cible
+- id: c
+  text: Vérifier les contrôles de sécurité, la surveillance et l’intégrité des données avant la reconnexion
+- id: d
+  text: Si le ticket d’incident initial peut être clos
+explanation:
+  correct: Le seul respect du délai de reprise ne prouve pas que le service est sécurisé et prêt à être reconnecté.
+  wrong:
+    a: Un communiqué de presse n’établit pas l’état de préparation technique à la reconnexion de la production.
+    b: Respecter une cible temporelle ne prouve pas que les contrôles d’accès, la surveillance ou l’intégrité des données
+      sont corrects.
+    d: La clôture d’un ticket est une action administrative, pas une validation de la reprise.

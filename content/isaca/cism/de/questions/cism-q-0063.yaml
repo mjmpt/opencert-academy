@@ -1,0 +1,21 @@
+id: cism-q-0063
+exam: cism
+lang: de
+scenario: Lieferant sendet wesentliche Änderung an Unterauftragnehmer an Beschaffung. Vertragseigentümer legt Hinweis ab,
+  Service-Risikoeigentümer erhält ihn nicht.
+question: Welche Überwachungsverbesserung ist nötig?
+options:
+- id: a
+  text: Relevante Änderungen an Service- und Risikoeigentümer leiten
+- id: b
+  text: Beschaffung soll Meldungen nur aufbewahren
+- id: c
+  text: Risikowert ohne Prüfung durch Eigentümer automatisch aktualisieren
+- id: d
+  text: Alle Lieferantenmeldungen nur bei Verlängerung prüfen
+explanation:
+  correct: Meldung muss Eigentümer erreichen, die Servicewirkung und Änderung der Risikobehandlung bewerten.
+  wrong:
+    b: Aufbewahrung löst keine Risikoprüfung aus.
+    c: Automatischer Wert ersetzt keine servicespezifische Bewertung und Eigentümerschaft.
+    d: Wesentliche Änderung kann vor Vertragsverlängerung Prüfung brauchen.

@@ -1,0 +1,22 @@
+id: cism-q-0042
+exam: cism
+lang: fr
+scenario: Un service critique présente une vulnérabilité logicielle. Le composant touché n’est accessible que depuis un réseau
+  d’administration restreint et la surveillance compensatoire fonctionne.
+question: Que doit inclure l’analyse du risque?
+options:
+- id: a
+  text: Évaluer le chemin de vulnérabilité, les contrôles, l’impact et les limites des preuves
+- id: b
+  text: Le seul nombre de vulnérabilités, car les contrôles d’accès ne changent pas l’exposition
+- id: c
+  text: La seule échéance de correction, car le score de gravité indique déjà l’impact
+- id: d
+  text: Le faible nombre d’incidents du service comme preuve qu’aucun traitement n’est nécessaire
+explanation:
+  correct: Une analyse utile relie la faiblesse à l’exposition, aux protections, à l’impact et aux preuves. Un simple décompte
+    ne décrit pas le risque.
+  wrong:
+    b: L’accessibilité et les contrôles peuvent influer sur l’exposition et doivent être évalués.
+    c: L’échéance est utile, mais ne remplace pas l’analyse de l’impact métier et des contrôles.
+    d: L’absence d’incidents enregistrés ne prouve pas que la vulnérabilité est inoffensive ou maîtrisée.

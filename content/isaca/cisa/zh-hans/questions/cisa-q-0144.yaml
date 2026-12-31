@@ -1,0 +1,20 @@
+id: cisa-q-0144
+exam: cisa
+lang: zh-hans
+scenario: 故障切换测试发现，紧急凭据保存在只能通过已故障供应商账户访问的保险库中。
+question: 计划的主要缺陷是什么？
+options:
+  - id: a
+    text: 保险库有访问日志。
+  - id: b
+    text: 凭据以电子方式存储。
+  - id: c
+    text: 主环境有管理员。
+  - id: d
+    text: 恢复凭据依赖已故障的系统。
+explanation:
+  correct: 主身份或账户不可用时，恢复访问仍应保持可用。
+  wrong:
+    b: 电子存储配合适当控制可以接受。
+    c: 有管理员不代表存在备用访问方式。
+    a: 记录访问有帮助，但不能解决依赖问题。

@@ -1,0 +1,20 @@
+id: cisa-q-0168
+exam: cisa
+lang: fr
+scenario: Un réseau invité sans fil peut atteindre un sous-réseau contenant des appareils de gestion du bâtiment.
+question: Que doit vérifier l’auditeur ?
+options:
+  - id: a
+    text: La présence d’une page d’accueil du réseau invité
+  - id: b
+    text: La remise d’instructions imprimées
+  - id: c
+    text: Tester l’isolement entre réseaux invité et opérationnel
+  - id: d
+    text: L’étiquetage des appareils du bâtiment
+explanation:
+  correct: La séparation réseau doit être testée selon la connectivité réelle et les besoins métier.
+  wrong:
+    a: Une page d’accueil ne limite pas le trafic.
+    d: Les étiquettes ne contrôlent pas les chemins réseau.
+    b: Les instructions n’appliquent pas la segmentation.

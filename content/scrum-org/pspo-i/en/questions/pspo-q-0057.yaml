@@ -1,0 +1,49 @@
+id: pspo-q-0057
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product dashboard reports “active users” but the definition changed last month.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Clarify definition before comparing trends.
+- id: b
+  text: Compare the numbers without adjustment.
+- id: c
+  text: Set a target based on the latest value.
+- id: d
+  text: Remove the measure from all product decisions.
+answer:
+- a
+explanation:
+  correct: Changing a metric definition breaks direct comparison. The team should clarify the measurement before drawing conclusions.
+  wrong:
+    b: The numbers may represent different populations or behaviors.
+    c: A target based on an unstable measure can reward the wrong behavior.
+    d: The measure may still be useful after its definition is clarified.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

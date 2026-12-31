@@ -1,0 +1,48 @@
+id: pspo-q-0072
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Product Goal is to reduce customer billing errors. A new marketing request asks for a referral program.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Add referrals to the current goal.
+- id: b
+  text: Ignore the request forever.
+- id: c
+  text: Ask Developers to choose the Product Goal.
+- id: d
+  text: Assess the referral option without losing focus on the billing goal.
+answer:
+- d
+explanation:
+  correct: A new request can be considered, but it does not automatically replace the current goal or its backlog order.
+  wrong:
+    a: Combining unrelated outcomes weakens focus.
+    b: A request should be considered as product input, not dismissed without context.
+    c: The Product Owner communicates the Product Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

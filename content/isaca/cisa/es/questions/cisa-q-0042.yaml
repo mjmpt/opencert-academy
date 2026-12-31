@@ -1,0 +1,20 @@
+id: cisa-q-0042
+exam: cisa
+lang: es
+scenario: La junta aprueba una meta de ventas digitales, pero los equipos tecnológicos no tienen un responsable de dependencias entre áreas ni de decisiones sobre riesgos.
+question: ¿Qué mejora de gobernanza es más pertinente?
+options:
+  - id: a
+    text: Medir solo las fechas de entrega de proyectos.
+  - id: b
+    text: Transferir todas las decisiones tecnológicas a la mesa de ayuda.
+  - id: c
+    text: Asignar derechos de decisión tecnológica y supervisión empresarial.
+  - id: d
+    text: Permitir que los proveedores definan las prioridades empresariales.
+explanation:
+  correct: La gobernanza debe alinear la autoridad para decidir, la rendición de cuentas y las decisiones tecnológicas con las necesidades del negocio.
+  wrong:
+    d: Los proveedores prestan servicios, pero no fijan las prioridades de la organización.
+    b: Los equipos de soporte operativo no sustituyen la supervisión empresarial.
+    a: El cumplimiento del calendario por sí solo no aborda la alineación estratégica ni el riesgo.

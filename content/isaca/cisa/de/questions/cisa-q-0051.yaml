@@ -1,0 +1,21 @@
+id: cisa-q-0051
+exam: cisa
+lang: de
+scenario: Der Unternehmensrisikoausschuss erhält Technologierisiken, aber niemand verbindet sie mit Geschäftsverantwortung
+  oder verfolgt akzeptierte Exposition.
+question: Welche Governance-Lücke ist am deutlichsten?
+options:
+- id: a
+  text: Risikoentscheidungen haben keine Eigentümer und Nachverfolgung.
+- id: b
+  text: Jedes Risiko muss vor Weiterbetrieb eliminiert sein.
+- id: c
+  text: Ausschuss tagt zu häufig.
+- id: d
+  text: Technologierisiko gehört nur technischen Teams.
+explanation:
+  correct: Unternehmensaufsicht verlangt Eigentum, informierte Annahme und Behandlungskontrolle.
+  wrong:
+    d: Geschäftsführung behält Verantwortung für Geschäftsrisiko.
+    c: Sitzungstakt allein belegt keine Lücke.
+    b: Risikomanagement wägt Geschäftsbedarf ab; Beseitigung ist nicht immer möglich.

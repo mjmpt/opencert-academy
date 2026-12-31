@@ -1,0 +1,22 @@
+id: cism-q-0117
+exam: cism
+lang: fr
+scenario: Le rapport d’assurance d’un fournisseur couvre son infrastructure, mais exclut l’application hébergée du client
+  qui conserve des dossiers réglementés.
+question: Comment le client doit-il évaluer les preuves ?
+options:
+- id: a
+  text: Traiter le rapport d’infrastructure comme preuve complète pour l’application exclue
+- id: b
+  text: Comparer le périmètre du rapport et obtenir une assurance pertinente
+- id: c
+  text: Supposer que l’application n’est conforme à aucun égard
+- id: d
+  text: Ignorer l’exclusion parce que le contrat est signé
+explanation:
+  correct: L’assurance doit correspondre à la frontière réelle du service. L’application exclue exige des preuves pertinentes
+    ou une réponse au risque.
+  wrong:
+    a: Les preuves d’infrastructure ne couvrent pas automatiquement une application exclue.
+    c: Une lacune d’assurance ne prouve pas l’échec de tous les contrôles.
+    d: La signature du contrat ne prouve pas que l’exigence d’assurance du client est respectée.

@@ -1,0 +1,22 @@
+id: cism-q-0049
+exam: cism
+lang: fr
+scenario: Un rapport de risque hospitalier combine les scores du portail, de la paie et de l’imagerie en une moyenne d’entreprise.
+  La moyenne est modérée, mais un scénario d’imagerie à fort impact dépasse la tolérance du propriétaire.
+question: Que doit faire le rapport?
+options:
+- id: a
+  text: Garder la moyenne comme seul résultat car elle est facile à comparer
+- id: b
+  text: Présenter séparément le scénario, la décision du propriétaire et le contexte du portefeuille
+- id: c
+  text: Retirer l’imagerie du rapport car elle fausse la moyenne
+- id: d
+  text: Réduire la note de l’imagerie jusqu’à ce que le portefeuille respecte la tolérance
+explanation:
+  correct: Une moyenne de portefeuille peut masquer un risque important. Les dirigeants ont besoin du scénario, du propriétaire
+    et de sa décision, ainsi que du contexte général.
+  wrong:
+    a: Une seule moyenne cache l’exposition du service qui dépasse la tolérance.
+    c: Retirer un service critique rend le rapport moins représentatif.
+    d: Modifier une note pour respecter une tolérance déforme l’évaluation.

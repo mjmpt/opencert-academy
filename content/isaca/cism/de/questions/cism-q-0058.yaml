@@ -1,0 +1,22 @@
+id: cism-q-0058
+exam: cism
+lang: de
+scenario: Gemeinsame Identitätskontrolle unterstützt drei Produkte. Kontrollteam verantwortet Connector, jeder Produkteigentümer
+  genehmigt Geschäftsrollen.
+question: Wie sollte Verantwortung dargestellt werden?
+options:
+- id: a
+  text: Connector-Team zum Eigentümer jedes Geschäftsrisikos machen
+- id: b
+  text: Risiko einem Gremium ohne verantwortliche Rolle zuweisen
+- id: c
+  text: Service-Risiko- und gemeinsame Kontrollverantwortliche zuweisen
+- id: d
+  text: Produkteigentümer entfernen, da Identität zentral verwaltet wird
+explanation:
+  correct: Gemeinsame Kontrolle beseitigt Geschäftsverantwortung einzelner Services nicht. Für Kontrolle und Service bestehen
+    klare Eigentümer.
+  wrong:
+    a: Connector-Team betreibt Kontrolle, besitzt aber nicht automatisch Produktrisiken.
+    b: Gremium kann steuern, doch Rechenschaft braucht benannte Rolle.
+    d: Zentrale Identität beseitigt Geschäftsentscheidungen über Produktzugriff nicht.

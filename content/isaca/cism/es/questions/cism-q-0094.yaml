@@ -1,0 +1,22 @@
+id: cism-q-0094
+exam: cism
+lang: es
+scenario: Un control nuevo reduce fraude, pero aumenta mucho llamadas de soporte. El personal dice que
+  los usuarios usan una alternativa no aprobada.
+question: ¿Qué debe hacer el dueño del servicio?
+options:
+- id: a
+  text: Quitar el control para todos los usuarios sin evaluar la vía de fraude
+- id: b
+  text: Mantener el control sin cambios porque bloquea algunos ataques
+- id: c
+  text: Comparar diseños seguros y corregir los atajos de los usuarios
+- id: d
+  text: Pedir al personal de soporte que deje de registrar las quejas
+explanation:
+  correct: La persona responsable debe evaluar el efecto de seguridad y la carga para el servicio, y elegir
+    un diseño sostenible que reduzca los atajos inseguros.
+  wrong:
+    a: Quitar ampliamente el control puede restablecer la exposición al fraude sin ofrecer un reemplazo.
+    b: Aunque el control sea eficaz, quizá deba rediseñarse si impulsa atajos inseguros.
+    d: Suprimir las quejas elimina evidencia y no resuelve el problema de usabilidad.

@@ -1,0 +1,22 @@
+id: cism-q-0007
+exam: cism
+lang: de
+scenario: Ein Prüfbericht eines Anbieters deckt dessen Hostingplattform ab, lässt aber den Analysedienst aus, der regulierte
+  Kundenakten verarbeitet. Der Vertrag verlangt Zusicherung für den gesamten Service.
+question: Welche Schlussfolgerung wird am besten durch die Belege gestützt?
+options:
+- id: a
+  text: Schlussfolgerungen auf den angegebenen Prüfungsumfang begrenzen
+- id: b
+  text: Der Bericht beweist Vertragserfüllung des ganzen Services, weil ihn der Anbieter ausgestellt hat
+- id: c
+  text: Der Kunde kann Vertragspflicht aufheben, weil der Anbieter einen anerkannten Rahmen nutzt
+- id: d
+  text: Der Service ist in jeder Hinsicht nicht konform, weil eine Komponente ausgeschlossen ist
+explanation:
+  correct: Zusicherungsbelege müssen zu Service, Zeitraum und abgedeckten Kontrollen passen. Für die ausgeschlossene Analysekomponente
+    braucht es noch geeignete Belege oder eine andere Reaktion.
+  wrong:
+    b: Ein Bericht belegt keine Kontrollen für einen Service, der ausdrücklich außerhalb seines Umfangs liegt.
+    c: Ein Rahmenverweis ändert nicht automatisch einen Vertrag oder erfüllt die Pflicht des Kunden.
+    d: Die Umfangslücke ist real, beweist aber nicht, dass jede Kontrolle im Service fehlschlägt.

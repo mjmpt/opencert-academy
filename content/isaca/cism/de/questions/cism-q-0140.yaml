@@ -1,0 +1,21 @@
+id: cism-q-0140
+exam: cism
+lang: de
+scenario: Nach Ende temporären Callcenterverfahrens bleiben Fälle in lokalen Tabellen; andere sind im wiederhergestellten
+  System.
+question: Wer sollte Abstimmung steuern?
+options:
+- id: a
+  text: Geschäftsprozesseigentümer mit System- und Aktenunterstützung
+- id: b
+  text: Gebäudeteam des Ersatzstandorts
+- id: c
+  text: Telefondienstleister ohne Fallaktenzugriff
+- id: d
+  text: Beliebige Person, die Dublette bemerkt
+explanation:
+  correct: Prozesseigentümer verantwortet vollständige und korrekte Serviceakten, unterstützt von Technik und Records.
+  wrong:
+    b: Gebäudesupport verantwortet keine Vollständigkeit von Einschreibungsfällen.
+    c: Telefondienstleister kann fremde Fälle nicht abstimmen.
+    d: Einzelmeldungen helfen, doch benannte Rolle koordiniert Vollständigkeit.

@@ -1,0 +1,21 @@
+id: cism-q-0015
+exam: cism
+lang: fr
+scenario: Une exception à risque élevé dépasse la limite d’approbation du propriétaire du produit. Le flux la renvoie au même
+  responsable et la fenêtre de changement ferme demain.
+question: Que faut-il faire ensuite?
+options:
+- id: a
+  text: Transmettre les preuves et options aux dirigeants autorisés
+- id: b
+  text: Laisser le propriétaire du produit approuver en raison de l’échéance
+- id: c
+  text: Demander à l’ingénieur de mise en œuvre d’accepter le risque restant
+- id: d
+  text: Clore la demande pour que la limite d’approbation cesse de s’appliquer
+explanation:
+  correct: Une décision hors délégation doit parvenir au niveau autorisé suivant avec assez de preuves pour choisir une réponse.
+  wrong:
+    b: L’urgence n’élargit pas le pouvoir d’approbation du propriétaire.
+    c: L’ingénieur peut expliquer la faisabilité, mais ne possède pas automatiquement le risque métier.
+    d: Clore la demande ne supprime pas l’exposition sous-jacente et ne contourne pas la gouvernance.

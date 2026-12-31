@@ -1,0 +1,21 @@
+id: cism-q-0114
+exam: cism
+lang: de
+scenario: Neue Engineers absolvieren Richtlinienmodul, speichern Produktionszugangsdaten aber weiter in gemeinsamen Teamnotizen.
+  Modul behandelte Bereitstellung nicht.
+question: Was sollte Schulungseigentümer ändern?
+options:
+- id: a
+  text: Zugangsdatenbehandlung während Bereitstellung üben
+- id: b
+  text: Dasselbe Modul wiederholen und Teilnahme erneut messen
+- id: c
+  text: Gemeinsame Notizen erlauben, falls Repository intern ist
+- id: d
+  text: Feedback einstellen, da es Kurszufriedenheit senken könnte
+explanation:
+  correct: Schulung spiegelt reale Aufgaben wider und gibt Engineers sicheren Umgang mit Zugangsdaten.
+  wrong:
+    b: Allgemeine Wiederholung behandelt fehlendes Bereitstellungsszenario nicht.
+    c: Interner Ort macht gemeinsame Ablage von Geheimnissen nicht passend.
+    d: Feedback zeigt Lücken und verbessert Lernen sowie Ablauf.

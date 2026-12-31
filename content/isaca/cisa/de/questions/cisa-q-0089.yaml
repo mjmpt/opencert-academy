@@ -1,0 +1,22 @@
+id: cisa-q-0089
+exam: cisa
+lang: de
+scenario: Bereitstellungspipeline nutzt Branch, der allen Entwicklern beschreibbar ist, und bewahrt Freigabe
+  nicht auf.
+question: Was sollte Auditor bewerten?
+options:
+- id: a
+  text: Quellzugriff steuern und bereitgestellte Artefakte verfolgen.
+- id: b
+  text: Ob Freigabehinweise knapp sind.
+- id: c
+  text: Ob Pipeline schnell läuft.
+- id: d
+  text: Ob Branchname aussagekräftig ist.
+explanation:
+  correct: Integrität braucht gesteuerte Quelle, Freigaben und Verknüpfung von Artefakten mit genehmigten
+    Änderungen.
+  wrong:
+    c: Tempo belegt Integrität nicht.
+    b: Hinweise beweisen Governance nicht.
+    d: Benennung steuert unbefugte Änderung nicht.

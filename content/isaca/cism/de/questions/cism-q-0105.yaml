@@ -1,0 +1,21 @@
+id: cism-q-0105
+exam: cism
+lang: de
+scenario: Neuer HR-Connector kann Konten in Anwendungen sperren. Test zeigt, dass er auch Serviceidentität eines anderen Teams
+  entfernt.
+question: Was ist vor breiter Einführung nötig?
+options:
+- id: a
+  text: Identitäten abbilden und begrenzte Änderung mit Eigentümern testen
+- id: b
+  text: Global ausrollen, da automatische Sperre immer sicherer ist
+- id: c
+  text: Serviceidentität ohne Zweckprüfung dauerhaft deaktivieren
+- id: d
+  text: Connectoranbieter entscheiden lassen, welche Konten aktiv bleiben
+explanation:
+  correct: Integration berücksichtigt Identitätsumfang und Geschäftsverantwortung und wird vor Rollout repräsentativ getestet.
+  wrong:
+    b: Breite Automatisierung kann Services stören, wenn Identitätstypen und Eigentümer ungeklärt sind.
+    c: Serviceidentität kann wichtige Funktion tragen und braucht Eigentümerprüfung.
+    d: Anbieter erklärt Connector, entscheidet aber nicht über Geschäftszugriff.

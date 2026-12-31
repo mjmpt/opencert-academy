@@ -1,0 +1,20 @@
+id: cisa-q-0137
+exam: cisa
+lang: es
+scenario: Los administradores de producción pueden eliminar datos activos y copias de respaldo en línea con la misma cuenta.
+question: ¿Qué preocupación de protección debe examinarse?
+options:
+  - id: a
+    text: Si el administrador puede ver el panel.
+  - id: b
+    text: Si la organización tiene un título de política de retención.
+  - id: c
+    text: Aislar los respaldos del acceso y los fallos de producción.
+  - id: d
+    text: Si los respaldos se ejecutan durante el día.
+explanation:
+  correct: El alcance administrativo compartido puede exponer respaldos al mismo compromiso o acción destructiva.
+  wrong:
+    a: La visibilidad del panel no es el riesgo clave.
+    d: El horario por sí solo no establece protección.
+    b: El título de una política no demuestra su implementación.

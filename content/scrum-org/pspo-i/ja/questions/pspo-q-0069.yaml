@@ -1,0 +1,20 @@
+id: pspo-q-0069
+exam: pspo-i
+lang: ja
+scenario: Sprint BacklogにはPlanning時点の計画が残っていますが、Developersは昨日方法を変えました。
+question: 成果物や品質状態について正しい説明はどれですか。
+options:
+- id: a
+  text: Developersが現在のSprint計画を更新する。
+- id: b
+  text: コミットメント維持のため元の計画を残す。
+- id: c
+  text: Product Ownerに書き換えてもらう。
+- id: d
+  text: Sprintの項目をProduct Backlogへ移す。
+explanation:
+  correct: Sprint BacklogはDevelopersによるリアルタイムの計画であり、学びに応じて更新します。
+  wrong:
+    b: 古い計画は透明性を欠き、適応を支えません。
+    c: Sprint Backlog計画の所有者はProduct Ownerではありません。
+    d: Sprint BacklogとProduct Backlogの目的は異なります。

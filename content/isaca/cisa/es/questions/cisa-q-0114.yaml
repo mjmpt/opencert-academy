@@ -1,0 +1,20 @@
+id: cisa-q-0114
+exam: cisa
+lang: es
+scenario: Un equipo propone agregar capacidad, pero el servicio depende de un único proveedor externo de identidad sin alternativa.
+question: ¿Qué debe considerar el auditor?
+options:
+  - id: a
+    text: Evaluar las dependencias que pueden bloquear el servicio.
+  - id: b
+    text: Si el servicio tiene suficiente espacio en disco.
+  - id: c
+    text: Si se muestra el logotipo del proveedor.
+  - id: d
+    text: Si los informes de capacidad se generan como PDF.
+explanation:
+  correct: La disponibilidad depende de autenticación externa y otras dependencias del servicio, no solo de recursos locales.
+  wrong:
+    b: El espacio en disco es solo una posible restricción.
+    c: La marca no establece la disponibilidad.
+    d: El formato del informe no aborda la dependencia.

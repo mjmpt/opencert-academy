@@ -1,0 +1,21 @@
+id: cism-q-0031
+exam: cism
+lang: es
+scenario: Una empresa eléctrica pide un segundo entorno de recuperación. Finanzas pregunta qué servicio empresarial se protege
+  y qué costos habrá tras su lanzamiento.
+question: ¿Qué elemento del caso de negocio falta?
+options:
+- id: a
+  text: Comparación de costo, reducción de riesgo, dependencias y resultados del servicio
+- id: b
+  text: Lista de tareas técnicas
+- id: c
+  text: Calendario de reuniones
+- id: d
+  text: Opiniones de proveedores
+explanation:
+  correct: La dirección necesita comparar costo, riesgo y resultado empresarial.
+  wrong:
+    b: Las tareas no explican valor ni costo operativo.
+    c: Las reuniones no prueban protección del servicio.
+    d: La opinión del proveedor no sustituye análisis interno.

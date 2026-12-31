@@ -1,0 +1,21 @@
+id: cisa-q-0108
+exam: cisa
+lang: de
+scenario: Datenfeed wird verschlüsselt übertragen, Empfänger kann Quelle und Vollständigkeit aber nicht
+  bestätigen.
+question: Welche Zusicherungslücke bleibt?
+options:
+- id: a
+  text: Feed ist sicher, weil vertraulich.
+- id: b
+  text: Datenintegrität, Quelle und Vollständigkeit validieren.
+- id: c
+  text: Verschlüsselung entfernen.
+- id: d
+  text: Alle Datensätze annehmen.
+explanation:
+  correct: Vertraulicher Transport beweist weder Absender noch vollständige, korrekte Datensätze.
+  wrong:
+    d: Ungeprüfte Daten ohne Kontrolle nicht annehmen.
+    a: Vertraulichkeit ist nur eine Schutzeigenschaft.
+    c: Verschlüsselung schützt und ist nicht grundlos zu entfernen.

@@ -1,0 +1,22 @@
+id: cisa-q-0017
+exam: cisa
+lang: de
+scenario: Ein Auditor soll sämtliche Benutzerkonten eines großen Dienstes prüfen. Sorge gilt unangemessenem
+  privilegiertem Zugriff nach Rollenwechsel.
+question: Wie sollte der Auditor die Arbeit verfeinern?
+options:
+- id: a
+  text: Beliebige Zahl von Konten aus Gesamtverzeichnis ziehen.
+- id: b
+  text: Management-Dashboard ohne Prüfung seiner Population verwenden.
+- id: c
+  text: Nur neue Mitarbeitendenkonten prüfen.
+- id: d
+  text: Population festlegen und Rollenwechsel sowie Entzug testen.
+explanation:
+  correct: Verfahren adressieren das Risiko nach Rollenwechsel erteilter oder beibehaltener Rechte und
+    Vollständigkeit der Population.
+  wrong:
+    c: Die Sorge betrifft Rollenwechsel, nicht nur Neueinstellungen.
+    b: Dashboard kann helfen, doch Quelle und Genauigkeit der Population sind zu prüfen.
+    a: Beliebige Stichprobe kann relevante Segmente und Risiko verfehlen.

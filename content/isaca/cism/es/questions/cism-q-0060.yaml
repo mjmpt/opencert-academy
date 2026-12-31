@@ -1,0 +1,21 @@
+id: cism-q-0060
+exam: cism
+lang: es
+scenario: El registro de riesgo nombra a un gerente que se fue hace seis meses. El equipo opera controles, pero nadie aprueba
+  riesgo residual.
+question: ¿Cuál es la corrección adecuada?
+options:
+- id: a
+  text: Asignar dueño empresarial y delegado para decisiones de riesgo
+- id: b
+  text: Mantener el nombre hasta la próxima auditoría anual
+- id: c
+  text: Transferir todos los riesgos al analista que mantiene el registro
+- id: d
+  text: Cerrar riesgos porque el dueño ya no está
+explanation:
+  correct: Hay que nombrar responsables vigentes con autoridad y suplencia.
+  wrong:
+    b: El riesgo queda sin dueño durante meses.
+    c: Mantener un registro no concede al analista autoridad empresarial.
+    d: La salida del dueño no elimina la exposición.

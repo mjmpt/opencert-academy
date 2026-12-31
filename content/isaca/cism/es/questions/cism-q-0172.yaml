@@ -1,0 +1,20 @@
+id: cism-q-0172
+exam: cism
+lang: es
+scenario: El aviso aprobado al cliente se envió por portal, pero el reporte indica varios rebotes.
+question: ¿Qué debe hacer el responsable de comunicación?
+options:
+- id: a
+  text: Marcar entrega completa porque el portal aceptó la carga
+- id: b
+  text: Usar ruta alterna aprobada, documentar reintentos y escalar destinatarios pendientes
+- id: c
+  text: Publicar el aviso sin revisión
+- id: d
+  text: Borrar el reporte de entrega tras el plazo
+explanation:
+  correct: La aceptación del portal no prueba entrega al destinatario; los pendientes requieren seguimiento aprobado.
+  wrong:
+    a: La aceptación de carga no confirma que cada destinatario recibiera el aviso.
+    c: Publicar puede divulgar información a más personas de las autorizadas.
+    d: El reporte demuestra destinatarios pendientes y debe conservarse.

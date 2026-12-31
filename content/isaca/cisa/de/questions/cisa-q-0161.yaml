@@ -1,0 +1,21 @@
+id: cisa-q-0161
+exam: cisa
+lang: de
+scenario: System verschlüsselt Daten mit öffentlichem Schlüssel, doch unbekannt ist, wer privaten Schlüssel
+  kontrolliert oder ersetzt.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Ob öffentlicher Schlüssel im Bericht steht.
+- id: b
+  text: Schlüsselverwahrung, Wiederherstellung und Zertifikate steuern.
+- id: c
+  text: Ob Nutzende Startseite öffnen.
+- id: d
+  text: Ob Speicherplatz genügt.
+explanation:
+  correct: Verschlüsselung und PKI brauchen gesteuerte Schlüsselverwahrung und Lebenszyklus.
+  wrong:
+    d: Kapazität ist nicht Kernfrage.
+    a: Öffentlicher Schlüssel schützt private Kontrolle nicht.
+    c: Startseitenzugriff belegt Kryptosteuerung nicht.

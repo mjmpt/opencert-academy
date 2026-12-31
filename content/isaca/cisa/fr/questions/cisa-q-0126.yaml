@@ -1,0 +1,20 @@
+id: cisa-q-0126
+exam: cisa
+lang: fr
+scenario: Une cible de service dépend de l’accès fourni par une équipe cliente dans un délai défini.
+question: Que doit préciser l’accord ?
+options:
+  - id: a
+    text: Le fournisseur est responsable de toutes les dépendances
+  - id: b
+    text: Définir les responsables de dépendance et les mesures de service
+  - id: c
+    text: Exclure les retards sans documentation
+  - id: d
+    text: Seulement le tarif fournisseur
+explanation:
+  correct: Les cibles doivent préciser responsabilités et dépendances pour évaluer équitablement la performance.
+  wrong:
+    c: Les exclusions doivent être définies et transparentes.
+    d: Les frais ne définissent pas les responsabilités opérationnelles.
+    a: Le fournisseur ne contrôle pas toutes les dépendances du client.

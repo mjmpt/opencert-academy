@@ -1,0 +1,20 @@
+id: pspo-q-0015
+exam: pspo-i
+lang: ja
+scenario: Sprint Reviewで、臨床担当者と患者の意見が予約変更について食い違いました。
+question: Product Ownerは意見をどう扱いますか。
+options:
+- id: a
+  text: 最も大きなステークホルダー集団にProduct Backlogの順序を決めさせる。
+- id: b
+  text: 対立を避けるため両方を次のSprintに追加する。
+- id: c
+  text: 証拠とProduct Goalに照らして順序変更を判断する。
+- id: d
+  text: どの顧客集団が重要かDevelopersに決めてもらう。
+explanation:
+  correct: ステークホルダーは製品判断に情報を加えます。Product Ownerは順序付けに説明責任を持ち、判断理由を見えるようにします。
+  wrong:
+    a: 集団の大きさだけでは製品価値は決まりません。
+    b: 両方を追加すると能力や実際のトレードオフを無視するかもしれません。
+    d: Developersは技術面を説明しますが、順序付けの責任はProduct Ownerにあります。

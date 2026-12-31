@@ -1,0 +1,20 @@
+id: cisa-q-0055
+exam: cisa
+lang: es
+scenario: Un cliente pide a la empresa corregir un registro. El equipo de servicio puede actualizar la aplicación, pero los informes posteriores se actualizan solo una vez al mes.
+question: ¿Qué control debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la base de datos de la aplicación acepta el cambio.
+  - id: b
+    text: Si se dijo al cliente que esperara sin más seguimiento.
+  - id: c
+    text: El proceso para validar y propagar las correcciones.
+  - id: d
+    text: Solo si se cerró el ticket.
+explanation:
+  correct: El proceso de corrección debe verificar los sistemas posteriores y comunicar con exactitud su finalización.
+  wrong:
+    b: La demora quizá sea necesaria, pero debe registrarse y resolverse.
+    a: Que la base de datos acepte el cambio no demuestra que se actualizaran las copias de informes.
+    d: Cerrar el ticket no demuestra la corrección en todos los sistemas.

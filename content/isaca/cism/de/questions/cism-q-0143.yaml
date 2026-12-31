@@ -1,0 +1,21 @@
+id: cism-q-0143
+exam: cism
+lang: de
+scenario: Wiederherstellungsstandort teilt Produktionsroute. Ausfall könnte diese kompromittiert haben, Team will Service
+  sofort verbinden.
+question: Was sollten Vorfall- und Wiederherstellungsleitung prüfen?
+options:
+- id: a
+  text: Vertrauenswürdigen Wiederherstellungspfad oder Alternativroute validieren
+- id: b
+  text: Ob Route gleichen Anzeigenamen wie Produktion hat
+- id: c
+  text: Ob gleiche Zugangsdaten ohne Prüfung passen
+- id: d
+  text: Ob Vorfall aus Dashboard entfernt werden kann
+explanation:
+  correct: Bei möglicher Kompromittierung gemeinsamer Route muss Team Vertrauen und sicheren Pfad vor Wiederherstellung prüfen.
+  wrong:
+    b: Gleicher Name beweist keine Sicherheit.
+    c: Zugangsdaten können vom Vorfall betroffen sein und brauchen Prüfung.
+    d: Dashboardstatus behandelt Wiederherstellungssicherheit nicht.

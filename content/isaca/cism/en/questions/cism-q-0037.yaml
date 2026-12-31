@@ -1,0 +1,49 @@
+id: cism-q-0037
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Threat reporting describes attacks against a remote support tool. The organization uses the tool, but cannot tell
+  whether its exposed services use the affected version.
+question: What is the best first step?
+options:
+- id: a
+  text: Block every remote support product used by all business units
+- id: b
+  text: Treat the report as irrelevant because no incident has been recorded
+- id: c
+  text: Confirm service exposure and product version
+- id: d
+  text: Update the enterprise risk score without checking affected systems
+answer:
+- c
+explanation:
+  correct: Threat information becomes actionable when connected to actual assets and exposure. System owners can confirm whether
+    the reported condition applies.
+  wrong:
+    a: A broad block may disrupt services and is premature without identifying exposure.
+    b: No recorded incident does not establish that the organization is not exposed.
+    d: Changing a score without confirming affected systems is unsupported.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - emerging risk and threat landscape
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

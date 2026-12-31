@@ -1,0 +1,21 @@
+id: cism-q-0166
+exam: cism
+lang: es
+scenario: Una cuenta de servicio comprometida se usa en tres nodos. Rotar la clave de inmediato podría interrumpir el procesamiento
+  de pedidos.
+question: ¿Qué debe hacer el comandante del incidente?
+options:
+- id: a
+  text: Coordinar revocación y reemplazo con el dueño del servicio y bloquear sesiones maliciosas
+- id: b
+  text: Esperar a que el atacante deje de usar la clave
+- id: c
+  text: Rotar todas las claves empresariales a la vez
+- id: d
+  text: Pedir al proveedor que decida si la cuenta es segura
+explanation:
+  correct: La revocación coordinada limita el abuso y permite al dueño gestionar una transición operativa controlada.
+  wrong:
+    b: Esperar deja sesiones maliciosas activas.
+    c: Rotar todo puede interrumpir servicios no implicados y no se limita a la cuenta confirmada.
+    d: El proveedor no decide la respuesta del cliente ante una identidad de servicio comprometida.

@@ -1,0 +1,20 @@
+id: cisa-q-0089
+exam: cisa
+lang: zh-hans
+scenario: 发布流水线从所有开发者都可写入的分支部署代码，也不保留审批证据。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 控制源代码访问并追踪已部署制品。
+  - id: b
+    text: 发布说明是否简洁。
+  - id: c
+    text: 流水线运行是否迅速。
+  - id: d
+    text: 分支名称是否具有描述性。
+explanation:
+  correct: 发布完整性取决于受控源代码、审批，以及已部署制品与授权变更的关联。
+  wrong:
+    c: 速度不能证明完整性。
+    b: 发布说明不能证明源代码或部署治理。
+    d: 命名规范不能控制未经授权的变更。

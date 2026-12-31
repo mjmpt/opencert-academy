@@ -1,0 +1,21 @@
+id: cism-q-0159
+exam: cism
+lang: es
+scenario: Se despliega una integración nueva. El equipo piloto debe demostrar que la aprobación de aislamiento aparece en
+  el caso final.
+question: ¿Qué prueba demuestra mejor que funciona?
+options:
+- id: a
+  text: Contar llamadas API exitosas
+- id: b
+  text: Reproducir un caso controlado y verificar aprobación, hora, evidencia y acción
+- id: c
+  text: Preguntar al desarrollador si el mapeo es correcto
+- id: d
+  text: Confirmar que abre el panel
+explanation:
+  correct: La reproducción integral valida el rastro de decisión que necesitan los analistas.
+  wrong:
+    a: El recuento de API no demuestra que aprobación y evidencia lleguen al caso.
+    c: La confirmación del desarrollador no es una prueba integral independiente.
+    d: Que el panel abra no valida el mapeo de campos de aprobación y acción.

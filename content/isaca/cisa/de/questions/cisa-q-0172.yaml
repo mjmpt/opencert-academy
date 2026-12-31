@@ -1,0 +1,21 @@
+id: cisa-q-0172
+exam: cisa
+lang: de
+scenario: Privilegierter Administrator absolviert allgemeine Jahresschulung, erhält aber keine rollenspezifische
+  Schulung zu Notzugriff und Belegsicherung.
+question: Welche Schulungslücke besteht?
+options:
+- id: a
+  text: Administrator erstellt eigene Schulungsunterlagen.
+- id: b
+  text: Administrator erhielt zu viel Schulung.
+- id: c
+  text: Grundlagentraining entfernen.
+- id: d
+  text: Schulung lässt Pflichten privilegierter Nutzender aus.
+explanation:
+  correct: Rollenlernen behandelt privilegierte Aufgaben und Vorfallpflichten.
+  wrong:
+    c: Grundbewusstsein bleibt nützlich.
+    a: Programmverantwortliche erstellen und genehmigen Rolleninhalt.
+    b: Abschluss allein bedeutet keine Übermenge.

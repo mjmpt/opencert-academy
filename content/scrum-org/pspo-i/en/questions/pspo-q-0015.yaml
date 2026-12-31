@@ -1,0 +1,49 @@
+id: pspo-q-0015
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: At a Sprint Review, clinicians and patients disagree about a scheduling change.
+question: What should the Product Owner do with the feedback?
+options:
+- id: a
+  text: Let the largest stakeholder group set the Product Backlog order.
+- id: b
+  text: Add both requests to the next Sprint to avoid disagreement.
+- id: c
+  text: Use evidence and Product Goal to decide whether to reorder.
+- id: d
+  text: Ask Developers to decide which customer group matters more.
+answer:
+- c
+explanation:
+  correct: Stakeholders inform product decisions. The Product Owner remains accountable for Product Backlog ordering and should
+    make the rationale visible.
+  wrong:
+    a: Stakeholder size alone does not establish product value.
+    b: Adding both requests may ignore capacity and the actual product tradeoff.
+    d: Developers contribute technical understanding, but the Product Owner owns ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

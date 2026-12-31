@@ -1,0 +1,20 @@
+id: pspo-q-0080
+exam: pspo-i
+lang: ja
+scenario: Scrum Teamには製品、デザイン、エンジニアリングの別々の待ち行列があり、共通のSprint Goalがありません。
+question: 自己管理を保ちつつどう応じるべきですか。
+options:
+- id: a
+  text: 稼働率を最大にするため待ち行列を分けて保つ。
+- id: b
+  text: Product Ownerに各待ち行列を管理させる。
+- id: c
+  text: 全作業を委員会に移す。
+- id: d
+  text: Developersが共通目標に向けて調整する。
+explanation:
+  correct: Scrum Teamはまとまり、一つの目的に集中します。DevelopersはSprint Goalに向けた計画を自己管理します。
+  wrong:
+    a: 局所的な稼働率は製品の流れや協働を損なうことがあります。
+    b: Product OwnerはDevelopersの個別待ち行列を管理しません。
+    c: 委員会はScrum Teamの責任を代替しません。

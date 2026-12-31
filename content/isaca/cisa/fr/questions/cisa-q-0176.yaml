@@ -1,0 +1,20 @@
+id: cisa-q-0176
+exam: cisa
+lang: fr
+scenario: Un rapport de test d’intrusion indique des problèmes graves sans actifs testés, exclusions ni méthodes.
+question: Que doit demander l’auditeur ?
+options:
+  - id: a
+    text: Documenter portée, méthodes et preuves du test
+  - id: b
+    text: Une garantie qu’aucune autre faiblesse n’existe
+  - id: c
+    text: Un rapport plus court avec seulement les niveaux
+  - id: d
+    text: Les noms des testeurs sans détails
+explanation:
+  correct: Les résultats ont besoin de contexte et de méthode pour guider interprétation et correction.
+  wrong:
+    b: Aucun test ne garantit l’absence de toutes les faiblesses.
+    c: Les niveaux seuls ne suffisent pas.
+    d: L’identité seule ne décrit pas l’évaluation.

@@ -1,0 +1,20 @@
+id: cisa-q-0062
+exam: cisa
+lang: es
+scenario: Un proveedor de software aloja un flujo crítico. El acuerdo promete avisar de incidentes, pero no establece acceso a registros pertinentes ni cooperación para recuperarse.
+question: ¿Qué debe examinar la supervisión del proveedor?
+options:
+  - id: a
+    text: Si el contrato cubre respuesta y recuperación.
+  - id: b
+    text: Si el proveedor tiene muchos clientes.
+  - id: c
+    text: Si los equipos internos pueden dejar de revisar el servicio.
+  - id: d
+    text: Solo los estados financieros del proveedor.
+explanation:
+  correct: La supervisión debe evaluar el apoyo contractual y operativo para seguridad, evidencia y continuidad.
+  wrong:
+    c: La externalización no elimina la supervisión del cliente.
+    b: La cantidad de clientes no demuestra la garantía del servicio.
+    d: La salud financiera es pertinente, pero no cubre evidencia de incidentes ni recuperación.

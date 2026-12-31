@@ -1,0 +1,49 @@
+id: pspo-q-0053
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A trial onboarding test increases completion, but most testers are existing customers.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Treat the result as limited; inspect new customers.
+- id: b
+  text: Scale the new flow because completion increased.
+- id: c
+  text: Ignore the test because existing customers are not users.
+- id: d
+  text: Change the Product Goal to match the result.
+answer:
+- a
+explanation:
+  correct: The sample may not represent the intended segment. The result is informative but cannot establish performance for
+    new customers.
+  wrong:
+    b: The test population limits what can be inferred.
+    c: Existing customers can reveal issues, though the result needs context.
+    d: A test result does not itself redefine the product target.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

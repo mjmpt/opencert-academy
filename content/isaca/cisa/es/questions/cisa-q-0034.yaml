@@ -1,0 +1,20 @@
+id: cisa-q-0034
+exam: cisa
+lang: es
+scenario: La gerencia cuestiona un hallazgo y aporta evidencia de que una revisión compensatoria funcionó durante todo el período.
+question: ¿Cómo debe responder el auditor?
+options:
+  - id: a
+    text: Publicar la evidencia sin procesar para resolver el desacuerdo.
+  - id: b
+    text: Mantener la conclusión original para conservar la coherencia.
+  - id: c
+    text: Retirar el hallazgo porque la gerencia lo cuestionó.
+  - id: d
+    text: Evaluar la nueva evidencia y revisar las conclusiones.
+explanation:
+  correct: Las conclusiones deben reflejar la evidencia pertinente, incluida la recibida durante las conversaciones.
+  wrong:
+    c: El desacuerdo por sí solo no determina el resultado.
+    b: La coherencia no justifica ignorar evidencia nueva y confiable.
+    a: La evidencia debe manejarse con confidencialidad y resumirse de forma adecuada.

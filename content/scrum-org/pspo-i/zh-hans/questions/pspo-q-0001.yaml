@@ -1,0 +1,20 @@
+id: pspo-q-0001
+exam: pspo-i
+lang: zh-hans
+scenario: 某区域交通运营商要求用手机产品替代纸质乘车卡。乘务员说隧道里的网络很差，乘客抱怨上车排队。
+question: 哪一步最有助于团队形成有用的产品方向？
+options:
+- id: a
+  text: 说明票务结果和限制，再比较实现方案。
+- id: b
+  text: 赞助人点名了手机应用，所以直接承诺开发。
+- id: c
+  text: 列出首个版本需要的手机页面。
+- id: d
+  text: 让乘务员选择Product Goal。
+explanation:
+  correct: Product Vision应说明目的和预期效益，同时留出学习解决方案的空间。请求提出了一种实现方式，但隧道连接和上车延误也是重要的产品背景。
+  wrong:
+    b: 赞助人的请求有参考价值，但不足以证明仅靠手机就能实现目标。
+    c: 页面列表描述一种方案，没有说明产品为何存在或服务谁。
+    d: 乘务员能提供重要证据，但Product Owner负责传达Product Goal。

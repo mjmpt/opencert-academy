@@ -1,0 +1,20 @@
+id: cisa-q-0153
+exam: cisa
+lang: es
+scenario: Un gerente certifica el acceso de 200 empleados, pero la pantalla de revisión muestra solo nombres de usuario, sin contexto de roles ni permisos.
+question: ¿Cuál es la debilidad de la revisión?
+options:
+  - id: a
+    text: Se debe delegar la revisión a cada empleado.
+  - id: b
+    text: Se deben eliminar automáticamente los usuarios.
+  - id: c
+    text: Por definición, hay demasiados usuarios en la revisión.
+  - id: d
+    text: Los revisores carecen del contexto para evaluar el acceso.
+explanation:
+  correct: La certificación necesita contexto pertinente para que los responsables evalúen si el acceso coincide con las funciones actuales.
+  wrong:
+    c: El tamaño de la población por sí solo no determina la calidad de la revisión.
+    b: La eliminación automática sin análisis puede interrumpir trabajo válido.
+    a: Los usuarios pueden aportar información, pero no deben sustituir la aprobación responsable.

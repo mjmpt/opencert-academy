@@ -1,0 +1,22 @@
+id: cism-q-0005
+exam: cism
+lang: de
+scenario: Die Leitung eines Herstellers nennt sichere Produktion als Priorität. Beschäftigte melden, eine neue Endpoint-Einschränkung
+  unterbreche bei Gerätewartung einen wichtigen Ablauf.
+question: Was ist die beste nächste Governance-Maßnahme?
+options:
+- id: a
+  text: Die Einschränkung auf allen Geräten entfernen, um die Produktion zu beschleunigen
+- id: b
+  text: Arbeitsablauf bewerten und Ausnahme oder Neuentwurf freigeben
+- id: c
+  text: Beschäftigte vor dem nächsten Wartungsfenster die Richtlinie erneut unterschreiben lassen
+- id: d
+  text: Den Endpoint-Anbieter das Produktionsrisiko annehmen lassen
+explanation:
+  correct: Das Problem braucht eine Entscheidung, die auf Sicherheitszweck und tatsächlichem Ablauf beruht. Service- und Sicherheitseigentümer
+    können kontrollierten Entwurf und klare Rechenschaft bewerten.
+  wrong:
+    a: Breite Entfernung schafft ungesteuerte Exposition und ignoriert, ob eine engere Änderung funktioniert.
+    c: Eine Bestätigung löst keine Kontrolle, die einem dokumentierten Betriebsbedarf widerspricht.
+    d: Der Lieferant besitzt weder Produktionsrisiko des Herstellers noch Befugnis, es anzunehmen.

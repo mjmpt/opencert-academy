@@ -1,0 +1,22 @@
+id: cism-q-0130
+exam: cism
+lang: fr
+scenario: Un exercice sur table révèle que les intervenants techniques et dirigeants métier utilisent des seuils d’activation
+  d’incident différents.
+question: Quelle amélioration du plan convient le mieux ?
+options:
+- id: a
+  text: Définir des critères d’activation et des rôles d’escalade communs
+- id: b
+  text: Laisser chaque équipe choisir une gravité sans coordination
+- id: c
+  text: Supprimer les critères et activer chaque alerte comme incident majeur
+- id: d
+  text: Attendre le prochain incident réel pour comparer les seuils
+explanation:
+  correct: Des critères communs acheminent les incidents de manière cohérente tout en permettant une escalade selon l’impact
+    et les preuves.
+  wrong:
+    b: Des étiquettes non coordonnées peuvent retarder ou dédoubler la réponse.
+    c: Traiter chaque alerte comme un incident majeur peut submerger la réponse et masquer les priorités.
+    d: L’exercice a déjà révélé une lacune qui peut être corrigée avant un incident.

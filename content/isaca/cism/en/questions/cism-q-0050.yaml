@@ -1,0 +1,49 @@
+id: cism-q-0050
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A business owner says a portal risk is low because the service has never failed. Security staff identify an untested
+  identity dependency and no alternate access path.
+question: What should the assessor do next?
+options:
+- id: a
+  text: Map dependency and validate impact with owner
+- id: b
+  text: Accept the owner’s rating without reviewing technical evidence
+- id: c
+  text: Declare a high risk solely because the dependency is untested
+- id: d
+  text: Remove the portal from the assessment until an outage occurs
+answer:
+- a
+explanation:
+  correct: The assessor should validate the scenario and dependency using business and technical evidence before confirming
+    a rating.
+  wrong:
+    b: Owner input matters, but an assessment also needs evidence about a material dependency.
+    c: An untested dependency is a concern, but the rating should reflect impact, likelihood, and context.
+    d: Waiting for an outage would avoid assessing a known uncertainty rather than resolve it.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk assessment and analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

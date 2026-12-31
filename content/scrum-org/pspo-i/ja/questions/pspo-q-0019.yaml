@@ -1,0 +1,20 @@
+id: pspo-q-0019
+exam: pspo-i
+lang: ja
+scenario: リリース候補はDefinition of Doneを満たしましたが、ワークフローを試した診療所は一か所だけです。
+question: 妥当なリリース検討はどれですか。
+options:
+- id: a
+  text: IncrementがDoneなので全診療所へ出す。
+- id: b
+  text: Sprint Reviewまで待つ。リリースはその時だけ可能である。
+- id: c
+  text: 拡大前に試験証拠、リスク、価値を比べる。
+- id: d
+  text: 製品全体の調整なしに各診療所に個別判断させる。
+explanation:
+  correct: Doneはリリース判断の前提ですが、広く展開すべきとは限りません。製品の証拠と展開リスクを検討します。
+  wrong:
+    a: Doneであっても広い展開が最善とは限りません。
+    b: ScrumはSprint Reviewをリリースの関門にしていません。
+    d: 現場の意見は重要ですが、無調整の展開は製品挙動を不統一にする可能性があります。

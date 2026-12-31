@@ -1,0 +1,49 @@
+id: cism-q-0029
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulator updates a requirement, but the enterprise framework crosswalk has no owner and still points to an earlier
+  control edition.
+question: What should happen before management reports current coverage?
+options:
+- id: a
+  text: Count all controls mapped in the previous edition as still effective
+- id: b
+  text: Ask each team to choose a different framework for the new requirement
+- id: c
+  text: Report the prior coverage without a date to avoid confusion
+- id: d
+  text: Assess change, update mappings, validate controls
+answer:
+- d
+explanation:
+  correct: The changed requirement needs an accountable review and an updated, evidence-based mapping before current coverage
+    is reported.
+  wrong:
+    a: Prior mappings may not address the updated requirement or current implementation.
+    b: Uncoordinated framework selection can fragment governance and does not resolve the obligation.
+    c: Omitting the date hides that the evidence may be stale.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information governance frameworks and standards
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

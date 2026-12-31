@@ -1,0 +1,20 @@
+id: cisa-q-0103
+exam: cisa
+lang: de
+scenario: Nächtlicher Abrechnungslauf scheitert, wiederholt sich und sendet Duplikate an Folgesystem.
+question: Was sollte Auditor bewerten?
+options:
+- id: a
+  text: Farbe des Batch-Dashboards.
+- id: b
+  text: Ob Laufname Datum enthält.
+- id: c
+  text: Nur ob Scheduler installiert ist.
+- id: d
+  text: Abhängigkeiten, Wiederholung, Duplikate und Fehler steuern.
+explanation:
+  correct: Batchbetrieb steuert Reihenfolge, Wiederholung, Duplikate und Ausnahmen.
+  wrong:
+    a: Optik steuert Verarbeitung nicht.
+    b: Benennung hilft Identifikation, verhindert aber Duplikate nicht.
+    c: Installation beweist keinen korrekten Betrieb.

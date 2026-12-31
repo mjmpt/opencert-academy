@@ -1,0 +1,20 @@
+id: cisa-q-0156
+exam: cisa
+lang: zh-hans
+scenario: 终端设备生成警报，但分析人员无法将设备事件关联到用户会话或服务器访问。
+question: 哪项监控改进相关？
+options:
+  - id: a
+    text: 依靠年度资产清单。
+  - id: b
+    text: 只增加设备代理程序数量。
+  - id: c
+    text: 关联设备和身份事件以便调查。
+  - id: d
+    text: 禁用终端警报以减少工作量。
+explanation:
+  correct: 跨来源背景有助于确定范围并识别活动责任人。
+  wrong:
+    a: 资产清单不能重建事件经过。
+    b: 代理程序数量不能保证有效关联。
+    d: 禁用警报会削弱检测能力。

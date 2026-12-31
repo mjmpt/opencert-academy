@@ -1,0 +1,20 @@
+id: cisa-q-0152
+exam: cisa
+lang: fr
+scenario: Un compte de service a de larges droits, aucun responsable, et le fournisseur ne peut décrire son usage.
+question: Que doit recommander l’auditeur ?
+options:
+  - id: a
+    text: Compter le compte comme un utilisateur humain
+  - id: b
+    text: Attribuer un responsable et revoir les droits du compte
+  - id: c
+    text: Laisser un accès sans restriction au fournisseur
+  - id: d
+    text: Supprimer immédiatement sans analyse d’impact
+explanation:
+  correct: Les identités non humaines nécessitent propriété, finalité, portée et revue.
+  wrong:
+    a: Le type de compte doit être représenté correctement.
+    c: L’affirmation du fournisseur ne justifie pas un accès illimité.
+    d: Une suppression sans analyse des dépendances peut interrompre le service.

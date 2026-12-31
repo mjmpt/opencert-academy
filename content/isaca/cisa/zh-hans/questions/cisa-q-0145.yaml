@@ -1,0 +1,20 @@
+id: cisa-q-0145
+exam: cisa
+lang: zh-hans
+scenario: 企业采用统一控制框架，但系统负责人无法说明哪些控制适用于各自服务。
+question: 治理应提供什么？
+options:
+  - id: a
+    text: 在每个服务页面放置认证标志。
+  - id: b
+    text: 要求毫无调整地实施全部控制。
+  - id: c
+    text: 按风险调整控制并定义证据。
+  - id: d
+    text: 只在每年提醒一次政策。
+explanation:
+  correct: 应按实际范围确定相关控制、负责人和鉴证证据。
+  wrong:
+    d: 提醒不能确定适用性或运行情况。
+    b: 不经筛选地采用控制可能不合适，也不能证明已实施。
+    a: 标志不是控制证据。

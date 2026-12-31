@@ -1,0 +1,20 @@
+id: cisa-q-0057
+exam: cisa
+lang: fr
+scenario: Un service stocke des exports clients dans un espace collaboratif. Les étiquettes sont incohérentes et plusieurs sous-traitants y accèdent par groupes hérités.
+question: Que doit faire d’abord le propriétaire des données ?
+options:
+  - id: a
+    text: Classer les données et examiner les accès prévus
+  - id: b
+    text: Se fier à l’étiquette par défaut
+  - id: c
+    text: Demander aux sous-traitants d’attester eux-mêmes leur besoin
+  - id: d
+    text: Déplacer les fichiers dans un dossier public
+explanation:
+  correct: La propriété doit établir la sensibilité et l’usage autorisé avant d’ajuster les accès.
+  wrong:
+    c: L’autoattestation ne remplace pas l’approbation du propriétaire et la revue des accès.
+    d: Le partage public accroît l’exposition.
+    b: Les valeurs par défaut peuvent ne pas refléter les données ni la finalité.

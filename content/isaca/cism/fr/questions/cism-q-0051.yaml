@@ -1,0 +1,22 @@
+id: cism-q-0051
+exam: cism
+lang: fr
+scenario: Le service de facturation ancien d’un service public présente une faiblesse d’accès. Le remplacement prendra neuf
+  mois et le prochain cycle de facturation commence dans trois semaines.
+question: Quelle réponse traite au mieux la période avant le remplacement?
+options:
+- id: a
+  text: Accepter l’exposition sans surveillance jusqu’à l’arrivée du nouveau système
+- id: b
+  text: Ajouter des protections temporaires, un responsable, des limites et une date de revue
+- id: c
+  text: Annuler le service de facturation pendant toute la période de remplacement
+- id: d
+  text: Transférer le risque au fournisseur logiciel sans modifier le contrat
+explanation:
+  correct: Une protection temporaire bornée peut réduire l’exposition pendant le développement de la solution cible, avec
+    une revue responsable du risque résiduel.
+  wrong:
+    a: Une acceptation sans surveillance ne traite pas l’exposition et ne définit pas la date de réexamen.
+    c: Une interruption complète peut nuire fortement à l’activité et n’a pas été comparée à des options plus ciblées.
+    d: Le fournisseur n’assume pas le risque du service public uniquement parce qu’il fournit le logiciel.

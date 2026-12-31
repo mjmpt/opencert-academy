@@ -1,0 +1,22 @@
+id: cism-q-0028
+exam: cism
+lang: fr
+scenario: Une unité métier adopte un contrôle de référentiel que ses équipes ne peuvent pas exploiter avec les effectifs actuels.
+  Les responsables le marquent terminé parce que la règle le cite.
+question: Quelle est la meilleure prochaine étape?
+options:
+- id: a
+  text: Valider les preuves et attribuer un responsable capable
+- id: b
+  text: Accepter la référence à la règle comme preuve de fonctionnement
+- id: c
+  text: Retirer le contrôle du référentiel sans consigner de motif
+- id: d
+  text: Demander à l’éditeur du référentiel d’exploiter le contrôle à distance
+explanation:
+  correct: Une correspondance et une référence documentaire ne prouvent pas la mise en œuvre. Évaluez les capacités, preuves
+    et responsabilités.
+  wrong:
+    b: Une référence à une règle indique une intention, pas que les équipes exploitent le contrôle.
+    c: Un retrait inexpliqué peut masquer une lacune et contrevenir aux obligations.
+    d: L’éditeur du référentiel n’assume pas les responsabilités opérationnelles de l’organisation.

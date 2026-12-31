@@ -1,0 +1,20 @@
+id: cisa-q-0091
+exam: cisa
+lang: zh-hans
+scenario: 客户迁移项目将记录转入新平台，只比较总行数，没有测试关键字段或关系。
+question: 缺少哪项迁移鉴证？
+options:
+  - id: a
+    text: 供应商声称迁移成功。
+  - id: b
+    text: 再生成一次总行数报告。
+  - id: c
+    text: 证明迁移数据完整且可用的证据。
+  - id: d
+    text: 新的用户界面设计。
+explanation:
+  correct: 总数可能无法发现字段级错误、关系损坏或记录不可用。
+  wrong:
+    a: 供应商声明需要佐证。
+    d: 界面设计不是所述迁移验证缺口。
+    b: 重复统计数量不能测试语义正确性。

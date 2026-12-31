@@ -1,0 +1,20 @@
+id: cisa-q-0070
+exam: cisa
+lang: de
+scenario: Veröffentlichungsteam meldet Checklistenerfolg, ähnliche Fehler treten nach Start wieder auf.
+question: Welcher Qualitätssicherungsbeleg ist nützlich?
+options:
+- id: a
+  text: Nur Anzahl ausgefüllter Checklisteneinträge.
+- id: b
+  text: Entwickler fragen, ob Tests ausreichend wirkten.
+- id: c
+  text: Nach Bereitstellung keine Fehler mehr sammeln.
+- id: d
+  text: Entkommene Fehler mit Tests und Korrekturen vergleichen.
+explanation:
+  correct: Qualitätssicherung prüft Fehlererkennung und Behandlung der Ursache.
+  wrong:
+    c: Fehler nach Start sind wichtiger Verbesserungsbeleg.
+    b: Selbsteinschätzung belegt kein Ergebnis.
+    a: Abhaken beweist keine sinnvolle Prüfung.

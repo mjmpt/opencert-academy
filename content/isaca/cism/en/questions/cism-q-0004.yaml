@@ -1,0 +1,49 @@
+id: cism-q-0004
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A regional bank adds a digital service for older customers. The current authentication design assumes every user
+  can complete a smartphone prompt, but the business purpose includes assisted access.
+question: Who should validate the service requirement before the control is finalized?
+options:
+- id: a
+  text: The control engineer, because implementation determines business access needs
+- id: b
+  text: The product supplier, because it owns the authentication platform
+- id: c
+  text: The security auditor, because it will later test the control
+- id: d
+  text: Business owner with security and accessibility input
+answer:
+- d
+explanation:
+  correct: The business owner understands the service purpose and can validate the assisted access requirement. Security and
+    accessibility specialists provide relevant advice.
+  wrong:
+    a: An engineer can assess implementation options but does not own the service requirement.
+    b: The supplier can explain platform capability but cannot set the bank’s customer service objective.
+    c: An auditor can evaluate evidence later but is not the owner who defines the business need.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational purpose and culture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

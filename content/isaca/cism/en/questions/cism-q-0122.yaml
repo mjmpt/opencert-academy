@@ -1,0 +1,49 @@
+id: cism-q-0122
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report says high-impact findings fell by half after a new scan tool was deployed. The tool changed the discovery
+  scope, and no remediation was verified.
+question: What should executives be told?
+options:
+- id: a
+  text: The reduction proves risk was halved
+- id: b
+  text: The tool deployment guarantees control effectiveness
+- id: c
+  text: The figures need comparable scope and verified remediation before they can show a reduction
+- id: d
+  text: The finding count should be removed from all future reports
+answer:
+- c
+explanation:
+  correct: A scope change and lack of retest prevent a supported claim that risk decreased. The report should explain the
+    limitation.
+  wrong:
+    a: A lower count can result from changed discovery scope rather than reduced exposure.
+    b: Deployment is an activity, not evidence that controls work.
+    d: The metric may remain useful after scope and definitions are corrected.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics, communications, and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: cism-q-0152
+exam: cism
+lang: fr
+scenario: Pendant un exercice de ransomware, les dirigeants ne s’accordent pas sur le fait que le propriétaire métier ou le
+  responsable des communications peut approuver une notification aux clients. La politique actuelle indique seulement « approbation
+  de la direction ».
+question: Quelle modification de gouvernance résout l’ambiguïté ?
+options:
+- id: a
+  text: Nommer une personne chargée de rédiger les messages
+- id: b
+  text: Nommer l’approbateur, les limites de son autorité et son remplaçant
+- id: c
+  text: Laisser le premier dirigeant à rejoindre la conférence décider
+- id: d
+  text: Exiger que le service juridique soit responsable de toutes les communications clients
+explanation:
+  correct: La politique doit identifier l’autorité responsable, son périmètre et la continuité lorsque l’approbateur principal
+    ne peut pas agir.
+  wrong:
+    a: Nommer un rédacteur ne résout pas la question de l’autorité à publier un message.
+    c: Le premier dirigeant sur la conférence peut ne pas avoir la délégation ou le contexte requis.
+    d: Le service juridique conseille sur les obligations, mais l’entreprise doit conserver la responsabilité des communications
+      qui lui est attribuée.

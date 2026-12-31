@@ -1,0 +1,48 @@
+id: pspo-q-0073
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A prototype test reports “8 of 10 users liked it,” but none completed the target task.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Observe task completion before inferring value.
+- id: b
+  text: Scale the prototype because sentiment is positive.
+- id: c
+  text: Discard all qualitative feedback.
+- id: d
+  text: Change the team’s velocity target.
+answer:
+- a
+explanation:
+  correct: Positive sentiment is not evidence that the target task succeeds. Observe behavior relevant to the outcome.
+  wrong:
+    b: A favorable opinion does not establish usability or value.
+    c: Qualitative feedback can help explain needs and reactions.
+    d: Velocity does not measure customer outcomes.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

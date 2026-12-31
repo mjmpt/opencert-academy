@@ -1,0 +1,21 @@
+id: cisa-q-0102
+exam: cisa
+lang: de
+scenario: Konfigurationsdatenbank nennt alle Server unterstützt, doch einige nutzen Versionen außerhalb
+  des Supports.
+question: Was ist bestes Prüfverfahren?
+options:
+- id: a
+  text: Zentrales Inventar akzeptieren.
+- id: b
+  text: Bis Erneuerung warten.
+- id: c
+  text: Tatsächliche Version mit Supportinventar vergleichen.
+- id: d
+  text: Nur kürzlich gekaufte Server prüfen.
+explanation:
+  correct: Bestände sind mit echtem Zustand und aktuellem Lebenszyklus abzugleichen.
+  wrong:
+    d: Ältere Assets können höheres Lebenszyklusrisiko tragen.
+    a: Zentrale Pflege beweist keine Genauigkeit.
+    b: Nicht unterstützte Systeme erfordern aktuelle Bewertung.

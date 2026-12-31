@@ -1,0 +1,21 @@
+id: cisa-q-0019
+exam: cisa
+lang: de
+scenario: Ein Kontrolleigentümer erklärt, jede Ausnahmeliste werde von einer Führungskraft geprüft. Der
+  Bericht lässt Vorgänge eines neuen Kanals jedoch aus.
+question: Was ist das wesentliche Gestaltungsproblem?
+options:
+- id: a
+  text: Kontrolle sei wirksam, weil eine Prüfung stattfand.
+- id: b
+  text: Neuen Kanal bis zum nächsten Jahr ausschließen.
+- id: c
+  text: Häufigere Prüfung der Liste anordnen, unabhängig von Abdeckung.
+- id: d
+  text: Erkennen, dass Kontrollinformationen relevante Vorgänge auslassen.
+explanation:
+  correct: Eine Prüfung erfasst keine Ausnahmen, die im Bericht fehlen; Vollständigkeit ist ein Gestaltungsproblem.
+  wrong:
+    a: Beleg einer Prüfung beweist keine gute Gestaltung.
+    b: Ein neuer Kanal kann aktuelle Exposition schaffen und ist zu beurteilen.
+    c: Häufigkeit behebt keine unvollständige Population.

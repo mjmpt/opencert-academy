@@ -1,0 +1,20 @@
+id: cisa-q-0127
+exam: cisa
+lang: es
+scenario: Un administrador de base de datos tiene amplio acceso a producción y puede cambiar saldos de clientes sin revisión independiente.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la base de datos usa una versión actual.
+  - id: b
+    text: Probar los privilegios efectivos y revisar la actividad de la base de datos.
+  - id: c
+    text: Solo el título del puesto del administrador.
+  - id: d
+    text: Si el administrador completó la capacitación anual.
+explanation:
+  correct: La auditoría debe examinar la capacidad real y la evidencia de autorización y revisión.
+  wrong:
+    a: La vigencia de la versión es pertinente, pero no aborda la autoridad sobre transacciones.
+    d: La capacitación no sustituye los controles de acceso y actividad.
+    c: El título no demuestra los permisos efectivos.

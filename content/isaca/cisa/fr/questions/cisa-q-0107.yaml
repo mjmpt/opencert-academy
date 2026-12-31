@@ -1,0 +1,20 @@
+id: cisa-q-0107
+exam: cisa
+lang: fr
+scenario: Un contrat d’API rend obligatoire un champ auparavant facultatif, sans analyse des consommateurs en aval.
+question: Quelle préoccupation de contrôle est la plus pertinente ?
+options:
+  - id: a
+    text: Tous les consommateurs échoueront nécessairement
+  - id: b
+    text: Évaluer le changement d’interface et ses dépendances aval
+  - id: c
+    text: Remplacer immédiatement l’API
+  - id: d
+    text: Raccourcir le nom du champ
+explanation:
+  correct: Les changements d’interface nécessitent responsables, analyse d’impact, tests et déploiement contrôlé.
+  wrong:
+    a: L’impact doit être évalué, pas présumé.
+    d: Le nom ne traite pas la compatibilité.
+    c: Le remplacement n’est pas établi comme nécessaire.

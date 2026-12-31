@@ -1,0 +1,20 @@
+id: cism-q-0030
+exam: cism
+lang: es
+scenario: Un cruce de marcos marca un control cubierto, pero usa un informe de otra región y periodo de servicio.
+question: ¿Qué debe revisar el evaluador?
+options:
+- id: a
+  text: Aceptar la correspondencia porque coincide el nombre del control
+- id: b
+  text: Comprobar el alcance y periodo de la evidencia antes de usarla
+- id: c
+  text: Quitar el enlace a la evidencia y mantener sin cambios el estado de cobertura
+- id: d
+  text: Sustituir la correspondencia del marco por un inventario de herramientas
+explanation:
+  correct: La evidencia debe ser pertinente para el servicio y periodo específicos representados en la correspondencia. Una etiqueta coincidente no es suficiente.
+  wrong:
+    a: Los nombres de los controles pueden coincidir aunque difieran el alcance o la operación.
+    c: Quitar la evidencia sin cambiar el estado de cobertura dejaría la afirmación sin respaldo.
+    d: Un inventario de herramientas no muestra si el control correspondiente está implementado o es eficaz.

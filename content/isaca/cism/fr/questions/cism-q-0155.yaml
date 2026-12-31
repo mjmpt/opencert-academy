@@ -1,0 +1,22 @@
+id: cism-q-0155
+exam: cism
+lang: fr
+scenario: Un exercice de notification a été réussi au trimestre précédent. Depuis, l’organisation a transféré les coordonnées
+  clients vers une plateforme fournisseur qui dispose d’une voie d’escalade des incidents distincte.
+question: Que doit faire le responsable du programme avant de citer le résultat précédent ?
+options:
+- id: a
+  text: Considérer le résultat précédent comme actuel puisque la politique n’a pas changé
+- id: b
+  text: Demander au fournisseur de certifier que l’exercice reste valide
+- id: c
+  text: Réévaluer les rôles et les preuves après le changement de dépendance
+- id: d
+  text: Retirer les communications avec le fournisseur du périmètre de l’exercice
+explanation:
+  correct: Le changement de dépendance peut modifier les délais, les preuves et les responsabilités. Le test antérieur doit
+    donc être réévalué.
+  wrong:
+    a: Une politique inchangée peut tout de même dépendre d’une voie ou d’un fournisseur qui a changé.
+    b: L’assurance du fournisseur ne teste pas le propre processus d’approbation et de notification du client.
+    d: Exclure le fournisseur omettrait la nouvelle dépendance susceptible d’affecter la remise et l’escalade.

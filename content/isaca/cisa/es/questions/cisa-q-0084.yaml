@@ -1,0 +1,20 @@
+id: cisa-q-0084
+exam: cisa
+lang: es
+scenario: El diseño de un sistema guarda el resultado de una aprobación, pero no la identidad ni la fecha y hora de quien aprobó.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si los administradores pueden exportar la base de datos.
+  - id: b
+    text: Registrar quién aprobó cada acción de control y cuándo.
+  - id: c
+    text: Si el sistema tiene un manual de usuario.
+  - id: d
+    text: Si el valor de aprobación se guarda como texto o número.
+explanation:
+  correct: Un registro de control debe permitir atribuir la decisión y demostrar cuándo ocurrió.
+  wrong:
+    d: El tipo de dato por sí solo no establece la auditabilidad.
+    c: La documentación no sustituye el registro mismo.
+    a: La capacidad de exportar puede ser pertinente, pero no es la brecha central de evidencia.

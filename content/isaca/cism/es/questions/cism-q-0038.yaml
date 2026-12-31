@@ -1,0 +1,20 @@
+id: cism-q-0038
+exam: cism
+lang: es
+scenario: Se autoriza un piloto de IA limitado, pero no se definieron datos permitidos ni una condición para detenerlo.
+question: ¿Qué control debe fijarse antes de iniciar?
+options:
+- id: a
+  text: Datos permitidos, accesos, monitoreo y condiciones de detención
+- id: b
+  text: Solo un aviso de privacidad
+- id: c
+  text: Una meta de uso por empleado
+- id: d
+  text: Ningún control hasta medir popularidad
+explanation:
+  correct: El piloto requiere límites de datos, acceso y monitoreo antes de procesar información.
+  wrong:
+    b: Un aviso no limita uso ni define respuesta.
+    c: La popularidad no mide exposición.
+    d: Esperar puede permitir uso no controlado.

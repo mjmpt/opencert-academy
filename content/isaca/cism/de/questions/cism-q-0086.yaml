@@ -1,0 +1,21 @@
+id: cism-q-0086
+exam: cism
+lang: de
+scenario: Gemeinsames Analyseverzeichnis enthält verwaiste Kundenzuweisungstabelle. Name klingt nach Routinebericht, doch
+  enthält Gesundheitsangaben und keine Aufbewahrungsregel.
+question: Was sollte Organisation zuerst tun?
+options:
+- id: a
+  text: Zweck, Eigentümer, Inhalt und Lebenszyklus feststellen
+- id: b
+  text: Sofort löschen, da nicht inventarisiert
+- id: c
+  text: Als öffentlich einstufen, da Dateiname allgemein ist
+- id: d
+  text: Bis zur Jahresinventur unverändert lassen
+explanation:
+  correct: Organisation klärt Zweck, Eigentum, Sensitivität und Pflichten vor Entscheidung zur Behandlung.
+  wrong:
+    b: Löschung kann Geschäftsbedarf, Beweissicherung oder Aufbewahrung verletzen.
+    c: Dateiname bestimmt Sensibilität des Inhalts nicht.
+    d: Unbekannte Informationsanlage darf nicht bis Routineprüfung verwaist bleiben.

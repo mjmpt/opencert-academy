@@ -1,0 +1,20 @@
+id: cisa-q-0072
+exam: cisa
+lang: es
+scenario: Un defecto se marca como corregido después de un cambio de código, pero nadie vuelve a probarlo ni evalúa la funcionalidad relacionada.
+question: ¿Qué debe exigir la gestión de calidad?
+options:
+  - id: a
+    text: Una puntuación de satisfacción de usuarios en vez de validación técnica.
+  - id: b
+    text: Volver a probar las correcciones y evaluar el riesgo de regresión antes del cierre.
+  - id: c
+    text: Abrir otro ticket con la misma descripción.
+  - id: d
+    text: Cerrar de inmediato para mantener baja la cantidad de defectos.
+explanation:
+  correct: El cierre debe estar respaldado por evidencia de que se resolvió el defecto y se mantiene el funcionamiento relacionado.
+  wrong:
+    a: La satisfacción sirve de contexto, pero no valida el cambio técnico.
+    d: Cerrar sin validar debilita los datos de defectos.
+    c: Los tickets duplicados no demuestran una corrección.

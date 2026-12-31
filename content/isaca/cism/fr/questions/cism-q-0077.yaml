@@ -1,0 +1,21 @@
+id: cism-q-0077
+exam: cism
+lang: fr
+scenario: Une unité relie un contrôle de référentiel à son processus d’accès. Les preuves proviennent d’une autre région et
+  ne comprennent pas les administrateurs fournisseur.
+question: Que doit faire l’évaluateur avant de déclarer le contrôle couvert?
+options:
+- id: a
+  text: Valider le périmètre et les preuves de test des rôles de service
+- id: b
+  text: Accepter la correspondance car les noms des contrôles sont identiques
+- id: c
+  text: Retirer les administrateurs fournisseur du périmètre du service
+- id: d
+  text: Remplacer la revue des preuves par un décompte de formations
+explanation:
+  correct: La couverture exige des preuves correspondant au service réel et aux rôles fournisseur concernés.
+  wrong:
+    b: Des libellés concordants ne prouvent pas que les preuves couvrent la même population ou activité.
+    c: Modifier le périmètre pour éviter une lacune ne résout pas le risque de service.
+    d: La formation achevée ne prouve pas le fonctionnement du contrôle d’accès.

@@ -1,0 +1,22 @@
+id: cism-q-0124
+exam: cism
+lang: fr
+scenario: Un rapport au conseil affiche un statut vert alors qu’un constat fournisseur critique est en retard. Le promoteur
+  exécutif doit décider d’accepter le retard ou d’exiger une mesure provisoire.
+question: Que doit inclure le rapport ?
+options:
+- id: a
+  text: L’ancienneté, l’impact, le propriétaire, les options et la date de décision
+- id: b
+  text: Uniquement le score vert global afin de ne pas distraire le conseil
+- id: c
+  text: L’image de marque et l’historique du produit fournisseur
+- id: d
+  text: Un nouveau score sans explication de ses éléments
+explanation:
+  correct: Le conseil a besoin du contexte précis, des options, de la responsabilité et du calendrier pour décider en connaissance
+    de cause du risque en retard.
+  wrong:
+    b: Un résultat global vert peut cacher une exception exigeant une action de la direction.
+    c: L’image de marque et l’historique ne décrivent ni le constat actuel ni la décision.
+    d: Un score inexpliqué ne permet pas une décision défendable.

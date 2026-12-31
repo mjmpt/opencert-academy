@@ -1,0 +1,20 @@
+id: cism-q-0134
+exam: cism
+lang: de
+scenario: BIA einer Behörde sagt, Berichtsanwendung könne mehrere Tage ausfallen. Neue Vorschrift verlangt kürzere Berichtsfrist.
+question: Was sollte Kontinuitätseigentümer tun?
+options:
+- id: a
+  text: Wirkungsannahmen mit Geschäft und Recht prüfen
+- id: b
+  text: Altes Ziel behalten, weil es letztes Jahr genehmigt wurde
+- id: c
+  text: Schnellstmögliches Ziel ohne Machbarkeitsprüfung setzen
+- id: d
+  text: Erst nach versäumtem Bericht Analyse erneut prüfen
+explanation:
+  correct: Geänderte Pflicht kann alte Wirkungs- und Wiederherstellungsannahmen entkräften; Analyse ist zu prüfen.
+  wrong:
+    b: Frühere Freigabe macht veraltete Annahme nicht aktuell.
+    c: Ziel richtet sich nach Geschäftsbedarf und erreichbarer Fähigkeit.
+    d: Auf Verstoß zu warten ist angesichts bekannter Änderung ungeeignet.

@@ -1,0 +1,20 @@
+id: pspo-q-0072
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal旨在减少客户账单错误。营销部门提出推荐计划。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 把推荐计划加进当前目标。
+- id: b
+  text: 永久忽略这项请求。
+- id: c
+  text: 让Developers选择Product Goal。
+- id: d
+  text: 依据账单目标评估推荐方案。
+explanation:
+  correct: 可以考虑新请求，但它不会自动取代当前目标或改变Backlog顺序。
+  wrong:
+    a: 把不相关的结果混在一起会削弱聚焦。
+    b: 应结合产品背景考虑请求，不要直接永久拒绝。
+    c: Product Owner负责传达Product Goal。

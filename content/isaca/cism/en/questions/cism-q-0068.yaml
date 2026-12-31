@@ -1,0 +1,49 @@
+id: cism-q-0068
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier event can update a retailer’s shipment status. The architecture does not specify how the retailer verifies
+  the event before it changes an order.
+question: Which design decision is needed?
+options:
+- id: a
+  text: Verify integrity and access controls
+- id: b
+  text: Allow the supplier event to update any order record
+- id: c
+  text: Rely on the event’s network source as proof of authorization
+- id: d
+  text: Remove logging to avoid storing supplier data
+answer:
+- a
+explanation:
+  correct: The design must define how the external event is authenticated, authorized, validated, and handled when the path
+    fails.
+  wrong:
+    b: Unrestricted update rights exceed the stated business purpose.
+    c: Network origin alone does not establish that the event or action is authorized.
+    d: Removing logs weakens investigation and control evidence rather than solving data handling.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security architecture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

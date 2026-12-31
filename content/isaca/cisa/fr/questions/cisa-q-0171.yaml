@@ -1,0 +1,20 @@
+id: cisa-q-0171
+exam: cisa
+lang: fr
+scenario: Un exercice d’hameçonnage provoque plus de clics après une réorganisation, sans analyse des changements de rôle ou de messages peu clairs.
+question: Que doit faire le programme ?
+options:
+  - id: a
+    text: Utiliser les exercices pour améliorer conseils et processus
+  - id: b
+    text: Cesser de mesurer les signalements
+  - id: c
+    text: Publier les noms des personnes ayant cliqué
+  - id: d
+    text: Conclure que le personnel est négligent
+explanation:
+  correct: Les résultats doivent être interprétés en contexte et servir à améliorer, avec protection de la vie privée.
+  wrong:
+    b: Les signalements restent des preuves utiles.
+    c: Humilier publiquement n’est pas une réponse pédagogique.
+    d: Un clic ne prouve pas la négligence.

@@ -1,0 +1,48 @@
+id: pspo-q-0086
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The team forecasts full migration in six weeks, but customer data quality varies.
+question: Which release or forecast decision is best supported?
+options:
+- id: a
+  text: Keep the six-week date as a commitment.
+- id: b
+  text: State the assumption and discuss a staged migration option.
+- id: c
+  text: Tell customers that all data issues are their responsibility.
+- id: d
+  text: Stop sharing forecasts until migration is finished.
+answer:
+- b
+explanation:
+  correct: A conditional forecast should explain assumptions and alternatives. A staged approach may reduce risk while learning.
+  wrong:
+    a: An uncertain estimate is not a guarantee.
+    c: Blaming customers does not address the product or migration risk.
+    d: Stakeholders still need useful planning information.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

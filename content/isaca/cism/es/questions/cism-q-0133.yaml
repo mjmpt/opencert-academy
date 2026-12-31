@@ -1,0 +1,22 @@
+id: cism-q-0133
+exam: cism
+lang: es
+scenario: Un proveedor de salud fija objetivo de recuperación para portal de pacientes. La verificación
+  de identidad depende de otro proveedor no incluido.
+question: ¿Qué debe hacer el dueño del proceso?
+options:
+- id: a
+  text: Mapear la dependencia de identidad con ambos responsables del servicio
+- id: b
+  text: Mantener el objetivo porque el portal tiene alojamiento redundante
+- id: c
+  text: Quitar del alcance del servicio la verificación de identidad
+- id: d
+  text: Pedir al proveedor del portal que acepte el riesgo de recuperación
+explanation:
+  correct: Las expectativas de recuperación dependen de las dependencias del servicio. El proveedor de
+    identidad debe incluirse en el análisis de impacto y viabilidad.
+  wrong:
+    b: La redundancia del portal no restaura el servicio completo si la identidad sigue sin estar disponible.
+    c: Quitar del alcance una función empresarial necesaria subestima los requisitos del servicio.
+    d: El proveedor no acepta automáticamente el riesgo empresarial de la organización.

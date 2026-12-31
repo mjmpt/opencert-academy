@@ -1,0 +1,22 @@
+id: cism-q-0089
+exam: cism
+lang: fr
+scenario: Un fichier marqué confidentiel est copié dans un espace projet où tout le personnel peut le télécharger. Le propriétaire
+  affirme que l’étiquette définit déjà sa protection.
+question: Que doit recommander le responsable sécurité?
+options:
+- id: a
+  text: Tester les contrôles de traitement selon les règles de classification
+- id: b
+  text: Accepter l’espace car l’étiquette reste visible
+- id: c
+  text: Retirer l’étiquette pour éviter de perturber le personnel
+- id: d
+  text: Supposer que l’accès du personnel interne convient sans vérifier l’objectif métier
+explanation:
+  correct: La classification doit déterminer les contrôles de traitement. Vérifiez que les accès de l’espace respectent la
+    protection requise.
+  wrong:
+    b: Une étiquette n’impose pas les accès et n’empêche pas les téléchargements larges.
+    c: Retirer l’étiquette masque la sensibilité sans corriger l’accès.
+    d: Le lieu interne ou le statut de salarié n’autorise pas automatiquement l’accès.

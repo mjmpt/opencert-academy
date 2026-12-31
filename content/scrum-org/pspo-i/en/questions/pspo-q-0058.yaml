@@ -1,0 +1,49 @@
+id: pspo-q-0058
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: At Sprint Planning, a Product Owner says the team must complete every item in the first half of the Sprint.
+question: Which Scrum accountability should guide the response?
+options:
+- id: a
+  text: Accept the demand because the Product Owner orders the backlog.
+- id: b
+  text: Discuss value and goal; Developers plan.
+- id: c
+  text: Ask the Scrum Master to guarantee the scope.
+- id: d
+  text: Let stakeholders assign each item.
+answer:
+- b
+explanation:
+  correct: The Product Owner proposes product value and collaborates on the Sprint Goal. Developers select items and create
+    the plan.
+  wrong:
+    a: Backlog ordering does not let the Product Owner dictate the Sprint plan.
+    c: The Scrum Master cannot guarantee delivery scope.
+    d: Stakeholders do not assign work to Developers.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cism-q-0171
+exam: cism
+lang: fr
+scenario: L’assureur demande une mise à jour sur l’incident tandis que le régulateur exige une notification formelle. Les
+  deux communications ont des contenus et des règles d’approbation différents.
+question: Comment l’équipe doit-elle les coordonner ?
+options:
+- id: a
+  text: Envoyer au régulateur le message destiné à l’assureur pour gagner du temps
+- id: b
+  text: Laisser chaque répondant rédiger un compte rendu indépendant
+- id: c
+  text: Suivre séparément les obligations et approbations de notification pour chaque public
+- id: d
+  text: Retarder les deux communications jusqu’à la fin de la reprise
+explanation:
+  correct: Un journal des communications préserve les exigences distinctes et évite qu’un message destiné à un public remplace
+    celui destiné à un autre.
+  wrong:
+    a: Un message préparé pour un assureur peut ne pas respecter le format ou les obligations légales imposés par un régulateur.
+    b: Des comptes rendus indépendants peuvent se contredire et compliquer le maintien de faits cohérents et vérifiés.
+    d: Le délai de déclaration peut expirer avant la fin de la reprise.

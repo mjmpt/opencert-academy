@@ -1,0 +1,20 @@
+id: cisa-q-0138
+exam: cisa
+lang: es
+scenario: Una prueba de restauración recupera registros, pero usa una clave de cifrado antigua que no está disponible durante una interrupción normal.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si los trabajos de respaldo se ejecutaron a medianoche.
+  - id: b
+    text: Si los archivos restaurados tienen nombres cortos.
+  - id: c
+    text: Si los propietarios de datos aprueban todos los cambios de aplicación.
+  - id: d
+    text: Evaluar la custodia de claves y las dependencias de recuperación.
+explanation:
+  correct: La recuperación incluye acceso a las claves y otras dependencias necesarias para usar los datos restaurados.
+  wrong:
+    a: El calendario no resuelve la disponibilidad de claves.
+    b: El nombre del archivo no determina si se puede recuperar.
+    c: Aprobar cambios de aplicaciones es distinto de recuperar claves.

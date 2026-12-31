@@ -1,0 +1,49 @@
+id: cism-q-0006
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online retailer begins processing support tickets in a new country. The product team wants to reuse the existing
+  retention schedule without reviewing local duties or the new provider contract.
+question: What should the security manager recommend before the service launches?
+options:
+- id: a
+  text: Ask the provider to apply its standard retention period and accept the result
+- id: b
+  text: Copy the longest retention period used by any current business unit
+- id: c
+  text: Map data flows to applicable legal and contract duties
+- id: d
+  text: Wait until the first customer requests deletion to assess the new flow
+answer:
+- c
+explanation:
+  correct: A new jurisdiction and provider create a changed obligation context. The organization should map the actual data
+    flow and have qualified owners confirm applicable duties before implementation.
+  wrong:
+    a: The provider’s standard may not satisfy the retailer’s duties or contract commitments.
+    b: The longest period may conflict with a deletion or minimization requirement and is not a legal analysis.
+    d: Waiting for a request leaves the organization without an established process for current obligations.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - legal, regulatory, and contractual requirements
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

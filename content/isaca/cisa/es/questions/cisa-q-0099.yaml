@@ -1,0 +1,20 @@
+id: cisa-q-0099
+exam: cisa
+lang: es
+scenario: El catálogo de servicios indica que una base de datos está disponible, pero los usuarios no pueden conectarse porque un certificado vencido bloquea la puerta de enlace de la aplicación.
+question: ¿Qué demuestra esto?
+options:
+  - id: a
+    text: La disponibilidad de la base de datos es la única medida de servicio necesaria.
+  - id: b
+    text: Se debe excluir la puerta de enlace de la responsabilidad del servicio.
+  - id: c
+    text: Los componentes saludables pueden ocultar una interrupción del servicio.
+  - id: d
+    text: Los certificados no afectan los servicios operativos.
+explanation:
+  correct: La disponibilidad de un servicio empresarial depende de todos los componentes y conexiones importantes.
+  wrong:
+    d: Los certificados pueden afectar la autenticación y las conexiones seguras.
+    b: La puerta de enlace forma parte de la ruta del servicio y necesita un responsable.
+    a: La base de datos puede estar activa mientras falla el servicio para el usuario.

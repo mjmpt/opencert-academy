@@ -1,0 +1,49 @@
+id: cism-q-0117
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A provider’s assurance report covers its infrastructure, but the customer’s hosted application is excluded and stores
+  regulated records.
+question: How should the customer assess the evidence?
+options:
+- id: a
+  text: Treat the infrastructure report as complete proof for the excluded application
+- id: b
+  text: Compare report scope and obtain relevant assurance
+- id: c
+  text: Assume the application is noncompliant in every respect
+- id: d
+  text: Ignore the exclusion because the contract is signed
+answer:
+- b
+explanation:
+  correct: Assurance should be matched to the actual service boundary. The excluded application needs relevant evidence or
+    a risk response.
+  wrong:
+    a: Infrastructure evidence does not automatically cover an excluded application.
+    c: An assurance gap does not prove that every control fails.
+    d: A signed contract does not establish that the customer’s assurance requirement was met.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - management of external services
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Cybersecurity Supply Chain Risk Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0086
+exam: cisa
+lang: fr
+scenario: Un test d’acceptation n’a pas de résultats attendus documentés. Les participants disent que le nouveau processus semble raisonnable.
+question: Quelle est la principale limite d’assurance ?
+options:
+  - id: a
+    text: L’auditeur doit écrire les résultats attendus après avoir vu le résultat
+  - id: b
+    text: Le test est invalide puisque des utilisateurs ont participé
+  - id: c
+    text: Publier le processus parce qu’il semble raisonnable
+  - id: d
+    text: Le test ne peut établir si les exigences ont été satisfaites
+explanation:
+  correct: Les résultats attendus doivent être définis pour évaluer la satisfaction des exigences.
+  wrong:
+    b: La participation des utilisateurs est utile lorsqu’elle est structurée.
+    a: Des critères rétrospectifs peuvent biaiser la conclusion.
+    c: Une impression informelle ne démontre pas le respect des exigences.

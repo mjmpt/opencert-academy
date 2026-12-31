@@ -1,0 +1,20 @@
+id: cisa-q-0068
+exam: cisa
+lang: es
+scenario: Los ejecutivos reciben cada mes una cantidad de tickets de TI cerrados, pero no información sobre la antigüedad de la acumulación, el impacto ni las tendencias del servicio.
+question: ¿Qué mejora de informes es más útil?
+options:
+  - id: a
+    text: Informar los riesgos, la calidad del servicio y el trabajo pendiente.
+  - id: b
+    text: Eliminar todo el contexto cualitativo.
+  - id: c
+    text: Sustituir el informe por una lista de nombres del personal.
+  - id: d
+    text: Informar una cantidad mayor de tickets.
+explanation:
+  correct: Los informes útiles para decidir muestran tendencias e impacto, no solo el volumen de actividad.
+  wrong:
+    b: El contexto cualitativo puede explicar patrones y límites importantes.
+    d: Un mayor volumen por sí solo no aporta significado.
+    c: Los nombres individuales no describen resultados del servicio.

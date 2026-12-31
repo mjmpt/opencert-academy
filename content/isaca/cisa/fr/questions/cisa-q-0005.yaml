@@ -1,0 +1,20 @@
+id: cisa-q-0005
+exam: cisa
+lang: fr
+scenario: On demande à un auditeur d’évaluer une logique personnalisée de base de données, mais il n’a pas les compétences nécessaires pour valider le code.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Arrêter tout l’audit sans discuter de la portée ni du soutien nécessaire.
+  - id: b
+    text: Accepter l’assurance du propriétaire du code selon laquelle la logique est correcte.
+  - id: c
+    text: Conclure à partir d’une capture d’écran de la configuration.
+  - id: d
+    text: Obtenir un appui technique qualifié pour la question d’audit.
+explanation:
+  correct: Les professionnels ne doivent entreprendre que les travaux qu’ils peuvent raisonnablement accomplir avec les compétences nécessaires. Un appui qualifié peut couvrir une partie spécialisée de la mission.
+  wrong:
+    c: Une capture d’écran ne démontre pas nécessairement le comportement de la logique.
+    a: Une lacune de compétence doit être traitée par des décisions de portée et de ressources, pas par un arrêt inexpliqué.
+    b: La déclaration du propriétaire du code n’est pas une validation indépendante.

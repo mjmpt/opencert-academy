@@ -1,0 +1,23 @@
+id: cism-q-0063
+exam: cism
+lang: es
+scenario: Un proveedor avisa a compras de un cambio material de subprocesador. El dueño contractual lo
+  archiva, pero no informa al dueño de riesgo del servicio.
+question: ¿Qué mejora de monitoreo hace falta?
+options:
+- id: a
+  text: Dirigir los cambios pertinentes a los responsables del servicio y del riesgo
+- id: b
+  text: Exigir que compras conserve los avisos sin tomar otras medidas
+- id: c
+  text: Crear una puntuación de riesgo que se actualice sin revisión del responsable
+- id: d
+  text: Revisar todos los avisos del proveedor solo al renovar el contrato
+explanation:
+  correct: El aviso debe llegar a responsables que puedan evaluar el impacto en el servicio y decidir
+    si debe cambiar el tratamiento del riesgo.
+  wrong:
+    b: Conservar el aviso no inicia una revisión del riesgo.
+    c: Una puntuación automatizada no sustituye la evaluación específica del servicio ni la asignación
+      de responsabilidades.
+    d: Un cambio importante quizá deba evaluarse antes de renovar el contrato.

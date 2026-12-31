@@ -1,0 +1,22 @@
+id: cisa-q-0012
+exam: cisa
+lang: de
+scenario: Der Prüfungsausschuss fragt, ob ein Auftrag eine unabhängige Aussage zu festgelegten Kontrollen
+  oder Beratung während ihrer Gestaltung liefern soll.
+question: Welche Auftragsform passt zu einer unabhängigen Schlussfolgerung?
+options:
+- id: a
+  text: Zusicherungsprüfung mit festgelegten Kriterien und Belegen.
+- id: b
+  text: Betriebsprüfung durch den Kontrolleur selbst.
+- id: c
+  text: Beratungsauftrag, bei dem der Auditor Managemententscheidungen genehmigt.
+- id: d
+  text: Schulung anstelle einer Belegsammlung.
+explanation:
+  correct: Zusicherungsarbeit bewertet Belege anhand geeigneter Kriterien und teilt eine unabhängige Schlussfolgerung
+    mit.
+  wrong:
+    b: Der Kontrolleur ist nicht unabhängig vom untersuchten Prozess.
+    c: Beratung kann Hinweise geben, liefert aber nicht dieselbe Zusicherung.
+    d: Schulung prüft nicht, ob Kontrollen funktionieren.

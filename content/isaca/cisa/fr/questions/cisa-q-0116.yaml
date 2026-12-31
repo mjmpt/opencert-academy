@@ -1,0 +1,20 @@
+id: cisa-q-0116
+exam: cisa
+lang: fr
+scenario: Une équipe résout une panne de base de données, sans prévenir le propriétaire applicatif qui continue de relancer des transactions.
+question: Quelle lacune de gestion est principale ?
+options:
+  - id: a
+    text: Le moteur de base est forcément défectueux
+  - id: b
+    text: La résolution a été trop lente
+  - id: c
+    text: Les propriétaires de service n’ont pas de réponse coordonnée
+  - id: d
+    text: Le propriétaire applicatif ne doit pas recevoir d’état
+explanation:
+  correct: La gestion des incidents coordonne les équipes dont les actions affectent un service partagé.
+  wrong:
+    a: Le scénario n’établit pas la cause.
+    b: Le délai peut compter, mais le problème indiqué est la coordination.
+    d: Les responsables ont besoin d’informations sur leur service dépendant.

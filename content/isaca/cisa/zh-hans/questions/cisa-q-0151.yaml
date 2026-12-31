@@ -1,0 +1,20 @@
+id: cisa-q-0151
+exam: cisa
+lang: zh-hans
+scenario: 员工更换角色后，人事事件传到身份平台，却没有传到旧财务应用。
+question: 哪项 IAM 控制需要改进？
+options:
+  - id: a
+    text: 加长访问申请表。
+  - id: b
+    text: 每月重启系统。
+  - id: c
+    text: 为用户设置更强的密码。
+  - id: d
+    text: 角色变更后撤销或核对访问权限。
+explanation:
+  correct: 生命周期控制应将变更传递到所有相关应用。
+  wrong:
+    c: 身份验证强度不会撤销旧权限。
+    b: 重启不会纠正访问权。
+    a: 表格变长不能保证配置流程完成。

@@ -1,0 +1,20 @@
+id: cisa-q-0041
+exam: cisa
+lang: es
+scenario: Una política tecnológica cita una norma del sector, pero la organización no documentó qué edición aplica ni cómo se aprueban excepciones.
+question: ¿Qué enfoque de auditoría es más adecuado?
+options:
+  - id: a
+    text: Ignorar la norma porque no es una ley.
+  - id: b
+    text: Establecer la versión aplicable, el alcance y las excepciones.
+  - id: c
+    text: Tratar toda desviación como incumplimiento sin verificar su adopción.
+  - id: d
+    text: Suponer que se aplica automáticamente la edición más reciente.
+explanation:
+  correct: El auditor debe establecer cómo adoptó y administra la organización la norma antes de usarla como criterio.
+  wrong:
+    d: La edición aplicable depende de su adopción y de los requisitos.
+    c: La desviación debe evaluarse frente a las obligaciones y decisiones de la organización.
+    a: Las normas pueden orientar políticas y contratos aunque no sean leyes.

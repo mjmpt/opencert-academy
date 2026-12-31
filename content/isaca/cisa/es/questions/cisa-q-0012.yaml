@@ -1,0 +1,20 @@
+id: cisa-q-0012
+exam: cisa
+lang: es
+scenario: El comité de auditoría pregunta si un encargo propuesto debe emitir una conclusión independiente sobre un conjunto definido de controles o asesorar mientras la gerencia los diseña.
+question: ¿Qué formato de encargo corresponde mejor a una conclusión independiente?
+options:
+  - id: a
+    text: Un encargo de aseguramiento con criterios y evidencia definidos
+  - id: b
+    text: Una revisión operativa realizada por el propietario del control
+  - id: c
+    text: Una consultoría en la que el auditor aprueba las decisiones de la gerencia
+  - id: d
+    text: Una sesión de capacitación que sustituye la recopilación de evidencia
+explanation:
+  correct: El aseguramiento evalúa evidencia frente a criterios adecuados y comunica una conclusión independiente.
+  wrong:
+    b: El propietario del control no es independiente del proceso evaluado.
+    c: La consultoría puede ofrecer asesoramiento, pero no produce la misma conclusión de aseguramiento.
+    d: La capacitación no evalúa si los controles funcionan.

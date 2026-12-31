@@ -1,0 +1,20 @@
+id: cisa-q-0144
+exam: cisa
+lang: de
+scenario: Failover zeigt Notkennungen in Tresor, der nur über ausgefallenes Anbieterkonto erreichbar ist.
+question: Was ist der zentrale Planfehler?
+options:
+- id: a
+  text: Tresor führt Zugriffsprotokoll.
+- id: b
+  text: Kennungen liegen elektronisch.
+- id: c
+  text: Primärumgebung hat Administrator.
+- id: d
+  text: Recoverykennungen hängen vom ausgefallenen System ab.
+explanation:
+  correct: Wiederherstellungszugriff muss bei Ausfall primärer Identität oder Konto verfügbar sein.
+  wrong:
+    b: Elektronische Ablage kann bei passenden Kontrollen zulässig sein.
+    c: Administrator beweist keinen Alternativzugriff.
+    a: Protokoll löst Abhängigkeit nicht.

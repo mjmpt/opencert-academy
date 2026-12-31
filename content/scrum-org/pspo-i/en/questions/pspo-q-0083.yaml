@@ -1,0 +1,48 @@
+id: pspo-q-0083
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A feature reduces support cases, but interviews show customers now abandon the task without reporting a problem.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Report fewer cases as a successful outcome.
+- id: b
+  text: Stop interviewing customers because cases declined.
+- id: c
+  text: Inspect task outcomes and support reports.
+- id: d
+  text: Increase the support case target.
+answer:
+- c
+explanation:
+  correct: Lower reporting can mean either fewer problems or silent abandonment. Inspect task outcomes and qualitative evidence.
+  wrong:
+    a: Case count alone cannot show whether customers succeeded.
+    b: Interviews may reveal unreported friction.
+    d: A target for cases can encourage suppression rather than value.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

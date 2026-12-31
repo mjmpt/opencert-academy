@@ -1,0 +1,20 @@
+id: cisa-q-0147
+exam: cisa
+lang: es
+scenario: Una organización excluye un control de seguridad porque implementarlo es costoso, pero no documenta análisis de riesgos ni aceptación ejecutiva.
+question: ¿Cuál es el enfoque de auditoría adecuado?
+options:
+  - id: a
+    text: Si el equipo auditor puede implementarlo.
+  - id: b
+    text: Si el costo es menor que el del año anterior.
+  - id: c
+    text: Si el control es popular en el sector.
+  - id: d
+    text: Aprobar exclusiones con tratamiento de riesgo y revisión.
+explanation:
+  correct: La adaptación y las excepciones necesitan una justificación responsable, basada en riesgo y sujeta a revisión.
+  wrong:
+    a: Auditoría no es responsable de las decisiones de implementación.
+    c: La popularidad no establece aplicabilidad.
+    b: Comparar costos por sí solo omite la exposición y las alternativas.

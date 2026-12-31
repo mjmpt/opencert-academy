@@ -1,0 +1,20 @@
+id: pspo-q-0089
+exam: pspo-i
+lang: ja
+scenario: Product OwnerはBacklog項目の作成をアナリストに委任しました。
+question: Backlog管理に説明責任を持つのは誰ですか。
+options:
+- id: a
+  text: Backlogの説明責任はProduct Ownerに残る。
+- id: b
+  text: アナリストが順序付けに説明責任を持つ。
+- id: c
+  text: Scrum MasterがBacklogの説明責任を持つ。
+- id: d
+  text: DevelopersがProduct Goalの伝達に説明責任を持つ。
+explanation:
+  correct: 作業は委任できますが、Product Ownerは効果的なProduct Backlog管理に説明責任を持ちます。
+  wrong:
+    b: 作業を委任しても説明責任は移りません。
+    c: Scrum MasterはProduct Backlogを所有しません。
+    d: Developersは製品作業に貢献しますがProduct GoalはProduct Ownerが伝えます。

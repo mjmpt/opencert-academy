@@ -1,0 +1,23 @@
+id: cism-q-0177
+exam: cism
+lang: fr
+scenario: Un service a respecté sa cible de disponibilité pendant un incident, mais l’arbre d’escalade d’astreinte a échoué
+  et le fournisseur a mis deux heures à répondre.
+question: Que doit examiner la revue après incident ?
+options:
+- id: a
+  text: Uniquement si la cible de disponibilité a été respectée
+- id: b
+  text: Examiner l’escalade, le fournisseur, la chronologie et l’impact métier
+- id: c
+  text: La personne qui a manqué l’appel, sans examiner le processus
+- id: d
+  text: Uniquement la famille de logiciels malveillants concernée
+explanation:
+  correct: La revue doit expliquer les défaillances de contrôle et de dépendance qui ont affecté la réponse, et ne pas s’arrêter
+    à une mesure de disponibilité.
+  wrong:
+    a: La disponibilité seule ne rend pas compte de l’échec de l’escalade ni du retard du fournisseur.
+    c: Une revue centrée uniquement sur la faute ignore les causes liées au processus et aux dépendances que la direction
+      peut corriger.
+    d: L’identification du logiciel malveillant n’explique pas l’échec des communications et de la coordination avec le fournisseur.

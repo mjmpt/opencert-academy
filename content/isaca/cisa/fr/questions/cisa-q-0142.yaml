@@ -1,0 +1,20 @@
+id: cisa-q-0142
+exam: cisa
+lang: fr
+scenario: Le guide exige la plateforme d’identité normale pour atteindre l’environnement de reprise, mais le scénario suppose cette plateforme indisponible.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Si les intervenants peuvent attendre son retour
+  - id: b
+    text: Tester indépendamment l’accès de reprise alternatif
+  - id: c
+    text: Si le service primaire possède une sauvegarde
+  - id: d
+    text: La date de révision récente du guide
+explanation:
+  correct: Une procédure de reprise doit traiter les dépendances qui échouent dans le même scénario.
+  wrong:
+    d: Une date récente ne prouve pas l’existence d’un accès utilisable.
+    c: Une sauvegarde ne traite pas l’authentification de reprise.
+    a: L’attente peut dépasser les besoins de reprise approuvés.

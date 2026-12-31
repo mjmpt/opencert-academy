@@ -1,0 +1,48 @@
+id: cism-q-0129
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A provider notifies the company of a suspected incident. The customer’s plan does not explain who validates provider
+  facts or how internal teams coordinate.
+question: What should the response lead do?
+options:
+- id: a
+  text: Use the provider’s initial statement as the final incident finding
+- id: b
+  text: Define provider contact, validation, roles, escalation
+- id: c
+  text: Wait for the provider to make every customer communication decision
+- id: d
+  text: Close the case if the provider reports no outage
+answer:
+- b
+explanation:
+  correct: The plan should coordinate provider facts with internal investigation and decision roles before final conclusions.
+  wrong:
+    a: An initial provider statement may be incomplete and should be validated against customer impact.
+    c: The customer retains its own communication and business decision responsibilities.
+    d: No outage does not establish that no security incident or data impact occurred.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident response plan
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

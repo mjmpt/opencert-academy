@@ -1,0 +1,22 @@
+id: cism-q-0119
+exam: cism
+lang: es
+scenario: Un proveedor crítico saldrá del servicio el año que viene. Hay cláusula de terminación, pero
+  nunca se probó devolución de datos, revocación ni transición.
+question: ¿Qué debe pedir el dueño?
+options:
+- id: a
+  text: Planificar la transición, el manejo de datos, la retirada de accesos y la evidencia de finalización
+- id: b
+  text: Usar una copia de la cláusula de terminación como única evidencia de continuidad
+- id: c
+  text: Pedir al proveedor que prometa conservar todos los registros indefinidamente
+- id: d
+  text: Apagar el servicio de inmediato antes de preparar una alternativa
+explanation:
+  correct: La preparación para la salida requiere pasos operativos y evidencia, no solo el derecho contractual
+    a terminar.
+  wrong:
+    b: La cláusula no demuestra que se puedan devolver los datos y completar la transición del servicio.
+    c: La retención indefinida puede crear más exposición y entrar en conflicto con los requisitos aprobados.
+    d: Un cierre prematuro podría interrumpir el servicio y no constituye una transición planificada.

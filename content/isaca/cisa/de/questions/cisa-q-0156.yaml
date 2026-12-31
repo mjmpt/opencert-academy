@@ -1,0 +1,21 @@
+id: cisa-q-0156
+exam: cisa
+lang: de
+scenario: Endpunktwarnungen entstehen, Analysten können Gerät nicht mit Nutzersitzung oder Serverzugriff
+  verbinden.
+question: Welche Überwachungsverbesserung ist relevant?
+options:
+- id: a
+  text: Auf Jahresinventar vertrauen.
+- id: b
+  text: Nur Agentenzahl erhöhen.
+- id: c
+  text: Geräte- und Identitätsereignisse zur Untersuchung korrelieren.
+- id: d
+  text: Warnungen zur Arbeitsentlastung abschalten.
+explanation:
+  correct: Quellenübergreifender Kontext hilft Umfang und Zuordnung festzustellen.
+  wrong:
+    a: Inventar rekonstruiert Ereignisse nicht.
+    b: Agentenzahl garantiert brauchbare Korrelation nicht.
+    d: Abschalten schwächt Erkennung.

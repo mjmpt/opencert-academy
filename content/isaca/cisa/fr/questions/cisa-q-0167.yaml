@@ -1,0 +1,20 @@
+id: cisa-q-0167
+exam: cisa
+lang: fr
+scenario: Un capteur de terrain utilise un identifiant partagé par défaut et n’apparaît pas dans l’inventaire, bien qu’il envoie des données au cloud.
+question: Que doit prioriser l’auditeur ?
+options:
+  - id: a
+    text: Demander au fournisseur de certifier l’absence de risque
+  - id: b
+    text: Remplacer tous les capteurs sans analyse d’impact
+  - id: c
+    text: Inventorier l’appareil et sécuriser identité et mises à jour
+  - id: d
+    text: Se fier aux données parce qu’elles sont chiffrées
+explanation:
+  correct: Inventaire, identité unique, restriction d’accès et soutien du cycle de vie sont des contrôles IoT essentiels.
+  wrong:
+    a: La certification fournisseur exige portée et preuves.
+    d: Le chiffrement ne prouve ni l’origine ni l’autorisation.
+    b: Le remplacement doit être planifié selon le risque.

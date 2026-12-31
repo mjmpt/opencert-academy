@@ -1,0 +1,20 @@
+id: cisa-q-0156
+exam: cisa
+lang: fr
+scenario: Des alertes endpoint existent, mais les analystes ne relient pas l’événement d’un appareil à une session ou un accès serveur.
+question: Quelle amélioration de surveillance convient ?
+options:
+  - id: a
+    text: Se fier à l’inventaire annuel
+  - id: b
+    text: Augmenter seulement le nombre d’agents
+  - id: c
+    text: Corréler les événements d’appareil et d’identité
+  - id: d
+    text: Désactiver les alertes
+explanation:
+  correct: Le contexte entre sources aide à établir la portée et l’attribution des activités.
+  wrong:
+    a: L’inventaire ne reconstitue pas les événements.
+    b: Plus d’agents ne garantit pas une corrélation utile.
+    d: Désactiver les alertes affaiblit la détection.

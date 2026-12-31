@@ -1,0 +1,23 @@
+id: cisa-q-0011
+exam: cisa
+lang: de
+scenario: Ein Arbeitslaufwerk enthält Lohnunterlagen mit personenbezogenen Daten und ist für Beschäftigte
+  außerhalb des Prüfungsauftrags breit lesbar.
+question: Was sollte der Auditor zuerst tun, um die Informationen zu schützen?
+options:
+- id: a
+  text: Nur Screenshots auf das gemeinsame Laufwerk verschieben.
+- id: b
+  text: Breiten Zugriff bis zum Ende der Feldarbeit erlauben.
+- id: c
+  text: Zugriff auf Arbeitspapiere auf berechtigte Prüfungspersonen beschränken.
+- id: d
+  text: Dem Prozesseigentümer Zugriff geben, damit er ihn für das Team verwaltet.
+explanation:
+  correct: Arbeitspapiere enthalten vertrauliche Informationen. Zugriff ist während des gesamten Auftrags
+    zu begrenzen.
+  wrong:
+    b: Die Offenlegung besteht schon während der Feldarbeit.
+    a: Screenshots können geschützte Informationen ebenfalls offenlegen und lösen das Zugriffsproblem
+      nicht.
+    d: Der Prozesseigentümer sollte ohne Genehmigung den Zugriff auf Prüfungsunterlagen nicht verwalten.

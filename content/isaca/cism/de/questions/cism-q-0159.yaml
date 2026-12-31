@@ -1,0 +1,21 @@
+id: cism-q-0159
+exam: cism
+lang: de
+scenario: Neue Vorfallwerkzeugintegration ist bereitgestellt. Pilot muss zeigen, dass Isolationsfreigabe in finaler Fallakte
+  steht.
+question: Welcher Test belegt Funktion am besten?
+options:
+- id: a
+  text: Erfolgreiche API-Aufrufe im Bereitstellungsbericht zählen
+- id: b
+  text: Fall erneut abspielen und Entscheidungsspur prüfen
+- id: c
+  text: Entwicklerin fragen, ob Mapping stimmt
+- id: d
+  text: Bestätigen, dass Dashboard fehlerfrei lädt
+explanation:
+  correct: Kontrollierte Ende-zu-Ende-Wiederholung prüft Beleg- und Entscheidungsspur, die Einsatzkräfte benötigen.
+  wrong:
+    a: API-Zahl zeigt Verbindung, nicht Übertragung von Freigabe und Beleg.
+    c: Entwicklerbestätigung ist kein unabhängiger Ende-zu-Ende-Test.
+    d: Dashboardladung belegt Feldzuordnung nicht.

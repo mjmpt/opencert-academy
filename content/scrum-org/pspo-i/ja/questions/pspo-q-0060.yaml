@@ -1,0 +1,20 @@
+id: pspo-q-0060
+exam: pspo-i
+lang: ja
+scenario: Sprint taskの完了に予想以上の時間がかかりますが、Sprint Goalには引き続き価値があります。
+question: 自己管理を保ちつつどう応じるべきですか。
+options:
+- id: a
+  text: Product Ownerが残作業を専門家に割り当てる。
+- id: b
+  text: Scrum MasterがSprintを延長する。
+- id: c
+  text: ステークホルダーがチームに人員を増やす。
+- id: d
+  text: Developersが計画を適応し、範囲を相談する。
+explanation:
+  correct: DevelopersはSprint Backlogの計画を適応します。Goalを守りながら範囲を明確にして再交渉できます。
+  wrong:
+    a: 個人への割り当てはDevelopersが決めます。
+    b: 予測外れを埋めるためSprintを延長するものではありません。
+    c: 途中で人を増やすことは自動的な解決ではなく、Goalも変わりません。

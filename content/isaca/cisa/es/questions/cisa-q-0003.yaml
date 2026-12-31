@@ -1,0 +1,20 @@
+id: cisa-q-0003
+exam: cisa
+lang: es
+scenario: Durante las pruebas de aprobaciones de acceso, un equipo encuentra datos personales de nómina. Un colega ajeno al encargo pide una copia para una presentación.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Rechazar la solicitud y compartir solo la información autorizada del encargo.
+  - id: b
+    text: Enviar el archivo después de quitar los nombres de los empleados.
+  - id: c
+    text: Compartir el archivo completo porque el colega trabaja en la misma organización.
+  - id: d
+    text: Cargarlo en un enlace público con fecha de vencimiento.
+explanation:
+  correct: La información de auditoría debe mantenerse privada y no divulgarse a personas no autorizadas. Quitar nombres quizá no elimine toda la información identificable.
+  wrong:
+    c: Trabajar para la misma organización no implica tener una necesidad legítima de conocer los datos.
+    d: Un enlace público no es un método autorizado para compartir información confidencial.
+    b: Ocultar parcialmente los datos no demuestra que la divulgación esté autorizada ni sea segura.

@@ -1,0 +1,49 @@
+id: pspo-q-0032
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team’s Product Goal is to reduce missed deliveries. A manager asks for a customer loyalty badge.
+question: What is the best response?
+options:
+- id: a
+  text: Add the badge because customer loyalty is always valuable.
+- id: b
+  text: Reject it because Product Goals cannot change.
+- id: c
+  text: Ask Developers to add it if it is small.
+- id: d
+  text: Assess whether it supports the goal or a relevant need before reordering.
+answer:
+- d
+explanation:
+  correct: The Product Goal helps assess product options. The Product Owner should consider evidence and value before changing
+    the backlog order.
+  wrong:
+    a: A general benefit claim does not establish that the badge improves delivery outcomes.
+    b: A goal can be adapted when evidence changes the useful direction.
+    c: Small size alone does not establish product value.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

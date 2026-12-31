@@ -1,0 +1,48 @@
+id: cism-q-0083
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator follows a local key recovery runbook that conflicts with the approved enterprise standard. The team
+  says the local steps are faster.
+question: What is the best management response?
+options:
+- id: a
+  text: Allow the local runbook to override the standard when a manager prefers it
+- id: b
+  text: Ask the operator to keep both procedures and choose during recovery
+- id: c
+  text: Pause conflict and consult document and control owners
+- id: d
+  text: Delete the standard while leaving the local runbook unchanged
+answer:
+- c
+explanation:
+  correct: The conflict should be resolved through document governance before teams rely on inconsistent instructions.
+  wrong:
+    a: An informal manager preference does not change the approved standard.
+    b: Ambiguous instructions can cause inconsistent or unsafe recovery decisions.
+    d: Removing the standard without review may create a broader control gap.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security policies, standards, procedures, and guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

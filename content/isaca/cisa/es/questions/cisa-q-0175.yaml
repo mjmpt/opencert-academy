@@ -1,0 +1,20 @@
+id: cisa-q-0175
+exam: cisa
+lang: es
+scenario: Un empleado de la mesa de ayuda recibe una llamada de alguien que afirma ser ejecutivo y solicita con urgencia restablecer la autenticación multifactor.
+question: ¿Qué salvaguarda aborda mejor este método de ataque?
+options:
+  - id: a
+    text: Enviar el código de restablecimiento al teléfono indicado.
+  - id: b
+    text: Pedir a quien llama que confirme el nombre del ejecutivo.
+  - id: c
+    text: Verificar la identidad de manera independiente antes de cambiar el acceso.
+  - id: d
+    text: Completar el restablecimiento porque la solicitud es urgente.
+explanation:
+  correct: La verificación independiente de identidad reduce el riesgo de ingeniería social en los flujos de recuperación.
+  wrong:
+    a: El destino indicado puede estar controlado por un atacante.
+    b: Saber un nombre no demuestra identidad.
+    d: La urgencia puede ser una táctica de manipulación.

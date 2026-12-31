@@ -1,0 +1,22 @@
+id: cism-q-0074
+exam: cism
+lang: es
+scenario: Un centro nuevo usará un contacto local de seguridad durante cortes. No recibió formación ni
+  autoridad para aislar equipos.
+question: ¿Qué debe atenderse antes de depender de ese rol?
+options:
+- id: a
+  text: Revisar la marca de Wi-Fi del sitio y el tema del escritorio
+- id: b
+  text: Crear un tablero central más grande con más paneles de alertas
+- id: c
+  text: Capacitar a cada rol en sus tareas, pasos de escalamiento y requisitos de evidencia
+- id: d
+  text: Pedir a todos los empleados del sitio que confirmen la lectura de la política
+explanation:
+  correct: Antes de apoyar la respuesta, el recurso necesita capacidades, autoridad y procedimientos operativos
+    seguros definidos.
+  wrong:
+    a: La marca no demuestra que el contacto pueda realizar el trabajo asignado.
+    b: Un tablero central no proporciona autoridad local ni procedimientos para interrupciones.
+    d: Confirmar la lectura no demuestra que el contacto pueda realizar una tarea concreta de respuesta.

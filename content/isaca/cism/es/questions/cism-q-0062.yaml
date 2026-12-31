@@ -1,0 +1,22 @@
+id: cism-q-0062
+exam: cism
+lang: es
+scenario: Un tablero ejecutivo muestra tiempo promedio de remediación. El promedio mejora, pero un hallazgo
+  importante de proveedor lleva cinco meses abierto.
+question: ¿Qué ajuste de informe es más útil?
+options:
+- id: a
+  text: Quitar del tablero el hallazgo antiguo porque distorsiona la tendencia
+- id: b
+  text: Mostrar las excepciones graves y antiguas junto a los promedios
+- id: c
+  text: Sustituir el promedio por el número de tickets completados
+- id: d
+  text: Informar solo la calificación general del proveedor
+explanation:
+  correct: Un promedio puede ocultar un caso atípico importante. Informar antigüedad, impacto, alcance
+    y medidas del responsable aporta contexto para decidir.
+  wrong:
+    a: Quitar el caso atípico oculta la exposición en vez de explicarla.
+    c: El número de tickets completados no muestra los riesgos de alto impacto que siguen sin resolverse.
+    d: Una calificación general quizá no identifique el hallazgo antiguo ni la respuesta necesaria.

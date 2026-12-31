@@ -1,0 +1,22 @@
+id: cism-q-0089
+exam: cism
+lang: es
+scenario: Un archivo confidencial se copia a un espacio de proyecto donde todo el personal puede descargarlo.
+  El dueño dice que la etiqueta ya define su protección.
+question: ¿Qué debe recomendar seguridad?
+options:
+- id: a
+  text: Probar los controles de manejo frente a las reglas de clasificación
+- id: b
+  text: Aceptar el espacio de trabajo porque la etiqueta del archivo está visible
+- id: c
+  text: Quitar la etiqueta para evitar confusiones al personal
+- id: d
+  text: Suponer que el acceso del personal interno es adecuado sin comprobar el propósito empresarial
+explanation:
+  correct: La clasificación debe definir los controles de manejo. Hay que comprobar que el acceso al espacio
+    de trabajo ofrezca la protección requerida.
+  wrong:
+    b: Una etiqueta no aplica controles de acceso ni impide descargas amplias.
+    c: Quitar la etiqueta oculta la sensibilidad y no corrige el acceso.
+    d: La ubicación interna o la condición de empleado no autorizan automáticamente el acceso a los datos.

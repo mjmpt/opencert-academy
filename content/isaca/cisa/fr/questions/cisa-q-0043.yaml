@@ -1,0 +1,20 @@
+id: cisa-q-0043
+exam: cisa
+lang: fr
+scenario: Une entreprise choisit entre remplacer sa plateforme client et prolonger un système ancien très personnalisé. Le conseil ne voit qu’une estimation de coût.
+question: Quelles informations la gouvernance technologique doit-elle fournir ?
+options:
+  - id: a
+    text: Une recommandation technique sans responsable métier
+  - id: b
+    text: Comparer options, résultats, risques et coûts de cycle de vie
+  - id: c
+    text: Seulement les licences de l’année en cours
+  - id: d
+    text: Un classement de fournisseurs sans analyse des effets internes
+explanation:
+  correct: Les décideurs ont besoin d’informations comparables sur le métier, les risques, les dépendances et le cycle de vie.
+  wrong:
+    c: Le coût initial omet les frais récurrents et de transition.
+    d: Un classement ne remplace pas l’analyse de l’organisation.
+    a: Un responsable métier doit assumer les résultats et les arbitrages.

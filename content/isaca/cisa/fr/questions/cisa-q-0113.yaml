@@ -1,0 +1,20 @@
+id: cisa-q-0113
+exam: cisa
+lang: fr
+scenario: L’usage triple pendant une saison. Le propriétaire n’a ni prévision, ni seuil, ni plan de réponse approuvé.
+question: Quel est le risque de disponibilité clé ?
+options:
+  - id: a
+    text: Le service s’adaptera automatiquement partout
+  - id: b
+    text: La saisonnalité est sans importance puisque les moyennes sont stables
+  - id: c
+    text: Attendre une panne avant de planifier
+  - id: d
+    text: La demande peut dépasser la capacité avant la réponse
+explanation:
+  correct: La capacité doit considérer les pics et prévoir surveillance et réponse avant la saturation.
+  wrong:
+    a: L’adaptation dépend de la conception et de la configuration.
+    b: Les moyennes peuvent masquer les pics.
+    c: Attendre l’échec crée un risque évitable.

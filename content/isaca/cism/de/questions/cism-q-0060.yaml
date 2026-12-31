@@ -1,0 +1,21 @@
+id: cism-q-0060
+exam: cism
+lang: de
+scenario: Im Risikoregister steht eine Führungskraft, die vor sechs Monaten ausschied. Serviceteam betreibt Kontrollen weiter,
+  doch niemand genehmigt Restrisiko.
+question: Was ist beste Korrektur?
+options:
+- id: a
+  text: Geschäftseigentümer und Vertretung für Risikoentscheidungen zuweisen
+- id: b
+  text: Früheren Namen bis zur nächsten Jahresprüfung stehen lassen
+- id: c
+  text: Jedes offene Risiko an Register pflegende Analystin übertragen
+- id: d
+  text: Alle Risiken schließen, da Eigentümer nicht verfügbar ist
+explanation:
+  correct: Eigentum bleibt bei aktueller Geschäftsrolle mit Befugnis. Registerpflege bedeutet nicht automatisch Risikoannahme.
+  wrong:
+    b: Veraltetes Eigentümerfeld lässt aktuelle Entscheidungen ohne Rechenschaft.
+    c: Registerpflege verleiht Analystin keine Befugnis, Geschäftsfolgen anzunehmen.
+    d: Nicht erreichbarer Eigentümer beseitigt Exposition nicht.

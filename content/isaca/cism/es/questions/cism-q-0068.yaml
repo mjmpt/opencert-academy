@@ -1,0 +1,23 @@
+id: cism-q-0068
+exam: cism
+lang: es
+scenario: Un evento del proveedor puede cambiar el estado de envío de un minorista. El diseño no explica
+  cómo validar el evento antes de alterar un pedido.
+question: ¿Qué decisión de diseño falta?
+options:
+- id: a
+  text: Verificar la integridad y los controles de acceso
+- id: b
+  text: Permitir que el evento del proveedor actualice cualquier registro de pedido
+- id: c
+  text: Confiar en el origen de red del evento como prueba de autorización
+- id: d
+  text: Eliminar los registros para evitar almacenar datos del proveedor
+explanation:
+  correct: El diseño debe definir cómo se autentica, autoriza y valida el evento externo, y cómo se actúa
+    cuando falla la ruta.
+  wrong:
+    b: Los permisos de actualización irrestrictos exceden el propósito empresarial indicado.
+    c: El origen de red por sí solo no demuestra que el evento o la acción estén autorizados.
+    d: Eliminar registros debilita la investigación y la evidencia de control, y no resuelve el manejo
+      de datos.

@@ -1,0 +1,50 @@
+id: pspo-q-0031
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants to compete for small businesses that need reliable invoicing, but its product vision only
+  says “be the market leader.”
+question: What is missing?
+options:
+- id: a
+  text: A more ambitious slogan.
+- id: b
+  text: A list of every feature needed to lead the market.
+- id: c
+  text: Customer benefit that clarifies the direction.
+- id: d
+  text: A target date for becoming the leader.
+answer:
+- c
+explanation:
+  correct: A vision should communicate purpose and intended benefit to people using the product. The slogan does not guide
+    product decisions.
+  wrong:
+    a: More ambition does not clarify whom the product serves or what changes for them.
+    b: An exhaustive feature list is not a vision and may become obsolete.
+    d: A target date does not define the desired product future.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

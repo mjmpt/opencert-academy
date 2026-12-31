@@ -1,0 +1,20 @@
+id: cisa-q-0085
+exam: cisa
+lang: es
+scenario: Una versión candidata supera las pruebas funcionales, pero nadie prueba las restricciones de rol después de añadir una nueva asignación de grupos.
+question: ¿Qué debe recomendar el auditor antes del lanzamiento?
+options:
+  - id: a
+    text: Confiar en los resultados de la versión anterior porque la función no cambió.
+  - id: b
+    text: Probar la autorización de los roles afectados por el cambio.
+  - id: c
+    text: Aprobar el lanzamiento según la cantidad de casos ejecutados.
+  - id: d
+    text: Desplegar primero y pedir a los usuarios que informen problemas de acceso.
+explanation:
+  correct: Un cambio en la asignación de grupos puede afectar el acceso y debe probarse frente a los permisos esperados.
+  wrong:
+    c: La cantidad de pruebas no demuestra cobertura pertinente.
+    d: Los informes de usuarios no sustituyen la validación previa al lanzamiento.
+    a: Los resultados anteriores quizá no cubran el comportamiento de identidad cambiado.

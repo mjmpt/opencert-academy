@@ -1,0 +1,20 @@
+id: cisa-q-0078
+exam: cisa
+lang: es
+scenario: Un pronóstico del proyecto muestra beneficios desde el primer mes tras el lanzamiento, aunque los usuarios necesitan migración y capacitación antes de operar el proceso nuevo.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si el equipo del proyecto puede modificar los resultados reales.
+  - id: b
+    text: Si los beneficios se describen con lenguaje positivo.
+  - id: c
+    text: Validar las suposiciones de adopción en los pronósticos de beneficios.
+  - id: d
+    text: Si el pronóstico usa una hoja de cálculo estándar.
+explanation:
+  correct: Los beneficios dependen de la adopción y las condiciones de transición, que deben ser explícitas y creíbles.
+  wrong:
+    d: El formato de hoja de cálculo no valida las suposiciones.
+    a: El asunto es la validez del pronóstico, no solo el acceso a los resultados reales.
+    b: Un lenguaje positivo no vuelve alcanzables los beneficios.

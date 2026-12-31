@@ -1,0 +1,21 @@
+id: cisa-q-0117
+exam: cisa
+lang: de
+scenario: Schwerer Vorfall wird herabgestuft, als Technik zurückkehrt, obwohl Kunden keine Transaktionen
+  abschließen können.
+question: Was bestimmt Vorfallstatus?
+options:
+- id: a
+  text: Geschäftswirkung und End-to-End-Wiederherstellung validieren.
+- id: b
+  text: Ob Serverprozess läuft.
+- id: c
+  text: Ob Einsatzleitung weniger Fälle offen sehen will.
+- id: d
+  text: Zahl verbliebener Warnungen.
+explanation:
+  correct: Status bildet Kundenresultat und Geschäftsfolge ab.
+  wrong:
+    d: Warnungszahl ist nur ein Signal.
+    c: Bequemlichkeit übergeht Wirkungsbeleg nicht.
+    b: Laufender Prozess beweist Wiederherstellung nicht.

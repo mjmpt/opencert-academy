@@ -1,0 +1,22 @@
+id: cism-q-0145
+exam: cism
+lang: es
+scenario: La recuperación creó credenciales temporales de administrador y una ruta de red nueva. El servicio
+  está estable otra vez.
+question: ¿Qué debe hacer el dueño antes de cerrar el trabajo?
+options:
+- id: a
+  text: Retirar los accesos temporales y conciliar la configuración
+- id: b
+  text: Conservar indefinidamente las credenciales temporales por si ocurre otra interrupción
+- id: c
+  text: Eliminar el registro del cambio porque el servicio está estable
+- id: d
+  text: Mantener la ruta sin asignar a una persona responsable
+explanation:
+  correct: Hay que revisar los cambios de emergencia y retirar los accesos temporales o aprobarlos formalmente
+    antes de volver a la operación normal.
+  wrong:
+    b: Las credenciales temporales sin revisar crean una exposición de acceso persistente.
+    c: El registro de cambios permite rendir cuentas y revisar las decisiones después.
+    d: Una ruta sin responsable puede quedar fuera de los controles y la supervisión habituales.

@@ -1,0 +1,49 @@
+id: cisa-q-0084
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A system design stores an approval result but not the identity or timestamp of the approver.
+question: What should the auditor evaluate?
+options:
+- id: a
+  text: Whether administrators can export the database
+- id: b
+  text: Record who approved each control action and when
+- id: c
+  text: Whether the system has a user manual
+- id: d
+  text: Whether the approval value is stored as text or a number
+answer:
+- b
+explanation:
+  correct: A control record should support attribution and demonstrate the decision and timing.
+  wrong:
+    d: Data type alone does not establish auditability.
+    c: Documentation does not replace the record itself.
+    a: Export capability may be relevant but is not the core evidence gap.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Control Identification and Design
+  - Evaluate controls at all stages of the information systems development life cycle
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - catalog of security and privacy controls
+  - controls are flexible and customizable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

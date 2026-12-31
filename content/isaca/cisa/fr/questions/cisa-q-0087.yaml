@@ -1,0 +1,20 @@
+id: cisa-q-0087
+exam: cisa
+lang: fr
+scenario: Les tests de performance utilisent peu de données alors que la production traite un volume bien supérieur en fin de mois.
+question: Que doivent considérer les décideurs avant la livraison ?
+options:
+  - id: a
+    text: La réussite de l’activité normale en semaine
+  - id: b
+    text: L’omission des tests de performance après lancement
+  - id: c
+    text: Tester des charges représentatives et la capacité de pointe
+  - id: d
+    text: La ressemblance des couleurs d’écran des environnements
+explanation:
+  correct: Les preuves doivent représenter les charges et conditions de pointe pertinentes.
+  wrong:
+    b: La surveillance après lancement ne remplace pas les tests avant livraison fondés sur le risque.
+    d: L’apparence n’est pas le critère de performance important.
+    a: L’activité de pointe de fin de mois est explicitement pertinente.

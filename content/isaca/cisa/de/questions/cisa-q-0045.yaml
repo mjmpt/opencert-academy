@@ -1,0 +1,21 @@
+id: cisa-q-0045
+exam: cisa
+lang: de
+scenario: Abteilung besitzt genehmigten Technologiestandard, aber lokale Praktiken wurden nicht auf Ausnahmen
+  oder Konflikte geprüft.
+question: Was sollte der Auditor untersuchen?
+options:
+- id: a
+  text: Eigentum, Umsetzung und Ausnahmen der Richtlinie prüfen.
+- id: b
+  text: Ob Richtlinie im Intranet liegt.
+- id: c
+  text: Ob alle lokalen Praktiken unabhängig vom Kontext identisch sind.
+- id: d
+  text: Ob Standard professionell formatiert ist.
+explanation:
+  correct: Prüfung ermittelt, ob Regel verstanden, umgesetzt, überwacht und Abweichung gesteuert wird.
+  wrong:
+    c: Unterschiede können begründet sein, brauchen aber kontrollierte Rechtfertigung.
+    b: Verfügbarkeit belegt nicht Einhaltung.
+    d: Aussehen belegt keine Wirksamkeit.

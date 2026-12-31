@@ -1,0 +1,20 @@
+id: cisa-q-0154
+exam: cisa
+lang: es
+scenario: La gestión de endpoints marca una laptop como conforme, pero su última conexión fue hace tres meses y puede llegar a servidores de producción.
+question: ¿Qué debe probar el auditor?
+options:
+  - id: a
+    text: Restringir el acceso cuando los datos de postura del endpoint estén obsoletos.
+  - id: b
+    text: Si la laptop es más nueva que el promedio de la empresa.
+  - id: c
+    text: Si el usuario completó la capacitación.
+  - id: d
+    text: Si la pantalla de la laptop está bloqueada.
+explanation:
+  correct: Un estado de cumplimiento obsoleto no debe tratarse como garantía actual para el acceso sensible.
+  wrong:
+    c: La capacitación no aplica el estado del dispositivo.
+    d: El bloqueo de pantalla es un control, pero no establece que la postura esté actualizada.
+    b: La antigüedad no sustituye evidencia de configuración.

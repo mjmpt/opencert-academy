@@ -1,0 +1,49 @@
+id: cism-q-0021
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cloud migration diagram shows applications but omits the identity provider and customer data flows. The team is
+  ready to approve the target design.
+question: What should the architecture review request before approval?
+options:
+- id: a
+  text: A product comparison showing which cloud service has more security features
+- id: b
+  text: Map capabilities, identities, data, and dependencies
+- id: c
+  text: A statement that all services will use the default network configuration
+- id: d
+  text: A list of project milestones without system boundaries
+answer:
+- b
+explanation:
+  correct: Enterprise architecture review needs business capabilities and dependencies, including identity and information
+    flows, to assess security boundaries.
+  wrong:
+    a: Feature comparisons do not reveal how the organization’s services and data depend on one another.
+    c: Defaults may not fit the service risk and do not establish the target boundaries.
+    d: Milestones show schedule, not the architecture needed to evaluate risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - enterprise architecture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

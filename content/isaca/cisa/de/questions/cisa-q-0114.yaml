@@ -1,0 +1,21 @@
+id: cisa-q-0114
+exam: cisa
+lang: de
+scenario: Team will Kapazität erhöhen, aber Dienst hängt von einzelnem externen Identitätsanbieter ohne
+  Ersatz ab.
+question: Was soll Auditor beachten?
+options:
+- id: a
+  text: Abhängigkeiten bewerten, die Dienst blockieren können.
+- id: b
+  text: Nur vorhandenen Speicherplatz prüfen.
+- id: c
+  text: Ob Anbieterlogo gezeigt wird.
+- id: d
+  text: Ob Kapazitätsberichte PDF sind.
+explanation:
+  correct: Verfügbarkeit hängt auch von externer Authentifizierung und sonstigen Abhängigkeiten ab.
+  wrong:
+    b: Speicher ist nur mögliche Begrenzung.
+    c: Markenauftritt belegt Verfügbarkeit nicht.
+    d: Berichtsformat behandelt Abhängigkeit nicht.

@@ -1,0 +1,48 @@
+id: cism-q-0044
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A vulnerability scan reports a critical issue on a production server. The system owner confirms that the software
+  is installed but says the vulnerable feature is disabled.
+question: What evidence should be checked before determining treatment priority?
+options:
+- id: a
+  text: Whether the server appears in the asset inventory only
+- id: b
+  text: The scanner’s severity label without system context
+- id: c
+  text: Check version, reachability, and safeguards
+- id: d
+  text: The number of users who opened the scan report
+answer:
+- c
+explanation:
+  correct: Treatment priority depends on the actual configuration, exposure, and controls, not only the scanner label.
+  wrong:
+    a: Inventory presence confirms an asset record but not whether the vulnerable condition is exposed.
+    b: Severity is a useful input, but it does not establish service context or compensating safeguards.
+    d: Report readership does not indicate technical exposure or impact.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - vulnerability and control deficiency analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

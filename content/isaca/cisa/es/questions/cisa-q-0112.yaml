@@ -1,0 +1,20 @@
+id: cisa-q-0112
+exam: cisa
+lang: es
+scenario: Un servicio tiene capacidad de procesador libre, pero los usuarios reciben respuestas lentas porque se agotó el grupo de conexiones de la base de datos posterior.
+question: ¿Qué debe evaluar la gestión de capacidad?
+options:
+  - id: a
+    text: La cantidad de empleados del equipo de operaciones.
+  - id: b
+    text: La combinación de colores de la aplicación.
+  - id: c
+    text: Solo la utilización del procesador del servidor de aplicaciones.
+  - id: d
+    text: Evaluar la demanda y los cuellos de botella en todo el servicio.
+explanation:
+  correct: La planificación de capacidad debe evaluar la ruta completa del servicio y los recursos limitados.
+  wrong:
+    c: Una métrica de un solo componente puede pasar por alto el cuello de botella.
+    b: La apariencia visual no afecta la capacidad de conexiones.
+    a: La dotación puede afectar las operaciones, pero no es el límite técnico descrito.

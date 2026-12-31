@@ -1,0 +1,21 @@
+id: cism-q-0004
+exam: cism
+lang: es
+scenario: Un banco regional añade un servicio digital para clientes mayores. El diseño de autenticación supone que todos pueden
+  completar una solicitud en smartphone, pero el propósito empresarial incluye acceso asistido.
+question: ¿Quién debe validar la necesidad del servicio antes de finalizar el control?
+options:
+- id: a
+  text: El ingeniero de controles, porque la implementación determina las necesidades de acceso
+- id: b
+  text: El proveedor del producto, porque es dueño de la plataforma
+- id: c
+  text: El auditor de seguridad, porque luego probará el control
+- id: d
+  text: El dueño empresarial, con aportes de seguridad y accesibilidad
+explanation:
+  correct: La persona dueña del negocio valida el requisito y considera seguridad y accesibilidad.
+  wrong:
+    a: La implementación técnica no define por sí sola la necesidad empresarial.
+    b: El proveedor conoce el producto, pero no la necesidad de acceso de los clientes del banco.
+    c: Auditoría prueba el control, no determina el requisito del servicio.

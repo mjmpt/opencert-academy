@@ -1,0 +1,20 @@
+id: cisa-q-0151
+exam: cisa
+lang: de
+scenario: Nutzer wechselt Rolle, HR-Ereignis erreicht Identitätsplattform, aber nicht veraltete Finanzanwendung.
+question: Welche IAM-Kontrolle braucht Verbesserung?
+options:
+- id: a
+  text: Längeres Zugriffsformular.
+- id: b
+  text: Monatlicher Neustart.
+- id: c
+  text: Stärkeres Kennwort.
+- id: d
+  text: Zugriff nach Rollenwechsel entfernen oder abgleichen.
+explanation:
+  correct: Lebenszykluskontrollen verbreiten Änderung an relevante Anwendungen.
+  wrong:
+    c: Anmeldestärke entfernt alte Berechtigung nicht.
+    b: Neustart korrigiert Zugriff nicht.
+    a: Formularlänge sichert Bereitstellung nicht.

@@ -1,0 +1,20 @@
+id: pspo-q-0089
+exam: pspo-i
+lang: zh-hans
+scenario: Product Owner把Backlog事项撰写工作委托给分析师。
+question: 谁仍对Backlog管理负责？
+options:
+- id: a
+  text: Product Owner仍对Backlog负责。
+- id: b
+  text: 分析师开始对排序负责。
+- id: c
+  text: Scrum Master对Backlog负责。
+- id: d
+  text: Developers负责传达Product Goal。
+explanation:
+  correct: Product Owner可以委派工作，但仍对有效的Product Backlog管理负责。
+  wrong:
+    b: 委派工作不会转移责任。
+    c: Scrum Master不拥有Product Backlog。
+    d: Developers参与产品工作，但Product Owner传达Product Goal。

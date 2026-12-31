@@ -1,0 +1,22 @@
+id: cism-q-0145
+exam: cism
+lang: fr
+scenario: Des changements d’urgence effectués pendant la reprise ont créé des identifiants d’administrateur temporaires et
+  une nouvelle route réseau. Le service est de nouveau stable.
+question: Que doit faire le responsable de la reprise avant de clôturer les travaux ?
+options:
+- id: a
+  text: Retirer les accès temporaires et réconcilier la configuration
+- id: b
+  text: Conserver indéfiniment les identifiants temporaires au cas où une autre panne surviendrait
+- id: c
+  text: Supprimer l’enregistrement de changement puisque le service est stable
+- id: d
+  text: Laisser la route en place sans lui attribuer de propriétaire
+explanation:
+  correct: Les changements d’urgence doivent être revus et les accès temporaires retirés ou formellement approuvés avant le
+    retour aux opérations normales.
+  wrong:
+    b: Des identifiants temporaires non revus créent une exposition durable des accès.
+    c: L’enregistrement du changement contribue à la responsabilisation et aux revues futures.
+    d: Une route sans propriétaire peut rester en dehors des contrôles et de la surveillance habituels.

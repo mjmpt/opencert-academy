@@ -1,0 +1,20 @@
+id: cisa-q-0074
+exam: cisa
+lang: fr
+scenario: Un projet est déclaré vert malgré des jalons manqués et des dépendances à haut risque non résolues. Le rapport ne montre que les tâches achevées.
+question: Que doit exiger la supervision ?
+options:
+  - id: a
+    text: Rapporter prévisions, risques, dépendances et décisions nécessaires
+  - id: b
+    text: Employer un statut plus positif pour rassurer les parties prenantes
+  - id: c
+    text: Retirer les dépendances du plan
+  - id: d
+    text: Reporter les risques jusqu’à la mise en œuvre
+explanation:
+  correct: Les rapports de gouvernance doivent permettre des décisions rapides et montrer les risques, pas seulement l’activité terminée.
+  wrong:
+    d: Attendre la mise en œuvre est trop tard pour agir sur les risques importants.
+    b: Un statut trompeur peut retarder les corrections.
+    c: Les dépendances affectent la livraison et doivent rester visibles.

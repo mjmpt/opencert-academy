@@ -1,0 +1,20 @@
+id: cisa-q-0055
+exam: cisa
+lang: fr
+scenario: Un client demande une correction. Le service peut modifier l’application, mais les rapports en aval ne sont actualisés qu’une fois par mois.
+question: Quel contrôle l’auditeur doit-il évaluer ?
+options:
+  - id: a
+    text: L’acceptation de la modification par la base de données
+  - id: b
+    text: Le fait d’avoir demandé au client d’attendre sans suivi
+  - id: c
+    text: Le processus de validation et de propagation des corrections
+  - id: d
+    text: La seule clôture du ticket
+explanation:
+  correct: Le processus doit vérifier les systèmes en aval et communiquer exactement la fin de la correction.
+  wrong:
+    b: Un délai peut être nécessaire, mais il doit être suivi et résolu.
+    a: L’acceptation en base ne prouve pas la mise à jour des copies de rapport.
+    d: La clôture du ticket ne prouve pas la correction dans tous les systèmes.

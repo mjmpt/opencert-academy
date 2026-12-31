@@ -1,0 +1,20 @@
+id: cisa-q-0010
+exam: cisa
+lang: fr
+scenario: Le propriétaire du processus propose de stocker les dossiers de travail de l’équipe d’audit sur un lecteur partagé largement accessible.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Ne téléverser que des captures d’écran et laisser les preuves dans les courriels.
+  - id: b
+    text: Accepter le lecteur et retirer l’accès à la clôture de l’audit.
+  - id: c
+    text: Utiliser le lecteur parce que le propriétaire du processus le contrôle.
+  - id: d
+    text: Utiliser un référentiel approuvé à accès restreint.
+explanation:
+  correct: Les dossiers de travail peuvent contenir des informations confidentielles. L’accès doit être contrôlé pendant la mission, pas seulement après sa fin.
+  wrong:
+    a: Les captures et les courriels peuvent exposer les mêmes informations sensibles et affaiblir le contrôle des preuves.
+    b: Restreindre l’accès plus tard laisse les informations exposées pendant l’audit.
+    c: La propriété du lecteur par le responsable du processus ne justifie pas un accès étendu.

@@ -1,0 +1,21 @@
+id: cisa-q-0118
+exam: cisa
+lang: de
+scenario: Notfallkonfigurationsänderung behebt Produktionsausfall; resultierender Zustand wird nicht mit
+  Baseline verglichen.
+question: Welche Kontrolle folgt?
+options:
+- id: a
+  text: Notfalländerung mit genehmigter Konfiguration vergleichen.
+- id: b
+  text: Keine Nachprüfung nach Ausfallende.
+- id: c
+  text: Neue Baseline ohne Genehmigung aus geändertem Zustand kopieren.
+- id: d
+  text: Funktionierende Korrektur sofort entfernen.
+explanation:
+  correct: Nachprüfung verifiziert Ergebnis und steuert dauerhafte Konfigurationsabweichung.
+  wrong:
+    b: Lösung beseitigt Prüfbedarf nicht.
+    d: Gültige Korrektur entfernen kann weiteren Ausfall auslösen.
+    c: Baseline braucht Freigabe und Risikoprüfung.

@@ -1,0 +1,22 @@
+id: cism-q-0065
+exam: cism
+lang: fr
+scenario: Un tableau de risque affiche une couverture de contrôle de 100 %, mais son inventaire source exclut un service acquis
+  récemment.
+question: Que doit faire le responsable du rapport avant de présenter le résultat?
+options:
+- id: a
+  text: Rapprocher la couverture de l’inventaire et révéler les lacunes
+- id: b
+  text: Garder le chiffre car le calcul du tableau n’a pas changé
+- id: c
+  text: Ajouter le service acquis comme couvert sans vérifier ses contrôles
+- id: d
+  text: Remplacer la mesure de couverture par le nombre d’affichages du tableau
+explanation:
+  correct: La couverture dépend d’une population exacte. Le rapport doit être rapproché des services actuels et révéler les
+    lacunes non résolues.
+  wrong:
+    b: Un calcul inchangé peut être faux si l’inventaire sous-jacent est incomplet.
+    c: Inclure le service dans la couverture sans tester ses contrôles n’est pas étayé.
+    d: Les affichages du tableau ne mesurent pas la couverture des contrôles.

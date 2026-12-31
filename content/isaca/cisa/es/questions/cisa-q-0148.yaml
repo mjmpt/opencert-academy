@@ -1,0 +1,20 @@
+id: cisa-q-0148
+exam: cisa
+lang: es
+scenario: Una credencial de contratista es válida por un año, aunque el proyecto dura seis semanas y el patrocinador no tiene un recordatorio para revocar el acceso.
+question: ¿Qué debe recomendar el auditor?
+options:
+  - id: a
+    text: Confiar en que el contratista devuelva la credencial voluntariamente.
+  - id: b
+    text: Revisar solo la configuración de retención de cámaras.
+  - id: c
+    text: Limitar el acceso del contratista al período del encargo.
+  - id: d
+    text: Permitir que todos los contratistas usen la entrada principal.
+explanation:
+  correct: El acceso físico debe tener límites de tiempo y retirarse cuando termine la necesidad empresarial.
+  wrong:
+    d: Los controles de entrada deben evaluarse, no relajarse ampliamente.
+    b: La retención de video no revoca una credencial activa.
+    a: La devolución voluntaria no es un control de revocación confiable.

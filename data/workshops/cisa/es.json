@@ -1,0 +1,49 @@
+[
+  [
+    "Conservar evidencia de nómina",
+    "Un gerente quiere retirar una excepción de aprobación de la revisión de nómina. Conserve evidencia y determine qué debe establecer la auditoría.",
+    [
+      ["cisa-q-0001", "Conservación de evidencia", "Eliminar la excepción porque no hubo pérdida", "Conservar la evidencia y completar la evaluación", "Reemplazar el criterio por la explicación del gerente", "Compruebe si la condición está sustentada antes de evaluar su efecto.", "El auditor debe conservar evidencia pertinente, evaluarla frente a criterios aplicables y evitar conclusiones sin fundamento."]
+    ]
+  ],
+  [
+    "Atender el rol previo del auditor",
+    "El auditor asignado diseñó el proceso de acceso. Proteja la revisión de una amenaza de autorrevisión antes de probar.",
+    [
+      ["cisa-q-0002", "Diseño previo del flujo", "Continuar sin divulgarlo", "Divulgar el rol previo y organizar revisión independiente", "Dejar que el dueño del proceso apruebe la conclusión", "Atienda la autorrevisión antes del trabajo de campo.", "La divulgación y una salvaguarda adecuada protegen la objetividad cuando el auditor diseñó el proceso anteriormente."]
+    ]
+  ],
+  [
+    "Restringir acceso a registros de nómina",
+    "Una colega ajena al encargo solicita detalles personales de nómina. Elija una decisión apropiada de manejo.",
+    [
+      ["cisa-q-0003", "Acceso a información de nómina", "Compartir internamente el archivo completo", "Rechazar y usar canales autorizados", "Publicar un enlace temporal", "Limite el acceso a personas autorizadas para el encargo.", "La información confidencial no debe compartirse con partes inapropiadas, aunque también sean empleadas."]
+    ]
+  ],
+  [
+    "Evaluar un hallazgo disputado",
+    "El dueño entrega historial de flujo nuevo después de disputar un hallazgo. Revise la evidencia adicional y decida si cambia la conclusión.",
+    [
+      ["cisa-q-0004", "Evidencia nueva de gerencia", "Ignorarla porque llegó tarde", "Evaluarla y documentar su efecto", "Retirar el hallazgo porque la gerencia no está de acuerdo", "Evalúe la evidencia, no el hecho del desacuerdo.", "La evidencia nueva pertinente debe evaluarse. El auditor puede revisar una conclusión cuando la evidencia lo justifica."],
+      ["cisa-q-0006", "Hecho material en el informe", "Omitirlo para proteger al ejecutivo", "Informar el hecho sustentado a las partes apropiadas", "Compartir ampliamente la evidencia sin filtrar", "Proteja la confidencialidad al comunicar hechos materiales.", "El auditor no debe ocultar hechos significativos que puedan distorsionar los resultados informados."]
+    ]
+  ],
+  [
+    "Obtener apoyo técnico calificado",
+    "La revisión incluye lógica de base de datos desconocida y un resultado técnico especializado. Determine cómo usarlo.",
+    [
+      ["cisa-q-0005", "Apoyo especializado", "Usar la garantía del dueño", "Obtener apoyo calificado para la prueba técnica", "Inferir comportamiento desde una captura", "Ajuste la tarea a la competencia necesaria.", "El trabajo especializado debe realizarse con competencia adecuada y evaluarse frente a la pregunta de auditoría."],
+      ["cisa-q-0009", "Hallazgo del especialista", "Copiar el texto sin evaluarlo", "Preguntar cómo se relaciona la evidencia con el objetivo de control", "Suponer el impacto de negocio sin análisis", "Conecte la evidencia técnica con el objetivo de auditoría.", "El líder debe entender y evaluar el trabajo especializado antes de usarlo en una conclusión."]
+    ]
+  ],
+  [
+    "Proteger registros y criterios de auditoría",
+    "El equipo encuentra un procedimiento obsoleto y le ofrecen una unidad compartida de acceso amplio. Elija medidas correctas para criterios y papeles de trabajo.",
+    [
+      ["cisa-q-0007", "Regalo durante el trabajo", "Aceptarlo si es costumbre", "Rechazarlo y revelar la oferta", "Conservarlo si el juicio parece intacto", "Atienda abiertamente el conflicto y su apariencia.", "Un beneficio personal puede comprometer la objetividad o crear apariencia de parcialidad."],
+      ["cisa-q-0008", "Procedimiento aplicable", "Usar el criterio del programa sin verificar", "Verificar el criterio vigente para el período", "Omitir la prueba", "Compruebe qué requisito regía durante el período.", "La conclusión necesita criterios que aplicaban al proceso y período evaluados."],
+      ["cisa-q-0010", "Repositorio de papeles de trabajo", "Usar la unidad amplia hasta el cierre", "Usar un repositorio aprobado y restringido", "Enviar evidencia por correo", "Proteja los registros durante todo el encargo.", "Los papeles de trabajo pueden contener información confidencial y solo deben estar disponibles a usuarios autorizados."],
+      ["cisa-q-0011", "Acceso a evidencia", "Dejar que el dueño administre el acceso", "Limitar el acceso a personal de auditoría autorizado", "Retirar el acceso después de la auditoría", "Evite acceso amplio también durante el trabajo.", "El acceso debe restringirse mientras el encargo está activo, no solo al cerrarlo."]
+    ]
+  ]
+]

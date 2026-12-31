@@ -1,0 +1,23 @@
+id: cism-q-0107
+exam: cism
+lang: es
+scenario: Una revisión trimestral de acceso busca quitar roles innecesarios. Los gerentes aprueban todas
+  las cuentas sin revisar necesidad.
+question: ¿Qué conclusión tiene mejor respaldo?
+options:
+- id: a
+  text: La operación programada carece de evidencia de eficacia
+- id: b
+  text: El control es eficaz porque los gerentes enviaron sus aprobaciones
+- id: c
+  text: El control falló en toda la empresa porque un gerente aprobó rápidamente
+- id: d
+  text: El diseño es eficaz porque la revisión es trimestral
+explanation:
+  correct: Una revisión programada no demuestra que se haya evaluado la necesidad empresarial ni retirado
+    los accesos inadecuados.
+  wrong:
+    b: Una aprobación sin una revisión significativa no demuestra el objetivo del control.
+    c: La evidencia describe una conducta que debe delimitarse y muestrearse, no suponerse en toda la
+      empresa.
+    d: La frecuencia por sí sola no demuestra un diseño sólido ni una operación eficaz.

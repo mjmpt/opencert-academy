@@ -1,0 +1,21 @@
+id: cism-q-0123
+exam: cism
+lang: de
+scenario: Anbieter erfüllt Reaktionsfrist, Kundenausnahmen bleiben jedoch unbearbeitet, da intern außerhalb Dienstzeit niemand
+  zuständig ist.
+question: Wie sollte Programm Service melden?
+options:
+- id: a
+  text: Anbieterwert samt Kundenübergabewirkung berichten
+- id: b
+  text: Nur Anbietererfüllung melden
+- id: c
+  text: Außerstundenfälle ohne Erklärung aus Population entfernen
+- id: d
+  text: Alle Ausnahmen nach Anbieterbestätigung als gelöst zählen
+explanation:
+  correct: Bericht behandelt Ende-zu-Ende-Ergebnis und zeigt, wo Kundenprozess versagt.
+  wrong:
+    b: Anbieterleistung allein lässt ungelöste Kundenübergabe aus.
+    c: Unerklärter Ausschluss verbirgt wesentlichen Servicezustand.
+    d: Bestätigung bedeutet nicht, dass Geschäftsproblem gelöst wurde.

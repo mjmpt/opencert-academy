@@ -1,0 +1,20 @@
+id: cisa-q-0028
+exam: cisa
+lang: es
+scenario: Se usa un informe del sistema para respaldar una conclusión sobre usuarios desvinculados. El auditor no ha establecido cómo se generó el informe.
+question: ¿Qué paso de evidencia es más importante?
+options:
+  - id: a
+    text: Suponer que el informe es confiable porque proviene de TI.
+  - id: b
+    text: Validar que el informe sea completo y exacto.
+  - id: c
+    text: Usar otro informe sin evaluar su origen.
+  - id: d
+    text: Comprobar solo que el informe tenga título y fecha.
+explanation:
+  correct: La evidencia de un informe del sistema debe probarse para determinar su confiabilidad, incluso su integridad y exactitud.
+  wrong:
+    d: El formato no demuestra la integridad de la población.
+    a: Que provenga de un departamento de origen no vuelve confiable automáticamente un informe.
+    c: También se debe validar cualquier informe alternativo.

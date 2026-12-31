@@ -1,0 +1,20 @@
+id: cisa-q-0092
+exam: cisa
+lang: zh-hans
+scenario: 迁移计划设定了切换日期，却没有规定对账失败时停止或回退的标准。
+question: 审计人员应建议什么？
+options:
+  - id: a
+    text: 让迁移供应商决定是否继续。
+  - id: b
+    text: 设定切换阈值和回退标准。
+  - id: c
+    text: 为减少进度风险而跳过对账。
+  - id: d
+    text: 不论结果如何都坚持原日期。
+explanation:
+  correct: 切换治理需要客观的就绪标准，并授权暂停或逆转迁移。
+  wrong:
+    c: 对账有助于发现数据问题。
+    d: 进度不能凌驾于关键就绪证据之上。
+    a: 管理层仍负责决策和风险承担。

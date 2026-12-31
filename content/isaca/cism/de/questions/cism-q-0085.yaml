@@ -1,0 +1,21 @@
+id: cism-q-0085
+exam: cism
+lang: de
+scenario: Verschlüsselungsrichtlinie wurde freigegeben und bestätigt. Stichprobe zeigt, dass regionales Verfahren Schlüssel
+  weiter in gemeinsamem Teamordner speichert.
+question: Was sollte Programmeigentümer folgern?
+options:
+- id: a
+  text: Richtlinie ist wirksam, da alle Beschäftigten bestätigt haben
+- id: b
+  text: Betrieb prüfen und Korrektureigentümer zuweisen
+- id: c
+  text: Ordner ist zulässig, da er im Unternehmensnetz liegt
+- id: d
+  text: Prüfung abbrechen, da Richtlinie freigegeben ist
+explanation:
+  correct: Veröffentlichung und Bestätigung belegen keine Umsetzung. Verfahren braucht Prüfung und Eigentümer.
+  wrong:
+    a: Bestätigungsakten zeigen weder Betrieb noch Schlüsselsschutz.
+    c: Netzstandort belegt nicht geeignete Rechte oder Schlüsselbehandlung.
+    d: Freigabe beseitigt Testbedarf nicht.

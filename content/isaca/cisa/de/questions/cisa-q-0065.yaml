@@ -1,0 +1,21 @@
+id: cisa-q-0065
+exam: cisa
+lang: de
+scenario: Anbieter meldet alle Vorfälle fristgerecht gelöst. Organisation kennt weder Kundenwirkung noch
+  Vorbeugung gegen Wiederholung.
+question: Was sollte Leistungsaufsicht ergänzen?
+options:
+- id: a
+  text: Nur mehr Statusbesprechungen.
+- id: b
+  text: Weniger Vorfälle vom Anbieter verlangen.
+- id: c
+  text: Geschäftsergebnis, Wirkung und Korrekturmaßnahmen messen.
+- id: d
+  text: Zielerfüllung beweise Servicequalität.
+explanation:
+  correct: Aufsicht prüft Ergebnisse und Wirksamkeit von Änderungen nach Vorfall.
+  wrong:
+    a: Mehr Termine garantieren keinen nützlichen Beleg.
+    d: Ziele können Kundenwirkung und Wiederholungsursache auslassen.
+    b: Vorfälle zu unterdrücken mindert Transparenz.

@@ -1,0 +1,20 @@
+id: pspo-q-0036
+exam: pspo-i
+lang: zh-hans
+scenario: Product Owner依据近期吞吐量估算发布日期，但下一个事项有一半依赖外部数据迁移。
+question: 应该补充什么？
+options:
+- id: a
+  text: 承诺吞吐量会保持不变。
+- id: b
+  text: 要求Developers承担迁移风险。
+- id: c
+  text: 说明预测是不可能的。
+- id: d
+  text: 说明假设和重新审视预测的时间点。
+explanation:
+  correct: 预测应说明重要假设和依赖关系。复查时间有助于团队根据新证据更新判断。
+  wrong:
+    a: 过去吞吐量不能保证未来结果，尤其是出现新依赖时。
+    b: Product Owner不应把外部风险转嫁为Developers的个人义务。
+    c: 即使存在不确定性，也能给出有条件的有用预测。

@@ -1,0 +1,21 @@
+id: cism-q-0055
+exam: cism
+lang: es
+scenario: Se aprobó una excepción temporal mientras se reemplaza un sistema. La migración se retrasó y falló la última prueba
+  de la salvaguarda compensatoria.
+question: ¿Qué debe hacer seguridad?
+options:
+- id: a
+  text: Extender excepción automáticamente por la aprobación anterior
+- id: b
+  text: Cerrar el riesgo porque el proyecto sigue activo
+- id: c
+  text: Mantener la excepción hasta revisión anual
+- id: d
+  text: Reevaluar exposición y escalar tratamiento
+explanation:
+  correct: El cambio de plazo y fallo de control invalidan premisas de la aceptación previa.
+  wrong:
+    a: La aprobación anterior no cubre automáticamente nuevos hechos.
+    b: Un proyecto activo no prueba que la exposición se haya reducido.
+    c: Esperar deja una salvaguarda fallida sin reevaluación.

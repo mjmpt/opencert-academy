@@ -1,0 +1,20 @@
+id: pspo-q-0021
+exam: pspo-i
+lang: zh-hans
+scenario: 一位高管说产品愿景应是「今年上线手机应用」。乘客报告称部分车站网络信号很差。
+question: Product Owner应该澄清什么？
+options:
+- id: a
+  text: 澄清乘客收益和运营条件。
+- id: b
+  text: 今年可以交付的页面数量。
+- id: c
+  text: 高管偏好的发布日期。
+- id: d
+  text: 手机供应商的路线图。
+explanation:
+  correct: 愿景应说明产品目的和预期效益。连接质量是会影响哪种方案创造价值的重要限制。
+  wrong:
+    b: 页面数量描述的是输出，不是产品存在的理由。
+    c: 日期可能是限制条件，但没有说明期望的产品未来。
+    d: 供应商信息可以帮助比较方案，但没有说明客户结果。

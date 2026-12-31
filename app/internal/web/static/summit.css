@@ -423,6 +423,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-redis-associate,
 .scene-rhcsa { --tint: #d97573 }
 .scene-ccst-net,
+.scene-cisa,
 .scene-cts4fi,
 .scene-isc2-cgrc,
 .scene-jse,
@@ -439,9 +440,11 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-istio-ica,
 .scene-itil5f,
 .scene-pl-900,
+.scene-pspo-i,
 .scene-sc-500,
 .scene-terraform-004 { --tint: #7872cf }
 .scene-az-802,
+.scene-cism,
 .scene-cnpe,
 .scene-databricks-data-engineer-associate,
 .scene-isc2-cissp,

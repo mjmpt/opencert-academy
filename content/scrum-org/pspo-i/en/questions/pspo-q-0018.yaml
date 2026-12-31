@@ -1,0 +1,49 @@
+id: pspo-q-0018
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Developers estimate an item before learning which partner identity providers are required.
+question: What should happen next?
+options:
+- id: a
+  text: Keep the estimate because the deadline is fixed.
+- id: b
+  text: Clarify need and dependency; consider discovery.
+- id: c
+  text: Ask the Product Owner to assign a fixed date to the item.
+- id: d
+  text: Split the work by technical layer and treat it as ready.
+answer:
+- b
+explanation:
+  correct: A key uncertainty can affect size and feasibility. Refinement should improve shared understanding or identify a
+    useful learning step.
+  wrong:
+    a: A deadline does not make an uninformed estimate reliable.
+    c: The Product Owner cannot make an uncertain estimate certain by assigning a date.
+    d: Technical-layer splitting does not clarify the customer outcome or provider dependency.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

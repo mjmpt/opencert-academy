@@ -1,0 +1,22 @@
+id: cism-q-0023
+exam: cism
+lang: fr
+scenario: Une API fournisseur transmet des mises à jour d’expédition au service de commande d’un détaillant. La revue de conception
+  ne désigne personne pour valider les événements entrants ou gérer les changements du fournisseur.
+question: Quelle lacune d’architecture faut-il corriger?
+options:
+- id: a
+  text: Cartographier la frontière de confiance, la validation des événements et la gestion du changement
+- id: b
+  text: La palette de couleurs du schéma API
+- id: c
+  text: L’ordre des diapositives de présentation de l’équipe projet
+- id: d
+  text: Le nombre de blocs applicatifs visibles sur la page
+explanation:
+  correct: La frontière de service exige un responsable et des contrôles de validation des données et de réponse aux changements
+    fournisseur.
+  wrong:
+    b: L’apparence du schéma ne définit ni la confiance ni les responsabilités de contrôle.
+    c: L’ordre de présentation ne résout pas les décisions de service manquantes.
+    d: Le décompte des composants n’explique pas comment l’événement fournisseur est validé.

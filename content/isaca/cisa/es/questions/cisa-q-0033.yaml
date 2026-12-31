@@ -1,0 +1,20 @@
+id: cisa-q-0033
+exam: cisa
+lang: es
+scenario: Un borrador de informe describe un fallo de control, pero no indica los criterios ni el riesgo empresarial afectado.
+question: ¿Qué revisión es más importante?
+options:
+  - id: a
+    text: Añadir más detalles técnicos sin identificar la expectativa del control.
+  - id: b
+    text: Vincular la condición con los criterios y explicar su efecto.
+  - id: c
+    text: Afirmar que la gerencia actuó con negligencia.
+  - id: d
+    text: Retirar el hallazgo porque aún no se cuantificó el impacto.
+explanation:
+  correct: Un hallazgo útil explica la condición, los criterios y el efecto respaldado para que los lectores entiendan el problema.
+  wrong:
+    a: El detalle técnico por sí solo quizá no explique por qué importa el problema.
+    c: No corresponde atribuir responsabilidad sin respaldo.
+    d: El impacto puede describirse cualitativamente cuando no se dispone de una cuantificación exacta.

@@ -1,0 +1,22 @@
+id: cism-q-0180
+exam: cism
+lang: fr
+scenario: Une action corrective visant à tester la voie de contact d’urgence d’un fournisseur est marquée comme terminée,
+  mais aucun enregistrement de test ni aucune confirmation du fournisseur n’existent.
+question: Comment le responsable de la revue doit-il clore l’action ?
+options:
+- id: a
+  text: Accepter l’assurance verbale du responsable
+- id: b
+  text: La clore après approbation du compte rendu de réunion
+- id: c
+  text: La laisser ouverte jusqu’à ce que l’équipe documente un test réussi du processus de contact fournisseur
+- id: d
+  text: La retirer du suivi puisque l’incident est terminé
+explanation:
+  correct: Une action nécessite des preuves d’achèvement démontrant que la voie fournisseur fonctionne dans les conditions
+    convenues.
+  wrong:
+    a: Une assurance verbale ne prouve pas que la voie de contact a été testée dans les conditions convenues.
+    b: Le compte rendu consigne les discussions, mais ne prouve pas que la voie fournisseur a fonctionné.
+    d: La fin de l’incident ne clôt pas une action corrective non vérifiée.

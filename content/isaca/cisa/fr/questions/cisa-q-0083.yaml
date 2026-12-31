@@ -1,0 +1,20 @@
+id: cisa-q-0083
+exam: cisa
+lang: fr
+scenario: Les administrateurs peuvent contourner en urgence une restriction de paiement, sans approbation, journalisation ni revue rétrospective.
+question: Quelle est la faiblesse principale de conception ?
+options:
+  - id: a
+    text: La restriction est inutile puisqu’un contournement existe
+  - id: b
+    text: Les contournements manquent de responsabilité et de protections
+  - id: c
+    text: Supprimer toute capacité d’urgence
+  - id: d
+    text: Le contrôle est efficace dès lors qu’on fait confiance aux administrateurs
+explanation:
+  correct: Un contournement sensible nécessite autorisation, attribution, surveillance et revue.
+  wrong:
+    d: La confiance ne remplace ni les preuves ni la responsabilité.
+    a: Le contournement ne remplace pas le contrôle de base.
+    c: L’accès d’urgence peut être nécessaire, mais doit être contrôlé.

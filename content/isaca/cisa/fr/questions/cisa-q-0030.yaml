@@ -1,0 +1,20 @@
+id: cisa-q-0030
+exam: cisa
+lang: fr
+scenario: Un détaillant possède des millions de transactions en caisse. L’auditeur veut repérer les remboursements en double puis vérifier s’ils révèlent des défaillances.
+question: Quelle approche est la plus solide ?
+options:
+  - id: a
+    text: Traiter chaque élément signalé comme une perte confirmée.
+  - id: b
+    text: Examiner uniquement les enregistrements choisis par le responsable des remboursements.
+  - id: c
+    text: Utiliser l’analyse sans vérifier les données sous-jacentes.
+  - id: d
+    text: Utiliser l’analyse pour signaler et valider les exceptions possibles.
+explanation:
+  correct: L’analyse peut cibler les procédures, mais l’auditeur doit valider les données et étudier les exceptions avant de conclure.
+  wrong:
+    b: Les enregistrements choisis par la direction peuvent omettre des exceptions pertinentes.
+    a: Un signalement est une exception possible, pas une preuve de perte.
+    c: Des données ou une logique non validées peuvent produire des résultats trompeurs.

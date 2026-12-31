@@ -1,0 +1,20 @@
+id: cisa-q-0115
+exam: cisa
+lang: fr
+scenario: Un compte de service compromis est contenu après plusieurs alertes. Le dossier est clos sans cause ni suivi assigné.
+question: Que doit améliorer la gestion des incidents ?
+options:
+  - id: a
+    text: Interdire le redémarrage des services
+  - id: b
+    text: Clore plus vite le ticket
+  - id: c
+    text: Agrandir le tableau de bord des pannes
+  - id: d
+    text: Rechercher les causes et suivre les corrections
+explanation:
+  correct: Des incidents répétés nécessitent une analyse des causes et des corrections vérifiées.
+  wrong:
+    a: Un redémarrage peut servir au confinement ou au rétablissement.
+    c: Un tableau ne résout pas les causes.
+    b: La rapidité de clôture n’empêche pas la récurrence.

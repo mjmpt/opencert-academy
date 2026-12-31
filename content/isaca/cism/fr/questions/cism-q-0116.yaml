@@ -1,0 +1,22 @@
+id: cism-q-0116
+exam: cism
+lang: fr
+scenario: Le sous-traitant d’un fournisseur infonuagique soutient un pipeline de production. Le contrat principal ne précise
+  pas comment signaler les changements de sous-traitants.
+question: Que doivent établir les achats et le propriétaire du service ?
+options:
+- id: a
+  text: Cartographier le périmètre du service, les obligations et les avis de changement en aval
+- id: b
+  text: Une règle confiant au sous-traitant toutes les décisions de risque du client
+- id: c
+  text: Une politique excluant les fournisseurs en aval des évaluations
+- id: d
+  text: Un rappel de renouvellement sans détails sur le service ou les données
+explanation:
+  correct: Les parties en aval importantes peuvent toucher le risque de service et de données. L’organisation a besoin de
+    visibilité, d’exigences et d’un parcours d’avis opérationnel.
+  wrong:
+    b: Le fournisseur ne peut accepter automatiquement le risque du client en son nom.
+    c: Exclure une dépendance pertinente peut masquer l’exposition au lieu de la gérer.
+    d: Un rappel au calendrier ne définit pas les responsabilités de sécurité ou de changement.

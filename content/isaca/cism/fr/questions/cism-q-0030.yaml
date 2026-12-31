@@ -1,0 +1,22 @@
+id: cism-q-0030
+exam: cism
+lang: fr
+scenario: Une correspondance de référentiel indique qu’un contrôle est couvert, mais la preuve provient d’un rapport d’une
+  autre région et période de service.
+question: Que doit faire la personne chargée de la revue?
+options:
+- id: a
+  text: Accepter la correspondance car le nom du contrôle concorde
+- id: b
+  text: Vérifier le périmètre et la période de la preuve avant de l’utiliser
+- id: c
+  text: Supprimer le lien vers la preuve et garder le statut de couverture inchangé
+- id: d
+  text: Remplacer la correspondance par un inventaire d’outils
+explanation:
+  correct: La preuve doit concerner le service et la période représentés dans la correspondance. Un libellé identique ne suffit
+    pas.
+  wrong:
+    a: Les noms peuvent concorder alors que le périmètre ou le fonctionnement diffère.
+    c: Retirer la preuve tout en gardant le statut rendrait l’affirmation injustifiée.
+    d: Un inventaire d’outils ne montre pas si le contrôle est mis en œuvre ou efficace.

@@ -1,0 +1,21 @@
+id: cisa-q-0148
+exam: cisa
+lang: de
+scenario: Auftragnehmerausweis gilt Jahr, Projekt dauert sechs Wochen; Sponsor erhält keine Erinnerung
+  zur Sperrung.
+question: Was sollte Auditor empfehlen?
+options:
+- id: a
+  text: Auftragnehmer soll Ausweis freiwillig zurückgeben.
+- id: b
+  text: Nur Kameraaufbewahrung prüfen.
+- id: c
+  text: Zugriff auf Auftragsdauer begrenzen.
+- id: d
+  text: Alle Auftragnehmer Haupteingang nutzen lassen.
+explanation:
+  correct: Physischer Zugriff ist befristet und nach Ende Bedarf zu entziehen.
+  wrong:
+    d: Zugangskontrolle ist zu bewerten, nicht allgemein zu lockern.
+    b: Videoaufbewahrung sperrt aktiven Ausweis nicht.
+    a: Freiwillige Rückgabe ist keine verlässliche Entzugskontrolle.

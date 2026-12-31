@@ -1,0 +1,20 @@
+id: cisa-q-0060
+exam: cisa
+lang: fr
+scenario: Une entreprise adopte une plateforme cloud, mais personne ne surveille la configuration, les changements d’identité ou les avis du fournisseur.
+question: Quelle action de planification est la plus pertinente ?
+options:
+  - id: a
+    text: Transférer la responsabilité aux achats
+  - id: b
+    text: Attendre le premier incident pour définir les rôles
+  - id: c
+    text: Affecter les compétences et responsabilités continues du service
+  - id: d
+    text: Supposer que le fournisseur assure toute la surveillance côté client
+explanation:
+  correct: La planification doit couvrir les compétences et rôles nécessaires à l’exploitation sûre du service.
+  wrong:
+    b: Les rôles doivent être clairs avant un incident.
+    a: Les achats coordonnent parfois les contrats, sans remplacer les opérations techniques.
+    d: La responsabilité du fournisseur dépend du service et ne couvre pas toutes les tâches du client.

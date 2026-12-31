@@ -1,0 +1,20 @@
+id: pspo-q-0034
+exam: pspo-i
+lang: zh-hans
+scenario: Product Backlog有数百条过时想法，难以找到新的客户证据。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 保留所有建议以保存利益相关者历史。
+- id: b
+  text: 清理过时选项并明确当前排序。
+- id: c
+  text: 再建一张表记录当前事项。
+- id: d
+  text: 请Developers重新排序Product Backlog。
+explanation:
+  correct: Product Backlog应透明、可见且易于理解。过时事项会遮蔽当前选项，不再有用时应移除。
+  wrong:
+    a: 历史记录可以另存，当前Backlog应保持有用。
+    c: 另建清单会造成信息源冲突并增加维护。
+    d: Product Owner对Product Backlog排序负责。

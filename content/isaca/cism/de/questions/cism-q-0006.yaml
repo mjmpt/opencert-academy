@@ -1,0 +1,22 @@
+id: cism-q-0006
+exam: cism
+lang: de
+scenario: Ein Onlinehändler beginnt, Supportfälle in einem neuen Land zu bearbeiten. Das Produktteam will den bestehenden
+  Aufbewahrungsplan übernehmen, ohne lokale Pflichten oder den neuen Anbieter zu prüfen.
+question: Was sollte die Sicherheitsleitung vor dem Start empfehlen?
+options:
+- id: a
+  text: Den Anbieter seine Standardfrist anwenden lassen und Ergebnis akzeptieren
+- id: b
+  text: Die längste Frist jeder aktuellen Geschäftseinheit kopieren
+- id: c
+  text: Datenflüsse auf geltende Rechts- und Vertragspflichten abbilden
+- id: d
+  text: Bis zur ersten Löschanfrage warten, um den neuen Ablauf zu bewerten
+explanation:
+  correct: Neue Rechtsordnung und neuer Anbieter verändern den Pflichtenkontext. Die Organisation sollte tatsächlichen Datenfluss
+    abbilden und geltende Pflichten durch qualifizierte Eigentümer vor Umsetzung bestätigen lassen.
+  wrong:
+    a: Der Anbieterstandard erfüllt womöglich weder Pflichten des Händlers noch Vertragszusagen.
+    b: Die längste Frist kann Lösch- oder Minimierungspflichten widersprechen und ersetzt keine Rechtsanalyse.
+    d: Abwarten lässt die Organisation ohne etablierten Ablauf für bereits geltende Pflichten.

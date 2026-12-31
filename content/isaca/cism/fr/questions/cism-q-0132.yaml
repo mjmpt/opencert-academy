@@ -1,0 +1,22 @@
+id: cism-q-0132
+exam: cism
+lang: fr
+scenario: Un centre d’appels a un traitement manuel de rechange pour les inscriptions. L’analyse suppose qu’il peut gérer
+  tous les appelants, mais il n’a pas été testé.
+question: Quelles preuves doivent valider cette hypothèse ?
+options:
+- id: a
+  text: Exercer les effectifs, dossiers et volumes de service réalistes
+- id: b
+  text: Une déclaration signée indiquant que le propriétaire du plan juge la solution suffisante
+- id: c
+  text: Le nombre de chaises disponibles dans l’autre bureau
+- id: d
+  text: La brochure générale de reprise du fournisseur
+explanation:
+  correct: Un exercice vérifie si la capacité du personnel et du processus peut soutenir la charge annoncée dans des conditions
+    réalistes.
+  wrong:
+    b: L’avis du propriétaire est utile, mais une hypothèse importante de capacité doit être étayée.
+    c: Les installations sont une dépendance, mais les sièges ne prouvent pas le débit du processus.
+    d: Une brochure générale ne démontre pas la capacité du traitement manuel de l’agence.

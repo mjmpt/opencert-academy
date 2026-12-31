@@ -1,0 +1,25 @@
+id: cism-q-0001
+exam: cism
+lang: de
+scenario: Ein Klinikverbund vereinheitlicht während einer Fusion den Zugriff. Security schlägt vor, jeden Notfallzugriff außerhalb
+  des Hauptstandorts zu sperren. Klinische Führungskräfte weisen darauf hin, dass dringende Versorgung auch bei Netzausfällen
+  weitergeht.
+question: Was sollte die Sicherheitsleitung zuerst tun?
+options:
+- id: a
+  text: Die zentrale Regel freigeben, da einheitliche Kontrollen das wichtigste Governance-Ergebnis sind
+- id: b
+  text: Versorgungsbedarf erfassen und anschließend Eigentümer konsultieren
+- id: c
+  text: Den Identitätsanbieter bestimmen lassen, welchen Notfallzugriff die Kliniken brauchen
+- id: d
+  text: Entscheidung vertagen, bis alle Systeme der Fusion migriert sind
+explanation:
+  correct: Die Leitung muss vor Auswahl einer einschränkenden Kontrolle Versorgungszweck und Betriebskultur verstehen. Der
+    klinische Eigentümer kann Servicebedarf bestätigen, Security bewertet Schutzmaßnahmen.
+  wrong:
+    a: Einheitlichkeit unterstützt Governance, doch eine Regel, die dringende Versorgung blockiert, kann dem Servicezweck
+      widersprechen und ist nicht am Ausfallablauf geprüft.
+    c: Der Anbieter kann Produktverhalten erklären, aber weder Geschäftsbedarf der Klinik entscheiden noch deren Risiko annehmen.
+    d: Das Risiko besteht während des Übergangs und braucht eine Zwischenentscheidung, keine automatische Verzögerung bis
+      zum Migrationsende.

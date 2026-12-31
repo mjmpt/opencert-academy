@@ -1,0 +1,48 @@
+id: cisa-q-0151
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A user changes roles, and the HR event reaches the identity platform but not a legacy financial application.
+question: Which IAM control needs improvement?
+options:
+- id: a
+  text: A longer access request form
+- id: b
+  text: A monthly system restart
+- id: c
+  text: A stronger password for the user
+- id: d
+  text: Remove or reconcile access after role changes
+answer:
+- d
+explanation:
+  correct: Lifecycle controls must propagate changes to all relevant applications.
+  wrong:
+    c: Authentication strength does not remove old entitlements.
+    b: Restarting does not correct access.
+    a: Form length does not ensure provisioning completion.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Identity and Access Management
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Access Control
+  - Identification and Authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

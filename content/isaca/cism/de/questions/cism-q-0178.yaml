@@ -1,0 +1,21 @@
+id: cism-q-0178
+exam: cism
+lang: de
+scenario: Prüfung fand, Lieferantenkontakt fehle im Vorfallplan. Lieferantenmanager ist verfügbar, Vorfallleitung verantwortet
+  Planänderung.
+question: Wer sollte Korrektur besitzen?
+options:
+- id: a
+  text: Nur Lieferantenmanager, da Lücke Lieferant betrifft
+- id: b
+  text: Vorfallleitung mit Beitrag des Lieferantenmanagers
+- id: c
+  text: Auditor, der Lücke meldete
+- id: d
+  text: Niemand, da Service wiederhergestellt wurde
+explanation:
+  correct: Vorfallleitung besitzt Reaktionsplan; Lieferantenmanager liefert aktuelle Abhängigkeitsinformation.
+  wrong:
+    a: Lieferantenmanager liefert Kontakt, besitzt aber Kundenplan nicht.
+    c: Auditor meldet Lücke, verantwortet Betriebskorrektur aber nicht.
+    d: Wiederherstellung beseitigt Bedarf zur Planlückenkorrektur nicht.

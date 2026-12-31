@@ -1,0 +1,20 @@
+id: cisa-q-0096
+exam: cisa
+lang: de
+scenario: Nach Start werden wiederkehrende Fehler festgestellt, aber niemand verfolgt Korrekturmaßnahmen.
+question: Was ist nächster wichtiger Schritt?
+options:
+- id: a
+  text: Eigentümer und Termine zuweisen und Wirksamkeit prüfen.
+- id: b
+  text: Befunde ins nächste Projekt verschieben.
+- id: c
+  text: Prüfung schließen, weil Fehler dokumentiert sind.
+- id: d
+  text: Nutzende entscheiden lassen, welche Befunde zählen.
+explanation:
+  correct: Befunde brauchen Eigentümer, Termine und Nachverfolgung, damit Verbesserung eintritt.
+  wrong:
+    b: Aufschub lässt Risiko bestehen.
+    d: Nutzende liefern Beleg, Management priorisiert und verantwortet Maßnahmen.
+    c: Dokumentation ist keine Behebung.

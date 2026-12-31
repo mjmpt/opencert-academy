@@ -1,0 +1,21 @@
+id: cism-q-0125
+exam: cism
+lang: de
+scenario: Definition einer Sicherheitskennzahl wird diesen Monat um Auftragnehmerkonten erweitert. Ergebnis ist nicht direkt
+  mit Vorperioden vergleichbar.
+question: Was sollte Berichtseigentümer tun?
+options:
+- id: a
+  text: Versionshistorie der Definition führen und Populationsänderung erklären
+- id: b
+  text: Frühere Werte überschreiben, damit Diagramm durchgehend aussieht
+- id: c
+  text: Alte Bezeichnung behalten und Definitionsänderung verschweigen
+- id: d
+  text: Kennzahl ohne Nutzerinformation nicht mehr melden
+explanation:
+  correct: Versionierte Definition und Erklärung halten Bedeutung bei geänderter Population verständlich.
+  wrong:
+    b: Überschreiben verbirgt Berechnungsänderung.
+    c: Alte Bezeichnung ohne Hinweis täuscht Vergleichbarkeit vor.
+    d: Stilles Entfernen verhindert Verständnis, warum Kennzahl fehlt.

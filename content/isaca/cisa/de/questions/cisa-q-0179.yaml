@@ -1,0 +1,21 @@
+id: cisa-q-0179
+exam: cisa
+lang: de
+scenario: Reagierende sperren kompromittiertes Konto, prüfen aber nicht, ob aktive Sitzungen oder Tokens
+  nutzbar bleiben.
+question: Welcher Reaktionsschritt ist unvollständig?
+options:
+- id: a
+  text: Nur neuer Awarenesskurs.
+- id: b
+  text: Eindämmung verifizieren und Belege erhalten.
+- id: c
+  text: Vorfallticket schneller schließen.
+- id: d
+  text: Öffentlich melden, bevor Tatsachen feststehen.
+explanation:
+  correct: Eindämmung behandelt Sitzungen und Kennungen und verifiziert, dass Pfad blockiert ist.
+  wrong:
+    d: Mitteilung folgt genehmigter Kriterien und Fakten.
+    c: Abschlussgeschwindigkeit belegt Eindämmung nicht.
+    a: Schulung kann später helfen, begrenzt aktuellen Vorfall nicht.

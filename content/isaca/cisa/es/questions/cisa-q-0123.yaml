@@ -1,0 +1,20 @@
+id: cisa-q-0123
+exam: cisa
+lang: es
+scenario: Un administrador usa una cuenta compartida para cambiar un límite de cliente. Los registros muestran la cuenta, pero no a una persona ni un ticket aprobado.
+question: ¿Qué conclusión está respaldada?
+options:
+  - id: a
+    text: El cambio de límite no ocurrió.
+  - id: b
+    text: Un empleado identificado realizó el cambio.
+  - id: c
+    text: Los registros no permiten identificar quién realizó el cambio.
+  - id: d
+    text: El cambio fue aprobado porque la cuenta era privilegiada.
+explanation:
+  correct: La identidad compartida y la falta de vínculo con un cambio debilitan la evidencia de atribución y autorización.
+  wrong:
+    a: El registro respalda que hubo actividad, aunque los detalles sean limitados.
+    b: El registro no identifica a una persona.
+    d: Tener privilegios no demuestra la aprobación de una acción específica.

@@ -1,0 +1,21 @@
+id: cisa-q-0160
+exam: cisa
+lang: de
+scenario: Verschlüsselte Sicherungen lassen sich nicht wiederherstellen, weil Schlüsselverantwortliche
+  ging und Verwahrung nicht geregelt war.
+question: Was sollte Prüfung folgern?
+options:
+- id: a
+  text: Lebenszyklus und Wiederherstellung verschlüsselter Sicherungen steuern.
+- id: b
+  text: Sicherungsplan häufiger ausführen.
+- id: c
+  text: Ehemaligen sofort zurückrufen.
+- id: d
+  text: Daten seien geschützt, da verschlüsselt.
+explanation:
+  correct: Nicht wiederherstellbare Verschlüsselung erfüllt Verfügbarkeit und Wiederherstellung nicht.
+  wrong:
+    d: Vertraulichkeit belegt Wiederherstellbarkeit nicht.
+    b: Mehr Sicherungen lösen Schlüsselmangel nicht.
+    c: Dauerhafte Zuständigkeit und kontrollierte Wiederherstellung sind nötig.

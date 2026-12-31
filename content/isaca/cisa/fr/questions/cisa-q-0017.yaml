@@ -1,0 +1,20 @@
+id: cisa-q-0017
+exam: cisa
+lang: fr
+scenario: Un auditeur doit examiner tous les comptes d’un grand service. Le risque signalé concerne des privilèges inappropriés après des changements de rôle.
+question: Comment doit-il affiner les travaux prévus ?
+options:
+  - id: a
+    text: Choisir arbitrairement quelques comptes de l’annuaire complet
+  - id: b
+    text: Se fier à un tableau de bord sans valider sa population
+  - id: c
+    text: Examiner seulement les comptes de nouveaux employés
+  - id: d
+    text: Définir la population et tester les changements et retraits de rôles
+explanation:
+  correct: Les procédures doivent cibler les accès accordés ou conservés après un changement de rôle et tenir compte de l’exhaustivité de la population.
+  wrong:
+    c: Le risque concerne les changements de rôle, pas seulement les nouvelles embauches.
+    b: Le tableau peut aider, mais sa population source et son exactitude doivent être validées.
+    a: Un échantillon arbitraire peut omettre le risque et des segments pertinents.

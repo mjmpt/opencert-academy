@@ -1,0 +1,21 @@
+id: cisa-q-0163
+exam: cisa
+lang: de
+scenario: Zertifikatinventar nennt Ablaufdaten, aber keine Serviceeigentümer oder Abhängigkeiten.
+question: Welches Betriebsrisiko folgt?
+options:
+- id: a
+  text: Zertifikat heute automatisch ungültig.
+- id: b
+  text: Eigentümer und Abhängigkeiten für Verlängerung zuweisen.
+- id: c
+  text: Privater Schlüssel zwingend kompromittiert.
+- id: d
+  text: Inventar ist zu sicher nutzbar.
+explanation:
+  correct: Ohne Eigentümer und Abhängigkeiten können Verlängerung und Bereitstellungswirkung übersehen
+    werden.
+  wrong:
+    a: Ablaufdatum belegt aktuelle Gültigkeit nicht.
+    d: Inventar darf geschützt und zugleich nutzbar sein.
+    c: Fehlendes Eigentum beweist keine Kompromittierung.

@@ -1,0 +1,21 @@
+id: cisa-q-0152
+exam: cisa
+lang: de
+scenario: Dienstkonto hat breite Rechte und keinen Eigentümer. Anbieter nennt es erforderlich, kann Nutzung
+  aber nicht erklären.
+question: Was sollte Auditor empfehlen?
+options:
+- id: a
+  text: Konto als menschlichen Nutzer zählen.
+- id: b
+  text: Eigentümer zuweisen und Rechte des Dienstkontos prüfen.
+- id: c
+  text: Anbieter unbeschränkten Zugriff lassen.
+- id: d
+  text: Konto ohne Folgenanalyse sofort löschen.
+explanation:
+  correct: Nichtmenschliche Kennung braucht Eigentümer, Zweck, Umfang und Prüfung.
+  wrong:
+    a: Kontotyp ist korrekt darzustellen.
+    c: Anbieterbehauptung rechtfertigt keinen unbeschränkten Zugriff.
+    d: Löschung ohne Abhängigkeitsanalyse kann Dienst stören.

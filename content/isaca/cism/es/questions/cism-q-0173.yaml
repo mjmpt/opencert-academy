@@ -1,0 +1,21 @@
+id: cism-q-0173
+exam: cism
+lang: es
+scenario: Se quitó el ejecutable del atacante, pero la cuenta de acceso remoto sigue activa y la imagen de recuperación no
+  está validada.
+question: ¿Cuál es la condición para recuperar?
+options:
+- id: a
+  text: Restaurar el servicio de inmediato
+- id: b
+  text: Cerrar el incidente porque desapareció el ejecutable
+- id: c
+  text: Corregir la debilidad y validar una imagen confiable antes de restaurar
+- id: d
+  text: Borrar todos los logs después del análisis
+explanation:
+  correct: La recuperación requiere corregir la causa y comprobar que el entorno restaurado es confiable.
+  wrong:
+    a: La ruta de acceso sigue abierta al atacante.
+    b: Eliminar un ejecutable no prueba que no queden persistencia o vías de reinfección.
+    d: Borrar logs elimina evidencia para verificar erradicación e impacto.

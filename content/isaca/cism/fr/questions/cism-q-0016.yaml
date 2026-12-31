@@ -1,0 +1,22 @@
+id: cism-q-0016
+exam: cism
+lang: fr
+scenario: Une banque prépare un nouveau service de compte numérique. Sa feuille de route sécurité donne la priorité au remplacement
+  des outils Endpoint, mais les dirigeants demandent comment le plan soutient la confiance des clients et la résilience du
+  service.
+question: Que doit faire d’abord le responsable sécurité?
+options:
+- id: a
+  text: Choisir le produit de remplacement ayant le plus de fonctions
+- id: b
+  text: Transformer la feuille de route en une liste plus longue de projets techniques
+- id: c
+  text: Relier les objectifs de l’entreprise et l’appétit pour le risque à des résultats
+- id: d
+  text: Demander au conseil d’approuver une hausse temporaire des dépenses d’outils
+explanation:
+  correct: Une stratégie commence par l’orientation métier et le contexte de risque, puis les traduit en résultats et initiatives.
+  wrong:
+    a: Les fonctions d’un produit ne déterminent pas les résultats d’entreprise que l’investissement doit soutenir.
+    b: Ajouter des projets ne corrige pas une feuille de route sans lien métier.
+    d: Le financement peut être nécessaire ensuite, mais le besoin stratégique et le résultat visé doivent d’abord être clairs.

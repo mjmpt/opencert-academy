@@ -1,0 +1,22 @@
+id: cism-q-0061
+exam: cism
+lang: fr
+scenario: Un fournisseur change de région d’hébergement et ajoute un sous-traitant. Le tableau de risque affiche toujours
+  la même note faible qu’après l’ancienne revue des achats.
+question: Que doit faire le propriétaire métier du risque?
+options:
+- id: a
+  text: Réévaluer les hypothèses modifiées avec le propriétaire
+- id: b
+  text: Garder la note puisque le tableau n’a pas changé
+- id: c
+  text: Attendre la revue annuelle même si le traitement des données a changé
+- id: d
+  text: Remplacer la note par le score du fournisseur sans analyse
+explanation:
+  correct: Un changement fournisseur important peut invalider les hypothèses antérieures et doit déclencher une nouvelle évaluation
+    par le responsable.
+  wrong:
+    b: Le tableau peut être obsolète; une valeur inchangée ne prouve pas une exposition inchangée.
+    c: Une revue événementielle est nécessaire lorsque des hypothèses changent matériellement.
+    d: Le score du fournisseur est une donnée d’entrée, pas un remplacement de l’évaluation de l’exposition du service.

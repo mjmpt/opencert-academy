@@ -1,0 +1,20 @@
+id: cisa-q-0146
+exam: cisa
+lang: de
+scenario: Selbstbewertung behauptet Standardausrichtung, nutzt aber nur Richtlinien und prüft keinen Betrieb.
+question: Welche Einschränkung ist zu berichten?
+options:
+- id: a
+  text: Standard ist nach Richtlinienfreigabe irrelevant.
+- id: b
+  text: Prüfung deckt Gestaltung ab, belegt aber keinen Betrieb.
+- id: c
+  text: System ist wegen vorhandener Richtlinie vollständig konform.
+- id: d
+  text: Beurteiler soll jede Kontrolle ersetzen.
+explanation:
+  correct: Richtlinie kann Gestaltung informieren, belegt aber nicht Betrieb im Zeitraum.
+  wrong:
+    a: Genehmigte Richtlinie kann Kriterium oder Beleg sein.
+    d: Kontrollersatz ist keine Prüfungsfeststellung.
+    c: Richtlinie allein belegt keinen Betrieb.

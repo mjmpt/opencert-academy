@@ -1,0 +1,22 @@
+id: cism-q-0065
+exam: cism
+lang: es
+scenario: El tablero informa cobertura de controles al 100 por ciento, pero el inventario fuente excluye
+  un servicio adquirido recientemente.
+question: ¿Qué debe hacer el responsable del informe antes de presentarlo?
+options:
+- id: a
+  text: Conciliar la cobertura con el inventario y comunicar las brechas
+- id: b
+  text: Mantener la cifra porque el cálculo del tablero no ha cambiado
+- id: c
+  text: Incluir el servicio adquirido como cubierto sin revisar sus controles
+- id: d
+  text: Sustituir la métrica de cobertura por el número de visitas al tablero
+explanation:
+  correct: La cobertura depende de una población precisa. El informe debe conciliarse con los servicios
+    actuales y revelar las brechas pendientes.
+  wrong:
+    b: Un cálculo sin cambios puede seguir siendo incorrecto si el inventario subyacente está incompleto.
+    c: Afirmar cobertura o incluir un servicio sin probar sus controles carece de respaldo.
+    d: Las visitas al tablero no miden la cobertura de los controles.

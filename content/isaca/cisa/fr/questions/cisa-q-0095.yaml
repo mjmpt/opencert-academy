@@ -1,0 +1,20 @@
+id: cisa-q-0095
+exam: cisa
+lang: fr
+scenario: Le projet respecte le coût prévu, mais les utilisateurs créent des tableurs pour un processus que le nouveau système ne gère pas.
+question: Que doit déterminer la revue ?
+options:
+  - id: a
+    text: Si l’on peut interdire aux utilisateurs de parler des contournements
+  - id: b
+    text: Si l’objectif de coût doit être supprimé
+  - id: c
+    text: Si l’équipe peut être exclue des leçons apprises
+  - id: d
+    text: Évaluer les lacunes opérationnelles et l’évolution des bénéfices ou risques
+explanation:
+  correct: Les contournements peuvent révéler une lacune d’exigence, de conception, de contrôle ou d’adoption affectant la valeur et le risque.
+  wrong:
+    a: Faire taire les discussions masque des preuves.
+    b: Les coûts restent pertinents même si les résultats sont mauvais.
+    c: Les leçons doivent inclure les participants appropriés.

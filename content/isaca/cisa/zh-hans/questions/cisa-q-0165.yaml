@@ -1,0 +1,20 @@
+id: cisa-q-0165
+exam: cisa
+lang: zh-hans
+scenario: 开发工作负载可以承担一个能访问生产客户数据的角色。
+question: 最直接的控制问题是什么？
+options:
+  - id: a
+    text: 开发服务用户太少。
+  - id: b
+    text: 云账户每月计费。
+  - id: c
+    text: 角色名称具有描述性。
+  - id: d
+    text: 开发身份可以访问生产数据。
+explanation:
+  correct: 实际角色权限应阻止开发环境不必要地访问生产数据。
+  wrong:
+    c: 名称不能限制权限。
+    a: 用户数量不能证明特权是否适当。
+    b: 计费周期不是访问控制。

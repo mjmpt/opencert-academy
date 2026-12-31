@@ -1,0 +1,20 @@
+id: cisa-q-0062
+exam: cisa
+lang: fr
+scenario: Un fournisseur héberge un processus critique. Le contrat prévoit un avis d’incident, mais pas l’accès aux journaux ni la coopération de reprise.
+question: Que doit examiner la supervision du fournisseur ?
+options:
+  - id: a
+    text: La couverture contractuelle de la réponse et de la reprise
+  - id: b
+    text: Le nombre de clients du fournisseur
+  - id: c
+    text: La possibilité pour l’équipe interne de cesser toute revue
+  - id: d
+    text: Seulement les états financiers du fournisseur
+explanation:
+  correct: La supervision doit évaluer le soutien contractuel et opérationnel à la sécurité, aux preuves et à la continuité.
+  wrong:
+    c: L’externalisation ne supprime pas la supervision du client.
+    b: Le nombre de clients ne garantit pas l’assurance du service.
+    d: La santé financière ne traite pas les preuves d’incident et la reprise.

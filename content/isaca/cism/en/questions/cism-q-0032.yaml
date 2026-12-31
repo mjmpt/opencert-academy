@@ -1,0 +1,49 @@
+id: cism-q-0032
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A recovery project depends on network engineering, application staff, and supplier support. Those teams are already
+  committed to a regulatory deadline.
+question: What should the sponsor do before confirming the project schedule?
+options:
+- id: a
+  text: Assume the same staff can deliver both priorities at the planned pace
+- id: b
+  text: Remove the supplier dependency from the plan to make the schedule simpler
+- id: c
+  text: Surface capacity tradeoffs for leadership
+- id: d
+  text: Reduce the project’s controls without documenting the remaining risk
+answer:
+- c
+explanation:
+  correct: The sponsor needs a feasible resource plan and a management decision about competing priorities before committing
+    to the schedule.
+  wrong:
+    a: Assuming capacity can produce an unrealistic plan and delay both priorities.
+    b: Removing a real dependency from the plan does not make it disappear.
+    d: Reducing controls without an approved risk decision creates an ungoverned gap.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - strategic planning
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

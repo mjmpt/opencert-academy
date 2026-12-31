@@ -1,0 +1,21 @@
+id: cism-q-0020
+exam: cism
+lang: es
+scenario: 'Un banco tiene tres iniciativas con presupuesto limitado: proteger ruta crítica de identidad, renovar laboratorio
+  de bajo impacto y mejorar recuperación de atención al cliente.'
+question: ¿Qué base debe guiar la prioridad?
+options:
+- id: a
+  text: Qué iniciativa ofrece demostración tecnológica más visible
+- id: b
+  text: Qué proyecto tiene calendario de implementación más sencillo
+- id: c
+  text: Evaluar objetivos, apetito de riesgo, impacto y dependencias
+- id: d
+  text: Dividir el presupuesto en partes iguales
+explanation:
+  correct: La prioridad debe reflejar objetivos empresariales, exposición, impactos y dependencias.
+  wrong:
+    a: Visibilidad no equivale a importancia para el negocio.
+    b: La facilidad no demuestra valor ni urgencia.
+    d: Una división igual ignora diferencias de riesgo y resultado.

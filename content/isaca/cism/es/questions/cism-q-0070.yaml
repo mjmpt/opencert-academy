@@ -1,0 +1,23 @@
+id: cism-q-0070
+exam: cism
+lang: es
+scenario: Una revisión encuentra que el segmento de red se comparte entre herramientas administrativas
+  y cargas de investigación de estudiantes. El dueño dice que no hace falta segmentar porque todos son
+  empleados.
+question: ¿Cuál es la mejor respuesta?
+options:
+- id: a
+  text: Evaluar la confianza y el acceso de usuarios y cargas de trabajo
+- id: b
+  text: Aceptar el diseño porque todos los empleados son igual de confiables
+- id: c
+  text: Añadir otra zona de red sin trazar flujos de datos e identidades
+- id: d
+  text: Permitir acceso amplio y confiar en la capacitación anual
+explanation:
+  correct: La arquitectura debe evaluar distintos roles, cargas y rutas administrativas, en vez de suponer
+    que todos los empleados necesitan el mismo nivel de confianza.
+  wrong:
+    b: Ser empleado no demuestra que todos necesiten el mismo acceso o nivel de confianza.
+    c: Otra zona puede ayudar, pero el diseño debe seguir los flujos y límites reales.
+    d: La capacitación no sustituye la arquitectura de acceso ni los controles adecuados.

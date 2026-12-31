@@ -1,0 +1,22 @@
+id: cism-q-0170
+exam: cism
+lang: fr
+scenario: Le service juridique identifie une échéance de déclaration antérieure à la prochaine réunion de direction. L’équipe
+  d’incident dispose d’une évaluation préliminaire et délimitée de l’impact.
+question: Que faut-il faire ?
+options:
+- id: a
+  text: Attendre que tous les détails techniques soient définitifs
+- id: b
+  text: Utiliser le processus d’approbation déléguée pour respecter le délai de notification
+- id: c
+  text: Demander au fournisseur d’envoyer le rapport du client
+- id: d
+  text: Publier l’évaluation préliminaire sans revue
+explanation:
+  correct: L’organisation doit utiliser sa voie d’escalade et d’approbation autorisée pour respecter l’échéance connue avec
+    des faits étayés.
+  wrong:
+    a: Attendre des détails complets peut faire manquer une échéance applicable à un rapport préliminaire étayé.
+    c: Le fournisseur ne déclare pas au nom du client, sauf si l’accord lui attribue explicitement cette obligation.
+    d: Une évaluation non revue peut omettre des faits requis ou exprimer une certitude excessive.

@@ -1,0 +1,20 @@
+id: cisa-q-0024
+exam: cisa
+lang: fr
+scenario: Une entreprise compte 8 000 changements d’accès pendant la période auditée. L’auditeur veut tester les approbations requises.
+question: Quelle étape doit précéder le choix de l’échantillon ?
+options:
+  - id: a
+    text: Reprendre la taille de l’échantillon précédent sans la réévaluer.
+  - id: b
+    text: Demander à la direction de choisir des transactions représentatives.
+  - id: c
+    text: Choisir les 25 premiers enregistrements exportés.
+  - id: d
+    text: Définir la population et l’objectif d’échantillonnage.
+explanation:
+  correct: Un échantillon défendable dépend d’une population définie et des attributs liés à l’objectif d’audit.
+  wrong:
+    a: L’ancienne taille peut ne pas convenir aux risques ou à la population actuelle.
+    c: Un choix de convenance peut être biaisé.
+    b: Les éléments choisis par la direction peuvent ne pas représenter la population.

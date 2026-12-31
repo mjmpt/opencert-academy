@@ -1,0 +1,22 @@
+id: cism-q-0055
+exam: cism
+lang: fr
+scenario: Un propriétaire de risque a approuvé une exception temporaire pendant le remplacement d’un système. La migration
+  est retardée et le dernier test de la protection compensatoire a échoué.
+question: Que doit faire le responsable sécurité?
+options:
+- id: a
+  text: Prolonger automatiquement l’exception car l’approbation initiale existe toujours
+- id: b
+  text: Clore le dossier de risque car le projet de remplacement est actif
+- id: c
+  text: Maintenir l’exception inchangée jusqu’à la revue annuelle prévue
+- id: d
+  text: Réévaluer l’exposition et escalader la décision de traitement
+explanation:
+  correct: Le retard et l’échec de la protection invalident des hypothèses importantes de l’acceptation. Le propriétaire doit
+    prendre une décision à jour.
+  wrong:
+    a: Une approbation antérieure ne couvre pas des conditions modifiées ni l’échec d’une protection compensatoire.
+    b: Un projet actif ne supprime pas l’exposition actuelle.
+    c: Une défaillance importante justifie une revue avant le cycle annuel.

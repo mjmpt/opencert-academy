@@ -1,0 +1,20 @@
+id: cisa-q-0092
+exam: cisa
+lang: es
+scenario: Un plan de migración incluye una fecha de transición, pero no criterios para detenerse o volver atrás si falla la conciliación.
+question: ¿Qué debe recomendar el auditor?
+options:
+  - id: a
+    text: Dejar que el proveedor de migración decida si se continúa.
+  - id: b
+    text: Establecer umbrales de transición y criterios de reversión.
+  - id: c
+    text: Omitir la conciliación para reducir el riesgo al calendario.
+  - id: d
+    text: Mantener la fecha sin importar los resultados.
+explanation:
+  correct: La gobernanza de transición necesita criterios objetivos de preparación y autoridad para pausar o revertir el traslado.
+  wrong:
+    c: La conciliación es necesaria para detectar problemas de datos.
+    d: El calendario no debe imponerse sobre evidencia crítica de preparación.
+    a: La gerencia conserva la decisión y la responsabilidad del riesgo.

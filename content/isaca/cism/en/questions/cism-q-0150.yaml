@@ -1,0 +1,49 @@
+id: cism-q-0150
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data event meets the company’s internal high-severity threshold, but legal has not determined whether a regulator
+  notification duty applies.
+question: What should the incident lead do?
+options:
+- id: a
+  text: Separate severity from legal notification assessment
+- id: b
+  text: Assume high internal severity automatically requires every external notice
+- id: c
+  text: Assume no notice is required because the incident is not yet confirmed
+- id: d
+  text: Let the monitoring vendor decide the company’s legal obligation
+answer:
+- a
+explanation:
+  correct: Internal classification supports response, while legal and privacy owners evaluate external duties using incident
+    facts.
+  wrong:
+    b: Internal severity does not automatically determine every regulatory or contractual trigger.
+    c: Uncertainty should be reviewed promptly rather than used to dismiss a potential duty.
+    d: A vendor can provide evidence but does not interpret the organization’s legal obligations.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident classification/categorization
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

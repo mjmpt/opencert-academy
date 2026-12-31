@@ -1,0 +1,20 @@
+id: cisa-q-0136
+exam: cisa
+lang: es
+scenario: Los trabajos de respaldo informan éxito, pero ninguna prueba de restauración verificó que una aplicación pueda usar los datos recuperados.
+question: ¿Qué evidencia es más importante?
+options:
+  - id: a
+    text: La declaración del proveedor de que el almacenamiento es duradero.
+  - id: b
+    text: Un panel de respaldo más grande.
+  - id: c
+    text: Restaurar los datos y validar su integridad con responsables del negocio.
+  - id: d
+    text: La cantidad de archivos de respaldo creados.
+explanation:
+  correct: Una restauración y su validación demuestran la capacidad de recuperación de manera más directa que el estado del trabajo.
+  wrong:
+    a: La durabilidad del proveedor no es evidencia de recuperación de la aplicación.
+    b: Los paneles son útiles, pero no prueban una restauración utilizable.
+    d: La cantidad de archivos no establece la integridad.

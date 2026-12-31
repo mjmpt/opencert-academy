@@ -1,0 +1,21 @@
+id: cism-q-0112
+exam: cism
+lang: fr
+scenario: Les dirigeants suivent le même cours de sécurité que tout le personnel, mais le plan d’incident exige qu’ils approuvent
+  l’acceptation du risque et les communications externes.
+question: Quelle amélioration de formation correspond le mieux à leur rôle ?
+options:
+- id: a
+  text: Pratiquer des scénarios d’approbation et d’escalade propres à leur rôle
+- id: b
+  text: Exiger qu’ils reprennent le cours général chaque mois
+- id: c
+  text: Laisser l’équipe de sécurité prendre toutes les décisions exécutives pendant les incidents
+- id: d
+  text: Remplacer le plan d’incident par un certificat de formation
+explanation:
+  correct: La formation prépare chaque rôle aux décisions et responsabilités qu’il doit exercer.
+  wrong:
+    b: Répéter le contenu général ne pratique pas les responsabilités d’autorité et d’escalade.
+    c: La sécurité conseille, mais ne remplace pas l’autorité exécutive déléguée.
+    d: La preuve de formation ne remplace pas les rôles et procédures de réponse.

@@ -1,0 +1,20 @@
+id: cisa-q-0170
+exam: cisa
+lang: zh-hans
+scenario: 员工年度培训完成率很高，但员工不知道如何报告可疑的身份验证提示。
+question: 项目负责人应评估什么？
+options:
+  - id: a
+    text: 仪表板是否用颜色表示完成情况。
+  - id: b
+    text: 教授预期行动并提供报告渠道。
+  - id: c
+    text: 所有员工是否收到相同案例。
+  - id: d
+    text: 课程是否恰好一小时。
+explanation:
+  correct: 项目效果包括与角色相关的行为和易于使用的响应渠道。
+  wrong:
+    d: 时长不能证明学习效果。
+    c: 不同角色可能需要不同的相关案例。
+    a: 颜色不能衡量行为。

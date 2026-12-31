@@ -1,0 +1,21 @@
+id: cism-q-0071
+exam: cism
+lang: de
+scenario: Alarmwarteschlange eines Händlers wächst nach Eröffnung neuer Verteilstandorte. Leitung kann Analysten oder Monitoringdienst
+  finanzieren, doch kein Vorschlag erklärt Ursache des Rückstands.
+question: Was sollte Programmeigentümer vor Ressourcenwahl prüfen?
+options:
+- id: a
+  text: Ursachen, Abdeckung, Fähigkeiten und Kosten des Rückstands analysieren
+- id: b
+  text: Welcher Vorschlag die meisten Anbieterfunktionen zeigt
+- id: c
+  text: Ob Team nächstes Quartal mehr Alarme berichten kann
+- id: d
+  text: Ob alle Standorte denselben Ablauf ohne lokale Prüfung nutzen können
+explanation:
+  correct: Ressourcenwahl behandelt tatsächliche Fähigkeitslücke und umfasst Menschen, Prozess, Technik und laufenden Betrieb.
+  wrong:
+    b: Funktionsbreite zeigt weder Ursache noch Betriebsfähigkeit des Dienstes.
+    c: Mehr Alarme belegen keine bessere Risikoabdeckung.
+    d: Standortanforderungen können abweichen; lokale Abhängigkeiten prüfen.

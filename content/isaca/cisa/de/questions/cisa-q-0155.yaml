@@ -1,0 +1,21 @@
+id: cisa-q-0155
+exam: cisa
+lang: de
+scenario: Firewall erlaubt nach befristeter Fehlerbehebungsänderung jeden Verkehr zwischen zwei internen
+  Zonen.
+question: Was sollte Auditor untersuchen?
+options:
+- id: a
+  text: Zweck, Freigabe und Ablauf der Regel prüfen.
+- id: b
+  text: Ob Nutzer Intranet erreichen.
+- id: c
+  text: Ob Änderung tagsüber war.
+- id: d
+  text: Ob Firewall Supportvertrag hat.
+explanation:
+  correct: Breite Regel braucht Begründung, Frist, Prüfung und Entfernung.
+  wrong:
+    d: Supportvertrag steuert Regelinhalt nicht.
+    b: Grundverbindung belegt Minimalrechte nicht.
+    c: Änderungszeit bestimmt Risiko nicht.

@@ -1,0 +1,21 @@
+id: cism-q-0154
+exam: cism
+lang: de
+scenario: Teilnehmende wollen Kunden melden, bevor Wirkungsanalyse abgeschlossen ist. Plan verlangt geprüfte Fakten und Freigabe
+  Datenschutz.
+question: Was sollte Moderation zur Prozessevaluation beobachten?
+options:
+- id: a
+  text: Ob Moderation Plan erklären kann
+- id: b
+  text: Faktenprüfung, Freigabe und Fristen beobachten
+- id: c
+  text: Ob Gruppe früh fertig wird
+- id: d
+  text: Ob Team trotz fehlender Fakten meldet
+explanation:
+  correct: Übung testet zeitnahes Handeln sowie erforderliche Validierung und Freigabe.
+  wrong:
+    a: Wissen der Moderation misst Organisationsumsetzung nicht.
+    c: Schnelligkeit belegt keine nötige Prüfung und Freigabe.
+    d: Meldung trotz fehlender Fakten widerspricht Plan und riskiert falsche Aussage.

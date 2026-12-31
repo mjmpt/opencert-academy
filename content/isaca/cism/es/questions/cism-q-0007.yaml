@@ -1,0 +1,21 @@
+id: cism-q-0007
+exam: cism
+lang: es
+scenario: Un informe de aseguramiento del proveedor cubre alojamiento, pero excluye analítica que procesa registros regulados.
+  El contrato exige cobertura del servicio completo.
+question: ¿Qué conclusión tiene mejor respaldo?
+options:
+- id: a
+  text: Limitar conclusiones al alcance declarado del informe
+- id: b
+  text: El informe demuestra cumplimiento total porque lo emitió el proveedor
+- id: c
+  text: El cliente puede renunciar al requisito porque hay un marco aceptado
+- id: d
+  text: Todo el servicio incumple porque un componente está excluido
+explanation:
+  correct: La evidencia solo respalda las partes incluidas en su alcance.
+  wrong:
+    b: El informe excluye explícitamente analítica y no cubre todo el servicio.
+    c: Un marco no elimina una obligación contractual.
+    d: La exclusión requiere más evidencia, pero no prueba incumplimiento de cada control.

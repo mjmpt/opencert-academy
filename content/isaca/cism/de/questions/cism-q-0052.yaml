@@ -1,0 +1,21 @@
+id: cism-q-0052
+exam: cism
+lang: de
+scenario: Geschäftseinheit schlägt Cyberversicherung als einzige Reaktion auf ungelöste Datenzugriffsschwäche vor. Eigentümer
+  will Überwachung nach Abschluss der Police einstellen.
+question: Was sollte Risikomanager erklären?
+options:
+- id: a
+  text: Versicherung überträgt einen Teil finanzieller Verluste, keine Kontrollpflichten
+- id: b
+  text: Versicherung überträgt automatisch alle Rechts- und Betriebsfolgen
+- id: c
+  text: Bei Police ist Überwachung unnötig
+- id: d
+  text: Schwäche braucht nach Versicherung keinen Eigentümer mehr
+explanation:
+  correct: Risikotransfer kann definierte Verluste abdecken, doch Pflichten bleiben; verbleibende Exposition ist zu überwachen.
+  wrong:
+    b: Deckung und Ausschlüsse übertragen nicht alle Folgen.
+    c: Überwachung bleibt nötig, um Exposition und Kontrollpflichten zu verstehen.
+    d: Geschäftsrisiko und Kontrollschwäche brauchen weiter verantwortlichen Eigentümer.

@@ -1,0 +1,21 @@
+id: cism-q-0047
+exam: cism
+lang: de
+scenario: Bildgebungsdienst hat niedrigen Risikowert, da kein Ausfall gemeldet wurde. Einziger Rückspieltest scheiterte, Ärztinnen
+  brauchen Service für dringende Entscheidungen.
+question: Welche Eingabe sollte Bewertungsdiskussion verändern?
+options:
+- id: a
+  text: Fehlendes Vorfallprotokoll als einzigen Beleg
+- id: b
+  text: Rückspielbeleg und klinische Auswirkung validieren
+- id: c
+  text: Serverzahl in Bildgebungsumgebung
+- id: d
+  text: Allgemeine Verfügbarkeitsaussage des Anbieters
+explanation:
+  correct: Fehlgeschlagener Rückspieltest und klinische Auswirkung informieren direkt Kontrollwirksamkeit und Folgen.
+  wrong:
+    a: Kein dokumentierter Ausfall beweist keine Wiederherstellungsfähigkeit.
+    c: Serveranzahl belegt keine Servicewirkung oder Rückspielbarkeit.
+    d: Allgemeine Aussage belegt weder Krankenhausergebnis noch Abhängigkeit.

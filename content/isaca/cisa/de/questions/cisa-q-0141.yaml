@@ -1,0 +1,21 @@
+id: cisa-q-0141
+exam: cisa
+lang: de
+scenario: Kontinuitätsübung gelingt, aber erkannte Kontaktfehler und unklare Entscheidungsrechte bleiben
+  offen.
+question: Was soll Management tun?
+options:
+- id: a
+  text: Übung unverändert wiederholen.
+- id: b
+  text: Kontaktdaten aus Plan entfernen.
+- id: c
+  text: Befunde schließen, weil Übung endete.
+- id: d
+  text: Eigentümer zuweisen und Korrektur vor Vertrauen verifizieren.
+explanation:
+  correct: Feststellungen brauchen nachverfolgte Behebung und Beleg, bevor Fähigkeit als verbessert gilt.
+  wrong:
+    b: Kontakte sind für Koordination nötig.
+    a: Ohne Änderung wiederholen kann gleiche Lücken reproduzieren.
+    c: Abschluss behebt gefundene Probleme nicht.

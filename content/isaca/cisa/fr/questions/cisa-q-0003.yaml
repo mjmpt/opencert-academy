@@ -1,0 +1,20 @@
+id: cisa-q-0003
+exam: cisa
+lang: fr
+scenario: Une équipe découvre des données personnelles de paie pendant des tests d’approbation des accès. Un collègue extérieur à la mission en demande une copie pour une présentation.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Refuser la demande et ne partager que les informations autorisées pour la mission.
+  - id: b
+    text: Envoyer le fichier après avoir retiré les noms des employés.
+  - id: c
+    text: Partager le fichier complet puisque le collègue travaille dans la même organisation.
+  - id: d
+    text: Le téléverser vers un lien public avec une date d’expiration.
+explanation:
+  correct: Les informations d’audit doivent rester confidentielles et ne pas être communiquées à des personnes non autorisées. Le retrait des noms ne supprime pas nécessairement toutes les données identifiantes.
+  wrong:
+    c: Travailler dans la même organisation ne crée pas un besoin légitime d’en connaître.
+    d: Un lien public n’est pas un moyen autorisé de partager des informations confidentielles.
+    b: Un masquage partiel ne prouve pas que la divulgation est autorisée ou sûre.

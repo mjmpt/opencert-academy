@@ -1,0 +1,21 @@
+id: cism-q-0036
+exam: cism
+lang: es
+scenario: Un proveedor agrega un subprocesador a una función de soporte de IA. La evaluación original no incluyó retención
+  de prompts.
+question: ¿Qué debe hacer el dueño del servicio?
+options:
+- id: a
+  text: Aceptar porque el proveedor principal no cambió
+- id: b
+  text: Revisar flujo, acceso, retención y supuestos del proveedor
+- id: c
+  text: Aumentar capacidad de cómputo
+- id: d
+  text: Eliminar la evaluación anterior
+explanation:
+  correct: El cambio puede alterar acceso y manejo de datos, así que requiere reevaluación.
+  wrong:
+    a: El subprocesador y la retención cambiaron aunque el proveedor principal siga igual.
+    c: Más cómputo no trata riesgo de información.
+    d: La evaluación previa puede seguir aportando contexto; debe actualizarse.

@@ -1,0 +1,21 @@
+id: cism-q-0012
+exam: cism
+lang: es
+scenario: Un administrador de base aplica cambios de acceso y también cierra hallazgos del control. No existe revisión separada
+  de excepciones privilegiadas.
+question: ¿Qué cambio atiende más directamente la debilidad?
+options:
+- id: a
+  text: Pedir al administrador un correo mensual confirmando cambios
+- id: b
+  text: Mover todas las decisiones al comité de auditoría del consejo
+- id: c
+  text: Separar operación, aprobación de riesgo y revisión de evidencia
+- id: d
+  text: Permitir al proveedor aprobar excepciones cuando falte personal
+explanation:
+  correct: La separación aporta aprobación y revisión independientes de quien ejecuta el cambio.
+  wrong:
+    a: Un correo del mismo operador no es revisión independiente.
+    b: Escalar cada decisión al consejo es desproporcionado y no crea control operativo eficaz.
+    d: El proveedor no debe aprobar riesgo empresarial por falta de personal.

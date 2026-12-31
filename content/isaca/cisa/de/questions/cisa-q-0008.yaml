@@ -1,0 +1,25 @@
+id: cisa-q-0008
+exam: cisa
+lang: de
+scenario: Ein Prüfungsprogramm nennt ein Verfahren, das vor dem untersuchten Zeitraum
+  abgelöst wurde.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Die für den Prüfungszeitraum geltenden Kriterien verifizieren und die Grundlage
+    dokumentieren.
+- id: b
+  text: Das neueste Verfahren ungeachtet seiner Gültigkeitsdaten auf alle früheren
+    Transaktionen anwenden.
+- id: c
+  text: Den Kontrolltest auslassen, weil sich Verfahren geändert haben.
+- id: d
+  text: Das alte Verfahren testen, weil es bereits im Prüfungsprogramm steht.
+explanation:
+  correct: Eine belastbare Schlussfolgerung stützt sich auf Kriterien, die für Zeitraum
+    und Prozess galten. Der Auditor muss die wirksame Anforderung verifizieren.
+  wrong:
+    d: Ein Prüfungsprogramm macht ein veraltetes Kriterium nicht anwendbar.
+    c: Eine Verfahrensänderung erfordert eine Kriterienanalyse, nicht das automatische
+      Weglassen des Tests.
+    b: Ein neueres Verfahren galt möglicherweise nicht für frühere Transaktionen.

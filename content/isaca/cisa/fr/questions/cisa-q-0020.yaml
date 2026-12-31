@@ -1,0 +1,20 @@
+id: cisa-q-0020
+exam: cisa
+lang: fr
+scenario: Une entreprise ajoute un second approbateur à un processus de paiement important. Le même administrateur peut modifier les deux groupes et la règle de paiement.
+question: Quel problème de conception l’auditeur doit-il soulever ?
+options:
+  - id: a
+    text: Un administrateur peut modifier les deux protections
+  - id: b
+    text: Le rôle administrateur est sans importance si les paiements sont chiffrés
+  - id: c
+    text: Le processus comprend trop d’utilisateurs pour être audité
+  - id: d
+    text: Le second approbateur garantit l’autorisation de tous les changements
+explanation:
+  correct: La conception doit tenir compte de la possibilité qu’une personne contourne plusieurs protections en modifiant les groupes et les règles.
+  wrong:
+    c: La taille de la population n’est pas la faiblesse principale.
+    d: Une seconde approbation n’aide pas si un administrateur peut affaiblir le contrôle.
+    b: Le chiffrement ne traite pas les risques d’autorisation ou de changement administratif.

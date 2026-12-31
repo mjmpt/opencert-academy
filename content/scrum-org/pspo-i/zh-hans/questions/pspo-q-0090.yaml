@@ -1,0 +1,20 @@
+id: pspo-q-0090
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Review只有高管参加，没有听取客户投诉的一线支持人员。
+question: Product Owner应该如何使用这项利益相关者信息？
+options:
+- id: a
+  text: 把高管反馈当作完整的利益相关者意见。
+- id: b
+  text: 概括结论前收集一线证据。
+- id: c
+  text: 支持人员不是客户，所以排除他们。
+- id: d
+  text: 让Developers判断哪些反馈有效。
+explanation:
+  correct: 反馈范围受参与者影响。一线支持人员可能掌握客户结果方面的重要证据。
+  wrong:
+    a: 高管可能没有亲自经历一线客户问题。
+    c: 即使支持人员不是最终用户，也能提供有用背景。
+    d: Developers提供技术视角，Product Owner评估产品证据。

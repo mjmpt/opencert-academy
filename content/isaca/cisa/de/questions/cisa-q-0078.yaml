@@ -1,0 +1,22 @@
+id: cisa-q-0078
+exam: cisa
+lang: de
+scenario: Prognose setzt Nutzen schon ersten Monat nach Start an, obwohl Migration und Schulung nötig
+  sind.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Ob Team Istwerte ändern kann.
+- id: b
+  text: Ob Nutzen positiv formuliert ist.
+- id: c
+  text: Annahmen zur Einführung in Nutzenprognose validieren.
+- id: d
+  text: Ob Standardtabelle genutzt wird.
+explanation:
+  correct: Nutzen hängt von Einführung und Übergangsbedingungen ab, die explizit und glaubwürdig sein
+    müssen.
+  wrong:
+    d: Tabellenformat validiert Annahmen nicht.
+    a: Kernfrage ist Prognosegültigkeit, nicht nur Istwertzugriff.
+    b: Positive Sprache macht Nutzen nicht erreichbar.

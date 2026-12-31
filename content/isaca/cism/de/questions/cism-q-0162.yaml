@@ -1,0 +1,20 @@
+id: cism-q-0162
+exam: cism
+lang: de
+scenario: Zwei Systeme zeigen unterschiedliche Zeiten für Adminsitzung. Leitung prüft, ob Sitzung mit Datenexport überlappte.
+question: Welcher Beleg ist nützlich?
+options:
+- id: a
+  text: Erinnerung einer Führungskraft an Schicht
+- id: b
+  text: Screenshot des Alarms ohne Quelldatensatz
+- id: c
+  text: Quellprotokolle auf gemeinsamer Zeitbasis korrelieren
+- id: d
+  text: Richtlinie zu Adminaufgaben
+explanation:
+  correct: Korrelierte Quellen können Chronologie und Überschneidung mit Export belegen.
+  wrong:
+    a: Erinnerung ersetzt bei widersprüchlicher Zeit keine Quellakte.
+    b: Bild lässt Ereignisdetails und Exportbeleg aus.
+    d: Richtlinie beschreibt Erwartung, nicht konkrete zeitliche Überschneidung.

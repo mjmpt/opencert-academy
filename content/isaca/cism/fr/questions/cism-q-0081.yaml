@@ -1,0 +1,22 @@
+id: cism-q-0081
+exam: cism
+lang: fr
+scenario: Une règle d’entreprise exige la protection des données clients, mais les régions utilisent des procédures de gestion
+  des clés différentes et ne savent pas quelle règle est obligatoire.
+question: Que doit faire le propriétaire du document?
+options:
+- id: a
+  text: Clarifier la hiérarchie des documents, les responsables et les exceptions
+- id: b
+  text: Copier sans revue la procédure d’une région dans la règle
+- id: c
+  text: Laisser chaque équipe choisir une interprétation locale sans la consigner
+- id: d
+  text: Supprimer la règle pour éviter le conflit des procédures
+explanation:
+  correct: Une hiérarchie claire relie l’orientation aux critères obligatoires et aux procédures locales, avec un responsable
+    des exceptions.
+  wrong:
+    b: Une procédure locale peut ne pas exprimer l’orientation générale ni couvrir toutes les régions.
+    c: Une interprétation non consignée maintient l’incohérence et affaiblit la responsabilité.
+    d: Supprimer la règle ne règle ni les obligations ni la protection de l’information.

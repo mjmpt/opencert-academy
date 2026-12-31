@@ -1,0 +1,21 @@
+id: cism-q-0079
+exam: cism
+lang: fr
+scenario: Deux normes semblent exiger des revues d’accès semblables. L’une concerne un portail client, l’autre inclut les
+  comptes privilégiés du fournisseur.
+question: Comment comparer ces exigences?
+options:
+- id: a
+  text: Comparer le périmètre, les résultats, le responsable, les preuves et les tests
+- id: b
+  text: Supposer que la première norme suffit car son titre est plus large
+- id: c
+  text: Utiliser un même dossier sans vérifier les populations
+- id: d
+  text: Choisir l’exigence qui demande moins d’étapes de revue
+explanation:
+  correct: Des termes semblables ne prouvent pas une couverture équivalente. Comparez les périmètres et les preuves requises.
+  wrong:
+    b: Un titre large ne prouve pas l’inclusion de la population fournisseur.
+    c: Un dossier peut servir aux deux uniquement si son périmètre et ses preuves couvrent les deux populations.
+    d: La commodité ne détermine pas le respect d’une obligation.

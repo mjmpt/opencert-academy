@@ -1,0 +1,21 @@
+id: cism-q-0067
+exam: cism
+lang: fr
+scenario: La conception d’une application chiffre sa base de données, mais les analystes exportent les données vers des outils
+  locaux et les sauvegardes restaurent d’anciens droits d’accès.
+question: Que doit tracer la revue d’architecture?
+options:
+- id: a
+  text: Vérifier uniquement si le chiffrement de base est activé
+- id: b
+  text: Tracer les données lors des exports, analyses, sauvegardes et restaurations
+- id: c
+  text: Le nombre d’outils de sécurité installés
+- id: d
+  text: L’affirmation générale du fournisseur sur la protection des données
+explanation:
+  correct: L’architecture protège l’information durant tout son cycle de vie, y compris les copies et les droits restaurés.
+  wrong:
+    a: Le chiffrement de base ne couvre ni les exports locaux ni les droits anciens après restauration.
+    c: Le nombre d’outils ne montre pas si les contrôles couvrent le parcours de données.
+    d: Une déclaration générale ne décrit pas la conception réelle d’export et de reprise.

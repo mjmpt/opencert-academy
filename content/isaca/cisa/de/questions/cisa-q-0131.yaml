@@ -1,0 +1,21 @@
+id: cisa-q-0131
+exam: cisa
+lang: de
+scenario: Lager kann Aufträge zwei Stunden manuell bearbeiten, doch Personalbedarf und späterer Abgleich
+  sind ungeprüft.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Kapazität, Kontrollen und Abgleich des Umgehungsverfahrens testen.
+- id: b
+  text: Ob Papierformulare günstig sind.
+- id: c
+  text: Ob Lager Drucker hat.
+- id: d
+  text: Ob Ausfall früher vorkam.
+explanation:
+  correct: Umgehung ist auf praktische Kapazität, Risiko und Normalisierung zu prüfen.
+  wrong:
+    c: Gerät allein genügt nicht.
+    d: Vorfall ist zur Strategieprüfung nicht nötig.
+    b: Kosten belegen Bedienbarkeit oder Kontrolle nicht.

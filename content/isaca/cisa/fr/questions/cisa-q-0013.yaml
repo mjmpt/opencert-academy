@@ -1,0 +1,20 @@
+id: cisa-q-0013
+exam: cisa
+lang: fr
+scenario: Après une acquisition, les dirigeants demandent à l’équipe d’audit de recommander un modèle d’accès et d’aider à configurer les rôles.
+question: Que doit clarifier le responsable de l’audit avant d’accepter le travail ?
+options:
+  - id: a
+    text: Définir la portée du conseil et protéger les futures missions d’assurance
+  - id: b
+    text: Que les exigences de preuve peuvent être ignorées puisque le travail est consultatif
+  - id: c
+    text: Que l’équipe d’audit sera responsable des approbations d’accès
+  - id: d
+    text: Qu’un audit ultérieur pourra considérer la conception comme efficace
+explanation:
+  correct: L’équipe doit définir ses responsabilités de conseil et traiter toute menace d’autoévaluation si elle audite ensuite la conception.
+  wrong:
+    d: Une proposition de conception ne prouve pas le fonctionnement du contrôle.
+    c: La direction doit garder la responsabilité des décisions d’accès.
+    b: Un travail consultatif nécessite aussi une portée claire et des dossiers adaptés.

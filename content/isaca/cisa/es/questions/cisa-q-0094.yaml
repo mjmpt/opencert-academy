@@ -1,0 +1,20 @@
+id: cisa-q-0094
+exam: cisa
+lang: es
+scenario: Un nuevo servicio de facturación está activo desde hace seis meses. El proyecto cerró tras el lanzamiento y nadie revisó incidentes, beneficios ni rendimiento de controles.
+question: ¿Qué debe evaluar la revisión posterior a la implementación?
+options:
+  - id: a
+    text: Si los usuarios recuerdan la fecha de lanzamiento.
+  - id: b
+    text: Si el proveedor entregó la factura final.
+  - id: c
+    text: Revisar resultados, controles, defectos y beneficios obtenidos.
+  - id: d
+    text: Solo si el proyecto cumplió el calendario original.
+explanation:
+  correct: Una revisión posterior debe evaluar si el sistema entregado cumple en operación los objetivos empresariales y de control.
+  wrong:
+    b: Completar la facturación no demuestra el rendimiento del sistema.
+    d: El calendario por sí solo no mide los resultados.
+    a: Recordar fechas no aporta aseguramiento.

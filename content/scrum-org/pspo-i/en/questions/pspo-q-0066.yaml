@@ -1,0 +1,49 @@
+id: pspo-q-0066
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release is planned before a holiday freeze. Acceptance checks are incomplete for the highest-volume customer path.
+question: Which release or forecast decision is best supported?
+options:
+- id: a
+  text: Release before the freeze because the date is fixed.
+- id: b
+  text: Inspect quality and scope before the fixed date.
+- id: c
+  text: Mark the path Done and test after the holiday.
+- id: d
+  text: Wait for the next Sprint Review to decide.
+answer:
+- b
+explanation:
+  correct: The release date is a constraint, but quality and usability remain important. The team should inspect feasible
+    scope and risk.
+  wrong:
+    a: A fixed date does not make an incomplete path safe.
+    c: Untested work should not be reported as meeting the Definition of Done.
+    d: The Review is not required as a release gate.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

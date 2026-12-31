@@ -1,0 +1,21 @@
+id: cism-q-0085
+exam: cism
+lang: fr
+scenario: La règle de chiffrement a été approuvée et reconnue par le personnel. Un échantillon montre qu’un processus régional
+  stocke encore les clés dans un dossier partagé.
+question: Que doit conclure le responsable du programme?
+options:
+- id: a
+  text: La règle est efficace puisque chaque employé en a accusé réception
+- id: b
+  text: Examiner le fonctionnement et attribuer un responsable de correction
+- id: c
+  text: Le dossier partagé convient car il se trouve sur le réseau interne
+- id: d
+  text: Annuler la revue puisque la règle est déjà approuvée
+explanation:
+  correct: La publication et l’accusé de réception ne prouvent pas la mise en œuvre. Le processus exige une revue et un responsable.
+  wrong:
+    a: L’accusé de réception ne décrit ni le comportement opérationnel ni la protection des clés.
+    c: L’emplacement réseau ne démontre pas des accès ou une gestion des clés convenables.
+    d: L’approbation ne supprime pas le besoin de tester la mise en œuvre.

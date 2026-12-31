@@ -1,0 +1,49 @@
+id: cism-q-0018
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security program has a quarterly metric showing that 98 percent of planned tasks were completed. The board wants
+  to know whether the enterprise’s important risks are being reduced.
+question: Which reporting change best supports the board’s strategic review?
+options:
+- id: a
+  text: Add the number of staff assigned to each security task
+- id: b
+  text: Show tool deployment dates next to the completion percentage
+- id: c
+  text: Increase the percentage target so teams work faster
+- id: d
+  text: Tie initiatives to risk and decision evidence
+answer:
+- d
+explanation:
+  correct: Strategic reporting should show whether the program supports enterprise outcomes and changes exposure, not only
+    whether tasks were completed.
+  wrong:
+    a: Staff counts describe resourcing but do not show whether material risk changed.
+    b: Deployment dates show project activity without demonstrating effectiveness.
+    c: Raising a task target can increase activity while leaving the board’s question unanswered.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security strategy development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

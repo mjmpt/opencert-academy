@@ -1,0 +1,48 @@
+id: pspo-q-0061
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A community bank wants “modern online banking.” Customers complain that fraud holds are hard to understand.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: State customer outcome and trust limits.
+- id: b
+  text: Select a modern portal template.
+- id: c
+  text: Promise a redesigned portal in the next release.
+- id: d
+  text: Publish all requested banking features.
+answer:
+- a
+explanation:
+  correct: The direction should explain intended benefit and important context. A portal template is only one possible response.
+  wrong:
+    b: A template does not address the unclear fraud hold experience.
+    c: A release promise does not define the product purpose or show evidence.
+    d: Listing features does not establish a coherent customer outcome.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

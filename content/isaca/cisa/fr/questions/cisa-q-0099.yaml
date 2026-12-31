@@ -1,0 +1,20 @@
+id: cisa-q-0099
+exam: cisa
+lang: fr
+scenario: Le catalogue indique une base disponible, mais un certificat expiré bloque la passerelle applicative et empêche les connexions.
+question: Qu’est-ce que cela démontre ?
+options:
+  - id: a
+    text: La disponibilité de la base est la seule mesure nécessaire
+  - id: b
+    text: La passerelle doit être exclue de la responsabilité du service
+  - id: c
+    text: Des composants sains peuvent masquer une panne de service
+  - id: d
+    text: Les certificats n’affectent pas les services opérationnels
+explanation:
+  correct: La disponibilité métier dépend de tous les composants et connexions importants.
+  wrong:
+    d: Les certificats peuvent affecter l’authentification et les connexions sécurisées.
+    b: La passerelle appartient au parcours du service et doit avoir un responsable.
+    a: La base peut fonctionner alors que le service utilisateur échoue.

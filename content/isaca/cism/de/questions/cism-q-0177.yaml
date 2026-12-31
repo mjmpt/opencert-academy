@@ -1,0 +1,20 @@
+id: cism-q-0177
+exam: cism
+lang: de
+scenario: Service erfüllte Verfügbarkeitsziel. Rufbereitschaftsbaum versagte, Lieferant reagierte erst nach zwei Stunden.
+question: Was sollte Nachprüfung untersuchen?
+options:
+- id: a
+  text: Nur ob Verfügbarkeitsziel erreicht wurde
+- id: b
+  text: Eskalation, Lieferant, Zeitlinie und Geschäftswirkung prüfen
+- id: c
+  text: Nur Person behandeln, die Anruf verpasste
+- id: d
+  text: Nur Malwarefamilie untersuchen
+explanation:
+  correct: Prüfung erklärt Kontroll- und Abhängigkeitsfehler der Reaktion, nicht nur Verfügbarkeit.
+  wrong:
+    a: Verfügbarkeit lässt Eskalationsversagen und Lieferantenverzug aus.
+    c: Schuldprüfung übersieht Prozess- und Abhängigkeitsursachen.
+    d: Malwareidentifikation erklärt Kommunikations- und Koordinationsfehler nicht.

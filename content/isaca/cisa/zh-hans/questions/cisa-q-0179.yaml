@@ -1,0 +1,20 @@
+id: cisa-q-0179
+exam: cisa
+lang: zh-hans
+scenario: 响应人员限制了被入侵账户，但没有确认活动会话或访问令牌是否仍能使用。
+question: 哪项响应步骤尚未完成？
+options:
+  - id: a
+    text: 只安排新的员工意识培训。
+  - id: b
+    text: 验证遏制情况并保全证据。
+  - id: c
+    text: 更快关闭事件工单。
+  - id: d
+    text: 在事实确认前发布公告。
+explanation:
+  correct: 遏制应处理相关会话和凭据，并验证攻击路径已被阻断。
+  wrong:
+    d: 沟通应依照获批标准并基于核实后的事实。
+    c: 关闭速度不能证明已遏制风险。
+    a: 培训可用于后续改进，但不能遏制当前事件。

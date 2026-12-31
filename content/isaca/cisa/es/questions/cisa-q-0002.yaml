@@ -1,0 +1,20 @@
+id: cisa-q-0002
+exam: cisa
+lang: es
+scenario: Se asigna a una auditora revisar un flujo de aprobación de acceso que ella diseñó el año pasado.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Continuar sin informar el antecedente porque ahora operaciones es responsable del flujo.
+  - id: b
+    text: Pedir al propietario del proceso que apruebe la conclusión de auditoría.
+  - id: c
+    text: Informar que diseñó el flujo y disponer una revisión independiente.
+  - id: d
+    text: Limitar las pruebas a las transacciones que superaron el flujo.
+explanation:
+  correct: Haber diseñado el flujo antes genera un riesgo de autorrevisión. El equipo debe informar el antecedente y aplicar una salvaguarda adecuada.
+  wrong:
+    d: Las pruebas selectivas sesgarían el resultado en vez de proteger la objetividad.
+    a: Que el proceso ahora pertenezca a operaciones no elimina la responsabilidad previa de la auditora.
+    b: La gerencia puede aportar hechos, pero no debe aprobar la conclusión del auditor.

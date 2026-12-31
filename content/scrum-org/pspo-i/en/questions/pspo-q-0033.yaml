@@ -1,0 +1,49 @@
+id: pspo-q-0033
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team runs a prototype test, but every possible result would lead to the same roadmap choice.
+question: What is the main problem?
+options:
+- id: a
+  text: The experiment has no decision it could change.
+- id: b
+  text: The experiment should include more users before it starts.
+- id: c
+  text: The Product Owner should replace the prototype with a full release.
+- id: d
+  text: A roadmap cannot be adapted after testing.
+answer:
+- a
+explanation:
+  correct: An experiment is useful when its evidence can inform a decision. If every result leads to the same action, the
+    learning step may not justify its cost.
+  wrong:
+    b: Sample size may matter, but the stated flaw is that the outcome cannot change a choice.
+    c: A larger release increases cost without fixing the decision link.
+    d: Product plans can change as new information appears.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

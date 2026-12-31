@@ -1,0 +1,20 @@
+id: cisa-q-0086
+exam: cisa
+lang: zh-hans
+scenario: 用户验收测试没有记录预期结果。参与者只表示新工作流看起来合理。
+question: 主要的鉴证限制是什么？
+options:
+  - id: a
+    text: 观察结果后再由审计人员编写预期结果。
+  - id: b
+    text: 因为有用户参与，测试无效。
+  - id: c
+    text: 因工作流看起来合理而发布。
+  - id: d
+    text: 测试无法证明需求是否得到满足。
+explanation:
+  correct: 应预先定义预期结果，以评估需求是否得到满足。
+  wrong:
+    b: 结构化的用户参与很有价值。
+    a: 事后定义标准会使结论产生偏差。
+    c: 非正式印象不能证明满足需求。

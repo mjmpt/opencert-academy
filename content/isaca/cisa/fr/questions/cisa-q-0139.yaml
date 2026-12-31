@@ -1,0 +1,20 @@
+id: cisa-q-0139
+exam: cisa
+lang: fr
+scenario: Le plan de continuité prévoit le télétravail, mais le personnel ne peut accéder aux systèmes si l’identité primaire tombe.
+question: Que doit traiter le plan ?
+options:
+  - id: a
+    text: Le nombre de télétravailleurs
+  - id: b
+    text: Prévoir une authentification alternative pour la continuité
+  - id: c
+    text: La présence d’une page de couverture
+  - id: d
+    text: Le nouveau nom des portables
+explanation:
+  correct: Les stratégies doivent tenir compte des dépendances pouvant échouer dans le même événement.
+  wrong:
+    c: L’apparence du document n’active pas le service.
+    a: L’effectif seul ne prouve pas la capacité.
+    d: Les noms d’appareil ne traitent pas l’accès.

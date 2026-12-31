@@ -1,0 +1,21 @@
+id: cisa-q-0041
+exam: cisa
+lang: de
+scenario: Eine Technologierichtlinie nennt Branchenstandard, aber Organisation dokumentierte weder geltende
+  Ausgabe noch Genehmigung von Ausnahmen.
+question: Was ist der passende Prüfungsfokus?
+options:
+- id: a
+  text: Standard ignorieren, weil kein Gesetz.
+- id: b
+  text: Geltende Version, Umfang und Ausnahmen ermitteln.
+- id: c
+  text: Jede Abweichung ohne Prüfung der Übernahme als Verstoß behandeln.
+- id: d
+  text: Annehmen, dass automatisch neueste Ausgabe gilt.
+explanation:
+  correct: Vor Nutzung als Kriterium ist zu prüfen, wie Organisation Standard übernommen und steuert.
+  wrong:
+    d: Geltende Ausgabe hängt von Übernahme und Anforderungen ab.
+    c: Abweichung ist gegen Pflichten und Organisationsentscheidung zu beurteilen.
+    a: Standards können Richtlinien und Verträge prägen, auch wenn sie keine Gesetze sind.

@@ -1,0 +1,22 @@
+id: cism-q-0025
+exam: cism
+lang: de
+scenario: Ein Wiederherstellungsstandort teilt den Identitätsdienst der Produktion. Bei Identitätsausfall kann das Wiederherstellungsteam
+  sich nicht anmelden, um kritische Anwendung zurückzubringen.
+question: Was sollte zuerst aktualisiert werden?
+options:
+- id: a
+  text: Wiederherstellungsabhängigkeiten und alternativen Zugriff abbilden
+- id: b
+  text: Standardprojektbericht um den errichteten Standort ergänzen
+- id: c
+  text: Produktbroschüre des Anbieters in Architekturbibliothek ablegen
+- id: d
+  text: Nur Priorität des Supporttickets für Identitätsdienst erhöhen
+explanation:
+  correct: Das Design hat kritische gemeinsame Abhängigkeit. Architektur- und Wiederherstellungseigentümer müssen Alternativweg
+    definieren und testen.
+  wrong:
+    b: Ein fertiger Standort beweist nicht, dass er bei Identitätsausfall Service wiederherstellen kann.
+    c: Broschüre dokumentiert nicht Organisationsabhängigkeit oder Wiederherstellungsentwurf.
+    d: Supportpriorität kann helfen, entfernt aber keine Architekturabhängigkeit.

@@ -1,0 +1,22 @@
+id: cism-q-0108
+exam: cism
+lang: fr
+scenario: Un évaluateur ne peut inspecter une configuration de production, car son compte de test n’a pas les permissions
+  requises. Le propriétaire du contrôle propose une capture d’écran d’un environnement isolé.
+question: Comment consigner le résultat du test ?
+options:
+- id: a
+  text: Le déclarer non concluant et demander des preuves au périmètre approprié
+- id: b
+  text: Le déclarer réussi parce que la capture de l’environnement isolé semble correcte
+- id: c
+  text: Le déclarer comme défaillance confirmée de production, car l’accès a été refusé
+- id: d
+  text: Le clore parce que le propriétaire a coopéré
+explanation:
+  correct: Le contrôle de production n’a pas été testé. Consignez la limite et la prochaine preuve requise sans exagérer la
+    conclusion.
+  wrong:
+    b: Les preuves d’un environnement isolé peuvent ne pas représenter la configuration de production.
+    c: Une limite d’accès au test ne prouve pas que le contrôle de production a échoué.
+    d: La coopération ne démontre pas l’efficacité du contrôle et ne résout pas la lacune de preuves.

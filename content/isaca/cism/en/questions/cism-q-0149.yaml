@@ -1,0 +1,48 @@
+id: cism-q-0149
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A case is downgraded after investigation shows the alert came from a valid service account. Later, the owner finds
+  the account was being used from an unauthorized device.
+question: What should the incident lead do?
+options:
+- id: a
+  text: Reassess and document classification after new evidence
+- id: b
+  text: Keep the lower category because it was already reported
+- id: c
+  text: Delete the original classification from the record
+- id: d
+  text: Ask the service account to confirm whether the activity was authorized
+answer:
+- a
+explanation:
+  correct: Classification should change as evidence develops, with a record of the basis and resulting escalation.
+  wrong:
+    b: An earlier report does not override new evidence about unauthorized use.
+    c: The original decision is part of the incident history and should be retained.
+    d: A service account cannot provide an accountable confirmation of its own activity.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident classification/categorization
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

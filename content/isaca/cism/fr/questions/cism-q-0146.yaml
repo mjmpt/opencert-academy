@@ -1,0 +1,23 @@
+id: cism-q-0146
+exam: cism
+lang: fr
+scenario: Deux équipes classent la même connexion suspecte comme une activité de faible priorité et comme un incident majeur.
+  Elles utilisent des définitions de gravité différentes.
+question: Que doit établir le responsable de la gouvernance des incidents ?
+options:
+- id: a
+  text: Classer selon l’impact, l’étendue et l’urgence
+- id: b
+  text: Une règle selon laquelle chaque alerte constitue un incident majeur
+- id: c
+  text: Des étiquettes locales distinctes sans correspondance à l’échelle de l’entreprise
+- id: d
+  text: Une gravité déterminée uniquement par le score du fournisseur de l’alerte
+explanation:
+  correct: Des critères communs favorisent un acheminement et une escalade cohérents, tout en permettant une classification
+    adaptée au contexte du service.
+  wrong:
+    b: Traiter chaque alerte comme majeure peut surcharger la réponse et masquer les priorités.
+    c: Des étiquettes locales sans correspondance empêchent des rapports cohérents à l’échelle de l’entreprise.
+    d: Un score fournisseur ne tient pas compte à lui seul de l’impact métier, de l’étendue ou du degré de confiance dans
+      les preuves.

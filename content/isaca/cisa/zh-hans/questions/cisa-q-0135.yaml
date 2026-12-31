@@ -1,0 +1,20 @@
+id: cisa-q-0135
+exam: cisa
+lang: zh-hans
+scenario: 备用站点容量充足，却与主环境共用同一云身份租户。
+question: 管理层应评估哪种情景？
+options:
+  - id: a
+    text: 备用站点是否有办公桌。
+  - id: b
+    text: 主环境是否用了更多存储。
+  - id: c
+    text: 两个站点的标签是否匹配。
+  - id: d
+    text: 测试共享身份故障对恢复环境的影响。
+explanation:
+  correct: 共享身份依赖可能造成多个环境同时故障或遭到入侵。
+  wrong:
+    a: 工作空间可能重要，但不是所述依赖风险。
+    c: 标签不能证明运营相互独立。
+    b: 存储使用量与身份风险无关。

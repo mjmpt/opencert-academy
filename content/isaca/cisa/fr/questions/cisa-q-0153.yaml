@@ -1,0 +1,20 @@
+id: cisa-q-0153
+exam: cisa
+lang: fr
+scenario: Un responsable certifie les accès de 200 personnes, mais l’écran ne montre que les noms sans rôle ni permission.
+question: Quelle est la faiblesse de la revue ?
+options:
+  - id: a
+    text: Déléguer la revue à chaque employé
+  - id: b
+    text: Supprimer automatiquement les utilisateurs
+  - id: c
+    text: La population est trop grande par définition
+  - id: d
+    text: Les réviseurs manquent du contexte pour évaluer l’accès
+explanation:
+  correct: La certification nécessite un contexte permettant d’évaluer l’adéquation avec les fonctions actuelles.
+  wrong:
+    c: La taille seule ne détermine pas la qualité de revue.
+    b: Une suppression sans analyse peut gêner un travail valide.
+    a: Les utilisateurs peuvent contribuer, sans remplacer l’approbation responsable.

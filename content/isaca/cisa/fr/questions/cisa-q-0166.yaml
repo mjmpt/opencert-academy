@@ -1,0 +1,20 @@
+id: cisa-q-0166
+exam: cisa
+lang: fr
+scenario: Une panne régionale touche le cloud primaire, tandis que la région de secours utilise le même tenant d’identité et plan de gestion.
+question: Quel problème de résilience faut-il évaluer ?
+options:
+  - id: a
+    text: La différence de nom des deux régions
+  - id: b
+    text: La capacité de stockage supplémentaire
+  - id: c
+    text: L’existence d’un contrat cloud
+  - id: d
+    text: Des dépendances partagées peuvent empêcher une reprise indépendante
+explanation:
+  correct: La résilience dépend de domaines de panne indépendants, notamment pour l’identité et la gestion.
+  wrong:
+    c: Le contrat ne prouve pas la capacité de reprise.
+    b: Le stockage ne traite pas le plan de gestion partagé.
+    a: Des noms différents ne prouvent pas l’indépendance.

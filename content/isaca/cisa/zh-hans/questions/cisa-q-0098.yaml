@@ -1,0 +1,20 @@
+id: cisa-q-0098
+exam: cisa
+lang: zh-hans
+scenario: 网络监控工具已更换，但服务台仍把警报发送给原来的团队。
+question: 哪项运营控制受到最直接影响？
+options:
+  - id: a
+    text: 软件采购预算。
+  - id: b
+    text: 员工培训完成情况。
+  - id: c
+    text: 监控服务的责任归属和升级路径。
+  - id: d
+    text: 系统开发方法。
+explanation:
+  correct: 运营组件变更后应更新负责人和升级路径，确保警报送达响应人员。
+  wrong:
+    d: 开发方法不是当前的运营问题。
+    a: 预算可能相关，但不能纠正警报路由。
+    b: 培训不能修复负责人映射。

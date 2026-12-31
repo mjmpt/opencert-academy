@@ -1,0 +1,20 @@
+id: cisa-q-0132
+exam: cisa
+lang: zh-hans
+scenario: 某服务的恢复目标是四小时，但其唯一身份依赖获批的目标为十二小时。
+question: 管理层应解决什么？
+options:
+  - id: a
+    text: 解决依赖项之间互相冲突的恢复目标。
+  - id: b
+    text: 从业务影响分析中删除身份服务。
+  - id: c
+    text: 让审计人员决定修改哪个目标。
+  - id: d
+    text: 假定服务目标能够实现。
+explanation:
+  correct: 恢复目标应在各依赖之间保持一致，并由责任人批准。
+  wrong:
+    d: 目标冲突会削弱可行性。
+    c: 管理层负责目标决策；审计负责评估冲突。
+    b: 依赖分析不应遗漏身份服务。

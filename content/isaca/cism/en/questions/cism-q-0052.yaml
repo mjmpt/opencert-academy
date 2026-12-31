@@ -1,0 +1,49 @@
+id: cism-q-0052
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A business unit proposes cyber insurance as its only response to an unresolved data access weakness. The system
+  owner plans to stop monitoring after the policy is purchased.
+question: What should the risk manager explain?
+options:
+- id: a
+  text: Insurance transfers some financial loss, not control duties
+- id: b
+  text: Insurance automatically transfers every legal and operational consequence
+- id: c
+  text: Monitoring is unnecessary once a policy is in force
+- id: d
+  text: The weakness no longer needs an owner after insurance purchase
+answer:
+- a
+explanation:
+  correct: Risk transfer may cover defined losses, but the organization retains obligations and should monitor the remaining
+    exposure.
+  wrong:
+    b: Coverage terms and exclusions mean insurance does not transfer every consequence.
+    c: Monitoring is still needed to understand exposure and meet control responsibilities.
+    d: The business risk and control weakness still require accountable ownership.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk treatment/risk response options
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

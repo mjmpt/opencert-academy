@@ -1,0 +1,49 @@
+id: cisa-q-0072
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-2B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A defect is marked fixed after a code change, but no one retests it or evaluates related functionality.
+question: What should quality management require?
+options:
+- id: a
+  text: A user satisfaction score instead of technical validation
+- id: b
+  text: Retest fixes and assess regression risk before closure
+- id: c
+  text: A second ticket with the same description
+- id: d
+  text: Immediate closure to keep defect counts low
+answer:
+- b
+explanation:
+  correct: Closure should be supported by evidence that the defect is resolved and related behavior remains sound.
+  wrong:
+    a: Satisfaction is useful context but does not validate the technical change.
+    d: Closing without validation weakens defect data.
+    c: Duplicate tickets do not demonstrate a fix.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Quality Assurance and Quality Management of IT
+  - improve the quality and control of information systems
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+  - analyzing assessment results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pspo-q-0003
+exam: pspo-i
+lang: ja
+scenario: 図書館連合のProduct Goalは「9月までに中央ID基盤を全館に導入する」です。利用者は通信障害時も予約したいと言います。
+question: このGoalの主な弱点は何ですか。
+options:
+- id: a
+  text: Product Backlog itemが含まれていない。
+- id: b
+  text: 各館のSprint Goalに置き換えるべき。
+- id: c
+  text: 実装と日付を指定し、望む製品状態を示していない。
+- id: d
+  text: ステークホルダーに詳細を聞きすぎる。
+explanation:
+  correct: Product Goalは製品の将来状態を表します。技術と日付だけでは、利用者の成果や通信制約が明確ではありません。
+  wrong:
+    a: Goalの後にBacklog itemが具体化されるため、一覧がないことは本質的な問題ではありません。
+    b: Product Goalは長期的な目標であり、Sprint Goalとは異なります。
+    d: 関係者の意見は有用ですが、課題は解決策に偏っていることです。

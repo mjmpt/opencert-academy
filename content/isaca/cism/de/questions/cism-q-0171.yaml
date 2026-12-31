@@ -1,0 +1,20 @@
+id: cism-q-0171
+exam: cism
+lang: de
+scenario: Versicherer bittet um Vorfallupdate, Aufsicht verlangt formelle Meldung. Inhalte und Freigaben unterscheiden sich.
+question: Wie sollte Team sie koordinieren?
+options:
+- id: a
+  text: Versicherernachricht als Abkürzung an Aufsicht senden
+- id: b
+  text: Jede Einsatzkraft eigenen Bericht schreiben lassen
+- id: c
+  text: Meldepflichten und Freigaben je Zielgruppe getrennt verfolgen
+- id: d
+  text: Beide bis Wiederherstellung aufschieben
+explanation:
+  correct: Kommunikationsprotokoll erhält unterschiedliche Anforderungen und verhindert, dass eine Nachricht andere ersetzt.
+  wrong:
+    a: Versicherernachricht erfüllt womöglich weder Format noch Rechtspflicht der Aufsicht.
+    b: Unabhängige Berichte können widersprechen und verifizierte Fakten uneinheitlich machen.
+    d: Frist kann vor Wiederherstellung enden.

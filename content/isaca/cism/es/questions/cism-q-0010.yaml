@@ -1,0 +1,21 @@
+id: cism-q-0010
+exam: cism
+lang: es
+scenario: Una política de retención contradice una cláusula de borrado de un cliente para un conjunto de datos. El dueño pide
+  a seguridad escoger la regla para seguir con el lanzamiento.
+question: ¿Cuál es la respuesta administrativa adecuada?
+options:
+- id: a
+  text: Aplicar la regla más fácil de automatizar
+- id: b
+  text: Resolver alcance y autoridad legal antes de aprobar
+- id: c
+  text: Conservar los datos indefinidamente durante la discusión
+- id: d
+  text: Seguir la cláusula sin revisar otras obligaciones
+explanation:
+  correct: El conflicto debe resolverlo la autoridad calificada antes de aprobar el tratamiento.
+  wrong:
+    a: La facilidad técnica no resuelve una obligación contradictoria.
+    c: La retención indefinida puede incumplir ambas reglas.
+    d: La cláusula del cliente no se evalúa aislada de otros deberes.

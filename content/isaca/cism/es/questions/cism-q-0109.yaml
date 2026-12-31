@@ -1,0 +1,22 @@
+id: cism-q-0109
+exam: cism
+lang: es
+scenario: Se desplegó una corrección y se cerró ticket. Un análisis posterior encuentra el mismo problema
+  en un host de producción fuera del cambio original.
+question: ¿Qué debe hacer el evaluador?
+options:
+- id: a
+  text: Verificar la población y repetir la prueba en el alcance previsto
+- id: b
+  text: Mantener cerrado el hallazgo porque se corrigió un sistema
+- id: c
+  text: Reabrir todos los hallazgos de seguridad de la organización
+- id: d
+  text: Actualizar el tablero para excluir el equipo
+explanation:
+  correct: El evaluador debe comprobar la población prevista y si la corrección cubrió todo el alcance
+    antes de determinar el cierre.
+  wrong:
+    b: Que se haya corregido un sistema no demuestra que se corrigiera toda la población afectada.
+    c: La evidencia se refiere a un alcance definido y no justifica reabrir hallazgos sin relación.
+    d: Excluir un equipo afectado oculta la brecha en vez de resolverla.

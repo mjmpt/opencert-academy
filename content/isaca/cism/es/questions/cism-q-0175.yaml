@@ -1,0 +1,21 @@
+id: cism-q-0175
+exam: cism
+lang: es
+scenario: Una copia pasa su suma de verificación, pero la aplicación restaurada conserva el componente vulnerable usado en
+  el incidente.
+question: ¿Qué debe hacer recuperación?
+options:
+- id: a
+  text: Reanudar operación porque pasó la suma
+- id: b
+  text: Corregir la vulnerabilidad y probar el servicio antes de liberarlo
+- id: c
+  text: Borrar la copia y seguir desde el host comprometido
+- id: d
+  text: Preguntar a clientes si notan problemas
+explanation:
+  correct: La integridad de la copia no corrige la debilidad; hace falta remediación y prueba del servicio.
+  wrong:
+    a: La suma verifica la copia, no si la aplicación sigue siendo vulnerable.
+    c: El host comprometido puede contener cambios del atacante y no es una fuente confiable.
+    d: La observación de clientes no es una prueba controlada de restauración.

@@ -1,0 +1,22 @@
+id: cism-q-0033
+exam: cism
+lang: de
+scenario: Ein Projekt schätzt präzise jährliche Verlustsenkung. Annahmen zu Ausfallhäufigkeit und Kundenwirkung wurden nicht
+  validiert.
+question: Wie sollte Business Case diese Schätzung darstellen?
+options:
+- id: a
+  text: Als bestätigte Einsparung, da genaue Summe berechnet ist
+- id: b
+  text: Annahmen und Validierungsplan der Schätzung angeben
+- id: c
+  text: Als garantierte Rendite bei Führungsfreigabe
+- id: d
+  text: Schätzung weglassen und Risikowirkung nicht erläutern
+explanation:
+  correct: Schätzung legt Annahmen und Unsicherheit offen. Business Case kann Validierungsplan angeben statt unbelegte Präzision
+    zu behaupten.
+  wrong:
+    a: Zahlenpräzision macht unvalidierte Annahmen nicht zu Fakten.
+    c: Freigabe garantiert keine unsichere Verlustminderung.
+    d: Risikowirkung bleibt erklärungsbedürftig, auch wenn Finanzdaten unsicher sind.

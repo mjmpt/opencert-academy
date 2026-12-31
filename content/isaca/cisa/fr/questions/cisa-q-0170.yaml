@@ -1,0 +1,20 @@
+id: cisa-q-0170
+exam: cisa
+lang: fr
+scenario: Beaucoup d’employés terminent la formation annuelle, mais ignorent comment signaler une invite d’authentification suspecte.
+question: Que doivent évaluer les responsables du programme ?
+options:
+  - id: a
+    text: La couleur de l’indicateur de complétion
+  - id: b
+    text: Enseigner la réaction attendue et fournir une voie de signalement
+  - id: c
+    text: Des exemples identiques pour tous les employés
+  - id: d
+    text: Une durée exacte d’une heure
+explanation:
+  correct: L’efficacité inclut des comportements adaptés aux rôles et un canal de réponse accessible.
+  wrong:
+    d: La durée ne prouve pas l’apprentissage.
+    c: Les rôles peuvent nécessiter des exemples différents.
+    a: La couleur ne mesure pas le comportement.

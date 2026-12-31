@@ -1,0 +1,20 @@
+id: pspo-q-0048
+exam: pspo-i
+lang: zh-hans
+scenario: Planning时Product Owner带来任务清单，并在每项任务上指定了人员。
+question: 哪项Scrum职责应引导团队的回应？
+options:
+- id: a
+  text: 目标紧急，所以保留这些分配。
+- id: b
+  text: 请Scrum Master改为分配任务。
+- id: c
+  text: 让利益相关者选择任务负责人。
+- id: d
+  text: 分享产品背景，由Developers制定计划。
+explanation:
+  correct: Developers制定Sprint Backlog计划并决定如何开展工作。Product Owner提供产品方向。
+  wrong:
+    a: 紧急情况不会改变Developers的职责。
+    b: 任务分配不是Scrum Master的职责。
+    c: 利益相关者不管理Developers的内部工作。

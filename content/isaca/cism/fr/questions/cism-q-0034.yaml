@@ -1,0 +1,22 @@
+id: cism-q-0034
+exam: cism
+lang: fr
+scenario: Le service public finance un projet pilote de reprise. Le pilote restaure une base de données dans le délai cible,
+  mais le service métier dépend toujours d’un système d’identité indisponible.
+question: Quelle preuve doit conditionner le déploiement plus large?
+options:
+- id: a
+  text: Un second test de restauration de base de données avec la même dépendance d’identité
+- id: b
+  text: Un certificat d’achèvement délivré par l’équipe infrastructure
+- id: c
+  text: Un rapport de coûts montrant que le pilote respecte le budget
+- id: d
+  text: Tester la reprise de bout en bout du service métier
+explanation:
+  correct: L’investissement doit soutenir la reprise du service. Le déploiement dépend donc de preuves couvrant toute la chaîne
+    de dépendances.
+  wrong:
+    a: Répéter le test du composant laisse la dépendance d’identité sans solution.
+    b: Un certificat peut prouver la livraison, pas la capacité de reprise.
+    c: Le respect du budget ne démontre pas la reprise du service métier.

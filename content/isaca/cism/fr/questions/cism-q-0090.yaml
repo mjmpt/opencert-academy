@@ -1,0 +1,21 @@
+id: cism-q-0090
+exam: cism
+lang: fr
+scenario: Un gel juridique concerne certains dossiers clients, tandis que le calendrier normal dit de supprimer les anciennes
+  copies.
+question: Que doit faire le propriétaire de l’actif avant leur suppression?
+options:
+- id: a
+  text: Confirmer le gel des dossiers et l’autorité de disposition
+- id: b
+  text: Supprimer toutes les copies car le calendrier normal est antérieur
+- id: c
+  text: Conserver toute information indéfiniment sans revue
+- id: d
+  text: Demander à l’administrateur stockage de décider quelle obligation s’applique
+explanation:
+  correct: Le propriétaire clarifie le périmètre du gel et de conservation auprès des autorités compétentes avant la disposition.
+  wrong:
+    b: Un gel juridique peut remplacer la disposition normale pour les dossiers couverts.
+    c: Une conservation indéfinie crée des risques et peut dépasser les exigences approuvées.
+    d: L’administrateur localise les copies, mais n’a pas autorité sur leur disposition juridique.

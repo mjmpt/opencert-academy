@@ -1,0 +1,20 @@
+id: cisa-q-0134
+exam: cisa
+lang: zh-hans
+scenario: 故障切换测试成功转移流量，但客户重试时付款交易出现重复。
+question: 还存在哪项韧性缺口？
+options:
+  - id: a
+    text: 因为发生重复，测试就没有价值。
+  - id: b
+    text: 网络故障切换失败。
+  - id: c
+    text: 服务不应允许重试。
+  - id: d
+    text: 测试没有证明交易完整性。
+explanation:
+  correct: 服务韧性包括故障切换期间的正确业务结果和数据完整性。
+  wrong:
+    c: 重试可能有必要，但应安全且受控。
+    b: 流量已成功切换，尽管测试揭示另一项缺口。
+    a: 测试提供了发现缺陷的有用证据。

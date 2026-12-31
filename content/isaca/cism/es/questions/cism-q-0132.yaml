@@ -1,0 +1,23 @@
+id: cism-q-0132
+exam: cism
+lang: es
+scenario: El centro de llamadas tiene un método manual de inscripción. El análisis supone que atenderá
+  a todos, pero nunca se probó.
+question: ¿Qué evidencia valida el supuesto?
+options:
+- id: a
+  text: Probar personal, registros y volumen de servicio representativos
+- id: b
+  text: Aceptar una declaración firmada de que el responsable del plan considera suficiente la alternativa
+- id: c
+  text: Contar las sillas disponibles en la oficina alternativa
+- id: d
+  text: Consultar el folleto genérico de recuperación del proveedor
+explanation:
+  correct: Un ejercicio puede probar si la capacidad del personal y del proceso permite atender la carga
+    prevista en condiciones realistas.
+  wrong:
+    b: La opinión del responsable es útil, pero debe respaldarse cuando la premisa de capacidad sea importante.
+    c: Las instalaciones son una dependencia, pero las sillas no demuestran el rendimiento del proceso.
+    d: Un folleto genérico no demuestra la capacidad de la organización para ejecutar el procedimiento
+      manual alternativo.

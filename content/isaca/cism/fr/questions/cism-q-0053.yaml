@@ -1,0 +1,22 @@
+id: cism-q-0053
+exam: cism
+lang: fr
+scenario: Un contrôle fournisseur ne pourra pas respecter une exigence contractuelle à la date de renouvellement. Le propriétaire
+  du service propose d’accepter la lacune pendant six mois.
+question: Quelles informations doivent accompagner la demande d’acceptation?
+options:
+- id: a
+  text: La seule date de prolongation demandée par le fournisseur
+- id: b
+  text: Une déclaration affirmant que le contrat sera renouvelé quel que soit le risque
+- id: c
+  text: Consigner le service, l’exposition résiduelle, les protections, le responsable et la revue
+- id: d
+  text: Une copie de la présentation commerciale du fournisseur
+explanation:
+  correct: Une décision d’acceptation précise le périmètre, le risque résiduel, les protections, l’autorité et la date de
+    revue.
+  wrong:
+    a: La durée proposée ne décrit ni l’exposition ni les contrôles pendant la prolongation.
+    b: L’intention de renouveler ne constitue pas une décision de risque.
+    d: Un document commercial n’étaye pas l’acceptation documentée d’une lacune de contrôle.

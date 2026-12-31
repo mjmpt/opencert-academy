@@ -1,0 +1,22 @@
+id: cism-q-0126
+exam: cism
+lang: es
+scenario: Un incidente de ransomware empieza cuando la directora nombrada no está disponible. El equipo
+  no tiene suplente documentado con autoridad para contener.
+question: ¿Qué debió establecer el plan?
+options:
+- id: a
+  text: Nombrar a un suplente con autoridad delegada
+- id: b
+  text: Esperar hasta que regrese la directora
+- id: c
+  text: Publicar una lista de teléfonos de analistas sin asignar funciones
+- id: d
+  text: Designar un contacto del proveedor para que acepte el riesgo de la organización
+explanation:
+  correct: El plan necesita un suplente con autoridad clara para actuar cuando no esté disponible la persona
+    responsable principal.
+  wrong:
+    b: Esperar puede permitir más daño y deja sin aclarar la autoridad de respuesta.
+    c: Tener datos de contacto sin funciones de decisión no establece autoridad delegada.
+    d: El proveedor no acepta automáticamente el riesgo empresarial de la organización.

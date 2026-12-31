@@ -1,0 +1,21 @@
+id: cism-q-0114
+exam: cism
+lang: fr
+scenario: De nouveaux ingénieurs terminent un module de politique, mais enregistrent encore les identifiants de production
+  dans des notes d’équipe partagées. L’équipe dit que le module ne couvrait pas le déploiement.
+question: Que doit modifier le propriétaire de la formation ?
+options:
+- id: a
+  text: Pratiquer la gestion des identifiants pendant un déploiement
+- id: b
+  text: Répéter le même module et mesurer de nouveau l’achèvement
+- id: c
+  text: Autoriser les notes partagées si le dépôt est interne
+- id: d
+  text: Cesser de recueillir les commentaires, car ils peuvent réduire la satisfaction au cours
+explanation:
+  correct: La formation reflète les tâches réelles du poste et fournit aux ingénieurs une méthode sûre d’utilisation des identifiants.
+  wrong:
+    b: Répéter la formation générale ne traite pas le scénario de déploiement manquant.
+    c: Un emplacement interne ne rend pas approprié le stockage partagé d’identifiants.
+    d: Les commentaires peuvent révéler des lacunes et doivent servir à améliorer l’apprentissage et le flux.

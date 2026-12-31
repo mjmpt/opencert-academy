@@ -1,0 +1,22 @@
+id: cisa-q-0016
+exam: cisa
+lang: de
+scenario: Eine Projektprüfung ist kurz vor Veröffentlichung angesetzt. Das System verarbeitet Rückerstattungen,
+  aber das Risikoregister wurde nicht mit aktuellen Entwurfsänderungen abgeglichen.
+question: Welche Planungshandlung behandelt das Problem am besten?
+options:
+- id: a
+  text: Änderungen und Risiken mit verantwortlichen Eigentümern validieren.
+- id: b
+  text: Nur risikoarme Funktionen testen, damit Veröffentlichung nicht verzögert wird.
+- id: c
+  text: Projektzeitplan als einzige Grundlage des Prüfungsumfangs nutzen.
+- id: d
+  text: Register ohne Vergleich mit dem Entwurf als vollständig akzeptieren.
+explanation:
+  correct: Aktuelle Entwurfsänderungen können Risiken und Kontrollen ändern; Risikobild ist mit Eigentümern
+    zu validieren.
+  wrong:
+    c: Zeitdruck legt den Prüfungsumfang nicht fest.
+    d: Risikoregister muss mit aktuellem Systementwurf abgeglichen werden.
+    b: Folgenreiche Rückerstattung darf nicht aus Bequemlichkeit ausgeschlossen werden.

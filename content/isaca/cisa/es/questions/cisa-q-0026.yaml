@@ -1,0 +1,20 @@
+id: cisa-q-0026
+exam: cisa
+lang: es
+scenario: Un control automatizado nuevo empezó a funcionar a mitad del período de revisión. El auditor debe evaluar el control para todo el trimestre.
+question: ¿Cómo debe diseñar las pruebas?
+options:
+  - id: a
+    text: Probar solo el día en que se instaló el control nuevo.
+  - id: b
+    text: Excluir el período anterior sin describir el alcance.
+  - id: c
+    text: Aplicar retroactivamente el control actual a todo el trimestre.
+  - id: d
+    text: Probar cada período según el control que le correspondía.
+explanation:
+  correct: La población debe reflejar el diseño y funcionamiento del control en cada período.
+  wrong:
+    a: El día de implementación no demuestra el funcionamiento durante todo el período.
+    c: No se puede suponer que un control posterior funcionó antes.
+    b: Todo período excluido debe indicarse y debe evaluarse su efecto.

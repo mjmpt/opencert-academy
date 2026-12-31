@@ -1,0 +1,20 @@
+id: cisa-q-0178
+exam: cisa
+lang: de
+scenario: Eine Ereignisquelle sendet keine Daten mehr, Konsole zeigt weiterhin grünen Status.
+question: Was sollte Auditor beurteilen?
+options:
+- id: a
+  text: Ob Quelle letztes Jahr Ereignisse erzeugte.
+- id: b
+  text: Ob Dienst einen schriftlichen Slogan hat.
+- id: c
+  text: Quellzustand überwachen und Reaktion bei Aufnahmeausfall zuweisen.
+- id: d
+  text: Ob Analysten Konsolenthema ändern können.
+explanation:
+  correct: Überwachung erkennt Sammelfehler und leitet sie zuständigen Reagierenden zu.
+  wrong:
+    b: Slogan betreibt keine Kontrolle.
+    a: Vergangenheit belegt aktuelle Sammlung nicht.
+    d: Aussehen zeigt Quellzustand nicht.

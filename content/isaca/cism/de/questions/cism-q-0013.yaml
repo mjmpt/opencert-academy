@@ -1,0 +1,23 @@
+id: cism-q-0013
+exam: cism
+lang: de
+scenario: Das Konto eines Auftragnehmers blieb nach Austrittsmeldung aktiv. Personal übermittelte das Ereignis, doch das Anwendungsteam
+  sagt, Identitätsbetrieb verantwortete die endgültige Sperre.
+question: Was sollte die Organisation zuerst prüfen?
+options:
+- id: a
+  text: Ob Personal keine Austrittsmeldungen mehr senden sollte
+- id: b
+  text: Eigentümer, Aufgabe und Fehlereskalation bestätigen
+- id: c
+  text: Ob Auftragnehmer stattdessen gemeinsame Konten nutzen sollten
+- id: d
+  text: Ob die Anwendung alle Konten ohne Prüfung automatisch sperren sollte
+explanation:
+  correct: Der Fehler betrifft mehrere Teams. Die Organisation sollte Verantwortung für Ende-zu-Ende-Übergabe und Ausnahmepfad
+    klären.
+  wrong:
+    a: Personal liefert ein maßgebliches Ereignis. Meldungen zu stoppen würde nötige Eingaben entfernen statt Übergabe zu
+      beheben.
+    c: Gemeinsame Konten würden individuelle Zugriffe und Austrittsbearbeitung weniger nachvollziehbar machen.
+    d: Automatisierung kann helfen, doch Verfahren braucht weiterhin Validierung, Eigentümer und Fehlerbehandlung.

@@ -1,0 +1,20 @@
+id: cisa-q-0037
+exam: cisa
+lang: es
+scenario: Un revisor de calidad descubre que dos equipos de auditoría usaron definiciones distintas de una revisión de acceso fallida.
+question: ¿Qué mejora es más adecuada?
+options:
+  - id: a
+    text: Aceptar ambos resultados porque cada equipo documentó su trabajo.
+  - id: b
+    text: Aclarar los criterios y evaluar el efecto en conclusiones anteriores.
+  - id: c
+    text: Eliminar la prueba de futuras auditorías.
+  - id: d
+    text: Exigir que ambos equipos usen el mismo tamaño de muestra sin cambiar las definiciones.
+explanation:
+  correct: Los criterios coherentes mejoran la comparabilidad. Puede ser necesario reevaluar el trabajo anterior si las conclusiones se vieron afectadas.
+  wrong:
+    c: Eliminar una prueba pertinente evita el problema de calidad en vez de resolverlo.
+    d: El tamaño de la muestra no resuelve las definiciones incoherentes.
+    a: La documentación no corrige una inconsistencia metodológica importante.

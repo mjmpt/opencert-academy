@@ -1,0 +1,20 @@
+id: cisa-q-0118
+exam: cisa
+lang: zh-hans
+scenario: 紧急配置变更修复了生产中断，但之后无人将系统状态与获批基线进行比较。
+question: 接下来应执行什么控制？
+options:
+  - id: a
+    text: 根据获批配置复核紧急变更。
+  - id: b
+    text: 因中断已结束而不再跟进。
+  - id: c
+    text: 未经审批就从变更后的系统复制新基线。
+  - id: d
+    text: 立即删除有效修复。
+explanation:
+  correct: 紧急变更需要后续复核，验证结果并管理长期配置差异。
+  wrong:
+    b: 问题解决后仍需复核。
+    d: 删除有效修复可能造成再次中断。
+    c: 新基线需要审批和风险评估。

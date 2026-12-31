@@ -1,0 +1,22 @@
+id: cism-q-0032
+exam: cism
+lang: fr
+scenario: Un projet de reprise dépend de l’ingénierie réseau, des équipes applicatives et du support fournisseur. Ces équipes
+  sont déjà engagées sur une échéance réglementaire.
+question: Que doit faire le parrain avant de confirmer le calendrier du projet?
+options:
+- id: a
+  text: Supposer que les mêmes équipes peuvent livrer les deux priorités au rythme prévu
+- id: b
+  text: Retirer la dépendance fournisseur du plan pour simplifier le calendrier
+- id: c
+  text: Présenter aux dirigeants les arbitrages de capacité
+- id: d
+  text: Réduire les contrôles du projet sans documenter le risque restant
+explanation:
+  correct: Le parrain a besoin d’un plan de ressources réaliste et d’une décision de direction sur les priorités concurrentes
+    avant de s’engager sur le calendrier.
+  wrong:
+    a: Supposer une capacité disponible peut produire un plan irréaliste et retarder les deux priorités.
+    b: Supprimer une dépendance réelle du plan ne la fait pas disparaître.
+    d: Réduire des contrôles sans décision de risque approuvée crée une lacune sans gouvernance.

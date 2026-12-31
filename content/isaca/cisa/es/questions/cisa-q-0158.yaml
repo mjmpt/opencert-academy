@@ -1,0 +1,20 @@
+id: cisa-q-0158
+exam: cisa
+lang: es
+scenario: Un panel de DLP no muestra alertas sobre archivos sensibles enviados mediante un servicio nuevo de colaboración.
+question: ¿Qué debe probar el auditor?
+options:
+  - id: a
+    text: Probar la cobertura DLP para servicios y formatos reales.
+  - id: b
+    text: Si el panel está disponible.
+  - id: c
+    text: Si los empleados tienen direcciones de correo.
+  - id: d
+    text: Si todas las alertas pueden exportarse a PDF.
+explanation:
+  correct: El aseguramiento DLP debe probar rutas y formatos reales de datos, incluidos canales adoptados recientemente.
+  wrong:
+    c: Las direcciones de correo no son pertinentes a la cobertura del flujo de colaboración.
+    b: La disponibilidad del panel no establece cobertura de detección.
+    d: El formato de exportación no valida el funcionamiento de la política.

@@ -1,0 +1,21 @@
+id: cisa-q-0099
+exam: cisa
+lang: de
+scenario: Dienstkatalog nennt Datenbank verfügbar, doch abgelaufenes Zertifikat blockiert Gateway und
+  Nutzer können sich nicht verbinden.
+question: Was zeigt das?
+options:
+- id: a
+  text: Datenbankverfügbarkeit ist einzig nötige Dienstmessung.
+- id: b
+  text: Gateway gehört nicht zum Diensteigentum.
+- id: c
+  text: Gesunde Komponenten können Dienstausfall verdecken.
+- id: d
+  text: Zertifikate beeinflussen Betrieb nicht.
+explanation:
+  correct: Geschäftsdienst hängt von allen wesentlichen Komponenten und Verbindungen ab.
+  wrong:
+    d: Zertifikat kann Anmeldung und sichere Verbindung beeinflussen.
+    b: Gateway liegt im Dienstpfad und braucht Eigentümer.
+    a: Datenbank kann laufen, während Nutzerdienst ausfällt.

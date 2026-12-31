@@ -1,0 +1,20 @@
+id: cisa-q-0074
+exam: cisa
+lang: es
+scenario: Un proyecto figura en verde pese a que incumplió repetidamente hitos y mantiene dependencias de alto riesgo sin resolver. El informe de estado solo muestra tareas completadas.
+question: ¿Qué debe exigir la supervisión?
+options:
+  - id: a
+    text: Informar el pronóstico, los riesgos, las dependencias y las decisiones necesarias.
+  - id: b
+    text: Usar una etiqueta de estado más positiva para mantener la confianza de las partes interesadas.
+  - id: c
+    text: Quitar las dependencias del plan.
+  - id: d
+    text: Aplazar todos los informes de riesgo hasta la implementación.
+explanation:
+  correct: Los informes de gobernanza deben facilitar decisiones oportunas y mostrar riesgos, no solo la actividad completada.
+  wrong:
+    d: Esperar hasta la implementación es demasiado tarde para tratar riesgos importantes.
+    b: Un estado engañoso puede retrasar medidas correctivas.
+    c: Las dependencias afectan la entrega y deben seguir visibles.

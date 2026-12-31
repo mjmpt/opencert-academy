@@ -1,0 +1,48 @@
+id: pspo-q-0075
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Users say a form is confusing. Analytics show they stop at the consent section.
+question: What is the best way to learn about the customer need?
+options:
+- id: a
+  text: Remove consent to improve completion.
+- id: b
+  text: Ignore the analytics because users complained.
+- id: c
+  text: Inspect consent use and its constraints.
+- id: d
+  text: Ask legal to design the entire product flow.
+answer:
+- c
+explanation:
+  correct: The signal identifies where to learn. Observation and constraints help the Product Owner compare safe product options.
+  wrong:
+    a: Removing required consent may violate privacy obligations and does not establish the right solution.
+    b: Both qualitative and quantitative evidence can help explain the problem.
+    d: Legal provides constraints but does not own the complete product experience.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cism-q-0129
+exam: cism
+lang: de
+scenario: Anbieter meldet vermuteten Vorfall. Kundenplan erklärt nicht, wer Fakten prüft oder interne Teams koordiniert.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Erste Anbieteraussage als abschließende Feststellung nutzen
+- id: b
+  text: Anbieterkontakt, Validierung, Rollen und Eskalation definieren
+- id: c
+  text: Anbieter alle Kundenmitteilungen entscheiden lassen
+- id: d
+  text: Fall schließen, falls Anbieter keinen Ausfall meldet
+explanation:
+  correct: Plan koordiniert Anbieterfakten mit interner Untersuchung und Entscheidung, bevor Schlussfolgerung gilt.
+  wrong:
+    a: Erste Aussage kann unvollständig sein und wird gegen Kundenwirkung geprüft.
+    c: Kunde behält eigene Kommunikation und Geschäftsentscheidungen.
+    d: Kein Ausfall beweist nicht, dass Sicherheitsvorfall oder Datenwirkung fehlt.

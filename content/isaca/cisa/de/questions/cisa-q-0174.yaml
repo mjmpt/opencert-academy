@@ -1,0 +1,21 @@
+id: cisa-q-0174
+exam: cisa
+lang: de
+scenario: Scanner findet veraltete Komponente in isoliertem Testsystem. Gleiche Komponente ist in wichtigem
+  Produktionsdienst exponiert.
+question: Wie soll Management priorisieren?
+options:
+- id: a
+  text: Tests nach Exposition und Geschäftswirkung priorisieren.
+- id: b
+  text: Testbefund wegen Isolation ignorieren.
+- id: c
+  text: Nur Scorereihenfolge verwenden.
+- id: d
+  text: Beide Befunde wegen gleicher Version identisch werten.
+explanation:
+  correct: Risiko hängt trotz gleicher Version von Exposition und Geschäftsnutzung ab.
+  wrong:
+    c: Werte informieren, ersetzen Risikoanalyse aber nicht.
+    d: Gleiche Version kann anderen Kontext haben.
+    b: Test kann Abhilfe informieren, deckt Produktion aber nicht ab.

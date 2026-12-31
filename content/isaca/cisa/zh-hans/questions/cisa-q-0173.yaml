@@ -1,0 +1,20 @@
+id: cisa-q-0173
+exam: cisa
+lang: zh-hans
+scenario: 组织重点监控恶意软件，却不审查异常密码重置或供应商账户活动。
+question: 威胁评估应考虑什么？
+options:
+  - id: a
+    text: 只考虑使用已知恶意软件文件的攻击。
+  - id: b
+    text: 供应商的地理位置是否接近。
+  - id: c
+    text: 评估凭据滥用和可信供应商攻击路径。
+  - id: d
+    text: 用户今年是否更改过密码。
+explanation:
+  correct: 攻击方式包括身份和供应商滥用，不只有恶意软件。
+  wrong:
+    b: 地理位置本身不能决定威胁相关性。
+    d: 每年改密码不能覆盖账户入侵路径。
+    a: 很多攻击会利用合法接口或凭据。

@@ -1,0 +1,20 @@
+id: cisa-q-0133
+exam: cisa
+lang: fr
+scenario: Deux zones ont des serveurs web redondants, mais partagent une passerelle réseau et un service d’identité.
+question: Que doit examiner le test de résilience ?
+options:
+  - id: a
+    text: Tester les dépendances communes et le comportement de bout en bout
+  - id: b
+    text: La facturation distincte des zones
+  - id: c
+    text: Les noms différents des serveurs
+  - id: d
+    text: Le chargement de la page depuis le réseau du bureau
+explanation:
+  correct: La redondance peut partager des points de défaillance; le test doit évaluer le parcours et les dépendances du service.
+  wrong:
+    d: Un seul accès bureau ne teste pas le scénario de panne.
+    b: Des factures séparées ne prouvent pas des domaines de panne distincts.
+    c: Les noms ne prouvent pas l’indépendance.

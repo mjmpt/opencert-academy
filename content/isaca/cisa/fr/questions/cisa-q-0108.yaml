@@ -1,0 +1,20 @@
+id: cisa-q-0108
+exam: cisa
+lang: fr
+scenario: Un flux est chiffré en transit, mais l’équipe réceptrice ne peut confirmer l’authenticité de la source ni l’exhaustivité.
+question: Quelle lacune d’assurance subsiste ?
+options:
+  - id: a
+    text: Le flux est sûr parce qu’il est confidentiel
+  - id: b
+    text: Valider intégrité, origine et exhaustivité des données
+  - id: c
+    text: Retirer le chiffrement
+  - id: d
+    text: Accepter tous les enregistrements
+explanation:
+  correct: Le transport confidentiel ne prouve ni l’authenticité de l’expéditeur ni l’exactitude et l’exhaustivité des données.
+  wrong:
+    d: Les données non vérifiées exigent des contrôles avant acceptation.
+    a: La confidentialité n’est qu’une propriété d’assurance.
+    c: Le chiffrement contribue à la protection et ne doit pas être retiré sans motif.

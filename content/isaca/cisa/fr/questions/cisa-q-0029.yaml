@@ -1,0 +1,20 @@
+id: cisa-q-0029
+exam: cisa
+lang: fr
+scenario: Pendant une visite, l’auditeur voit la porte de la salle serveur calée ouverte. Le responsable du site dit que c’est habituel lors des livraisons.
+question: Comment traiter l’observation ?
+options:
+  - id: a
+    text: Photographier des employés sans rapport avec le sujet et sans autorisation.
+  - id: b
+    text: L’ignorer après l’explication du responsable.
+  - id: c
+    text: Conclure que des personnes non autorisées sont entrées.
+  - id: d
+    text: Documenter l’observation et la corroborer par des preuves.
+explanation:
+  correct: L’observation doit être documentée et évaluée selon les critères, avec son contexte et des corroborations.
+  wrong:
+    c: Une porte ouverte ne prouve pas qu’une entrée non autorisée a eu lieu.
+    b: L’explication doit être évaluée, pas acceptée sans preuve.
+    a: La collecte de preuves doit rester pertinente et autorisée.

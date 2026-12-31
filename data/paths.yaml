@@ -29,6 +29,7 @@ sources:
   Google Cloud: https://cloud.google.com/learn/certification
   Cisco: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html
   CompTIA: https://www.comptia.org/en-us/certifications/
+  ISACA: https://www.isaca.org/credentialing
   ISC2: https://www.isc2.org/certifications
   Juniper Networks (HPE Juniper Networking): https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html
   HPE Aruba Networking: https://certification-learning.hpe.com/tr/certifications
@@ -150,6 +151,10 @@ certs:
   - { id: ct-secx, vendor: CompTIA, code: CAS-005, name: "SecurityX", level: 4, domains: [security], exam: securityx, url: "https://www.comptia.org/en-us/certifications/securityx/" }
   - { id: ct-secai, vendor: CompTIA, code: CY0-001, name: "SecAI+", level: 3, domains: [security, ai], exam: secaiplus, url: "https://www.comptia.org/en-us/certifications/secai/" }
 
+  # ISACA
+  - { id: isaca-cisa, vendor: ISACA, code: CISA, name: "Certified Information Systems Auditor", level: 3, domains: [security, business], exam: cisa, url: "https://www.isaca.org/credentialing/cisa" }
+  - { id: isaca-cism, vendor: ISACA, code: CISM, name: "Certified Information Security Manager", level: 3, domains: [security, business], exam: cism, url: "https://www.isaca.org/credentialing/cism" }
+
   # ISC2
   - { id: isc2-cc, vendor: ISC2, code: CC, name: "Certified in Cybersecurity", level: 1, domains: [security], exam: isc2-cc, next: [isc2-sscp], url: "https://www.isc2.org/certifications" }
   - { id: isc2-sscp, vendor: ISC2, code: SSCP, name: "Systems Security Certified Practitioner", level: 2, domains: [security], exam: isc2-sscp, next: [isc2-cissp], url: "https://www.isc2.org/certifications/sscp" }
@@ -259,6 +264,7 @@ certs:
 
   # Scrum.org
   - { id: scrum-psmi, vendor: "Scrum.org", code: "PSM I", name: "Professional Scrum Master I (PSM I)", level: 1, domains: [business, development], exam: psm-i, url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification" }
+  - { id: scrum-pspoi, vendor: "Scrum.org", code: "PSPO I", name: "Professional Scrum Product Owner I (PSPO I)", level: 1, domains: [business, development], exam: pspo-i, url: "https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification" }
 
   # ISTQB
   - { id: istqb-ctfl, vendor: ISTQB, code: "CTFL 4.0", name: "Certified Tester Foundation Level (CTFL) v4.0", level: 1, domains: [development], exam: istqb-ctfl, url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/" }

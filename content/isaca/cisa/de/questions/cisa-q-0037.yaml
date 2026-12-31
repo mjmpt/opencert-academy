@@ -1,0 +1,21 @@
+id: cisa-q-0037
+exam: cisa
+lang: de
+scenario: Qualitätsprüfung findet zwei unterschiedliche Definitionen einer fehlgeschlagenen Zugriffsprüfung
+  in zwei Teams.
+question: Welche Verbesserung passt?
+options:
+- id: a
+  text: Beide Ergebnisse akzeptieren, da Arbeit dokumentiert ist.
+- id: b
+  text: Kriterien klären und Wirkung auf frühere Urteile beurteilen.
+- id: c
+  text: Test aus künftigen Prüfungen entfernen.
+- id: d
+  text: Gleiche Stichprobengröße verlangen, Definitionen unverändert lassen.
+explanation:
+  correct: Einheitliche Kriterien fördern Vergleichbarkeit; frühere Arbeit kann Neubewertung verlangen.
+  wrong:
+    c: Entfernen vermeidet statt behebt Qualitätsproblem.
+    d: Stichprobengröße löst uneinheitliche Definition nicht.
+    a: Dokumentation behebt wesentliche Methodenabweichung nicht.

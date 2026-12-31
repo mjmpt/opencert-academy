@@ -1,0 +1,21 @@
+id: cisa-q-0162
+exam: cisa
+lang: de
+scenario: Zertifikat wird nach Kompromittierungsverdacht widerrufen, wichtige Anwendung akzeptiert es
+  weiter.
+question: Was sollte Auditor testen?
+options:
+- id: a
+  text: Zertifikatsstatus auf nutzenden Systemen durchsetzen.
+- id: b
+  text: Ob Anwendung Änderungsticket hat.
+- id: c
+  text: Ob Zertifikat bekannte Stelle ausgestellt hat.
+- id: d
+  text: Ob Zertifikatdatei lesbar ist.
+explanation:
+  correct: Widerruf wirkt nur, wenn nutzende Systeme Status abrufen und beachten.
+  wrong:
+    d: Lesbarkeit behandelt Vertrauensstatus nicht.
+    c: Vertrauenswürdige Stelle macht kompromittiertes Zertifikat nicht sicher.
+    b: Ticket belegt keine Laufzeitdurchsetzung.

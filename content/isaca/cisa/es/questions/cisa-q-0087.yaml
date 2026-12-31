@@ -1,0 +1,20 @@
+id: cisa-q-0087
+exam: cisa
+lang: es
+scenario: Las pruebas de rendimiento usaron un conjunto pequeño de datos, aunque el sistema de producción procesa un volumen mucho mayor al cierre de mes.
+question: ¿Qué deben considerar quienes deciden el lanzamiento?
+options:
+  - id: a
+    text: Si pasó la actividad normal de días laborables.
+  - id: b
+    text: Si se pueden omitir las pruebas de rendimiento después del lanzamiento.
+  - id: c
+    text: Probar cargas representativas de producción y la capacidad máxima.
+  - id: d
+    text: Si el entorno de prueba tenía los mismos colores de pantalla.
+explanation:
+  correct: La evidencia de pruebas debe representar la carga pertinente y las condiciones máximas del servicio.
+  wrong:
+    b: La supervisión posterior al lanzamiento no sustituye las pruebas previas basadas en riesgo.
+    d: La similitud visual no es un criterio importante de rendimiento.
+    a: La actividad máxima de fin de mes es explícitamente pertinente.

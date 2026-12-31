@@ -1,0 +1,21 @@
+id: cism-q-0104
+exam: cism
+lang: fr
+scenario: Une intégration peut réessayer un événement de retrait d’accès échoué. La répétition du même événement crée parfois
+  des tickets en double et laisse le compte cible actif.
+question: Que doit prévoir la conception de l’intégration ?
+options:
+- id: a
+  text: Gérer sans danger les nouvelles tentatives en double et rapprocher l’état des accès
+- id: b
+  text: Augmenter le nombre de tentatives sans surveiller les résultats
+- id: c
+  text: Ignorer tous les événements répétés
+- id: d
+  text: Remplacer les dossiers source et cible par un tableur manuel
+explanation:
+  correct: L’intégration traite les nouvelles tentatives sans danger et vérifie que l’état d’accès attendu est atteint.
+  wrong:
+    b: Des tentatives supplémentaires peuvent répéter le même échec sans confirmer le retrait.
+    c: Certains événements répétés sont des tentatives légitimes qui doivent encore être traitées.
+    d: Un tableur ne fournit pas à lui seul un contrôle fiable entre la source et la cible.

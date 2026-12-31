@@ -1,0 +1,20 @@
+id: cisa-q-0070
+exam: cisa
+lang: fr
+scenario: L’équipe de livraison dit avoir réussi toutes ses listes de contrôle, mais des défauts similaires reviennent après le lancement.
+question: Quelle preuve d’assurance qualité est la plus utile ?
+options:
+  - id: a
+    text: Compter les cases cochées seulement
+  - id: b
+    text: Demander aux développeurs s’ils jugeaient les tests suffisants
+  - id: c
+    text: Cesser de recueillir les défauts après le déploiement
+  - id: d
+    text: Comparer les défauts échappés aux tests et corrections
+explanation:
+  correct: L’assurance qualité évalue si les contrôles détectent les défauts et si leurs causes sont traitées.
+  wrong:
+    c: Les défauts après lancement sont des preuves utiles à l’amélioration.
+    b: La confiance déclarée n’est pas une preuve de résultat.
+    a: Cocher une liste ne prouve pas que les vérifications étaient pertinentes.

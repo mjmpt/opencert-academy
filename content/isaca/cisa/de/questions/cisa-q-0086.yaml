@@ -1,0 +1,20 @@
+id: cisa-q-0086
+exam: cisa
+lang: de
+scenario: Abnahmetest hat keine dokumentierten Sollwerte. Beteiligte finden neuen Ablauf plausibel.
+question: Was ist wichtigste Zusicherungsgrenze?
+options:
+- id: a
+  text: Auditor definiert Soll nach Beobachtung.
+- id: b
+  text: Test ist ungültig, weil Nutzer teilnahmen.
+- id: c
+  text: Ablauf veröffentlichen, da plausibel.
+- id: d
+  text: Test kann nicht feststellen, ob Anforderungen erfüllt wurden.
+explanation:
+  correct: Sollausgänge müssen vorab definiert sein, um Anforderungserfüllung zu bewerten.
+  wrong:
+    b: Nutzerbeteiligung ist mit Struktur wertvoll.
+    a: Nachträgliches Kriterium kann Urteil verzerren.
+    c: Eindruck beweist keine Erfüllung.

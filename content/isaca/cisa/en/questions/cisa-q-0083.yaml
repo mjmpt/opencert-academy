@@ -1,0 +1,50 @@
+id: cisa-q-0083
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A design document says administrators can override a payment restriction in an emergency, with no approval, logging,
+  or retrospective review.
+question: What is the key design weakness?
+options:
+- id: a
+  text: The restriction is unnecessary because an override exists
+- id: b
+  text: Overrides lack accountability and safeguards
+- id: c
+  text: The system should remove all emergency capability
+- id: d
+  text: The control is effective whenever administrators are trusted
+answer:
+- b
+explanation:
+  correct: Sensitive override capability needs authorization, attribution, monitoring, and review.
+  wrong:
+    d: Trust is not a substitute for evidence and accountability.
+    a: An override does not replace the baseline control.
+    c: Emergency access may be necessary but should be controlled.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Control Identification and Design
+  - Evaluate controls at all stages of the information systems development life cycle
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - catalog of security and privacy controls
+  - controls are flexible and customizable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

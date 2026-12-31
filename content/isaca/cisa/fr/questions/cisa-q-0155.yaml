@@ -1,0 +1,20 @@
+id: cisa-q-0155
+exam: cisa
+lang: fr
+scenario: Un pare-feu autorise tout trafic entre deux zones après un changement temporaire de dépannage.
+question: Que doit examiner l’auditeur ?
+options:
+  - id: a
+    text: Revoir but, approbation et expiration de la règle
+  - id: b
+    text: L’accès des utilisateurs à l’intranet
+  - id: c
+    text: L’heure du changement
+  - id: d
+    text: Le contrat de support du pare-feu
+explanation:
+  correct: Les règles larges doivent être justifiées, limitées dans le temps, revues et supprimées ensuite.
+  wrong:
+    d: Le contrat ne gouverne pas le contenu des règles.
+    b: La connectivité de base ne prouve pas le moindre privilège.
+    c: L’heure ne détermine pas le risque.

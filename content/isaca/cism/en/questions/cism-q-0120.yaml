@@ -1,0 +1,49 @@
+id: cism-q-0120
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier adds a support subcontractor that can access production logs. The primary provider says the subcontractor
+  follows the same policy, but supplies no scope or evidence.
+question: What is the best next step?
+options:
+- id: a
+  text: Assess subcontractor access through the provider
+- id: b
+  text: Accept the statement because the primary provider remains accountable
+- id: c
+  text: Give the subcontractor direct administrator access to simplify evidence collection
+- id: d
+  text: Remove all logging from production to avoid subcontractor exposure
+answer:
+- a
+explanation:
+  correct: The organization should understand the downstream access and seek evidence relevant to the service, using its provider
+    relationship.
+  wrong:
+    b: The provider’s general statement does not show the subcontractor’s actual access or controls.
+    c: Direct administrator access can increase risk and is not an evidence substitute.
+    d: Removing logs weakens investigation and does not address provider oversight.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - management of external services
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Cybersecurity Supply Chain Risk Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cism-q-0153
+exam: cism
+lang: de
+scenario: Übungsbericht sagt, Meldung sei „gut gehandhabt“, Beobachter hat aber keine Zeit, Freigabe oder Empfänger erfasst.
+question: Welchen Beleg sollte Übungsleitung nächstes Mal erheben?
+options:
+- id: a
+  text: Alle Teilnehmenden auflisten
+- id: b
+  text: Genutzte Präsentationsfolien
+- id: c
+  text: Freigabe, Eskalation, Timing und Zustellung erfassen
+- id: d
+  text: Umfrage, ob Übung realistisch wirkte
+explanation:
+  correct: Zeitprotokoll erfasst beobachtbare Entscheidung und Ergebnis zum Übungsziel.
+  wrong:
+    a: Teilnahme zeigt nicht, welche Entscheidung wann fiel.
+    b: Einführungsfolien zeigen nicht, ob Ablauf angewendet wurde.
+    d: Wahrnehmung ist nützlich, belegt aber Freigabe- und Zustellfolge nicht.

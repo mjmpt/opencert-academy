@@ -1,0 +1,21 @@
+id: cism-q-0139
+exam: cism
+lang: de
+scenario: Kontinuitätsübung hielt Gehaltsservice am Laufen, Beschäftigte sollten Unterlagen jedoch über private E-Mail ans
+  Ersatzteam senden.
+question: Was sollte Prüfung empfehlen?
+options:
+- id: a
+  text: Alternative Kommunikation und Akten testen
+- id: b
+  text: Private E-Mail akzeptieren, da Kontinuität erreicht wurde
+- id: c
+  text: Gehaltsänderungen bei Störung nicht erfassen
+- id: d
+  text: Alle Nachrichten ohne Eigentümer dauerhaft behalten
+explanation:
+  correct: Kontinuität erhält Geschäftsprozess ohne ungesteuerte Datenexposition. Alternativweg ist zu testen.
+  wrong:
+    b: Servicefortsetzung rechtfertigt keinen nicht genehmigten Datenkanal.
+    c: Nicht erfasste Änderungen verursachen Fehler und verhindern Abstimmung.
+    d: Unbegrenzte, verwaiste Aufbewahrung schafft unnötige Exposition.

@@ -1,0 +1,20 @@
+id: cisa-q-0055
+exam: cisa
+lang: zh-hans
+scenario: 客户要求更正记录。服务团队可以更新应用，但下游报告每月才刷新一次。
+question: 审计人员应评估哪项控制？
+options:
+  - id: a
+    text: 应用数据库是否接受更改。
+  - id: b
+    text: 是否告知客户等待，但不再跟进。
+  - id: c
+    text: 验证并传播更正的流程。
+  - id: d
+    text: 只检查工单是否关闭。
+explanation:
+  correct: 更正流程应核实下游系统，并准确告知完成情况。
+  wrong:
+    b: 等待可能有必要，但应跟踪并解决。
+    a: 数据库接受更改不能证明报告副本也已更新。
+    d: 关闭工单不能证明所有系统都已更正。

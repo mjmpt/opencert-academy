@@ -1,0 +1,20 @@
+id: cisa-q-0172
+exam: cisa
+lang: es
+scenario: Un administrador privilegiado completa el curso anual general, pero no recibe capacitación específica sobre acceso de emergencia ni manejo de evidencia.
+question: ¿Cuál es la brecha de capacitación?
+options:
+  - id: a
+    text: El administrador debe crear su propio material de capacitación.
+  - id: b
+    text: El administrador recibió demasiada capacitación.
+  - id: c
+    text: Se debe eliminar la capacitación general.
+  - id: d
+    text: La capacitación omite las funciones de usuarios privilegiados.
+explanation:
+  correct: La capacitación por rol debe cubrir las responsabilidades privilegiadas y de incidentes.
+  wrong:
+    c: La concienciación básica puede seguir siendo útil.
+    a: El programa debe crear y aprobar el contenido por rol.
+    b: Completar el curso por sí solo no indica capacitación excesiva.

@@ -1,0 +1,20 @@
+id: cisa-q-0109
+exam: cisa
+lang: fr
+scenario: Un service calcule les crédits clients dans un tableur local. Son auteur est parti et il n’existe ni historique ni revue indépendante.
+question: Que doit recommander d’abord l’auditeur ?
+options:
+  - id: a
+    text: Le considérer inoffensif puisqu’il ne s’agit pas d’un système officiel
+  - id: b
+    text: Évaluer la propriété, l’impact, la logique et l’accès à l’outil
+  - id: c
+    text: Supprimer le tableur avant de comprendre son usage
+  - id: d
+    text: Demander à l’ancien auteur d’approuver les calculs
+explanation:
+  correct: Les outils développés par les utilisateurs doivent être inventoriés et évalués selon l’impact métier et le risque de contrôle.
+  wrong:
+    c: Une suppression immédiate peut interrompre les opérations et détruire des preuves.
+    d: L’ancien auteur peut être indisponible ou manquer d’indépendance.
+    a: Des outils non officiels peuvent influer sur des données et décisions importantes.

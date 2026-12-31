@@ -1,0 +1,20 @@
+id: cisa-q-0018
+exam: cisa
+lang: fr
+scenario: Une équipe examine un contrôle automatisé qui compare les montants de remboursement au pouvoir délégué.
+question: Quel facteur de conception l’auditeur doit-il établir avant de tester le fonctionnement ?
+options:
+  - id: a
+    text: Le nombre total d’écrans de l’application
+  - id: b
+    text: La couleur du bouton d’approbation
+  - id: c
+    text: Le nombre d’employés qui apprécient l’interface
+  - id: d
+    text: La réduction du risque visée et les seuils d’approbation
+explanation:
+  correct: L’auditeur doit comprendre l’objectif et les seuils du contrôle pour évaluer si la conception traite le risque.
+  wrong:
+    a: Le nombre d’écrans ne montre pas si les remboursements sont autorisés correctement.
+    b: La couleur de l’interface n’établit pas la logique d’approbation.
+    c: Les avis des utilisateurs peuvent éclairer l’ergonomie, pas définir l’objectif du contrôle.

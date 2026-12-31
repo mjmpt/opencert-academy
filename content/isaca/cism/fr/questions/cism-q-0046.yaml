@@ -1,0 +1,22 @@
+id: cism-q-0046
+exam: cism
+lang: fr
+scenario: Un hôpital compare un portail patient, la paie et l’imagerie avec des échelles de probabilité différentes. Les scores
+  ne sont pas comparables.
+question: Que doit faire le responsable des risques avant de prioriser le portefeuille?
+options:
+- id: a
+  text: Utiliser une méthode commune et conserver les hypothèses d’impact locales
+- id: b
+  text: Moyenner les scores actuels pour donner le même poids à chaque service
+- id: c
+  text: Choisir le score le plus élevé de chaque équipe sans examiner ses hypothèses
+- id: d
+  text: Classer les systèmes selon le seul nombre de vulnérabilités
+explanation:
+  correct: Des critères communs permettent la comparaison, tandis que les hypothèses propres au service préservent le contexte
+    métier.
+  wrong:
+    b: La moyenne d’échelles incompatibles produit une valeur sans signification claire.
+    c: Des scores non vérifiés peuvent se fonder sur des définitions et preuves différentes.
+    d: Le nombre de vulnérabilités ne reflète ni la probabilité, ni l’impact, ni les contrôles existants.

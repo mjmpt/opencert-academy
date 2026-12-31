@@ -1,0 +1,21 @@
+id: cism-q-0107
+exam: cism
+lang: fr
+scenario: Un contrôle de revue d’accès est conçu pour retirer les rôles inutiles. La revue a lieu chaque trimestre, mais les
+  responsables approuvent tous les comptes sans vérifier le besoin métier.
+question: Quelle conclusion est la mieux étayée ?
+options:
+- id: a
+  text: L’exploitation prévue manque de preuves d’efficacité
+- id: b
+  text: Le contrôle est efficace puisque les responsables ont envoyé leurs approbations
+- id: c
+  text: Le contrôle a échoué dans toute l’entreprise parce qu’un responsable a approuvé rapidement
+- id: d
+  text: La conception est efficace puisque la revue est trimestrielle
+explanation:
+  correct: Une revue planifiée ne prouve pas que les responsables ont évalué le besoin métier ou retiré les accès inappropriés.
+  wrong:
+    b: Une approbation sans revue réelle ne démontre pas l’objectif du contrôle.
+    c: Les preuves décrivent un comportement à échantillonner, sans le généraliser à toute l’entreprise.
+    d: La fréquence ne prouve pas à elle seule une bonne conception ou une exploitation efficace.

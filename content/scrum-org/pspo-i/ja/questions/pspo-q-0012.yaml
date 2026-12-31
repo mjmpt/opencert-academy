@@ -1,0 +1,20 @@
+id: pspo-q-0012
+exam: pspo-i
+lang: ja
+scenario: 取締役がProduct Ownerに、ベンダー接続を担当するDeveloperを一人割り当て、実装を承認するよう求めました。
+question: 適切な対応はどれですか。
+options:
+- id: a
+  text: 速度を優先して最も経験豊富なDeveloperを割り当てる。
+- id: b
+  text: Scrum Masterに技術設計を選ばせる。
+- id: c
+  text: 顧客に実装作業を割り当ててもらう。
+- id: d
+  text: 成果と依存を明確にし、計画はDevelopersに任せる。
+explanation:
+  correct: Product Ownerは製品価値と制約を明らかにします。誰が、いつ、どのように作業するかはDevelopersが決めます。
+  wrong:
+    a: 個人への作業割り当てはProduct Ownerの責任ではありません。
+    b: Scrum MasterはScrumと有効性を支援しますが、技術設計の所有者ではありません。
+    c: 顧客はニーズやフィードバックを伝えますが、Developersの内部計画を指示しません。

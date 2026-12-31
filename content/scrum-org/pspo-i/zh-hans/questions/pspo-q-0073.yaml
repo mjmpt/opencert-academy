@@ -1,0 +1,20 @@
+id: pspo-q-0073
+exam: pspo-i
+lang: zh-hans
+scenario: 原型测试报告称「10位用户中有8位喜欢」，但没有人完成目标任务。
+question: 哪种基于证据的产品决策最有依据？
+options:
+- id: a
+  text: 推断价值前观察任务完成情况。
+- id: b
+  text: 情绪反馈积极，所以扩大原型。
+- id: c
+  text: 丢弃所有定性反馈。
+- id: d
+  text: 改变团队velocity目标。
+explanation:
+  correct: 积极态度不能证明目标任务成功。应观察与结果相关的行为。
+  wrong:
+    b: 好评不能证明可用性或价值。
+    c: 定性反馈有助于理解需求和反应。
+    d: Velocity不衡量客户结果。

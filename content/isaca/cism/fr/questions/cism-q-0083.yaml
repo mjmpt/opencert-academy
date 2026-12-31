@@ -1,0 +1,21 @@
+id: cism-q-0083
+exam: cism
+lang: fr
+scenario: Un opérateur suit un guide local de récupération de clés qui contredit la norme d’entreprise approuvée. L’équipe
+  dit que les étapes locales sont plus rapides.
+question: Quelle réponse de gestion convient le mieux?
+options:
+- id: a
+  text: Laisser le guide local remplacer la norme selon la préférence du responsable
+- id: b
+  text: Demander à l’opérateur de garder les deux procédures et de choisir pendant la reprise
+- id: c
+  text: Suspendre le conflit et consulter les propriétaires des documents et contrôles
+- id: d
+  text: Supprimer la norme tout en gardant le guide local
+explanation:
+  correct: Il faut résoudre le conflit par la gouvernance documentaire avant que les équipes suivent des instructions incompatibles.
+  wrong:
+    a: Une préférence informelle ne modifie pas une norme approuvée.
+    b: Des instructions ambiguës peuvent conduire à des décisions de reprise incohérentes ou dangereuses.
+    d: Supprimer la norme sans revue peut créer une lacune de contrôle plus large.

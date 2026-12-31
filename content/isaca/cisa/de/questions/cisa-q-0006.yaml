@@ -1,0 +1,24 @@
+id: cisa-q-0006
+exam: cisa
+lang: de
+scenario: Ein Berichtsentwurf lässt eine wesentliche Ausnahme aus, weil sie eine Führungskraft
+  in Verlegenheit bringen würde.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Gespräche mit Prozessverantwortlichen über Prüfungsergebnisse vermeiden.
+- id: b
+  text: Wesentliche Tatsachen den zuständigen Parteien berichten.
+- id: c
+  text: Alle Prüfungsnachweise auch vor berechtigten Empfängern geheim halten.
+- id: d
+  text: Den Projektzeitplan der Organisation einhalten.
+explanation:
+  correct: Das Zurückhalten einer wesentlichen Tatsache kann die berichteten Ergebnisse
+    verzerren. Der Auditor sollte belegte Tatsachen zuständigen Parteien mitteilen.
+  wrong:
+    d: Die Zeitplanung rechtfertigt nicht, ein wesentliches Ergebnis zu unterdrücken.
+    a: Auditoren können mit Prozessverantwortlichen kommunizieren und ihr unabhängiges
+      Urteil bewahren.
+    c: Vertraulichkeit schützt vor unberechtigter Offenlegung, nicht vor berechtigter
+      Berichterstattung.

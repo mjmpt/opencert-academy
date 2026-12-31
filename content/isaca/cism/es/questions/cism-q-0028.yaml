@@ -1,0 +1,21 @@
+id: cism-q-0028
+exam: cism
+lang: es
+scenario: Una unidad adopta un control de marco que no puede operar con su personal actual. El gerente lo marca completo porque
+  aparece en la política.
+question: ¿Qué debe hacer ahora?
+options:
+- id: a
+  text: Validar evidencia y asignar un dueño viable
+- id: b
+  text: Aceptar la referencia a la política como prueba de que el control funciona
+- id: c
+  text: Quitar el control del marco sin registrar un motivo
+- id: d
+  text: Pedir al editor del marco que opere el control a distancia
+explanation:
+  correct: Una tabla de correspondencias y una referencia a la política no demuestran la implementación. La organización debe evaluar su capacidad, la evidencia y asignar una persona responsable.
+  wrong:
+    b: Una política no demuestra funcionamiento.
+    c: Eliminarlo sin explicación puede ocultar una brecha y entrar en conflicto con las obligaciones.
+    d: El editor del marco no asume las responsabilidades operativas de la organización.

@@ -1,0 +1,20 @@
+id: pspo-q-0028
+exam: pspo-i
+lang: zh-hans
+scenario: 团队因较晚发现集成风险而反复未能达成目标。
+question: Retrospective的有用结果是什么？
+options:
+- id: a
+  text: 要求每位Developer更频繁汇报。
+- id: b
+  text: 把加班作为标准做法。
+- id: c
+  text: 让Product Owner批准每项技术任务。
+- id: d
+  text: 增加早期依赖检查并评估其效果。
+explanation:
+  correct: Scrum Team可以检查流程，选择针对原因的改进，并在后续工作中评估变更效果。
+  wrong:
+    a: 增加汇报并不一定能更早发现依赖。
+    b: 加班无法改善系统，还可能损害质量。
+    c: 审批每项任务不能弥补集成学习不足。

@@ -1,0 +1,20 @@
+id: pspo-q-0020
+exam: pspo-i
+lang: ja
+scenario: ステークホルダーがProduct Backlog itemごとに開始前の承認会議を求めました。
+question: Product Ownerは何をすべきですか。
+options:
+- id: a
+  text: 会議を新しいScrumイベントとして受け入れる。
+- id: b
+  text: 委員会にBacklogの順序付けを任せる。
+- id: c
+  text: Scrum MasterにBacklogを承認させる。
+- id: d
+  text: 権限を明確にし、選択肢を協働して検討する。
+explanation:
+  correct: ステークホルダーは助言し成果を検査できますが、Backlog管理の説明責任はProduct Ownerにあります。Scrumイベントの目的も保ちます。
+  wrong:
+    a: 組織独自の会議はScrumイベントではなく、不必要な遅延を生むかもしれません。
+    b: Product Ownerは一人であり、委員会ではありません。
+    c: Scrum MasterはProduct Backlogを所有または承認しません。

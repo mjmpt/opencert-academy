@@ -1,0 +1,20 @@
+id: pspo-q-0055
+exam: pspo-i
+lang: zh-hans
+scenario: 客户要求增加警报。观察发现员工已经看到事件，但权限设置阻止他们采取行动。
+question: 了解客户需求的最佳方法是什么？
+options:
+- id: a
+  text: 让界面警报更醒目。
+- id: b
+  text: 信息已可见，所以拒绝请求。
+- id: c
+  text: 设计警报前先调查权限问题。
+- id: d
+  text: 让客户为权限事项排序。
+explanation:
+  correct: 观察表明障碍可能是行动权限，而不是用户没看到信息。产品发现应先澄清需求。
+  wrong:
+    a: 更响亮的警报无法让员工采取行动。
+    b: 即使信息可见，工作流程问题依然存在。
+    d: 客户提供证据，但不负责Product Backlog排序。

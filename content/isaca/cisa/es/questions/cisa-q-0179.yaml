@@ -1,0 +1,20 @@
+id: cisa-q-0179
+exam: cisa
+lang: es
+scenario: El equipo de respuesta contiene una cuenta comprometida, pero no determina si aún se pueden usar sesiones activas o tokens de acceso.
+question: ¿Qué paso de respuesta está incompleto?
+options:
+  - id: a
+    text: Solo un curso nuevo de concienciación para empleados.
+  - id: b
+    text: Verificar la contención y preservar la evidencia.
+  - id: c
+    text: Cerrar más rápido el ticket del incidente.
+  - id: d
+    text: Hacer un anuncio público antes de confirmar los hechos.
+explanation:
+  correct: La contención debe abordar sesiones y credenciales relacionadas y verificar que se bloquee la ruta de ataque.
+  wrong:
+    d: La comunicación debe seguir criterios aprobados y hechos verificados.
+    c: La velocidad de cierre no establece que se haya contenido el incidente.
+    a: La capacitación puede ayudar más adelante, pero no contiene el incidente actual.

@@ -1,0 +1,48 @@
+id: cism-q-0125
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security metric definition changes this month to include contractor accounts. The new result cannot be compared
+  directly with prior periods.
+question: What should the reporting owner do?
+options:
+- id: a
+  text: Keep a version history of definitions and explain changes to the population
+- id: b
+  text: Overwrite prior values so the chart appears continuous
+- id: c
+  text: Keep the old label and omit the definition change
+- id: d
+  text: Stop reporting the metric without telling its users
+answer:
+- a
+explanation:
+  correct: A versioned definition and explanation preserve interpretability when the metric population changes.
+  wrong:
+    b: Overwriting history hides how the calculation changed.
+    c: Keeping the old label without disclosure misleads readers about comparability.
+    d: Silent removal prevents leaders from understanding why the measure disappeared.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics, communications, and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

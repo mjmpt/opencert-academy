@@ -1,0 +1,20 @@
+id: pspo-q-0064
+exam: pspo-i
+lang: zh-hans
+scenario: Developers发现一个共享身份验证服务可能阻碍三个高价值事项。
+question: 哪项Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 把三个事项排在最前面以显示需求。
+- id: b
+  text: 服务属于另一个团队，所以忽略。
+- id: c
+  text: 让利益相关者拆分集成任务。
+- id: d
+  text: 预测前先检查共同依赖。
+explanation:
+  correct: 影响多个事项的依赖关系可能改变可行性和排序。Product Owner应让产品风险可见。
+  wrong:
+    a: 有需求也不会消除依赖。
+    b: 外部拥有者不会让产品风险消失。
+    c: 利益相关者不制定Developers的实现计划。

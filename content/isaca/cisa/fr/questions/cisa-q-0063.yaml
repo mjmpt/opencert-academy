@@ -1,0 +1,20 @@
+id: cisa-q-0063
+exam: cisa
+lang: fr
+scenario: Un fournisseur exploite une plateforme de base de données. Son rapport annuel d’assurance exclut la couche d’accès configurée par le client.
+question: Que doit faire l’auditeur ?
+options:
+  - id: a
+    text: Examiner la portée du rapport et la configuration côté client
+  - id: b
+    text: Considérer le rapport comme couvrant tous les contrôles du service
+  - id: c
+    text: Demander au fournisseur d’approuver la conclusion d’audit
+  - id: d
+    text: Ignorer le rapport et supposer que le fournisseur n’a aucun contrôle
+explanation:
+  correct: L’assurance s’interprète dans sa portée et les responsabilités du client exigent des preuves distinctes.
+  wrong:
+    b: Un rapport ne couvre pas les contrôles exclus.
+    d: Le rapport peut fournir des preuves utiles dans son périmètre.
+    c: Le fournisseur n’approuve pas la conclusion de l’auditeur.

@@ -1,0 +1,21 @@
+id: cism-q-0045
+exam: cism
+lang: es
+scenario: Una observación dice que falta evidencia de revisión de acceso a una cuenta de proveedor. El portal del proveedor
+  no estuvo disponible durante la revisión.
+question: ¿Cuál es la disposición más adecuada?
+options:
+- id: a
+  text: Registrar brecha de evidencia y verificar registros de acceso
+- id: b
+  text: Marcar eficaz el control porque el proveedor aprobó revisión previa
+- id: c
+  text: Marcar cuenta comprometida sin más evidencia
+- id: d
+  text: Borrar hallazgo porque la caída del portal no depende del cliente
+explanation:
+  correct: La falta de acceso al portal deja una brecha probatoria que debe investigarse.
+  wrong:
+    b: Una revisión anterior no prueba el control en el periodo actual.
+    c: La evidencia faltante no demuestra por sí sola una intrusión.
+    d: Una causa externa no elimina la necesidad de verificar el control.

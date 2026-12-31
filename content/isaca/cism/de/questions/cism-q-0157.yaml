@@ -1,0 +1,21 @@
+id: cism-q-0157
+exam: cism
+lang: de
+scenario: Vorfallplattform kann Geräte automatisch isolieren. Verfahren sagt nicht, wann Automation ohne menschliche Freigabe
+  handeln darf.
+question: Wer sollte Befugnisgrenze festlegen?
+options:
+- id: a
+  text: Plattformadministrator allein nach technischer Konfigurationsbefugnis
+- id: b
+  text: Verantwortliche Vorfall- und Geschäftseigentümer
+- id: c
+  text: Endpoint-Anbietersupport
+- id: d
+  text: Analystin, die Alarm zuerst sieht
+explanation:
+  correct: Automationsbefugnis wird von verantwortlichen Vorfall- und Geschäftseigentümern genehmigt und begrenzt.
+  wrong:
+    a: Administrator betreibt Plattform, hat aber womöglich keine Befugnis für Betriebsauswirkung.
+    c: Anbieter legt interne Risiko- und Freigabegrenze nicht fest.
+    d: Erste Analystin kennt Geschäftswirkung und Befugnis womöglich nicht.

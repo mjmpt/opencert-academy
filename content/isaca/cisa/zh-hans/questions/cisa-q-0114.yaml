@@ -1,0 +1,20 @@
+id: cisa-q-0114
+exam: cisa
+lang: zh-hans
+scenario: 团队拟增加容量，但服务依赖唯一的外部身份提供方，且没有替代方案。
+question: 审计人员应考虑什么？
+options:
+  - id: a
+    text: 评估可能阻断服务的依赖关系。
+  - id: b
+    text: 只检查磁盘空间是否充足。
+  - id: c
+    text: 是否展示供应商标志。
+  - id: d
+    text: 容量报告是否采用 PDF 格式。
+explanation:
+  correct: 可用性取决于外部身份验证和其他服务依赖，而不只是本地资源。
+  wrong:
+    b: 磁盘空间只是可能的限制之一。
+    c: 品牌展示不能证明可用性。
+    d: 报告格式不处理服务依赖。

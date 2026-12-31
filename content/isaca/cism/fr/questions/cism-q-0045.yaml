@@ -1,0 +1,22 @@
+id: cism-q-0045
+exam: cism
+lang: fr
+scenario: Un constat d’audit indique qu’une preuve de revue d’accès manque pour un compte fournisseur. Le portail du fournisseur
+  est indisponible pendant l’examen.
+question: Quelle est la meilleure décision sur le constat?
+options:
+- id: a
+  text: Consigner la lacune de preuve et vérifier les dossiers d’accès
+- id: b
+  text: Déclarer le contrôle efficace car le fournisseur a réussi une revue antérieure
+- id: c
+  text: Déclarer le compte compromis sans autre preuve
+- id: d
+  text: Supprimer le constat car la panne du portail échappe au contrôle du client
+explanation:
+  correct: L’évaluateur doit consigner précisément l’indisponibilité des preuves et établir un parcours de vérification du
+    contrôle.
+  wrong:
+    b: Une revue antérieure ne prouve pas les accès ni le fonctionnement actuel de la revue.
+    c: L’absence de preuve ne démontre pas une compromission.
+    d: La panne du portail ne supprime pas le besoin d’évaluer le risque d’accès fournisseur du client.

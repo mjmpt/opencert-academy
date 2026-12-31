@@ -1,0 +1,20 @@
+id: cisa-q-0080
+exam: cisa
+lang: es
+scenario: Un contrato de desarrollo define los entregables, pero no cómo se gestionarán los requisitos de seguridad, los defectos y los cambios de diseño.
+question: ¿Qué debe revisarse?
+options:
+  - id: a
+    text: Si se pueden quitar del contrato todos los requisitos.
+  - id: b
+    text: Solo el calendario de facturas.
+  - id: c
+    text: El plan de mercadeo del proveedor.
+  - id: d
+    text: Definir las responsabilidades de cambios, seguridad y aceptación.
+explanation:
+  correct: El ciclo de entrega debe asignar responsabilidades para cambios, requisitos de control, manejo de defectos y aceptación.
+  wrong:
+    a: Quitar requisitos debilita la rendición de cuentas.
+    c: El mercadeo no es un criterio de control.
+    b: El calendario de pago no aborda el aseguramiento de la entrega.

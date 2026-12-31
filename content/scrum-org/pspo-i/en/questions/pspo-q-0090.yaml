@@ -1,0 +1,49 @@
+id: pspo-q-0090
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Sprint Review includes executives but no frontline support staff who hear customer complaints.
+question: How should the Product Owner use this stakeholder evidence?
+options:
+- id: a
+  text: Treat executive feedback as complete stakeholder input.
+- id: b
+  text: Gather frontline evidence before generalizing.
+- id: c
+  text: Exclude support staff because they are not customers.
+- id: d
+  text: Let Developers decide which feedback is valid.
+answer:
+- b
+explanation:
+  correct: Stakeholder feedback is limited by who participated. Frontline support may hold relevant evidence about customer
+    outcomes.
+  wrong:
+    a: Executives may not experience frontline customer issues directly.
+    c: Support staff can provide useful context even if they are not end users.
+    d: Developers contribute technical perspective; the Product Owner evaluates product evidence.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: cism-q-0135
+exam: cism
+lang: fr
+scenario: Trois processus métier exigent une reprise au même moment, mais l’organisation ne peut en restaurer qu’un en premier.
+question: Qui doit valider la priorité métier ?
+options:
+- id: a
+  text: Les propriétaires des processus touchés, avec arbitrage exécutif des conflits dépassant leur autorité
+- id: b
+  text: Le fournisseur de sauvegarde selon les paramètres par défaut de son produit
+- id: c
+  text: L’administrateur système le plus récent
+- id: d
+  text: L’équipe ayant le plus grand serveur de reprise
+explanation:
+  correct: Les propriétaires métier comprennent l’impact des processus. Les dirigeants règlent les conflits hors de l’autorité
+    locale ou de la capacité partagée.
+  wrong:
+    b: Les valeurs par défaut d’un fournisseur ne déterminent pas la priorité métier de l’organisation.
+    c: Un administrateur technique renseigne la faisabilité, mais ne fixe pas les priorités de service de l’entreprise.
+    d: La capacité d’infrastructure ne détermine pas le processus le plus important pour l’entreprise.

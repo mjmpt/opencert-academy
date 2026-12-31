@@ -1,0 +1,21 @@
+id: cism-q-0044
+exam: cism
+lang: de
+scenario: Schwachstellenscan meldet kritisches Problem auf Produktionsserver. Eigentümer bestätigt installierte Software,
+  sagt aber, gefährdete Funktion sei abgeschaltet.
+question: Welche Belege sind vor Behandlungspriorität zu prüfen?
+options:
+- id: a
+  text: Nur ob Server im Anlageninventar steht
+- id: b
+  text: Nur Schweregrad des Scanners ohne Systemkontext
+- id: c
+  text: Version, Erreichbarkeit und Schutz prüfen
+- id: d
+  text: Zahl der Personen, die Bericht geöffnet haben
+explanation:
+  correct: Priorität hängt von tatsächlicher Konfiguration, Exposition und Kontrollen ab, nicht nur vom Scannerwert.
+  wrong:
+    a: Inventareintrag bestätigt Anlage, nicht exponierten Zustand.
+    b: Schweregrad ist ein Input, belegt aber weder Servicekontext noch kompensierende Schutzmaßnahmen.
+    d: Berichtszugriffe sagen nichts über Exposition oder Auswirkung.

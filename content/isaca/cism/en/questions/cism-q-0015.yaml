@@ -1,0 +1,48 @@
+id: cism-q-0015
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A high-risk exception exceeds the product owner’s approval limit. The current workflow routes it to the same owner
+  again, and the change window closes tomorrow.
+question: What should happen next?
+options:
+- id: a
+  text: Escalate evidence and options to authorized leadership
+- id: b
+  text: Allow the product owner to approve it because the deadline is near
+- id: c
+  text: Have the implementation engineer accept the remaining risk
+- id: d
+  text: Close the request so the approval limit no longer applies
+answer:
+- a
+explanation:
+  correct: A decision beyond delegated authority must reach the next authorized role with enough evidence to choose a response.
+  wrong:
+    b: Urgency does not expand the owner’s approval authority.
+    c: An implementation engineer may describe feasibility but does not automatically own business risk.
+    d: Closing the request does not remove the underlying exposure or bypass governance.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational structures, roles, and responsibilities
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

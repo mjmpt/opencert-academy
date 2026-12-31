@@ -1,0 +1,20 @@
+id: cism-q-0054
+exam: cism
+lang: es
+scenario: Una restricción reduce exposición, pero impide que un proveedor complete mantenimiento urgente de un servicio crítico.
+question: ¿Cómo comparar las opciones de tratamiento?
+options:
+- id: a
+  text: Elegir opción más estricta aunque bloquee operaciones
+- id: b
+  text: Comparar reducción de riesgo, impacto, costo y riesgo residual
+- id: c
+  text: Permitir acceso sin límite hasta la revisión anual
+- id: d
+  text: Pedir a seguridad que acepte el impacto operativo
+explanation:
+  correct: La comparación debe considerar protección y efecto sobre el servicio, además del riesgo restante.
+  wrong:
+    a: La opción más estricta puede crear una interrupción inaceptable.
+    c: Acceso irrestricto puede ampliar exposición sin salvaguardas.
+    d: Seguridad no acepta por sí sola consecuencias empresariales.

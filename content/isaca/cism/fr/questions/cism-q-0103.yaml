@@ -1,0 +1,21 @@
+id: cism-q-0103
+exam: cism
+lang: fr
+scenario: Un fournisseur transmet un fichier de données signé à un pipeline interne. Celui-ci traite le fichier même lorsque
+  des champs obligatoires manquent.
+question: Quelle mesure de protection de l’intégration faut-il ?
+options:
+- id: a
+  text: Valider les entrées et surveiller les dossiers rejetés
+- id: b
+  text: Supposer que la signature du fournisseur prouve l’exhaustivité des données
+- id: c
+  text: Laisser le pipeline compléter les valeurs manquantes sans consigner le changement
+- id: d
+  text: Désactiver tous les contrôles d’entrée pour garder le traitement disponible
+explanation:
+  correct: Le processus destinataire valide les données requises et rend les échecs visibles à un propriétaire.
+  wrong:
+    b: Une signature peut confirmer l’origine ou l’intégrité, mais ne prouve pas que le dossier respecte le schéma requis.
+    c: Des changements non consignés peuvent fausser les décisions métier et compliquer la traçabilité.
+    d: Supprimer la validation accroît le risque que des données incomplètes ou dangereuses touchent les opérations.

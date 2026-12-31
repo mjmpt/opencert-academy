@@ -1,0 +1,23 @@
+id: cism-q-0013
+exam: cism
+lang: fr
+scenario: Le compte d’un prestataire est resté actif après l’annonce de son départ. Les ressources humaines ont envoyé l’événement,
+  mais l’équipe applicative dit que l’exploitation des identités devait effectuer la suppression finale.
+question: Que faut-il d’abord examiner?
+options:
+- id: a
+  text: Si les ressources humaines doivent cesser d’envoyer les avis de départ
+- id: b
+  text: Confirmer le responsable, la tâche et l’escalade en cas d’échec
+- id: c
+  text: Si les prestataires doivent plutôt utiliser des comptes partagés
+- id: d
+  text: Si l’application doit désactiver automatiquement chaque compte sans revue
+explanation:
+  correct: La défaillance traverse plusieurs équipes. Il faut clarifier la responsabilité du transfert de bout en bout et
+    le traitement des exceptions.
+  wrong:
+    a: Les ressources humaines fournissent un événement faisant autorité. Arrêter les avis supprimerait une entrée nécessaire
+      sans réparer le transfert.
+    c: Les comptes partagés réduiraient la traçabilité individuelle et compliqueraient la gestion des départs.
+    d: L’automatisation peut aider, mais validation, responsabilité et traitement d’erreur doivent rester définis.

@@ -1,0 +1,21 @@
+id: cisa-q-0110
+exam: cisa
+lang: de
+scenario: Regulatorischer Bericht nutzt Tabelle mit persönlichen Kennungen und speichert Ausgabe in unverwaltetem
+  Ordner.
+question: Welche Sorge ist am direktesten?
+options:
+- id: a
+  text: Persönliches Konto hat Kennwort.
+- id: b
+  text: Bericht wird monatlich erstellt.
+- id: c
+  text: Tabelle enthält Formeln.
+- id: d
+  text: Zugriff, Änderungen und Aufbewahrung des Nutzerwerkzeugs steuern.
+explanation:
+  correct: Unverwaltete Kennungen und Speicher schwächen Zugriff, Integrität und Lebenszyklus.
+  wrong:
+    a: Kennwort allein ist keine angemessene Steuerung.
+    c: Formeln lassen sich steuern und sind nicht inhärent unsicher.
+    b: Monatliche Häufigkeit reduziert Exposition nicht.

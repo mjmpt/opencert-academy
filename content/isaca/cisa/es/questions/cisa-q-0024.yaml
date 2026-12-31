@@ -1,0 +1,20 @@
+id: cisa-q-0024
+exam: cisa
+lang: es
+scenario: Una empresa tiene 8.000 cambios de acceso durante el período de auditoría. El auditor quiere comprobar si se obtuvieron las aprobaciones requeridas.
+question: ¿Qué paso debe preceder a la selección de la muestra?
+options:
+  - id: a
+    text: Usar el mismo tamaño de muestra de la auditoría anterior sin reevaluarlo.
+  - id: b
+    text: Pedir a la gerencia que elija transacciones representativas.
+  - id: c
+    text: Seleccionar los primeros 25 registros de la exportación.
+  - id: d
+    text: Definir la población y el objetivo de muestreo.
+explanation:
+  correct: Una muestra defendible depende de una población definida y de los atributos pertinentes para el objetivo de auditoría.
+  wrong:
+    a: El tamaño de la muestra anterior quizá no corresponda al riesgo o población actuales.
+    c: Una selección por conveniencia puede estar sesgada.
+    b: Los elementos elegidos por la gerencia quizá no representen la población.

@@ -1,0 +1,23 @@
+id: cism-q-0103
+exam: cism
+lang: es
+scenario: Un proveedor entrega un archivo de datos firmado al pipeline interno. El pipeline procesa aunque
+  falten campos obligatorios.
+question: ¿Qué salvaguarda de integración se necesita?
+options:
+- id: a
+  text: Validar los datos de entrada y supervisar los registros rechazados
+- id: b
+  text: Suponer que la firma del proveedor demuestra que los datos están completos
+- id: c
+  text: Permitir que la integración complete los valores faltantes sin registrar el cambio
+- id: d
+  text: Desactivar todas las validaciones para mantener el procesamiento disponible
+explanation:
+  correct: El proceso receptor debe validar los datos requeridos y hacer visibles los fallos a una persona
+    responsable.
+  wrong:
+    b: Una firma puede demostrar origen o integridad, pero no que el registro cumpla el esquema requerido.
+    c: Los cambios no registrados pueden distorsionar decisiones empresariales y dificultar el rastreo
+      de errores.
+    d: Quitar la validación aumenta la probabilidad de que datos incompletos o inseguros afecten la operación.

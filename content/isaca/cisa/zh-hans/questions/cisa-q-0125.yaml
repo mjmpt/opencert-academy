@@ -1,0 +1,20 @@
+id: cisa-q-0125
+exam: cisa
+lang: zh-hans
+scenario: 供应商报告排除了受理后重新分类的工单，未解决事项也从响应指标中消失。
+question: 审计人员应比较什么证据？
+options:
+  - id: a
+    text: 根据原始工单历史重新计算指标。
+  - id: b
+    text: 查看供应商营销页面。
+  - id: c
+    text: 只查看供应商的汇总图表。
+  - id: d
+    text: 客户组织的员工总数。
+explanation:
+  correct: 验证指标可靠性时，应检查源数据和规则，包括重新分类和计时处理。
+  wrong:
+    d: 员工数量无法验证工单指标。
+    c: 汇总图表无法验证其基础数据。
+    b: 营销内容不是运营证据。

@@ -1,0 +1,20 @@
+id: cisa-q-0172
+exam: cisa
+lang: fr
+scenario: Un administrateur privilégié suit le cours général, sans formation spécifique sur l’accès d’urgence ou les preuves.
+question: Quelle lacune de formation existe ?
+options:
+  - id: a
+    text: L’administrateur doit créer son propre matériel
+  - id: b
+    text: Il a suivi trop de formation
+  - id: c
+    text: Supprimer la sensibilisation générale
+  - id: d
+    text: La formation omet les responsabilités des utilisateurs privilégiés
+explanation:
+  correct: La formation adaptée au rôle doit couvrir responsabilités privilégiées et incidents.
+  wrong:
+    c: La sensibilisation de base reste utile.
+    a: Le programme doit créer et approuver le contenu par rôle.
+    b: La participation seule ne prouve pas un excès de formation.

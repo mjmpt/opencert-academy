@@ -1,0 +1,20 @@
+id: pspo-q-0033
+exam: pspo-i
+lang: zh-hans
+scenario: 团队进行原型测试，但无论结果如何，路线图选择都不会改变。
+question: 主要问题是什么？
+options:
+- id: a
+  text: 实验结果无法改变任何决策。
+- id: b
+  text: 开始前应该招募更多用户。
+- id: c
+  text: Product Owner应该以正式发布替代原型。
+- id: d
+  text: 测试后不能再调整路线图。
+explanation:
+  correct: 实验只有在证据能影响决策时才有用。如果任何结果都导向同一行动，这一步学习可能不值得其成本。
+  wrong:
+    b: 样本量也许重要，但这里的缺陷是结果不能改变选择。
+    c: 更大规模发布增加成本，却无法修复决策与实验之间的脱节。
+    d: 新信息出现后可以调整产品计划。

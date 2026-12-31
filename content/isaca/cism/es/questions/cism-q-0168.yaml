@@ -1,0 +1,20 @@
+id: cism-q-0168
+exam: cism
+lang: es
+scenario: Tras aislar un endpoint, cesa la alerta. El host sigue encendido y la recopilación forense está incompleta.
+question: ¿Cómo se verifica la contención?
+options:
+- id: a
+  text: Marcarla como exitosa porque cesó la alerta
+- id: b
+  text: Reanudar el uso para ver si vuelve la alerta
+- id: c
+  text: Verificar aislamiento y vigilar indicadores relacionados mientras se preserva el host
+- id: d
+  text: Borrar el registro después de ponerlo en cuarentena
+explanation:
+  correct: Hay que confirmar el límite de aislamiento y vigilar actividad sin destruir evidencia.
+  wrong:
+    a: El cese de una alerta puede indicar pérdida de telemetría, no contención efectiva.
+    b: Reanudar uso antes de validar aislamiento puede exponer el servicio o alterar evidencia.
+    d: Borrar el registro elimina datos necesarios para evaluar la contención.

@@ -1,0 +1,20 @@
+id: cisa-q-0105
+exam: cisa
+lang: es
+scenario: Un operador vuelve a ejecutar manualmente un trabajo nocturno después de una alerta, pero no comprueba si la ejecución anterior terminó parcialmente.
+question: ¿Cuál es el riesgo clave?
+options:
+  - id: a
+    text: No se deben enviar alertas a los operadores.
+  - id: b
+    text: Todos los reintentos carecen de autorización.
+  - id: c
+    text: El operador actuó demasiado rápido sin importar el estado del trabajo.
+  - id: d
+    text: Revisar el estado parcial y los controles de reinicio antes de repetirlo.
+explanation:
+  correct: Los procedimientos de reinicio deben considerar la finalización parcial y conservar la integridad de las transacciones.
+  wrong:
+    c: La rapidez por sí sola no es el problema. Importa el estado.
+    a: Los operadores necesitan alertas para gestionar fallos.
+    b: Los reintentos pueden autorizarse si están controlados.

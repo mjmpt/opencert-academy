@@ -1,0 +1,22 @@
+id: cism-q-0010
+exam: cism
+lang: fr
+scenario: Une règle de conservation contredit une clause de suppression client pour un jeu de données. Le propriétaire du
+  service demande à la sécurité de choisir afin que le lancement continue.
+question: Quelle est la meilleure réponse de gestion?
+options:
+- id: a
+  text: Appliquer la règle la plus facile à automatiser
+- id: b
+  text: Clarifier périmètre juridique et autorité avant approbation
+- id: c
+  text: Garder les données indéfiniment pendant les discussions
+- id: d
+  text: Suivre la clause client sans vérifier les autres obligations
+explanation:
+  correct: Le conflit apparent demande une interprétation qualifiée du périmètre et de l’autorité. Documentez-le et évitez
+    un choix juridique non étayé.
+  wrong:
+    a: La facilité technique ne détermine pas l’obligation applicable.
+    c: La conservation indéfinie crée une exposition et peut enfreindre des obligations.
+    d: La clause compte, mais il faut vérifier les autres devoirs applicables.

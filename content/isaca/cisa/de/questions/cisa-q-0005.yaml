@@ -1,0 +1,25 @@
+id: cisa-q-0005
+exam: cisa
+lang: de
+scenario: Ein Auditor soll kundenspezifische Datenbanklogik bewerten, verfügt aber
+  nicht über die Fähigkeiten zur Codeprüfung.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Die gesamte Prüfung ohne Besprechung von Umfang oder Unterstützung stoppen.
+- id: b
+  text: Die Zusicherung des Codeverantwortlichen akzeptieren, dass die Logik korrekt
+    ist.
+- id: c
+  text: Aus einem Screenshot der Konfiguration eine Schlussfolgerung ziehen.
+- id: d
+  text: Qualifizierte technische Unterstützung für die Prüfungsfrage einholen.
+explanation:
+  correct: Fachleute sollten nur Arbeit übernehmen, die sie mit ausreichender Kompetenz
+    ausführen können. Qualifizierte Unterstützung kann einen spezialisierten Teil
+    des Auftrags abdecken.
+  wrong:
+    c: Ein Screenshot belegt möglicherweise nicht, wie sich die Logik verhält.
+    a: Eine Kompetenzlücke ist durch Umfangs- und Ressourcenentscheidungen zu behandeln,
+      nicht durch einen unerklärten Abbruch.
+    b: Die Aussage des Codeverantwortlichen ist keine unabhängige Bestätigung.

@@ -1,0 +1,49 @@
+id: cism-q-0073
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The security team has funds for a new monitoring tool but lacks staff who can maintain integrations and investigate
+  its output.
+question: Which resource plan is most defensible?
+options:
+- id: a
+  text: Buy the tool now and expect existing staff to absorb all added work
+- id: b
+  text: Compare resource choices against service outcomes
+- id: c
+  text: Cancel monitoring improvements because staffing is not available today
+- id: d
+  text: Measure success only by the number of enabled features
+answer:
+- b
+explanation:
+  correct: The program should compare combined capability options and include operating needs, not treat technology as a standalone
+    solution.
+  wrong:
+    a: Assuming capacity can leave integrations and alerts unsupported.
+    c: The organization can evaluate staged or alternative options rather than abandon the capability goal.
+    d: Enabled features do not show whether the service can detect and respond effectively.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program resources
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

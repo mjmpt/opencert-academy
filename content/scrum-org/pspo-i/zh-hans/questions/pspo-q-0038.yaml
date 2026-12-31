@@ -1,0 +1,20 @@
+id: pspo-q-0038
+exam: pspo-i
+lang: zh-hans
+scenario: 由于一项法规被撤销，Sprint Goal不再有价值。
+question: 谁可以取消Sprint？
+options:
+- id: a
+  text: 范围变化时Scrum Master可以取消。
+- id: b
+  text: Sprint Goal过时时Product Owner可以取消。
+- id: c
+  text: Sprint Review后任何利益相关者都可以取消。
+- id: d
+  text: Developers必须先完成全部事项再讨论取消。
+explanation:
+  correct: Sprint Goal过时时，Product Owner有权取消Sprint。
+  wrong:
+    a: 范围变化本身不会赋予Scrum Master取消权。
+    c: 利益相关者没有此权限。
+    d: Goal过时时，Product Owner可以取消，而无需要求完成所有事项。

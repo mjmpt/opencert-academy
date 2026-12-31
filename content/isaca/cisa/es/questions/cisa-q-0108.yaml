@@ -1,0 +1,20 @@
+id: cisa-q-0108
+exam: cisa
+lang: es
+scenario: Una fuente de datos se cifra durante el tránsito, pero el equipo receptor no puede confirmar la autenticidad del origen ni la integridad de los datos.
+question: ¿Qué brecha de aseguramiento permanece?
+options:
+  - id: a
+    text: La fuente es segura porque es confidencial.
+  - id: b
+    text: Validar la integridad, el origen y la integridad completa de los datos.
+  - id: c
+    text: Se debe quitar el cifrado.
+  - id: d
+    text: El equipo receptor debe aceptar todos los registros.
+explanation:
+  correct: El transporte confidencial por sí solo no demuestra la autenticidad del remitente ni que los registros sean completos y correctos.
+  wrong:
+    d: Los datos no verificados no deben aceptarse sin comprobaciones de control.
+    a: La confidencialidad es solo una propiedad de aseguramiento.
+    c: El cifrado contribuye a la protección y no debe quitarse sin motivo.

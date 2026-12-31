@@ -1,0 +1,20 @@
+id: pspo-q-0084
+exam: pspo-i
+lang: ja
+scenario: Product Backlog itemに明確な利用者成果がありませんが、ステークホルダーは「戦略的」と呼んでいます。
+question: ニーズとリスクを反映するBacklog対応はどれですか。
+options:
+- id: a
+  text: 戦略的と呼ばれたので最上位に置く。
+- id: b
+  text: 戦略はScrum成果物ではないので却下する。
+- id: c
+  text: Developersに事業戦略を推測させる。
+- id: d
+  text: どの選択と製品成果を支えるか尋ねる。
+explanation:
+  correct: 戦略というラベルを順序付けに使うには、事業上の選択と製品成果への明確なつながりが必要です。
+  wrong:
+    a: ラベルだけでは根拠にも判断理由にもなりません。
+    b: 戦略は成果物ではなくても製品判断に影響します。
+    c: Developersは選択肢を出しますが、見えない事業背景を推測すべきではありません。

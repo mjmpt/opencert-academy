@@ -1,0 +1,21 @@
+id: cisa-q-0054
+exam: cisa
+lang: de
+scenario: Analytics-Team will Supportchats mit Standortdaten kombinieren, um Kundenabwanderung vorherzusagen.
+  Datenschutzhinweis beschreibt Quellen getrennt.
+question: Was muss Datenschutzsteuerung klären?
+options:
+- id: a
+  text: Nur Verschlüsselung der Quelldateien.
+- id: b
+  text: Ob Vorhersagemodell ein praktisches Dashboard hat.
+- id: c
+  text: Zweck, Transparenz, Minimierung und Aufbewahrung bewerten.
+- id: d
+  text: Ob Anbieter Datenschutzerklärung besitzt.
+explanation:
+  correct: Kombination erzeugt neue Datenschutzfolgen über Zweck und Lebenszyklus.
+  wrong:
+    d: Anbietererklärung belegt nicht, dass Organisationsnutzung passt.
+    a: Verschlüsselung ist eine Schutzmaßnahme, keine vollständige Prüfung.
+    b: Bedienbarkeit behandelt keine Datenschutzwirkung.

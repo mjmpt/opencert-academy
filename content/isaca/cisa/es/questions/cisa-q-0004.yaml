@@ -1,0 +1,20 @@
+id: cisa-q-0004
+exam: cisa
+lang: es
+scenario: Un gerente cuestiona un hallazgo de auditoría y entrega un historial del flujo de trabajo que no se incluyó en la evidencia original.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Descartar el historial del flujo porque llegó después del trabajo de campo.
+  - id: b
+    text: Mantener intacto el hallazgo original para demostrar independencia.
+  - id: c
+    text: Evaluar la nueva evidencia y revisar la conclusión si corresponde.
+  - id: d
+    text: Retirar el hallazgo porque la gerencia no está de acuerdo.
+explanation:
+  correct: La objetividad exige evaluar la evidencia pertinente, incluida la entregada en una respuesta. La conclusión final debe reflejar la evidencia y los criterios.
+  wrong:
+    b: La independencia no significa negarse a considerar evidencia pertinente.
+    d: El desacuerdo por sí solo no refuta un hallazgo.
+    a: La nueva evidencia puede ser pertinente y debe evaluarse, no excluirse automáticamente.

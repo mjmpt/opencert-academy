@@ -1,0 +1,22 @@
+id: cism-q-0039
+exam: cism
+lang: fr
+scenario: Un nouveau rapport de menace concerne un fournisseur utilisé par une unité métier. Son service n’apparaît pas au
+  tableau de bord des risques de l’entreprise, car l’unité a été acquise récemment.
+question: Que doit faire l’équipe de gestion des risques?
+options:
+- id: a
+  text: Clore l’alerte car le fournisseur est absent du tableau de bord approuvé
+- id: b
+  text: Évaluer les services acquis et leurs dépendances
+- id: c
+  text: Appliquer la note de risque maximale de l’entreprise à chaque fournisseur
+- id: d
+  text: Demander à l’éditeur du rapport de décider si le fournisseur est important
+explanation:
+  correct: L’absence du tableau de bord peut signaler une lacune d’inventaire. Évaluez l’exposition réelle et actualisez les
+    dossiers de gouvernance si elle est importante.
+  wrong:
+    a: L’absence d’un tableau de bord ne prouve pas l’absence d’un fournisseur ou d’un risque.
+    c: Une note maximale uniforme ne constitue pas une évaluation raisonnée de chaque service.
+    d: L’organisation doit évaluer sa relation fournisseur et son contexte métier.

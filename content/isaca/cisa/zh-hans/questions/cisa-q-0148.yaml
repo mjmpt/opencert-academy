@@ -1,0 +1,20 @@
+id: cisa-q-0148
+exam: cisa
+lang: zh-hans
+scenario: 承包商门禁卡有效一年，但项目只有六周，发起人也没有撤销访问的提醒。
+question: 审计人员应建议什么？
+options:
+  - id: a
+    text: 相信承包商会主动归还门禁卡。
+  - id: b
+    text: 只检查摄像记录保留设置。
+  - id: c
+    text: 将承包商访问权限限制在项目期间。
+  - id: d
+    text: 允许所有承包商使用主入口。
+explanation:
+  correct: 物理访问应有时限，并在业务需要结束后撤销。
+  wrong:
+    d: 应评估入口控制，而不是大范围放宽。
+    b: 保留录像不会撤销有效门禁卡。
+    a: 自愿归还不是可靠的撤销控制。

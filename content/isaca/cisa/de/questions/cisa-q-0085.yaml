@@ -1,0 +1,21 @@
+id: cisa-q-0085
+exam: cisa
+lang: de
+scenario: Release-Kandidat besteht Funktionstest, aber Rollenrechte wurden nach neuer Gruppenabbildung
+  nicht getestet.
+question: Was sollte Auditor vor Veröffentlichung empfehlen?
+options:
+- id: a
+  text: Auf frühere Freigabe vertrauen, weil Funktion gleich ist.
+- id: b
+  text: Berechtigung geänderter Rollen testen.
+- id: c
+  text: Aufgrund vieler Testfälle freigeben.
+- id: d
+  text: Zuerst bereitstellen und Nutzer melden lassen.
+explanation:
+  correct: Gruppenabbildung kann Zugriff ändern und ist gegen erwartete Rechte zu testen.
+  wrong:
+    c: Testzahl belegt relevante Abdeckung nicht.
+    d: Nutzermeldung ersetzt keine Releaseprüfung.
+    a: Vorige Ergebnisse decken geändertes Identitätsverhalten womöglich nicht ab.

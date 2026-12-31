@@ -1,0 +1,20 @@
+id: cisa-q-0110
+exam: cisa
+lang: fr
+scenario: Un tableur de rapport réglementaire utilise un compte personnel et stocke les sorties dans un dossier non géré.
+question: Quelle préoccupation est la plus directe ?
+options:
+  - id: a
+    text: Le compte personnel possède un mot de passe
+  - id: b
+    text: Le rapport est mensuel
+  - id: c
+    text: Le tableur contient des formules
+  - id: d
+    text: Contrôler accès, changements et conservation de l’outil utilisateur
+explanation:
+  correct: Des comptes et stockages non gérés affaiblissent l’accès, l’intégrité et le cycle de vie de l’information.
+  wrong:
+    a: Un mot de passe seul ne constitue pas une gouvernance adéquate.
+    c: Les formules peuvent être contrôlées et ne sont pas intrinsèquement risquées.
+    b: La fréquence mensuelle ne réduit pas l’exposition.

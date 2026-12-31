@@ -1,0 +1,20 @@
+id: cisa-q-0120
+exam: cisa
+lang: fr
+scenario: Une référence de configuration est mise à jour après une revue sécurité, mais les équipes ignorent quels paramètres corriger et pour quand.
+question: Que manque-t-il ?
+options:
+  - id: a
+    text: Des responsables de déploiement et le suivi de l’adoption
+  - id: b
+    text: Un nouveau format d’inventaire serveur
+  - id: c
+    text: Une nouvelle revue de sécurité
+  - id: d
+    text: Un document de référence plus long
+explanation:
+  correct: Une référence nécessite un déploiement responsable et un processus d’exception pour devenir une configuration réelle.
+  wrong:
+    d: La longueur ne met pas en œuvre les paramètres.
+    b: Le format d’inventaire ne déclenche pas la correction.
+    c: La revue peut être valide; le manque concerne le suivi.

@@ -1,0 +1,22 @@
+id: cisa-q-0009
+exam: cisa
+lang: de
+scenario: Ein Spezialist entdeckt ein technisches Problem, aber die Prüfungsleitung
+  kann nicht erklären, wie es das Kontrollziel beeinflusst.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Die Formulierung des Spezialisten ungeprüft in den Bericht übernehmen.
+- id: b
+  text: Das Problem ohne weitere Analyse als bestätigte Geschäftsauswirkung behandeln.
+- id: c
+  text: Das Ergebnis ausschließen, weil die Leitung keine technische Fachkraft ist.
+- id: d
+  text: Die Nachweise des Spezialisten bewerten und ihre Relevanz dokumentieren.
+explanation:
+  correct: Die Leitung muss verstehen, ob die Arbeit des Spezialisten das Prüfungsziel
+    stützt und wie sie die Schlussfolgerung beeinflusst.
+  wrong:
+    b: Ein technischer Zustand belegt nicht automatisch eine Geschäftsauswirkung.
+    a: Die Prüfungsleitung bleibt für Bewertung und Relevanz der Arbeit verantwortlich.
+    c: Fehlende Fachkenntnis kann durch Beratung und Erläuterung adressiert werden.

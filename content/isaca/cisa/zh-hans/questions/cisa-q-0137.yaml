@@ -1,0 +1,20 @@
+id: cisa-q-0137
+exam: cisa
+lang: zh-hans
+scenario: 生产管理员能用同一账户删除在线数据和备份副本。
+question: 应检查什么保护措施？
+options:
+  - id: a
+    text: 管理员是否能查看仪表板。
+  - id: b
+    text: 是否有保留政策标题。
+  - id: c
+    text: 将备份与生产访问和故障隔离。
+  - id: d
+    text: 备份是否在白天运行。
+explanation:
+  correct: 共享管理权限会使备份暴露于相同的入侵或破坏行为。
+  wrong:
+    a: 仪表板可见性不是主要风险。
+    d: 运行时间不能证明保护措施充分。
+    b: 政策标题不能证明实施情况。

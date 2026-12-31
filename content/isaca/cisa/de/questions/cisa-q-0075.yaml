@@ -1,0 +1,20 @@
+id: cisa-q-0075
+exam: cisa
+lang: de
+scenario: Anbieter liefert wichtiges Modul, aber niemand ist für Integrationstest oder Abnahme zuständig.
+question: Was sollte Projektverantwortlicher festlegen?
+options:
+- id: a
+  text: Rechnungsfreigabe als einzige Fertigprüfung.
+- id: b
+  text: Öffentliche Ankündigung vor Tests.
+- id: c
+  text: Modul sei akzeptabel, weil es kompiliert.
+- id: d
+  text: Zuständigkeit für Integrationstest und Abnahme vergeben.
+explanation:
+  correct: Eigentum und Abnahmekriterien gelten auch für integrierte Lieferungen.
+  wrong:
+    a: Zahlung belegt weder Funktion noch Kontrolle.
+    c: Kompilierung belegt keine Anforderungen oder Schnittstellen.
+    b: Kommunikation validiert Lieferung nicht.

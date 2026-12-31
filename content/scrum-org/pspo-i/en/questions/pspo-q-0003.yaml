@@ -1,0 +1,50 @@
+id: pspo-q-0003
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A library consortium’s Product Goal says, “Deploy the central identity platform by September.” Branches report that
+  patrons need reservations during network outages.
+question: What is the main weakness in the goal?
+options:
+- id: a
+  text: It has no Product Backlog items attached to it.
+- id: b
+  text: It should be replaced with a Sprint Goal for every branch.
+- id: c
+  text: It names a solution and date, not the target state.
+- id: d
+  text: It asks stakeholders to provide too much detail.
+answer:
+- c
+explanation:
+  correct: The Product Goal describes a future state of the product. Naming a technology and date may leave the patron outcome
+    and outage constraint unstated.
+  wrong:
+    a: Backlog items can emerge toward the goal; the absence of a list is not the central weakness.
+    b: A Product Goal is a longer-term target. Sprint Goals are objectives for individual Sprints.
+    d: Stakeholder input can help clarify needs, but the stated goal’s key problem is solution focus.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

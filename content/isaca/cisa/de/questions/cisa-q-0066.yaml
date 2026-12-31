@@ -1,0 +1,21 @@
+id: cisa-q-0066
+exam: cisa
+lang: de
+scenario: Beschaffung stützt sich auf zwei Jahre alten Anbieterfragebogen. Dienst verarbeitet sensiblere
+  Daten und nutzt neuen Unterauftragnehmer.
+question: Was ist der beste nächste Schritt?
+options:
+- id: a
+  text: Sorgfaltsprüfung für geänderten Umfang und Anbieter erneuern.
+- id: b
+  text: Alten genehmigten Fragebogen akzeptieren.
+- id: c
+  text: Anbieter aus Risikoregister entfernen.
+- id: d
+  text: Ohne Beleg fragen, ob sich nichts geändert hat.
+explanation:
+  correct: Drittprüfung muss aktuellen Umfang, Daten und Abhängigkeit entsprechen.
+  wrong:
+    b: Frühere Genehmigung belegt keine heutige Lage.
+    d: Aussage ist mit aktualisiertem Beleg zu stützen.
+    c: Externe Dienste bleiben im Risikoumfang.

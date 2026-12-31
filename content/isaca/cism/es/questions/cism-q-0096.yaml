@@ -1,0 +1,23 @@
+id: cism-q-0096
+exam: cism
+lang: es
+scenario: La dirección ve conteos mensuales de escaneos, pero no sabe si servicios importantes tienen
+  cobertura ni si se corrigieron hallazgos.
+question: ¿Qué diseño de métrica apoyaría mejor una decisión?
+options:
+- id: a
+  text: Definir la población, la cobertura, la evidencia, el responsable y el umbral de decisión
+- id: b
+  text: Aumentar en un 25 % la meta del número de análisis
+- id: c
+  text: Informar solo el número de licencias de análisis compradas
+- id: d
+  text: Combinar los análisis y la capacitación completada en un único total
+explanation:
+  correct: Una métrica útil define alcance y resultados, asigna a una persona responsable y vincula un
+    umbral con una acción de dirección.
+  wrong:
+    b: Hacer más análisis no demuestra que los servicios críticos estén cubiertos ni que se hayan resuelto
+      los hallazgos.
+    c: El número de licencias es un dato de entrada, no una medida del resultado de seguridad.
+    d: Sumar recuentos de actividades distintas produce un total con escaso valor para decidir.

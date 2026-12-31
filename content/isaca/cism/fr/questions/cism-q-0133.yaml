@@ -1,0 +1,22 @@
+id: cism-q-0133
+exam: cism
+lang: fr
+scenario: Un fournisseur de santé fixe un objectif de reprise pour le portail patient. La vérification d’identité dépend d’un
+  autre fournisseur qui n’a pas été inclus dans l’analyse.
+question: Que doit faire le propriétaire du processus ?
+options:
+- id: a
+  text: Cartographier la dépendance d’identité avec les deux propriétaires de service
+- id: b
+  text: Conserver l’objectif, car le portail est hébergé avec redondance
+- id: c
+  text: Retirer la vérification d’identité du périmètre de service
+- id: d
+  text: Demander au fournisseur du portail d’accepter le risque de reprise
+explanation:
+  correct: Les attentes de reprise dépendent des services associés. Le fournisseur d’identité est inclus dans l’analyse d’impact
+    et de faisabilité.
+  wrong:
+    b: La redondance du portail ne rétablit pas le service complet si l’identité reste indisponible.
+    c: Exclure une fonction métier nécessaire sous-estime les exigences de service.
+    d: Un fournisseur n’accepte pas automatiquement le risque métier de l’organisation.

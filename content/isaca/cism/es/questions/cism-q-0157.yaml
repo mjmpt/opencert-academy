@@ -1,0 +1,21 @@
+id: cism-q-0157
+exam: cism
+lang: es
+scenario: La plataforma puede aislar dispositivos automáticamente, pero el procedimiento no dice cuándo puede actuar sin aprobación
+  humana.
+question: ¿Quién debe establecer ese límite de autoridad?
+options:
+- id: a
+  text: El administrador de plataforma por sí solo
+- id: b
+  text: Los responsables de incidentes y negocio bajo la política y delegaciones aprobadas
+- id: c
+  text: El soporte del proveedor de endpoint
+- id: d
+  text: El analista que detecta primero la alerta
+explanation:
+  correct: Los responsables autorizados deben aprobar límites de automatización y documentarlos en la política.
+  wrong:
+    a: Administrar la plataforma no concede autoridad sobre el impacto operativo.
+    c: El proveedor no define los límites internos de riesgo y aprobación del cliente.
+    d: El primer analista puede desconocer el impacto empresarial y no tener autoridad delegada.

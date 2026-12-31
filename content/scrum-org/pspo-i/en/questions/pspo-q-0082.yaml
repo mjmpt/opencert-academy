@@ -1,0 +1,50 @@
+id: pspo-q-0082
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Goal is to reduce customer effort during onboarding. A proposed feature increases effort but reduces internal
+  support costs.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Approve it because support costs fall.
+- id: b
+  text: Check the tradeoff against the Product Goal.
+- id: c
+  text: Reject it because customer effort must never rise.
+- id: d
+  text: Replace the Product Goal with a support-cost target.
+answer:
+- b
+explanation:
+  correct: Product value includes customer and business context. The Product Owner should inspect the tradeoff against the
+    target rather than apply one measure alone.
+  wrong:
+    a: Lower support cost may be offset by worse customer effort.
+    c: Tradeoffs require context; no single measure is absolute.
+    d: A local cost target may distort the intended product outcome.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pspo-q-0058
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Planning时，Product Owner说团队必须在Sprint前半完成所有事项。
+question: 哪项Scrum职责应引导团队的回应？
+options:
+- id: a
+  text: Product Owner负责排序Backlog，所以应接受要求。
+- id: b
+  text: 讨论价值和目标，由Developers制定计划。
+- id: c
+  text: 请Scrum Master保证范围。
+- id: d
+  text: 让利益相关者逐项分配工作。
+explanation:
+  correct: Product Owner提出产品价值并协作确定Sprint Goal。Developers选择事项并制定计划。
+  wrong:
+    a: Backlog排序不允许Product Owner指挥Sprint计划。
+    c: Scrum Master不能保证交付范围。
+    d: 利益相关者不会给Developers分配工作。

@@ -1,0 +1,48 @@
+id: pspo-q-0074
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The Product Backlog has a high-value item blocked by an unresolved access decision.
+question: What backlog action best reflects the stated need and risk?
+options:
+- id: a
+  text: Leave the item at the top without noting the block.
+- id: b
+  text: Expose the access block and order its resolution.
+- id: c
+  text: Assign a Developer to obtain access.
+- id: d
+  text: Remove the Product Goal until access is granted.
+answer:
+- b
+explanation:
+  correct: The dependency affects feasibility and should be transparent. A bounded next step can reduce uncertainty.
+  wrong:
+    a: An invisible dependency misleads stakeholders and the team.
+    c: The Product Owner does not assign individual implementation work.
+    d: One blocker does not automatically invalidate the Product Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

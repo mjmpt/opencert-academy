@@ -1,0 +1,20 @@
+id: cisa-q-0061
+exam: cisa
+lang: es
+scenario: Un ingeniero de claves es la única persona que puede recuperar un sistema crítico. Planea irse el mes próximo.
+question: ¿Qué respuesta al riesgo debe considerar la gerencia?
+options:
+  - id: a
+    text: Quitar el sistema del inventario.
+  - id: b
+    text: Transferir conocimientos y probar una cobertura de recuperación calificada.
+  - id: c
+    text: Esperar a que quede vacante el puesto antes de planificar.
+  - id: d
+    text: Emitir una política que recuerde al ingeniero estar disponible.
+explanation:
+  correct: La dependencia de una sola persona debe gestionarse mediante sucesión, documentación y capacidad alternativa probada.
+  wrong:
+    a: Quitar el sistema del inventario oculta el riesgo en lugar de gestionarlo.
+    c: La planificación debe ocurrir antes de perder la experiencia.
+    d: Una política no crea capacidad alternativa.

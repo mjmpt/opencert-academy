@@ -1,0 +1,49 @@
+id: pspo-q-0048
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During Planning, a Product Owner arrives with a task list and names assigned to each task.
+question: Which Scrum accountability should guide the response?
+options:
+- id: a
+  text: Keep the assignments because the goal is urgent.
+- id: b
+  text: Ask the Scrum Master to assign the tasks instead.
+- id: c
+  text: Let stakeholders choose task owners.
+- id: d
+  text: Share product context and let Developers plan the work.
+answer:
+- d
+explanation:
+  correct: Developers create the Sprint Backlog plan and decide how to perform the work. The Product Owner contributes product
+    direction.
+  wrong:
+    a: Urgency does not change Developer accountability.
+    b: Task assignment is not the Scrum Master’s accountability.
+    c: Stakeholders do not manage the Developers’ internal work.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

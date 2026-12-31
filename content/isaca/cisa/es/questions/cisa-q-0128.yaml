@@ -1,0 +1,20 @@
+id: cisa-q-0128
+exam: cisa
+lang: es
+scenario: Un informe mensual de facturación se deriva de registros de base de datos, pero las diferencias con la aplicación se corrigen manualmente sin rastro de conciliación.
+question: ¿Cuál es la preocupación clave de integridad?
+options:
+  - id: a
+    text: La base de datos tiene una copia de respaldo.
+  - id: b
+    text: El informe se imprime cada mes.
+  - id: c
+    text: Las correcciones carecen de un registro de aprobación rastreable.
+  - id: d
+    text: La aplicación y la base de datos usan pantallas distintas.
+explanation:
+  correct: Los cambios manuales necesitan autorización, evidencia de estado anterior y posterior, y conciliación para conservar la integridad.
+  wrong:
+    b: La frecuencia no explica la brecha de control.
+    d: El diseño de pantalla no es el problema de integridad.
+    a: Las copias de respaldo ayudan a la recuperación, pero no validan correcciones.

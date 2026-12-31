@@ -1,0 +1,21 @@
+id: cisa-q-0094
+exam: cisa
+lang: de
+scenario: Abrechnungsdienst läuft sechs Monate. Projekt schloss nach Start, Vorfälle, Nutzen und Kontrollleistung
+  wurden nicht geprüft.
+question: Was sollte Nachprüfung bewerten?
+options:
+- id: a
+  text: Ob Nutzende Startdatum erinnern.
+- id: b
+  text: Ob Anbieter Schlussrechnung stellte.
+- id: c
+  text: Ergebnisse, Kontrollen, Fehler und realisierten Nutzen prüfen.
+- id: d
+  text: Nur ob Zeitplan eingehalten wurde.
+explanation:
+  correct: Nachprüfung bewertet, ob System Geschäft und Kontrollziel im Betrieb erfüllt.
+  wrong:
+    b: Rechnungsabschluss belegt Leistung nicht.
+    d: Zeitplan allein misst keine Ergebnisse.
+    a: Datumswissen gibt keine Zusicherung.

@@ -1,0 +1,21 @@
+id: cism-q-0169
+exam: cism
+lang: fr
+scenario: Un fournisseur cloud confirme un événement de sécurité touchant un service, mais le client n’a pas confirmé quels
+  dossiers ont été consultés.
+question: Que doit préparer d’abord le coordonnateur des communications ?
+options:
+- id: a
+  text: Cartographier les faits confirmés, les obligations, les responsables, les délais et les canaux de communication
+- id: b
+  text: Une déclaration publique donnant un nombre estimatif de dossiers
+- id: c
+  text: Une notification identique pour tous les publics
+- id: d
+  text: La promesse qu’aucune donnée client n’a été touchée
+explanation:
+  correct: Un registre structuré des faits et obligations favorise une communication exacte, rapide et adaptée au public.
+  wrong:
+    b: Une estimation peut présenter incorrectement l’impact avant que les preuves sources ne l’étayent.
+    c: Les publics peuvent avoir des obligations, délais et contenus requis différents.
+    d: Les preuves disponibles ne permettent pas d’affirmer qu’aucun dossier n’a été touché.

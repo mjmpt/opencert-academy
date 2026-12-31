@@ -1,0 +1,20 @@
+id: cisa-q-0010
+exam: cisa
+lang: es
+scenario: El propietario de un proceso ofrece guardar los papeles de trabajo del equipo auditor en una unidad compartida de acceso amplio.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Cargar solo capturas de pantalla y dejar los archivos de evidencia en el correo electrónico.
+  - id: b
+    text: Aceptar la unidad y retirar el acceso cuando termine la auditoría.
+  - id: c
+    text: Usar la unidad porque la controla el propietario del proceso.
+  - id: d
+    text: Usar un repositorio aprobado con acceso restringido.
+explanation:
+  correct: Los papeles de trabajo pueden contener material confidencial. El acceso debe controlarse durante el encargo, no solo después de que termine.
+  wrong:
+    a: Las capturas y el correo pueden exponer la misma información sensible y debilitar el control de la evidencia.
+    b: Restringir el acceso más adelante deja la información expuesta durante la auditoría.
+    c: Que la unidad pertenezca al propietario del proceso no justifica el acceso amplio.

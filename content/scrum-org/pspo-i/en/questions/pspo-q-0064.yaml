@@ -1,0 +1,49 @@
+id: pspo-q-0064
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Developers discover a shared authentication service could block three high-value items.
+question: What backlog action best reflects the stated need and risk?
+options:
+- id: a
+  text: Order the three items first to show demand.
+- id: b
+  text: Ignore it because the service belongs to another team.
+- id: c
+  text: Ask stakeholders to split the integration tasks.
+- id: d
+  text: Inspect the shared dependency before forecasting dependent items.
+answer:
+- d
+explanation:
+  correct: A dependency affecting several items can change feasibility and ordering. The Product Owner should make the product
+    risk visible.
+  wrong:
+    a: Demand does not remove the dependency.
+    b: External ownership does not remove product risk.
+    c: Stakeholders do not create the Developers’ implementation plan.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

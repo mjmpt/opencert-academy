@@ -1,0 +1,20 @@
+id: pspo-q-0096
+exam: pspo-i
+lang: ja
+scenario: 緊急規制で製品ニーズが置き換わり、チームはSprint Goalを達成できなくなりました。
+question: 自己管理を保ちつつどう応じるべきですか。
+options:
+- id: a
+  text: Developersが多数決でSprintを中止する。
+- id: b
+  text: Scrum Masterが古い作業を終えるためSprintを延長する。
+- id: c
+  text: ステークホルダーがDevelopersに新Goalを直接割り当てる。
+- id: d
+  text: Goalが陳腐化した場合、Product Ownerは中止できる。
+explanation:
+  correct: Sprint Goalが陳腐化した場合、Product OwnerにはSprintを中止する権限があります。
+  wrong:
+    a: Developersは計画を適応しますが、中止権限はありません。
+    b: 範囲完了のためScrum Sprintを延長しません。
+    c: 新しいSprint GoalはScrum Planningを通じて定め、一方的に途中で課しません。

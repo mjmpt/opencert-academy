@@ -1,0 +1,20 @@
+id: cisa-q-0178
+exam: cisa
+lang: es
+scenario: Una fuente de eventos de seguridad deja de enviar datos, pero la consola de supervisión sigue mostrando un estado verde.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la fuente generó eventos el año pasado.
+  - id: b
+    text: Si el servicio tiene un lema escrito.
+  - id: c
+    text: Supervisar el estado de la fuente y asignar respuesta a brechas de ingesta.
+  - id: d
+    text: Si los analistas pueden cambiar el tema de la consola.
+explanation:
+  correct: La supervisión debe detectar fallos de recopilación de datos y comunicarlos a responsables de respuesta.
+  wrong:
+    b: Un lema no opera un control.
+    a: La actividad anterior no establece la ingesta actual.
+    d: La apariencia no indica el estado de la fuente.

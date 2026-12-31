@@ -1,0 +1,20 @@
+id: cisa-q-0133
+exam: cisa
+lang: es
+scenario: Una empresa tiene servidores web redundantes en dos zonas, pero ambos usan una puerta de enlace de red y un servicio de identidad comunes.
+question: ¿Qué debe examinar la prueba de resiliencia?
+options:
+  - id: a
+    text: Probar dependencias comunes y el comportamiento integral ante fallos.
+  - id: b
+    text: Si las dos zonas se facturan por separado.
+  - id: c
+    text: Si los servidores tienen nombres distintos.
+  - id: d
+    text: Si la página web carga desde la red de la oficina.
+explanation:
+  correct: La redundancia puede compartir puntos de fallo. Las pruebas deben evaluar la ruta y las dependencias del servicio.
+  wrong:
+    d: Una sola ruta de oficina no prueba el escenario de fallo.
+    b: La facturación separada no demuestra dominios de fallo separados.
+    c: Los nombres no establecen independencia.

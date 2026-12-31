@@ -1,0 +1,49 @@
+id: cisa-q-0093
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-3B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: During a platform rollout, local teams load records in different formats and cannot compare results centrally.
+question: What is the primary control concern?
+options:
+- id: a
+  text: Migration checks differ across locations
+- id: b
+  text: The rollout has too many meetings
+- id: c
+  text: Local teams should stop reporting issues
+- id: d
+  text: The central team should accept all results without review
+answer:
+- a
+explanation:
+  correct: Consistent mapping and validation are needed to compare migration outcomes and resolve errors.
+  wrong:
+    c: Issue reporting supports remediation.
+    b: Meeting frequency does not address data integrity.
+    d: Acceptance without review weakens assurance.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - System Migration, Infrastructure Deployment, and Data Conversion
+  - Evaluate the readiness of information systems for implementation and migration into production
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+  - system development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

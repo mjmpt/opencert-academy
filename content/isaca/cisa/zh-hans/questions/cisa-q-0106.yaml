@@ -1,0 +1,20 @@
+id: cisa-q-0106
+exam: cisa
+lang: zh-hans
+scenario: 付款集成在源系统提交交易后、目标系统确认收到前超时。
+question: 审计人员应检查什么？
+options:
+  - id: a
+    text: 两个系统是否使用相同屏幕布局。
+  - id: b
+    text: 控制重试，并对账检查遗漏或重复。
+  - id: c
+    text: 超时是否发生在办公时间。
+  - id: d
+    text: 集成是否有项目名称。
+explanation:
+  correct: 交易状态不明确时，需要受控重试和对账。
+  wrong:
+    a: 界面外观不能保护交易完整性。
+    c: 该问题任何时间都可能发生。
+    d: 命名不能处理故障模式。

@@ -1,0 +1,20 @@
+id: cisa-q-0073
+exam: cisa
+lang: fr
+scenario: Un commanditaire demande de commencer le développement avant l’approbation des résultats visés ou de l’autorité d’acceptation.
+question: Quelle lacune de gouvernance le projet présente-t-il ?
+options:
+  - id: a
+    text: Le budget n’a pas été augmenté
+  - id: b
+    text: Les résultats et droits de décision ne sont pas convenus
+  - id: c
+    text: Le projet doit changer de langage de programmation
+  - id: d
+    text: Les développeurs n’ont pas choisi les couleurs
+explanation:
+  correct: Les projets nécessitent un parrainage clair, des résultats métier, des droits de décision et des responsabilités d’acceptation.
+  wrong:
+    a: Le budget peut compter, mais la lacune décrite est le manque d’approbation et de responsabilité.
+    d: La conception d’interface n’est pas le problème central.
+    c: Le choix technologique ne remplace pas la gouvernance.

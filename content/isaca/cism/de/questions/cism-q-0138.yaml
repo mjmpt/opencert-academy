@@ -1,0 +1,21 @@
+id: cism-q-0138
+exam: cism
+lang: de
+scenario: Anbieter liefert Kontinuitätsplan für Callcenter. Kunde hat nicht bestätigt, ob Service im Wiederherstellungstest
+  enthalten war.
+question: Was sollte Serviceeigentümer tun?
+options:
+- id: a
+  text: Serviceumfang in relevanter Übung bestätigen
+- id: b
+  text: Plan akzeptieren, da Anbieter Dokument hat
+- id: c
+  text: Serviceabdeckung annehmen, da Vertrag ihn erwähnt
+- id: d
+  text: Kundeneigenen Kontinuitätsplan durch Anbieterplan ersetzen
+explanation:
+  correct: Eigentümer prüft tatsächlichen Umfang und Beleg statt bloßer Dokumentexistenz oder Vertragsverweis.
+  wrong:
+    b: Plan deckt womöglich Kundenservice nicht ab und belegt keinen Test.
+    c: Vertragsnennung beweist nicht Teilnahme an Wiederherstellungsübung.
+    d: Anbieterplan ersetzt Kontinuitätsverantwortung des Kunden nicht.

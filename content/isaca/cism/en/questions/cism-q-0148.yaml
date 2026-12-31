@@ -1,0 +1,48 @@
+id: cism-q-0148
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An event category called “data incident” is used for both accidental misrouting and confirmed unauthorized access.
+  Reports cannot distinguish their impact.
+question: What is the best taxonomy change?
+options:
+- id: a
+  text: Define event categories and base severity on the impact of the incident
+- id: b
+  text: Remove all event descriptions from case records
+- id: c
+  text: Use the same severity for every data-related event
+- id: d
+  text: Let analysts invent a new category for each case
+answer:
+- a
+explanation:
+  correct: A useful taxonomy separates incident types and supports severity decisions based on impact and evidence.
+  wrong:
+    b: Removing descriptions reduces information needed for response and trend analysis.
+    c: Uniform severity ignores differences in scope and consequence.
+    d: Uncontrolled categories prevent consistent routing and reporting.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident classification/categorization
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

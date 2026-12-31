@@ -1,0 +1,20 @@
+id: cisa-q-0028
+exam: cisa
+lang: zh-hans
+scenario: 审计人员使用系统报告得出有关已离职用户的结论，但尚未确认报告的生成方式。
+question: 最重要的证据步骤是什么？
+options:
+  - id: a
+    text: 因报告来自 IT 部门而假定其可靠。
+  - id: b
+    text: 验证报告的完整性和准确性。
+  - id: c
+    text: 不评估来源就改用另一份报告。
+  - id: d
+    text: 只检查报告是否有标题和日期。
+explanation:
+  correct: 应测试系统报告证据的可靠性，包括完整性和准确性。
+  wrong:
+    d: 格式不能证明总体完整。
+    a: 报告来自某个部门并不自动代表可靠。
+    c: 替代报告也需要验证。

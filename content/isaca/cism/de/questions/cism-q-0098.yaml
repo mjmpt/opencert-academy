@@ -1,0 +1,21 @@
+id: cism-q-0098
+exam: cism
+lang: de
+scenario: Zugriffsprüfkennzahl meldet 90 Prozent, sagt aber nicht, ob Auftragnehmer oder privilegierte Servicekonten enthalten
+  sind.
+question: Was sollte Kennzahleeigentümer ergänzen?
+options:
+- id: a
+  text: Population, Ausschlüsse, Quelle, Zeitraum und Eigentümer definieren
+- id: b
+  text: Zweite gleichwertige Grafik in anderer Farbe
+- id: c
+  text: 100-Prozent-Ziel ohne Population definieren
+- id: d
+  text: Hinweis, Manager sollten Wert nach Ermessen deuten
+explanation:
+  correct: Umfang und Datendefinition sind nötig, um Abdeckung und Entscheidungswert zu verstehen.
+  wrong:
+    b: Zweite Darstellung erklärt nicht Ein- und Ausschlüsse.
+    c: Ziel ist ohne Nenner bedeutungslos.
+    d: Unbestimmte Interpretation erzeugt uneinheitliche Entscheidungen.

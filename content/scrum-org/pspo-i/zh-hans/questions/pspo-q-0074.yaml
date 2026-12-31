@@ -1,0 +1,20 @@
+id: pspo-q-0074
+exam: pspo-i
+lang: zh-hans
+scenario: Product Backlog中有一项高价值工作，但未解决的访问决策阻碍了它。
+question: 哪项Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 不标出阻碍事项，继续放在最前面。
+- id: b
+  text: 公开访问障碍并安排解决步骤。
+- id: c
+  text: 指定一位Developer去取得访问权。
+- id: d
+  text: 直到批准访问前都移除Product Goal。
+explanation:
+  correct: 依赖关系影响可行性，因此应透明显示。范围有限的下一步能降低不确定性。
+  wrong:
+    a: 隐藏依赖会误导利益相关者和团队。
+    c: Product Owner不会给个人分派实现工作。
+    d: 一个阻碍不会自动使Product Goal失效。

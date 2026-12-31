@@ -1,0 +1,49 @@
+id: cisa-q-0089
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A release pipeline deploys code from a branch that is writable by all developers and does not preserve approval
+  evidence.
+question: What should the auditor evaluate?
+options:
+- id: a
+  text: Control source access and trace deployed artifacts
+- id: b
+  text: Whether the release notes are concise
+- id: c
+  text: Whether the pipeline runs quickly
+- id: d
+  text: Whether the branch name is descriptive
+answer:
+- a
+explanation:
+  correct: Release integrity depends on controlled source, approvals, and linking deployed artifacts to authorized changes.
+  wrong:
+    c: Speed does not establish integrity.
+    b: Release notes do not prove source or deployment governance.
+    d: Naming conventions do not control unauthorized changes.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Implementation Configuration and Release Management
+  - Evaluate the organization's change, configuration, release, and patch management programs
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Configuration Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

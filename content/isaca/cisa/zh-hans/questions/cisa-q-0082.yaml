@@ -1,0 +1,20 @@
+id: cisa-q-0082
+exam: cisa
+lang: zh-hans
+scenario: 新薪资系统有审批控制，但设计未规定如何保留或审查被拒交易。
+question: 控制设计应处理什么？
+options:
+  - id: a
+    text: 薪资表单中的字段数量。
+  - id: b
+    text: 只处理正常成功的交易路径。
+  - id: c
+    text: 审批按钮是否可见。
+  - id: d
+    text: 明确被拒例外的负责人和证据。
+explanation:
+  correct: 应明确处理例外的方式，避免被拒项目丢失或绕过控制。
+  wrong:
+    c: 可见性不能规定处理方式和问责。
+    a: 表单复杂程度不能证明控制设计是否充分。
+    b: 正常交易路径不涵盖控制失效。

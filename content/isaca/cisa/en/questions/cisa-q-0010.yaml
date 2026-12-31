@@ -1,0 +1,49 @@
+id: cisa-q-0010
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A process owner offers to store the audit team's working papers on a broadly accessible shared drive.
+question: Which response best addresses the audit situation?
+options:
+- id: a
+  text: Upload only screenshots and leave evidence files in email.
+- id: b
+  text: Accept the drive and remove access after the audit closes.
+- id: c
+  text: Use the drive because the process owner controls it.
+- id: d
+  text: Use an approved repository with restricted access.
+answer:
+- d
+explanation:
+  correct: Working papers can contain confidential material. Access should be controlled during the engagement, not only after
+    it ends.
+  wrong:
+    a: Screenshots and email may expose the same sensitive information and weaken evidence control.
+    b: Delayed access restriction leaves information exposed during the audit.
+    c: Ownership by the process owner does not make broad access appropriate.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - IS Audit Standards, Guidelines, and Codes of Ethics
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: '2026-12-31'
+  expect:
+  - Perform their duties with objectivity, due diligence and professional care
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

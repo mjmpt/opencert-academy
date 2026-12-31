@@ -1,0 +1,20 @@
+id: cisa-q-0116
+exam: cisa
+lang: zh-hans
+scenario: 事件团队解决了数据库故障，却没有通知应用负责人，对方继续重试交易。
+question: 主要的处理缺口是什么？
+options:
+  - id: a
+    text: 数据库引擎必定有缺陷。
+  - id: b
+    text: 事件解决得太慢。
+  - id: c
+    text: 服务负责人没有协调响应。
+  - id: d
+    text: 不应向应用负责人通报状态。
+explanation:
+  correct: 事件处理应协调会影响共享服务行为的团队。
+  wrong:
+    a: 情景没有证明故障原因。
+    b: 时间可能重要，但这里指出的问题是协调。
+    d: 负责人需要信息来管理所依赖的服务。

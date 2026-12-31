@@ -1,0 +1,20 @@
+id: pspo-q-0074
+exam: pspo-i
+lang: ja
+scenario: Product Backlogには高価値項目がありますが、未解決のアクセス判断で止まっています。
+question: ニーズとリスクを反映するBacklog対応はどれですか。
+options:
+- id: a
+  text: 阻害要因を書かず最上位に置いておく。
+- id: b
+  text: アクセス阻害を見えるようにし、解決を順序付ける。
+- id: c
+  text: Developerを割り当ててアクセスを取得させる。
+- id: d
+  text: アクセス許可までProduct Goalを外す。
+explanation:
+  correct: 依存関係は実現可能性に影響するため透明にします。範囲を限った次の手順で不確実性を減らせます。
+  wrong:
+    a: 見えない依存関係はチームと関係者を誤解させます。
+    c: Product Ownerは個人に実装作業を割り当てません。
+    d: 一つの阻害要因だけでProduct Goalが無効になるわけではありません。

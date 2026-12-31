@@ -1,0 +1,20 @@
+id: cisa-q-0154
+exam: cisa
+lang: zh-hans
+scenario: 笔记本在终端管理系统中被标记为合规，但三个月未上线检查，仍可访问生产服务器。
+question: 审计人员应测试什么？
+options:
+  - id: a
+    text: 终端状态数据过时后限制访问。
+  - id: b
+    text: 笔记本是否比公司平均设备新。
+  - id: c
+    text: 用户是否完成培训。
+  - id: d
+    text: 笔记本屏幕是否锁定。
+explanation:
+  correct: 状态数据过时时，不能将其视为敏感访问的当前保证。
+  wrong:
+    c: 培训不会执行设备状态控制。
+    d: 锁屏是一项控制，但不能证明设备状态数据新鲜。
+    b: 设备年龄不能替代配置证据。

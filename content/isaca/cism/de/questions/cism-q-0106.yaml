@@ -1,0 +1,21 @@
+id: cism-q-0106
+exam: cism
+lang: de
+scenario: Firewallticket zeigt Freigabe und Abschluss, Serviceeigentümer meldet aber nach Bereitstellung Ausfall notwendiger
+  Partnertransaktion.
+question: Welcher Test bewertet Kontrollergebnis am besten?
+options:
+- id: a
+  text: Bereitgestellte Einstellungen vergleichen und nötige Verkehrsregeln testen
+- id: b
+  text: Zahl der Genehmigenden zählen
+- id: c
+  text: Firewallrichtlinie ohne Produktionszustand lesen
+- id: d
+  text: Feststellung wegen Ticketabschluss schließen
+explanation:
+  correct: Test bestätigt, dass bereitgestellte Regel erforderlichen Geschäftsverkehr erlaubt und unbefugte Pfade blockiert.
+  wrong:
+    b: Anzahl Freigaben belegt weder richtige Umsetzung noch Serviceverhalten.
+    c: Richtlinientext zeigt nicht Bereitstellung und Betrieb.
+    d: Ticketstatus beweist nicht, dass Ziel erreicht wurde.

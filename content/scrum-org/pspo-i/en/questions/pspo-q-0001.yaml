@@ -1,0 +1,50 @@
+id: pspo-q-0001
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A transit operator requests a phone-only fare product. Conductors report poor connectivity in tunnels, and riders
+  complain about boarding delays.
+question: Which next step best helps the team form a useful product direction?
+options:
+- id: a
+  text: Compare fare options against rider needs and service limits.
+- id: b
+  text: Commit to the mobile application because the sponsor named it.
+- id: c
+  text: Write a list of mobile screens for the first release.
+- id: d
+  text: Ask conductors to choose the Product Goal.
+answer:
+- a
+explanation:
+  correct: A Product Vision should express purpose and intended benefit while leaving room to learn about solutions. The request
+    names one implementation, but tunnel connectivity and boarding delays are product context the team must consider.
+  wrong:
+    b: A sponsor request is useful input but does not establish that phone-only access achieves the desired outcome.
+    c: A screen list details one solution and does not state why the product exists or whom it should help.
+    d: Conductors provide important evidence, but the Product Owner is accountable for communicating the Product Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

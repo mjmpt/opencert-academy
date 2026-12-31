@@ -1,0 +1,20 @@
+id: cisa-q-0146
+exam: cisa
+lang: fr
+scenario: Un système revendique l’alignement sur une norme, mais l’autoévaluation repose sur les politiques sans inspection de l’exploitation.
+question: Quelle limite d’assurance faut-il signaler ?
+options:
+  - id: a
+    text: La norme devient sans objet après approbation d’une politique
+  - id: b
+    text: La revue couvre la conception sans établir le fonctionnement
+  - id: c
+    text: Le système est conforme puisque les politiques existent
+  - id: d
+    text: L’évaluateur doit remplacer tous les contrôles
+explanation:
+  correct: Les politiques éclairent la conception, mais ne prouvent pas le fonctionnement pendant la période.
+  wrong:
+    a: Une politique approuvée peut être un critère ou une preuve valide.
+    d: Remplacer les contrôles n’est pas une conclusion d’audit.
+    c: Les politiques seules ne prouvent pas le fonctionnement.

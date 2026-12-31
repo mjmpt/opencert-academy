@@ -1,0 +1,20 @@
+id: pspo-q-0038
+exam: pspo-i
+lang: ja
+scenario: 規制が撤回され、Sprint Goalに価値がなくなりました。
+question: 誰がSprintを中止できますか。
+options:
+- id: a
+  text: 範囲が変わればScrum Masterがいつでも中止できる。
+- id: b
+  text: Sprint Goalが陳腐化した場合、Product Ownerは中止できる。
+- id: c
+  text: Sprint Review後ならステークホルダー全員が中止できる。
+- id: d
+  text: 中止を話す前にDevelopersが全項目を終える必要がある。
+explanation:
+  correct: Sprint Goalが陳腐化した場合、Product OwnerにはSprintを中止する権限があります。
+  wrong:
+    a: 範囲の変更だけでScrum Masterに中止権限が生じるわけではありません。
+    c: ステークホルダーにこの権限はありません。
+    d: Goalが陳腐化すれば、Product Ownerは全項目の完了を求めず中止できます。

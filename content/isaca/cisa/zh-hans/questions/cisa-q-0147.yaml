@@ -1,0 +1,20 @@
+id: cisa-q-0147
+exam: cisa
+lang: zh-hans
+scenario: 组织因实施成本高而排除一项安全控制，但没有记录风险分析或高管接受。
+question: 适当的审计重点是什么？
+options:
+  - id: a
+    text: 审计团队能否自行实施控制。
+  - id: b
+    text: 成本是否低于去年。
+  - id: c
+    text: 该控制是否在行业内流行。
+  - id: d
+    text: 通过风险处理和复核来批准例外。
+explanation:
+  correct: 例外需要有责任人、基于风险的理由，并接受复核。
+  wrong:
+    a: 审计部门不负责实施决策。
+    c: 流行程度不能证明适用性。
+    b: 只比较成本会忽略风险暴露和替代方案。

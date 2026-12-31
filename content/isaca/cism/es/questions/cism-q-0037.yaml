@@ -1,0 +1,21 @@
+id: cism-q-0037
+exam: cism
+lang: es
+scenario: Un informe de amenazas describe ataques contra una herramienta de soporte remoto. La empresa la usa, pero no sabe
+  si expone una versión afectada.
+question: ¿Cuál es el primer paso?
+options:
+- id: a
+  text: Bloquear todas las herramientas remotas
+- id: b
+  text: Aceptar que el riesgo es bajo
+- id: c
+  text: Confirmar exposición del servicio y versión del producto
+- id: d
+  text: Notificar a todos los clientes
+explanation:
+  correct: Primero debe confirmarse si el servicio usa la versión afectada y está expuesto.
+  wrong:
+    a: Bloquear todo puede interrumpir servicios sin comprobar alcance.
+    b: No hay evidencia suficiente para calificar riesgo como bajo.
+    d: No se conoce aún impacto ni deber de notificación.

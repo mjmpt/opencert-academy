@@ -1,0 +1,23 @@
+id: cism-q-0114
+exam: cism
+lang: es
+scenario: Ingenieros nuevos completan un módulo de política, pero guardan credenciales de producción en
+  notas compartidas. Dicen que el módulo no cubrió despliegue.
+question: ¿Qué debe cambiar capacitación?
+options:
+- id: a
+  text: Practicar el manejo de credenciales durante el despliegue
+- id: b
+  text: Repetir el mismo módulo y volver a medir su finalización
+- id: c
+  text: Permitir notas compartidas si el repositorio es interno
+- id: d
+  text: Dejar de recopilar comentarios porque podrían reducir la satisfacción con el curso
+explanation:
+  correct: La capacitación debe reflejar las tareas reales del puesto y ofrecer a los ingenieros un método
+    seguro para usar credenciales.
+  wrong:
+    b: Repetir capacitación general no aborda la falta de práctica del escenario de despliegue.
+    c: Que un repositorio sea interno no hace apropiado guardar credenciales compartidas.
+    d: Los comentarios pueden revelar brechas y deben usarse para mejorar el aprendizaje y el flujo de
+      trabajo.

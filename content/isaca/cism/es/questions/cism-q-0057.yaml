@@ -1,0 +1,21 @@
+id: cism-q-0057
+exam: cism
+lang: es
+scenario: Un administrador solicita una excepción, la aplica y marca el ticket como revisado por separado. Afecta registros
+  regulados.
+question: ¿Qué cambio de gobierno conviene?
+options:
+- id: a
+  text: Mantener el proceso para acelerar trabajo
+- id: b
+  text: Separar aprobación y revisión de implementación
+- id: c
+  text: Pedir una explicación más larga en el ticket
+- id: d
+  text: Borrar el registro de excepción
+explanation:
+  correct: Separar etapas reduce conflicto y permite revisión independiente.
+  wrong:
+    a: La rapidez no compensa la falta de control separado.
+    c: Más texto no elimina el conflicto de funciones.
+    d: Borrar el registro reduce trazabilidad y no resuelve el riesgo.

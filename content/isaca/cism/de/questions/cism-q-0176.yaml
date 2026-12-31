@@ -1,0 +1,21 @@
+id: cism-q-0176
+exam: cism
+lang: de
+scenario: Saubere Wiederherstellung ist isoliert fertig. Überwachung, Zugriff und Lieferantenverbindung wurden vor Produktionsrückkehr
+  nicht geprüft.
+question: Was ist vor Freigabe zu prüfen?
+options:
+- id: a
+  text: Verfügbarkeit einer Pressemitteilung
+- id: b
+  text: Nur ob Zeitvorgabe erreicht wurde
+- id: c
+  text: Kontrollen, Überwachung und Datenintegrität vor Verbindung validieren
+- id: d
+  text: Ob ursprüngliches Ticket geschlossen werden kann
+explanation:
+  correct: Wiederherstellungszeit belegt nicht, dass Service sicher und verbindungsbereit ist.
+  wrong:
+    a: Pressemitteilung belegt keine technische Bereitschaft.
+    b: Zielzeit beweist keine Rechte, Überwachung oder Datenintegrität.
+    d: Ticketabschluss ist Verwaltung, keine Wiederherstellungsprüfung.

@@ -1,0 +1,22 @@
+id: cism-q-0018
+exam: cism
+lang: fr
+scenario: Un programme de sécurité affiche chaque trimestre que 98 % des tâches prévues sont terminées. Le conseil veut savoir
+  si les risques importants de l’entreprise diminuent.
+question: Quel changement de rapport aide le mieux la revue stratégique du conseil?
+options:
+- id: a
+  text: Ajouter le nombre d’employés affectés à chaque tâche de sécurité
+- id: b
+  text: Afficher les dates de déploiement des outils avec le pourcentage de réalisation
+- id: c
+  text: Augmenter la cible pour que les équipes travaillent plus vite
+- id: d
+  text: Relier les initiatives au risque et aux preuves de décision
+explanation:
+  correct: Le rapport stratégique doit montrer la contribution aux résultats de l’entreprise et l’évolution de l’exposition,
+    pas seulement la clôture des tâches.
+  wrong:
+    a: Le nombre d’employés décrit les ressources, mais pas l’évolution du risque important.
+    b: Les dates indiquent une activité de projet sans démontrer son efficacité.
+    c: Une cible plus élevée peut augmenter l’activité sans répondre à la question du conseil.

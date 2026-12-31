@@ -1,0 +1,21 @@
+id: cism-q-0009
+exam: cism
+lang: es
+scenario: Un mapa muestra datos de clientes que llegan a un subcontratista no nombrado en la revisión del proveedor. El proveedor
+  principal afirma que sus términos estándar lo cubren.
+question: ¿Qué evidencia debe pedir primero compras?
+options:
+- id: a
+  text: Mapa actual del servicio y manejo de datos por subprocesadores
+- id: b
+  text: Afirmación general de que los subcontratistas siguen la política de seguridad
+- id: c
+  text: Resumen comercial de privacidad del subcontratista
+- id: d
+  text: Política interna de acceso del cliente
+explanation:
+  correct: Hay que entender servicio, subprocesador y manejo de datos que debe cubrir el acuerdo.
+  wrong:
+    b: Una afirmación general no detalla acceso y flujo de datos real.
+    c: Material comercial no prueba alcance ni obligaciones.
+    d: La política del cliente no describe el servicio externo.

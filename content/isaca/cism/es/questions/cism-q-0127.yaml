@@ -1,0 +1,22 @@
+id: cism-q-0127
+exam: cism
+lang: es
+scenario: El plan lista roles de seguridad, comunicación y legal, pero no dice quién autoriza avisos a
+  clientes ni quién entrega los hechos de respaldo.
+question: ¿Qué actualización hace falta?
+options:
+- id: a
+  text: Asignar funciones de respuesta y escalamiento
+- id: b
+  text: Permitir que cualquier persona de respuesta envíe un aviso para reducir demoras
+- id: c
+  text: Quitar del plan a los equipos legal y de comunicaciones
+- id: d
+  text: Esperar a que ocurra un incidente para decidir las funciones adecuadas
+explanation:
+  correct: El plan debe definir quién aporta los hechos y quién aprueba la comunicación externa, incluidos
+    suplentes y escalamiento.
+  wrong:
+    b: Los avisos sin coordinación pueden incluir hechos no verificados u omitir requisitos aplicables.
+    c: Las funciones legal y de comunicaciones son pertinentes para decidir avisos y coordinar mensajes.
+    d: La autoridad debe establecerse antes de un incidente con plazos urgentes.

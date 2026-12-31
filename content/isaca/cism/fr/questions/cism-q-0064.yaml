@@ -1,0 +1,22 @@
+id: cism-q-0064
+exam: cism
+lang: fr
+scenario: Un propriétaire de service a accepté un risque sur la base de la revue trimestrielle des accès du fournisseur. Le
+  rapport récent manque et un nouveau rôle de support a été créé.
+question: Que faut-il faire maintenant?
+options:
+- id: a
+  text: Garder l’acceptation car la revue trimestrielle précédente était satisfaisante
+- id: b
+  text: Clore le dossier jusqu’à réception du prochain rapport fournisseur
+- id: c
+  text: Réévaluer la lacune de preuve et la réponse temporaire
+- id: d
+  text: Supposer que le rôle est sûr car le fournisseur l’a créé
+explanation:
+  correct: La preuve actuelle manquante et le nouveau rôle modifient les hypothèses de l’acceptation. Le propriétaire doit
+    réévaluer et décider d’une mesure temporaire.
+  wrong:
+    a: Une preuve antérieure ne démontre pas les accès actuels après un changement de rôle.
+    b: Clore le dossier masquerait une lacune de preuve et un changement d’accès non résolus.
+    d: La création du rôle par le fournisseur ne prouve pas son adéquation au risque du client.

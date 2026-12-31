@@ -1,0 +1,20 @@
+id: cisa-q-0075
+exam: cisa
+lang: zh-hans
+scenario: 供应商交付了关键模块，但项目团队没有指定人员负责集成测试或验收。
+question: 项目负责人应建立什么？
+options:
+  - id: a
+    text: 只把供应商发票审批作为完成检查。
+  - id: b
+    text: 在测试前发布公告。
+  - id: c
+    text: 因模块可以编译就认定其可接受。
+  - id: d
+    text: 指定集成测试和验收负责人。
+explanation:
+  correct: 责任和验收标准应覆盖集成结果，包括供应商交付内容。
+  wrong:
+    a: 付款审批不能证明功能或控制要求已通过验收。
+    c: 能够编译并不能证明需求或接口运行正常。
+    b: 沟通不能验证交付物。

@@ -1,0 +1,49 @@
+id: pspo-q-0047
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a release, a chart shows improved average response time, but the slowest ten percent of customers wait longer.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Report only the average because it improved.
+- id: b
+  text: Reverse the release without checking severity.
+- id: c
+  text: Inspect distribution across customer groups.
+- id: d
+  text: Remove the slow customers from measurement.
+answer:
+- c
+explanation:
+  correct: An average can hide a worsening tail. Inspect the distribution and customer impact before adapting.
+  wrong:
+    a: The average omits the segment experiencing deterioration.
+    b: A rollback could be considered after evidence, but is not yet established.
+    d: Removing affected users hides harm rather than providing transparency.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

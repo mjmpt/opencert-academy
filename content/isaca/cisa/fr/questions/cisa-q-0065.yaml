@@ -1,0 +1,20 @@
+id: cisa-q-0065
+exam: cisa
+lang: fr
+scenario: Un fournisseur dit avoir résolu chaque incident dans le délai cible. L’organisation ne suit ni l’impact client ni l’efficacité des corrections.
+question: Que devrait ajouter la gestion de performance du fournisseur ?
+options:
+  - id: a
+    text: Seulement davantage de réunions d’état
+  - id: b
+    text: Exiger moins d’incidents déclarés
+  - id: c
+    text: Mesurer résultats métier, impact et mesures correctives
+  - id: d
+    text: Supposer que le respect des cibles prouve la qualité
+explanation:
+  correct: La supervision doit évaluer les résultats et l’efficacité des changements après incident.
+  wrong:
+    a: Plus de réunions ne garantit pas des preuves utiles.
+    d: Les cibles peuvent omettre les résultats client et les causes récurrentes.
+    b: Réduire les signalements diminue la transparence.

@@ -1,0 +1,21 @@
+id: cisa-q-0056
+exam: cisa
+lang: de
+scenario: Produktteam will identifizierbare Ereignisdaten unbegrenzt für künftige Analysen halten, obwohl
+  Dienst nur 90 Tage braucht.
+question: Was ist die wichtigste Prüfungsfrage?
+options:
+- id: a
+  text: Auditor löscht Daten in Feldarbeit.
+- id: b
+  text: Unbegrenzte Speicherung ist bei billigem Speicher immer zulässig.
+- id: c
+  text: Aufbewahrungsfrist hat keinen dokumentierten Zweck.
+- id: d
+  text: Verschlüsselung macht Frist unnötig.
+explanation:
+  correct: Aufbewahrung hängt von Zweck, Pflichten und genehmigter Lebenszyklusentscheidung ab.
+  wrong:
+    a: Auditor führt keine nicht genehmigte Löschung aus.
+    b: Niedrige Kosten rechtfertigen unnötige personenbezogene Aufbewahrung nicht.
+    d: Verschlüsselung behandelt übermäßige Erhebung oder Speicherung nicht.

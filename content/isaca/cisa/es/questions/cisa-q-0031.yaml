@@ -1,0 +1,20 @@
+id: cisa-q-0031
+exam: cisa
+lang: es
+scenario: Un panel informa que el 98 por ciento de las solicitudes de acceso cumplió el objetivo de servicio. La métrica excluye las solicitudes que esperan aprobación.
+question: ¿Qué debe concluir el auditor sobre la medida?
+options:
+  - id: a
+    text: Omite un segmento y puede presentar mal el desempeño.
+  - id: b
+    text: Las demoras de aprobación no son pertinentes para los resultados de acceso.
+  - id: c
+    text: Se debe aceptar el panel si se generó automáticamente.
+  - id: d
+    text: El servicio es eficaz porque la cifra es 98 por ciento.
+explanation:
+  correct: Una medida que excluye el tiempo de espera de aprobación quizá no represente el proceso completo ni el resultado para el usuario.
+  wrong:
+    b: El tiempo de aprobación puede formar parte del proceso integral.
+    c: La automatización no demuestra que la métrica sea completa ni exacta.
+    d: Una tasa alta no tiene significado sin conocer la definición.

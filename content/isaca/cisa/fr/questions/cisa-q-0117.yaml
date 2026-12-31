@@ -1,0 +1,20 @@
+id: cisa-q-0117
+exam: cisa
+lang: fr
+scenario: Un incident majeur est déclassé après le retour du service technique, alors que les clients ne peuvent toujours pas terminer leurs transactions.
+question: Que doit déterminer l’état de l’incident ?
+options:
+  - id: a
+    text: Valider l’impact métier et le rétablissement de bout en bout
+  - id: b
+    text: La présence d’un processus serveur actif
+  - id: c
+    text: Le souhait du commandant de réduire les dossiers ouverts
+  - id: d
+    text: Le nombre d’alertes restantes
+explanation:
+  correct: L’état du service doit refléter les résultats client et l’impact métier.
+  wrong:
+    d: Le nombre d’alertes n’est qu’un signal.
+    c: La commodité administrative ne prime pas sur les preuves d’impact.
+    b: Un processus actif ne prouve pas le rétablissement du service.

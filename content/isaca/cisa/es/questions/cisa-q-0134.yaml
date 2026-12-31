@@ -1,0 +1,20 @@
+id: cisa-q-0134
+exam: cisa
+lang: es
+scenario: Una prueba de conmutación por error mueve el tráfico con éxito, pero los pagos de clientes se duplican cuando los usuarios reintentan transacciones.
+question: ¿Qué brecha de resiliencia persiste?
+options:
+  - id: a
+    text: La prueba no sirve porque hubo duplicados.
+  - id: b
+    text: La conmutación de red no tuvo éxito.
+  - id: c
+    text: El servicio nunca debe permitir reintentos.
+  - id: d
+    text: La prueba no estableció la integridad de las transacciones.
+explanation:
+  correct: La resiliencia del servicio incluye resultados empresariales correctos e integridad de datos durante la conmutación.
+  wrong:
+    c: Los reintentos pueden ser necesarios, pero deben controlarse y ser seguros.
+    b: El tráfico se movió, aunque la prueba reveló otra brecha.
+    a: La prueba aportó evidencia útil de un defecto.

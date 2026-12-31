@@ -1,0 +1,48 @@
+id: cism-q-0103
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier submits a signed data file to an internal pipeline. The pipeline processes the file even when required
+  fields are missing.
+question: Which integration safeguard is needed?
+options:
+- id: a
+  text: Validate input and monitor rejected records
+- id: b
+  text: Assume the supplier signature proves the data is complete
+- id: c
+  text: Allow the pipeline to fill missing values without logging the change
+- id: d
+  text: Disable all input checks to keep processing available
+answer:
+- a
+explanation:
+  correct: The receiving process should validate required data and make failures visible to an owner.
+  wrong:
+    b: A signature can establish origin or integrity but does not prove the record meets the required schema.
+    c: Unlogged changes can corrupt business decisions and make errors hard to trace.
+    d: Removing validation increases the chance that incomplete or unsafe data affects operations.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control implementation and integrations
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

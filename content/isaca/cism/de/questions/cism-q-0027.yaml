@@ -1,0 +1,22 @@
+id: cism-q-0027
+exam: cism
+lang: de
+scenario: Ein Lieferant zeigt Zertifikat eines Rahmens für seine Hostingfirma. Kundenvertrag verlangt Zusicherung zur gehosteten
+  Schadenanwendung, die Zertifikat ausschließt.
+question: Welche Schlussfolgerung ist am besten vertretbar?
+options:
+- id: a
+  text: Zertifikat erfüllt Vertrag, weil Lieferant zertifiziert ist
+- id: b
+  text: Kunde sollte Vertragsklausel löschen, da Rahmen freiwillig ist
+- id: c
+  text: Prüfen, ob Zusicherung das Anwendungsrisiko abdeckt
+- id: d
+  text: Anwendung hat jede Sicherheitskontrolle verfehlt, da sie ausgeschlossen ist
+explanation:
+  correct: Belege gelten im angegebenen Umfang. Für ausgeschlossene Anwendung braucht es weitere Belege oder eine andere vertragliche
+    Reaktion.
+  wrong:
+    a: Zertifizierung erweitert sich nicht auf ausdrücklich ausgeschlossenen Service.
+    b: Zertifikat ändert Kundenvertrag nicht.
+    d: Zusicherungslücke beweist nicht, dass jede Anwendungskontrolle fehlgeschlagen ist.

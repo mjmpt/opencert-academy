@@ -1,0 +1,21 @@
+id: cism-q-0022
+exam: cism
+lang: de
+scenario: Zwei übernommene Logistikunternehmen nutzen unterschiedliche Identitätssysteme. Das Ziel ist ein gemeinsamer Dienst,
+  doch Migration dauert sechs Monate und lokale Konten müssen vorübergehend bleiben.
+question: Wie sollte der Übergang am besten gesteuert werden?
+options:
+- id: a
+  text: Alle lokalen Konten bis zum Zielsystem aktiv lassen
+- id: b
+  text: Jedes Konto sofort migrieren und Zugriffsprobleme später lösen
+- id: c
+  text: Zwischenschutz, Eigentümer und Endbedingungen dokumentieren
+- id: d
+  text: Zieldiagramm als ausreichenden Beleg aktueller Kontrollen behandeln
+explanation:
+  correct: Übergangsarchitektur benennt temporäre Exposition, Eigentümer, Schutzmaßnahmen und Bedingungen für Ende des Zwischenzustands.
+  wrong:
+    a: Ungeprüfte lokale Konten erzeugen Exposition und haben kein definiertes Ende.
+    b: Eilige Migration kann Service stören und ungeprüfte Zugriffsfehler erzeugen.
+    d: Zieldesign zeigt nicht, ob aktuelle Kontrollen während der Migration funktionieren.

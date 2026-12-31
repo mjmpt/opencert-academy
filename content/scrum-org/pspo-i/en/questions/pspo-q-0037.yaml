@@ -1,0 +1,50 @@
+id: pspo-q-0037
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team displays a green status while a known dependency has no owner and no access date.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Make the dependency and uncertainty visible.
+- id: b
+  text: Keep green status to avoid distracting stakeholders.
+- id: c
+  text: Wait until the dependency fails before discussing it.
+- id: d
+  text: Report the feature as complete because no code is blocked yet.
+answer:
+- a
+explanation:
+  correct: Transparency requires important work and risk to be visible. The team can then inspect the dependency and adapt
+    its plan.
+  wrong:
+    b: A reassuring status that conceals uncertainty undermines inspection.
+    c: Waiting may allow a known risk to become a larger problem.
+    d: Unblocked code does not establish that the product outcome is complete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

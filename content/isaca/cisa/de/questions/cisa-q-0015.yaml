@@ -1,0 +1,21 @@
+id: cisa-q-0015
+exam: cisa
+lang: de
+scenario: Ein Gesundheitsdienstleister will seine Terminplattform prüfen. Frühere Ausfälle beeinträchtigten
+  Kliniken, und ein neuer Anbieter hat nun Administratorzugriff.
+question: Was sollte der Auditor zuerst in der Planung tun?
+options:
+- id: a
+  text: Ziele, Risiken, Umfang und jüngste Änderungen beurteilen.
+- id: b
+  text: Unbeschränkte Produktionsadministratorzugangsdaten anfordern.
+- id: c
+  text: Alle Kontrollen des Vorjahresauftrags testen.
+- id: d
+  text: Stichprobengröße festlegen, bevor der Prozess bestimmt ist.
+explanation:
+  correct: Planung klärt Zweck, Risiko, Umfang und Änderungen vor Auswahl von Verfahren.
+  wrong:
+    b: Zugriff muss genehmigt, erforderlich und begrenzt sein.
+    c: Frühere Arbeit kann informieren, ersetzt aber keine aktuelle Risikobeurteilung.
+    d: Stichprobe hängt von Population und Prüfungsziel ab.

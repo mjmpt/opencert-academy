@@ -1,0 +1,22 @@
+id: cism-q-0069
+exam: cism
+lang: es
+scenario: Una prueba restaura un espacio de investigación con permisos antiguos. El equipo quiere permitir
+  acceso de usuarios de inmediato porque los datos están disponibles.
+question: ¿Qué debe validar antes de volver a dar acceso?
+options:
+- id: a
+  text: Comprobar que el espacio de trabajo abra desde el sitio de recuperación
+- id: b
+  text: Comprobar que la copia de seguridad terminó antes de la interrupción
+- id: c
+  text: Verificar la integridad restaurada y los controles de acceso
+- id: d
+  text: Comprobar que el entorno de recuperación use el mismo tema visual
+explanation:
+  correct: La recuperación debe validar tanto la integridad de la información como la arquitectura de
+    acceso. La disponibilidad por sí sola puede restaurar permisos inseguros.
+  wrong:
+    a: Que el espacio de trabajo abra no demuestra que los datos o permisos sean correctos.
+    b: Que termine una copia de seguridad no demuestra una restauración segura ni una autorización vigente.
+    d: La similitud visual no demuestra que los controles de recuperación sean eficaces.

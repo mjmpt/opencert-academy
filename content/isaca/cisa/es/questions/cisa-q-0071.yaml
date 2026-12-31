@@ -1,0 +1,20 @@
+id: cisa-q-0071
+exam: cisa
+lang: es
+scenario: Un requisito crítico cambió después de aprobar los casos de prueba, pero el equipo no actualizó la trazabilidad ni los criterios de aceptación.
+question: ¿Cuál es la principal preocupación de calidad?
+options:
+  - id: a
+    text: Los criterios de aceptación pueden inferirse de quejas de usuarios.
+  - id: b
+    text: Las pruebas quizá todavía reflejen el requisito anterior.
+  - id: c
+    text: El equipo debe aumentar la cantidad de pruebas no relacionadas.
+  - id: d
+    text: El cambio es aceptable porque fue aprobado.
+explanation:
+  correct: Los cambios de requisitos deben reflejarse en el diseño, la trazabilidad, las pruebas y los criterios de aprobación.
+  wrong:
+    d: La aprobación no demuestra que se haya validado el cambio.
+    a: Las quejas pueden orientar pruebas, pero no reemplazan criterios definidos.
+    c: Una mayor cantidad de pruebas no relacionadas no aborda el requisito cambiado.

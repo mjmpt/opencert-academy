@@ -1,0 +1,21 @@
+id: cism-q-0171
+exam: cism
+lang: es
+scenario: La aseguradora pide una actualización mientras el regulador exige una notificación formal. El contenido y la aprobación
+  son distintos.
+question: ¿Cómo deben coordinarlas?
+options:
+- id: a
+  text: Enviar a regulador el mensaje escrito para la aseguradora
+- id: b
+  text: Dejar que cada respondedor redacte su versión
+- id: c
+  text: Registrar por separado obligaciones, hechos, aprobadores, plazos y entrega
+- id: d
+  text: Esperar a que termine la recuperación
+explanation:
+  correct: Un registro de comunicación conserva los requisitos separados y evita sustituir un aviso por otro.
+  wrong:
+    a: El formato para una aseguradora puede no satisfacer requisitos del regulador.
+    b: Relatos independientes pueden contradecirse y dificultar el uso de hechos verificados.
+    d: El plazo puede vencer antes de finalizar la recuperación.

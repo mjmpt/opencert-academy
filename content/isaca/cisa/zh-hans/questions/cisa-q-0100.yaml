@@ -1,0 +1,20 @@
+id: cisa-q-0100
+exam: cisa
+lang: zh-hans
+scenario: 公司购入笔记本电脑，却没有记录保修、指定用户、加密状态或退役日期。
+question: 哪项资产生命周期弱点最重要？
+options:
+  - id: a
+    text: 清单中的列太多。
+  - id: b
+    text: 难以跟踪资产归属和退役情况。
+  - id: c
+    text: 只有保修信息这一项控制缺失。
+  - id: d
+    text: 笔记本电脑买得太新。
+explanation:
+  correct: 资产管理应从采购到退役全程支持责任归属和安全保障。
+  wrong:
+    d: 采购日期本身不能处理生命周期监督。
+    a: 有用的清单字段能改善管理。
+    c: 多项生命周期属性都缺失。

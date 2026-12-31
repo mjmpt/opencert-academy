@@ -1,0 +1,21 @@
+id: cisa-q-0145
+exam: cisa
+lang: de
+scenario: Unternehmensweit gilt Kontrollframework, aber Systemeigentümer wissen nicht, welche Kontrollen
+  ihren Diensten gelten.
+question: Was soll Governance bereitstellen?
+options:
+- id: a
+  text: Zertifikatslogo auf jeder Serviceseite.
+- id: b
+  text: Alle Kontrollen unverändert einführen.
+- id: c
+  text: Kontrollen nach Risiko anpassen und Belege festlegen.
+- id: d
+  text: Nur jährliche Richtlinienerinnerung.
+explanation:
+  correct: Frameworknutzung definiert passende Kontrollen, Eigentümer und Zusicherungsbelege für Umfang.
+  wrong:
+    d: Erinnerung bestimmt Anwendbarkeit nicht.
+    b: Ungeprüfte Übernahme kann ungeeignet sein und Umsetzung nicht beweisen.
+    a: Logo ist kein Kontrollbeleg.

@@ -1,0 +1,22 @@
+id: cism-q-0101
+exam: cism
+lang: es
+scenario: RR. HH. envía fechas de fin de contratistas a identidad, pero una aplicación queda activa porque
+  la interfaz rechaza en silencio registros sin ID de gerente.
+question: ¿Qué debe cambiar el dueño del control?
+options:
+- id: a
+  text: Canalizar las bajas rechazadas por una vía de excepción con responsable
+- id: b
+  text: Pedir a Recursos Humanos que deje de enviar eventos de contratistas
+- id: c
+  text: Cerrar el ticket de acceso a la aplicación cuando gestión de identidades acepte el registro
+- id: d
+  text: Usar una cuenta compartida de aplicación para todos los contratistas
+explanation:
+  correct: La integración del control debe hacer visibles los fallos y dirigirlos a una persona responsable
+    que pueda completar o corregir el traspaso.
+  wrong:
+    b: Se necesita el evento de origen; dejar de enviarlo haría menos fiable la baja.
+    c: Que un sistema anterior acepte el registro no demuestra que se haya retirado el acceso en la aplicación.
+    d: Las cuentas compartidas reducen la responsabilidad individual y no resuelven el evento rechazado.

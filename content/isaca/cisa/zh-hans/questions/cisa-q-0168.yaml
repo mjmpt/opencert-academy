@@ -1,0 +1,20 @@
+id: cisa-q-0168
+exam: cisa
+lang: zh-hans
+scenario: 无线访客网络可以路由到包含楼宇控制设备的子网。
+question: 审计人员应核实什么？
+options:
+  - id: a
+    text: 访客网络是否有欢迎页面。
+  - id: b
+    text: 是否向访客发放了打印说明。
+  - id: c
+    text: 测试访客网络与运营网络之间的隔离。
+  - id: d
+    text: 楼宇设备是否贴有标签。
+explanation:
+  correct: 应根据实际连通性和业务要求测试网络隔离。
+  wrong:
+    a: 欢迎页面不会限制流量。
+    d: 标签不能控制网络路径。
+    b: 说明不能执行网络分段。

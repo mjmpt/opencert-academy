@@ -1,0 +1,22 @@
+id: cism-q-0077
+exam: cism
+lang: es
+scenario: Una unidad mapea un control de marco a su proceso de acceso. La evidencia es de otra región
+  y omite administradores de proveedor.
+question: ¿Qué debe hacer el revisor antes de informar cobertura?
+options:
+- id: a
+  text: Validar el alcance y probar evidencia para los roles del servicio
+- id: b
+  text: Aceptar la correspondencia porque los nombres de los controles son idénticos
+- id: c
+  text: Eliminar del alcance del servicio a los administradores del proveedor
+- id: d
+  text: Sustituir la revisión de evidencia por un recuento de capacitaciones
+explanation:
+  correct: La cobertura requiere evidencia que corresponda al servicio real y a los roles pertinentes
+    del proveedor.
+  wrong:
+    b: Que coincidan las etiquetas no demuestra que la evidencia cubra la misma población u operación.
+    c: Cambiar el alcance para evitar una brecha no resuelve el riesgo del servicio.
+    d: Completar la capacitación no demuestra que opere el control de acceso.

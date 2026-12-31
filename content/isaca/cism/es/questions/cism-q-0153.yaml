@@ -1,0 +1,21 @@
+id: cism-q-0153
+exam: cism
+lang: es
+scenario: El informe del ejercicio dice que la notificación se gestionó bien, pero no registra la hora, quién aprobó ni a
+  quién se notificó.
+question: ¿Qué evidencia debe recopilar el responsable en el próximo ejercicio?
+options:
+- id: a
+  text: Lista de asistentes
+- id: b
+  text: Presentación usada en la sesión
+- id: c
+  text: Registro temporal de hechos, aprobaciones, escalamiento y entrega
+- id: d
+  text: Encuesta sobre si el ejercicio pareció realista
+explanation:
+  correct: El registro permite comparar decisiones observables con los objetivos del ejercicio.
+  wrong:
+    a: La asistencia no demuestra qué decisiones se tomaron ni cuándo.
+    b: Las diapositivas no evidencian que los participantes siguieran el proceso durante el incidente.
+    d: La percepción es útil, pero no demuestra la secuencia de aprobación y entrega.

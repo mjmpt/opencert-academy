@@ -1,0 +1,21 @@
+id: cism-q-0131
+exam: cism
+lang: de
+scenario: Leistungsbehörde muss Einschreibungsservice nach Callcenterausfall wiederherstellen. IT schlägt gleiches Ziel für
+  alle Anwendungen vor.
+question: Was sollte Auswirkungsanalyse zuerst ermitteln?
+options:
+- id: a
+  text: Zeitabhängige Prozesswirkung und Abhängigkeiten bewerten
+- id: b
+  text: Welche Anwendungen neueste Hardware haben
+- id: c
+  text: Wie viele Wiederherstellungsserver jeder Anbieter liefern kann
+- id: d
+  text: Welches Team zuerst Wiederherstellung beantragte
+explanation:
+  correct: Auswirkungsanalyse verbindet Geschäftprozessfolgen und Abhängigkeiten mit Wiederherstellungspriorität.
+  wrong:
+    b: Hardwarealter kann Technikplanung beeinflussen, definiert aber keine Geschäftsauswirkung.
+    c: Anbieterkapazität hilft Machbarkeit, ist aber keine erste Servicepriorität.
+    d: Antragsreihenfolge bestimmt keinen kritischen Geschäftsbedarf.

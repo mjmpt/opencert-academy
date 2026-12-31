@@ -1,0 +1,49 @@
+id: pspo-q-0062
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Product Goal targets reliable delivery status. New evidence says customers primarily need an accurate arrival
+  window, not more status events.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Keep adding status events as originally planned.
+- id: b
+  text: Adapt options while preserving the valuable outcome.
+- id: c
+  text: Change the Product Goal to “add arrival window field.”
+- id: d
+  text: Abandon the goal because one detail changed.
+answer:
+- b
+explanation:
+  correct: The goal can remain useful while the solution changes. The team should inspect whether the target state still matters.
+  wrong:
+    a: More events may not address the customer need.
+    c: A field name is a solution detail, not a future product state.
+    d: A new insight about solution form does not automatically invalidate the goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

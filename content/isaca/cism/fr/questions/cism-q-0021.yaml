@@ -1,0 +1,22 @@
+id: cism-q-0021
+exam: cism
+lang: fr
+scenario: Un schéma de migration cloud montre les applications, mais pas le fournisseur d’identité ni les flux de données
+  clients. L’équipe est prête à approuver la conception cible.
+question: Que doit demander la revue d’architecture avant approbation?
+options:
+- id: a
+  text: Une comparaison des produits indiquant quel cloud offre le plus de fonctions de sécurité
+- id: b
+  text: Cartographier les capacités, identités, données et dépendances
+- id: c
+  text: Une déclaration affirmant que tous les services utiliseront la configuration réseau par défaut
+- id: d
+  text: Une liste de jalons de projet sans frontières entre systèmes
+explanation:
+  correct: La revue d’architecture doit comprendre les capacités métier et dépendances, y compris les identités et flux d’information,
+    pour évaluer les frontières de sécurité.
+  wrong:
+    a: La comparaison des fonctions ne montre pas les dépendances entre les services et données de l’organisation.
+    c: Les paramètres par défaut peuvent être inadaptés au risque et ne définissent pas les frontières cibles.
+    d: Les jalons décrivent le calendrier, pas l’architecture nécessaire à l’évaluation du risque.

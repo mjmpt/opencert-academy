@@ -1,0 +1,22 @@
+id: cism-q-0174
+exam: cism
+lang: fr
+scenario: L’équipe technique signale que les systèmes restaurés sont propres. Le responsable du service client n’a pas testé
+  l’intégrité des transactions ni accepté le service.
+question: Qui doit autoriser la reprise normale des activités ?
+options:
+- id: a
+  text: Le propriétaire du service après validation de la restauration
+- id: b
+  text: Le fournisseur de sauvegarde sur la base de l’achèvement du travail
+- id: c
+  text: Le commandant de l’incident, quelle que soit la délégation du service
+- id: d
+  text: Le premier analyste qui confirme la disparition de l’alerte de logiciel malveillant
+explanation:
+  correct: Le propriétaire responsable du service accepte la restauration selon les critères de validation, en s’appuyant
+    sur les preuves techniques.
+  wrong:
+    b: L’achèvement de la sauvegarde ne valide ni l’intégrité du service client ni son état de préparation.
+    c: Le commandement de l’incident ne remplace pas automatiquement le rôle d’acceptation délégué au propriétaire du service.
+    d: La disparition d’une alerte ne montre pas que les transactions et fonctions métier sont correctes.

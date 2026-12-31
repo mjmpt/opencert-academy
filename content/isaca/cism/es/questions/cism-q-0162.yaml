@@ -1,0 +1,21 @@
+id: cism-q-0162
+exam: cism
+lang: es
+scenario: Dos sistemas muestran horas distintas para una sesión administrativa. El responsable debe saber si coincidió con
+  una exportación de datos.
+question: ¿Qué evidencia resulta más útil?
+options:
+- id: a
+  text: Recuerdo del jefe sobre el turno
+- id: b
+  text: Captura de alerta sin registro de origen
+- id: c
+  text: Logs correlacionados de identidad, sistema y exportación con hora normalizada
+- id: d
+  text: Política sobre las funciones del administrador
+explanation:
+  correct: Los registros de origen correlacionados aclaran la cronología y si ocurrió la exportación durante la sesión.
+  wrong:
+    a: Un recuerdo no resuelve el conflicto de hora como lo hacen los registros fuente.
+    b: La captura omite detalles del evento y la evidencia de exportación.
+    d: La política describe expectativas, pero no prueba el momento de la exportación.

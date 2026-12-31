@@ -1,0 +1,20 @@
+id: cisa-q-0137
+exam: cisa
+lang: fr
+scenario: Les administrateurs peuvent supprimer données actives et sauvegardes en ligne avec le même compte.
+question: Quelle protection faut-il examiner ?
+options:
+  - id: a
+    text: La visibilité du tableau pour l’administrateur
+  - id: b
+    text: Le titre d’une politique de conservation
+  - id: c
+    text: Isoler les sauvegardes des accès et pannes de production
+  - id: d
+    text: L’exécution des sauvegardes en journée
+explanation:
+  correct: Un pouvoir administratif partagé expose les sauvegardes au même compromis ou à la même suppression.
+  wrong:
+    a: La visibilité du tableau n’est pas le risque clé.
+    d: L’horaire ne prouve pas la protection.
+    b: Le titre d’une politique ne prouve pas son application.

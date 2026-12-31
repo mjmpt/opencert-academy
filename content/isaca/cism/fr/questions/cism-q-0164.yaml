@@ -1,0 +1,22 @@
+id: cism-q-0164
+exam: cism
+lang: fr
+scenario: Le premier rapport d’enquête identifie un compte concerné. Un journal d’audit cloud découvert plus tard montre qu’un
+  second jeton a été utilisé depuis le réseau d’un fournisseur.
+question: Que doit faire le responsable de l’incident ?
+options:
+- id: a
+  text: Conserver le périmètre initial puisque le premier rapport a été approuvé
+- id: b
+  text: Réviser le périmètre et l’évaluation de l’impact à partir des nouvelles preuves
+- id: c
+  text: Supprimer le rapport antérieur pour éviter les versions contradictoires
+- id: d
+  text: Supposer que le jeton du fournisseur était autorisé puisque le réseau lui appartient
+explanation:
+  correct: Les nouvelles preuves exigent une révision traçable du périmètre et une réévaluation de l’impact et des obligations
+    de réponse.
+  wrong:
+    a: Conserver le périmètre antérieur reviendrait à ignorer de nouvelles preuves d’audit pertinentes.
+    c: Supprimer un rapport antérieur efface l’historique de l’évolution de l’évaluation.
+    d: L’emplacement sur le réseau du fournisseur ne prouve pas que l’utilisation du jeton était autorisée.

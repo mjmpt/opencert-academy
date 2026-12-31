@@ -1,0 +1,20 @@
+id: pspo-q-0069
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Backlog仍显示Planning时的计划，但Developers昨天已经改变了做法。
+question: 关于成果物或质量状态，哪项说法正确？
+options:
+- id: a
+  text: Developers更新当前Sprint计划。
+- id: b
+  text: 为保留承诺，维持原计划。
+- id: c
+  text: 让Product Owner重写计划。
+- id: d
+  text: 把Sprint事项移到Product Backlog。
+explanation:
+  correct: Sprint Backlog是Developers实时使用的计划，应随着学习更新。
+  wrong:
+    b: 过时计划不透明，也不支持适应。
+    c: Product Owner不拥有Sprint Backlog计划。
+    d: Sprint Backlog和Product Backlog用途不同。

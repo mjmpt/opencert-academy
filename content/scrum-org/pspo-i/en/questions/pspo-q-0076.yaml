@@ -1,0 +1,49 @@
+id: pspo-q-0076
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The team completed an Increment, and customer demand is rising. Support has no capacity to handle broader rollout.
+question: Which release or forecast decision is best supported?
+options:
+- id: a
+  text: Expand to all customers because demand is high.
+- id: b
+  text: Wait for the next Sprint Review before any release.
+- id: c
+  text: Lower the Definition of Done to reduce support needs.
+- id: d
+  text: Plan scope and support capacity together before broad rollout.
+answer:
+- d
+explanation:
+  correct: Release planning considers value and operational readiness. Demand alone does not establish that broad rollout
+    is safe.
+  wrong:
+    a: A large rollout can overwhelm support and harm customer outcomes.
+    b: The Review is not a release gate.
+    c: Changing quality standards does not create support capacity.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

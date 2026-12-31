@@ -1,0 +1,22 @@
+id: cism-q-0128
+exam: cism
+lang: fr
+scenario: Le plan de réponse n’est accessible que par le service d’identité d’entreprise, qui peut être indisponible pendant
+  un incident cyber.
+question: Quelle lacune de résilience le propriétaire du plan doit-il traiter ?
+options:
+- id: a
+  text: Fournir aux intervenants un accès sécurisé aux plans actuels
+- id: b
+  text: Créer un document plus volumineux avec chaque configuration système
+- id: c
+  text: Exiger que chaque intervenant mémorise l’intégralité du plan
+- id: d
+  text: Supprimer tous les contrôles d’accès au plan
+explanation:
+  correct: Le plan a besoin d’un parcours d’accès protégé qui reste disponible lorsque la dépendance d’identité normale est
+    touchée.
+  wrong:
+    b: La taille du document ne résout pas l’accès pendant une panne d’identité.
+    c: La mémorisation ne remplace pas de manière fiable des instructions opérationnelles actuelles.
+    d: Supprimer les contrôles d’accès peut exposer des détails sensibles de réponse.

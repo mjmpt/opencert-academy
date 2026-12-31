@@ -1,0 +1,20 @@
+id: cisa-q-0173
+exam: cisa
+lang: es
+scenario: Una organización concentra la supervisión de amenazas en malware, pero no revisa restablecimientos de contraseña inusuales ni la actividad de cuentas de proveedores.
+question: ¿Qué debe considerar su evaluación de amenazas?
+options:
+  - id: a
+    text: Solo ataques que usen un archivo de malware conocido.
+  - id: b
+    text: Si el proveedor está ubicado cerca.
+  - id: c
+    text: Evaluar el uso indebido de credenciales y las rutas de ataque mediante proveedores confiables.
+  - id: d
+    text: Si los usuarios cambiaron las contraseñas este año.
+explanation:
+  correct: Los métodos de ataque incluyen abuso de identidad y proveedores, no solo malware.
+  wrong:
+    b: La ubicación por sí sola no determina la pertinencia de una amenaza.
+    d: Cambiar contraseñas cada año no cubre las rutas de compromiso de cuentas.
+    a: Muchos ataques usan interfaces o credenciales legítimas.

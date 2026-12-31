@@ -1,0 +1,20 @@
+id: cisa-q-0066
+exam: cisa
+lang: es
+scenario: Una decisión de abastecimiento se basa en un cuestionario de proveedor completado hace dos años. Ahora el servicio procesa información más sensible y usa un nuevo subcontratista.
+question: ¿Cuál es el siguiente paso más adecuado?
+options:
+  - id: a
+    text: Actualizar la debida diligencia para reflejar el alcance y los proveedores cambiantes.
+  - id: b
+    text: Aceptar el cuestionario anterior porque fue aprobado.
+  - id: c
+    text: Quitar al proveedor del registro de riesgos.
+  - id: d
+    text: Pedir al proveedor que confirme sin evidencia que nada cambió.
+explanation:
+  correct: La revisión de riesgo de terceros debe reflejar el alcance, los datos y las dependencias actuales del servicio.
+  wrong:
+    b: Una aprobación anterior no establece las condiciones actuales.
+    d: La afirmación debe corroborarse con evidencia actualizada.
+    c: Los servicios externos siguen dentro del alcance de supervisión de riesgos.

@@ -1,0 +1,20 @@
+id: cisa-q-0180
+exam: cisa
+lang: zh-hans
+scenario: 调查人员收到一份取证副本，但转移记录没有注明经手人员或时间。
+question: 哪项鉴证能力受到削弱？
+options:
+  - id: a
+    text: 来源网络的可用性。
+  - id: b
+    text: 证据保管链和来源可追溯性。
+  - id: c
+    text: 可用存储容量。
+  - id: d
+    text: 设备保修状态。
+explanation:
+  correct: 保管记录能说明处理历史，并支持对证据完整性的信任。
+  wrong:
+    c: 存储容量不能说明谁转移了副本。
+    d: 保修状态不能证明证据处理情况。
+    a: 网络可用性与证据保管链是两回事。

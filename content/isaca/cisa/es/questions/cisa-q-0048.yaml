@@ -1,0 +1,20 @@
+id: cisa-q-0048
+exam: cisa
+lang: es
+scenario: Dos unidades empresariales mantienen registros de clientes separados y usan identificadores distintos. Un nuevo servicio analítico necesita una vista consolidada de clientes.
+question: ¿Qué debe abordar primero la gobernanza de arquitectura?
+options:
+  - id: a
+    text: La cantidad de sesiones de capacitación de usuarios.
+  - id: b
+    text: El modelo de datos preferido por el proveedor, sin revisión.
+  - id: c
+    text: Definir la titularidad de la información y las fuentes autoritativas.
+  - id: d
+    text: La paleta de colores del panel.
+explanation:
+  correct: Las decisiones de arquitectura deben establecer semántica, titularidad, integración y fuentes autoritativas.
+  wrong:
+    b: Las propuestas del proveedor deben evaluarse frente a las necesidades empresariales y de control.
+    d: El diseño visual no resuelve la arquitectura de datos.
+    a: La capacitación no corrige identificadores ni titularidad contradictorios.

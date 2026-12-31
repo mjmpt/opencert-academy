@@ -1,0 +1,22 @@
+id: cisa-q-0020
+exam: cisa
+lang: de
+scenario: Ein Unternehmen ergänzt eine zweite Genehmigung für hohe Zahlungen. Ein Administrator kann beide
+  Genehmigergruppen sowie Zahlungsregel ändern.
+question: Welche Gestaltungsbedenken sollte der Auditor äußern?
+options:
+- id: a
+  text: Verwaltung der Genehmigergruppen und Zahlungsregeln trennen.
+- id: b
+  text: Administratorrolle ist bei verschlüsselten Zahlungen bedeutungslos.
+- id: c
+  text: Zahlungsablauf hat zu viele prüfbare Nutzende.
+- id: d
+  text: Zweiter Genehmiger garantiert Freigabe aller Änderungen.
+explanation:
+  correct: Gestaltung berücksichtigt, ob eine Person mehrere Schutzmaßnahmen durch Änderung von Gruppen
+    und Regeln umgehen kann.
+  wrong:
+    c: Populationsgröße ist nicht die zentrale Designschwäche.
+    d: Zweitfreigabe hilft nicht, wenn Administrator Kontrolle untergraben kann.
+    b: Verschlüsselung behandelt weder Genehmigung noch Administrationsrisiko.

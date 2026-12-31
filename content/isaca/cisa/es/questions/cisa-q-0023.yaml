@@ -1,0 +1,20 @@
+id: cisa-q-0023
+exam: cisa
+lang: es
+scenario: Un auditor sénior revisa los papeles de trabajo de un nuevo miembro del equipo. Los pasos de prueba están registrados, pero no queda claro qué respalda la conclusión.
+question: ¿Qué debe hacer el revisor?
+options:
+  - id: a
+    text: Exigir evidencia que vincule las pruebas, los resultados y las conclusiones.
+  - id: b
+    text: Reescribir la conclusión sin examinar la evidencia.
+  - id: c
+    text: Aprobar el trabajo porque el miembro del equipo tiene experiencia.
+  - id: d
+    text: Preguntar al propietario del proceso si la prueba es aceptable.
+explanation:
+  correct: La revisión debe establecer si el trabajo está documentado suficientemente y respalda la conclusión.
+  wrong:
+    b: No se puede reescribir responsablemente una conclusión sin evaluar la evidencia.
+    d: El propietario del proceso no sustituye la revisión de calidad de auditoría.
+    c: La experiencia no reemplaza la revisión de evidencia.

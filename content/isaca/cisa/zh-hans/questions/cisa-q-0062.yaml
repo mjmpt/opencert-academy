@@ -1,0 +1,20 @@
+id: cisa-q-0062
+exam: cisa
+lang: zh-hans
+scenario: 软件供应商托管关键工作流。协议承诺通报事件，但没有规定访问相关日志或协助恢复。
+question: 供应商监督应检查什么？
+options:
+  - id: a
+    text: 合同是否涵盖响应和恢复。
+  - id: b
+    text: 供应商是否有很多客户。
+  - id: c
+    text: 内部团队是否可以不再审查服务。
+  - id: d
+    text: 只查看供应商财务报表。
+explanation:
+  correct: 监督应评估合同和运营对安全、证据及连续性的支持。
+  wrong:
+    c: 外包并不会免除客户的监督责任。
+    b: 客户数量不能证明服务保证。
+    d: 财务状况不能处理事件证据和恢复问题。

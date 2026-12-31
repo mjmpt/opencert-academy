@@ -1,0 +1,20 @@
+id: cisa-q-0128
+exam: cisa
+lang: zh-hans
+scenario: 月度计费报告来源于数据库记录，但与应用不一致之处由人工修正，且没有对账轨迹。
+question: 主要的完整性问题是什么？
+options:
+  - id: a
+    text: 数据库有备份。
+  - id: b
+    text: 报告每月打印。
+  - id: c
+    text: 更正缺少可追踪的审批记录。
+  - id: d
+    text: 应用和数据库的屏幕不同。
+explanation:
+  correct: 人工更改需要授权、前后状态证据和对账，以保持数据完整。
+  wrong:
+    b: 频率不能解释控制缺口。
+    d: 屏幕设计不是完整性问题。
+    a: 备份有助恢复，但不能验证更正。

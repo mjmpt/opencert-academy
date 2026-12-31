@@ -1,0 +1,20 @@
+id: pspo-q-0088
+exam: pspo-i
+lang: ja
+scenario: ステークホルダーがSprint中の要望追加を希望しました。DevelopersはSprint Goalを危うくすると言います。
+question: どのScrum上の責任が対応を導きますか。
+options:
+- id: a
+  text: Product OwnerはBacklogを順序付けるので要望を挿入する。
+- id: b
+  text: ステークホルダーにSprint Goalを置き換えてもらう。
+- id: c
+  text: Developersに残業して追加するよう伝える。
+- id: d
+  text: 価値と範囲をDevelopersと話し合い、Goalを守る。
+explanation:
+  correct: Product OwnerはDevelopersと製品価値や範囲を話し合えます。Sprint Goalを焦点に保ち、Developersは計画を適応します。
+  wrong:
+    a: Backlogの順序付けでSprint計画を一方的に変更できません。
+    b: Sprint GoalはScrum Teamが作り、ステークホルダーが一方的に置き換えません。
+    c: 残業は製品上のトレードオフの代わりになりません。

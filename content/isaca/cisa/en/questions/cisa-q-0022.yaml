@@ -1,0 +1,50 @@
+id: cisa-q-0022
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A team member discovers that a planned test cannot be completed because the client has disabled the required log
+  source.
+question: How should the engagement lead respond?
+options:
+- id: a
+  text: Assess scope impact and revise procedures as needed
+- id: b
+  text: Assume no events occurred because no logs exist
+- id: c
+  text: Ask the client to create replacement logs after the period
+- id: d
+  text: Remove the objective from the report without discussion
+answer:
+- a
+explanation:
+  correct: The lead should understand the evidence limitation, consider alternatives, and communicate its effect on the conclusion.
+  wrong:
+    c: Reconstructed records may not reliably replace contemporaneous evidence.
+    b: Absence of records is not evidence that no activity occurred.
+    d: A material limitation should not be silently omitted.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Audit Project Management
+  - Apply project management methodologies to the audit process
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - building effective security and privacy assessment plans
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

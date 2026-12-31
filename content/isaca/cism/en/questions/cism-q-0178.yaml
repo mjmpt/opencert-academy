@@ -1,0 +1,48 @@
+id: cism-q-0178
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The review found that the supplier contact path was missing from the incident plan. The supplier manager is available,
+  while the incident lead owns the plan update.
+question: Who should own the corrective action?
+options:
+- id: a
+  text: The supplier manager alone, because the gap concerns a supplier
+- id: b
+  text: The incident lead, with input from the supplier manager
+- id: c
+  text: The auditor who reported the gap
+- id: d
+  text: No one, because the service was restored
+answer:
+- b
+explanation:
+  correct: The incident lead owns the response plan, while the supplier manager contributes the current dependency information.
+  wrong:
+    a: The supplier manager contributes contact information but does not own the customer incident plan.
+    c: An auditor can report the gap but is not the operational owner of the plan correction.
+    d: Service restoration does not remove the need to fix an identified response-plan gap.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - post-incident review practices
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

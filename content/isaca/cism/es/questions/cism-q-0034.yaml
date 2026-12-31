@@ -1,0 +1,21 @@
+id: cism-q-0034
+exam: cism
+lang: es
+scenario: La empresa financia un piloto de recuperación. La base vuelve dentro del objetivo, pero la aplicación aún depende
+  de identidad no disponible.
+question: ¿Qué evidencia debe autorizar expansión?
+options:
+- id: a
+  text: Tiempo de restauración de la base
+- id: b
+  text: Confirmación del proveedor de almacenamiento
+- id: c
+  text: Una captura del panel
+- id: d
+  text: Prueba integral de recuperación del servicio empresarial
+explanation:
+  correct: La recuperación debe validar el servicio completo y sus dependencias.
+  wrong:
+    a: La base es solo un componente.
+    b: La declaración del proveedor no prueba la operación del cliente.
+    c: Una captura no demuestra que el servicio funcione.

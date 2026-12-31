@@ -1,0 +1,22 @@
+id: cism-q-0067
+exam: cism
+lang: es
+scenario: Una aplicación cifra la base, pero analistas exportan datos a herramientas locales y las copias
+  restauran permisos antiguos.
+question: ¿Qué debe trazar la revisión de arquitectura?
+options:
+- id: a
+  text: Comprobar únicamente si está habilitado el cifrado de la base de datos
+- id: b
+  text: Seguir los datos durante la exportación, el análisis, las copias de seguridad y la restauración
+- id: c
+  text: Contar los productos de seguridad instalados
+- id: d
+  text: Confiar en la declaración general del proveedor sobre protección de datos
+explanation:
+  correct: La arquitectura debe proteger la información durante todo su ciclo de vida, incluidas las copias
+    y los permisos restaurados.
+  wrong:
+    a: El cifrado de la base no cubre las exportaciones locales ni los permisos obsoletos tras una restauración.
+    c: El número de herramientas no indica si los controles cubren el recorrido de los datos.
+    d: Una afirmación general no demuestra el diseño real de exportación y recuperación de la organización.

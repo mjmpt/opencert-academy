@@ -1,0 +1,21 @@
+id: cisa-q-0090
+exam: cisa
+lang: de
+scenario: Nach fehlgeschlagener Bereitstellung erfolgte Rollback. Team prüft nicht, ob Datenbankänderungen
+  konsistent rückgängig waren.
+question: Welchen Beleg soll Auditor suchen?
+options:
+- id: a
+  text: Aufzeichnung, dass Rollbackbefehl endete.
+- id: b
+  text: Neuen Releaseplan für nächstes Jahr.
+- id: c
+  text: Konsistenter Anwendungs- und Datenzustand danach.
+- id: d
+  text: Nur Nutzerzufriedenheitsumfrage.
+explanation:
+  correct: Rollback erfordert Prüfung verbundener Daten und Anwendungszustand, nicht nur Befehlsausführung.
+  wrong:
+    a: Befehlsende beweist Konsistenz nicht.
+    b: Zukunftsplanung validiert aktuellen Rollback nicht.
+    d: Nutzerfeedback ist hilfreich, aber kein ausreichender Technikbeleg.

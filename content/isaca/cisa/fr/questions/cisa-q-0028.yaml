@@ -1,0 +1,20 @@
+id: cisa-q-0028
+exam: cisa
+lang: fr
+scenario: Un rapport système sert à conclure sur les utilisateurs sortis. L’auditeur n’a pas établi comment le rapport a été généré.
+question: Quelle étape de preuve est la plus importante ?
+options:
+  - id: a
+    text: Supposer le rapport fiable parce qu’il vient de l’informatique.
+  - id: b
+    text: Valider l’exhaustivité et l’exactitude du rapport.
+  - id: c
+    text: Utiliser un autre rapport sans en évaluer la source.
+  - id: d
+    text: Vérifier seulement la présence d’un titre et d’une date.
+explanation:
+  correct: Les rapports système doivent être vérifiés quant à leur fiabilité, notamment leur exhaustivité et leur exactitude.
+  wrong:
+    d: La présentation n’établit pas l’intégrité de la population.
+    a: Le service d’origine ne rend pas automatiquement un rapport fiable.
+    c: Un autre rapport doit aussi être validé.

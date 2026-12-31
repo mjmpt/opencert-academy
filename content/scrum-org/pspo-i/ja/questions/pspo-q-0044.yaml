@@ -1,0 +1,20 @@
+id: pspo-q-0044
+exam: pspo-i
+lang: ja
+scenario: 五つの要望が競合していますが、更新リスクに影響する項目を示す証拠がありません。
+question: ニーズとリスクに沿うBacklog対応はどれですか。
+options:
+- id: a
+  text: 最も高収益の顧客の要望を選ぶ。
+- id: b
+  text: 成果に関係なく最小の要望に着手する。
+- id: c
+  text: 各Developerに一つずつ要望を選ばせる。
+- id: d
+  text: 更新リスクを明らかにする学習を順序付ける。
+explanation:
+  correct: 更新への影響が不明なら、範囲を絞った学習項目が順序付けの判断を改善するかもしれません。
+  wrong:
+    a: 売上の背景は大切ですが、どの要望がリスクを減らすかは示しません。
+    b: 規模が小さいことだけでは価値の根拠になりません。
+    c: Backlog順序付けの説明責任はProduct Ownerにあります。

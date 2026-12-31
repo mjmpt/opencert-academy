@@ -1,0 +1,22 @@
+id: cism-q-0142
+exam: cism
+lang: fr
+scenario: Une équipe de reprise restaure une base de données à partir d’une sauvegarde. Personne n’a vérifié si les enregistrements
+  ont été modifiés ni si le point de restauration répond aux besoins métier.
+question: Que faut-il faire avant que le propriétaire du service accepte la restauration ?
+options:
+- id: a
+  text: Vérifier l’intégrité des données, la restauration, les accès et le traitement des transactions
+- id: b
+  text: Confirmer uniquement que le travail de sauvegarde s’est terminé
+- id: c
+  text: Demander au fournisseur de stockage de déclarer le service restauré
+- id: d
+  text: Supprimer tous les journaux de reprise après le démarrage de la base de données
+explanation:
+  correct: L’acceptation de la reprise exige des preuves que les données et les accès sont fiables et que le service métier
+    fonctionne.
+  wrong:
+    b: La fin d’un travail ne prouve ni la réussite de la restauration ni l’intégrité adéquate des données.
+    c: Le fournisseur peut fournir des preuves techniques, mais le propriétaire métier accepte le résultat du service.
+    d: Les journaux étayent la validation et la revue. Les supprimer trop tôt affaiblit les preuves.

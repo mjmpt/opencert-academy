@@ -1,0 +1,21 @@
+id: cism-q-0136
+exam: cism
+lang: fr
+scenario: Un plan de continuité de paie transfère les appels vers un autre bureau et suppose que l’identité, les dossiers
+  et le personnel formé y seront disponibles.
+question: Que doit valider le propriétaire du plan ?
+options:
+- id: a
+  text: Vérifier en situation les personnes, données et dépendances
+- id: b
+  text: Vérifier si l’autre bureau a assez de bureaux
+- id: c
+  text: Vérifier si l’application de paie principale a la version la plus récente
+- id: d
+  text: Vérifier si le bail du bureau est renouvelé l’an prochain
+explanation:
+  correct: La continuité exige un processus métier fonctionnel, notamment des personnes, informations, systèmes et dépendances.
+  wrong:
+    b: Les installations comptent, mais ne prouvent pas la disponibilité de l’identité, des dossiers ou des compétences.
+    c: La version du logiciel ne prouve pas la disponibilité du processus de rechange.
+    d: L’échéance du bail ne teste pas la capacité immédiate de continuité.

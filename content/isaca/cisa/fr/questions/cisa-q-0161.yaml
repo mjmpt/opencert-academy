@@ -1,0 +1,20 @@
+id: cisa-q-0161
+exam: cisa
+lang: fr
+scenario: Un système chiffre avec une clé publique, mais l’organisation ignore qui contrôle la clé privée et comment la remplacer.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: L’affichage de la clé publique dans un rapport
+  - id: b
+    text: Gouverner garde, reprise de clé et certificats
+  - id: c
+    text: L’accès à la page d’accueil
+  - id: d
+    text: La capacité de stockage
+explanation:
+  correct: Le chiffrement et PKI reposent sur une garde et un cycle de vie maîtrisés des clés, y compris la clé privée.
+  wrong:
+    d: La capacité n’est pas le problème central.
+    a: L’affichage de la clé publique ne protège pas la clé privée.
+    c: La page d’accueil ne prouve pas la gouvernance cryptographique.

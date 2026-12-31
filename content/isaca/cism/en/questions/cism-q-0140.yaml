@@ -1,0 +1,49 @@
+id: cism-q-0140
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a temporary call-center process ends, some enrollment cases remain in local worksheets and others were entered
+  into the restored system.
+question: Who should oversee reconciliation?
+options:
+- id: a
+  text: The business process owner, supported by the system and records teams
+- id: b
+  text: The facilities team that provided the alternate office
+- id: c
+  text: The telephony supplier without access to case records
+- id: d
+  text: Any employee who notices a duplicate entry
+answer:
+- a
+explanation:
+  correct: The business process owner is accountable for complete and correct service records, supported by technical and
+    records roles.
+  wrong:
+    b: Facilities support does not own enrollment transaction completeness.
+    c: A telephony provider cannot reconcile business cases it does not manage.
+    d: Individual reports help, but a named owner must coordinate complete reconciliation.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business continuity plan (bcp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

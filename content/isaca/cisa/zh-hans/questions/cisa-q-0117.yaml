@@ -1,0 +1,20 @@
+id: cisa-q-0117
+exam: cisa
+lang: zh-hans
+scenario: 技术服务恢复后，重大事件被降级，但客户仍无法完成交易。
+question: 应依据什么决定事件状态？
+options:
+  - id: a
+    text: 验证业务影响和端到端恢复情况。
+  - id: b
+    text: 服务器进程是否正在运行。
+  - id: c
+    text: 事件指挥人员是否想减少未关闭事项。
+  - id: d
+    text: 剩余警报数量。
+explanation:
+  correct: 服务状态应反映客户结果和业务影响。
+  wrong:
+    d: 警报数量只是一个信号。
+    c: 管理方便不能压过影响证据。
+    b: 进程运行不能证明服务已恢复。

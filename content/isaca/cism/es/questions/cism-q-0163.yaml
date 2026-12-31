@@ -1,0 +1,21 @@
+id: cism-q-0163
+exam: cism
+lang: es
+scenario: Una laptop puede contener evidencia de robo de credenciales. El empleado trabaja a distancia y el equipo sigue encendido
+  y conectado.
+question: ¿Cómo deben proceder los investigadores?
+options:
+- id: a
+  text: Seguir adquisición aprobada, documentar custodia y preservar estado volátil
+- id: b
+  text: Pedir capturas de pantalla por correo
+- id: c
+  text: Reinstalar el equipo para eliminar malware
+- id: d
+  text: Copiar archivos a USB sin registrar para revisarlos luego
+explanation:
+  correct: Una adquisición controlada con custodia documentada preserva integridad y estado útil.
+  wrong:
+    b: Las capturas omiten estado del dispositivo y carecen de adquisición controlada.
+    c: Reinstalar destruye evidencia antes de que pueda evaluarse.
+    d: Una copia sin registro crea una brecha de custodia y puede alterar evidencia.

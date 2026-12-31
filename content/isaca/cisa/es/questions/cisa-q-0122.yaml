@@ -1,0 +1,20 @@
+id: cisa-q-0122
+exam: cisa
+lang: es
+scenario: Un equipo de supervisión informa que se recopilan todos los registros de aplicaciones, pero no hay una alerta cuando se detiene la ingesta.
+question: ¿Qué brecha de control es más directa?
+options:
+  - id: a
+    text: El sistema debe dejar de registrar durante el mantenimiento.
+  - id: b
+    text: Los registros necesariamente son inexactos.
+  - id: c
+    text: La aplicación produce demasiados eventos.
+  - id: d
+    text: Los fallos de recopilación podrían pasar inadvertidos.
+explanation:
+  correct: Se debe supervisar el estado de las fuentes de registros para que los eventos faltantes sean visibles y se puedan corregir.
+  wrong:
+    c: El volumen de eventos quizá necesite gestión, pero no explica una pérdida silenciosa.
+    b: Ningún hecho demuestra que los registros recopilados sean inexactos.
+    a: Las brechas de mantenimiento deben autorizarse, ser visibles y restablecerse.

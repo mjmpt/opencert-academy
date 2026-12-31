@@ -1,0 +1,21 @@
+id: cisa-q-0112
+exam: cisa
+lang: de
+scenario: Dienst hat freie Prozessorkapazität, Nutzer erleben aber Verzögerung, weil Datenbankverbindungspool
+  erschöpft ist.
+question: Was sollte Kapazitätsmanagement bewerten?
+options:
+- id: a
+  text: Zahl der Betriebsmitarbeitenden.
+- id: b
+  text: Farbschema der Anwendung.
+- id: c
+  text: Nur Prozessorauslastung am Anwendungsserver.
+- id: d
+  text: Nachfrage und Engpässe im gesamten Dienst bewerten.
+explanation:
+  correct: Planung prüft gesamten Dienstpfad und begrenzte Ressourcen.
+  wrong:
+    c: Einzelkomponente kann Engpass übersehen.
+    b: Darstellung beeinflusst Verbindungskapazität nicht.
+    a: Personal kann Betrieb beeinflussen, ist aber nicht genannte technische Grenze.

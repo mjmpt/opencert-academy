@@ -1,0 +1,48 @@
+id: pspo-q-0038
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The Sprint Goal is no longer valuable because a regulation was withdrawn.
+question: Who can cancel the Sprint?
+options:
+- id: a
+  text: The Scrum Master can cancel it whenever scope changes.
+- id: b
+  text: Product Owner can cancel if the Sprint Goal is obsolete.
+- id: c
+  text: Any stakeholder can cancel it after the Sprint Review.
+- id: d
+  text: Developers must finish all items before discussing cancellation.
+answer:
+- b
+explanation:
+  correct: The Product Owner has authority to cancel a Sprint if its Sprint Goal becomes obsolete.
+  wrong:
+    a: Scope change alone does not give the Scrum Master cancellation authority.
+    c: Stakeholders do not hold this authority.
+    d: If the goal is obsolete, the Product Owner may cancel rather than require completion of all items.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Sprint Goal is the single objective for the Sprint
+  - Scope may be clarified and renegotiated with the Product Owner as more is learned
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/sprint-goal
+  title: Product Owner Learning Path, Sprint Goal
+  checked: '2026-12-31'
+  expect:
+  - Sprint Goal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

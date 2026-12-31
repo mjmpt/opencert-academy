@@ -1,0 +1,20 @@
+id: cisa-q-0159
+exam: cisa
+lang: de
+scenario: DLP-Ausnahme erlaubt gesamter Abteilung externe Weitergabe klassifizierter Daten für ein Anbieterprojekt.
+question: Was ist wichtigste Governance-Sorge?
+options:
+- id: a
+  text: Anbieter hat Website.
+- id: b
+  text: Ausnahme steht in Tabelle.
+- id: c
+  text: Ausnahme überschreitet ihren Zweck.
+- id: d
+  text: Richtlinie verwendet Wort „klassifiziert“.
+explanation:
+  correct: Ausnahme begrenzt Zweck, Nutzer, Daten, Ziel, Dauer und Schutzmaßnahmen.
+  wrong:
+    d: Begriff begrenzt Erlaubnis nicht.
+    b: Tabellenformat ist nicht inhaltliches Problem.
+    a: Anbieterpräsenz belegt sicheren Austausch nicht.

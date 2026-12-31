@@ -1,0 +1,22 @@
+id: cism-q-0172
+exam: cism
+lang: fr
+scenario: La notification client approuvée a été envoyée par le portail, mais le rapport de remise indique que plusieurs adresses
+  ont rejeté le message.
+question: Que doit faire ensuite le responsable des communications ?
+options:
+- id: a
+  text: Consigner la remise comme terminée puisque le portail a accepté le téléversement
+- id: b
+  text: Utiliser une voie de remplacement approuvée pour les notifications rejetées
+- id: c
+  text: Publier la notification publiquement sans revue
+- id: d
+  text: Supprimer le rapport de remise après l’échéance
+explanation:
+  correct: L’acceptation par un portail ne prouve pas que le destinataire a reçu le message. Les destinataires non joints
+    nécessitent une voie de suivi approuvée.
+  wrong:
+    a: L’acceptation par le portail confirme le téléversement, pas la réception par chaque destinataire prévu.
+    c: Une publication publique peut divulguer des informations au-delà du public et du contenu approuvés.
+    d: Le rapport de remise prouve que certains destinataires restent sans réponse et doit être conservé.

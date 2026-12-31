@@ -1,0 +1,22 @@
+id: cism-q-0026
+exam: cism
+lang: fr
+scenario: Deux unités métier relient des contrôles d’accès semblables à des termes différents de référentiels. Les dirigeants
+  ne peuvent pas comparer la couverture et une correspondance omet les administrateurs fournisseur.
+question: Que doit faire le responsable de gouvernance?
+options:
+- id: a
+  text: Imposer immédiatement un libellé identique dans chaque unité
+- id: b
+  text: Établir une correspondance des résultats, périmètres et lacunes
+- id: c
+  text: Choisir le référentiel de la plus grande unité sans examiner la lacune
+- id: d
+  text: Déclarer les deux correspondances complètes parce que les libellés se ressemblent
+explanation:
+  correct: Une correspondance compare les résultats réels, le périmètre, les responsables et les preuves. Des termes semblables
+    ne prouvent pas une couverture équivalente.
+  wrong:
+    a: Un vocabulaire cohérent peut aider, mais l’uniformisation immédiate ne prouve pas que les résultats sont couverts.
+    c: La popularité dans l’entreprise ne règle pas l’omission des fournisseurs.
+    d: Des libellés similaires ne justifient pas une couverture complète si des administrateurs fournisseur manquent.

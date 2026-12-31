@@ -1,0 +1,20 @@
+id: pspo-q-0034
+exam: pspo-i
+lang: ja
+scenario: Product Backlogには古い案が数百件あり、新しい顧客の証拠を見つけにくくなっています。
+question: Product Ownerは何をすべきですか。
+options:
+- id: a
+  text: ステークホルダーの履歴を残すため全提案を保持する。
+- id: b
+  text: 古い選択肢を整理し、現在の順序を明確にする。
+- id: c
+  text: 現行項目用に別の表を作る。
+- id: d
+  text: DevelopersにProduct Backlogを並べ替えさせる。
+explanation:
+  correct: Product Backlogは透明で、見え、理解される必要があります。古い項目が現在の選択肢を隠すなら、不要なものを整理します。
+  wrong:
+    a: 履歴アーカイブを別に保管できます。現行Backlogは有用に保ちます。
+    c: 別の一覧が競合する情報源と保守負担を増やす可能性があります。
+    d: Product Backlogの順序付けはProduct Ownerが説明責任を持ちます。

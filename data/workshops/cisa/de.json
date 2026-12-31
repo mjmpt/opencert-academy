@@ -1,0 +1,137 @@
+[
+  [
+    "Payroll-Nachweise bewahren",
+    "Ein Manager möchte eine Genehmigungsausnahme aus einer Payroll-Prüfung entfernen lassen. Bewahren Sie die Nachweise und klären Sie, was die Prüfung feststellen soll.",
+    [
+      [
+        "cisa-q-0001",
+        "Nachweise bewahren",
+        "Die Ausnahme löschen, weil kein Verlust auftrat",
+        "Nachweise erhalten und Bewertung abschließen",
+        "Das Kriterium durch die Erklärung des Managers ersetzen",
+        "Prüfen, ob der Zustand belegt ist, bevor seine Auswirkung bewertet wird.",
+        "Der Auditor sollte relevante Nachweise bewahren, anhand geltender Kriterien bewerten und unbelegte Schlussfolgerungen vermeiden."
+      ]
+    ]
+  ],
+  [
+    "Frühere Rolle des Auditors behandeln",
+    "Der zuständige Auditor hat den Zugriffsprozess entworfen. Schützen Sie die Durchsicht vor Selbstprüfung, bevor die Tests beginnen.",
+    [
+      [
+        "cisa-q-0002",
+        "Früherer Workflow-Entwurf",
+        "Ohne Offenlegung fortfahren",
+        "Frühere Rolle offenlegen und unabhängige Prüfung veranlassen",
+        "Den Prozessverantwortlichen die Schlussfolgerung genehmigen lassen",
+        "Das Selbstprüfungsrisiko vor der Feldarbeit adressieren.",
+        "Offenlegung und geeignete Schutzmaßnahmen bewahren die Objektivität, wenn der Auditor den Prozess zuvor entworfen hat."
+      ]
+    ]
+  ],
+  [
+    "Zugriff auf Payroll-Daten einschränken",
+    "Eine Kollegin außerhalb des Auftrags bittet um personenbezogene Payroll-Daten. Wählen Sie eine angemessene Handhabung.",
+    [
+      [
+        "cisa-q-0003",
+        "Zugriff auf Payroll-Informationen",
+        "Die gesamte Datei intern teilen",
+        "Ablehnen und genehmigte Kanäle nutzen",
+        "Einen temporären Link veröffentlichen",
+        "Zugriff auf berechtigte Personen im Auftrag beschränken.",
+        "Vertrauliche Informationen dürfen nicht an unberechtigte Personen weitergegeben werden, auch nicht an andere Beschäftigte."
+      ]
+    ]
+  ],
+  [
+    "Umstrittene Feststellung bewerten",
+    "Der Prozessverantwortliche legt nach einem Widerspruch einen neuen Workflow-Verlauf vor. Prüfen Sie die zusätzlichen Nachweise und entscheiden Sie, ob sich die Schlussfolgerung ändern sollte.",
+    [
+      [
+        "cisa-q-0004",
+        "Neue Managementnachweise",
+        "Wegen verspäteter Vorlage ignorieren",
+        "Bewerten und Wirkung dokumentieren",
+        "Feststellung entfernen, weil das Management widerspricht",
+        "Nachweise statt bloßer Meinungsverschiedenheit bewerten.",
+        "Relevante neue Nachweise sind zu bewerten. Der Auditor kann eine Schlussfolgerung ändern, wenn die Nachweise dies begründen."
+      ],
+      [
+        "cisa-q-0006",
+        "Wesentliche Tatsache im Bericht",
+        "Zum Schutz der Führungskraft auslassen",
+        "Belegte Tatsache zuständigen Parteien berichten",
+        "Rohdaten breit teilen",
+        "Vertraulichkeit schützen und wesentliche Tatsachen berichten.",
+        "Ein Auditor darf wesentliche Tatsachen, die Ergebnisse verzerren könnten, nicht zurückhalten."
+      ]
+    ]
+  ],
+  [
+    "Qualifizierte technische Unterstützung erhalten",
+    "Eine Prüfung umfasst unbekannte Datenbanklogik und ein technisches Ergebnis eines Spezialisten. Entscheiden Sie, wie die Leitung dessen Arbeit verwenden sollte.",
+    [
+      [
+        "cisa-q-0005",
+        "Unterstützung durch Spezialisten",
+        "Zusicherung des Eigentümers nutzen",
+        "Qualifizierte Unterstützung für den technischen Test hinzuziehen",
+        "Verhalten aus einem Screenshot ableiten",
+        "Aufgabe und erforderliche Kompetenz abstimmen.",
+        "Spezialisierte Arbeit benötigt passende Kompetenz und ist anhand der Prüfungsfrage zu bewerten."
+      ],
+      [
+        "cisa-q-0009",
+        "Feststellung eines Spezialisten",
+        "Formulierung ungeprüft übernehmen",
+        "Bezug der Nachweise zum Kontrollziel erfragen",
+        "Geschäftsauswirkung ohne Analyse annehmen",
+        "Technische Nachweise mit dem Prüfungsziel verbinden.",
+        "Die Leitung sollte die Arbeit des Spezialisten verstehen und bewerten, bevor sie sie für eine Schlussfolgerung verwendet."
+      ]
+    ]
+  ],
+  [
+    "Prüfungsunterlagen und Kriterien schützen",
+    "Das Team findet ein veraltetes Verfahren vor und erhält das Angebot, ein breit zugängliches Laufwerk zu verwenden. Wählen Sie sinnvolle Schritte zu Kriterien und Arbeitspapieren.",
+    [
+      [
+        "cisa-q-0007",
+        "Geschenk während der Feldarbeit",
+        "Annehmen, wenn es üblich ist",
+        "Ablehnen und Angebot offenlegen",
+        "Behalten, wenn das Urteil unbeeinflusst scheint",
+        "Konflikt und Anschein offen behandeln.",
+        "Ein persönlicher Vorteil kann Objektivität gefährden oder den Anschein von Voreingenommenheit schaffen."
+      ],
+      [
+        "cisa-q-0008",
+        "Geltendes Verfahren",
+        "Kriterium im Programm ungeprüft anwenden",
+        "Für den Prüfungszeitraum geltendes Kriterium verifizieren",
+        "Test auslassen",
+        "Prüfen, welche Anforderung im Zeitraum galt.",
+        "Die Schlussfolgerung braucht Kriterien, die für den geprüften Prozess und Zeitraum galten."
+      ],
+      [
+        "cisa-q-0010",
+        "Repository für Arbeitspapiere",
+        "Breites Laufwerk bis zum Abschluss nutzen",
+        "Genehmigtes Repository mit Zugriffsbeschränkung verwenden",
+        "Nachweise stattdessen in E-Mails ablegen",
+        "Unterlagen während des ganzen Auftrags schützen.",
+        "Arbeitspapiere können vertrauliche Informationen enthalten und sollten nur Berechtigten zugänglich sein."
+      ],
+      [
+        "cisa-q-0011",
+        "Zugriff auf Nachweise",
+        "Prozessverantwortlichen Zugriff verwalten lassen",
+        "Zugriff auf berechtigte Prüfungspersonen beschränken",
+        "Zugriff erst nach der Prüfung entziehen",
+        "Auch während der Arbeit breiten Zugriff vermeiden.",
+        "Der Zugriff ist während des aktiven Auftrags zu beschränken, nicht erst nach dessen Abschluss."
+      ]
+    ]
+  ]
+]

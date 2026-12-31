@@ -1,0 +1,21 @@
+id: cisa-q-0027
+exam: cisa
+lang: de
+scenario: Eigentümer sagt, monatlicher Abgleich sei erfolgt. Auditor sieht Checkliste, aber weder Quellensummen
+  noch untersuchte Abweichungen.
+question: Was sollte der Auditor als Nächstes tun?
+options:
+- id: a
+  text: Fehlende Belege als Betrug werten.
+- id: b
+  text: Unterschrift als Nachweis übereinstimmender Salden akzeptieren.
+- id: c
+  text: Abgleich und Behandlung der Ausnahmen verifizieren.
+- id: d
+  text: Eigentümer eine zweite Checkliste unterschreiben lassen.
+explanation:
+  correct: Auditor braucht Belege ausgeführter Arbeit und gelöster Unterschiede.
+  wrong:
+    b: Unterschrift belegt weder Prüfschritte noch Ergebnis.
+    a: Fehlender Beleg beweist für sich keinen Betrug.
+    d: Weitere unbelegte Unterschrift schließt Beleglücke nicht.

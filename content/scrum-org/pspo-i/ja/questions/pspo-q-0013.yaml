@@ -1,0 +1,20 @@
+id: pspo-q-0013
+exam: pspo-i
+lang: ja
+scenario: 機能のコードはマージされましたが、必須のアクセシビリティ検査に合格していません。ステークホルダーはDoneとして示すよう求めています。
+question: Product Ownerはどう報告すべきですか。
+options:
+- id: a
+  text: Definition of Doneを満たすまではIncrementに含まれない。
+- id: b
+  text: コードがマージされたのでDoneである。
+- id: c
+  text: ステークホルダーがリスクを受け入れれば完了である。
+- id: d
+  text: 未完了を見せないため、チームの定義から検査を外す。
+explanation:
+  correct: Definition of Doneを満たさない作業はIncrementの一部ではありません。製品状態を透明に保つ必要があります。
+  wrong:
+    b: コードのマージだけでは、作業が利用可能またはDoneとは言えません。
+    c: ステークホルダーの了承で、チームが合意した品質基準はなくなりません。
+    d: 品質基準を変えて未完了作業を隠せば透明性を損ないます。

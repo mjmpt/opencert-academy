@@ -1,0 +1,22 @@
+id: cism-q-0056
+exam: cism
+lang: de
+scenario: Produktteam betreibt Zugriffskontrollen für Kundendatenbank. Security berät zu Richtlinie, aber niemand ist benannt,
+  Restrisiko anzunehmen.
+question: Was sollte Governance verantworten?
+options:
+- id: a
+  text: Befugten geschäftlichen Risikoeigentümer benennen
+- id: b
+  text: Richtlinienpostfach dauerhaft als Risikoeigentümer einsetzen
+- id: c
+  text: Zuletzt prüfenden externen Auditor benennen
+- id: d
+  text: Datenbankanbieter ungeachtet Vertragsumfangs benennen
+explanation:
+  correct: Organisation braucht verantwortliche Geschäftsrolle für Restrisikoentscheidung. Kontrollbetrieb und Beratung sind
+    getrennt.
+  wrong:
+    b: Postfach kann keine Geschäftsrisikoentscheidung treffen oder vertreten.
+    c: Prüfende Person bewertet Belege, nimmt aber nicht automatisch Geschäftsrisiko an.
+    d: Anbieter kann Service betreiben, besitzt Kundenrisiko aber nicht automatisch.

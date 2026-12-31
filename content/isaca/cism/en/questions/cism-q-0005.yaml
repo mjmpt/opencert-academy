@@ -1,0 +1,49 @@
+id: cism-q-0005
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A manufacturer’s leadership states that safe production is its priority. Operators report that a new endpoint restriction
+  interrupts a process used during equipment maintenance.
+question: What is the best next governance action?
+options:
+- id: a
+  text: Remove the restriction from every device to restore production speed
+- id: b
+  text: Assess workflow and approve an exception or redesign
+- id: c
+  text: Require operators to sign the policy again before the next maintenance window
+- id: d
+  text: Ask the endpoint vendor to accept the production risk
+answer:
+- b
+explanation:
+  correct: The issue needs a decision grounded in the organization’s safety purpose and actual workflow. The service and security
+    owners can assess a controlled design with clear accountability.
+  wrong:
+    a: Removing the control broadly creates unmanaged exposure and ignores whether a narrower change would work.
+    c: Acknowledgment does not resolve a control that conflicts with a documented operating need.
+    d: A supplier does not own the manufacturer’s production risk or authority to accept it.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational purpose and culture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

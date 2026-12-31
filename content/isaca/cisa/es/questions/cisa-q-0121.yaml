@@ -1,0 +1,20 @@
+id: cisa-q-0121
+exam: cisa
+lang: es
+scenario: Un banco conserva los registros de base de datos por un año, pero los registros de aplicación e identidad usan relojes distintos y cuentas separadas.
+question: ¿Qué debe probar primero el auditor?
+options:
+  - id: a
+    text: Si cada equipo tiene una carpeta de almacenamiento separada.
+  - id: b
+    text: Si el servidor de base de datos tiene suficiente espacio en disco.
+  - id: c
+    text: Validar las marcas de tiempo y la correlación entre fuentes.
+  - id: d
+    text: Si todos los registros tienen el mismo período de retención.
+explanation:
+  correct: La investigación depende de marcas de tiempo e identidades confiables y de eventos que puedan vincularse entre sistemas.
+  wrong:
+    d: La retención por sí sola no establece la confiabilidad de los registros.
+    a: Las carpetas separadas no permiten la correlación.
+    b: La capacidad es pertinente, pero no aborda el problema de atribución.

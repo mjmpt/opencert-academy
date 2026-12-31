@@ -1,0 +1,22 @@
+id: cism-q-0125
+exam: cism
+lang: es
+scenario: Este mes cambia la definición de métrica para incluir cuentas de contratistas. El nuevo valor
+  no se compara directamente con periodos anteriores.
+question: ¿Qué debe hacer quien informa?
+options:
+- id: a
+  text: Conservar un historial de versiones de las definiciones y explicar cambios en la población
+- id: b
+  text: Sobrescribir valores anteriores para que el gráfico parezca continuo
+- id: c
+  text: Mantener la etiqueta antigua y omitir el cambio de definición
+- id: d
+  text: Dejar de informar la métrica sin avisar a quienes la usan
+explanation:
+  correct: Una definición versionada y su explicación permiten interpretar la métrica cuando cambia la
+    población.
+  wrong:
+    b: Sobrescribir el historial oculta cómo cambió el cálculo.
+    c: Mantener la etiqueta antigua sin explicar el cambio engaña sobre la comparabilidad.
+    d: Eliminar la métrica sin aviso impide que la dirección comprenda por qué desapareció.

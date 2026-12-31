@@ -1,0 +1,21 @@
+id: cisa-q-0164
+exam: cisa
+lang: de
+scenario: Cloudteam nimmt an, Anbieter kontrolliere Speicherrechte, doch Kundenadmins können Container
+  öffentlich machen.
+question: Was sollte Auditor tun?
+options:
+- id: a
+  text: Cloudservice aus Inventar entfernen.
+- id: b
+  text: Verantwortungsgrenze klären und Kundeneinstellung testen.
+- id: c
+  text: Anbieterbericht als Beleg aller Einstellungen akzeptieren.
+- id: d
+  text: Anbieter jede Kundendatei genehmigen lassen.
+explanation:
+  correct: Geteilte Verantwortung ist konkret zu definieren; Kundenkontrollen brauchen direkte Belege.
+  wrong:
+    a: Inventar ist für Aufsicht nötig.
+    d: Genehmigung jeder Datei ist kein praktikables Design.
+    c: Anbieterbericht kann Kundenkonfiguration ausschließen.

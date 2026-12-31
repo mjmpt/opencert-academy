@@ -1,0 +1,22 @@
+id: cism-q-0024
+exam: cism
+lang: de
+scenario: Ein Händler schlägt zentrale Identität für mehr Einheitlichkeit vor. Dadurch hängt jedes Lager vom gemeinsamen Identitätsdienst
+  ab.
+question: Was sollte die Architekturentscheidung vergleichen?
+options:
+- id: a
+  text: Nur Lizenzpreis zentraler und lokaler Produkte
+- id: b
+  text: Ob zentraler Dienst die aktuellsten Funktionen bietet
+- id: c
+  text: Zahl benötigter Administratoren je Option
+- id: d
+  text: Einheitlichkeit, Ausfallrisiko, Wiederherstellung und Eigentümerschaft vergleichen
+explanation:
+  correct: Ein gemeinsamer Service kann Einheitlichkeit erhöhen, aber Konzentrationspunkt schaffen. Die Prüfung vergleicht
+    Geschäfts- und Wiederherstellungswirkung.
+  wrong:
+    a: Lizenzpreis ist ein Faktor, erfasst aber Service- und Resilienzrisiko nicht.
+    b: Aktuelle Funktionen zeigen nicht, ob gemeinsame Abhängigkeit Kontinuität unterstützt.
+    c: Personalbedarf zählt, erfasst aber nicht den zentralen Architekturzielkonflikt.

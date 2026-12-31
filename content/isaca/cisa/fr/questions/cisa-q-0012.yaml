@@ -1,0 +1,20 @@
+id: cisa-q-0012
+exam: cisa
+lang: fr
+scenario: Le comité d’audit demande si une mission doit fournir une conclusion indépendante sur un ensemble défini de contrôles ou conseiller la direction pendant leur conception.
+question: Quel format de mission convient le mieux à une conclusion indépendante ?
+options:
+  - id: a
+    text: Une mission d’assurance avec des critères et des preuves définis
+  - id: b
+    text: Une revue opérationnelle effectuée par le propriétaire du contrôle
+  - id: c
+    text: Une mission de conseil où l’auditeur approuve les choix de la direction
+  - id: d
+    text: Une formation qui remplace la collecte de preuves
+explanation:
+  correct: Une mission d’assurance évalue les preuves selon des critères adaptés et communique une conclusion indépendante.
+  wrong:
+    b: Le propriétaire du contrôle n’est pas indépendant du processus évalué.
+    c: Le conseil peut guider, mais ne produit pas la même conclusion d’assurance.
+    d: Une formation n’évalue pas le fonctionnement des contrôles.

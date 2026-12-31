@@ -1,0 +1,22 @@
+id: cism-q-0031
+exam: cism
+lang: fr
+scenario: Un service publicitaire demande un deuxième environnement de reprise après une panne. Les finances demandent quel
+  service métier sera mieux protégé et quels coûts d’exploitation persisteront.
+question: Quel élément du dossier métier est le plus important à ajouter?
+options:
+- id: a
+  text: Comparer les coûts, la baisse de risque, les dépendances et les résultats de service
+- id: b
+  text: Une liste des fonctions techniques de l’environnement proposé
+- id: c
+  text: Une prévision supposant que l’environnement empêchera toutes les pannes
+- id: d
+  text: Une demande du budget maximal disponible afin d’éviter des changements futurs
+explanation:
+  correct: Un dossier métier relie l’investissement aux résultats de service, compare les options viables et décrit les coûts
+    et le risque résiduel.
+  wrong:
+    b: Les fonctions seules n’expliquent ni la valeur métier, ni le coût opérationnel, ni la réduction du risque.
+    c: Un environnement de reprise ne peut garantir la prévention de toutes les causes de panne.
+    d: Une demande budgétaire sans justification ne permet pas de prendre une décision.

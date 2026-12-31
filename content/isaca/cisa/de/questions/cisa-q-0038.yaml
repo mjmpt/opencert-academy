@@ -1,0 +1,20 @@
+id: cisa-q-0038
+exam: cisa
+lang: de
+scenario: Interne Revision misst Zeit bis Berichtsabgabe, nicht wiederkehrende Befunde.
+question: Was würde Qualitätsprogramm stärken?
+options:
+- id: a
+  text: Geprüfte Teams fragen, ob Befunde ihnen gefielen.
+- id: b
+  text: Berichte schneller durch weniger Aufsicht erstellen.
+- id: c
+  text: Nur Zahl abgeschlossener Aufträge messen.
+- id: d
+  text: Wiederkehrende Befunde zur Verbesserung der Prüfmethoden nutzen.
+explanation:
+  correct: Qualitätsverbesserung nutzt Auftragsergebnisse und wiederkehrende Themen.
+  wrong:
+    b: Weniger Aufsicht kann Qualitätssicherung schwächen.
+    c: Volumen sagt wenig über Wirksamkeit.
+    a: Zustimmung ist kein geeignetes Qualitätsmaß.

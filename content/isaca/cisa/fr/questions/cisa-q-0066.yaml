@@ -1,0 +1,20 @@
+id: cisa-q-0066
+exam: cisa
+lang: fr
+scenario: Une décision d’approvisionnement repose sur un questionnaire fournisseur vieux de deux ans. Le service traite maintenant des données plus sensibles et utilise un nouveau sous-traitant.
+question: Quelle est la meilleure étape suivante ?
+options:
+  - id: a
+    text: Actualiser les vérifications selon la portée et les fournisseurs actuels
+  - id: b
+    text: Accepter l’ancien questionnaire parce qu’il a été approuvé
+  - id: c
+    text: Retirer le fournisseur du registre de risques
+  - id: d
+    text: Demander au fournisseur de confirmer sans preuve que rien n’a changé
+explanation:
+  correct: La revue des risques tiers doit refléter la portée, les données et les dépendances actuelles du service.
+  wrong:
+    b: Une approbation antérieure n’établit pas les conditions actuelles.
+    d: Une déclaration doit être corroborée par des preuves à jour.
+    c: Les services externes restent concernés par la supervision des risques.

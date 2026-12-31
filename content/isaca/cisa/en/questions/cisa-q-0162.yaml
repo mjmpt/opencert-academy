@@ -1,0 +1,48 @@
+id: cisa-q-0162
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A7
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A certificate is revoked after suspected compromise, but a critical relying application continues accepting it.
+question: What should the auditor test?
+options:
+- id: a
+  text: Enforce certificate status checks on relying systems
+- id: b
+  text: Whether the application has a change ticket
+- id: c
+  text: Whether the certificate was issued by a known authority
+- id: d
+  text: Whether the certificate file is readable
+answer:
+- a
+explanation:
+  correct: Revocation matters only if relying systems obtain and enforce status appropriately.
+  wrong:
+    d: File readability does not address trust status.
+    c: A trusted issuer does not make a compromised certificate safe.
+    b: A ticket does not prove runtime enforcement.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Public Key Infrastructure
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: 'Recommendation for Key Management: Part 1 General'
+  checked: 2026-12-31
+  expect:
+  - public key
+  - cryptographic keying material
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

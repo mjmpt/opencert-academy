@@ -1,0 +1,22 @@
+id: cism-q-0069
+exam: cism
+lang: fr
+scenario: Un test de reprise restaure un espace de recherche avec d’anciens droits de projet. L’équipe prévoit de laisser
+  immédiatement les utilisateurs reprendre car les données sont disponibles.
+question: Que faut-il valider avant le retour des utilisateurs?
+options:
+- id: a
+  text: Que l’espace s’ouvre depuis le site de reprise
+- id: b
+  text: Que la tâche de sauvegarde s’est terminée avant la panne
+- id: c
+  text: Vérifier l’intégrité restaurée et les contrôles d’accès
+- id: d
+  text: Que l’environnement de reprise utilise le même thème visuel
+explanation:
+  correct: La reprise valide l’intégrité de l’information et l’architecture d’accès. La disponibilité seule peut restaurer
+    des droits dangereux.
+  wrong:
+    a: Un espace accessible ne prouve pas que les données et permissions sont correctes.
+    b: Une sauvegarde terminée ne démontre ni une restauration sûre ni une autorisation à jour.
+    d: La ressemblance visuelle ne prouve pas l’efficacité des contrôles de reprise.

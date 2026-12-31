@@ -1,0 +1,22 @@
+id: cisa-q-0044
+exam: cisa
+lang: de
+scenario: Ein Technologieausschuss tagt vierteljährlich, erhält Vorfallberichte aber erst nach großen
+  Ausfällen.
+question: Was stärkt Aufsicht?
+options:
+- id: a
+  text: Mehr Sitzungen ohne bessere Informationen.
+- id: b
+  text: Monatliche Liste erledigter Tickets.
+- id: c
+  text: Richtlinie, die alle Entscheidungen CIO überträgt.
+- id: d
+  text: Zeitnahe Risikoinformation und Eskalationsschwellen bereitstellen.
+explanation:
+  correct: Aufsicht braucht zeitnahe entscheidungsrelevante Informationen und Eskalation bei überschrittenem
+    Risikoschwellenwert.
+  wrong:
+    b: Ticketzahlen zeigen Unternehmensrisiko oder Serviceergebnis womöglich nicht.
+    c: Delegation beseitigt Aufsichtspflicht nicht.
+    a: Häufigkeit allein verbessert Governance nicht.

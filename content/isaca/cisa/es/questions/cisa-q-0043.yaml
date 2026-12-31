@@ -1,0 +1,20 @@
+id: cisa-q-0043
+exam: cisa
+lang: es
+scenario: Una empresa elige entre reemplazar su plataforma de clientes o ampliar un sistema heredado muy personalizado. La junta solo ve una estimación de costos.
+question: ¿Qué información debe proporcionar la gobernanza tecnológica?
+options:
+  - id: a
+    text: Una recomendación técnica sin responsable del negocio.
+  - id: b
+    text: Una comparación de opciones, resultados, riesgos y costos del ciclo de vida.
+  - id: c
+    text: Solo el gasto de licencias del año en curso.
+  - id: d
+    text: Una clasificación de proveedores sin análisis del impacto interno.
+explanation:
+  correct: Quienes deciden necesitan información comparable sobre el negocio, los riesgos, las dependencias y el ciclo de vida.
+  wrong:
+    c: El gasto inicial omite costos continuos y de transición.
+    d: La clasificación de proveedores no sustituye el análisis de la organización.
+    a: Se necesita un responsable empresarial que responda por los resultados y las compensaciones.

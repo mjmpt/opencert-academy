@@ -1,0 +1,21 @@
+id: cism-q-0119
+exam: cism
+lang: de
+scenario: Kritischer Lieferant verlässt Service nächstes Jahr. Vertrag enthält Kündigungsklausel, aber Datenrückgabe, Zugriffsaufhebung
+  und Übergabe wurden nie getestet.
+question: Was sollte Serviceeigentümer anfordern?
+options:
+- id: a
+  text: Übergang, Datenbehandlung, Zugriffsentzug und Abschlussbelege planen
+- id: b
+  text: Nur Kündigungsklausel als Kontinuitätsbeleg kopieren
+- id: c
+  text: Zusicherung, Lieferant bewahre alle Datensätze unbegrenzt auf
+- id: d
+  text: Sofort abschalten, bevor Ersatzservice bereit ist
+explanation:
+  correct: Ausstiegsbereitschaft braucht operative Schritte und Belege, nicht nur Kündigungsrecht.
+  wrong:
+    b: Klausel belegt nicht, dass Rückgabe und Übergang durchführbar sind.
+    c: Unbegrenzte Aufbewahrung schafft Exposition und kann genehmigten Pflichten widersprechen.
+    d: Vorzeitiges Abschalten stört Service und ist kein geplanter Übergang.

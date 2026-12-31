@@ -1,0 +1,20 @@
+id: cisa-q-0009
+exam: cisa
+lang: fr
+scenario: Un spécialiste découvre un problème technique, mais le responsable de l’audit ne peut pas expliquer son effet sur l’objectif de contrôle.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Copier le texte du spécialiste dans le rapport sans l’examiner.
+  - id: b
+    text: Traiter le problème comme un impact métier confirmé sans analyse supplémentaire.
+  - id: c
+    text: Exclure le résultat parce que le responsable n’est pas spécialiste technique.
+  - id: d
+    text: Évaluer les preuves du spécialiste et documenter leur pertinence.
+explanation:
+  correct: Le responsable doit comprendre si le travail du spécialiste soutient l’objectif d’audit et évaluer son effet sur la conclusion.
+  wrong:
+    b: Une situation technique n’établit pas automatiquement un impact métier.
+    a: Le responsable d’audit reste chargé d’évaluer le travail et sa pertinence.
+    c: Un manque d’expertise peut être traité par consultation et explication.

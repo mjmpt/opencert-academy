@@ -1,0 +1,20 @@
+id: cisa-q-0092
+exam: cisa
+lang: fr
+scenario: Le plan de migration fixe une date, mais pas de critères d’arrêt ou de retour arrière si le rapprochement échoue.
+question: Que doit recommander l’auditeur ?
+options:
+  - id: a
+    text: Laisser le fournisseur décider de poursuivre
+  - id: b
+    text: Définir des seuils de bascule et des critères de retour
+  - id: c
+    text: Omettre le rapprochement pour protéger le calendrier
+  - id: d
+    text: Maintenir la date quels que soient les résultats
+explanation:
+  correct: La gouvernance de bascule exige des critères de préparation objectifs et le pouvoir de suspendre ou d’inverser le transfert.
+  wrong:
+    c: Le rapprochement détecte les problèmes de données.
+    d: Le calendrier ne doit pas primer sur les preuves de préparation.
+    a: La direction garde la décision et la responsabilité du risque.

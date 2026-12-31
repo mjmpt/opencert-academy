@@ -1,0 +1,48 @@
+id: cism-q-0132
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A call center has a manual enrollment workaround. The business impact analysis assumes the workaround can handle
+  all callers, but it has not been tested.
+question: What evidence should validate the assumption?
+options:
+- id: a
+  text: Exercise realistic staffing, records, and service volume
+- id: b
+  text: A signed statement that the plan owner believes the workaround is sufficient
+- id: c
+  text: A count of available office chairs at the alternate site
+- id: d
+  text: The vendor’s generic recovery brochure
+answer:
+- a
+explanation:
+  correct: An exercise can test whether staff and process capacity support the claimed workload under realistic conditions.
+  wrong:
+    b: Owner judgment is useful but should be supported when the capacity assumption is material.
+    c: Facilities are one dependency, but seating does not establish process throughput.
+    d: A generic brochure does not demonstrate the agency’s manual workaround capacity.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

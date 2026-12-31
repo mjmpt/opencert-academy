@@ -1,0 +1,48 @@
+id: cisa-q-0158
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A DLP dashboard shows no alerts for sensitive files sent through a new collaboration service.
+question: What should the auditor test?
+options:
+- id: a
+  text: Test DLP coverage for actual services and file formats
+- id: b
+  text: Whether the dashboard is available
+- id: c
+  text: Whether employees have email addresses
+- id: d
+  text: Whether all alerts can be exported to PDF
+answer:
+- a
+explanation:
+  correct: DLP assurance should test real data paths and formats, including newly adopted channels.
+  wrong:
+    c: Email addresses are not relevant to collaboration flow coverage.
+    b: Dashboard uptime does not establish detection coverage.
+    d: Export format does not validate policy operation.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Data Loss Prevention
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Access Control
+  - System and Communications Protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

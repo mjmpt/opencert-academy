@@ -1,0 +1,22 @@
+id: cism-q-0138
+exam: cism
+lang: fr
+scenario: Un fournisseur transmet un plan de continuité pour son centre d’appels. Le client n’a pas vérifié si le service
+  figure dans les tests de reprise du fournisseur.
+question: Que doit faire le propriétaire du service ?
+options:
+- id: a
+  text: Confirmer le périmètre de service par un exercice pertinent
+- id: b
+  text: Accepter le plan puisque le fournisseur possède un document de continuité
+- id: c
+  text: Supposer que le service est couvert parce qu’il figure au contrat
+- id: d
+  text: Remplacer le plan de continuité client par le document fournisseur
+explanation:
+  correct: Le propriétaire vérifie le périmètre réel et les preuves au lieu de se fier à l’existence d’un document ou à une
+    mention contractuelle générale.
+  wrong:
+    b: Un plan peut ne pas couvrir le service du client ou démontrer qu’il a été testé.
+    c: Une mention contractuelle ne prouve pas l’inclusion du service dans un exercice de reprise.
+    d: Le plan fournisseur ne remplace pas les responsabilités du client pour la continuité de ses processus.

@@ -1,0 +1,20 @@
+id: cisa-q-0168
+exam: cisa
+lang: es
+scenario: Una red inalámbrica para invitados puede enrutar tráfico a una subred que contiene dispositivos de control del edificio.
+question: ¿Qué debe verificar el auditor?
+options:
+  - id: a
+    text: Si la red de invitados tiene una página de bienvenida.
+  - id: b
+    text: Si los visitantes reciben instrucciones impresas.
+  - id: c
+    text: Probar el aislamiento entre redes de invitados y operativas.
+  - id: d
+    text: Si los dispositivos del edificio tienen etiquetas.
+explanation:
+  correct: La separación de red debe probarse frente a la conectividad real y los requisitos empresariales.
+  wrong:
+    a: Una página de bienvenida no restringe el tráfico.
+    d: Las etiquetas no controlan las rutas de red.
+    b: Las instrucciones no aplican la segmentación.

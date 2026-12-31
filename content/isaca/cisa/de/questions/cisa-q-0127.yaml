@@ -1,0 +1,21 @@
+id: cisa-q-0127
+exam: cisa
+lang: de
+scenario: Datenbankadministrator hat breiten Produktionszugriff und kann Kundensalden ohne unabhängige
+  Prüfung ändern.
+question: Was soll Auditor beurteilen?
+options:
+- id: a
+  text: Ob Datenbank aktuelle Version nutzt.
+- id: b
+  text: Effektive Rechte testen und Datenbankaktivität prüfen.
+- id: c
+  text: Nur Stellenbezeichnung des Administrators.
+- id: d
+  text: Ob jährliche Schulung abgeschlossen ist.
+explanation:
+  correct: Prüfung untersucht tatsächliche Fähigkeit sowie Belege der Genehmigung und Prüfung.
+  wrong:
+    a: Versionsstand behandelt Transaktionsbefugnis nicht.
+    d: Schulung ersetzt Zugriff und Aktivitätskontrolle nicht.
+    c: Titel zeigt effektive Rechte nicht.

@@ -1,0 +1,20 @@
+id: cisa-q-0151
+exam: cisa
+lang: es
+scenario: Un usuario cambia de rol y el evento de recursos humanos llega a la plataforma de identidad, pero no a una aplicación financiera heredada.
+question: ¿Qué control de IAM necesita mejorar?
+options:
+  - id: a
+    text: Un formulario de solicitud de acceso más largo.
+  - id: b
+    text: Reiniciar el sistema cada mes.
+  - id: c
+    text: Una contraseña más fuerte para el usuario.
+  - id: d
+    text: Retirar o conciliar el acceso después de cambios de rol.
+explanation:
+  correct: Los controles de ciclo de vida deben propagar cambios a todas las aplicaciones pertinentes.
+  wrong:
+    c: La fortaleza de autenticación no elimina los derechos anteriores.
+    b: Reiniciar no corrige el acceso.
+    a: La longitud del formulario no garantiza que termine el aprovisionamiento.

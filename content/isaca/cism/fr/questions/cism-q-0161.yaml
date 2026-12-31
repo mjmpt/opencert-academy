@@ -1,0 +1,22 @@
+id: cism-q-0161
+exam: cism
+lang: fr
+scenario: Un compte de paie a accédé à un dossier d’employé restreint. Le journal d’audit doit être renouvelé cette nuit,
+  et l’employé affirme que l’accès faisait partie du travail habituel.
+question: Quelle est la meilleure première action d’enquête ?
+options:
+- id: a
+  text: Désactiver tous les comptes de paie
+- id: b
+  text: Préserver les preuves et établir le périmètre
+- id: c
+  text: Accepter l’explication de l’employé et clore le dossier
+- id: d
+  text: Envoyer une notification de violation avant d’identifier les données concernées
+explanation:
+  correct: La préservation des preuves volatiles et la consignation de leur provenance protègent l’enquête pendant l’établissement
+    du périmètre.
+  wrong:
+    a: Désactiver tous les comptes de paie dépasse ce que les preuves justifient et peut interrompre le service.
+    c: L’explication du titulaire du compte ne constitue pas une preuve indépendante de l’accès.
+    d: L’organisation n’a pas encore établi quelles données sont touchées ni le fondement de la notification.

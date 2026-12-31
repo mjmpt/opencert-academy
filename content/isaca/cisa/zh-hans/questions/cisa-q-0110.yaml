@@ -1,0 +1,20 @@
+id: cisa-q-0110
+exam: cisa
+lang: zh-hans
+scenario: 用于监管报告的电子表格通过个人账户提取数据，并将输出存放在无人管理的文件夹。
+question: 最直接的关注点是什么？
+options:
+  - id: a
+    text: 个人账户设置了密码。
+  - id: b
+    text: 报告每月生成一次。
+  - id: c
+    text: 电子表格包含公式。
+  - id: d
+    text: 控制用户自建工具的访问、变更和保留。
+explanation:
+  correct: 无人管理的账户和存储会削弱访问、完整性和信息生命周期控制。
+  wrong:
+    a: 密码本身不能构成适当治理。
+    c: 公式可以受到管理，本身并非不安全。
+    b: 每月生成并不会降低控制风险。

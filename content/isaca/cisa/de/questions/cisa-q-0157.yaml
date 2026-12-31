@@ -1,0 +1,21 @@
+id: cisa-q-0157
+exam: cisa
+lang: de
+scenario: DLP-Regel blockiert genehmigte Lohnübertragung; Nutzende weichen auf persönliche Cloudspeicher
+  aus.
+question: Was soll Management tun?
+options:
+- id: a
+  text: Genehmigte Abläufe schaffen und DLP-Ausnahmen überwachen.
+- id: b
+  text: Privatspeicher dauerhaft als Umgehung zulassen.
+- id: c
+  text: Nutzer vor Verständnis des Umwegs disziplinieren.
+- id: d
+  text: Alle DLP-Regeln abschalten.
+explanation:
+  correct: Kontrolle unterstützt legitime Arbeit sicher und erkennt gefährliche Alternativen.
+  wrong:
+    b: Dauerumgehung untergräbt Richtlinie und Sichtbarkeit.
+    c: Umweg und Prozessbedingung sind zu untersuchen.
+    d: Kontrollabbau erhöht Exposition.

@@ -1,0 +1,20 @@
+id: cisa-q-0096
+exam: cisa
+lang: fr
+scenario: Une revue post-lancement relève des défauts récurrents sans responsable pour suivre les actions correctives.
+question: Quelle est l’étape suivante la plus importante ?
+options:
+  - id: a
+    text: Attribuer des responsables et vérifier l’efficacité des corrections
+  - id: b
+    text: Transférer les constats au projet suivant sans suivi
+  - id: c
+    text: Clore la revue puisque les défauts sont documentés
+  - id: d
+    text: Laisser les utilisateurs décider quels constats comptent
+explanation:
+  correct: Les constats nécessitent responsables, échéances et preuves de suivi pour améliorer la situation.
+  wrong:
+    b: Reporter le suivi laisse persister le risque.
+    d: Les utilisateurs fournissent des preuves, mais la direction priorise et assume les actions.
+    c: Documenter un défaut ne le corrige pas.

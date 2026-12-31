@@ -1,0 +1,20 @@
+id: cisa-q-0120
+exam: cisa
+lang: zh-hans
+scenario: 安全审查后更新了配置基线，但团队不知道应整改哪些配置或何时完成。
+question: 缺少什么？
+options:
+  - id: a
+    text: 基线推广负责人和采用情况监控。
+  - id: b
+    text: 新的服务器清单格式。
+  - id: c
+    text: 替代安全审查。
+  - id: d
+    text: 更长的基线文档。
+explanation:
+  correct: 基线需要明确推广责任和例外流程，才能从政策转化为实际配置。
+  wrong:
+    d: 文档长度不能落实设置。
+    b: 清单格式不会推动整改。
+    c: 原审查可能有效，缺口在后续落实。

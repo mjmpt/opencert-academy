@@ -1,0 +1,22 @@
+id: cism-q-0141
+exam: cism
+lang: es
+scenario: Se restaura la base logística, pero el servicio necesita identidad, DNS, interfaces de almacén
+  y conexión con transportistas.
+question: ¿Qué debe hacer el líder de recuperación?
+options:
+- id: a
+  text: Usar las dependencias para secuenciar la recuperación y verificar el servicio restaurado
+- id: b
+  text: Declarar la recuperación cuando arranque el proceso de la base de datos
+- id: c
+  text: Iniciar todos los componentes a la vez para ahorrar tiempo
+- id: d
+  text: Omitir la validación de identidad porque la base de datos está disponible
+explanation:
+  correct: Un servicio empresarial depende de varios componentes. La secuencia y la prueba de aceptación
+    deben abarcar toda la cadena.
+  wrong:
+    b: Que arranque la base no demuestra que puedan operar los procesos de almacén o transporte.
+    c: El arranque en paralelo puede causar problemas de dependencias y coherencia de datos.
+    d: La identidad forma parte de la ruta del servicio y debe validarse.

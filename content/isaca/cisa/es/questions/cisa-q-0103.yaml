@@ -1,0 +1,20 @@
+id: cisa-q-0103
+exam: cisa
+lang: es
+scenario: Un trabajo nocturno de liquidación falla, reintenta repetidamente y envía registros duplicados a un sistema posterior.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: El color del panel por lotes.
+  - id: b
+    text: Si el nombre del trabajo incluye una fecha.
+  - id: c
+    text: Solo si el programador está instalado.
+  - id: d
+    text: Controlar las dependencias, los reintentos, los duplicados y los fallos del trabajo.
+explanation:
+  correct: Las operaciones por lotes deben controlar la secuencia, los reintentos, los duplicados y la respuesta a excepciones.
+  wrong:
+    a: La apariencia visual no controla el procesamiento.
+    b: El nombre puede ayudar a identificar el trabajo, pero no evita resultados duplicados.
+    c: La instalación no demuestra que las operaciones sean correctas.

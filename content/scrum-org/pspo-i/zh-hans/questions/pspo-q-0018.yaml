@@ -1,0 +1,20 @@
+id: pspo-q-0018
+exam: pspo-i
+lang: zh-hans
+scenario: Developers在确认需要哪些合作方身份提供商之前就估算了某项工作。
+question: 下一步应该是什么？
+options:
+- id: a
+  text: 期限固定，所以保留估算。
+- id: b
+  text: 澄清需求和依赖，再考虑是否需要探索。
+- id: c
+  text: 让Product Owner为该项指定固定日期。
+- id: d
+  text: 按技术层拆分工作，并视为准备就绪。
+explanation:
+  correct: 重要的不确定性可能影响规模和可行性。精化应增进共同理解，或找出有用的学习步骤。
+  wrong:
+    a: 期限不会让缺少依据的估算变得可靠。
+    c: Product Owner指定日期不能消除估算的不确定性。
+    d: 按技术层拆分不能澄清客户结果或合作方依赖。

@@ -1,0 +1,20 @@
+id: cisa-q-0091
+exam: cisa
+lang: es
+scenario: Una migración de clientes mueve registros a una plataforma nueva. El proyecto compara la cantidad total de filas, pero no prueba campos clave ni relaciones.
+question: ¿Qué aseguramiento de migración falta?
+options:
+  - id: a
+    text: Una declaración del proveedor de que la migración tuvo éxito.
+  - id: b
+    text: Un segundo informe del total de filas.
+  - id: c
+    text: Evidencia de que los datos migrados son completos y utilizables.
+  - id: d
+    text: Un diseño nuevo de interfaz de usuario.
+explanation:
+  correct: Los recuentos por sí solos pueden pasar por alto errores de campos, relaciones rotas o registros inutilizables.
+  wrong:
+    a: Las afirmaciones del proveedor requieren evidencia corroborativa.
+    d: El diseño de interfaz no es la brecha de validación de migración descrita.
+    b: Repetir los recuentos no prueba la corrección semántica.

@@ -1,0 +1,20 @@
+id: cisa-q-0172
+exam: cisa
+lang: zh-hans
+scenario: 特权管理员完成了通用年度课程，却没有接受有关紧急访问或证据处理的岗位培训。
+question: 培训缺口是什么？
+options:
+  - id: a
+    text: 管理员应自行制作培训材料。
+  - id: b
+    text: 管理员接受的培训过多。
+  - id: c
+    text: 应取消通用培训。
+  - id: d
+    text: 培训未涵盖特权用户的职责。
+explanation:
+  correct: 岗位培训应涵盖特权职责和事件处理职责。
+  wrong:
+    c: 基础安全意识培训仍可能有用。
+    a: 项目负责人应创建并批准岗位培训内容。
+    b: 完成培训本身不能证明培训过量。

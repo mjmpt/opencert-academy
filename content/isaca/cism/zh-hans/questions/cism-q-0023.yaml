@@ -1,0 +1,20 @@
+id: cism-q-0023
+exam: cism
+lang: zh-hans
+scenario: 供应商 API 将货运更新传入零售商订单服务。设计评审没有指定由谁验证传入事件或处理供应商变更。
+question: 应解决哪项架构缺口？
+options:
+- id: a
+  text: 明确信任边界、事件验证和变更流程
+- id: b
+  text: API 图采用的配色方案
+- id: c
+  text: 项目团队展示幻灯片的顺序
+- id: d
+  text: 页面上显示的应用框数量
+explanation:
+  correct: 服务边界需要负责人，并需要验证数据和应对供应商变更的控制。
+  wrong:
+    b: 图示外观不能确定信任关系或控制责任。
+    c: 演示顺序没有解决缺失的服务决策。
+    d: 计算组件数量无法说明如何信任或处理供应商事件。

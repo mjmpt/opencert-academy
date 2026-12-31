@@ -1,0 +1,20 @@
+id: cisa-q-0133
+exam: cisa
+lang: zh-hans
+scenario: 两个区域部署了冗余 Web 服务器，但共同依赖同一网关和身份服务。
+question: 韧性测试应检查什么？
+options:
+  - id: a
+    text: 测试共享依赖关系和端到端故障行为。
+  - id: b
+    text: 两个区域是否分别计费。
+  - id: c
+    text: 服务器名称是否不同。
+  - id: d
+    text: 网页能否从办公网络打开。
+explanation:
+  correct: 冗余设计仍可能共享故障点；应测试服务路径和依赖。
+  wrong:
+    d: 单一办公网络路径不能测试故障场景。
+    b: 分开计费不能证明故障域不同。
+    c: 名称不同不能证明相互独立。

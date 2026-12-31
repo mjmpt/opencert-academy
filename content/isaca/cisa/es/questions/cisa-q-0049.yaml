@@ -1,0 +1,20 @@
+id: cisa-q-0049
+exam: cisa
+lang: es
+scenario: Un sistema propuesto duplica una capacidad que ya usa otra división. El equipo solicitante dice que sus requisitos son únicos, pero no comparó interfaces ni necesidades de datos.
+question: ¿Qué revisión es más útil?
+options:
+  - id: a
+    text: Comparar solo el precio de compra.
+  - id: b
+    text: Revisar la arquitectura empresarial y las opciones de reutilización.
+  - id: c
+    text: Pedir al proveedor que confirme si la duplicación es necesaria.
+  - id: d
+    text: Aprobar la compra para evitar demoras al equipo.
+explanation:
+  correct: La revisión de arquitectura debe evaluar reutilización, integración, datos y necesidades de capacidad en toda la empresa.
+  wrong:
+    a: El precio por sí solo ignora el ciclo de vida, el soporte y los efectos de integración.
+    c: El proveedor no puede determinar de forma independiente la necesidad empresarial.
+    d: La urgencia no demuestra que la duplicación sea adecuada.

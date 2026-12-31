@@ -1,0 +1,22 @@
+id: cism-q-0083
+exam: cism
+lang: es
+scenario: Un operador sigue una guía local de recuperación de claves que contradice el estándar empresarial
+  aprobado. El equipo dice que los pasos locales son más rápidos.
+question: ¿Cuál es la respuesta adecuada?
+options:
+- id: a
+  text: Permitir que la guía local prevalezca sobre el estándar cuando un gerente lo prefiera
+- id: b
+  text: Pedir al operador que conserve ambos procedimientos y elija durante la recuperación
+- id: c
+  text: Pausar el paso en conflicto y consultar a responsables de documentos y controles
+- id: d
+  text: Eliminar el estándar y dejar sin cambios la guía local
+explanation:
+  correct: La contradicción debe resolverse mediante el gobierno de documentos antes de que los equipos
+    dependan de instrucciones incompatibles.
+  wrong:
+    a: La preferencia informal de un gerente no modifica el estándar aprobado.
+    b: Las instrucciones ambiguas pueden causar decisiones de recuperación incoherentes o inseguras.
+    d: Eliminar el estándar sin revisión puede crear una brecha de control más amplia.

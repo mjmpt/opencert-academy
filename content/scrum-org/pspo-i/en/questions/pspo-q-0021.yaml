@@ -1,0 +1,50 @@
+id: pspo-q-0021
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An executive says the product vision should be “launch a mobile app this year.” Riders report that some stations
+  have poor connectivity.
+question: What should the Product Owner clarify?
+options:
+- id: a
+  text: Clarify the rider benefit and operating conditions.
+- id: b
+  text: The number of screens that can be delivered this year.
+- id: c
+  text: The executive’s preferred release date.
+- id: d
+  text: The mobile vendor’s roadmap.
+answer:
+- a
+explanation:
+  correct: A vision should communicate product purpose and intended benefit. Connectivity is a meaningful constraint that
+    can affect which solution creates value.
+  wrong:
+    b: A screen count describes output, not why the product exists.
+    c: A date may be a constraint, but it does not explain the desired product future.
+    d: Vendor information may inform options but does not state the customer outcome.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

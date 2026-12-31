@@ -1,0 +1,21 @@
+id: cisa-q-0116
+exam: cisa
+lang: de
+scenario: Vorfallteam behebt Datenbankfehler, informiert Anwendungsbesitzer aber nicht. Dieser wiederholt
+  Transaktionen.
+question: Was ist wesentliche Behandlungslücke?
+options:
+- id: a
+  text: Datenbank ist zwingend fehlerhaft.
+- id: b
+  text: Vorfall wurde zu langsam gelöst.
+- id: c
+  text: Serviceverantwortliche haben unkoordinierte Reaktion.
+- id: d
+  text: Anwendungsbesitzer soll keinen Status erhalten.
+explanation:
+  correct: Vorfallbehandlung koordiniert Teams mit Einfluss auf gemeinsames Verhalten.
+  wrong:
+    a: Ursache ist nicht belegt.
+    b: Zeit kann zählen, aber Problem ist Koordination.
+    d: Eigentümer brauchen Information zu abhängigen Diensten.

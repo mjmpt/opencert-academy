@@ -1,0 +1,22 @@
+id: cism-q-0141
+exam: cism
+lang: fr
+scenario: Une base de données logistique peut être restaurée, mais le service dépend aussi de l’identité, du DNS, des interfaces
+  d’entrepôt et des connexions aux transporteurs.
+question: Que doit faire le responsable de la reprise ?
+options:
+- id: a
+  text: Séquencer la reprise selon les dépendances et vérifier le service restauré
+- id: b
+  text: Déclarer la reprise dès que le processus de base de données démarre
+- id: c
+  text: Démarrer tous les composants simultanément pour gagner du temps
+- id: d
+  text: Ignorer la validation de l’identité puisque la base de données est disponible
+explanation:
+  correct: Un service métier dépend de plusieurs composants. La séquence et le test d’acceptation doivent couvrir toute la
+    chaîne.
+  wrong:
+    b: Une base de données en fonctionnement ne prouve pas que le processus d’entrepôt ou de transport peut fonctionner.
+    c: Un démarrage parallèle peut créer des problèmes de dépendances et de cohérence des données.
+    d: L’identité fait partie du chemin de service et doit être validée.

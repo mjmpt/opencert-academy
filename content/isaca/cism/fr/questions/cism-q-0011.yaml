@@ -1,0 +1,22 @@
+id: cism-q-0011
+exam: cism
+lang: fr
+scenario: Après une acquisition, deux équipes approuvent chacune des exceptions d’accès à la production. Leurs limites de
+  risque diffèrent et aucune ne sait quand escalader un problème commun aux deux entreprises.
+question: Que doit établir le parrain exécutif?
+options:
+- id: a
+  text: Cartographier les droits de décision, consultations et escalades
+- id: b
+  text: Un comité chargé de revoir chaque demande d’accès, quel que soit le risque
+- id: c
+  text: Une règle donnant à la sécurité l’approbation de tout accès métier
+- id: d
+  text: Une boîte aux lettres commune pour déposer les exceptions
+explanation:
+  correct: Une cartographie précise qui répond de la décision, qui contribue et quand le risque dépasse l’autorité locale.
+  wrong:
+    b: Un examen central de chaque demande peut créer des délais sans définir les vrais droits de décision.
+    c: La sécurité conseille et surveille, mais les responsables métier gardent les décisions d’accès et de risque dans leur
+      délégation.
+    d: Une boîte collecte les demandes sans désigner de décideur responsable ni de seuil d’escalade.

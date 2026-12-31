@@ -1,0 +1,21 @@
+id: cism-q-0179
+exam: cism
+lang: es
+scenario: Un equipo de revisión incluye respondedores cuyas decisiones evalúa. Debe determinar si el retraso fue un defecto
+  de herramienta o una entrega omitida.
+question: ¿Qué evidencia debe examinar?
+options:
+- id: a
+  text: Acusación de un respondedor
+- id: b
+  text: Solo la hora final de recuperación
+- id: c
+  text: Cronología, logs, traspasos, eventos de herramienta y notas
+- id: d
+  text: Encuesta sobre satisfacción con el proceso
+explanation:
+  correct: Los registros correlacionados distinguen un retraso técnico de una brecha de proceso.
+  wrong:
+    a: Una acusación no sustituye registros que establecen la secuencia.
+    b: La hora de recuperación no distingue defecto de herramienta de traspaso fallido.
+    d: Una encuesta mide percepción, no cronología ni comportamiento del sistema.

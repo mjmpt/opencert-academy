@@ -1,0 +1,49 @@
+id: pspo-q-0093
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A/B testing shows more clicks on a feature, but successful task completion is unchanged.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Use task completion and customer context.
+- id: b
+  text: Declare success because clicks increased.
+- id: c
+  text: Remove the feature because completion did not rise.
+- id: d
+  text: Increase the click target.
+answer:
+- a
+explanation:
+  correct: Clicks show interaction, not task success. The Product Owner should inspect the outcome and understand why behavior
+    changed.
+  wrong:
+    b: Higher interaction does not establish benefit.
+    c: Unchanged completion may require further diagnosis before removal.
+    d: A higher activity target can intensify metric gaming.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

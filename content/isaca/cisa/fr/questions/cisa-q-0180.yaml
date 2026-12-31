@@ -1,0 +1,20 @@
+id: cisa-q-0180
+exam: cisa
+lang: fr
+scenario: Une copie forensique est remise aux enquêteurs, mais le registre de transfert n’indique ni les personnes ni les heures.
+question: Quelle assurance est affaiblie ?
+options:
+  - id: a
+    text: La disponibilité réseau de la source
+  - id: b
+    text: La chaîne de garde et la provenance des preuves
+  - id: c
+    text: La capacité de stockage disponible
+  - id: d
+    text: La garantie de l’appareil
+explanation:
+  correct: Les registres de garde établissent l’historique de manipulation et soutiennent l’intégrité des preuves.
+  wrong:
+    c: La capacité ne montre pas qui a transféré la copie.
+    d: La garantie ne prouve pas la gestion des preuves.
+    a: La disponibilité réseau est distincte de la garde.

@@ -1,0 +1,20 @@
+id: cisa-q-0147
+exam: cisa
+lang: fr
+scenario: Une organisation exclut un contrôle coûteux sans analyse de risque ni acceptation de la direction.
+question: Quel axe d’audit convient ?
+options:
+  - id: a
+    text: Si l’équipe d’audit peut le mettre en œuvre
+  - id: b
+    text: Si le coût est inférieur à l’an dernier
+  - id: c
+    text: Si le contrôle est populaire dans le secteur
+  - id: d
+    text: Approuver les exclusions avec traitement du risque et revue
+explanation:
+  correct: Les exceptions exigent un motif responsable, fondé sur le risque et révisable.
+  wrong:
+    a: L’audit ne choisit pas les mesures de mise en œuvre.
+    c: La popularité ne prouve pas l’applicabilité.
+    b: Le coût seul omet l’exposition et les solutions de rechange.

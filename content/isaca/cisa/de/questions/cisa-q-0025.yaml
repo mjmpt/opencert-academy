@@ -1,0 +1,21 @@
+id: cisa-q-0025
+exam: cisa
+lang: de
+scenario: Bei einer Kontrolle jeder privilegierten Änderung findet der Auditor eine unbefugte Änderung
+  in kleiner Stichprobe.
+question: Was ist der passende nächste Schritt?
+options:
+- id: a
+  text: Ausnahme wegen kleiner Stichprobe ignorieren.
+- id: b
+  text: Alle privilegierten Änderungen als unbefugt einstufen.
+- id: c
+  text: Ausnahme untersuchen und risikobasiert weitere Tests ergänzen.
+- id: d
+  text: Stichprobe durch vom Eigentümer gewählte Transaktionen ersetzen.
+explanation:
+  correct: Ausnahme verstehen; sie kann weitere Tests und Beurteilung anhand Kontrollziel verlangen.
+  wrong:
+    b: Eine Ausnahme beweist nicht, dass jede Transaktion scheiterte.
+    d: Eigentümerauswahl kann verzerren und löst den Befund nicht.
+    a: Kleine Stichprobe macht relevante Ausnahme nicht automatisch unwesentlich.

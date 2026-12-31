@@ -1,0 +1,137 @@
+[
+  [
+    "Preserve the payroll evidence",
+    "A manager wants an approval exception removed from a payroll review. Keep the evidence intact and decide what the audit should establish.",
+    [
+      [
+        "cisa-q-0001",
+        "Evidence preservation",
+        "Delete the exception because no loss occurred",
+        "Preserve the evidence and complete the assessment",
+        "Replace the criterion with the manager's explanation",
+        "Check whether the condition is supported before judging its effect.",
+        "The auditor should preserve relevant evidence, assess it against the applicable criteria, and avoid unsupported conclusions."
+      ]
+    ]
+  ],
+  [
+    "Address the auditor's prior role",
+    "The assigned auditor designed the access process. Protect the review from a self-review threat before testing begins.",
+    [
+      [
+        "cisa-q-0002",
+        "Prior workflow design",
+        "Proceed without disclosure",
+        "Disclose the prior role and arrange independent review",
+        "Let the process owner approve the conclusion",
+        "Address the self-review concern before fieldwork.",
+        "Disclosure and an appropriate safeguard protect objectivity when the auditor previously designed the process."
+      ]
+    ]
+  ],
+  [
+    "Restrict payroll record access",
+    "A colleague outside the engagement asks for personal payroll details. Select an appropriate handling decision.",
+    [
+      [
+        "cisa-q-0003",
+        "Payroll information access",
+        "Share the full file internally",
+        "Decline and use approved authorized channels",
+        "Publish a temporary link",
+        "Limit access to people authorized for the engagement.",
+        "Confidential information should not be released to inappropriate parties, even to another employee."
+      ]
+    ]
+  ],
+  [
+    "Evaluate a disputed finding",
+    "The process owner supplies new workflow history after disputing a finding. Review the additional evidence and decide whether the conclusion should change.",
+    [
+      [
+        "cisa-q-0004",
+        "New evidence from management",
+        "Ignore it because it arrived late",
+        "Evaluate it and document its effect",
+        "Remove the finding because management disagrees",
+        "Assess evidence rather than the fact of disagreement.",
+        "Relevant new evidence should be evaluated. The auditor can revise a conclusion when evidence warrants it."
+      ],
+      [
+        "cisa-q-0006",
+        "Material fact in report",
+        "Omit it to protect the executive",
+        "Report the supported fact to appropriate parties",
+        "Share raw evidence broadly",
+        "Protect confidentiality while reporting material facts.",
+        "An auditor should not withhold significant facts that could distort reported results."
+      ]
+    ]
+  ],
+  [
+    "Get qualified technical support",
+    "A review includes unfamiliar database logic and a specialist's technical result. Determine how the lead should use the specialist's work.",
+    [
+      [
+        "cisa-q-0005",
+        "Specialist support",
+        "Use the owner's assurance instead",
+        "Engage qualified support for the technical test",
+        "Infer behavior from a screenshot",
+        "Match the task to the needed competence.",
+        "Specialized work should be performed with suitable competence and evaluated against the audit question."
+      ],
+      [
+        "cisa-q-0009",
+        "Specialist finding",
+        "Copy the wording without evaluation",
+        "Ask how the evidence bears on the control objective",
+        "Assume business impact without analysis",
+        "Connect technical evidence to the audit objective.",
+        "The lead should understand and evaluate specialist work before using it in a conclusion."
+      ]
+    ]
+  ],
+  [
+    "Protect audit records and criteria",
+    "The team finds an obsolete procedure and is offered a broadly accessible shared drive. Select sound steps for both the criteria and the working papers.",
+    [
+      [
+        "cisa-q-0007",
+        "Gift during fieldwork",
+        "Accept it if customary",
+        "Decline it and disclose the offer",
+        "Keep it if judgment feels unaffected",
+        "Address the conflict and appearance openly.",
+        "A personal benefit can threaten objectivity or create an appearance of bias."
+      ],
+      [
+        "cisa-q-0008",
+        "Applicable procedure",
+        "Use the criterion in the program without checking",
+        "Verify the criterion effective for the audit period",
+        "Skip the test",
+        "Check which requirement governed the period.",
+        "The conclusion needs criteria that applied to the process and period being tested."
+      ],
+      [
+        "cisa-q-0010",
+        "Working paper repository",
+        "Use the broad drive until closure",
+        "Use an approved restricted repository",
+        "Put evidence in email instead",
+        "Protect records throughout the engagement.",
+        "Working papers may contain confidential information and should be available only to authorized users."
+      ],
+      [
+        "cisa-q-0011",
+        "Evidence access",
+        "Let the process owner manage access",
+        "Limit access to authorized audit personnel",
+        "Remove access only after the audit",
+        "Avoid broad access during the work, too.",
+        "Access should be restricted while the engagement is active, not only after it closes."
+      ]
+    ]
+  ]
+]

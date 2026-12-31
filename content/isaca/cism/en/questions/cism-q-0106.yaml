@@ -1,0 +1,48 @@
+id: cism-q-0106
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A firewall ticket shows approval and completion, but the service owner reports that a required partner transaction
+  fails after deployment.
+question: Which test best evaluates the control result?
+options:
+- id: a
+  text: Compare the deployed settings and test the required traffic rules
+- id: b
+  text: Count the number of people who approved the change
+- id: c
+  text: Read the firewall policy without checking production state
+- id: d
+  text: Close the finding because the ticket status is complete
+answer:
+- a
+explanation:
+  correct: The test should verify that the deployed rule both permits required business traffic and blocks unauthorized paths.
+  wrong:
+    b: Approver count does not establish correct implementation or service behavior.
+    c: A policy statement does not show what was deployed or how it operates.
+    d: Ticket completion is not evidence that the control achieved its objective.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control testing and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

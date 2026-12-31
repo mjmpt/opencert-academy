@@ -1,0 +1,20 @@
+id: cisa-q-0061
+exam: cisa
+lang: fr
+scenario: Un ingénieur est seul capable de restaurer un système critique et prévoit de partir le mois prochain.
+question: Quelle réponse au risque la direction doit-elle envisager ?
+options:
+  - id: a
+    text: Retirer le système de l’inventaire
+  - id: b
+    text: Transférer les connaissances et tester une capacité de reprise qualifiée
+  - id: c
+    text: Attendre le départ avant de planifier
+  - id: d
+    text: Rappeler à l’ingénieur de rester disponible
+explanation:
+  correct: Une dépendance à une personne doit être gérée par la succession, la documentation et une capacité de relève testée.
+  wrong:
+    a: Retirer le système de l’inventaire masque le risque au lieu de le gérer.
+    c: La planification doit avoir lieu avant la perte de compétence.
+    d: Une politique ne crée pas de capacité de relève.

@@ -1,0 +1,21 @@
+id: cism-q-0142
+exam: cism
+lang: de
+scenario: Wiederherstellungsteam spielt Datenbank aus Sicherung zurück. Niemand prüfte geänderte Datensätze oder Geschäftsgeeignetheit
+  des Zeitpunkts.
+question: Was muss geschehen, bevor Serviceeigentümer Rückkehr annimmt?
+options:
+- id: a
+  text: Datenintegrität, Wiederherstellung, Zugriff und Transaktionen validieren
+- id: b
+  text: Nur erfolgreichen Sicherungslauf bestätigen
+- id: c
+  text: Speicheranbieter Service für wiederhergestellt erklären lassen
+- id: d
+  text: Alle Wiederherstellungsprotokolle nach Start löschen
+explanation:
+  correct: Abnahme braucht Belege für vertrauenswürdige Daten und Zugriff sowie funktionsfähigen Geschäftsservice.
+  wrong:
+    b: Erfolgreicher Lauf belegt keine geeignete Datenintegrität oder Rückkehr.
+    c: Anbieter liefert Technikbeleg, Geschäftsverantwortlicher nimmt Ergebnis an.
+    d: Protokolle stützen Prüfung; frühe Löschung schwächt Belege.

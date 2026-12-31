@@ -1,0 +1,21 @@
+id: cism-q-0151
+exam: cism
+lang: de
+scenario: Führungskräfte wissen im Jahrestabletop nicht, wer Kundenmeldung freigibt. PR-Direktorin ist dabei, aber Rechtsverpflichtung
+  und Delegationsplan fehlen im Übungspaket.
+question: Was sollte Übungssteuerung vor nächstem Durchlauf ergänzen?
+options:
+- id: a
+  text: Freigebende Person, Frist und Eskalationsweg nennen
+- id: b
+  text: Längere Einführung zum Organigramm
+- id: c
+  text: PR ohne Prüfung alle Meldungen senden lassen
+- id: d
+  text: Vorfallleitung jede externe Nachricht freigeben lassen
+explanation:
+  correct: Übung braucht reale Freigabegrenze und Eskalationsweg für zeitnahe, befugte Entscheidung.
+  wrong:
+    b: Rollenbeschreibung allein sagt nicht, wer Meldung freigibt oder wann eskaliert wird.
+    c: Versand ohne Prüfung kann ungeprüfte Fakten veröffentlichen und Delegation umgehen.
+    d: Vorfallleitung koordiniert, aber Datenschutz- und Rechtsmeldung liegen laut Richtlinie anderswo.

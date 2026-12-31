@@ -1,0 +1,21 @@
+id: cism-q-0068
+exam: cism
+lang: de
+scenario: Lieferantenereignis kann Sendungsstatus beim Händler ändern. Architektur legt nicht fest, wie Händler Ereignis vor
+  Änderung eines Auftrags prüft.
+question: Welche Designentscheidung ist nötig?
+options:
+- id: a
+  text: Integrität und Zugriffskontrolle verifizieren
+- id: b
+  text: Lieferantenereignis beliebigen Auftrag ändern lassen
+- id: c
+  text: Netzwerkquelle als Autorisierungsbeleg ansehen
+- id: d
+  text: Protokollierung entfernen, um Lieferantendaten nicht zu speichern
+explanation:
+  correct: Design definiert Authentisierung, Autorisierung, Validierung und Fehlerbehandlung externer Ereignisse.
+  wrong:
+    b: Unbegrenzte Änderungsrechte überschreiten Geschäftszweck.
+    c: Netzwerkherkunft beweist nicht, dass Ereignis oder Aktion autorisiert ist.
+    d: Protokolle zu entfernen schwächt Untersuchung und Kontrollbeleg.

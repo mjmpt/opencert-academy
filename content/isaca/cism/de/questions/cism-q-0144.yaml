@@ -1,0 +1,20 @@
+id: cism-q-0144
+exam: cism
+lang: de
+scenario: Wiederherstellungsübung erreichte Datenbankziel, Lageranbindung blieb aber aus und Personal nutzte temporäre Versandakten.
+question: Was sollte Wiederherstellungsbericht festhalten?
+options:
+- id: a
+  text: Servicewiederherstellung und Abstimmung offen halten
+- id: b
+  text: Geschäftsservice vollständig wiederhergestellt, da Datenbank online ist
+- id: c
+  text: Temporäre Akten löschen, da Test beendet ist
+- id: d
+  text: Ziel auf Datenbankstartzeit setzen
+explanation:
+  correct: Bericht unterscheidet Komponentenrückkehr von Geschäftsservice und benennt offene Abstimmung.
+  wrong:
+    b: Lageranbindung fehlte; gesamter Service war nicht wiederhergestellt.
+    c: Temporäre Akten können für Abgleich echter Sendungen nötig sein.
+    d: Zieländerung verbirgt Abhängigkeit statt sie zu lösen.

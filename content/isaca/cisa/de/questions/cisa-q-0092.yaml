@@ -1,0 +1,21 @@
+id: cisa-q-0092
+exam: cisa
+lang: de
+scenario: Migrationsplan nennt Stichtag, aber keine Abbruch- oder Rückkehrkriterien bei fehlgeschlagenem
+  Abgleich.
+question: Was soll Auditor empfehlen?
+options:
+- id: a
+  text: Anbieter Migration fortsetzen lassen.
+- id: b
+  text: Umschaltschwellen und Rollbackkriterien festlegen.
+- id: c
+  text: Abgleich zur Zeitersparnis auslassen.
+- id: d
+  text: Datum unabhängig vom Ergebnis beibehalten.
+explanation:
+  correct: Umschaltung braucht objektive Bereitschaftskriterien und Befugnis zum Stopp oder Rückweg.
+  wrong:
+    c: Abgleich ist nötig, um Datenprobleme zu erkennen.
+    d: Termin darf kritische Bereitschaftsnachweise nicht übergehen.
+    a: Management behält Entscheidung und Risiko.

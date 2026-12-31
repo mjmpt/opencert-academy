@@ -1,0 +1,20 @@
+id: cisa-q-0083
+exam: cisa
+lang: es
+scenario: Un documento de diseño permite a los administradores eludir una restricción de pagos en una emergencia, sin aprobación, registro ni revisión posterior.
+question: ¿Cuál es la debilidad clave del diseño?
+options:
+  - id: a
+    text: La restricción es innecesaria porque existe una anulación.
+  - id: b
+    text: Las anulaciones carecen de responsabilidad y salvaguardas.
+  - id: c
+    text: El sistema debe eliminar toda capacidad de emergencia.
+  - id: d
+    text: El control es eficaz siempre que se confíe en los administradores.
+explanation:
+  correct: La capacidad sensible de anulación necesita autorización, atribución, supervisión y revisión.
+  wrong:
+    d: La confianza no sustituye la evidencia ni la rendición de cuentas.
+    a: Una anulación no reemplaza el control de base.
+    c: El acceso de emergencia puede ser necesario, pero debe controlarse.

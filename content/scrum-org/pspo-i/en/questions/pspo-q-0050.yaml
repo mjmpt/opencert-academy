@@ -1,0 +1,49 @@
+id: pspo-q-0050
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer suggests a feature during the Sprint Review and expects it to be added immediately.
+question: How should the Product Owner use this stakeholder evidence?
+options:
+- id: a
+  text: Add it to the current Sprint immediately.
+- id: b
+  text: Assess the feedback in the Product Backlog.
+- id: c
+  text: Ask the customer to order the Product Backlog.
+- id: d
+  text: Reject all new ideas until the next Product Goal.
+answer:
+- b
+explanation:
+  correct: Sprint Review feedback informs adaptation. The Product Owner considers it and remains accountable for the Product
+    Backlog.
+  wrong:
+    a: The Developers own their Sprint plan; a new request is not an automatic insertion.
+    c: Customers inform product decisions but do not own backlog ordering.
+    d: The backlog can adapt during a Product Goal as new evidence appears.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

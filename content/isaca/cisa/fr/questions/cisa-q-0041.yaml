@@ -1,0 +1,20 @@
+id: cisa-q-0041
+exam: cisa
+lang: fr
+scenario: Une politique technologique cite une norme professionnelle sans préciser l’édition applicable ni l’approbation des exceptions.
+question: Quel axe d’audit convient le mieux ?
+options:
+  - id: a
+    text: Ignorer la norme parce qu’elle n’est pas une loi
+  - id: b
+    text: Établir la version applicable, la portée et les exceptions
+  - id: c
+    text: Traiter tout écart comme une infraction sans vérifier l’adoption
+  - id: d
+    text: Supposer que la dernière édition s’applique automatiquement
+explanation:
+  correct: L’auditeur doit établir comment l’organisation a adopté et gouverne la norme avant de l’utiliser comme critère.
+  wrong:
+    d: L’édition applicable dépend de l’adoption et des exigences.
+    c: Un écart doit être évalué selon les obligations et décisions de l’organisation.
+    a: Les normes peuvent guider des politiques et contrats sans être des lois.

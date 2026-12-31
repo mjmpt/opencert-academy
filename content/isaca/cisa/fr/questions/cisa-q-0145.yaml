@@ -1,0 +1,20 @@
+id: cisa-q-0145
+exam: cisa
+lang: fr
+scenario: Un cadre de contrôle est adopté partout, mais les propriétaires ne savent pas quels contrôles s’appliquent à leur service.
+question: Que doit fournir la gouvernance ?
+options:
+  - id: a
+    text: Un logo de certification sur chaque page
+  - id: b
+    text: L’application de chaque contrôle sans adaptation
+  - id: c
+    text: Adapter les contrôles au risque et définir les preuves
+  - id: d
+    text: Un rappel annuel de la politique seulement
+explanation:
+  correct: Le cadre doit définir contrôles pertinents, responsables et preuves pour la portée réelle.
+  wrong:
+    d: Les rappels n’établissent ni applicabilité ni fonctionnement.
+    b: Une adoption sans filtre peut être inadaptée et ne prouve pas la mise en œuvre.
+    a: L’image de marque n’est pas une preuve de contrôle.

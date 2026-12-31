@@ -1,0 +1,21 @@
+id: cisa-q-0046
+exam: cisa
+lang: de
+scenario: Änderungsverfahren verlangt Rollbackplan bei folgenreichen Einsätzen. Mehrere Produktionsänderungen
+  hatten Notfallfreigabe, aber keinen Rollbackbeleg.
+question: Was ist die beste Prüfungsreaktion?
+options:
+- id: a
+  text: Alle genehmigten Notfälle automatisch regelkonform werten.
+- id: b
+  text: Zustand ignorieren, weil Regel nur Routineänderung betrifft.
+- id: c
+  text: Folgern, jede Änderung verursachte Ausfall.
+- id: d
+  text: Notfallausnahmen und Wiederherstellungsalternativen beurteilen.
+explanation:
+  correct: Auditor prüft Risikobehandlung und Einhaltung des Ausnahmeverfahrens.
+  wrong:
+    a: Genehmigung beweist nicht, dass alle Schutzmaßnahmen bedacht wurden.
+    b: Auch Notfallregeln brauchen definierte Kontrollen und Prüfung.
+    c: Fehlender Rollbackbeleg beweist keinen Ausfall.

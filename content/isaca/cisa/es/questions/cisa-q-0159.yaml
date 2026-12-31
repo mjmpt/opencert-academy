@@ -1,0 +1,20 @@
+id: cisa-q-0159
+exam: cisa
+lang: es
+scenario: Una excepción DLP permite que todo un departamento envíe datos clasificados a cualquier destino externo para un proyecto con un proveedor.
+question: ¿Cuál es la principal preocupación de gobernanza?
+options:
+  - id: a
+    text: El proveedor tiene un sitio web.
+  - id: b
+    text: La excepción está escrita en una hoja de cálculo.
+  - id: c
+    text: La excepción excede su propósito declarado.
+  - id: d
+    text: La política usa la palabra clasificado.
+explanation:
+  correct: Las excepciones deben limitarse por propósito, usuarios, datos, destino, duración y salvaguardas.
+  wrong:
+    d: La terminología por sí sola no limita el permiso.
+    b: El formato de hoja de cálculo no es la sustancia de la excepción.
+    a: La presencia del proveedor no demuestra que compartir sea seguro.

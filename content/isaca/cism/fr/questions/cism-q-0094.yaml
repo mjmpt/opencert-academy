@@ -1,0 +1,22 @@
+id: cism-q-0094
+exam: cism
+lang: fr
+scenario: Un nouveau contrôle d’accès réduit la fraude, mais augmente fortement les appels au soutien client. Le personnel
+  indique que les utilisateurs ont adopté une solution de contournement non approuvée.
+question: Que doit faire le propriétaire du service ?
+options:
+- id: a
+  text: Retirer le contrôle pour tous sans évaluer le parcours de fraude
+- id: b
+  text: Conserver le contrôle inchangé, puisqu’il bloque certaines attaques
+- id: c
+  text: Comparer des conceptions sûres et traiter les contournements des utilisateurs
+- id: d
+  text: Demander au soutien de ne plus consigner les plaintes
+explanation:
+  correct: Le propriétaire examine l’effet de sécurité et la charge du service, puis choisit une conception durable qui réduit
+    les contournements dangereux.
+  wrong:
+    a: Retirer largement le contrôle peut rétablir l’exposition initiale à la fraude sans remplacement.
+    b: Même efficace, un contrôle peut devoir être repensé s’il entraîne des contournements risqués.
+    d: Supprimer les plaintes élimine des preuves et ne règle pas le problème d’utilisabilité.

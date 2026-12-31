@@ -1,0 +1,50 @@
+id: pspo-q-0010
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nonprofit’s volunteer scheduler Increment meets the Definition of Done, but coordinators lack a process for duplicate
+  assignments.
+question: What should guide the release decision?
+options:
+- id: a
+  text: Release to all locations because the code is Done.
+- id: b
+  text: Compare customer value, rollout risk, and support readiness.
+- id: c
+  text: Wait until the next Sprint Review because release can happen only then.
+- id: d
+  text: Mark the Increment unfinished until every coordinator prefers it.
+answer:
+- b
+explanation:
+  correct: An Increment meeting the Definition of Done can be considered for release, but release planning also considers
+    value and operational risk.
+  wrong:
+    a: Done is necessary for the Increment, but it does not automatically settle broad release readiness.
+    c: Scrum does not require releases only at Sprint Review.
+    d: Stakeholder preference is relevant feedback but not the sole quality or release criterion.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - An Increment is a concrete stepping stone toward the Product Goal
+  - Multiple Increments may be created within a Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

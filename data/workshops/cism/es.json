@@ -1,0 +1,137 @@
+[
+  [
+    "Revisión de excepción de gobierno",
+    "Una fusión de clínicas introduce una excepción de acceso de emergencia. Confirme propósito del servicio, autoridad de decisión, vencimiento y evidencia para revisión.",
+    [
+      [
+        "cism-q-0001",
+        "Propósito empresarial",
+        "Regla única de acceso",
+        "Continuidad asistencial con acceso de emergencia aprobado",
+        "Permitir todos los dispositivos sin registro",
+        "Pida al dueño clínico definir el objetivo de atención y el flujo de emergencia permitido.",
+        "El gobierno equilibra el servicio con un dueño de riesgo, salvaguardas y revisión."
+      ]
+    ]
+  ],
+  [
+    "Decisión de tratamiento de riesgo",
+    "Un hallazgo de proveedor afecta pagos. Distinga la decisión del dueño de riesgo del consejo de seguridad y registre tratamiento y evidencia de seguimiento.",
+    [
+      [
+        "cism-q-0012",
+        "Autoridad de tratamiento",
+        "Seguridad acepta por el negocio",
+        "Dueño del servicio elige tratamiento dentro de límites delegados",
+        "Proveedor decide si el cliente acepta riesgo",
+        "Confirme dueño del servicio y límite de autoridad antes de registrar tratamiento.",
+        "Seguridad asesora, pero el dueño empresarial acepta riesgo residual."
+      ]
+    ]
+  ],
+  [
+    "Revisión de dependencia de arquitectura",
+    "El entorno de recuperación depende de identidad de producción que falló. Trace dependencias y valide una opción que cumpla el objetivo de servicio.",
+    [
+      [
+        "cism-q-0025",
+        "Dependencia de recuperación",
+        "Reutilizar identidad sin alternativa",
+        "Documentar dependencia y probar acceso alterno independiente",
+        "Desactivar identidad en cada recuperación",
+        "Identifique dependencia compartida y valide una ruta alterna.",
+        "La arquitectura debe mostrar fallos comunes y demostrar recuperación viable."
+      ]
+    ]
+  ],
+  [
+    "Aseguramiento de controles",
+    "El dueño dice que una salvaguarda funciona, pero falta evidencia y no se define población de prueba.",
+    [
+      [
+        "cism-q-0051",
+        "Población de prueba",
+        "Solo servidor cambiado recientemente",
+        "Población representativa con evidencia repetible",
+        "Muestra elegida solo por el dueño",
+        "Incluya sistemas del perfil de riesgo y conserve fundamento de selección.",
+        "Una muestra representativa hace aplicable la conclusión al alcance declarado."
+      ],
+      [
+        "cism-q-0062",
+        "Resultado de repetición",
+        "Cerrar hallazgo al aprobar ticket",
+        "Cerrar tras evidencia operativa de corrección",
+        "Cerrar al publicar política nueva",
+        "Vuelva a probar el control en operación y guarde evidencia.",
+        "Una modificación documentada no prueba que el control funcione."
+      ]
+    ]
+  ],
+  [
+    "Informe del programa",
+    "El tablero muestra excepciones vencidas sin dueño ni impacto. Mejore el informe para que la dirección pueda decidir.",
+    [
+      [
+        "cism-q-0076",
+        "Definición de métrica",
+        "Contar solo personal permanente",
+        "Publicar población, periodo, dueño y umbral",
+        "Cambiar denominador sin nota",
+        "Mantenga una definición estable para comparar desempeño y alcance.",
+        "La medida necesita población y periodo explícitos."
+      ],
+      [
+        "cism-q-0083",
+        "Umbral de escalamiento",
+        "Informar al final del trimestre",
+        "Escalar incumplimiento al dueño dentro del plazo definido",
+        "Enviar el mismo gráfico a todos",
+        "La escalada oportuna permite actuar mientras persiste exposición.",
+        "Un umbral sin ruta de respuesta no apoya decisiones de riesgo."
+      ]
+    ]
+  ],
+  [
+    "Preparación y revisión de incidentes",
+    "Un evento de datos puede exigir avisos mientras equipos investigan y restauran. Preserve autoridad, valide recuperación y asigne mejoras.",
+    [
+      [
+        "cism-q-0111",
+        "Clasificación",
+        "Esperar análisis legal para clasificar internamente",
+        "Aplicar criterios internos y escalar análisis legal",
+        "Clasificar bajo hasta confirmar daño",
+        "Aplique criterios internos y pida revisión legal de deberes externos.",
+        "La clasificación interna y el análisis de notificación legal son decisiones relacionadas pero distintas."
+      ],
+      [
+        "cism-q-0174",
+        "Aceptación de recuperación",
+        "Solo comandante acepta todo servicio",
+        "Dueño acepta restauración validada según criterios",
+        "Proveedor confirma sin evidencia del cliente",
+        "Defina quién acepta restauración y qué evidencia demuestra integridad.",
+        "El dueño del servicio acepta según criterios acordados."
+      ],
+      [
+        "cism-q-0177",
+        "Alcance de revisión",
+        "Medir solo disponibilidad",
+        "Revisar decisiones, impacto, dependencias y controles",
+        "Omitir acciones del proveedor",
+        "Compare el plan con eventos y dependencias observadas.",
+        "La revisión posterior debe revelar causas y mejoras sistémicas."
+      ],
+      [
+        "cism-q-0178",
+        "Seguimiento",
+        "Registrar recomendaciones sin dueño ni fecha",
+        "Asignar dueño, fecha límite y evidencia de cierre",
+        "Cerrar al aprobar minutas",
+        "Siga acciones hasta verificar su implementación.",
+        "Dueño y evidencia hacen medibles las mejoras."
+      ]
+    ]
+  ]
+]

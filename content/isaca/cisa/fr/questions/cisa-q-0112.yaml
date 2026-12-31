@@ -1,0 +1,20 @@
+id: cisa-q-0112
+exam: cisa
+lang: fr
+scenario: Le processeur a de la marge, mais les réponses sont lentes car le pool de connexions de la base aval est épuisé.
+question: Que doit évaluer la gestion de capacité ?
+options:
+  - id: a
+    text: Le nombre d’employés des opérations
+  - id: b
+    text: Les couleurs de l’application
+  - id: c
+    text: Seulement le processeur du serveur applicatif
+  - id: d
+    text: La demande et les goulots d’étranglement dans tout le service
+explanation:
+  correct: La capacité doit être évaluée sur tout le parcours du service et ses ressources contraintes.
+  wrong:
+    c: Une métrique isolée peut manquer le goulot.
+    b: L’apparence ne détermine pas la capacité des connexions.
+    a: Les effectifs peuvent compter, mais ne sont pas la limite technique décrite.

@@ -1,0 +1,20 @@
+id: cisa-q-0132
+exam: cisa
+lang: es
+scenario: Un servicio tiene un objetivo de recuperación de cuatro horas, mientras que su única dependencia de identidad tiene un objetivo aprobado de doce horas.
+question: ¿Qué debe resolver la gerencia?
+options:
+  - id: a
+    text: Resolver los objetivos de recuperación incompatibles entre dependencias.
+  - id: b
+    text: Quitar el servicio de identidad del análisis de impacto en el negocio.
+  - id: c
+    text: El auditor debe elegir qué objetivo cambiar.
+  - id: d
+    text: Suponer que se puede cumplir el objetivo del servicio.
+explanation:
+  correct: Los objetivos de recuperación deben ser coherentes entre dependencias y aprobarse por responsables.
+  wrong:
+    d: El conflicto pone en duda la viabilidad.
+    c: La gerencia decide los objetivos. Auditoría evalúa el conflicto.
+    b: El análisis de dependencias no debe omitir la identidad.

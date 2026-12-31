@@ -1,0 +1,21 @@
+id: cism-q-0137
+exam: cism
+lang: de
+scenario: Während Ausfall erfassen Beschäftigte Gehaltsänderungen lokal in Tabellen. Plan erklärt nicht Schutz oder spätere
+  Abstimmung.
+question: Was ist im Kontinuitätsablauf zu ergänzen?
+options:
+- id: a
+  text: Ersatzakten schützen und später abgleichen
+- id: b
+  text: Lokale Kopien dauerhaft aufbewahren
+- id: c
+  text: Identitätsprüfung von Beschäftigten bei Störung überspringen
+- id: d
+  text: Alle temporären Akten sofort nach Rückkehr löschen
+explanation:
+  correct: Ersatzakten brauchen Schutz, Eigentümer und kontrollierte Abstimmung.
+  wrong:
+    b: Dauerhafte Kopien schaffen ungesteuerte Aufbewahrungs- und Zugriffsrisiken.
+    c: Störung hebt angemessene Identitätsprüfung nicht automatisch auf.
+    d: Sofortige Löschung kann Abstimmungsinformationen vernichten.

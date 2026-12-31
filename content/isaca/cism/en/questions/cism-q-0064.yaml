@@ -1,0 +1,49 @@
+id: cism-q-0064
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service owner accepted a risk based on a provider’s quarterly access review. The provider has not supplied the
+  latest review, and a new support role was added.
+question: What should happen now?
+options:
+- id: a
+  text: Keep the acceptance because the prior quarterly review was satisfactory
+- id: b
+  text: Close the risk record until the provider supplies its next report
+- id: c
+  text: Reassess evidence gap and interim response
+- id: d
+  text: Assume the role is safe because it was created by the provider
+answer:
+- c
+explanation:
+  correct: The missing current evidence and new support role affect the assumptions behind acceptance. The owner should reassess
+    and decide an interim action.
+  wrong:
+    a: Prior evidence does not establish current access after a role change.
+    b: Closing the record would conceal an unresolved evidence and access change.
+    d: Provider creation of a role does not prove that the role is suitable for the customer’s risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk monitoring and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

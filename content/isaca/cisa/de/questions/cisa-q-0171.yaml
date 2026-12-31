@@ -1,0 +1,21 @@
+id: cisa-q-0171
+exam: cisa
+lang: de
+scenario: Phishingübung zeigt nach Umstrukturierung mehr Klicks. Niemand prüft, ob Rollenwechsel oder
+  unklare Hinweise dazu beitrugen.
+question: Was soll Programm tun?
+options:
+- id: a
+  text: Übungen zur Verbesserung von Anleitung und Abläufen nutzen.
+- id: b
+  text: Meldungen nicht mehr messen.
+- id: c
+  text: Liste anklickender Beschäftigter veröffentlichen.
+- id: d
+  text: Beschäftigte für nachlässig erklären.
+explanation:
+  correct: Ergebnis im Kontext deuten und mit Datenschutz zur Verbesserung nutzen.
+  wrong:
+    b: Meldeverhalten bleibt relevanter Beleg.
+    c: Öffentliches Beschämen ist keine gute Lernreaktion.
+    d: Klick beweist keine Nachlässigkeit.

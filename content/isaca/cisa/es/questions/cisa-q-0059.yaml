@@ -1,0 +1,20 @@
+id: cisa-q-0059
+exam: cisa
+lang: es
+scenario: Un equipo tecnológico tiene poco personal para revisar accesos privilegiados. Contratistas hacen las revisiones, pero la gerencia no evaluó su competencia ni mantiene supervisión.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la gerencia puede evitar todas las responsabilidades de revisión.
+  - id: b
+    text: Si la lista de acceso es corta.
+  - id: c
+    text: Si los contratistas cuestan menos que los empleados.
+  - id: d
+    text: Asegurar personal calificado y supervisión del proveedor.
+explanation:
+  correct: La planificación de recursos debe asegurar trabajo calificado y supervisión responsable, incluido el trabajo contratado.
+  wrong:
+    b: Una lista corta también requiere una revisión adecuada.
+    c: El costo por sí solo no demuestra que los controles sean eficaces.
+    a: La gerencia conserva la responsabilidad por el control.

@@ -1,0 +1,20 @@
+id: pspo-q-0093
+exam: pspo-i
+lang: zh-hans
+scenario: A/B测试显示功能点击量增加，但任务成功率没有变化。
+question: 哪种基于证据的产品决策最有依据？
+options:
+- id: a
+  text: 结合任务完成情况和客户背景。
+- id: b
+  text: 点击增加就宣布成功。
+- id: c
+  text: 完成率没上升，所以删除功能。
+- id: d
+  text: 提高点击目标。
+explanation:
+  correct: 点击显示互动，不代表任务成功。Product Owner应检查结果并了解行为改变的原因。
+  wrong:
+    b: 互动增加不能证明产生了效益。
+    c: 完成率不变时，删除之前可能需要进一步诊断。
+    d: 提高活动指标目标可能加剧指标操纵。

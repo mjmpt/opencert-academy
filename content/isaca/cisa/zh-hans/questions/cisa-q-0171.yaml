@@ -1,0 +1,20 @@
+id: cisa-q-0171
+exam: cisa
+lang: zh-hans
+scenario: 重大重组后，钓鱼演练中的点击次数增加，但没有人检查岗位变化或信息不清是否有影响。
+question: 项目应怎么做？
+options:
+  - id: a
+    text: 利用演练改进指导和工作流程。
+  - id: b
+    text: 停止统计报告行为。
+  - id: c
+    text: 公布点击员工名单。
+  - id: d
+    text: 认定员工粗心。
+explanation:
+  correct: 应结合背景解释演练结果并用于改进，同时采取适当隐私保护。
+  wrong:
+    b: 报告行为仍是相关证据。
+    c: 公开羞辱不是合理的学习方式。
+    d: 点击链接不能证明员工粗心。

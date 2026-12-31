@@ -1,0 +1,23 @@
+id: cism-q-0076
+exam: cism
+lang: es
+scenario: El informe de aseguramiento de un proveedor cita un marco pero excluye la aplicación de reclamaciones
+  con registros médicos. El dueño reconoce el nombre del marco.
+question: ¿Qué debe solicitar?
+options:
+- id: a
+  text: Usar evidencia de aseguramiento pertinente a la aplicación de reclamaciones
+- id: b
+  text: Pedir una copia del logotipo del marco para el informe ejecutivo
+- id: c
+  text: Afirmar que todos los servicios están cubiertos porque el proveedor está certificado
+- id: d
+  text: No pedir más evidencia porque la selección del marco es voluntaria
+explanation:
+  correct: La organización necesita evidencia pertinente al servicio excluido, no solo una referencia
+    a un marco reconocido.
+  wrong:
+    b: Un logotipo no demuestra el alcance del servicio ni evidencia de controles.
+    c: El informe excluye explícitamente la aplicación, por lo que no se respalda una afirmación amplia
+      de cobertura.
+    d: La selección voluntaria no elimina las necesidades contractuales ni de aseguramiento del riesgo.

@@ -1,0 +1,21 @@
+id: cism-q-0008
+exam: cism
+lang: es
+scenario: El contrato de un cliente exige avisar ante un incidente sospechado. El equipo no sabe si el disparador contractual
+  difiere del regulatorio.
+question: ¿Quién debe interpretar la condición contractual?
+options:
+- id: a
+  text: Analista de monitoreo que recibió la alerta
+- id: b
+  text: Proveedor que quizá envíe el aviso
+- id: c
+  text: Administrador del sistema que posee los logs
+- id: d
+  text: Dueño legal autorizado con hechos confirmados
+explanation:
+  correct: Una autoridad legal o contractual calificada interpreta la obligación con base en hechos.
+  wrong:
+    a: Recibir la alerta no confiere autoridad para interpretar el contrato.
+    b: El proveedor no define la obligación contractual del cliente.
+    c: Administrar logs aporta evidencia, no interpretación jurídica.

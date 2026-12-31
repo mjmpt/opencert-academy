@@ -1,0 +1,20 @@
+id: cisa-q-0112
+exam: cisa
+lang: ja
+scenario: サービスにCPU余力はあるが、下流DBの接続プール枯渇で応答が遅い。
+question: 容量管理は何を評価すべきか？
+options:
+- id: a
+  text: 運用チームの人数。
+- id: b
+  text: アプリの配色。
+- id: c
+  text: アプリサーバーCPU使用率だけ。
+- id: d
+  text: サービス全体の需要とボトルネックを評価する。
+explanation:
+  correct: 容量計画はサービス経路全体と制約資源を評価すべきである。
+  wrong:
+    c: 単一要素の指標はボトルネックを見逃し得る。
+    b: 見た目は接続容量に影響しない。
+    a: 人員は運用に影響し得るが示された技術制約ではない。

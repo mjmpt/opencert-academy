@@ -1,0 +1,22 @@
+id: cism-q-0072
+exam: cism
+lang: fr
+scenario: Un fournisseur de surveillance peut trier les alertes nocturnes, mais le contrat ne précise pas qui peut isoler
+  un service de production ni comment le client vérifiera les preuves.
+question: Que faut-il définir avant le début du service?
+options:
+- id: a
+  text: Définir les limites fournisseur, l’escalade et la revue des preuves
+- id: b
+  text: Demander au fournisseur de résoudre chaque alerte sans intervention du client
+- id: c
+  text: Un délai d’accusé de réception des tickets uniquement
+- id: d
+  text: Un accès permanent administrateur du fournisseur à tous les systèmes
+explanation:
+  correct: Avant de dépendre du fournisseur, définissez les responsabilités opérationnelles, le pouvoir de décision, l’escalade
+    et l’assurance.
+  wrong:
+    b: Le fournisseur ne prend pas toutes les décisions métier et ne peut pas forcément isoler la production.
+    c: Le délai d’accusé de réception ne définit pas les actions autorisées ni leur efficacité.
+    d: Un accès permanent étendu n’est pas une valeur par défaut adaptée et ajoute une exposition.

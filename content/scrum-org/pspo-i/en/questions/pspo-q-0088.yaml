@@ -1,0 +1,49 @@
+id: pspo-q-0088
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A stakeholder wants to add a request during the Sprint. Developers say it threatens their Sprint Goal.
+question: Which Scrum accountability should guide the response?
+options:
+- id: a
+  text: Insert the request because the Product Owner orders the backlog.
+- id: b
+  text: Ask the stakeholder to replace the Sprint Goal.
+- id: c
+  text: Tell Developers to work overtime to include it.
+- id: d
+  text: Discuss its value and negotiate scope with Developers while protecting the goal.
+answer:
+- d
+explanation:
+  correct: The Product Owner can discuss product value and scope with Developers. Developers adapt the Sprint plan while the
+    Sprint Goal remains the focus.
+  wrong:
+    a: Backlog ordering does not authorize unilateral changes to the Sprint plan.
+    b: The Sprint Goal is created by the Scrum Team, not unilaterally replaced by a stakeholder.
+    c: Overtime is not a sound substitute for product tradeoffs.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Sprint Goal is the single objective for the Sprint
+  - Scope may be clarified and renegotiated with the Product Owner as more is learned
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/sprint-goal
+  title: Product Owner Learning Path, Sprint Goal
+  checked: '2026-12-31'
+  expect:
+  - Sprint Goal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: cism-q-0001
+exam: cism
+lang: fr
+scenario: Un réseau de cliniques uniformise les accès pendant une fusion. La sécurité propose de bloquer tout accès d’urgence
+  hors site principal. Les responsables cliniques disent que les soins urgents continuent lors des pannes réseau.
+question: Que doit faire d’abord la direction de la sécurité?
+options:
+- id: a
+  text: Approuver la règle centrale, car l’uniformité est le principal résultat de gouvernance
+- id: b
+  text: Cartographier les besoins de soins puis consulter le propriétaire
+- id: c
+  text: Laisser le fournisseur d’identité décider des accès d’urgence nécessaires
+- id: d
+  text: Reporter jusqu’à la fin de toutes les migrations
+explanation:
+  correct: La direction doit comprendre la mission de soins et la culture opérationnelle avant de choisir une restriction.
+    Le responsable clinique valide le besoin; la sécurité évalue les protections.
+  wrong:
+    a: L’uniformité aide la gouvernance, mais bloquer les soins urgents peut contredire la mission et le processus de panne
+      n’a pas été évalué.
+    c: Le fournisseur explique le produit, mais ne décide pas du besoin métier ni n’accepte son risque.
+    d: Le risque existe pendant la transition et nécessite une décision provisoire, pas un report automatique.

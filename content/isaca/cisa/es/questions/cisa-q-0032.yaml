@@ -1,0 +1,20 @@
+id: cisa-q-0032
+exam: cisa
+lang: es
+scenario: Un auditor usa un script para comparar datos bancarios de proveedores entre archivos de pago. Un archivo de origen nuevo tiene otro orden de columnas y formato de fecha.
+question: ¿Qué debe ocurrir antes de usar los resultados?
+options:
+  - id: a
+    text: Validar los campos transformados con registros de origen conocidos.
+  - id: b
+    text: Informar cada discrepancia como un cambio no autorizado confirmado.
+  - id: c
+    text: Suponer que el script manejó el formato nuevo porque se ejecutó.
+  - id: d
+    text: Eliminar los registros que no se puedan analizar y continuar.
+explanation:
+  correct: Los cambios en la estructura de origen requieren validar que la transformación y comparación sigan representando los datos previstos.
+  wrong:
+    b: Una discrepancia requiere investigación y contexto.
+    c: Que la ejecución termine no demuestra que el análisis de datos sea correcto.
+    d: Los registros descartados pueden sesgar los resultados y deben entenderse.

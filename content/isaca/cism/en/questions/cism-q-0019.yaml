@@ -1,0 +1,49 @@
+id: cism-q-0019
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new regulation changes evidence requirements for a bank’s online service. The current strategy is reviewed annually,
+  and the next review is seven months away.
+question: What should the security leader recommend?
+options:
+- id: a
+  text: Review strategy after material change
+- id: b
+  text: Wait for the annual review because strategy should not change midyear
+- id: c
+  text: Change the enterprise risk appetite without executive approval
+- id: d
+  text: Record the regulation in a newsletter and leave the program plan unchanged
+answer:
+- a
+explanation:
+  correct: A material external change can invalidate strategic assumptions, so the organization should review affected outcomes
+    and work before the routine cycle.
+  wrong:
+    b: A periodic cadence does not prevent reassessment after a material change.
+    c: Risk appetite is an executive governance decision, not a unilateral security change.
+    d: Communication alone does not determine whether strategy or controls must change.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security strategy development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

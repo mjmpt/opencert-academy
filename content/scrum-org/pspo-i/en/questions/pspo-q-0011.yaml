@@ -1,0 +1,51 @@
+id: pspo-q-0011
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a search update, a service desk has 310 tickets compared with 240 before the update. Active customers also
+  grew.
+question: Which response best uses empiricism?
+options:
+- id: a
+  text: Roll back because the raw ticket count increased.
+- id: b
+  text: Ignore tickets because the release already met its Definition of Done.
+- id: c
+  text: Inspect rates, causes, and search behavior before acting.
+- id: d
+  text: Ask the executive sponsor to select the cause.
+answer:
+- c
+explanation:
+  correct: The raw count is an observation without enough context to establish cause. Inspect definitions, customer growth,
+    severity, and search-specific evidence before adapting.
+  wrong:
+    a: A rise may reflect user growth or reporting changes, so a broad rollback is premature.
+    b: A Done Increment can still create an unwanted outcome. Quality completion does not prove value.
+    d: A sponsor can provide context but cannot establish causality without evidence.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

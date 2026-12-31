@@ -1,0 +1,21 @@
+id: cism-q-0106
+exam: cism
+lang: fr
+scenario: Un ticket de changement de pare-feu indique une approbation et un achèvement, mais le propriétaire du service signale
+  l’échec d’une transaction partenaire requise après déploiement.
+question: Quel test évalue le mieux le résultat du contrôle ?
+options:
+- id: a
+  text: Comparer les paramètres déployés et tester les règles de trafic requises
+- id: b
+  text: Compter les personnes ayant approuvé le changement
+- id: c
+  text: Lire la politique du pare-feu sans vérifier l’état de production
+- id: d
+  text: Clore le constat parce que le ticket est terminé
+explanation:
+  correct: Le test vérifie que la règle déployée autorise le trafic métier requis et bloque les parcours non autorisés.
+  wrong:
+    b: Le nombre d’approbateurs ne démontre ni la mise en œuvre correcte ni le comportement du service.
+    c: Une déclaration de politique ne montre pas ce qui a été déployé ni son fonctionnement.
+    d: L’achèvement d’un ticket ne prouve pas que le contrôle a atteint son objectif.

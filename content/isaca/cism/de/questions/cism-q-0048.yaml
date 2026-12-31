@@ -1,0 +1,20 @@
+id: cism-q-0048
+exam: cism
+lang: de
+scenario: Risikobewertung gibt präzise Wahrscheinlichkeit an, doch Annahme zu Lieferantenzugriff ist ungeprüft.
+question: Wie sollte Bericht Ergebnis darstellen?
+options:
+- id: a
+  text: Prozent beibehalten und Annahme für Kürze weglassen
+- id: b
+  text: Prozent ohne Methode erhöhen, um Unsicherheit zu berücksichtigen
+- id: c
+  text: Annahmen und Testverfahren nennen
+- id: d
+  text: Lieferantenzugriff bis zum Beleg aus Umfang entfernen
+explanation:
+  correct: Bericht legt Unsicherheit offen und benennt nötige Belege zur Validierung wesentlicher Annahme.
+  wrong:
+    a: Weggelassene Annahme vermittelt unbelegte Präzision.
+    b: Zahländerung ohne Methode löst Unsicherheit nicht.
+    d: Relevante Abhängigkeit auszulassen unterschätzt Risiko statt Beleglücke zu bearbeiten.

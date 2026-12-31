@@ -1,0 +1,21 @@
+id: cisa-q-0073
+exam: cisa
+lang: de
+scenario: Sponsor will Entwicklung beginnen, bevor Geschäftseigentümer Zielergebnis oder Abnahmebefugnis
+  genehmigt.
+question: Welche Projektgovernance-Lücke ist festzustellen?
+options:
+- id: a
+  text: Sponsor erhöhte Budget nicht.
+- id: b
+  text: Abgestimmte Ergebnisse und Entscheidungsrechte fehlen.
+- id: c
+  text: Andere Programmiersprache wäre besser.
+- id: d
+  text: Entwickler haben keine Farbpalette gewählt.
+explanation:
+  correct: Projekte brauchen Sponsoring, Geschäftsergebnisse, Entscheidungsmacht und Abnahmezuständigkeit.
+  wrong:
+    a: Budget kann relevant sein, doch Lücke ist fehlende Freigabe und Verantwortung.
+    d: Oberflächendesign ist nicht zentrale Governancefrage.
+    c: Technikwahl ersetzt Governance nicht.

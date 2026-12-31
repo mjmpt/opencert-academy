@@ -1,0 +1,20 @@
+id: cisa-q-0101
+exam: cisa
+lang: es
+scenario: Se retira un endpoint del servicio, pero sus medios de almacenamiento se envían a reciclaje sin sanitización ni cadena de custodia documentadas.
+question: ¿Qué debe examinar el auditor?
+options:
+  - id: a
+    text: Si el usuario recibió un reemplazo.
+  - id: b
+    text: Si se quitó el endpoint de la cola de la mesa de ayuda.
+  - id: c
+    text: Verificar la sanitización, la custodia y los controles del reciclador.
+  - id: d
+    text: Si el dispositivo tenía garantía.
+explanation:
+  correct: El retiro debe proteger los datos y establecer el control de los medios y proveedores de disposición.
+  wrong:
+    a: El reemplazo no aborda el manejo de los medios.
+    b: Quitar el elemento de una cola no protege la información almacenada.
+    d: La garantía no es un control de disposición.

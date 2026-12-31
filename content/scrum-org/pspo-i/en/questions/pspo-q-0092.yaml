@@ -1,0 +1,48 @@
+id: pspo-q-0092
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Product Goal is to make course enrollment easier. A policy change adds a required identity check.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Ignore the policy and preserve the old flow.
+- id: b
+  text: Change the Product Goal to “identity check.”
+- id: c
+  text: Stop work until the policy is withdrawn.
+- id: d
+  text: Adapt the path while keeping the valuable enrollment outcome.
+answer:
+- d
+explanation:
+  correct: A new constraint can change solution options without invalidating the desired future state.
+  wrong:
+    a: Ignoring a requirement creates compliance risk.
+    b: A required step is not the product’s broader future state.
+    c: The team can inspect options under the new constraint.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

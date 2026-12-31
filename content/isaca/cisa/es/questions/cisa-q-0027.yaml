@@ -1,0 +1,20 @@
+id: cisa-q-0027
+exam: cisa
+lang: es
+scenario: El propietario del proceso dice que se completó una conciliación mensual. El auditor recibe una lista de verificación firmada, pero no los totales de origen ni evidencia de que se investigaran las diferencias.
+question: ¿Qué debe hacer el auditor a continuación?
+options:
+  - id: a
+    text: Tratar la falta de respaldo como prueba de fraude.
+  - id: b
+    text: Aceptar la firma como prueba de que todos los saldos coincidían.
+  - id: c
+    text: Verificar la conciliación y la resolución de excepciones.
+  - id: d
+    text: Pedir al propietario que firme otra lista de verificación.
+explanation:
+  correct: El auditor necesita evidencia del trabajo realizado y de cómo se resolvieron las diferencias.
+  wrong:
+    b: Una firma por sí sola no demuestra los pasos del control ni su resultado.
+    a: La falta de evidencia no demuestra fraude por sí sola.
+    d: Otra firma sin respaldo no resuelve la brecha de evidencia.

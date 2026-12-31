@@ -1,0 +1,20 @@
+id: cism-q-0160
+exam: cism
+lang: zh-hans
+scenario: 工单系统使用本地时间戳，终端日志使用 UTC。遏制审批时间看起来晚于隔离命令。
+question: 事件经理应要求什么？
+options:
+- id: a
+  text: 在事件排序前统一系统时间戳
+- id: b
+  text: 增加新的月度警报数量
+- id: c
+  text: 从摘要中删除时间戳
+- id: d
+  text: 备注要求分析员记住本地时差
+explanation:
+  correct: 跨系统重建决策顺序需要一致的时间基准。
+  wrong:
+    b: 警报数量不能说明审批是否早于遏制。
+    c: 删除时间戳会使复核人员无法重建事件顺序。
+    d: 分析人员不应依靠推测不一致的本地时间设置来判断时间线。

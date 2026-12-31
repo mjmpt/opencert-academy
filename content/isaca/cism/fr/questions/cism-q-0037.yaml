@@ -1,0 +1,22 @@
+id: cism-q-0037
+exam: cism
+lang: fr
+scenario: Un rapport de menace décrit des attaques contre un outil d’assistance à distance. L’organisation l’utilise, mais
+  ne sait pas si ses services exposés utilisent la version touchée.
+question: Quelle est la meilleure première étape?
+options:
+- id: a
+  text: Bloquer tous les produits d’assistance à distance utilisés par les unités
+- id: b
+  text: Ignorer le rapport car aucun incident n’a été enregistré
+- id: c
+  text: Confirmer l’exposition du service et la version du produit
+- id: d
+  text: Modifier la note de risque de l’entreprise sans vérifier les systèmes concernés
+explanation:
+  correct: L’information sur la menace devient exploitable lorsqu’elle est reliée aux actifs et à l’exposition réels. Les
+    responsables système peuvent vérifier si le cas s’applique.
+  wrong:
+    a: Un blocage large peut perturber les services et est prématuré sans identification de l’exposition.
+    b: L’absence d’incident enregistré ne prouve pas l’absence d’exposition.
+    d: Changer une note sans confirmer les systèmes touchés n’est pas étayé.

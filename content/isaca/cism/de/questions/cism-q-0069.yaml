@@ -1,0 +1,22 @@
+id: cism-q-0069
+exam: cism
+lang: de
+scenario: Wiederherstellungstest bringt Forschungsarbeitsplatz samt alten Projektberechtigungen zurück. Team will Nutzende
+  sofort starten lassen, da Daten verfügbar sind.
+question: Was ist vor Rückkehr zu prüfen?
+options:
+- id: a
+  text: Arbeitsplatz lässt sich vom Wiederherstellungsstandort öffnen
+- id: b
+  text: Sicherungsjob lief vor Ausfall
+- id: c
+  text: Integrität und Zugriffsrechte der Wiederherstellung prüfen
+- id: d
+  text: Wiederherstellungsumgebung nutzt gleiches Design
+explanation:
+  correct: Wiederherstellung validiert Informationsintegrität und Zugriff. Verfügbarkeit allein kann unsichere Berechtigungen
+    zurückbringen.
+  wrong:
+    a: Offener Arbeitsplatz belegt nicht korrekte Daten oder Rechte.
+    b: Erfolgreicher Sicherungsjob beweist keine sichere Rückkehr und aktuelle Autorisierung.
+    d: Optische Ähnlichkeit zeigt keine wirksamen Kontrollen.

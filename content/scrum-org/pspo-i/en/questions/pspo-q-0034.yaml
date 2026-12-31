@@ -1,0 +1,49 @@
+id: pspo-q-0034
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Backlog contains hundreds of stale ideas and new customer evidence is hard to find.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Keep every suggestion to preserve stakeholder history.
+- id: b
+  text: Remove stale options and clarify current ordering.
+- id: c
+  text: Create another spreadsheet for current items.
+- id: d
+  text: Ask Developers to reorder the Product Backlog.
+answer:
+- b
+explanation:
+  correct: The Product Backlog should be transparent, visible, and understood. Stale items can obscure current options and
+    should be removed when no longer useful.
+  wrong:
+    a: A historical archive can be kept separately; the active backlog should remain useful.
+    c: Another list can create competing sources and more maintenance.
+    d: The Product Owner is accountable for Product Backlog ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0136
+exam: cisa
+lang: zh-hans
+scenario: 备份作业报告成功，但没有恢复测试验证应用是否能使用恢复数据。
+question: 哪项证据最重要？
+options:
+  - id: a
+    text: 存储具有持久性的供应商声明。
+  - id: b
+    text: 更大的备份仪表板。
+  - id: c
+    text: 恢复数据并与业务负责人验证其完整性。
+  - id: d
+    text: 已创建的备份文件数量。
+explanation:
+  correct: 恢复并验证数据，比查看作业状态更能直接证明可恢复性。
+  wrong:
+    a: 供应商的持久性声明不是应用恢复证据。
+    b: 仪表板有用，但不能证明恢复结果可用。
+    d: 文件数量不能证明完整性。

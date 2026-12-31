@@ -1,0 +1,20 @@
+id: cisa-q-0052
+exam: cisa
+lang: fr
+scenario: Le registre classe faible l’impact d’une panne fournisseur parce que celui-ci annonce une haute disponibilité. Le processus métier dépend d’un seul fournisseur.
+question: Quelle action d’audit teste le mieux l’évaluation du risque ?
+options:
+  - id: a
+    text: Accepter la note parce que le fournisseur est expérimenté
+  - id: b
+    text: Comparer les déclarations du fournisseur à l’impact métier
+  - id: c
+    text: Retirer le fournisseur du registre puisqu’il est externe
+  - id: d
+    text: Augmenter automatiquement la note sans preuve
+explanation:
+  correct: Le risque doit refléter l’impact et la dépendance de l’organisation, pas seulement la disponibilité annoncée.
+  wrong:
+    d: Les notes de risque ont besoin de preuves et de contexte, pas d’un ajustement arbitraire.
+    c: Les dépendances externes restent pertinentes pour les risques d’entreprise.
+    a: Les métriques du fournisseur n’établissent pas l’impact métier ni la capacité de reprise.

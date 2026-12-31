@@ -1,0 +1,21 @@
+id: cism-q-0165
+exam: cism
+lang: es
+scenario: Se confirma malware en una estación de ingeniería. El controlador de seguridad de planta está en otro segmento de
+  red.
+question: ¿Qué contención es proporcional?
+options:
+- id: a
+  text: Desconectar toda la planta antes de validar propagación
+- id: b
+  text: Dejar la estación conectada hasta acabar la investigación
+- id: c
+  text: Aislar el equipo afectado y vigilar segmentos cercanos
+- id: d
+  text: Deshabilitar el controlador de seguridad
+explanation:
+  correct: El aislamiento acotado atiende el equipo conocido y la vigilancia ayuda a detectar propagación sin impacto innecesario.
+  wrong:
+    a: La evidencia señala un equipo; aún no justifica desconectar toda la planta.
+    b: Dejar conectado el equipo confirmado permite que continúe la actividad.
+    d: Deshabilitar el controlador puede crear un peligro de seguridad ajeno al host afectado.

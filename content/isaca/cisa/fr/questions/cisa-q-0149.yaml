@@ -1,0 +1,20 @@
+id: cisa-q-0149
+exam: cisa
+lang: fr
+scenario: Une alarme de température est testée, mais l’avis arrive la nuit dans une boîte non surveillée.
+question: Quelle est la principale lacune ?
+options:
+  - id: a
+    text: Le message suit un format standard
+  - id: b
+    text: Le capteur n’est pas visible
+  - id: c
+    text: La réaction du personnel n’a pas été testée
+  - id: d
+    text: La salle possède un lecteur de badge
+explanation:
+  correct: La détection nécessite un destinataire responsable et une escalade pouvant déclencher une action.
+  wrong:
+    b: La visibilité du capteur n’est pas le problème de réponse.
+    a: Le format ne prouve pas la prise en charge.
+    d: Le contrôle d’entrée ne traite pas la réponse à la température.

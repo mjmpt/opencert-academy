@@ -1,0 +1,20 @@
+id: cisa-q-0104
+exam: cisa
+lang: fr
+scenario: Un rapport se lance avant la fin du chargement amont, et les utilisateurs reçoivent des résultats incomplets.
+question: Quel contrôle faut-il revoir ?
+options:
+  - id: a
+    text: Retirer le chargement du calendrier
+  - id: b
+    text: Vérifier la fin de l’amont avant le traitement aval
+  - id: c
+    text: Modifier le titre du rapport
+  - id: d
+    text: Augmenter la fréquence du rapport
+explanation:
+  correct: La planification doit faire respecter les dépendances et vérifier l’achèvement de l’amont.
+  wrong:
+    c: Un titre différent ne change pas le séquencement.
+    a: Le chargement amont peut être nécessaire et doit être planifié.
+    d: Des exécutions plus fréquentes peuvent répéter des résultats incomplets.

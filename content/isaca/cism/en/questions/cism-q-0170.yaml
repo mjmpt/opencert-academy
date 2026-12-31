@@ -1,0 +1,49 @@
+id: cism-q-0170
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Counsel identifies a reporting deadline that is earlier than the next executive meeting. The incident team has a
+  preliminary, bounded impact assessment.
+question: What should happen?
+options:
+- id: a
+  text: Wait until all technical details are final
+- id: b
+  text: Use the delegated approval process to meet the notification deadline
+- id: c
+  text: Ask the supplier to send the customer’s report
+- id: d
+  text: Publish the preliminary assessment without review
+answer:
+- b
+explanation:
+  correct: The organization must use its authorized escalation and approval route to meet the known deadline with supported
+    facts.
+  wrong:
+    a: Waiting for complete detail can miss a deadline that applies to a supported preliminary report.
+    c: The supplier does not file on the customer’s behalf unless the arrangement explicitly assigns that duty.
+    d: An unreviewed assessment can omit required facts or overstate certainty.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident response communications (e.g., reporting, notification, escalation)
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

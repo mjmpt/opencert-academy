@@ -1,0 +1,22 @@
+id: cisa-q-0120
+exam: cisa
+lang: de
+scenario: Baseline wird nach Sicherheitsprüfung aktualisiert, Teams wissen aber weder betroffene Konfigurationen
+  noch Fristen.
+question: Was fehlt?
+options:
+- id: a
+  text: Einführungsverantwortung und Überwachung der Baselineumsetzung.
+- id: b
+  text: Neues Serverinventarformat.
+- id: c
+  text: Erneute Sicherheitsprüfung.
+- id: d
+  text: Längeres Baseline-Dokument.
+explanation:
+  correct: Baseline braucht verantwortete Einführung und Ausnahmeprozess, damit Einstellungen umgesetzt
+    werden.
+  wrong:
+    d: Dokumentlänge setzt Einstellungen nicht um.
+    b: Inventarformat behebt keine Remediation.
+    c: Prüfung kann gültig sein; Nachverfolgung fehlt.

@@ -1,0 +1,22 @@
+id: cism-q-0036
+exam: cism
+lang: fr
+scenario: Un fournisseur ajoute un sous-traitant à une fonction d’assistance IA. L’évaluation initiale ne couvrait que le
+  fournisseur principal et omettait la conservation des invites.
+question: Que doit faire le propriétaire du service?
+options:
+- id: a
+  text: Garder la note existante puisque le fournisseur contractuel n’a pas changé
+- id: b
+  text: Revoir les flux de données, les accès, la conservation et les hypothèses fournisseur
+- id: c
+  text: Désactiver immédiatement tous les services fournisseur de l’entreprise
+- id: d
+  text: Attendre l’évaluation annuelle avant de se renseigner sur le nouveau sous-traitant
+explanation:
+  correct: La chaîne fournisseur et les hypothèses de conservation ont changé. Le propriétaire doit réévaluer l’exposition
+    du service concerné.
+  wrong:
+    a: L’entité contractuelle peut rester identique alors que le traitement des données et les dépendances changent.
+    c: Un arrêt général n’est pas proportionné sans évaluer les services concernés et les preuves.
+    d: Un changement important peut nécessiter une revue avant le cycle annuel habituel.

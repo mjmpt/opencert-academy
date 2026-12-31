@@ -1,0 +1,20 @@
+id: pspo-q-0057
+exam: pspo-i
+lang: zh-hans
+scenario: 产品仪表盘报告「活跃用户」，但定义上个月改过。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 比较趋势前先澄清定义。
+- id: b
+  text: 不做调整，直接比较数字。
+- id: c
+  text: 根据最新数值设定目标。
+- id: d
+  text: 从所有产品判断中删除该测量。
+explanation:
+  correct: 指标定义改变后无法直接比较。团队应先明确测量方式再得出结论。
+  wrong:
+    b: 这些数字可能代表不同的人群或行为。
+    c: 基于不稳定测量设定目标会奖励错误行为。
+    d: 明确定义后，该测量仍可能有用。

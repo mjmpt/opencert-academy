@@ -1,0 +1,20 @@
+id: cisa-q-0049
+exam: cisa
+lang: fr
+scenario: Un système proposé duplique une capacité utilisée dans une autre division. L’équipe dit ses besoins uniques sans comparer les interfaces ni les données.
+question: Quelle revue est la plus utile ?
+options:
+  - id: a
+    text: Comparer uniquement le prix d’achat
+  - id: b
+    text: Examiner l’architecture d’entreprise et les possibilités de réutilisation
+  - id: c
+    text: Demander au fournisseur si la duplication est nécessaire
+  - id: d
+    text: Approuver l’achat pour éviter de retarder l’équipe
+explanation:
+  correct: La revue d’architecture doit tester la réutilisation, l’intégration, les données et les besoins dans toute l’entreprise.
+  wrong:
+    a: Le prix seul ignore le cycle de vie, le support et l’intégration.
+    c: Le fournisseur ne peut décider seul du besoin de l’entreprise.
+    d: L’urgence ne démontre pas que la duplication est adaptée.

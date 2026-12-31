@@ -1,0 +1,23 @@
+id: cism-q-0146
+exam: cism
+lang: es
+scenario: Dos equipos clasifican el mismo inicio de sesión sospechoso como actividad menor y como incidente
+  mayor. Usan definiciones distintas.
+question: ¿Qué debe establecer gobierno de incidentes?
+options:
+- id: a
+  text: Clasificar según el impacto, el alcance y la urgencia
+- id: b
+  text: Declarar incidente mayor cada alerta
+- id: c
+  text: Usar etiquetas locales separadas sin correspondencia empresarial
+- id: d
+  text: Determinar la gravedad solo con la puntuación del proveedor de alertas
+explanation:
+  correct: Los criterios comunes permiten encaminar y escalar de forma coherente, teniendo en cuenta el
+    contexto del servicio.
+  wrong:
+    b: Tratar toda alerta como grave puede saturar la respuesta y ocultar prioridades.
+    c: Las etiquetas locales sin correspondencia impiden informar de forma coherente en toda la empresa.
+    d: La puntuación del proveedor por sí sola no incluye el impacto, el alcance ni la confianza en la
+      evidencia.

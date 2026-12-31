@@ -1,0 +1,21 @@
+id: cism-q-0078
+exam: cism
+lang: de
+scenario: Kontrollrahmen wurde aktualisiert, Unternehmensabgleich verweist weiter auf alte Ausgabe. Teams sind uneinig, ob
+  Kontrollen neues Ergebnis erfüllen.
+question: Was ist beste Governance-Reaktion?
+options:
+- id: a
+  text: Änderungen bewerten und betroffene Kontrollen validieren
+- id: b
+  text: Bis zur nächsten externen Prüfung volle Abdeckung melden
+- id: c
+  text: Jedes Team eigene Auslegung ohne Dokumentation wählen lassen
+- id: d
+  text: Abgleich entfernen, um Streit zu vermeiden
+explanation:
+  correct: Gepflegte Zuordnung braucht Eigentümer, der Änderungen auslegt und aktuelle Kontrollen validiert.
+  wrong:
+    b: Auf Prüfung zu warten lässt aktuelle Grundlage für Abdeckungsangabe fehlen.
+    c: Nicht dokumentierte lokale Auslegung schwächt einheitliche Governance.
+    d: Entfernen löst Pflichten oder Kontrollbedarf nicht.

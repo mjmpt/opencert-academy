@@ -1,0 +1,20 @@
+id: cisa-q-0165
+exam: cisa
+lang: es
+scenario: Una carga de trabajo de desarrollo puede asumir un rol que permite acceder a datos de clientes en producción.
+question: ¿Qué preocupación de control es más directa?
+options:
+  - id: a
+    text: El servicio de desarrollo tiene muy pocos usuarios.
+  - id: b
+    text: La cuenta de nube se factura cada mes.
+  - id: c
+    text: El rol tiene un nombre descriptivo.
+  - id: d
+    text: Las identidades de desarrollo pueden acceder a datos de producción.
+explanation:
+  correct: Los permisos efectivos del rol deben impedir acceso innecesario de desarrollo a datos de producción.
+  wrong:
+    c: El nombre no limita los permisos.
+    a: La cantidad de usuarios no establece si los privilegios son adecuados.
+    b: El ciclo de facturación no es un control de acceso.

@@ -1,0 +1,21 @@
+id: cisa-q-0071
+exam: cisa
+lang: de
+scenario: Wichtige Anforderung änderte sich nach Testfreigabe, Rückverfolgbarkeit und Abnahmekriterien
+  wurden nicht aktualisiert.
+question: Was ist die zentrale Qualitätssorge?
+options:
+- id: a
+  text: Abnahmekriterien aus Beschwerden ableiten.
+- id: b
+  text: Tests bilden möglicherweise alte Anforderung ab.
+- id: c
+  text: Zahl sachfremder Tests erhöhen.
+- id: d
+  text: Änderung sei gültig, da genehmigt.
+explanation:
+  correct: Anforderungsänderung muss in Entwurf, Rückverfolgung, Test und Freigabe eingehen.
+  wrong:
+    d: Genehmigung beweist keine Validierung.
+    a: Beschwerden können helfen, ersetzen aber keine definierten Kriterien.
+    c: Unverwandte Testmenge löst Änderung nicht.

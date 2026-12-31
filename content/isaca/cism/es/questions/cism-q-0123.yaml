@@ -1,0 +1,21 @@
+id: cism-q-0123
+exam: cism
+lang: es
+scenario: El proveedor cumple tiempo de respuesta, pero escalaciones del cliente siguen abiertas porque
+  no hay dueño interno disponible fuera de horario.
+question: ¿Cómo informar el servicio?
+options:
+- id: a
+  text: Informar la métrica del proveedor junto con el impacto del traspaso al cliente
+- id: b
+  text: Informar solo que el proveedor cumplió su meta
+- id: c
+  text: Excluir sin explicación los eventos fuera del horario laboral de la población
+- id: d
+  text: Contar todas las escaladas como resueltas cuando el proveedor las acusa recibo
+explanation:
+  correct: El informe debe cubrir el resultado integral y revelar dónde falla el proceso propio del cliente.
+  wrong:
+    b: El rendimiento del proveedor por sí solo omite el traspaso del cliente que sigue sin resolverse.
+    c: Una exclusión sin explicación oculta una condición importante del servicio.
+    d: El acuse de recibo no significa que se resolviera el problema empresarial.

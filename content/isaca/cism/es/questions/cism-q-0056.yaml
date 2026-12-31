@@ -1,0 +1,21 @@
+id: cism-q-0056
+exam: cism
+lang: es
+scenario: Un equipo de producto opera controles de acceso a una base de clientes. Seguridad asesora, pero nadie tiene asignada
+  la aceptación del riesgo residual.
+question: ¿Qué debe asignar gobierno?
+options:
+- id: a
+  text: Dueño empresarial autorizado del riesgo
+- id: b
+  text: Buzón de políticas de seguridad como dueño permanente
+- id: c
+  text: Auditor externo que probó la base
+- id: d
+  text: Proveedor de base de datos sin importar el contrato
+explanation:
+  correct: La aceptación necesita un rol empresarial con autoridad sobre el servicio.
+  wrong:
+    b: Un buzón no es un responsable con autoridad delegada.
+    c: Auditoría evalúa evidencia, no acepta riesgo operativo.
+    d: El proveedor no necesariamente es dueño del servicio del cliente.

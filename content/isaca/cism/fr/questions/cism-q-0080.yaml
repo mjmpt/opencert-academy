@@ -1,0 +1,22 @@
+id: cism-q-0080
+exam: cism
+lang: fr
+scenario: Une correspondance de référentiel indique qu’un contrôle est mis en œuvre, mais son responsable ne peut fournir
+  de test récent ni nommer la personne qui revoit les exceptions.
+question: Quel est le statut le plus exact?
+options:
+- id: a
+  text: Mis en œuvre et efficace car la correspondance existe
+- id: b
+  text: Consigner les lacunes de preuve opérationnelle et de responsabilité
+- id: c
+  text: Non conforme dans toute l’entreprise sans autre évaluation
+- id: d
+  text: Non applicable car le responsable n’a conservé aucun test
+explanation:
+  correct: La correspondance existe, mais l’absence de test et de responsable des exceptions crée une lacune opérationnelle
+    et de preuve.
+  wrong:
+    a: Une correspondance ne démontre pas à elle seule le fonctionnement ou l’efficacité actuels.
+    c: Les preuves disponibles concernent ce contrôle et ne prouvent pas un échec dans toute l’entreprise.
+    d: Une preuve manquante ne rend pas automatiquement le contrôle non applicable.

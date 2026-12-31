@@ -1,0 +1,137 @@
+[
+  [
+    "Préserver les preuves de paie",
+    "Un responsable demande de supprimer une exception d’approbation relevée lors d’un audit de la paie. Préservez les preuves et déterminez ce que l’audit doit établir.",
+    [
+      [
+        "cisa-q-0001",
+        "Préservation des preuves",
+        "Supprimer l’exception puisqu’aucune perte n’a eu lieu",
+        "Préserver les preuves et terminer l’évaluation",
+        "Remplacer le critère par l’explication du responsable",
+        "Vérifiez si la situation est étayée avant d’en juger l’effet.",
+        "L’auditeur doit préserver les preuves pertinentes, les évaluer selon les critères applicables et éviter les conclusions sans fondement."
+      ]
+    ]
+  ],
+  [
+    "Traiter le rôle antérieur de l’auditrice",
+    "L’auditrice affectée a conçu le processus d’accès. Protégez l’examen contre le risque d’autoévaluation avant le début des tests.",
+    [
+      [
+        "cisa-q-0002",
+        "Conception antérieure du processus",
+        "Poursuivre sans le déclarer",
+        "Déclarer le rôle antérieur et organiser un examen indépendant",
+        "Laisser le propriétaire du processus approuver la conclusion",
+        "Traitez le risque d’autoévaluation avant le travail sur le terrain.",
+        "La déclaration et une mesure de protection appropriée préservent l’objectivité lorsque l’auditrice a conçu le processus auparavant."
+      ]
+    ]
+  ],
+  [
+    "Restreindre l’accès aux dossiers de paie",
+    "Un collègue extérieur à la mission demande des données personnelles de paie. Choisissez une décision de traitement appropriée.",
+    [
+      [
+        "cisa-q-0003",
+        "Accès aux données de paie",
+        "Partager tout le fichier en interne",
+        "Refuser et utiliser les voies autorisées",
+        "Publier un lien temporaire",
+        "Limitez l’accès aux personnes autorisées pour la mission.",
+        "Les informations confidentielles ne doivent pas être communiquées à des personnes non autorisées, même à un autre employé."
+      ]
+    ]
+  ],
+  [
+    "Évaluer un constat contesté",
+    "Le propriétaire du processus fournit un historique de flux après avoir contesté un constat. Examinez les preuves supplémentaires et décidez si la conclusion doit changer.",
+    [
+      [
+        "cisa-q-0004",
+        "Nouvelles preuves de la direction",
+        "Les ignorer parce qu’elles sont tardives",
+        "Les évaluer et documenter leur effet",
+        "Retirer le constat parce que la direction le conteste",
+        "Évaluez les preuves plutôt que le désaccord lui-même.",
+        "Les nouvelles preuves pertinentes doivent être évaluées. L’auditeur peut réviser sa conclusion lorsque les preuves le justifient."
+      ],
+      [
+        "cisa-q-0006",
+        "Fait important dans un rapport",
+        "L’omettre pour protéger le dirigeant",
+        "Communiquer le fait étayé aux parties appropriées",
+        "Diffuser largement les preuves brutes",
+        "Préservez la confidentialité tout en signalant les faits importants.",
+        "Un auditeur ne doit pas retenir des faits importants susceptibles de fausser les résultats communiqués."
+      ]
+    ]
+  ],
+  [
+    "Obtenir un appui technique qualifié",
+    "Une revue porte sur une logique de base de données inconnue et sur le résultat technique d’un spécialiste. Déterminez comment le responsable doit utiliser son travail.",
+    [
+      [
+        "cisa-q-0005",
+        "Appui d’un spécialiste",
+        "Accepter l’assurance du propriétaire",
+        "Faire appel à un spécialiste qualifié pour le test technique",
+        "Déduire le comportement d’une capture d’écran",
+        "Adaptez la tâche aux compétences nécessaires.",
+        "Le travail spécialisé doit être réalisé avec les compétences requises et évalué par rapport à la question d’audit."
+      ],
+      [
+        "cisa-q-0009",
+        "Constat du spécialiste",
+        "Copier le texte sans l’évaluer",
+        "Demander en quoi les preuves concernent l’objectif de contrôle",
+        "Supposer un impact métier sans analyse",
+        "Reliez les preuves techniques à l’objectif d’audit.",
+        "Le responsable doit comprendre et évaluer le travail du spécialiste avant de l’utiliser dans une conclusion."
+      ]
+    ]
+  ],
+  [
+    "Protéger les dossiers d’audit et les critères",
+    "L’équipe découvre une procédure obsolète et se voit proposer un lecteur partagé largement accessible. Choisissez des mesures adaptées aux critères et aux dossiers de travail.",
+    [
+      [
+        "cisa-q-0007",
+        "Cadeau pendant les travaux",
+        "L’accepter si c’est habituel",
+        "Le refuser et déclarer l’offre",
+        "Le garder si le jugement semble intact",
+        "Traitez ouvertement le conflit et son apparence.",
+        "Un avantage personnel peut menacer l’objectivité ou donner l’apparence d’un parti pris."
+      ],
+      [
+        "cisa-q-0008",
+        "Procédure applicable",
+        "Utiliser le critère du programme sans vérification",
+        "Vérifier le critère en vigueur pendant la période auditée",
+        "Omettre le test",
+        "Vérifiez quelle exigence régissait la période.",
+        "La conclusion doit s’appuyer sur les critères applicables au processus et à la période examinés."
+      ],
+      [
+        "cisa-q-0010",
+        "Référentiel des dossiers de travail",
+        "Utiliser le lecteur partagé jusqu’à la clôture",
+        "Utiliser un référentiel approuvé à accès restreint",
+        "Placer les preuves dans un courriel",
+        "Protégez les dossiers pendant toute la mission.",
+        "Les dossiers de travail peuvent contenir des informations confidentielles et doivent être accessibles uniquement aux utilisateurs autorisés."
+      ],
+      [
+        "cisa-q-0011",
+        "Accès aux preuves",
+        "Laisser le propriétaire du processus gérer l’accès",
+        "Limiter l’accès au personnel d’audit autorisé",
+        "Retirer l’accès seulement après l’audit",
+        "Évitez aussi l’accès étendu pendant les travaux.",
+        "L’accès doit être restreint pendant la mission, et pas seulement après sa clôture."
+      ]
+    ]
+  ]
+]

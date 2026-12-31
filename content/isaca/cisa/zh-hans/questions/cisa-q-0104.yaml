@@ -1,0 +1,20 @@
+id: cisa-q-0104
+exam: cisa
+lang: zh-hans
+scenario: 计划报告在上游数据加载完成前运行，用户因此收到不完整结果。
+question: 应审查哪项控制？
+options:
+  - id: a
+    text: 从计划中删除数据加载作业。
+  - id: b
+    text: 确认上游完成后再进行下游处理。
+  - id: c
+    text: 修改报告标题。
+  - id: d
+    text: 提高报告生成频率。
+explanation:
+  correct: 调度应强制执行依赖关系，并在使用数据前核实上游处理已完成。
+  wrong:
+    c: 修改标题不会改变顺序。
+    a: 上游加载可能是必要步骤，应受控安排。
+    d: 更频繁运行可能重复产生不完整结果。

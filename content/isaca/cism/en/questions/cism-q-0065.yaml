@@ -1,0 +1,48 @@
+id: cism-q-0065
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A risk dashboard shows 100 percent control coverage, but its source inventory excludes a recently acquired service.
+question: What should the reporting owner do before presenting the result?
+options:
+- id: a
+  text: Reconcile coverage to inventory and disclose gaps
+- id: b
+  text: Retain the figure because the dashboard calculation is unchanged
+- id: c
+  text: Add the acquired service as covered without checking its controls
+- id: d
+  text: Replace the coverage metric with the number of dashboard views
+answer:
+- a
+explanation:
+  correct: Coverage depends on an accurate population. The report should be reconciled to current services and disclose unresolved
+    gaps.
+  wrong:
+    b: An unchanged calculation can still be wrong when the underlying inventory is incomplete.
+    c: Adding a service to the denominator or coverage claim without testing its controls is unsupported.
+    d: Dashboard views do not measure control coverage.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk monitoring and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

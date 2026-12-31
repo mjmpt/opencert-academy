@@ -1,0 +1,20 @@
+id: cisa-q-0126
+exam: cisa
+lang: zh-hans
+scenario: 服务负责人接受了一项目标，但只有客户团队在规定时间内提供访问权限时才能达成。
+question: 协议应明确什么？
+options:
+  - id: a
+    text: 供应商对所有依赖关系负责。
+  - id: b
+    text: 定义依赖责任人和服务指标。
+  - id: c
+    text: 无需记录就排除延误。
+  - id: d
+    text: 只规定供应商费用。
+explanation:
+  correct: 明确目标、责任和依赖关系，才能公平评估绩效。
+  wrong:
+    c: 排除条件应事先定义并透明说明。
+    d: 费用不代表运营职责。
+    a: 供应商无法控制客户的所有依赖条件。

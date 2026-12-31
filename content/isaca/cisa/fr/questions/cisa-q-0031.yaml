@@ -1,0 +1,20 @@
+id: cisa-q-0031
+exam: cisa
+lang: fr
+scenario: Un tableau indique que 98 % des demandes d’accès respectent le délai cible, mais exclut celles qui attendent une approbation.
+question: Que doit conclure l’auditeur sur la mesure ?
+options:
+  - id: a
+    text: Elle omet une partie du processus et peut fausser le résultat.
+  - id: b
+    text: Les délais d’approbation ne sont pas pertinents.
+  - id: c
+    text: Le tableau est fiable s’il est généré automatiquement.
+  - id: d
+    text: Le service est efficace puisque le taux atteint 98 %.
+explanation:
+  correct: Une mesure excluant l’attente d’approbation peut ne pas représenter le processus complet ni le résultat utilisateur.
+  wrong:
+    b: Le délai d’approbation peut faire partie du processus de bout en bout.
+    c: L’automatisation ne prouve pas l’exhaustivité ni l’exactitude.
+    d: Un taux élevé n’a pas de sens sans connaître sa définition.

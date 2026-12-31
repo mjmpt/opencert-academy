@@ -1,0 +1,48 @@
+id: cisa-q-0113
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: Usage triples during a seasonal period. The service owner has no forecast, threshold, or approved response plan.
+question: What is the key availability risk?
+options:
+- id: a
+  text: The service will automatically scale in every environment
+- id: b
+  text: Seasonality is irrelevant because averages are stable
+- id: c
+  text: The owner should wait for an outage before planning
+- id: d
+  text: Demand could exceed capacity before teams can respond
+answer:
+- d
+explanation:
+  correct: Capacity planning should consider peaks and define monitoring and response before demand exceeds resources.
+  wrong:
+    a: Scaling depends on design and configuration, not assumption.
+    b: Averages may conceal peak demand.
+    c: Waiting for failure creates avoidable service risk.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Systems Availability and Capacity Management
+  - Evaluate the organization's ability to continue business operations
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

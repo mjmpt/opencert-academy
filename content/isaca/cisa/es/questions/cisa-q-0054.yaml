@@ -1,0 +1,20 @@
+id: cisa-q-0054
+exam: cisa
+lang: es
+scenario: Un equipo de analítica quiere combinar conversaciones de soporte con datos de ubicación para predecir la pérdida de clientes. El aviso de privacidad describe cada fuente por separado.
+question: ¿Qué debe abordar la gobernanza de privacidad?
+options:
+  - id: a
+    text: Solo si los archivos de origen están cifrados.
+  - id: b
+    text: Si el modelo predictivo tiene un panel práctico.
+  - id: c
+    text: Evaluar el propósito, la transparencia, la minimización y la retención.
+  - id: d
+    text: Si el proveedor tiene una política de privacidad.
+explanation:
+  correct: Combinar conjuntos de datos puede generar nuevos efectos de privacidad que requieren gobernanza para todo el propósito y ciclo de vida.
+  wrong:
+    d: La política del proveedor no demuestra que el uso de la organización sea adecuado.
+    a: El cifrado es una salvaguarda, no una evaluación integral de privacidad.
+    b: La facilidad de uso de la interfaz no aborda los efectos de privacidad.

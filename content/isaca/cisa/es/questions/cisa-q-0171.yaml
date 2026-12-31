@@ -1,0 +1,20 @@
+id: cisa-q-0171
+exam: cisa
+lang: es
+scenario: Un ejercicio de phishing muestra más clics después de una reorganización importante, pero nadie verifica si contribuyeron los cambios de funciones o mensajes poco claros.
+question: ¿Qué debe hacer el programa?
+options:
+  - id: a
+    text: Usar ejercicios para mejorar la orientación y los procesos de trabajo.
+  - id: b
+    text: Dejar de medir los reportes.
+  - id: c
+    text: Publicar una lista de empleados que hicieron clic.
+  - id: d
+    text: Concluir que los empleados son descuidados.
+explanation:
+  correct: Los resultados del ejercicio deben interpretarse en contexto y usarse para mejorar, con salvaguardas de privacidad adecuadas.
+  wrong:
+    b: La conducta de reporte sigue siendo evidencia pertinente.
+    c: Avergonzar públicamente no es una respuesta de aprendizaje adecuada.
+    d: Hacer clic no demuestra descuido.

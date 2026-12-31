@@ -1,0 +1,21 @@
+id: cism-q-0133
+exam: cism
+lang: de
+scenario: Gesundheitsanbieter setzt Wiederherstellungsziel fürs Patientenportal. Identitätsprüfung liegt bei anderem Anbieter,
+  der Analyse nicht enthält.
+question: Was sollte Prozesseigentümer tun?
+options:
+- id: a
+  text: Identitätsabhängigkeit mit beiden Serviceeigentümern abbilden
+- id: b
+  text: Ziel behalten, da Portal redundant gehostet ist
+- id: c
+  text: Identitätsprüfung aus Serviceumfang entfernen
+- id: d
+  text: Portal-Anbieter Risiko annehmen lassen
+explanation:
+  correct: Wiederherstellungsziel hängt von Serviceabhängigkeiten ab; Identitätsanbieter gehört in Auswirkungs- und Machbarkeitsanalyse.
+  wrong:
+    b: Portalredundanz stellt vollständigen Service ohne Identität nicht wieder her.
+    c: Nötige Geschäftsleistung auszuschließen unterschätzt Anforderungen.
+    d: Anbieter nimmt Organisationsgeschäftsrisiko nicht automatisch an.

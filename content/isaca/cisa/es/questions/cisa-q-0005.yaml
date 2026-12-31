@@ -1,0 +1,20 @@
+id: cisa-q-0005
+exam: cisa
+lang: es
+scenario: Se pide a un auditor que evalúe lógica personalizada de una base de datos, pero no tiene las habilidades para validar el código.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Detener toda la auditoría sin hablar del alcance ni del apoyo necesario.
+  - id: b
+    text: Aceptar la garantía del propietario del código de que la lógica es correcta.
+  - id: c
+    text: Llegar a una conclusión a partir de una captura de pantalla de la configuración.
+  - id: d
+    text: Obtener apoyo técnico calificado para la cuestión de auditoría.
+explanation:
+  correct: Los profesionales deben realizar solo el trabajo que pueden completar razonablemente con la competencia necesaria. El apoyo calificado puede cubrir una parte especializada del encargo.
+  wrong:
+    c: Una captura de pantalla quizá no demuestre cómo se comporta la lógica.
+    a: La falta de una habilidad debe tratarse mediante decisiones sobre alcance y recursos, no con una interrupción sin explicación.
+    b: La declaración del propietario del código no es una validación independiente.

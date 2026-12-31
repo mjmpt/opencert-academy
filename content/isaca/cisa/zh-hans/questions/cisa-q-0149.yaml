@@ -1,0 +1,20 @@
+id: cisa-q-0149
+exam: cisa
+lang: zh-hans
+scenario: 温度警报通过了测试，但通知在夜间发到无人查看的邮箱。
+question: 主要的控制缺口是什么？
+options:
+  - id: a
+    text: 警报消息采用标准格式。
+  - id: b
+    text: 传感器不够醒目。
+  - id: c
+    text: 没有人测试员工收到警报后的响应。
+  - id: d
+    text: 服务器机房有门禁读卡器。
+explanation:
+  correct: 检测机制需要明确责任接收人和能够触发行动的升级方式。
+  wrong:
+    b: 传感器是否可见不是响应问题。
+    a: 标准格式不能证明有人接收并处理。
+    d: 门禁控制不能处理温度响应。

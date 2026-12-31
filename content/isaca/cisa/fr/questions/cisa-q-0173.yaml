@@ -1,0 +1,20 @@
+id: cisa-q-0173
+exam: cisa
+lang: fr
+scenario: La surveillance cible les logiciels malveillants, mais pas les réinitialisations de mot de passe anormales ni l’activité fournisseur.
+question: Que doit considérer l’évaluation des menaces ?
+options:
+  - id: a
+    text: Seulement les attaques utilisant un fichier malveillant connu
+  - id: b
+    text: La proximité géographique du fournisseur
+  - id: c
+    text: L’abus d’identifiants et les voies d’attaque par fournisseurs de confiance
+  - id: d
+    text: La modification annuelle des mots de passe
+explanation:
+  correct: Les attaques abusent aussi des identités et fournisseurs, pas seulement des logiciels malveillants.
+  wrong:
+    b: La localisation seule ne détermine pas la pertinence d’une menace.
+    d: Un changement annuel ne couvre pas les voies de compromission.
+    a: Beaucoup d’attaques utilisent des interfaces ou identifiants légitimes.

@@ -1,0 +1,21 @@
+id: cism-q-0156
+exam: cism
+lang: es
+scenario: Los analistas registran el aislamiento de un endpoint en una consola y la aprobación empresarial en un ticket. En
+  una revisión nadie puede vincular el comando con la aprobación.
+question: ¿Qué requisito de integración de herramientas atiende la brecha?
+options:
+- id: a
+  text: Vincular caso, aprobación, evidencia, hora y acción entre herramientas
+- id: b
+  text: Enviar todas las alertas al mismo chat
+- id: c
+  text: Permitir editar el ticket después de la contención
+- id: d
+  text: Reemplazar tickets con un panel de endpoint
+explanation:
+  correct: Un registro vinculado y con horas sincronizadas relaciona autorización y acción.
+  wrong:
+    b: Un chat compartido no relaciona el comando con el registro de autorización.
+    c: Editar el ticket después puede debilitar la integridad del rastro de decisión.
+    d: El panel técnico no sustituye la aprobación empresarial ni la evidencia del caso.

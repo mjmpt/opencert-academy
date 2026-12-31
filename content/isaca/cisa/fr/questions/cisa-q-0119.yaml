@@ -1,0 +1,20 @@
+id: cisa-q-0119
+exam: cisa
+lang: fr
+scenario: Le déploiement de correctifs réussit sur tous les hôtes, mais certains serveurs étaient hors ligne pendant la fenêtre.
+question: Que doit vérifier l’auditeur ?
+options:
+  - id: a
+    text: Vérifier l’installation et suivre les systèmes hors ligne
+  - id: b
+    text: Si le courriel de déploiement a été envoyé
+  - id: c
+    text: Si les serveurs sont dans la même pièce
+  - id: d
+    text: Si les achats ont approuvé le correctif
+explanation:
+  correct: Le statut doit être rapproché de l’état réel des hôtes et suivi pour les systèmes injoignables.
+  wrong:
+    d: L’approbation des achats ne vérifie pas le déploiement.
+    b: L’envoi du courriel ne prouve pas l’installation.
+    c: L’emplacement physique ne prouve pas l’état du correctif.

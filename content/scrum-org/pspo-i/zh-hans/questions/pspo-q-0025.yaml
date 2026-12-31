@@ -1,0 +1,20 @@
+id: pspo-q-0025
+exam: pspo-i
+lang: zh-hans
+scenario: Product Owner收到支付失败的报告，但不知道影响了哪些客户群。
+question: 经验主义的下一步是什么？
+options:
+- id: a
+  text: 公开问题、检查案例，再作适应。
+- id: b
+  text: 原因确认之前隐藏报告。
+- id: c
+  text: 立即回滚所有支付变更。
+- id: d
+  text: 让销售决定缺陷是否严重。
+explanation:
+  correct: 透明和检查有助于Scrum Team了解现状。响应应符合证据和风险，而不是掩盖问题或无依据地采取广泛行动。
+  wrong:
+    b: 隐藏证据会阻碍检查并延迟学习。
+    c: 严重情况下回滚可能合适，但范围应由证据和风险决定。
+    d: 销售可以提供客户背景，但不是唯一的产品证据来源。

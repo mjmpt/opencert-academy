@@ -1,0 +1,137 @@
+[
+  [
+    "Revue d’une exception de gouvernance",
+    "Une fusion de cliniques introduit une exception d’accès d’urgence. Confirmez l’objectif de service, l’autorité de décision, la condition d’expiration et les preuves de revue nécessaires.",
+    [
+      [
+        "cism-q-0001",
+        "Objectif métier",
+        "Une règle d’accès centrale",
+        "Continuité des soins avec accès d’urgence approuvé",
+        "Autoriser tous les appareils sans journalisation",
+        "Demandez au responsable clinique de définir le résultat de soins et le flux d’urgence autorisé.",
+        "La gouvernance équilibre l’objectif du service, un responsable de risque désigné, des protections et un déclencheur de revue."
+      ]
+    ]
+  ],
+  [
+    "Décision de traitement du risque",
+    "Un constat fournisseur touche un service de paiement. Distinguez la décision du propriétaire du risque du conseil de la sécurité, puis consignez le traitement et les preuves de suivi.",
+    [
+      [
+        "cism-q-0012",
+        "Autorité de traitement",
+        "La sécurité accepte le risque pour l’entreprise",
+        "Le responsable métier désigné choisit le traitement dans sa délégation",
+        "Le fournisseur décide si le client accepte le risque",
+        "Confirmez le propriétaire du service concerné et sa délégation avant d’enregistrer le traitement.",
+        "La sécurité conseille le traitement, mais le responsable métier comptable accepte le risque résiduel."
+      ]
+    ]
+  ],
+  [
+    "Revue des dépendances d’architecture",
+    "Un environnement de reprise dépend du même service d’identité que celui qui a échoué en production. Tracez les dépendances et définissez une reprise conforme à l’objectif de service approuvé.",
+    [
+      [
+        "cism-q-0025",
+        "Dépendance de reprise",
+        "Réutiliser le service d’identité de production sans solution de secours",
+        "Documenter la dépendance et tester un parcours de reprise indépendant",
+        "Désactiver les contrôles d’identité à chaque reprise",
+        "Identifiez la dépendance partagée, puis validez un parcours alternatif selon les exigences de reprise.",
+        "L’architecture doit révéler les domaines de défaillance communs et démontrer la faisabilité des objectifs de reprise."
+      ]
+    ]
+  ],
+  [
+    "Assurance des contrôles",
+    "Le responsable d’un contrôle affirme qu’une mesure fonctionne, mais les preuves sont incomplètes et la population testée n’est pas claire. Définissez une vérification fiable.",
+    [
+      [
+        "cism-q-0051",
+        "Population testée",
+        "Uniquement le serveur récemment modifié",
+        "Population de service représentative et preuves reproductibles",
+        "Échantillon choisi par le seul responsable du contrôle",
+        "Incluez des systèmes choisis selon le profil de risque du service et conservez le fondement de sélection.",
+        "Un échantillon représentatif rend la conclusion pertinente pour le périmètre annoncé."
+      ],
+      [
+        "cism-q-0062",
+        "Résultat du nouveau test",
+        "Constat clos à l’approbation du ticket de changement",
+        "Constat clos après preuve opérationnelle de correction",
+        "Constat clos à la publication d’une nouvelle règle",
+        "Testez à nouveau le contrôle en fonctionnement et consignez la preuve avant de clore le constat.",
+        "Un changement documenté ne prouve pas que le contrôle fonctionne comme prévu."
+      ]
+    ]
+  ],
+  [
+    "Rapports du programme",
+    "Un tableau de bord montre une hausse des exceptions en retard, sans responsable, effet métier ni décision demandée. Améliorez le rapport pour permettre aux dirigeants d’agir.",
+    [
+      [
+        "cism-q-0076",
+        "Définition de l’indicateur",
+        "Compter uniquement le personnel à temps plein",
+        "Publier la population, la période, le responsable et le seuil avec le résultat",
+        "Changer le dénominateur sans explication",
+        "Une définition stable permet de distinguer l’évolution de performance d’un changement de périmètre.",
+        "Une mesure exige une population et une période claires pour permettre une comparaison fiable."
+      ],
+      [
+        "cism-q-0083",
+        "Seuil d’escalade",
+        "Ne signaler qu’après la fin du trimestre",
+        "Transmettre les dépassements au responsable dans le délai défini",
+        "Envoyer le même graphique brut à chaque destinataire",
+        "Une escalade rapide permet aux responsables d’agir tant que l’exposition existe.",
+        "Un seuil sans parcours de réponse n’aide pas les décisions sur le risque."
+      ]
+    ]
+  ],
+  [
+    "Préparation et revue des incidents",
+    "Un événement de données peut imposer des notifications pendant l’enquête et la reprise. Préservez l’autorité de décision, validez la reprise et suivez les améliorations issues de l’exercice.",
+    [
+      [
+        "cism-q-0111",
+        "Décision de gravité",
+        "Attendre le conseil juridique avant de classer l’incident en interne",
+        "Appliquer les critères internes approuvés et escalader l’analyse de notification juridique",
+        "Classer l’événement comme faible jusqu’à confirmation du préjudice",
+        "Appliquez rapidement les critères internes et demandez à la fonction juridique autorisée d’évaluer les obligations externes.",
+        "Le classement interne et l’analyse des notifications juridiques sont liés, mais distincts."
+      ],
+      [
+        "cism-q-0174",
+        "Acceptation de la reprise",
+        "Le commandant d’incident approuve seul chaque service métier",
+        "Le responsable de service accepte la restauration validée selon les critères convenus",
+        "Le fournisseur confirme la reprise sans preuve du client",
+        "Définissez qui accepte la restauration et quelles preuves montrent l’intégrité et l’état de préparation.",
+        "L’acceptation revient au responsable de service et suit des critères de validation convenus."
+      ],
+      [
+        "cism-q-0177",
+        "Périmètre de revue",
+        "Mesurer uniquement la disponibilité",
+        "Examiner les décisions, l’impact, les dépendances et les contrôles",
+        "Omettre les actions du fournisseur de la chronologie",
+        "Comparez le plan aux événements observés et incluez les dépendances qui ont influé sur la réponse ou la reprise.",
+        "La revue après incident doit révéler les causes systémiques et les possibilités d’amélioration."
+      ],
+      [
+        "cism-q-0178",
+        "Suivi des actions",
+        "Consigner les recommandations sans responsable ni date",
+        "Attribuer à chaque action un responsable, une échéance et une preuve d’achèvement",
+        "Clore les actions à la publication du compte rendu",
+        "Suivez les actions correctives jusqu’à leur achèvement vérifié afin que les constats améliorent les contrôles.",
+        "Un responsable et une preuve rendent les engagements d’amélioration mesurables."
+      ]
+    ]
+  ]
+]

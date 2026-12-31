@@ -1,0 +1,22 @@
+id: cism-q-0078
+exam: cism
+lang: es
+scenario: Se actualiza un marco de control, pero el cruce de la organización aún apunta a una edición
+  anterior. Los equipos discrepan sobre controles actuales.
+question: ¿Cuál es la respuesta de gobierno?
+options:
+- id: a
+  text: Evaluar los cambios y validar los controles afectados
+- id: b
+  text: Seguir informando cobertura completa hasta la próxima auditoría externa
+- id: c
+  text: Dejar que cada equipo elija su interpretación sin documentarla
+- id: d
+  text: Eliminar la tabla de correspondencias para evitar desacuerdos
+explanation:
+  correct: Una correspondencia mantenida necesita una persona responsable que interprete los cambios y
+    verifique que los controles actuales los aborden.
+  wrong:
+    b: Esperar a una auditoría deja a la organización sin una base actual para afirmar cobertura.
+    c: Las interpretaciones locales no documentadas debilitan una gobernanza coherente.
+    d: Eliminar la correspondencia no resuelve las obligaciones ni las necesidades de control de la organización.

@@ -1,0 +1,20 @@
+id: pspo-q-0009
+exam: pspo-i
+lang: zh-hans
+scenario: 监管报告依赖供应商的测试环境，但环境当前不可用。
+question: Product Owner应该向董事会报告什么？
+options:
+- id: a
+  text: 说明假设、依赖的影响，以及何时重新审视预测。
+- id: b
+  text: 只根据最近一个Sprint完成的事项给出固定日期。
+- id: c
+  text: 要求加班并承诺一个确定日期。
+- id: d
+  text: 等完整报告完成后再提供任何信息。
+explanation:
+  correct: 预测应明确不确定性。环境依赖会影响时间，因此还要说明范围和复查时间。
+  wrong:
+    b: 历史吞吐量不会消除依赖的影响。
+    c: 加班不会降低不确定性，还可能损害质量。
+    d: 可以先分享目前已知的信息。

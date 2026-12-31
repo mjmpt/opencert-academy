@@ -1,0 +1,20 @@
+id: cisa-q-0142
+exam: cisa
+lang: es
+scenario: Un manual de recuperación requiere que la plataforma de identidad normal acceda al entorno de recuperación, pero el escenario supone que esa plataforma no está disponible.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si quienes responden pueden esperar hasta que vuelva la identidad normal.
+  - id: b
+    text: Probar el acceso alternativo de recuperación de forma independiente.
+  - id: c
+    text: Si el servicio principal tiene una copia de respaldo.
+  - id: d
+    text: Si el manual tiene una fecha de revisión reciente.
+explanation:
+  correct: Un procedimiento de recuperación debe abordar las dependencias que fallan en el mismo escenario.
+  wrong:
+    d: Una fecha actual no demuestra que haya una ruta de acceso utilizable.
+    c: Un respaldo no aborda la autenticación para la recuperación.
+    a: Esperar puede exceder las necesidades de recuperación aprobadas.

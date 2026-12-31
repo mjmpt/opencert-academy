@@ -1,0 +1,22 @@
+id: cism-q-0121
+exam: cism
+lang: de
+scenario: Vorstandsbericht zeigt 96 Prozent Kontrollabdeckung, Berechnung lässt übernommene Einheit aus und nennt Population
+  nicht.
+question: Was sollte Berichtseigentümer vor Präsentation tun?
+options:
+- id: a
+  text: Population abgleichen und verbleibende Exposition offenlegen
+- id: b
+  text: Wert behalten, da er letztes Quartal genutzt wurde
+- id: c
+  text: Übernommene Einheit ohne Kontrolltest als abgedeckt ergänzen
+- id: d
+  text: Kennzahl entfernen und Folienzahl melden
+explanation:
+  correct: Managementbericht braucht definierte aktuelle Population. Ausschlüsse bleiben sichtbar, damit Vorstand Abdeckung
+    einordnet.
+  wrong:
+    b: Frühere Rechnung wird irreführend, wenn Unternehmenspopulation wechselt.
+    c: Ungeprüfte Services dürfen nicht als abgedeckt gelten.
+    d: Folienzahl misst kein Programmergebnis und liefert keinen Entscheidungskontext.

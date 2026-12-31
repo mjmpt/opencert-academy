@@ -1,0 +1,49 @@
+id: cism-q-0086
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared analytics drive contains an unowned spreadsheet of customer referrals. The file name suggests a routine
+  report, but it includes health details and no retention information.
+question: What should the organization do first?
+options:
+- id: a
+  text: Identify purpose, owner, content, and lifecycle
+- id: b
+  text: Delete it immediately because it was not in the inventory
+- id: c
+  text: Classify it as public because the file name is generic
+- id: d
+  text: Leave it in place until the next annual inventory review
+answer:
+- a
+explanation:
+  correct: The organization needs to establish the asset’s purpose, owner, sensitivity, and obligations before deciding how
+    to handle it.
+  wrong:
+    b: Deletion may conflict with a business need, legal hold, or retention duty.
+    c: A file name does not determine the sensitivity of its contents.
+    d: An unknown information asset should not remain unowned until a routine review.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information asset identification and classification
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0169
+exam: cisa
+lang: fr
+scenario: Un mobile est déclaré perdu, mais son profil de gestion n’a pas communiqué depuis la semaine précédente.
+question: Quelle capacité de réponse faut-il tester ?
+options:
+  - id: a
+    text: Si l’utilisateur a reçu un nouveau téléphone
+  - id: b
+    text: La disponibilité en ligne de la politique mobile
+  - id: c
+    text: Confiner l’accès et protéger les données d’appareils périmés
+  - id: d
+    text: La date d’achat récente de l’appareil
+explanation:
+  correct: Les procédures de perte doivent tenir compte des retards de gestion et de l’exposition des identifiants.
+  wrong:
+    d: La date d’achat ne réduit pas l’accès.
+    a: Le remplacement ne confine pas l’appareil perdu.
+    b: La disponibilité d’une politique n’exécute pas le confinement.

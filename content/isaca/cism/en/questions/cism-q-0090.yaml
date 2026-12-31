@@ -1,0 +1,47 @@
+id: cism-q-0090
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A legal hold applies to some customer records, while the normal retention schedule says older copies should be deleted.
+question: What should the asset owner do before deleting the copies?
+options:
+- id: a
+  text: Confirm records hold and disposal authority
+- id: b
+  text: Delete all copies because the normal schedule is older
+- id: c
+  text: Keep all information indefinitely without review
+- id: d
+  text: Ask the storage administrator to decide which duty applies
+answer:
+- a
+explanation:
+  correct: The owner should resolve the hold and retention scope with qualified authorities before disposition.
+  wrong:
+    b: A legal hold may override normal disposition for covered records.
+    c: Indefinite retention can create risk and may exceed approved requirements.
+    d: The administrator can locate copies but is not the authority for legal disposition.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information asset identification and classification
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

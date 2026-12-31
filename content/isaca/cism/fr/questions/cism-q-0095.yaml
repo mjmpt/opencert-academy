@@ -1,0 +1,22 @@
+id: cism-q-0095
+exam: cism
+lang: fr
+scenario: Un contrôle de service infonuagique a été choisi pour la conception initiale. Le service traite maintenant une nouvelle
+  catégorie de données clients et ajoute un autre fournisseur d’identité externe.
+question: Que doit faire le propriétaire du contrôle ?
+options:
+- id: a
+  text: Réévaluer les changements touchant les données et les risques d’identité
+- id: b
+  text: Supposer que le choix initial reste efficace parce que le nom du service n’a pas changé
+- id: c
+  text: Retirer le contrôle du dossier d’architecture
+- id: d
+  text: Attendre une défaillance avant de revoir la conception
+explanation:
+  correct: Des changements importants peuvent invalider les hypothèses du contrôle et doivent déclencher une revue de conception
+    et d’efficacité.
+  wrong:
+    b: Un nom de service inchangé ne garantit pas que les hypothèses de données, d’identité ou de risque restent valides.
+    c: Supprimer le dossier masque la nécessité d’évaluer le changement.
+    d: Attendre une défaillance peut permettre une exposition évitable et ne constitue pas un déclencheur de revue adapté.

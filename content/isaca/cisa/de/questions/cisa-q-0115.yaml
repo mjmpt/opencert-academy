@@ -1,0 +1,21 @@
+id: cisa-q-0115
+exam: cisa
+lang: de
+scenario: Kompromittiertes Dienstkonto wird nach wiederholten Warnungen eingedämmt. Akte schließt ohne
+  Ursachenanalyse und Nachverfolgung.
+question: Was soll Vorfallmanagement verbessern?
+options:
+- id: a
+  text: Neustarts verbieten.
+- id: b
+  text: Tickets schneller schließen.
+- id: c
+  text: Größeres Ausfalldashboard.
+- id: d
+  text: Ursachen untersuchen und Korrekturmaßnahmen verfolgen.
+explanation:
+  correct: Wiederholung verlangt Ursachenanalyse und bestätigte Korrektur.
+  wrong:
+    a: Neustart kann Eindämmung oder Wiederherstellung dienen.
+    c: Dashboard beseitigt Ursache nicht.
+    b: Schneller Abschluss verhindert Wiederholung nicht.

@@ -1,0 +1,20 @@
+id: pspo-q-0027
+exam: pspo-i
+lang: ja
+scenario: Sprint中にDeveloper一人が参加できなくなりました。残作業はSprint Goalに貢献します。
+question: 誰が計画を適応しますか。
+options:
+- id: a
+  text: Product Ownerが作業を参加可能なDevelopersに割り当てる。
+- id: b
+  text: Scrum Masterが各人の能力を見てタスクを割り当てる。
+- id: c
+  text: DevelopersがSprint Backlogを適応し、調整する。
+- id: d
+  text: ステークホルダーが継続するDeveloperを選ぶ。
+explanation:
+  correct: Developersは自己管理し、Sprint Goalに向けて計画を適応します。Product Ownerは価値や範囲を明確にできますが、タスクを割り当てません。
+  wrong:
+    a: これではDevelopersからタスク割り当ての責任を奪います。
+    b: Scrum Masterは有効性を支援しますが、Developerの配分を指示しません。
+    d: ステークホルダーはDevelopersの内部計画を管理しません。

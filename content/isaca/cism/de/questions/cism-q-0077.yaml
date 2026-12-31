@@ -1,0 +1,21 @@
+id: cism-q-0077
+exam: cism
+lang: de
+scenario: Geschäftseinheit ordnet Rahmenkontrolle ihrem Zugriffsprozess zu. Beleg stammt aus anderer Region und schließt Lieferantenadmins
+  aus.
+question: Was sollte Prüfung vor Meldung als abgedeckt tun?
+options:
+- id: a
+  text: Umfang und Testbeleg für Service-Rollen validieren
+- id: b
+  text: Zuordnung akzeptieren, da Kontrollnamen identisch sind
+- id: c
+  text: Lieferantenadmins aus Serviceumfang entfernen
+- id: d
+  text: Belegprüfung durch Schulungszahl ersetzen
+explanation:
+  correct: Abdeckung braucht Beleg zum tatsächlichen Service und relevanten Lieferantenrollen.
+  wrong:
+    b: Gleiche Labels zeigen nicht gleiche Population oder Betrieb.
+    c: Umfang ändern, um Lücke zu vermeiden, behebt Servicerisiko nicht.
+    d: Schulungsabschluss belegt keinen Zugriffskontrollbetrieb.

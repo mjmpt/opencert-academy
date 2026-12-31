@@ -1,0 +1,20 @@
+id: pspo-q-0024
+exam: pspo-i
+lang: zh-hans
+scenario: 发布后一个指标上升，但同一周指标定义也改变了。
+question: 适应产品前Scrum Team应该怎么做？
+options:
+- id: a
+  text: 把增长当成发布产生效果的证据。
+- id: b
+  text: 忽略所有指标，只依赖Product Owner判断。
+- id: c
+  text: 等到下季度再检查结果。
+- id: d
+  text: 澄清测量定义并比较一致的证据。
+explanation:
+  correct: 定义透明对有效检查很重要。团队应比较含义和时间一致的证据。
+  wrong:
+    a: 定义改变后无法可靠直接比较。
+    b: 判断很重要，但应由可检查的证据支持。
+    c: 等候可能让有害问题持续，应按风险及时检查。

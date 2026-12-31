@@ -1,0 +1,22 @@
+id: cism-q-0115
+exam: cism
+lang: es
+scenario: Se actualizó una guía de transferencia segura, pero equipos siguen usando una copia antigua
+  en sus carpetas de incorporación.
+question: ¿Qué debe hacer el responsable?
+options:
+- id: a
+  text: Actualizar las rutas y comprobar que el personal pueda usarlas
+- id: b
+  text: Suponer que el personal buscará la nueva versión cuando la necesite
+- id: c
+  text: Añadir la nueva guía de trabajo sin retirar la anterior
+- id: d
+  text: Medir solo si se completó el curso original
+explanation:
+  correct: Los materiales de aprendizaje requieren actualizaciones controladas y una vía accesible al
+    proceso vigente. El programa debe verificar su adopción.
+  wrong:
+    b: Las búsquedas sin control pueden dejar en uso instrucciones obsoletas.
+    c: Conservar versiones contradictorias dificulta que el personal siga el proceso vigente.
+    d: Completar el curso no muestra si el personal usa la guía de trabajo actual.

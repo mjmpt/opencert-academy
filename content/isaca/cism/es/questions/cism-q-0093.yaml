@@ -1,0 +1,23 @@
+id: cism-q-0093
+exam: cism
+lang: es
+scenario: La organización elige una función de monitoreo incluida en un paquete. Ningún equipo tiene asignada
+  la revisión de alertas.
+question: ¿Qué debe resolverse antes de depender de la función?
+options:
+- id: a
+  text: Definir la persona responsable de las alertas, el proceso de revisión, el umbral y la evidencia
+    requerida
+- id: b
+  text: Revisar solo el orden de presentación del paquete de productos
+- id: c
+  text: Contar los tableros que recibe cada departamento
+- id: d
+  text: Elegir la combinación de colores preferida por el proveedor para la gravedad de alertas
+explanation:
+  correct: Un control de detección necesita una persona responsable y un proceso de respuesta para producir
+    un resultado útil frente al riesgo.
+  wrong:
+    b: El orden de presentación no crea responsabilidad operativa.
+    c: La cantidad de tableros no muestra si alguien revisa las alertas.
+    d: Los colores de gravedad no definen el escalamiento ni la autoridad de respuesta.

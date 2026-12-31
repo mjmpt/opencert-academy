@@ -1,0 +1,20 @@
+id: cisa-q-0114
+exam: cisa
+lang: fr
+scenario: Une équipe propose d’ajouter de la capacité, mais le service dépend d’un fournisseur d’identité unique sans solution de rechange.
+question: Que doit considérer l’auditeur ?
+options:
+  - id: a
+    text: Évaluer les dépendances pouvant bloquer le service
+  - id: b
+    text: Seulement l’espace disque
+  - id: c
+    text: La présence du logo fournisseur
+  - id: d
+    text: Le format PDF des rapports de capacité
+explanation:
+  correct: La disponibilité dépend de l’authentification externe et d’autres dépendances, pas seulement des ressources locales.
+  wrong:
+    b: Le disque n’est qu’une contrainte possible.
+    c: La marque ne prouve pas la disponibilité.
+    d: Le format ne traite pas la dépendance.

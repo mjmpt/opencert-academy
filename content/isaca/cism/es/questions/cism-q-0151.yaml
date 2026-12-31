@@ -1,0 +1,21 @@
+id: cism-q-0151
+exam: cism
+lang: es
+scenario: Durante el ejercicio anual, los directivos no saben quién puede aprobar una notificación a clientes. El director
+  de relaciones públicas participa, pero faltan la obligación legal y la matriz de delegaciones.
+question: ¿Qué debe añadir el controlador antes del próximo ejercicio?
+options:
+- id: a
+  text: Una tarjeta con aprobador delegado, asesor legal, plazo y ruta de escalamiento
+- id: b
+  text: Una explicación más extensa del organigrama
+- id: c
+  text: Una regla para que relaciones públicas envíe todo aviso sin revisión
+- id: d
+  text: Una regla para que el comandante del incidente apruebe cada mensaje externo
+explanation:
+  correct: Un ejercicio debe probar la autoridad real y la ruta para escalar una decisión urgente.
+  wrong:
+    b: El organigrama no aclara quién aprueba un aviso ni cuándo debe escalarse.
+    c: Enviar sin revisión puede divulgar datos no verificados y omitir la aprobación delegada.
+    d: El comandante coordina la respuesta, pero puede no tener autoridad sobre avisos legales o de privacidad.

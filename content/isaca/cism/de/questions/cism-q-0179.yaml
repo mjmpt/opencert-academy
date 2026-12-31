@@ -1,0 +1,21 @@
+id: cism-q-0179
+exam: cism
+lang: de
+scenario: Prüfungsteam enthält Einsatzkräfte, deren Entscheidungen bewertet werden. Es muss klären, ob Alarmverzug aus Werkzeugfehler
+  oder Übergabe stammte.
+question: Welche Belege sollte Team untersuchen?
+options:
+- id: a
+  text: Schuldzuweisung der Einsatzkraft
+- id: b
+  text: Nur letzten Wiederherstellungszeitpunkt
+- id: c
+  text: Vorfallzeitlinie mit Logs, Übergaben und Entscheidungen abgleichen
+- id: d
+  text: Umfrage zur Beliebtheit des Ablaufs
+explanation:
+  correct: Korrelierte Akten unterscheiden Technikverzug von Übergabelücke und stützen faire Schlussfolgerung.
+  wrong:
+    a: Vorwurf ersetzt keine Akten, die Reihenfolge belegen.
+    b: Wiederherstellungszeit allein unterscheidet Werkzeug und Übergabe nicht.
+    d: Zufriedenheitsumfrage misst nicht Zeitlinie oder Systemverhalten.

@@ -1,0 +1,22 @@
+id: cism-q-0071
+exam: cism
+lang: es
+scenario: La cola de alertas de un minorista crece al abrir centros de distribución. Se propone contratar
+  analistas o monitoreo externo, pero nadie explica la causa del atraso.
+question: ¿Qué debe evaluar antes de elegir recursos?
+options:
+- id: a
+  text: Analizar las causas del atraso, la cobertura, las capacidades y los costos
+- id: b
+  text: Elegir la opción que muestre más funciones en la presentación del proveedor
+- id: c
+  text: Comprobar si el equipo puede informar más alertas el próximo trimestre
+- id: d
+  text: Suponer que todos los sitios pueden usar el mismo proceso sin revisión local
+explanation:
+  correct: Las opciones de recursos deben abordar la brecha real de capacidad e incluir personal, procesos,
+    tecnología y operación continua.
+  wrong:
+    b: La amplitud de funciones no indica si el servicio aborda la causa ni si puede operarse.
+    c: Un mayor número de alertas no demuestra que haya mejorado la cobertura del riesgo.
+    d: Las necesidades pueden variar entre sitios, por lo que hay que revisar las dependencias locales.

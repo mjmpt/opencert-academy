@@ -1,0 +1,20 @@
+id: cisa-q-0007
+exam: cisa
+lang: es
+scenario: Un patrocinador del negocio ofrece un regalo costoso a un auditor durante el trabajo de campo.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Aceptarlo después de emitir el informe.
+  - id: b
+    text: Quedárselo si el auditor cree que no afectó su juicio.
+  - id: c
+    text: Aceptarlo si el patrocinador dice que es una costumbre.
+  - id: d
+    text: Rechazarlo e informar la oferta mediante el proceso de ética.
+explanation:
+  correct: Un beneficio personal puede amenazar la independencia o generar una apariencia de parcialidad. Se debe rechazar la oferta y tratarla con transparencia.
+  wrong:
+    c: Que sea una costumbre no elimina un posible conflicto ni la apariencia de conflicto.
+    b: La opinión del auditor por sí sola no es una salvaguarda ni una divulgación suficiente.
+    a: El momento de la aceptación no elimina el beneficio personal.

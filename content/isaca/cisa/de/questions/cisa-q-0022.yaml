@@ -1,0 +1,22 @@
+id: cisa-q-0022
+exam: cisa
+lang: de
+scenario: Ein geplanter Test ist unmöglich, weil der Kunde die erforderliche Protokollquelle abgeschaltet
+  hat.
+question: Wie sollte die Auftragsleitung reagieren?
+options:
+- id: a
+  text: Auswirkung auf Umfang bewerten und Verfahren anpassen.
+- id: b
+  text: Annehmen, dass es keine Ereignisse gab, weil Protokolle fehlen.
+- id: c
+  text: Kunden nachträglich Ersatzprotokolle erstellen lassen.
+- id: d
+  text: Ziel ohne Gespräch aus Bericht entfernen.
+explanation:
+  correct: Leitung versteht Belegbegrenzung, erwägt Alternativen und teilt Wirkung auf Schlussfolgerung
+    mit.
+  wrong:
+    c: Nachträglich erstellte Aufzeichnungen ersetzen zeitgleiche Belege möglicherweise nicht verlässlich.
+    b: Fehlende Aufzeichnung belegt nicht, dass keine Aktivität stattfand.
+    d: Wesentliche Begrenzung darf nicht stillschweigend entfallen.

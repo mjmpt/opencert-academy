@@ -1,0 +1,22 @@
+id: cism-q-0039
+exam: cism
+lang: de
+scenario: Ein neuer Bedrohungsbericht betrifft Lieferanten einer Geschäftseinheit. Service fehlt im Unternehmensrisikodashboard,
+  da Einheit kürzlich übernommen wurde.
+question: Was sollte Risikoteam tun?
+options:
+- id: a
+  text: Alarm schließen, da Lieferant nicht im freigegebenen Dashboard ist
+- id: b
+  text: Übernommene Services und Abhängigkeiten bewerten
+- id: c
+  text: Allen Lieferanten höchste Risikostufe zuweisen
+- id: d
+  text: Berichtsherausgeber Materialität des Lieferanten entscheiden lassen
+explanation:
+  correct: Fehlender Dashboardeintrag kann Inventarlücke sein. Bewerten Sie tatsächliche Exposition und aktualisieren Governanceakten,
+    wenn relevant.
+  wrong:
+    a: Dashboardlücke beweist nicht, dass Lieferant oder Risiko nicht bestehen.
+    c: Einheitliche Höchsteinstufung ersetzt keine begründete Servicebewertung.
+    d: Organisation muss eigene Lieferantenbeziehung und Geschäftskontext bewerten.

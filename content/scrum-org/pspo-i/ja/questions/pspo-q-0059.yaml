@@ -1,0 +1,20 @@
+id: pspo-q-0059
+exam: pspo-i
+lang: ja
+scenario: 組織はDefinition of Doneの最低基準を設定しています。Scrum Teamは一つのSprintだけセキュリティ検査を省きたいと考えています。
+question: 成果物や品質状態について正しい説明はどれですか。
+options:
+- id: a
+  text: このSprintだけ弱いチーム定義を使う。
+- id: b
+  text: Product Ownerに未完了作業を受け入れてもらう。
+- id: c
+  text: 組織の最低基準を守り、品質を明確に示す。
+- id: d
+  text: 先にリリースし、後からセキュリティ検査を加える。
+explanation:
+  correct: 組織基準はScrum Teamの最低基準です。Definition of Doneを満たさない作業はIncrementに含まれません。
+  wrong:
+    a: チームのDefinition of Doneで組織の最低基準を弱められません。
+    b: Product Ownerは該当する品質境界を免除できません。
+    d: 不適合な作業のリリースは品質を誤って示し、リスクを作ります。

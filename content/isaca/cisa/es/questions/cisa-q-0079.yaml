@@ -1,0 +1,20 @@
+id: cisa-q-0079
+exam: cisa
+lang: es
+scenario: Un equipo de producto usa ciclos de entrega cortos, pero los controles y la evidencia de aceptación se revisan solo en la versión final.
+question: ¿Qué problema del ciclo de vida debe plantear el auditor?
+options:
+  - id: a
+    text: El equipo debe documentar cada conversación en un solo archivo grande.
+  - id: b
+    text: Las pruebas deben aplazarse hasta que los usuarios las soliciten.
+  - id: c
+    text: Integrar el trabajo de control y aceptación durante toda la entrega.
+  - id: d
+    text: Los métodos iterativos no pueden generar evidencia de auditoría.
+explanation:
+  correct: Sin importar el método de entrega, las necesidades de control y aceptación deben considerarse durante todo el ciclo de vida.
+  wrong:
+    b: Esperar hasta la versión final aumenta el riesgo de descubrir tarde los defectos.
+    a: Un solo archivo no sustituye registros claros.
+    d: El trabajo iterativo puede generar evidencia y controles.

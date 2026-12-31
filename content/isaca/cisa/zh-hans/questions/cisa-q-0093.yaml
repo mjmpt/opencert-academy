@@ -1,0 +1,20 @@
+id: cisa-q-0093
+exam: cisa
+lang: zh-hans
+scenario: 平台部署期间，各地团队以不同格式加载记录，中央团队无法比较结果。
+question: 主要的控制关注点是什么？
+options:
+  - id: a
+    text: 各地点的迁移检查方式不一致。
+  - id: b
+    text: 部署会议太多。
+  - id: c
+    text: 当地团队应停止报告问题。
+  - id: d
+    text: 中央团队应不经复核就接受所有结果。
+explanation:
+  correct: 需要一致的映射和验证方式，以比较迁移结果并解决错误。
+  wrong:
+    c: 报告问题有助于整改。
+    b: 会议次数与数据完整性问题无关。
+    d: 不经复核就接受会削弱鉴证。

@@ -1,0 +1,50 @@
+id: cisa-q-0003
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A team finds personal payroll details while testing access approvals. A colleague outside the engagement asks for
+  a copy for a presentation.
+question: Which response best addresses the audit situation?
+options:
+- id: a
+  text: Decline the request and share only authorized engagement information.
+- id: b
+  text: Send the file after removing employee names.
+- id: c
+  text: Share the full file because the colleague works for the same organization.
+- id: d
+  text: Upload it to a public link with an expiration date.
+answer:
+- a
+explanation:
+  correct: Audit information should remain private and should not be released to inappropriate parties. Removing names may
+    not remove all identifying information.
+  wrong:
+    c: Employment by the same organization does not create a need to know.
+    d: A public link is not an approved confidential sharing method.
+    b: Partial masking does not establish that disclosure is authorized or safe.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - IS Audit Standards, Guidelines, and Codes of Ethics
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: '2026-12-31'
+  expect:
+  - Perform their duties with objectivity, due diligence and professional care
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

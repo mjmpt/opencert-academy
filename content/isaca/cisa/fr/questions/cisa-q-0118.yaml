@@ -1,0 +1,20 @@
+id: cisa-q-0118
+exam: cisa
+lang: fr
+scenario: Un changement d’urgence corrige une panne de production, sans comparaison ultérieure avec la configuration de référence approuvée.
+question: Quel contrôle doit suivre ?
+options:
+  - id: a
+    text: Revoir le changement d’urgence par rapport à la configuration approuvée
+  - id: b
+    text: Ne faire aucun suivi puisque la panne est terminée
+  - id: c
+    text: Créer sans approbation une référence depuis le système modifié
+  - id: d
+    text: Supprimer tout de suite la correction fonctionnelle
+explanation:
+  correct: Les changements d’urgence nécessitent une revue du résultat et des écarts durables.
+  wrong:
+    b: La résolution n’élimine pas le besoin de revue.
+    d: Retirer une correction valable peut provoquer une autre panne.
+    c: Une nouvelle référence exige approbation et évaluation du risque.

@@ -1,0 +1,20 @@
+id: pspo-q-0023
+exam: pspo-i
+lang: zh-hans
+scenario: 学校管理员要求增加仪表盘。近期观察发现，职员手工比较三张表来找出缺勤问题。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 管理员提了请求，就加入仪表盘。
+- id: b
+  text: 不与职员交谈，直接请Developers估算。
+- id: c
+  text: 了解出勤任务并比较方案。
+- id: d
+  text: 等更多管理员重复提出此请求。
+explanation:
+  correct: 观察到的工作能揭示需求和可能方案。团队应先了解结果，再选定具体仪表盘。
+  wrong:
+    a: 请求是重要输入，但不能验证提议的设计。
+    b: 缺少产品背景的估算会让团队锚定未经验证的方案。
+    d: 重复请求可能增加证据，但团队现在就能研究实际任务。

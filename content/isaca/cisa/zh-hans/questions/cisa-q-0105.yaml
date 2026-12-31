@@ -1,0 +1,20 @@
+id: cisa-q-0105
+exam: cisa
+lang: zh-hans
+scenario: 操作员收到警报后手动重新运行夜间作业，却没有检查上次运行是否部分完成。
+question: 主要风险是什么？
+options:
+  - id: a
+    text: 不应向操作员发送警报。
+  - id: b
+    text: 所有重试都是未经授权的。
+  - id: c
+    text: 不论作业状态如何，操作员都行动得太快。
+  - id: d
+    text: 重试前检查部分完成状态和重启控制。
+explanation:
+  correct: 重启流程应考虑部分完成情况并保持交易完整性。
+  wrong:
+    c: 速度本身不是问题；关键是作业状态。
+    a: 操作员需要警报来处理故障。
+    b: 在受控条件下，重试可以获授权。

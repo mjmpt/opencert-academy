@@ -1,0 +1,21 @@
+id: cisa-q-0176
+exam: cisa
+lang: de
+scenario: Penetrationstestbericht nennt mehrere hohe Befunde, aber weder getestete Assets noch Ausnahmen
+  und Methode.
+question: Was sollte Auditor anfordern?
+options:
+- id: a
+  text: Umfang, Methoden und Belege dokumentieren.
+- id: b
+  text: Garantie, dass keine anderen Schwächen bestehen.
+- id: c
+  text: Kürzeren Bericht nur mit Schweregrad.
+- id: d
+  text: Namen der Tester ohne Prüfdaten.
+explanation:
+  correct: Ergebnis braucht Kontext und Methode zur Deutung und Behebung.
+  wrong:
+    b: Kein Test garantiert das Fehlen aller Schwächen.
+    c: Schweregrad allein reicht nicht.
+    d: Personenangabe beschreibt Beurteilung nicht.

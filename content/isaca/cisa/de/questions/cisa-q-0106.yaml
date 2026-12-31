@@ -1,0 +1,21 @@
+id: cisa-q-0106
+exam: cisa
+lang: de
+scenario: Zahlungsschnittstelle hat Timeout, nachdem Quellsystem Transaktion buchte, bevor Ziel Empfang
+  bestätigte.
+question: Was sollte Auditor prüfen?
+options:
+- id: a
+  text: Gleiche Bildschirmgestaltung beider Systeme.
+- id: b
+  text: Wiederholung steuern und Verlust oder Duplikat abgleichen.
+- id: c
+  text: Ob Timeout während Geschäftszeit war.
+- id: d
+  text: Ob Schnittstelle Projektnamen hat.
+explanation:
+  correct: Unklarer Transaktionszustand braucht kontrollierte Wiederholung und Abgleich.
+  wrong:
+    a: Aussehen schützt Transaktion nicht.
+    c: Fehler kann jederzeit vorkommen.
+    d: Benennung behandelt Fehler nicht.

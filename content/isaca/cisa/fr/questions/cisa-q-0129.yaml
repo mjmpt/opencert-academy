@@ -1,0 +1,20 @@
+id: cisa-q-0129
+exam: cisa
+lang: fr
+scenario: Une base restaurée réussit un contrôle d’infrastructure, sans validation métier des totaux ou du comportement applicatif.
+question: Que doit exiger l’assurance de reprise ?
+options:
+  - id: a
+    text: Un second contrôle d’infrastructure
+  - id: b
+    text: Déclarer la reprise terminée au démarrage du serveur
+  - id: c
+    text: Valider les données restaurées et les processus prioritaires
+  - id: d
+    text: Créer un nouveau compte administrateur
+explanation:
+  correct: Une reprise utilisable exige validation des données et du métier, en plus de l’infrastructure.
+  wrong:
+    a: Les contrôles d’infrastructure ne prouvent pas l’intégrité des transactions.
+    d: Un compte ne valide pas les données restaurées.
+    b: Un serveur actif ne prouve pas que le service est prêt.

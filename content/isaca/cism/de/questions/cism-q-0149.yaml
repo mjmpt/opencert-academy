@@ -1,0 +1,20 @@
+id: cism-q-0149
+exam: cism
+lang: de
+scenario: Fall wird nach gültigem Servicekonto heruntergestuft. Später entdeckt Eigentümer Nutzung von unbefugtem Gerät.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Nach neuen Belegen Einstufung prüfen und dokumentieren
+- id: b
+  text: Niedrige Kategorie beibehalten, da schon berichtet
+- id: c
+  text: Ursprüngliche Einstufung aus Akte löschen
+- id: d
+  text: Servicekonto fragen, ob Aktivität zulässig war
+explanation:
+  correct: Klassifikation passt sich Belegen an; Grundlage und resultierende Eskalation werden dokumentiert.
+  wrong:
+    b: Früherer Bericht überstimmt neue Belege unbefugter Nutzung nicht.
+    c: Ursprüngliche Entscheidung gehört zur Vorfallhistorie.
+    d: Servicekonto kann eigenes Verhalten nicht verantwortlich bestätigen.

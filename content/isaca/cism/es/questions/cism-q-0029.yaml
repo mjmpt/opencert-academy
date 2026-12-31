@@ -1,0 +1,21 @@
+id: cism-q-0029
+exam: cism
+lang: es
+scenario: Una autoridad actualiza un requisito, pero el cruce empresarial no tiene dueño y apunta a una edición anterior del
+  control.
+question: ¿Qué hacer antes de informar cobertura vigente?
+options:
+- id: a
+  text: Contar como vigentes todos los controles mapeados en la edición anterior
+- id: b
+  text: Pedir a cada equipo que elija otro marco para el nuevo requisito
+- id: c
+  text: Informar la cobertura anterior sin fecha para evitar confusión
+- id: d
+  text: Evaluar cambio, actualizar el mapeo y validar controles afectados
+explanation:
+  correct: El requisito modificado necesita una revisión con una persona responsable y una correspondencia actualizada, basada en evidencia, antes de informar la cobertura vigente.
+  wrong:
+    a: Las correspondencias anteriores quizá no cubran el requisito actualizado ni la implementación actual.
+    b: Elegir marcos sin coordinación puede fragmentar la gobernanza y no resuelve la obligación.
+    c: Omitir la fecha oculta que la evidencia quizá esté desactualizada.

@@ -1,0 +1,22 @@
+id: cism-q-0150
+exam: cism
+lang: fr
+scenario: Un événement touchant des données atteint le seuil interne de gravité élevée de l’entreprise, mais le service juridique
+  n’a pas encore déterminé si une notification au régulateur est obligatoire.
+question: Que doit faire le responsable de l’incident ?
+options:
+- id: a
+  text: Distinguer la gravité de l’évaluation de l’obligation de notification légale
+- id: b
+  text: Supposer qu’une gravité interne élevée impose automatiquement chaque notification externe
+- id: c
+  text: Supposer qu’aucune notification n’est requise puisque l’incident n’est pas encore confirmé
+- id: d
+  text: Laisser le fournisseur de surveillance décider de l’obligation légale de l’entreprise
+explanation:
+  correct: La classification interne oriente la réponse, tandis que les responsables juridiques et de la confidentialité évaluent
+    les obligations externes selon les faits de l’incident.
+  wrong:
+    b: La gravité interne ne détermine pas automatiquement chaque obligation réglementaire ou contractuelle.
+    c: L’incertitude doit être examinée rapidement, et non invoquée pour écarter une obligation potentielle.
+    d: Un fournisseur peut fournir des preuves, mais il n’interprète pas les obligations légales de l’organisation.

@@ -1,0 +1,48 @@
+id: cism-q-0099
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A control dashboard turns green after an acquisition, but the metric excludes the acquired business until its systems
+  are integrated.
+question: How should the executive report present the result?
+options:
+- id: a
+  text: Show the green status and omit the acquisition detail to preserve trend
+- id: b
+  text: Report scope, exclusions, risk, and integration plan
+- id: c
+  text: Count the acquired systems as covered before testing them
+- id: d
+  text: Remove all historical data because the population changed
+answer:
+- b
+explanation:
+  correct: The report should disclose scope and exclusion so leaders understand the result and remaining exposure.
+  wrong:
+    a: Omitting the exclusion creates false assurance about enterprise coverage.
+    c: Untested systems cannot be reported as covered.
+    d: Historical trend can remain useful if the population change is explained.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

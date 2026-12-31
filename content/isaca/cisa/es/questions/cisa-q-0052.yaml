@@ -1,0 +1,20 @@
+id: cisa-q-0052
+exam: cisa
+lang: es
+scenario: Un registro de riesgos califica como bajo el impacto de una interrupción de proveedor porque este informa alta disponibilidad. El proceso de negocio depende de un solo proveedor.
+question: ¿Qué acción de auditoría prueba mejor la evaluación del riesgo?
+options:
+  - id: a
+    text: Aceptar la calificación porque el proveedor tiene experiencia.
+  - id: b
+    text: Comparar las afirmaciones del proveedor con el impacto empresarial.
+  - id: c
+    text: Quitar al proveedor del registro porque es externo.
+  - id: d
+    text: Aumentar automáticamente la calificación sin evidencia.
+explanation:
+  correct: El riesgo debe reflejar el impacto y la dependencia de la organización, no solo la disponibilidad que informa el proveedor.
+  wrong:
+    d: Las calificaciones de riesgo necesitan evidencia y contexto, no un ajuste arbitrario.
+    c: Las dependencias externas siguen siendo pertinentes para el riesgo empresarial.
+    a: Las métricas del proveedor no establecen el impacto empresarial ni la capacidad de recuperación.

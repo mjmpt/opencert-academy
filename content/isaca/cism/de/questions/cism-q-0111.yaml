@@ -1,0 +1,21 @@
+id: cism-q-0111
+exam: cism
+lang: de
+scenario: Support sendet sensible Kundendateien trotz Jahreskurs weiter über private Konten. Freigegebener Transfer ist langsam
+  und bei dringenden Fällen unklar.
+question: Was sollte Awareness-Eigentümer zuerst tun?
+options:
+- id: a
+  text: Ablauf und Verhalten vor Wiederholung der Schulung prüfen
+- id: b
+  text: Kurs verlängern, Transferprozess unverändert lassen
+- id: c
+  text: Meldeweg entfernen, damit Fehler nicht offengelegt werden
+- id: d
+  text: Nur messen, wie viele Beschäftigte Kursseite öffneten
+explanation:
+  correct: Verhalten kann Reibung im Ablauf widerspiegeln. Eigentümer ermittelt Ursache und bietet nutzbaren sicheren Weg.
+  wrong:
+    b: Längere Schulung repariert keinen unter Zeitdruck schwer nutzbaren Ablauf.
+    c: Meldungen zu entfernen reduziert Sichtbarkeit und behandelt unsicheren Transfer nicht.
+    d: Seitenaufrufe belegen nicht, dass korrekter Ablauf gelingt.

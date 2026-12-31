@@ -1,0 +1,20 @@
+id: cisa-q-0179
+exam: cisa
+lang: fr
+scenario: Les intervenants confinent un compte compromis sans vérifier si des sessions ou jetons restent utilisables.
+question: Quelle étape de réponse est incomplète ?
+options:
+  - id: a
+    text: Un nouveau cours de sensibilisation seulement
+  - id: b
+    text: Vérifier le confinement et préserver les preuves
+  - id: c
+    text: Clore plus vite le ticket
+  - id: d
+    text: Annoncer publiquement avant d’établir les faits
+explanation:
+  correct: Le confinement doit couvrir les sessions et identifiants liés, puis vérifier que la voie d’attaque est bloquée.
+  wrong:
+    d: La communication doit suivre les critères approuvés et les faits vérifiés.
+    c: La rapidité de clôture ne prouve pas le confinement.
+    a: La formation peut aider plus tard, pas contenir l’incident actuel.

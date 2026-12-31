@@ -1,0 +1,20 @@
+id: pspo-q-0056
+exam: pspo-i
+lang: zh-hans
+scenario: 团队今天可以发布一个小型支付修正，也可以等两周后随较大版本一起发布。
+question: 哪种发布或预测决策最有依据？
+options:
+- id: a
+  text: 总是等待完整的大版本。
+- id: b
+  text: 所有Done事项都应立即发布。
+- id: c
+  text: 只能在Sprint结束时发布。
+- id: d
+  text: 比较价值和推广风险。
+explanation:
+  correct: 发布时机是考虑价值、质量和运营风险的产品判断。Scrum没有规定唯一节奏。
+  wrong:
+    a: 完整版本可能在没有充分收益时延误有用价值。
+    b: Done的Increment仍可能存在发布风险或依赖。
+    c: Scrum没有要求只能在Sprint末发布。

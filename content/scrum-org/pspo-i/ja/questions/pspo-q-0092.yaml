@@ -1,0 +1,20 @@
+id: pspo-q-0092
+exam: pspo-i
+lang: ja
+scenario: Product Goalは受講登録を簡単にすることです。方針変更で本人確認が必須になりました。
+question: Product Ownerはこの製品情報にどう応じるべきですか。
+options:
+- id: a
+  text: 方針を無視して以前の流れを保つ。
+- id: b
+  text: Product Goalを「本人確認」に変える。
+- id: c
+  text: 方針が撤回されるまで作業を止める。
+- id: d
+  text: 登録の価値を保ち、進め方を適応する。
+explanation:
+  correct: 新しい制約で解決策の選択肢は変わりますが、望む将来状態が無効になるとは限りません。
+  wrong:
+    a: 要件を無視するとコンプライアンスリスクが生じます。
+    b: 必須手順はより広い製品の将来状態ではありません。
+    c: 新たな制約下で選択肢を検査できます。

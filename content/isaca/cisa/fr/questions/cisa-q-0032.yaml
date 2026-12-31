@@ -1,0 +1,20 @@
+id: cisa-q-0032
+exam: cisa
+lang: fr
+scenario: Un auditeur compare les coordonnées bancaires des fournisseurs avec un script. Un nouveau fichier source utilise d’autres colonnes et dates.
+question: Que faut-il faire avant d’utiliser les résultats ?
+options:
+  - id: a
+    text: Valider les champs transformés par rapport à des dossiers source connus.
+  - id: b
+    text: Signaler chaque différence comme un changement non autorisé confirmé.
+  - id: c
+    text: Supposer que le script a géré le format puisqu’il s’est exécuté.
+  - id: d
+    text: Supprimer les lignes illisibles et continuer.
+explanation:
+  correct: Un changement de structure source exige de valider la transformation et la comparaison des données.
+  wrong:
+    b: Une différence doit être examinée dans son contexte.
+    c: Une exécution réussie ne prouve pas une analyse correcte.
+    d: Les lignes rejetées peuvent biaiser les résultats et doivent être comprises.

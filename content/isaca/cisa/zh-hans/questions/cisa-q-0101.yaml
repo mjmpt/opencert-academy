@@ -1,0 +1,20 @@
+id: cisa-q-0101
+exam: cisa
+lang: zh-hans
+scenario: 终止使用的终端设备被送去回收，但没有记录介质消毒或保管过程。
+question: 审计人员应检查什么？
+options:
+  - id: a
+    text: 用户是否收到替换设备。
+  - id: b
+    text: 终端设备是否已从帮助台队列移除。
+  - id: c
+    text: 核实介质消毒、保管链和回收商控制。
+  - id: d
+    text: 设备是否仍在保修期内。
+explanation:
+  correct: 退役流程必须保护数据，并控制介质及处置服务提供方。
+  wrong:
+    a: 替换设备并未解决介质处理问题。
+    b: 从队列移除不能保护存储信息。
+    d: 保修状态不是处置控制。

@@ -1,0 +1,23 @@
+id: cism-q-0088
+exam: cism
+lang: es
+scenario: El inventario incluye la base de clientes, pero omite exportaciones, copias, logs y datos analíticos.
+  El dueño dice que está completo.
+question: ¿Qué debe comprobar el revisor?
+options:
+- id: a
+  text: Verificar el inventario frente a los flujos y las copias derivadas
+- id: b
+  text: Comprobar si todas las bases de datos tienen la misma etiqueta de clasificación
+- id: c
+  text: Revisar si el inventario tiene un diagrama bien presentado
+- id: d
+  text: Comprobar si el proveedor de la base tiene un folleto comercial actualizado
+explanation:
+  correct: El inventario debe reflejar las copias y los flujos que afectan el manejo, el acceso, la retención
+    y la recuperación.
+  wrong:
+    b: La información y sus usos pueden requerir tratamientos distintos, por lo que las etiquetas uniformes
+      no prueban que el inventario esté completo.
+    c: La calidad de presentación no demuestra que se incluyan las copias y los flujos de datos.
+    d: El material comercial no refleja el inventario real de información de la organización.

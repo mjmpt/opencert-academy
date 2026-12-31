@@ -1,0 +1,20 @@
+id: pspo-q-0053
+exam: pspo-i
+lang: zh-hans
+scenario: 试用注册测试提高了完成率，但大部分测试者是现有客户。
+question: 哪种基于证据的产品决策最有依据？
+options:
+- id: a
+  text: 说明结果有限，并检查新客户行为。
+- id: b
+  text: 完成率提高，所以扩大新流程。
+- id: c
+  text: 现有客户不算用户，因此忽略测试。
+- id: d
+  text: 根据结果改变Product Goal。
+explanation:
+  correct: 样本可能无法代表目标客户群。结果有信息价值，但不能证明新客户会有同样表现。
+  wrong:
+    b: 测试人群限制了可以推断的范围。
+    c: 现有客户也能揭示问题，但结果需要背景。
+    d: 测试结果本身不会重新定义产品目标。

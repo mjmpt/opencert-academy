@@ -1,0 +1,20 @@
+id: cisa-q-0104
+exam: cisa
+lang: de
+scenario: Geplanter Bericht läuft vor Ende vorgelagerter Datenladung und liefert unvollständiges Ergebnis.
+question: Welche Kontrolle ist zu prüfen?
+options:
+- id: a
+  text: Datenladung aus Zeitplan entfernen.
+- id: b
+  text: Vorgelagerten Abschluss vor Verarbeitung verifizieren.
+- id: c
+  text: Berichtstitel ändern.
+- id: d
+  text: Bericht häufiger starten.
+explanation:
+  correct: Zeitplanung erzwingt Abhängigkeiten und prüft Datenabschluss.
+  wrong:
+    c: Titel ändert Reihenfolge nicht.
+    a: Vorgang kann nötig sein und braucht gesteuerte Planung.
+    d: Häufigere Läufe wiederholen womöglich unvollständiges Ergebnis.

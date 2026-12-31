@@ -1,0 +1,51 @@
+id: cisa-q-0015
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A healthcare provider plans a review of its patient scheduling platform. Prior outages affected clinics, and a new
+  vendor recently gained administrative access.
+question: What should the auditor do first in planning?
+options:
+- id: a
+  text: Assess objectives, risks, scope, and recent changes
+- id: b
+  text: Request production administrator credentials for unrestricted use
+- id: c
+  text: Begin testing all controls from the previous audit
+- id: d
+  text: Select a sample size before identifying the process
+answer:
+- a
+explanation:
+  correct: Planning should establish the engagement purpose, risk, scope, and changed conditions before procedures are selected.
+  wrong:
+    b: Access should be authorized, necessary, and bounded.
+    c: Prior work can inform planning but should not substitute for current risk assessment.
+    d: A sample design depends on the population and audit objective.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Risk-Based Audit Planning
+  - Conduct audits in accordance with IS audit standards and a risk based IS audit strategy
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - providing senior leaders/executives with the information needed to determine appropriate courses of action in response
+    to identified risks
+  - risk assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

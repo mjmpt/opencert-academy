@@ -1,0 +1,21 @@
+id: cisa-q-0034
+exam: cisa
+lang: de
+scenario: Management bestreitet Befund und liefert Belege einer kompensierenden, im Zeitraum betriebenen
+  Prüfung.
+question: Wie soll der Auditor reagieren?
+options:
+- id: a
+  text: Rohbelege veröffentlichen, um Streit zu entscheiden.
+- id: b
+  text: Ursprüngliche Schlussfolgerung aus Konsistenz beibehalten.
+- id: c
+  text: Befund wegen Widerspruch entfernen.
+- id: d
+  text: Neue Belege bewerten und Schlussfolgerung überarbeiten.
+explanation:
+  correct: Schlussfolgerung berücksichtigt relevante Belege, auch solche aus der Diskussion.
+  wrong:
+    c: Widerspruch allein entscheidet Ergebnis nicht.
+    b: Konsistenz rechtfertigt kein Ignorieren neuer Belege.
+    a: Belege werden vertraulich behandelt und angemessen zusammengefasst.

@@ -1,0 +1,22 @@
+id: cism-q-0002
+exam: cism
+lang: de
+scenario: Eine Supportabteilung meldet wenige Sicherheitsvorfälle. Beschäftigte sagen, sie melden Fehler ungern, weil Führungskräfte
+  die meldende Person beschuldigen.
+question: Welche Belege helfen der Sicherheitsleitung am besten, die Meldekultur einzuschätzen?
+options:
+- id: a
+  text: Zahl der veröffentlichten Richtlinien in der Supportabteilung
+- id: b
+  text: Anzahl abgeschlossener Jahreskurse der Supportmitarbeitenden
+- id: c
+  text: Gespräche, Trends und Reaktionen von Führungskräften prüfen
+- id: d
+  text: Anteil der Systeme mit Endpoint-Software
+explanation:
+  correct: Kultur zeigt sich im tatsächlichen Verhalten. Gespräche, Meldemuster und Reaktionen der Leitung helfen, einen gesunden
+    Meldeprozess von unterdrückten Meldungen zu unterscheiden.
+  wrong:
+    a: Die Menge an Richtlinien zeigt Dokumentation, aber nicht, ob Beschäftigte sich sicher fühlen, Vorfälle zu melden.
+    b: Kursabschluss zeigt nicht, ob Mitarbeitende Bedenken melden oder wie Führungskräfte reagieren.
+    d: Endpoint-Abdeckung misst technische Kontrollreichweite, nicht menschliche Meldekultur.

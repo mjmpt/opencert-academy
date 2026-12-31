@@ -1,0 +1,20 @@
+id: pspo-q-0067
+exam: pspo-i
+lang: zh-hans
+scenario: 服务仪表盘把每次登录都计为成功的客户结果。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 因为容易测量就使用登录数量。
+- id: b
+  text: 提高登录目标。
+- id: c
+  text: 检查登录是否反映任务成功。
+- id: d
+  text: 从证据中删除客户访谈。
+explanation:
+  correct: 登录只是活动信号，不一定代表客户结果。要定义决策并检查相关任务是否成功。
+  wrong:
+    a: 容易测量不代表测量有意义。
+    b: 更高目标可能加强错误激励。
+    d: 访谈可以为产品数据补充背景。

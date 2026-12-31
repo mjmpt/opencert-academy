@@ -1,0 +1,22 @@
+id: cism-q-0014
+exam: cism
+lang: fr
+scenario: Un fournisseur cloud effectue le triage d’incidents pour un service client. Le client garde la responsabilité de
+  décider d’interrompre le service, mais le contrat ne désigne aucun décideur interne.
+question: Quelle correction de gouvernance convient le mieux?
+options:
+- id: a
+  text: Désigner le fournisseur responsable de chaque incident et décision métier
+- id: b
+  text: Demander au centre de support de décider selon l’ancienneté du ticket
+- id: c
+  text: Transmettre chaque incident directement au conseil, quel que soit son impact
+- id: d
+  text: Nommer le responsable interne et préciser les limites du fournisseur
+explanation:
+  correct: L’organisation doit nommer un responsable interne tout en précisant les tâches du fournisseur et le moment où le
+    client décide.
+  wrong:
+    a: Le fournisseur réalise les tâches prévues, mais ne possède pas automatiquement la décision métier du client.
+    b: L’âge du ticket ne mesure pas l’effet sur le service et ne confère pas le pouvoir d’arrêter les opérations.
+    c: Le conseil n’est pas le responsable opérationnel par défaut de chaque incident.

@@ -1,0 +1,20 @@
+id: cisa-q-0142
+exam: cisa
+lang: zh-hans
+scenario: 恢复手册要求使用正常身份平台访问恢复环境，但中断场景假设该身份平台不可用。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 响应人员是否可以等到正常身份服务恢复。
+  - id: b
+    text: 独立测试替代恢复访问方式。
+  - id: c
+    text: 主服务是否有备份。
+  - id: d
+    text: 手册是否有近期修订日期。
+explanation:
+  correct: 恢复程序必须处理在同一场景中会一起失效的依赖。
+  wrong:
+    d: 日期较新不能证明访问路径可用。
+    c: 备份不能解决恢复身份验证问题。
+    a: 等待可能超出获批的恢复需求。

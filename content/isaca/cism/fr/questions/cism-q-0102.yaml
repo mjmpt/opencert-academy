@@ -1,0 +1,21 @@
+id: cism-q-0102
+exam: cism
+lang: fr
+scenario: Un contrôle d’accès client exige l’approbation du responsable, mais le flux envoie la demande après le provisionnement
+  du compte.
+question: Quelle correction de contrôle est la plus directe ?
+options:
+- id: a
+  text: Exiger l’approbation avant le provisionnement et consigner la décision
+- id: b
+  text: Ajouter un autre rapport mensuel d’accès après le provisionnement
+- id: c
+  text: Garder la séquence et demander aux responsables de surveiller leur boîte de réception
+- id: d
+  text: Retirer l’exigence d’approbation de la politique
+explanation:
+  correct: Le contrôle relie l’approbation à l’événement d’accès qu’il doit gouverner, avant sa création.
+  wrong:
+    b: Un rapport ultérieur peut détecter un problème, mais ne prévient pas un provisionnement non autorisé.
+    c: La surveillance des courriels ne garantit pas une approbation à temps avant l’octroi d’accès.
+    d: Retirer le contrôle évite le problème de flux en créant une lacune de gouvernance.

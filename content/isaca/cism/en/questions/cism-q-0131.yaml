@@ -1,0 +1,48 @@
+id: cism-q-0131
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A benefits agency must restore enrollment services after a call-center outage. IT proposes the same recovery target
+  for every application.
+question: What should the business impact analysis determine first?
+options:
+- id: a
+  text: Assess how disruption affects the process over time and identify dependencies
+- id: b
+  text: Which applications have the newest hardware
+- id: c
+  text: How many recovery servers each vendor can provide
+- id: d
+  text: Which team submitted the earliest recovery request
+answer:
+- a
+explanation:
+  correct: Impact analysis connects business process effects and dependencies to recovery priority.
+  wrong:
+    b: Hardware age may affect technical planning but does not define business impact.
+    c: Vendor capacity is an input to feasibility, not the first basis for service priority.
+    d: Request order does not determine the organization’s critical business needs.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: cism-q-0033
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A project estimates a precise annual loss reduction, but its assumptions about outage frequency and customer impact
+  have not been validated.
+question: How should the business case present this estimate?
+options:
+- id: a
+  text: As a confirmed saving because the calculation has a precise total
+- id: b
+  text: State estimate assumptions and validation plan
+- id: c
+  text: As a guaranteed return if leadership approves the project
+- id: d
+  text: Omit the estimate and avoid explaining the project’s risk effect
+answer:
+- b
+explanation:
+  correct: An estimate should disclose assumptions and uncertainty. The business case can include a validation plan rather
+    than claim precision unsupported by evidence.
+  wrong:
+    a: Numerical precision does not make unvalidated assumptions factual.
+    c: Approval cannot guarantee that an uncertain loss reduction will occur.
+    d: The case should still explain risk effect, even when financial inputs are uncertain.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - strategic planning
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

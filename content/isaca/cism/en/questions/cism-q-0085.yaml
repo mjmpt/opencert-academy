@@ -1,0 +1,48 @@
+id: cism-q-0085
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The encryption policy was approved and acknowledged by staff. A sample review finds that one regional process still
+  stores keys in a shared team folder.
+question: What should the program owner conclude?
+options:
+- id: a
+  text: The policy is effective because acknowledgment reached every employee
+- id: b
+  text: Review operation and assign corrective owner
+- id: c
+  text: The shared folder is acceptable because it is inside the company network
+- id: d
+  text: The review should be canceled because the policy is already approved
+answer:
+- b
+explanation:
+  correct: Publication and acknowledgment do not prove that the standard is implemented. The process needs review and an owner.
+  wrong:
+    a: Acknowledgment records do not show operating behavior or key protection.
+    c: Network location alone does not establish suitable access or key handling.
+    d: Approval does not remove the need to test implementation.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security policies, standards, procedures, and guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

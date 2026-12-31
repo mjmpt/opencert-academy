@@ -1,0 +1,20 @@
+id: pspo-q-0095
+exam: pspo-i
+lang: ja
+scenario: リリース後に決済失敗が増えましたが、監視システムも変更されています。
+question: 適応前にScrum Teamは何を検査すべきですか。
+options:
+- id: a
+  text: 失敗をリリースの原因とみなす。
+- id: b
+  text: 監視が変わったので増加を無視する。
+- id: c
+  text: 測定方法と影響経路を先に調べる。
+- id: d
+  text: Product Ownerに原因を選ばせる。
+explanation:
+  correct: 同時に監視が変わると因果関係の解釈に限界があります。適応前にデータと製品挙動を調べます。
+  wrong:
+    a: タイミングだけでは原因を確立できません。
+    b: 兆候が実際の問題を示す可能性もあるため検査します。
+    d: Product Ownerは推測ではなく証拠を使います。

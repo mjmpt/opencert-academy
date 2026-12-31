@@ -1,0 +1,20 @@
+id: cisa-q-0022
+exam: cisa
+lang: es
+scenario: Un miembro del equipo descubre que no puede completar una prueba planificada porque el cliente desactivó la fuente de registros requerida.
+question: ¿Cómo debe responder el líder del encargo?
+options:
+  - id: a
+    text: Evaluar el efecto en el alcance y revisar los procedimientos según sea necesario.
+  - id: b
+    text: Suponer que no hubo eventos porque no existen registros.
+  - id: c
+    text: Pedir al cliente que cree registros sustitutos después del período.
+  - id: d
+    text: Quitar el objetivo del informe sin comentarlo.
+explanation:
+  correct: El líder debe comprender la limitación de evidencia, considerar alternativas y comunicar su efecto en la conclusión.
+  wrong:
+    c: Los registros reconstruidos quizá no sustituyan de forma confiable la evidencia contemporánea.
+    b: La falta de registros no demuestra que no haya ocurrido actividad.
+    d: Una limitación importante no debe omitirse sin explicación.

@@ -1,0 +1,21 @@
+id: cism-q-0025
+exam: cism
+lang: es
+scenario: El sitio de recuperación depende del servicio de identidad de producción. Durante una falla de identidad, el equipo
+  no pudo entrar para restaurar la aplicación crítica.
+question: ¿Qué debe actualizarse primero?
+options:
+- id: a
+  text: Dependencias de recuperación y acceso alterno aprobado
+- id: b
+  text: El informe de estado estándar que indica que el sitio de recuperación está construido
+- id: c
+  text: El folleto del proveedor en la biblioteca de arquitectura
+- id: d
+  text: Solo la prioridad del ticket de soporte del servicio de identidad principal
+explanation:
+  correct: El diseño de recuperación tiene una dependencia compartida crítica. Los responsables de arquitectura y recuperación deben definir y probar una vía alternativa.
+  wrong:
+    b: Que el sitio esté construido no demuestra que pueda recuperar el servicio cuando falla la identidad.
+    c: Un folleto no documenta las dependencias ni el diseño de recuperación de la organización.
+    d: La prioridad de soporte puede ayudar a responder, pero no elimina la dependencia arquitectónica de recuperación.

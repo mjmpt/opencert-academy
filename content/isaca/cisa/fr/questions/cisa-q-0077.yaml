@@ -1,0 +1,20 @@
+id: cisa-q-0077
+exam: cisa
+lang: fr
+scenario: Un dirigeant demande le remplacement d’une plateforme impopulaire sans données de service, analyse de risque ni autres options.
+question: Que doivent demander les décideurs ?
+options:
+  - id: a
+    text: Une démonstration fournisseur seulement
+  - id: b
+    text: Comparer besoin, options, risques, bénéfices et faisabilité
+  - id: c
+    text: Une architecture sans coût ni responsabilité
+  - id: d
+    text: Une approbation immédiate pour éviter les plaintes
+explanation:
+  correct: Une décision défendable compare les solutions et évalue la valeur, le risque et la faisabilité.
+  wrong:
+    c: L’architecture seule omet coût, résultat et responsabilité.
+    d: Les plaintes sont utiles, mais ne suffisent pas à établir le dossier.
+    a: Une démonstration présente des fonctions, pas la viabilité organisationnelle.

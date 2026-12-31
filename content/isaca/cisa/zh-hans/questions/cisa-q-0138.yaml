@@ -1,0 +1,20 @@
+id: cisa-q-0138
+exam: cisa
+lang: zh-hans
+scenario: 恢复测试取回了记录，但使用的旧加密密钥在普通中断期间无法获得。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 备份作业是否在午夜运行。
+  - id: b
+    text: 恢复文件名称是否较短。
+  - id: c
+    text: 数据负责人是否批准所有应用变更。
+  - id: d
+    text: 评估密钥保管和恢复依赖关系。
+explanation:
+  correct: 恢复过程需要能获得使用恢复数据所需的密钥和其他依赖项。
+  wrong:
+    a: 调度时间不能解决密钥可用性。
+    b: 文件名不能决定能否恢复。
+    c: 应用变更审批与密钥恢复不同。

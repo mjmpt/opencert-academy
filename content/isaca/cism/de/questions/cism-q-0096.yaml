@@ -1,0 +1,21 @@
+id: cism-q-0096
+exam: cism
+lang: de
+scenario: Führungskräfte sehen monatliche Zahl von Sicherheitsscans, erkennen aber Abdeckung wichtiger Services und Behebung
+  nicht.
+question: Welcher Kennzahlenentwurf unterstützt Entscheidung besser?
+options:
+- id: a
+  text: Population, Abdeckung, Beleg, Eigentümer und Entscheidungsschwelle definieren
+- id: b
+  text: Scanmengenziel um 25 Prozent erhöhen
+- id: c
+  text: Nur gekaufte Scanlizenzen melden
+- id: d
+  text: Scans und Schulungsabschlüsse zu einer Zahl kombinieren
+explanation:
+  correct: Nützliche Kennzahl nennt Umfang und Ergebnis, Eigentümer und Managementaktion zur Schwelle.
+  wrong:
+    b: Mehr Scans beweisen nicht, dass kritische Services abgedeckt oder Befunde behoben sind.
+    c: Lizenzen sind Input, kein Sicherheitsresultat.
+    d: Unverbundene Aktivitätszahlen ergeben wenig entscheidungsrelevante Summe.

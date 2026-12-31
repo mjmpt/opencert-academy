@@ -1,0 +1,20 @@
+id: cisa-q-0072
+exam: cisa
+lang: fr
+scenario: Un défaut est marqué corrigé après un changement de code, sans nouveau test ni évaluation des fonctions connexes.
+question: Que doit exiger la gestion qualité ?
+options:
+  - id: a
+    text: Un score de satisfaction à la place de la validation technique
+  - id: b
+    text: Retester les corrections et évaluer le risque de régression avant clôture
+  - id: c
+    text: Créer un deuxième ticket identique
+  - id: d
+    text: Clore vite pour réduire le nombre de défauts
+explanation:
+  correct: La clôture doit être étayée par la résolution du défaut et la validation du comportement connexe.
+  wrong:
+    a: La satisfaction donne du contexte, mais ne valide pas le changement technique.
+    d: Une clôture sans validation affaiblit les données de défauts.
+    c: Les tickets en double ne prouvent pas une correction.

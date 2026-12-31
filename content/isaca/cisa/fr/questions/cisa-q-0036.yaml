@@ -1,0 +1,20 @@
+id: cisa-q-0036
+exam: cisa
+lang: fr
+scenario: L’équipe trouve un problème pouvant toucher des données personnelles sensibles et un fournisseur tiers.
+question: Quelle approche de communication est la meilleure ?
+options:
+  - id: a
+    text: Envoyer toutes les données brutes à toute l’équipe projet.
+  - id: b
+    text: Escalader par les voies approuvées vers les parties autorisées.
+  - id: c
+    text: Demander au fournisseur de décider si l’organisation doit escalader.
+  - id: d
+    text: Attendre le rapport annuel puisque le sujet est sensible.
+explanation:
+  correct: Les problèmes sensibles et potentiellement importants doivent être signalés rapidement par des voies autorisées et confidentielles.
+  wrong:
+    a: Une diffusion large peut exposer des données sensibles.
+    d: Le retard peut empêcher une réponse rapide au risque.
+    c: L’organisation conserve la responsabilité de ses décisions d’escalade.

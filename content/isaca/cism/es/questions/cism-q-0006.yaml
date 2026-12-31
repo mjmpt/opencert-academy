@@ -1,0 +1,21 @@
+id: cism-q-0006
+exam: cism
+lang: es
+scenario: Una tienda en línea empieza a procesar tickets de soporte en otro país. El producto quiere reutilizar el periodo
+  de retención sin revisar deberes locales ni el contrato del proveedor nuevo.
+question: ¿Qué debe recomendar seguridad antes del lanzamiento?
+options:
+- id: a
+  text: Pedir al proveedor aplicar su plazo habitual y aceptar el resultado
+- id: b
+  text: Copiar el plazo más largo de cualquier unidad
+- id: c
+  text: Mapear flujos de datos con obligaciones legales y contractuales
+- id: d
+  text: Esperar una solicitud de borrado de un cliente
+explanation:
+  correct: Hay que revisar obligaciones que aplican al nuevo flujo y jurisdicción antes de operarlo.
+  wrong:
+    a: La práctica del proveedor no sustituye el análisis de obligaciones del cliente.
+    b: El plazo más largo puede violar minimización o deberes de eliminación.
+    d: Esperar una solicitud deja el flujo sin evaluación previa.

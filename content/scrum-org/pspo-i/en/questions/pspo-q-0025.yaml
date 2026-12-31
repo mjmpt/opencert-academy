@@ -1,0 +1,50 @@
+id: pspo-q-0025
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Owner sees reports of failed payments but does not know which customer group is affected.
+question: What is the next empirical step?
+options:
+- id: a
+  text: Expose the issue, inspect cases, then adapt.
+- id: b
+  text: Hide the reports until the cause is confirmed.
+- id: c
+  text: Roll back every payment change immediately.
+- id: d
+  text: Ask sales to decide whether the defect is serious.
+answer:
+- a
+explanation:
+  correct: Transparency and inspection help the Scrum Team understand the state. The response should reflect evidence and
+    risk, not concealment or an unsupported broad action.
+  wrong:
+    b: Concealing evidence prevents inspection and delays learning.
+    c: A rollback may be right in a severe case, but the scope should follow evidence and risk.
+    d: Sales can provide customer context but is not the sole source of product evidence.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

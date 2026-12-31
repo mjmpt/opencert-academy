@@ -1,0 +1,21 @@
+id: cisa-q-0074
+exam: cisa
+lang: de
+scenario: Projekt gilt als grün trotz verpasster Meilensteine und ungelöster Risiken. Bericht zeigt nur
+  erledigte Aufgaben.
+question: Was soll Aufsicht verlangen?
+options:
+- id: a
+  text: Prognose, Risiken, Abhängigkeiten und nötige Entscheidungen berichten.
+- id: b
+  text: Positiveres Statuslabel zur Vertrauenspflege.
+- id: c
+  text: Abhängigkeiten aus Plan entfernen.
+- id: d
+  text: Risikobericht bis Implementierung aufschieben.
+explanation:
+  correct: Governancebericht unterstützt zeitnahe Entscheidungen und zeigt Risiken.
+  wrong:
+    d: Bei Umsetzung zu beginnen ist für wesentliche Risiken zu spät.
+    b: Irreführender Status verzögert Korrektur.
+    c: Abhängigkeiten beeinflussen Lieferung und bleiben sichtbar.

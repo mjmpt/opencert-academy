@@ -1,0 +1,20 @@
+id: cisa-q-0151
+exam: cisa
+lang: fr
+scenario: Un changement de rôle RH atteint la plateforme d’identité, mais pas une application financière ancienne.
+question: Quel contrôle IAM doit être amélioré ?
+options:
+  - id: a
+    text: Un formulaire d’accès plus long
+  - id: b
+    text: Un redémarrage mensuel
+  - id: c
+    text: Un mot de passe utilisateur plus fort
+  - id: d
+    text: Retirer ou rapprocher les accès après changement de rôle
+explanation:
+  correct: Les contrôles de cycle de vie doivent propager les changements à toutes les applications concernées.
+  wrong:
+    c: L’authentification forte ne retire pas les anciens droits.
+    b: Le redémarrage ne corrige pas les accès.
+    a: Un formulaire long ne garantit pas la fin du provisionnement.

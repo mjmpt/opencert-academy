@@ -1,0 +1,20 @@
+id: pspo-q-0082
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal旨在降低客户注册时的投入。某项功能会增加客户操作，却能降低内部支持成本。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 因为支持成本降低就批准。
+- id: b
+  text: 依据Product Goal检查这项取舍。
+- id: c
+  text: 客户操作绝不能增加，所以拒绝。
+- id: d
+  text: 把Product Goal改成支持成本目标。
+explanation:
+  correct: 产品价值包括客户和业务背景。应对照目标检查取舍，不要只看单一指标。
+  wrong:
+    a: 支持成本降低可能被客户负担变差抵消。
+    c: 取舍需要背景，没有哪个单一指标永远绝对。
+    d: 局部成本目标可能扭曲预期产品结果。

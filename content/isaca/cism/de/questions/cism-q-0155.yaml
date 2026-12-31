@@ -1,0 +1,21 @@
+id: cism-q-0155
+exam: cism
+lang: de
+scenario: Meldeübung bestand letztes Quartal. Danach verlagerte Organisation Kundendaten zu Anbieterplattform mit eigenem
+  Vorfallweg.
+question: Was sollte Programmeigentümer vor Verweis auf früheres Ergebnis tun?
+options:
+- id: a
+  text: Früheren Erfolg als aktuell werten, da Richtlinie gleich blieb
+- id: b
+  text: Anbieter Übungsgültigkeit bestätigen lassen
+- id: c
+  text: Rollen und Belege nach Abhängigkeitsänderung neu bewerten
+- id: d
+  text: Anbieterkommunikation aus Übung entfernen
+explanation:
+  correct: Geänderte Abhängigkeit kann Zeit, Belege und Zuständigkeit ändern; früheren Test neu bewerten.
+  wrong:
+    a: Gleiche Richtlinie kann weiterhin auf geändertem Anbieterweg beruhen.
+    b: Anbieterzusicherung testet Kundenfreigabe und Meldeablauf nicht.
+    d: Anbieter auszuschließen lässt neue, für Zustellung relevante Abhängigkeit weg.

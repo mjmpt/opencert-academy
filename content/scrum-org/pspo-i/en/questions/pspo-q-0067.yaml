@@ -1,0 +1,50 @@
+id: pspo-q-0067
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service dashboard counts every login as a successful customer outcome.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Use the login count because it is easy to measure.
+- id: b
+  text: Set a higher login target.
+- id: c
+  text: Check whether login reflects task success.
+- id: d
+  text: Remove customer interviews from evidence.
+answer:
+- c
+explanation:
+  correct: A login is an activity signal, not necessarily a customer outcome. Define the decision and inspect relevant task
+    success.
+  wrong:
+    a: Ease of measurement does not make a measure meaningful.
+    b: A higher target can amplify the wrong incentive.
+    d: Interviews can add context to product data.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

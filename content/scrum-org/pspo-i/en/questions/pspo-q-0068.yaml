@@ -1,0 +1,49 @@
+id: pspo-q-0068
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Developer asks the Product Owner to choose between two database designs. The difference affects operating cost
+  but not customer behavior.
+question: Which Scrum accountability should guide the response?
+options:
+- id: a
+  text: Choose the design with the most features.
+- id: b
+  text: Ask stakeholders to vote on the database.
+- id: c
+  text: Ask the Scrum Master to approve the design.
+- id: d
+  text: Clarify cost constraints and let Developers choose the technical approach.
+answer:
+- d
+explanation:
+  correct: The Product Owner clarifies product and cost constraints. Developers decide how to build the Increment.
+  wrong:
+    a: Feature count may not be relevant to the technical tradeoff.
+    b: Stakeholders do not own technical implementation decisions.
+    c: The Scrum Master does not approve architecture choices.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

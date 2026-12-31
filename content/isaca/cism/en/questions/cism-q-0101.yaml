@@ -1,0 +1,48 @@
+id: cism-q-0101
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: HR sends contractor end dates to identity management, but one application remains active because the interface silently
+  rejects records without a manager ID.
+question: What should the control owner change?
+options:
+- id: a
+  text: Route rejected departures through an owned exception path
+- id: b
+  text: Tell HR to stop sending contractor events
+- id: c
+  text: Close the application access ticket after identity management accepts the record
+- id: d
+  text: Use a shared application account for all contractors
+answer:
+- a
+explanation:
+  correct: A control integration must make failures visible and route them to an owner who can complete or correct the handoff.
+  wrong:
+    b: The source event is needed; stopping it would make offboarding less reliable.
+    c: Acceptance by an upstream system does not prove access was removed in the application.
+    d: Shared accounts reduce accountability and do not resolve the rejected event.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control implementation and integrations
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

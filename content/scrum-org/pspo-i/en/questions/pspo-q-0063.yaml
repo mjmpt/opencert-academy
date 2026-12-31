@@ -1,0 +1,48 @@
+id: pspo-q-0063
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pilot reduces average call time but increases repeat calls from customers who need language assistance.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Scale because average call time improved.
+- id: b
+  text: Remove repeat callers from the metric.
+- id: c
+  text: Inspect affected users’ language needs.
+- id: d
+  text: Wait for the annual satisfaction survey.
+answer:
+- c
+explanation:
+  correct: An average can hide harm to a group. The Product Owner should inspect the outcome and consider an adaptation.
+  wrong:
+    a: The aggregate improvement does not represent every customer outcome.
+    b: Excluding affected customers conceals the product impact.
+    d: Waiting a year delays useful inspection of a current issue.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

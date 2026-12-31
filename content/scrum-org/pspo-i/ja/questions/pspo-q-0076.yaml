@@ -1,0 +1,20 @@
+id: pspo-q-0076
+exam: pspo-i
+lang: ja
+scenario: チームはIncrementを完成し顧客需要が増えていますが、サポート部門には広い展開を支える能力がありません。
+question: どのリリース判断が妥当ですか。
+options:
+- id: a
+  text: 需要が大きいので全顧客に展開する。
+- id: b
+  text: 次のSprint Reviewまでリリースを待つ。
+- id: c
+  text: サポート負担を減らすためDefinition of Doneを下げる。
+- id: d
+  text: 展開範囲とサポート能力を合わせて計画する。
+explanation:
+  correct: リリース計画では価値と運用準備を検討します。需要だけでは広い展開が安全とは言えません。
+  wrong:
+    a: 大規模展開はサポートを圧迫し、顧客成果を損なう可能性があります。
+    b: Reviewはリリースの関門ではありません。
+    c: 品質基準を変えてもサポート能力は増えません。

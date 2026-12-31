@@ -1,0 +1,21 @@
+id: cisa-q-0100
+exam: cisa
+lang: de
+scenario: Laptops wurden gekauft, aber Garantie, Nutzer, Verschlüsselung und Ausmusterungstermin nicht
+  erfasst.
+question: Welche Lebenszykluslücke ist am erheblichsten?
+options:
+- id: a
+  text: Inventar hat zu viele Spalten.
+- id: b
+  text: Eigentum und Ausmusterung sind schwer nachzuverfolgen.
+- id: c
+  text: Nur Garantieangabe fehlt.
+- id: d
+  text: Laptops sind zu neu gekauft.
+explanation:
+  correct: Assetverwaltung unterstützt Eigentum und Schutz von Erwerb bis Entsorgung.
+  wrong:
+    d: Kaufdatum allein behandelt Lebenszyklusaufsicht nicht.
+    a: Nützliche Inventarfelder verbessern Steuerung.
+    c: Mehrere Lebenszyklusdaten fehlen.

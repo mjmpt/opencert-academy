@@ -1,0 +1,20 @@
+id: cisa-q-0038
+exam: cisa
+lang: fr
+scenario: L’audit interne suit le délai de publication des rapports, mais pas la récurrence des constats d’une mission à l’autre.
+question: Qu’est-ce qui renforcerait le programme qualité ?
+options:
+  - id: a
+    text: Demander aux équipes auditées si elles sont d’accord avec les constats.
+  - id: b
+    text: Réduire la revue de supervision pour publier plus vite.
+  - id: c
+    text: Mesurer seulement le nombre de missions terminées.
+  - id: d
+    text: Utiliser les constats récurrents pour améliorer les méthodes d’audit.
+explanation:
+  correct: L’amélioration qualité utilise les résultats et problèmes récurrents pour améliorer le processus d’audit.
+  wrong:
+    b: Réduire la revue peut affaiblir les protections qualité.
+    c: Le volume seul dit peu sur l’efficacité de l’audit.
+    a: L’accord n’est pas un indicateur approprié de qualité.

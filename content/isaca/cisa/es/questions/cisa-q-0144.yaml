@@ -1,0 +1,20 @@
+id: cisa-q-0144
+exam: cisa
+lang: es
+scenario: Una prueba de conmutación por error identifica que las credenciales de emergencia están en una bóveda accesible solo mediante la cuenta del proveedor que falló.
+question: ¿Cuál es el defecto clave del plan?
+options:
+  - id: a
+    text: La bóveda tiene un registro de acceso.
+  - id: b
+    text: Las credenciales se guardan electrónicamente.
+  - id: c
+    text: El entorno principal tiene un administrador.
+  - id: d
+    text: Las credenciales de recuperación dependen del sistema que falló.
+explanation:
+  correct: El acceso de recuperación debe seguir disponible cuando la identidad o cuenta principal no lo esté.
+  wrong:
+    b: El almacenamiento electrónico puede ser aceptable con controles adecuados.
+    c: Tener un administrador no demuestra que exista un acceso alternativo.
+    a: El registro es útil, pero no resuelve la dependencia.

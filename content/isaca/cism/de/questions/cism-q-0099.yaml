@@ -1,0 +1,20 @@
+id: cism-q-0099
+exam: cism
+lang: de
+scenario: Dashboard wird nach Übernahme grün, schließt aber erworbenes Unternehmen bis Systemintegration aus.
+question: Wie sollte Führungsbericht Ergebnis zeigen?
+options:
+- id: a
+  text: Grün zeigen und Übernahme für Trend weglassen
+- id: b
+  text: Umfang, Ausschlüsse, Risiko und Integrationsplan berichten
+- id: c
+  text: Erworbene Systeme vor Prüfung als abgedeckt zählen
+- id: d
+  text: Alle historischen Daten löschen, da Population sich änderte
+explanation:
+  correct: Bericht legt Umfang und Ausschluss offen, damit Leitung Ergebnis und Exposition versteht.
+  wrong:
+    a: Ausschluss zu verschweigen vermittelt falsche Unternehmensabdeckung.
+    c: Ungeprüfte Systeme dürfen nicht als abgedeckt gemeldet werden.
+    d: Historischer Trend bleibt nützlich, wenn Populationswechsel erklärt ist.

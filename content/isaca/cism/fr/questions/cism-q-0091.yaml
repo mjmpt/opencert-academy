@@ -1,0 +1,22 @@
+id: cism-q-0091
+exam: cism
+lang: fr
+scenario: Un portail de prestations voit des tentatives de prise de contrôle de comptes. Un contrôle proposé exige que chaque
+  demandeur utilise un téléphone intelligent, mais certaines personnes ont besoin d’une aide assistée.
+question: Que doit faire la personne qui conçoit le contrôle ?
+options:
+- id: a
+  text: Évaluer la menace et le flux de travail avec le propriétaire du service
+- id: b
+  text: Déployer la règle réservée au téléphone intelligent, car le contrôle le plus strict est toujours préférable
+- id: c
+  text: Ne pas modifier les accès actuels avant la prochaine revue annuelle
+- id: d
+  text: Supprimer toute récupération de compte parce qu’elle peut être détournée
+explanation:
+  correct: Le choix du contrôle doit traiter la menace tout en tenant compte de la finalité métier, de l’impact utilisateur
+    et des protections alternatives.
+  wrong:
+    b: La restriction la plus forte peut bloquer un service légitime et n’a pas été évaluée selon les besoins des utilisateurs.
+    c: Les tentatives connues exigent une évaluation plutôt qu’une attente sans action.
+    d: Supprimer la récupération peut empêcher un accès légitime et ne constitue pas une conception de contrôle complète.

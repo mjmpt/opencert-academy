@@ -1,0 +1,21 @@
+id: cism-q-0047
+exam: cism
+lang: es
+scenario: El servicio de imágenes de un hospital tiene puntaje bajo porque no hay cortes registrados. Su única prueba de restauración
+  falló y los médicos dependen del servicio en urgencias.
+question: ¿Qué dato debe influir en la evaluación?
+options:
+- id: a
+  text: Ausencia de incidentes como única evidencia
+- id: b
+  text: Validar restauración e impacto clínico
+- id: c
+  text: Cantidad de servidores del entorno
+- id: d
+  text: Declaración general de disponibilidad del proveedor
+explanation:
+  correct: La prueba fallida y la función clínica contradicen la lectura basada solo en historial de cortes.
+  wrong:
+    a: La ausencia de incidentes no demuestra capacidad de recuperación.
+    c: El número de servidores no mide consecuencias ni restaurabilidad.
+    d: Una declaración general no sustituye evidencia del servicio concreto.

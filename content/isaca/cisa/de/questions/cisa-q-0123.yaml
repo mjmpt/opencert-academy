@@ -1,0 +1,21 @@
+id: cisa-q-0123
+exam: cisa
+lang: de
+scenario: Administrator nutzt gemeinsames Konto, um Kundenlimit zu ändern. Protokoll enthält Konto, aber
+  weder Person noch genehmigtes Ticket.
+question: Welche Schlussfolgerung stützen Belege?
+options:
+- id: a
+  text: Limitänderung fand nicht statt.
+- id: b
+  text: Benannte Person nahm Änderung vor.
+- id: c
+  text: Aufzeichnungen können nicht zeigen, wer Änderung ausführte.
+- id: d
+  text: Änderung war genehmigt, weil Konto privilegiert ist.
+explanation:
+  correct: Gemeinsame Kennung und fehlende Änderungsverknüpfung schwächen Zuordnung und Freigabe.
+  wrong:
+    a: Aufzeichnung stützt Aktivität, Details sind begrenzt.
+    b: Protokoll identifiziert keine Person.
+    d: Privileg belegt keine Freigabe konkreter Aktion.

@@ -1,0 +1,50 @@
+id: cisa-q-0075
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A vendor delivers a key module, but the project team has not assigned responsibility for testing the integration
+  or accepting the result.
+question: What should the project owner establish?
+options:
+- id: a
+  text: A vendor invoice approval as the only completion check
+- id: b
+  text: A public announcement before testing
+- id: c
+  text: An assumption that the module is acceptable because it compiles
+- id: d
+  text: Assign integration testing and acceptance ownership
+answer:
+- d
+explanation:
+  correct: Ownership and acceptance criteria must cover integrated outcomes, including supplier deliverables.
+  wrong:
+    a: Payment approval does not establish functional or control acceptance.
+    c: Compilation does not prove requirements or interfaces work.
+    b: Communication does not validate the deliverable.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Project Governance and Management
+  - Apply project management methodologies to the audit process
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - System and Services Acquisition
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

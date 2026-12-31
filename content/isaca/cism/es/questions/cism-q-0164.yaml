@@ -1,0 +1,21 @@
+id: cism-q-0164
+exam: cism
+lang: es
+scenario: El primer informe identifica una cuenta afectada. Un log posterior de nube muestra un segundo token desde la red
+  de un proveedor.
+question: ¿Qué debe hacer el responsable?
+options:
+- id: a
+  text: Mantener el alcance original porque fue aprobado
+- id: b
+  text: Actualizar alcance y cronología, y reevaluar impacto y escalamiento
+- id: c
+  text: Borrar el informe inicial para evitar versiones distintas
+- id: d
+  text: Suponer que el token del proveedor estaba autorizado
+explanation:
+  correct: La nueva evidencia requiere una revisión trazable del alcance y de las obligaciones de respuesta.
+  wrong:
+    a: Mantener el alcance ignora evidencia relevante recién obtenida.
+    c: Borrar el informe elimina el historial de cómo cambió la evaluación.
+    d: La ubicación de red del proveedor no demuestra que el token estuviera autorizado.

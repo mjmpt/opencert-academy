@@ -1,0 +1,49 @@
+id: cism-q-0118
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The provider meets its uptime service level, but a customer incident was delayed because the provider’s notice went
+  to an unmonitored shared mailbox.
+question: What should the service owner improve?
+options:
+- id: a
+  text: Assign responsibility for notice, escalation and proof of delivery
+- id: b
+  text: The provider’s public status page color scheme
+- id: c
+  text: The number of supplier questionnaires sent each year
+- id: d
+  text: The contract renewal date only
+answer:
+- a
+explanation:
+  correct: The service-level measure does not address incident notice handling. The customer needs a monitored internal route
+    and accountable response.
+  wrong:
+    b: A status page’s appearance does not fix a missed notice.
+    c: Questionnaire volume does not ensure the notice reaches an owner.
+    d: Renewal timing does not resolve the current notification workflow.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - management of external services
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Cybersecurity Supply Chain Risk Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

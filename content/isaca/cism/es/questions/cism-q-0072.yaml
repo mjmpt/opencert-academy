@@ -1,0 +1,23 @@
+id: cism-q-0072
+exam: cism
+lang: es
+scenario: Un proveedor puede clasificar alertas nocturnas, pero el contrato no dice quién puede aislar
+  producción ni cómo se revisa evidencia.
+question: ¿Qué debe definirse antes de iniciar?
+options:
+- id: a
+  text: Definir los límites del proveedor, el escalamiento y la revisión de evidencia
+- id: b
+  text: Exigir que el proveedor resuelva todas las alertas sin intervención del cliente
+- id: c
+  text: Definir solo un nivel de servicio para acusar recibo de tickets
+- id: d
+  text: Dar al proveedor acceso permanente de administrador a todos los sistemas
+explanation:
+  correct: Antes de depender del proveedor, la organización debe definir las responsabilidades operativas,
+    la autoridad para decidir, el escalamiento y la revisión de aseguramiento.
+  wrong:
+    b: El proveedor no puede tomar todas las decisiones empresariales y quizá no tenga autoridad para
+      aislar producción.
+    c: El tiempo de acuse no define los límites de actuación ni demuestra que los resultados sean eficaces.
+    d: El acceso amplio y permanente no es una opción predeterminada adecuada y crea más exposición.

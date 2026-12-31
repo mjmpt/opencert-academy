@@ -1,0 +1,48 @@
+id: cism-q-0108
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A control assessor cannot inspect a production configuration because the test account lacks permission. The control
+  owner offers a screenshot from a sandbox.
+question: How should the test result be recorded?
+options:
+- id: a
+  text: Mark inconclusive and request scoped evidence
+- id: b
+  text: As passed because the sandbox screenshot looks correct
+- id: c
+  text: As a confirmed production failure because access was denied
+- id: d
+  text: As closed because the owner cooperated
+answer:
+- a
+explanation:
+  correct: The production control was not tested. The limitation and next evidence step should be recorded without overclaiming.
+  wrong:
+    b: Sandbox evidence may not reflect production configuration.
+    c: A test access limitation is not proof that the production control failed.
+    d: Cooperation does not establish control effectiveness or resolve the evidence gap.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control testing and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

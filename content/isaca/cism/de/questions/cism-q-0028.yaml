@@ -1,0 +1,22 @@
+id: cism-q-0028
+exam: cism
+lang: de
+scenario: Eine Geschäftseinheit übernimmt Rahmenkontrolle, die Teams mit aktuellem Personal nicht betreiben können. Führung
+  markiert sie als erledigt, weil Richtlinie darauf verweist.
+question: Was ist der beste nächste Schritt?
+options:
+- id: a
+  text: Belege validieren und realistischen Eigentümer zuweisen
+- id: b
+  text: Richtlinienverweis als Beweis funktionierender Kontrolle annehmen
+- id: c
+  text: Kontrolle ohne Begründung aus Rahmen entfernen
+- id: d
+  text: Rahmenherausgeber bitten, Kontrolle fernzubetreiben
+explanation:
+  correct: Zuordnung und Richtlinienverweis belegen keine Umsetzung. Organisation prüft Fähigkeit, Belege und verantwortlichen
+    Eigentümer.
+  wrong:
+    b: Richtlinienverweis zeigt Absicht, nicht Betriebswirksamkeit.
+    c: Unerklärte Entfernung verschleiert Lücke und kann Pflichten verletzen.
+    d: Rahmenherausgeber übernimmt keine Betriebsverantwortung der Organisation.

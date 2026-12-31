@@ -1,0 +1,20 @@
+id: pspo-q-0040
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint中出现新的合规限制。目标仍有价值，但一个已选事项无法实现。
+question: 应该怎么做？
+options:
+- id: a
+  text: 即使计划行不通，也保留所有已选事项。
+- id: b
+  text: Product Owner为每个人分配替代工作。
+- id: c
+  text: 任何限制都会使计划失效，因此取消Sprint。
+- id: d
+  text: 与Developers重新协商范围并保留目标。
+explanation:
+  correct: 随着团队获取新信息，可以澄清和重新协商范围。Developers调整计划，Product Owner参与产品取舍。
+  wrong:
+    a: 新证据出现时，Sprint计划可以改变。
+    b: Product Owner不分配个人工作。
+    c: 出现新限制不代表Goal自动过时。

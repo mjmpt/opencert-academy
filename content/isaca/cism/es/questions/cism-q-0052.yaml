@@ -1,0 +1,21 @@
+id: cism-q-0052
+exam: cism
+lang: es
+scenario: Una unidad propone seguro cibernético como única respuesta a una brecha de acceso a datos. El dueño quiere detener
+  el monitoreo al comprar la póliza.
+question: ¿Qué debe explicar el responsable?
+options:
+- id: a
+  text: El seguro transfiere parte de la pérdida financiera, no los deberes de control
+- id: b
+  text: El seguro transfiere automáticamente toda consecuencia legal y operativa
+- id: c
+  text: El monitoreo deja de ser necesario con póliza vigente
+- id: d
+  text: La brecha ya no necesita dueño después de comprar el seguro
+explanation:
+  correct: El seguro puede cubrir pérdidas, pero no reemplaza controles ni gestión de riesgo.
+  wrong:
+    b: Una póliza no transfiere todas las obligaciones o consecuencias.
+    c: Monitorear sigue siendo necesario para detectar y responder a eventos.
+    d: El riesgo requiere un responsable aunque exista cobertura.

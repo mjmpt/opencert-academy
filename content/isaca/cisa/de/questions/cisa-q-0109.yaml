@@ -1,0 +1,21 @@
+id: cisa-q-0109
+exam: cisa
+lang: de
+scenario: Abteilung nutzt selbst erstellte Tabelle für Kundenkredite. Entwickler ging; Änderungsverlauf
+  und unabhängige Prüfung fehlen.
+question: Was sollte Auditor zuerst empfehlen?
+options:
+- id: a
+  text: Als harmlos betrachten, weil offizielles System fehlt.
+- id: b
+  text: Eigentum, Wirkung, Logik und Zugriff beurteilen.
+- id: c
+  text: Tabelle vor Verständnis löschen.
+- id: d
+  text: Ehemaligen Entwickler aktuelle Berechnung genehmigen lassen.
+explanation:
+  correct: Nutzerwerkzeuge werden nach Geschäfts- und Kontrollrisiko inventarisiert und bewertet.
+  wrong:
+    c: Sofortige Löschung kann Betrieb stören und Beleg zerstören.
+    d: Ehemaliger Entwickler ist womöglich nicht verfügbar oder unabhängig.
+    a: Inoffizielles Werkzeug kann wichtige Daten und Entscheidung beeinflussen.

@@ -1,0 +1,22 @@
+id: cism-q-0058
+exam: cism
+lang: fr
+scenario: Un contrôle d’identité partagé sert trois produits. L’équipe de contrôle gère le connecteur, tandis que chaque propriétaire
+  produit approuve les rôles métier.
+question: Comment représenter les responsabilités?
+options:
+- id: a
+  text: Désigner l’équipe connecteur comme propriétaire du risque métier de chaque produit
+- id: b
+  text: Attribuer le risque à un comité sans nommer de rôle responsable
+- id: c
+  text: Désigner les propriétaires de risque de service et du contrôle partagé
+- id: d
+  text: Supprimer les propriétaires produits car l’identité est gérée centralement
+explanation:
+  correct: La responsabilité du contrôle partagé ne supprime pas celle de chaque service. Les risques de service et du contrôle
+    partagé doivent avoir des responsables.
+  wrong:
+    a: L’équipe connecteur exploite un contrôle, mais ne possède pas automatiquement le risque métier de chaque produit.
+    b: Un comité peut gouverner les décisions, mais un rôle doit tout de même répondre de la responsabilité.
+    d: La gestion centralisée de l’identité n’élimine pas les décisions métier sur les accès produits.

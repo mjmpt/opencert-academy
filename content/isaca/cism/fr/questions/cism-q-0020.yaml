@@ -1,0 +1,23 @@
+id: cism-q-0020
+exam: cism
+lang: fr
+scenario: 'Une banque a trois initiatives stratégiques en concurrence pour un budget limité : protéger un parcours d’identité
+  critique, renouveler un laboratoire à faible impact et améliorer la reprise du service client.'
+question: Quel critère doit guider la priorité?
+options:
+- id: a
+  text: L’initiative dont la démonstration technologique est la plus visible
+- id: b
+  text: Le projet dont le calendrier d’implémentation est le plus facile
+- id: c
+  text: Évaluer les objectifs, l’appétit pour le risque, l’impact et les dépendances
+- id: d
+  text: Partager le budget également pour donner la même somme à chaque équipe
+explanation:
+  correct: Les priorités stratégiques doivent refléter les résultats d’entreprise, le risque, les dépendances et la capacité,
+    plutôt que la seule visibilité ou facilité.
+  wrong:
+    a: Une démonstration aide parfois à présenter un projet, mais ne constitue pas à elle seule une priorité métier ou de
+      risque.
+    b: Un calendrier facile peut laisser sans traitement un risque d’entreprise plus important.
+    d: Un financement égal ignore les différences d’impact sur les services et de niveau de risque.

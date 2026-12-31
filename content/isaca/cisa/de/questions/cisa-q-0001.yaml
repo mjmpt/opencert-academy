@@ -1,0 +1,24 @@
+id: cisa-q-0001
+exam: cisa
+lang: de
+scenario: Eine Payroll-Managerin bittet einen Auditor, eine dokumentierte Genehmigungsausnahme
+  zu entfernen, weil kein Verlust festgestellt wurde.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Nachweise sichern und die Ausnahme bewerten.
+- id: b
+  text: Das Prüfungskriterium durch die Erklärung der Managerin ersetzen.
+- id: c
+  text: Die Managerin vor Abschluss der Prüfung wegen Betrugs melden.
+- id: d
+  text: Die Ausnahme löschen, weil kein finanzieller Verlust eingetreten ist.
+explanation:
+  correct: Der Auditor sollte relevante Nachweise aufbewahren und feststellen, was
+    sie belegen. Das Ausbleiben eines bekannten Verlusts beweist nicht, dass die Kontrolle
+    funktioniert hat.
+  wrong:
+    d: Das Löschen einer belegten Ausnahme würde die Aufzeichnung verzerren.
+    c: Eine Kontrollausnahme belegt für sich allein keinen Betrug.
+    b: Eine Änderung der Kriterien nach Sichtung der Ergebnisse beeinträchtigt eine
+      objektive Bewertung.

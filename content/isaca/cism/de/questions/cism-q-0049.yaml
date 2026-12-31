@@ -1,0 +1,22 @@
+id: cism-q-0049
+exam: cism
+lang: de
+scenario: Risikobericht mittelt Portal-, Lohn- und Bildgebungswerte. Durchschnitt ist mittel, doch Bildgebungsszenario hoher
+  Wirkung überschreitet Toleranz des Eigentümers.
+question: Was sollte Bericht tun?
+options:
+- id: a
+  text: Durchschnitt als einziges Ergebnis für einfachen Vergleich behalten
+- id: b
+  text: Szenario, Eigentümerentscheidung und Portfoliokontext getrennt zeigen
+- id: c
+  text: Bildgebung entfernen, da sie Mittelwert verzerrt
+- id: d
+  text: Bildgebungswert senken, bis Portfolio Toleranz einhält
+explanation:
+  correct: Portfoliomittel kann wesentliches Risiko verbergen. Führung braucht Szenario, Eigentümer und Entscheidung sowie
+    Gesamtzusammenhang.
+  wrong:
+    a: Ein Mittelwert verdeckt Servicesexposition über Toleranz.
+    c: Kritischen Service zu entfernen macht Bericht weniger repräsentativ.
+    d: Wert an Toleranz anzupassen stellt Bewertung falsch dar.

@@ -1,0 +1,20 @@
+id: pspo-q-0029
+exam: pspo-i
+lang: ja
+scenario: 顧客、サポート担当、規制当局が新しい登録変更について異なるリスクを説明しました。
+question: Product Ownerは何をすべきですか。
+options:
+- id: a
+  text: 視点と制約を比べ、順序を説明する。
+- id: b
+  text: 規制当局に全Backlog itemの順序を決めさせる。
+- id: c
+  text: 顧客は製品を使うので顧客案を選ぶ。
+- id: d
+  text: Developersだけにステークホルダーの対立を解決させる。
+explanation:
+  correct: ステークホルダーは異なる背景を提供します。Product Ownerは証拠と制約を検討し、順序付けに説明責任を持ちます。
+  wrong:
+    b: 規制制約は重要ですが、規制当局が全ての製品作業を自動的に順序付けるわけではありません。
+    c: 顧客の意見は重要ですが、全てのニーズや制約を代表するとは限りません。
+    d: Developersは技術知識を加えますが、製品のトレードオフはProduct Ownerの責任です。

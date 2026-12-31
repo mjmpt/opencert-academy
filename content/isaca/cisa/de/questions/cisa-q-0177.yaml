@@ -1,0 +1,21 @@
+id: cisa-q-0177
+exam: cisa
+lang: de
+scenario: Team schließt Schwachstellentickets nach Patchverteilung, ohne Installation oder betroffene
+  Systeme erneut zu prüfen.
+question: Welche Testkontrolle fehlt?
+options:
+- id: a
+  text: Wiederholungstest in betroffener Umgebung.
+- id: b
+  text: Zweite Scannerlizenz.
+- id: c
+  text: Monatliche Sitzung zu offenen Tickets.
+- id: d
+  text: Neue Schweregradskala.
+explanation:
+  correct: Behebung ist vor Abschluss im Zielsystem zu validieren.
+  wrong:
+    b: Mehr Lizenz belegt Nachtest nicht.
+    c: Sitzung beweist Patch nicht.
+    d: Skala verifiziert Behandlung nicht.

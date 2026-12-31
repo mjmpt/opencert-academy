@@ -1,0 +1,21 @@
+id: cisa-q-0139
+exam: cisa
+lang: de
+scenario: Kontinuitätsplan nennt Fernarbeit, doch bei Ausfall primärer Identität erreichen Beschäftigte
+  Systeme nicht.
+question: Was muss Plan behandeln?
+options:
+- id: a
+  text: Zahl entfernter Beschäftigter.
+- id: b
+  text: Alternative Authentifizierung für Kontinuitätsbetrieb bereitstellen.
+- id: c
+  text: Ob Plan Titelseite hat.
+- id: d
+  text: Ob Laptops neue Namen bekommen.
+explanation:
+  correct: Kontinuität berücksichtigt Abhängigkeiten, die im selben Ereignis ausfallen können.
+  wrong:
+    c: Dokumentgestaltung aktiviert Service nicht.
+    a: Kopfzahl belegt Fähigkeit nicht.
+    d: Gerätename löst Zugriff nicht.

@@ -1,0 +1,22 @@
+id: cism-q-0017
+exam: cism
+lang: fr
+scenario: Une plateforme antifraude proposée consommera des événements d’identité client. Le dossier prévoit une baisse des
+  pertes, mais la banque n’a vérifié ni la qualité des événements ni les effectifs pour examiner les alertes.
+question: Quel point faut-il résoudre avant de tenir le bénéfice prévu pour fiable?
+options:
+- id: a
+  text: Vérifier si la prévision utilise le paquet de licences préféré du fournisseur
+- id: b
+  text: Valider les hypothèses stratégiques sur les données et la capacité
+- id: c
+  text: Vérifier si la plateforme peut être déployée avant tous les autres projets
+- id: d
+  text: Utiliser le nombre de déploiements comme résultat principal de la feuille de route
+explanation:
+  correct: Le résultat attendu dépend de données utilisables et de personnel capable d’examiner les signaux. Il faut valider
+    ces hypothèses avant de revendiquer le bénéfice.
+  wrong:
+    a: Le choix des licences influe sur le coût, mais ne valide pas la réduction de risque prévue.
+    c: La priorité du calendrier ne prouve pas que la plateforme atteindra le résultat attendu.
+    d: Le nombre de déploiements mesure une activité de livraison, pas l’évolution de l’exposition à la fraude.

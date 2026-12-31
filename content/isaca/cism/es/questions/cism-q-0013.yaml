@@ -1,0 +1,21 @@
+id: cism-q-0013
+exam: cism
+lang: es
+scenario: La cuenta de un contratista siguió activa después de su salida. RR. HH. envió el aviso, pero aplicaciones dice que
+  identidad era responsable de quitar acceso.
+question: ¿Qué debe revisar primero la organización?
+options:
+- id: a
+  text: Si RR. HH. debe dejar de enviar avisos de salida
+- id: b
+  text: Confirmar dueño, tarea y escalamiento ante fallos
+- id: c
+  text: Si contratistas deben compartir cuentas
+- id: d
+  text: Si la aplicación debe desactivar todas las cuentas sin revisión
+explanation:
+  correct: Hay que revisar el traspaso entre aviso, revocación y escalamiento de una falla.
+  wrong:
+    a: El aviso de RR. HH. es necesario; el problema es la responsabilidad tras recibirlo.
+    c: Compartir cuentas reduce atribución y no corrige revocación tardía.
+    d: Desactivar sin revisión puede afectar cuentas vigentes y no aclara el traspaso.

@@ -1,0 +1,50 @@
+id: cisa-q-0106
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A payment integration times out after the source system commits a transaction but before the destination confirms
+  receipt.
+question: What should the auditor examine?
+options:
+- id: a
+  text: Whether both systems use the same screen layout
+- id: b
+  text: Control retries and reconcile for loss or duplication
+- id: c
+  text: Whether the timeout occurred during business hours
+- id: d
+  text: Whether the integration has a project name
+answer:
+- b
+explanation:
+  correct: Ambiguous transaction state requires controlled retries and reconciliation.
+  wrong:
+    a: Interface appearance does not protect transaction integrity.
+    c: The issue can occur regardless of time of day.
+    d: Naming does not address the failure mode.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - System Interfaces
+  - Evaluate the organization's database management practices
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - System and Communications Protection
+  - Audit and Accountability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

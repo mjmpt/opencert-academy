@@ -1,0 +1,20 @@
+id: cisa-q-0042
+exam: cisa
+lang: fr
+scenario: Le conseil approuve un objectif de vente numérique, mais les équipes technologiques n’ont pas de responsable des dépendances transversales ni des arbitrages de risque.
+question: Quelle amélioration de gouvernance est la plus pertinente ?
+options:
+  - id: a
+    text: Mesurer seulement les dates de livraison des projets
+  - id: b
+    text: Transférer toutes les décisions technologiques au centre de support
+  - id: c
+    text: Attribuer les droits de décision et la supervision métier
+  - id: d
+    text: Laisser les fournisseurs fixer les priorités de l’entreprise
+explanation:
+  correct: La gouvernance doit aligner le pouvoir de décision, la responsabilité et les choix technologiques sur les besoins métier.
+  wrong:
+    d: Les fournisseurs rendent des services, mais ne fixent pas les priorités de l’organisation.
+    b: Les équipes de support opérationnel ne remplacent pas la supervision de l’entreprise.
+    a: Le respect du calendrier ne traite pas à lui seul l’alignement stratégique ou le risque.

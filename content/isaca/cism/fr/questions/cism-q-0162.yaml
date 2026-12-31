@@ -1,0 +1,22 @@
+id: cism-q-0162
+exam: cism
+lang: fr
+scenario: Deux systèmes indiquent des heures différentes pour une session d’administrateur. Le responsable de l’incident doit
+  déterminer si la session a coïncidé avec une exportation de données.
+question: Quelle preuve est la plus utile ?
+options:
+- id: a
+  text: Le souvenir du responsable concernant le poste de travail
+- id: b
+  text: Une capture d’écran de l’alerte sans l’enregistrement source
+- id: c
+  text: Corréler les journaux sources selon une base horaire commune
+- id: d
+  text: Une politique décrivant les fonctions des administrateurs
+explanation:
+  correct: Des enregistrements sources corrélés peuvent établir la chronologie et déterminer si l’exportation a eu lieu pendant
+    la session.
+  wrong:
+    a: Un souvenir ne remplace pas les enregistrements sources lorsque les horodatages sont contradictoires.
+    b: La capture d’alerte seule omet les détails de l’événement sous-jacent et les preuves de l’exportation.
+    d: La politique décrit les attentes, mais ne permet pas de savoir si cette session a coïncidé avec l’exportation.

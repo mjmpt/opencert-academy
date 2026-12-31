@@ -1,0 +1,49 @@
+id: pspo-q-0013
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A feature’s code is merged, but a required accessibility check has not passed. A stakeholder asks that it be shown
+  as Done.
+question: What should the Product Owner report?
+options:
+- id: a
+  text: It is not in the Increment until it meets Definition of Done.
+- id: b
+  text: The item is Done because the code is merged.
+- id: c
+  text: The item is complete if the stakeholder accepts the risk.
+- id: d
+  text: The team should remove the accessibility check from its definition.
+answer:
+- a
+explanation:
+  correct: Work that does not meet the Definition of Done is not part of the Increment. The product state must remain transparent.
+  wrong:
+    b: Code merge alone does not establish that the work is usable or Done.
+    c: Stakeholder acceptance does not erase the team’s agreed quality boundary.
+    d: Changing a quality standard to hide unfinished work undermines transparency.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Definition of Done is a formal description of the state of the Increment
+  - Work cannot be considered part of an Increment unless it meets the Definition of Done
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/done
+  title: Product Owner Learning Path, Done
+  checked: '2026-12-31'
+  expect:
+  - Done
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

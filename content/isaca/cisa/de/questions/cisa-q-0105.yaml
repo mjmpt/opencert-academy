@@ -1,0 +1,21 @@
+id: cisa-q-0105
+exam: cisa
+lang: de
+scenario: Bedienperson startet Nachtlauf nach Warnung erneut, prüft aber nicht, ob vorheriger Lauf teilweise
+  abgeschlossen war.
+question: Was ist das wesentliche Risiko?
+options:
+- id: a
+  text: Warnungen nicht an Bedienende senden.
+- id: b
+  text: Jeder Neustart ist unbefugt.
+- id: c
+  text: Bedienperson handelte unabhängig vom Zustand zu schnell.
+- id: d
+  text: Teilzustand und Neustartkontrollen vor Wiederholung prüfen.
+explanation:
+  correct: Neustartverfahren berücksichtigen Teilausführung und Transaktionsintegrität.
+  wrong:
+    c: Tempo allein ist nicht Problem; Zustand zählt.
+    a: Bedienende brauchen Warnungen zur Fehlerbehandlung.
+    b: Wiederholung kann genehmigt und kontrolliert sein.

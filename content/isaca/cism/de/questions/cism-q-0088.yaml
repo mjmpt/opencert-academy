@@ -1,0 +1,21 @@
+id: cism-q-0088
+exam: cism
+lang: de
+scenario: Inventar nennt Kundendatenbank, aber keine Exporte, Sicherungen, Protokolle oder Analysekopien. Eigentümer hält
+  Inventar für vollständig.
+question: Was sollte prüfende Person prüfen?
+options:
+- id: a
+  text: Inventar anhand Datenflüssen und Folgekopien verifizieren
+- id: b
+  text: Ob jede Datenbank dieselbe Einstufung hat
+- id: c
+  text: Ob Inventar ein ausgefeiltes Diagramm hat
+- id: d
+  text: Ob Datenbankanbieter aktuelle Broschüre hat
+explanation:
+  correct: Inventar bildet Kopien und Flüsse ab, die Behandlung, Zugriff, Aufbewahrung und Wiederherstellung betreffen.
+  wrong:
+    b: Information und Nutzung können unterschiedliche Behandlung erfordern; gleiche Labels beweisen Vollständigkeit nicht.
+    c: Darstellung beweist keine Erfassung von Kopien und Flüssen.
+    d: Marketingunterlagen zeigen tatsächliches Organisationsinventar nicht.

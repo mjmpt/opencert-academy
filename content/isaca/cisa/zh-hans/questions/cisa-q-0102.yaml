@@ -1,0 +1,20 @@
+id: cisa-q-0102
+exam: cisa
+lang: zh-hans
+scenario: 配置管理数据库显示所有服务器均受支持，但多台主机运行的版本已停止支持。
+question: 最合适的审计程序是什么？
+options:
+  - id: a
+    text: 因清单由中央维护而接受它。
+  - id: b
+    text: 等待下一次续订周期。
+  - id: c
+    text: 将实际版本与支持清单进行比较。
+  - id: d
+    text: 只审查最近购买的服务器。
+explanation:
+  correct: 应根据实际状态和当前生命周期支持情况验证资产记录。
+  wrong:
+    d: 较旧资产可能有更高生命周期风险。
+    a: 集中维护不代表信息准确。
+    b: 不受支持的系统需要当前评估和处理。

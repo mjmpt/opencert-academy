@@ -1,0 +1,50 @@
+id: cisa-q-0031
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A dashboard reports that 98 percent of access requests met the service target. The metric excludes requests awaiting
+  approval.
+question: What should the auditor conclude about the measure?
+options:
+- id: a
+  text: It omits a segment and may misstate performance
+- id: b
+  text: Approval delays are irrelevant to access outcomes
+- id: c
+  text: The dashboard should be accepted if generated automatically
+- id: d
+  text: The service is effective because 98 percent is high
+answer:
+- a
+explanation:
+  correct: A measure excluding approval wait time may not represent the complete process or user outcome.
+  wrong:
+    b: Approval timing can be part of the end-to-end process.
+    c: Automation does not establish metric completeness or accuracy.
+    d: A high rate is not meaningful without understanding the definition.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Audit Data Analytics
+  - Utilize data analytics tools to enhance audit processes
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+  - analyzing assessment results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

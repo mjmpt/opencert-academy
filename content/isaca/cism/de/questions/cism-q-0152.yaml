@@ -1,0 +1,21 @@
+id: cism-q-0152
+exam: cism
+lang: de
+scenario: Bei Ransomwareübung streiten Führungskräfte, ob Geschäftseigentümer oder Kommunikation Kundenmeldung freigibt. Richtlinie
+  sagt nur „Managementfreigabe“.
+question: Welche Governanceänderung löst Unklarheit?
+options:
+- id: a
+  text: Eine Person fürs Verfassen nennen
+- id: b
+  text: Genehmigende Person, Befugnisgrenze und Vertretung nennen
+- id: c
+  text: Erste anwesende Führungskraft entscheiden lassen
+- id: d
+  text: Rechtsberatung alle Kundenkommunikation verantworten lassen
+explanation:
+  correct: Richtlinie benennt Befugnis, Umfang und Ausfallsicherung, falls Hauptperson nicht handeln kann.
+  wrong:
+    a: Verfasser löst Freigabebefugnis nicht.
+    c: Erste Führungskraft hat womöglich weder Delegation noch Kontext.
+    d: Recht berät zu Pflichten, Geschäft behält zugewiesene Kommunikationsverantwortung.

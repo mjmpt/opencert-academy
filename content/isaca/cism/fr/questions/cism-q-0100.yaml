@@ -1,0 +1,22 @@
+id: cism-q-0100
+exam: cism
+lang: fr
+scenario: Un indicateur de risque dépasse son seuil approuvé. Le rapport affiche le chiffre sans propriétaire de réponse ni
+  date de suivi.
+question: Qu’est-ce que le propriétaire du programme doit ajouter ?
+options:
+- id: a
+  text: Nommer le propriétaire, l’action et le déclencheur de revue
+- id: b
+  text: Un graphique plus grand affichant la même valeur
+- id: c
+  text: Un second score de risque sans méthode de calcul
+- id: d
+  text: Une note indiquant que le seuil est uniquement informatif
+explanation:
+  correct: Un seuil doit être relié à un propriétaire et à une action pour soutenir la gestion au lieu de simplement afficher
+    un résultat.
+  wrong:
+    b: Un graphique plus grand ne règle pas l’absence de voie de réponse.
+    c: Un score inexpliqué ajoute de l’ambiguïté au lieu de clarifier l’action.
+    d: Si le seuil n’entraîne aucune réponse, il faut revoir sa finalité de gouvernance au lieu d’écarter le résultat.

@@ -1,0 +1,137 @@
+[
+  [
+    "Governance: Ausnahme prüfen",
+    "Eine Fusion von Kliniken führt zu einer Ausnahme für Notfallzugriff. Bestätigen Sie Servicezweck, Entscheidungsbefugnis, Ablaufdatum und Prüfbelege.",
+    [
+      [
+        "cism-q-0001",
+        "Geschäftszweck",
+        "Eine zentrale Zugriffsregel",
+        "Versorgungskontinuität mit genehmigtem Notfallzugriff",
+        "Alle Geräte ohne Protokollierung zulassen",
+        "Lassen Sie klinische Eigentümer das Versorgungsziel und den zulässigen Notfallablauf definieren.",
+        "Governance verbindet Servicezweck mit benanntem Risikoeigentümer, Schutzmaßnahmen und Prüfauslöser."
+      ]
+    ]
+  ],
+  [
+    "Risikobehandlung entscheiden",
+    "Eine Lieferantenfeststellung betrifft einen Zahlungsservice. Trennen Sie Entscheidung des Risikoeigentümers von Sicherheitsberatung und dokumentieren Sie Behandlung samt Beleg.",
+    [
+      [
+        "cism-q-0012",
+        "Befugnis zur Behandlung",
+        "Security nimmt Risiko für das Geschäft an",
+        "Benannter Geschäftseigentümer entscheidet im delegierten Rahmen",
+        "Lieferant entscheidet, ob Kunde Risiko annimmt",
+        "Bestätigen Sie zuerst Serviceeigentümer und Befugnisgrenze, bevor Sie Behandlung dokumentieren.",
+        "Security kann beraten, aber der verantwortliche Geschäftseigentümer nimmt Geschäftsrestrisiko an."
+      ]
+    ]
+  ],
+  [
+    "Architekturabhängigkeiten prüfen",
+    "Eine Wiederherstellungsumgebung hängt von demselben Identitätsdienst ab, der in Produktion ausgefallen ist. Verfolgen Sie Abhängigkeiten und bestimmen Sie einen passenden Ersatzweg.",
+    [
+      [
+        "cism-q-0025",
+        "Wiederherstellungsabhängigkeit",
+        "Produktionsidentität ohne Rückfall wiederverwenden",
+        "Abhängigkeit dokumentieren und unabhängigen Wiederherstellungsweg testen",
+        "Bei jeder Wiederherstellung Identitätskontrollen abschalten",
+        "Ermitteln Sie die gemeinsame Abhängigkeit und prüfen Sie einen alternativen Weg gegen Wiederherstellungsanforderungen.",
+        "Architektur macht gemeinsame Ausfalldomänen sichtbar und zeigt, dass Wiederherstellungsziele erreichbar bleiben."
+      ]
+    ]
+  ],
+  [
+    "Kontrollsicherung",
+    "Eine Kontrolle soll wirken, aber Belege sind unvollständig und Grundgesamtheit ist unklar. Bestimmen Sie einen verlässlichen Prüfschritt.",
+    [
+      [
+        "cism-q-0051",
+        "Prüfpopulation",
+        "Nur kürzlich geänderter Server",
+        "Repräsentative Servicepopulation mit wiederholbaren Belegen",
+        "Nur vom Kontrollverantwortlichen ausgewählte Stichprobe",
+        "Wählen Sie Systeme aus dem Servicerisikoprofil und bewahren Sie Auswahlgrundlage.",
+        "Eine repräsentative Stichprobe macht die Schlussfolgerung für den angegebenen Umfang relevant."
+      ],
+      [
+        "cism-q-0062",
+        "Ergebnis erneut prüfen",
+        "Feststellung nach Freigabe des Änderungstickets schließen",
+        "Nach Betriebsbelegen schließen, die Korrektur bestätigen",
+        "Feststellung nach Veröffentlichung einer Richtlinie schließen",
+        "Testen Sie die Kontrolle im Betrieb erneut und erfassen Sie Belege vor Abschluss.",
+        "Dokumentierte Änderung beweist nicht, dass die Kontrolle wie vorgesehen funktioniert."
+      ]
+    ]
+  ],
+  [
+    "Programmauskunft",
+    "Ein Dashboard zeigt mehr überfällige Ausnahmen, aber keinen Eigentümer, Geschäftseffekt oder Entscheidungsbedarf. Gestalten Sie den Bericht für handlungsfähige Führung.",
+    [
+      [
+        "cism-q-0076",
+        "Kennzahldefinition",
+        "Nur Vollzeitpersonal zählen",
+        "Population, Zeitraum, Eigentümer und Schwelle mit Ergebnis angeben",
+        "Nenner ohne Hinweis ändern",
+        "Eine stabile Definition zeigt, ob eine Rate durch Leistung oder Umfang geändert wurde.",
+        "Eine Kennzahl braucht klare Population und Zeitraum für zuverlässige Vergleiche."
+      ],
+      [
+        "cism-q-0083",
+        "Eskalationsschwelle",
+        "Erst nach Quartalsende berichten",
+        "Schwellenverletzung innerhalb festgelegter Frist an Eigentümer leiten",
+        "Allen Empfängern dieselbe Rohgrafik senden",
+        "Zeitnahe Eskalation ermöglicht zuständigen Führungskräften zu handeln, solange Exposition besteht.",
+        "Eine Schwelle ohne Reaktionsweg unterstützt keine Risikoentscheidung."
+      ]
+    ]
+  ],
+  [
+    "Vorfallbereitschaft und Nachprüfung",
+    "Ein Datenereignis kann während Untersuchung und Wiederherstellung Meldungen auslösen. Erhalten Sie Befugnis, prüfen Sie Wiederherstellung und verfolgen Sie Erkenntnisse.",
+    [
+      [
+        "cism-q-0111",
+        "Schwereentscheidung",
+        "Vor interner Einstufung auf Rechtsberatung warten",
+        "Genehmigte interne Kriterien anwenden und Rechtsmeldung separat eskalieren",
+        "Ereignis bis bestätigtem Schaden als gering einstufen",
+        "Nutzen Sie zügig interne Kriterien, während befugte Rechtsrolle externe Pflichten prüft.",
+        "Interne Einstufung und Rechtsanalyse zu Meldungen hängen zusammen, sind aber getrennte Entscheidungen."
+      ],
+      [
+        "cism-q-0174",
+        "Wiederherstellungsabnahme",
+        "Vorfallleitung genehmigt jeden Geschäftsservice allein",
+        "Serviceeigentümer nimmt geprüfte Wiederherstellung nach vereinbarten Kriterien ab",
+        "Lieferant bestätigt Wiederherstellung ohne Kundenbeleg",
+        "Legen Sie fest, wer Service annimmt und welche Belege Integrität und Bereitschaft zeigen.",
+        "Die Abnahme gehört zum verantwortlichen Serviceeigentümer und folgt festgelegten Prüfregeln."
+      ],
+      [
+        "cism-q-0177",
+        "Prüfungsumfang",
+        "Nur Verfügbarkeit messen",
+        "Entscheidungen, Wirkung, Abhängigkeiten und Kontrollen prüfen",
+        "Lieferantenaktionen aus Zeitlinie auslassen",
+        "Vergleichen Sie Plan mit Ereignissen und beziehen Sie reaktionsrelevante Abhängigkeiten ein.",
+        "Eine Nachprüfung sollte systemische Ursachen und Verbesserungen aufdecken."
+      ],
+      [
+        "cism-q-0178",
+        "Maßnahmenverfolgung",
+        "Empfehlungen ohne Eigentümer oder Termin erfassen",
+        "Maßnahme mit Eigentümer und Termin zuweisen",
+        "Abschluss nur nach Ablage des Berichts",
+        "Weisen Sie jeder Korrektur verantwortliche Person, Frist und Prüfbeleg zu.",
+        "Nachverfolgung zeigt, ob Erkenntnisse echte Programmverbesserung bewirken."
+      ]
+    ]
+  ]
+]

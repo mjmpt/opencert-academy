@@ -1,0 +1,20 @@
+id: cisa-q-0018
+exam: cisa
+lang: es
+scenario: Un equipo revisa un control automatizado de aprobación que compara los importes de reembolso con la autoridad delegada.
+question: ¿Qué factor de diseño debe establecer el auditor antes de probar el funcionamiento?
+options:
+  - id: a
+    text: La cantidad total de pantallas de la aplicación.
+  - id: b
+    text: El color del botón de aprobación.
+  - id: c
+    text: La cantidad de empleados a quienes les gusta la interfaz.
+  - id: d
+    text: La reducción de riesgo prevista y los umbrales de aprobación.
+explanation:
+  correct: El auditor necesita entender el objetivo del control y los umbrales para evaluar si el diseño aborda el riesgo.
+  wrong:
+    a: La cantidad de pantallas no demuestra si los reembolsos tienen autorización adecuada.
+    b: El color de la interfaz no establece la lógica de aprobación.
+    c: Los comentarios de usuarios pueden orientar la usabilidad, pero no definen el objetivo del control.

@@ -1,0 +1,24 @@
+id: cism-q-0151
+exam: cism
+lang: fr
+scenario: Lors de l’exercice annuel sur table, les dirigeants ne savent pas qui peut approuver une notification aux clients.
+  La directrice des relations publiques est présente, mais l’obligation juridique et le calendrier des délégations ne figurent
+  pas dans le dossier de l’exercice.
+question: Que doit ajouter le contrôleur de l’exercice avant la prochaine session ?
+options:
+- id: a
+  text: Nommer l’approbateur, le délai et la voie d’escalade
+- id: b
+  text: Ajouter une présentation plus longue de l’organigramme
+- id: c
+  text: Exiger que les relations publiques envoient toutes les notifications sans revue
+- id: d
+  text: Indiquer que le commandant de l’incident approuve chaque message externe
+explanation:
+  correct: L’exercice doit préciser les limites réelles de l’approbation et la voie d’escalade afin que les participants puissent
+    prendre une décision autorisée en temps utile.
+  wrong:
+    b: La description des rôles n’indique pas à elle seule qui peut approuver une notification ni quand escalader.
+    c: Un envoi sans revue peut diffuser des faits non vérifiés et contourner la voie d’approbation déléguée.
+    d: Le commandant de l’incident peut coordonner la réponse, mais la politique attribue ailleurs les décisions de notification
+      juridique et de confidentialité.

@@ -1,0 +1,22 @@
+id: cism-q-0165
+exam: cism
+lang: fr
+scenario: Une alerte de logiciel malveillant est confirmée sur un seul poste de travail d’ingénierie. Le contrôleur de sécurité
+  de l’usine se trouve sur un segment réseau distinct.
+question: Quelle mesure de confinement est proportionnée ?
+options:
+- id: a
+  text: Déconnecter toute l’usine avant de vérifier la propagation
+- id: b
+  text: Laisser le poste connecté jusqu’à la fin de l’enquête
+- id: c
+  text: Isoler l’hôte et surveiller les segments adjacents
+- id: d
+  text: Désactiver le contrôleur de sécurité pour éliminer toute connexion possible
+explanation:
+  correct: Une isolation ciblée traite l’hôte connu, et la surveillance permet de détecter une propagation sans impact inutile
+    sur la sécurité.
+  wrong:
+    a: Les preuves identifient un poste de travail, donc une déconnexion de toute l’usine n’est pas encore justifiée.
+    b: Laisser l’hôte confirmé connecté permet à l’activité de se poursuivre pendant la collecte des preuves.
+    d: La désactivation du contrôleur de sécurité pourrait créer un danger sans rapport avec l’hôte identifié.

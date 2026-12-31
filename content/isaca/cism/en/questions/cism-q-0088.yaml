@@ -1,0 +1,48 @@
+id: cism-q-0088
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data inventory lists a customer database but does not include exports, backups, logs, or analytics copies. The
+  service owner says the inventory is complete.
+question: What should the reviewer check?
+options:
+- id: a
+  text: Verify inventory against flows and downstream copies
+- id: b
+  text: Whether every database has the same classification label
+- id: c
+  text: Whether the inventory has a polished diagram
+- id: d
+  text: Whether the database supplier has a current marketing brochure
+answer:
+- a
+explanation:
+  correct: The inventory should reflect copies and flows that affect handling, access, retention, and recovery.
+  wrong:
+    b: Different information and uses may need different handling, so uniform labels are not a completeness test.
+    c: Presentation quality does not prove that data copies and flows are included.
+    d: Marketing material does not show the organization’s actual information inventory.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information asset identification and classification
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

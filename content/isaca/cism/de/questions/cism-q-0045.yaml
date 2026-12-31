@@ -1,0 +1,20 @@
+id: cism-q-0045
+exam: cism
+lang: de
+scenario: Audit meldet fehlenden Zugriffsprüfbeleg für Lieferantenkonto. Lieferantenportal ist während Prüfung nicht verfügbar.
+question: Was ist beste Bewertung?
+options:
+- id: a
+  text: Beleglücke erfassen und Zugriffsakten verifizieren
+- id: b
+  text: Kontrolle als wirksam einstufen, da Anbieter früher Prüfung bestand
+- id: c
+  text: Konto ohne weitere Belege als kompromittiert markieren
+- id: d
+  text: Feststellung löschen, da Portalstörung außerhalb Kundenkontrolle liegt
+explanation:
+  correct: Prüfende Person hält Nichtverfügbarkeit genau fest und richtet Weg zur Kontrollverifikation ein.
+  wrong:
+    b: Frühere Prüfung belegt aktuellen Zugriff oder Betrieb nicht.
+    c: Fehlender Beleg beweist keine Kompromittierung.
+    d: Portalausfall beseitigt Bedarf des Kunden an Lieferantenrisikoprüfung nicht.

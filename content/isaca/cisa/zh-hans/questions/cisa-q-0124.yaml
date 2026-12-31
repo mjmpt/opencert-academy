@@ -1,0 +1,20 @@
+id: cisa-q-0124
+exam: cisa
+lang: zh-hans
+scenario: 支持供应商达到 20 分钟响应目标，但关键客户交易仍需数小时才能解决。
+question: 服务级别治理应评估什么？
+options:
+  - id: a
+    text: 供应商是否每月开具发票。
+  - id: b
+    text: 是否应删除响应目标。
+  - id: c
+    text: 衡量业务结果和解决时间。
+  - id: d
+    text: 是否所有工单类别都使用同一目标。
+explanation:
+  correct: 确认收到请求不一定代表服务恢复或客户结果良好。
+  wrong:
+    d: 不同影响等级可能需要不同目标。
+    b: 响应指标仍可与结果指标并用。
+    a: 账单不能说明服务表现。

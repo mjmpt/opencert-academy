@@ -1,0 +1,49 @@
+id: pspo-q-0071
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A logistics company’s vision says “build a single global platform.” Regional teams face different customs rules
+  and customer needs.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: Mandate identical screens for every region.
+- id: b
+  text: List all customs features for the platform.
+- id: c
+  text: State product purpose and regional limits.
+- id: d
+  text: Set one launch date for all countries.
+answer:
+- c
+explanation:
+  correct: A useful direction explains intended benefit while recognizing meaningful product context.
+  wrong:
+    a: Uniform screens may not fit different legal and customer conditions.
+    b: A feature inventory is not a product purpose.
+    d: One date does not explain value or feasibility.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

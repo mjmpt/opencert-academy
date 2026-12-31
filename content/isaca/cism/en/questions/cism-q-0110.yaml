@@ -1,0 +1,48 @@
+id: cism-q-0110
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An internal team tests its own control and reports that it works. The control handles privileged changes to a critical
+  customer database.
+question: What additional assurance is most appropriate?
+options:
+- id: a
+  text: Use an independent reviewer for scope and evidence
+- id: b
+  text: A statement from the implementer that no issue was found
+- id: c
+  text: A second copy of the same self-check without independent review
+- id: d
+  text: A monthly count of database logins
+answer:
+- a
+explanation:
+  correct: A sensitive control benefits from a reviewer separate from implementation who can assess scope and evidence.
+  wrong:
+    b: An implementer’s statement alone is not independent evidence.
+    c: Repeating the same self-check does not address independence or method limitations.
+    d: Login counts do not test privileged change control effectiveness.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control testing and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

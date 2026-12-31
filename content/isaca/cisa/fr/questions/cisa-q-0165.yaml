@@ -1,0 +1,20 @@
+id: cisa-q-0165
+exam: cisa
+lang: fr
+scenario: Une charge de développement peut assumer un rôle donnant accès aux données clients de production.
+question: Quelle préoccupation est la plus directe ?
+options:
+  - id: a
+    text: Le service de développement a peu d’utilisateurs
+  - id: b
+    text: Le compte cloud est facturé mensuellement
+  - id: c
+    text: Le rôle a un nom descriptif
+  - id: d
+    text: Les identités de développement atteignent les données de production
+explanation:
+  correct: Les permissions effectives doivent empêcher les accès inutiles du développement aux données de production.
+  wrong:
+    c: Le nom ne limite pas les permissions.
+    a: Le nombre d’utilisateurs ne prouve pas l’adéquation des privilèges.
+    b: Le cycle de facturation n’est pas un contrôle d’accès.

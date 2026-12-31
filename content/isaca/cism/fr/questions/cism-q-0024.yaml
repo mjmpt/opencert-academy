@@ -1,0 +1,22 @@
+id: cism-q-0024
+exam: cism
+lang: fr
+scenario: Un détaillant propose de centraliser l’identité pour améliorer la cohérence. La conception ferait du service d’identité
+  une dépendance partagée pour chaque entrepôt.
+question: Que doit comparer la décision d’architecture?
+options:
+- id: a
+  text: Uniquement le prix des licences des produits d’identité centralisés et locaux
+- id: b
+  text: La présence des fonctions les plus récentes dans le service centralisé
+- id: c
+  text: Le nombre d’administrateurs nécessaire pour chaque option
+- id: d
+  text: Comparer cohérence, risque de panne, reprise et responsabilité
+explanation:
+  correct: Un service partagé peut améliorer la cohérence, mais créer un point de concentration. La revue compare les effets
+    métier et de reprise.
+  wrong:
+    a: Le prix de licence est un facteur, mais ne couvre pas le risque de service ni la résilience.
+    b: La nouveauté des fonctions ne démontre pas l’adéquation aux besoins de continuité.
+    c: Les effectifs comptent, mais ne représentent pas l’arbitrage architectural principal.

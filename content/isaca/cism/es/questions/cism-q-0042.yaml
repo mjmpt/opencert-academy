@@ -1,0 +1,21 @@
+id: cism-q-0042
+exam: cism
+lang: es
+scenario: Un servicio crítico tiene una vulnerabilidad. El componente solo es accesible desde una red de administración restringida
+  y funciona el monitoreo compensatorio.
+question: ¿Qué debe incluir el análisis?
+options:
+- id: a
+  text: Ruta de vulnerabilidad, controles, impacto y límites de evidencia
+- id: b
+  text: Solo el conteo de vulnerabilidades porque acceso no cambia exposición
+- id: c
+  text: Solo el plazo de parche porque el impacto ya está en la severidad
+- id: d
+  text: El bajo número de incidentes como prueba de que no hace falta tratarla
+explanation:
+  correct: El análisis combina posibilidad de acceso, salvaguardas e impacto; no depende solo de severidad.
+  wrong:
+    b: El acceso y los controles sí modifican exposición.
+    c: Una fecha de parche no representa el impacto del negocio.
+    d: No tener incidentes registrados no prueba ausencia de riesgo.

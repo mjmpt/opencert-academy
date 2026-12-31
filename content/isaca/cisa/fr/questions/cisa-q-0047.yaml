@@ -1,0 +1,20 @@
+id: cisa-q-0047
+exam: cisa
+lang: fr
+scenario: Le propriétaire d’une politique met à jour une procédure de sécurité sans prévenir les sous-traitants concernés ni vérifier les supports de formation.
+question: Quelle faiblesse de contrôle est la plus directe ?
+options:
+  - id: a
+    text: Les sous-traitants échappent à toute politique de l’organisation
+  - id: b
+    text: Remplacer la politique par un contrat fournisseur
+  - id: c
+    text: Les supports de formation sont inutiles après une mise à jour
+  - id: d
+    text: Les équipes manquent de preuves de déploiement et de communication
+explanation:
+  correct: Une modification de politique exige une communication contrôlée et une mise en œuvre auprès des parties concernées.
+  wrong:
+    a: Les obligations des sous-traitants dépendent de la relation et des accords.
+    c: La formation et les aides de travail doivent correspondre aux exigences actuelles.
+    b: Un contrat peut compléter la procédure, pas remplacer sa gouvernance interne.

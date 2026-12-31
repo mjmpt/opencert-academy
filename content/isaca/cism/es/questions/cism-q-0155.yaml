@@ -1,0 +1,21 @@
+id: cism-q-0155
+exam: cism
+lang: es
+scenario: El ejercicio de notificación aprobó el trimestre pasado. Ahora los datos de contacto de clientes están en una plataforma
+  de proveedor con una ruta de escalamiento propia.
+question: ¿Qué debe hacer el responsable del programa antes de reutilizar el resultado anterior?
+options:
+- id: a
+  text: Tratar el resultado anterior como vigente porque la política no cambió
+- id: b
+  text: Pedir al proveedor que certifique la vigencia del ejercicio
+- id: c
+  text: Reevaluar dependencias y actualizar escenario, roles y evidencia
+- id: d
+  text: Excluir comunicaciones del proveedor del alcance
+explanation:
+  correct: La nueva dependencia puede cambiar responsabilidades, plazos y evidencia, por lo que hay que reevaluar la prueba.
+  wrong:
+    a: Aunque la política siga igual, la ruta del proveedor sí cambió.
+    b: La garantía del proveedor no prueba el flujo de aprobación propio del cliente.
+    d: Excluir al proveedor omitiría una dependencia que puede afectar la entrega.

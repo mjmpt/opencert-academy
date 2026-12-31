@@ -1,0 +1,21 @@
+id: cism-q-0160
+exam: cism
+lang: fr
+scenario: Le système de tickets horodate en heure locale, tandis que les journaux des terminaux utilisent UTC. Une approbation
+  de confinement semble avoir eu lieu après la commande d’isolation.
+question: Que doit exiger le responsable des incidents ?
+options:
+- id: a
+  text: Normaliser les horodatages des systèmes avant d’établir la séquence des événements
+- id: b
+  text: Produire un nouveau décompte mensuel des alertes
+- id: c
+  text: Retirer les horodatages du résumé
+- id: d
+  text: Ajouter une note demandant aux analystes de se souvenir des différences d’heure locale
+explanation:
+  correct: Une référence horaire cohérente est nécessaire pour reconstituer l’ordre des décisions entre les systèmes.
+  wrong:
+    b: Le volume d’alertes ne permet pas de savoir si l’approbation a précédé le confinement.
+    c: La suppression des horodatages empêche les réviseurs de reconstituer l’ordre des événements.
+    d: Les analystes ne devraient pas avoir à déduire la chronologie de paramètres d’heure locale incohérents.

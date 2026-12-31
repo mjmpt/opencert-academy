@@ -1,0 +1,20 @@
+id: cisa-q-0009
+exam: cisa
+lang: es
+scenario: Un especialista detecta un problema técnico, pero el líder de auditoría no puede explicar cómo afecta al objetivo de control.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Copiar en el informe la redacción del especialista sin revisarla.
+  - id: b
+    text: Tratar el problema como un impacto empresarial confirmado sin más análisis.
+  - id: c
+    text: Excluir el resultado porque el líder no es especialista técnico.
+  - id: d
+    text: Evaluar la evidencia del especialista y documentar su pertinencia.
+explanation:
+  correct: El líder debe entender si el trabajo especializado respalda el objetivo de auditoría y evaluar cómo afecta a la conclusión.
+  wrong:
+    b: Una condición técnica no demuestra automáticamente un impacto empresarial.
+    a: El líder de auditoría sigue siendo responsable de evaluar el trabajo y su pertinencia.
+    c: La falta de experiencia puede tratarse mediante consultas y explicaciones.

@@ -1,0 +1,22 @@
+id: cism-q-0122
+exam: cism
+lang: fr
+scenario: Un rapport indique que les constats à fort impact ont diminué de moitié après le déploiement d’un nouvel outil d’analyse.
+  L’outil a changé le périmètre de découverte et aucune correction n’a été vérifiée.
+question: Que faut-il dire aux dirigeants ?
+options:
+- id: a
+  text: La baisse prouve que le risque a été réduit de moitié
+- id: b
+  text: Le déploiement garantit l’efficacité des contrôles
+- id: c
+  text: Il faut comparer les périmètres et vérifier les corrections avant de conclure à une réduction
+- id: d
+  text: Retirer le nombre de constats de tous les rapports futurs
+explanation:
+  correct: Le changement de périmètre et l’absence de nouveau test ne permettent pas d’affirmer que le risque a baissé. Le
+    rapport explique cette limite.
+  wrong:
+    a: Un nombre réduit peut venir d’un périmètre de découverte modifié, pas d’une baisse de l’exposition.
+    b: Le déploiement est une activité et ne prouve pas le fonctionnement des contrôles.
+    d: La mesure peut rester utile après correction du périmètre et des définitions.

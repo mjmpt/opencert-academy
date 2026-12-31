@@ -1,0 +1,21 @@
+id: cisa-q-0173
+exam: cisa
+lang: de
+scenario: Organisation überwacht Malware, prüft aber ungewöhnliche Kennwortzurücksetzungen oder Anbieteraktivität
+  nicht.
+question: Was soll Bedrohungsbewertung berücksichtigen?
+options:
+- id: a
+  text: Nur Angriffe mit bekannter Malwaredatei.
+- id: b
+  text: Ob Anbieter in Nähe sitzt.
+- id: c
+  text: Kennungsmissbrauch und vertrauenswürdige Anbieterpfade bewerten.
+- id: d
+  text: Ob Nutzende dieses Jahr Kennwort geändert haben.
+explanation:
+  correct: Angriffsmethoden umfassen Identitäts- und Anbietermissbrauch, nicht nur Malware.
+  wrong:
+    b: Standort allein bestimmt Bedrohungsrelevanz nicht.
+    d: Jährlicher Wechsel deckt Kontokompromittierung nicht ab.
+    a: Viele Angriffe nutzen legitime Oberflächen oder Kennungen.

@@ -1,0 +1,20 @@
+id: cisa-q-0080
+exam: cisa
+lang: zh-hans
+scenario: 系统开发合同规定了交付物，却没有说明如何处理安全要求、缺陷和设计变更。
+question: 应审查什么？
+options:
+  - id: a
+    text: 能否从合同中删除所有要求。
+  - id: b
+    text: 只查看发票安排。
+  - id: c
+    text: 供应商营销计划。
+  - id: d
+    text: 明确变更、安全和验收责任。
+explanation:
+  correct: 交付生命周期应明确变更、控制要求、缺陷处理和验收的责任。
+  wrong:
+    a: 删除要求会削弱问责。
+    c: 营销不是控制标准。
+    b: 付款时间安排不能保障交付。

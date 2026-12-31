@@ -1,0 +1,20 @@
+id: cisa-q-0140
+exam: cisa
+lang: fr
+scenario: Pendant une panne réseau, le personnel traite des commandes papier sans identifiants de transaction uniques.
+question: Quel risque cela crée-t-il lors de la reprise ?
+options:
+  - id: a
+    text: Aucun si la panne est brève
+  - id: b
+    text: Une réduction garantie de l’impact client
+  - id: c
+    text: Des transactions doublées ou manquantes au rapprochement
+  - id: d
+    text: Un coût papier uniquement
+explanation:
+  correct: La saisie de secours doit garantir l’exhaustivité et l’unicité lors de la ressaisie.
+  wrong:
+    a: Même une courte panne peut créer des doublons ou omissions.
+    d: Le coût n’est pas le principal risque de rapprochement.
+    b: Le traitement manuel peut réduire certains effets sans garantir les résultats.

@@ -1,0 +1,20 @@
+id: pspo-q-0070
+exam: pspo-i
+lang: zh-hans
+scenario: 监管机构确认了一个报告字段，客户则说明了实际使用方式。
+question: Product Owner如何使用这项利益相关者信息？
+options:
+- id: a
+  text: 遵循客户偏好并忽略报告规则。
+- id: b
+  text: 结合监管要求和客户背景。
+- id: c
+  text: 遵循监管要求并忽略客户使用方式。
+- id: d
+  text: 让Developers判断哪个利益相关者正确。
+explanation:
+  correct: 两类信息都重要：一类规定限制，另一类提供产品使用背景。Product Owner依据证据安排选项。
+  wrong:
+    a: 客户偏好不能取消监管义务。
+    c: 遵守规则本身不能说明最佳工作流程。
+    d: Developers提供技术见解，但不负责利益相关者优先级。

@@ -1,0 +1,21 @@
+id: cism-q-0072
+exam: cism
+lang: de
+scenario: Monitoringanbieter kann Nachtalarme triagieren, Vertrag nennt aber nicht, wer Produktionsservice isolieren darf
+  oder wie Kunde Belege prüft.
+question: Was ist vor Servicebeginn festzulegen?
+options:
+- id: a
+  text: Anbietergrenzen, Eskalation und Belegprüfung definieren
+- id: b
+  text: Anbieter jeden Alarm ohne Kundenbeitrag lösen lassen
+- id: c
+  text: Nur Ticketbestätigungsfrist vereinbaren
+- id: d
+  text: Anbieter dauerhaften Administratorzugriff auf alle Systeme geben
+explanation:
+  correct: Vor Abhängigkeit vom Anbieter legt Organisation Betriebsaufgaben, Befugnisse, Eskalation und Zusicherung fest.
+  wrong:
+    b: Anbieter kann nicht jede Geschäftsentscheidung treffen und darf Produktion womöglich nicht isolieren.
+    c: Bestätigungsfrist regelt weder Handlungsgrenzen noch Wirksamkeit.
+    d: Breiter Dauerzugriff ist keine geeignete Voreinstellung und erhöht Exposition.

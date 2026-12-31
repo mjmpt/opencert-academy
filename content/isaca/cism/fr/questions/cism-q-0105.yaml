@@ -1,0 +1,22 @@
+id: cism-q-0105
+exam: cism
+lang: fr
+scenario: Un nouveau connecteur RH peut désactiver des comptes dans plusieurs applications. Un test montre qu’il retire aussi
+  l’accès d’une identité de service possédée par une autre équipe.
+question: Que faut-il faire avant le déploiement généralisé ?
+options:
+- id: a
+  text: Cartographier les identités et tester des changements limités avec les propriétaires
+- id: b
+  text: Déployer partout, car une révocation automatisée est toujours plus sûre
+- id: c
+  text: Désactiver définitivement l’identité de service sans vérifier sa finalité
+- id: d
+  text: Laisser le fournisseur du connecteur décider quels comptes doivent rester actifs
+explanation:
+  correct: L’intégration respecte le périmètre des identités et les responsabilités métier, avec des tests représentatifs
+    avant le déploiement.
+  wrong:
+    b: Une automatisation étendue peut interrompre le service si les types d’identité et propriétaires ne sont pas cartographiés.
+    c: L’identité de service peut soutenir une fonction importante et exige une revue par son propriétaire.
+    d: Le fournisseur explique le fonctionnement du connecteur, mais ne décide pas des besoins d’accès métier de l’organisation.

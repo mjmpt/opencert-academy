@@ -1,0 +1,20 @@
+id: cisa-q-0118
+exam: cisa
+lang: es
+scenario: Un cambio de configuración de emergencia corrige una interrupción de producción, pero nadie compara después el estado resultante del sistema con la base aprobada.
+question: ¿Qué control debe aplicarse después?
+options:
+  - id: a
+    text: Revisar los cambios de emergencia frente a la configuración aprobada.
+  - id: b
+    text: No hacer seguimiento porque terminó la interrupción.
+  - id: c
+    text: Crear una nueva base copiando el sistema cambiado sin aprobación.
+  - id: d
+    text: Quitar de inmediato la corrección que funciona.
+explanation:
+  correct: Los cambios de emergencia requieren seguimiento para verificar el resultado y gobernar cualquier diferencia permanente de configuración.
+  wrong:
+    b: Resolver el incidente no elimina la necesidad de revisión.
+    d: Quitar una corrección válida podría causar otra interrupción.
+    c: Una nueva base requiere aprobación y evaluación de riesgos.

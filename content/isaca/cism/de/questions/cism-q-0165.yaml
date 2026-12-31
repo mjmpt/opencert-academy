@@ -1,0 +1,20 @@
+id: cism-q-0165
+exam: cism
+lang: de
+scenario: Malware auf einem Engineeringarbeitsplatz bestätigt. Sicherheitsteuerung liegt in getrenntem Segment.
+question: Welche Eindämmung ist angemessen?
+options:
+- id: a
+  text: Ganzes Werk trennen, bevor Ausbreitung geprüft ist
+- id: b
+  text: Arbeitsplatz bis Untersuchungsende online lassen
+- id: c
+  text: Host isolieren und angrenzende Segmente überwachen
+- id: d
+  text: Sicherheitssteuerung abschalten, um jede mögliche Verbindung zu beseitigen
+explanation:
+  correct: Eng begrenzte Isolation behandelt bekannten Host; Überwachung entdeckt Ausbreitung ohne unnötige Sicherheitswirkung.
+  wrong:
+    a: Beleg nennt einen Host, daher ist Werksabschaltung nicht begründet.
+    b: Bestätigten Host online zu lassen ermöglicht weitere Aktivität.
+    d: Steuerung abzuschalten schafft Sicherheitsgefahr außerhalb bekannter Hostwirkung.

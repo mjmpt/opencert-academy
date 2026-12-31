@@ -1,0 +1,49 @@
+id: pspo-q-0052
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Product Goal says customers can renew a subscription without support. New evidence shows that billing policy requires
+  an agent for certain plans.
+question: How should the Product Owner respond to this product evidence?
+options:
+- id: a
+  text: Delete the Product Goal because one exception exists.
+- id: b
+  text: Force every plan into the self-service flow.
+- id: c
+  text: Change the Product Goal to “add an agent button.”
+- id: d
+  text: Keep the target useful and clarify which paths can be self-service.
+answer:
+- d
+explanation:
+  correct: The evidence can refine scope and backlog options while the intended improvement may remain valuable.
+  wrong:
+    a: One exception does not prove the entire future state is obsolete.
+    b: Forcing an unsuitable flow can create customer harm.
+    c: A button is a solution detail rather than a future state.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

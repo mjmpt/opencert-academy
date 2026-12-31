@@ -1,0 +1,48 @@
+id: cisa-q-0160
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: Encrypted backups cannot be restored because the key owner left and no recovery custody was assigned.
+question: What should the audit conclude?
+options:
+- id: a
+  text: Govern key lifecycle and recovery for encrypted backups
+- id: b
+  text: The backup schedule should be increased
+- id: c
+  text: The former employee should be asked to return immediately
+- id: d
+  text: The data is protected because it is encrypted
+answer:
+- a
+explanation:
+  correct: Encryption that cannot be recovered does not meet availability and recovery needs.
+  wrong:
+    d: Confidentiality does not establish recoverability.
+    b: More backups do not solve missing keys.
+    c: The process needs durable ownership and controlled recovery.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Data Encryption
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: 'Recommendation for Key Management: Part 1 General'
+  checked: 2026-12-31
+  expect:
+  - cryptographic key-management guidance
+  - cryptographic keying material
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

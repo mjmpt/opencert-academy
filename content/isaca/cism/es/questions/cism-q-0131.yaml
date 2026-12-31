@@ -1,0 +1,23 @@
+id: cism-q-0131
+exam: cism
+lang: es
+scenario: Una agencia debe restaurar inscripción después de una caída del centro de llamadas. TI propone
+  el mismo objetivo para cada aplicación.
+question: ¿Qué debe determinar primero el análisis de impacto?
+options:
+- id: a
+  text: Evaluar cómo afecta la interrupción al proceso con el paso del tiempo e identificar dependencias
+- id: b
+  text: Identificar qué aplicaciones tienen el hardware más reciente
+- id: c
+  text: Contar cuántos servidores de recuperación puede proporcionar cada proveedor
+- id: d
+  text: Identificar qué equipo presentó primero la solicitud de recuperación
+explanation:
+  correct: El análisis de impacto vincula los efectos en procesos empresariales y sus dependencias con
+    la prioridad de recuperación.
+  wrong:
+    b: La antigüedad del hardware puede afectar la planificación técnica, pero no define el impacto empresarial.
+    c: La capacidad del proveedor influye en la viabilidad, pero no es la base inicial para priorizar
+      el servicio.
+    d: El orden de las solicitudes no determina las necesidades críticas del negocio.

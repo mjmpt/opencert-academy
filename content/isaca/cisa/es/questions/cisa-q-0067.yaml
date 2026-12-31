@@ -1,0 +1,20 @@
+id: cisa-q-0067
+exam: cisa
+lang: es
+scenario: Un panel de TI informa disponibilidad del 99,9 por ciento, pero clientes reportan fallos frecuentes durante la hora de mayor actividad.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Si la disponibilidad promedio anual supera el objetivo.
+  - id: b
+    text: Validar las definiciones y los resultados del servicio en horas punta.
+  - id: c
+    text: Si el panel usa colores verdes.
+  - id: d
+    text: Si se pueden quitar las quejas del informe.
+explanation:
+  correct: Los promedios pueden ocultar fallos en horas punta. Se deben verificar las definiciones y los resultados del servicio.
+  wrong:
+    c: La presentación visual no demuestra la calidad de la métrica.
+    a: El promedio anual puede ocultar un período crítico.
+    d: Las quejas pueden ser evidencia pertinente y no deben suprimirse.

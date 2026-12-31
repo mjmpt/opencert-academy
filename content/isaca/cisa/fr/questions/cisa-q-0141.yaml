@@ -1,0 +1,20 @@
+id: cisa-q-0141
+exam: cisa
+lang: fr
+scenario: Un exercice de continuité réussit, mais des échecs de contacts et des droits de décision flous restent ouverts.
+question: Que doit faire la direction ?
+options:
+  - id: a
+    text: Répéter l’exercice sans changement
+  - id: b
+    text: Retirer les coordonnées du plan
+  - id: c
+    text: Clore les constats parce que l’exercice est terminé
+  - id: d
+    text: Attribuer des responsables et vérifier les corrections avant de compter sur le plan
+explanation:
+  correct: Les constats d’exercice exigent un suivi correctif et des preuves avant de considérer la capacité améliorée.
+  wrong:
+    b: Les coordonnées sont nécessaires à la coordination.
+    a: Répéter sans changement peut reproduire les mêmes lacunes.
+    c: La fin de l’exercice ne résout pas les problèmes trouvés.

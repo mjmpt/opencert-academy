@@ -1,0 +1,20 @@
+id: cisa-q-0131
+exam: cisa
+lang: zh-hans
+scenario: 仓库可以手动处理订单两小时，但管理层没有测试人员安排或之后的对账。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 测试临时流程的容量、控制和对账。
+  - id: b
+    text: 纸质表格是否便宜。
+  - id: c
+    text: 仓库是否有打印机。
+  - id: d
+    text: 以前是否发生过中断。
+explanation:
+  correct: 应评估临时流程的实际处理能力、风险和恢复正常运营的方式。
+  wrong:
+    c: 有设备并不足够。
+    d: 评估策略不要求中断以前发生过。
+    b: 成本本身不能证明可用性或控制充分。

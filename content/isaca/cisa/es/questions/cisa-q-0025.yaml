@@ -1,0 +1,20 @@
+id: cisa-q-0025
+exam: cisa
+lang: es
+scenario: Un auditor prueba un control que debería funcionar con cada cambio privilegiado. En una muestra pequeña encuentra un cambio no autorizado.
+question: ¿Cuál es el siguiente paso más adecuado?
+options:
+  - id: a
+    text: Ignorar la excepción porque la muestra es pequeña.
+  - id: b
+    text: Concluir que todos los cambios privilegiados carecieron de autorización.
+  - id: c
+    text: Investigar la excepción y ampliar las pruebas según el riesgo.
+  - id: d
+    text: Sustituir la muestra por transacciones elegidas por el propietario del control.
+explanation:
+  correct: Se debe entender la excepción. Puede justificar pruebas y evaluación adicionales frente al objetivo del control.
+  wrong:
+    b: Una excepción no demuestra que todas las transacciones hayan fallado.
+    d: La selección del propietario puede introducir sesgo y no resuelve el problema observado.
+    a: Que la muestra sea pequeña no vuelve automáticamente irrelevante una excepción pertinente.

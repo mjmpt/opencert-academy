@@ -1,0 +1,20 @@
+id: cism-q-0128
+exam: cism
+lang: de
+scenario: Reaktionsplan ist nur über Unternehmensidentitätssystem erreichbar, das bei Cybervorfall ausfallen kann.
+question: Welche Resilienzlücke sollte Planverantwortung beheben?
+options:
+- id: a
+  text: Sicheren Zugriff der Einsatzkräfte auf aktuelle Pläne ermöglichen
+- id: b
+  text: Größeres Dokument mit jeder Systemkonfiguration erstellen
+- id: c
+  text: Alle Einsatzkräfte Plan auswendig lernen lassen
+- id: d
+  text: Alle Zugriffssteuerung vom Plan entfernen
+explanation:
+  correct: Plan braucht geschützten Zugriffsweg, der bei Ausfall normaler Identitätsabhängigkeit verfügbar bleibt.
+  wrong:
+    b: Dokumentgröße löst Zugangsausfall nicht.
+    c: Auswendiglernen ersetzt keine aktuellen Betriebsanweisungen.
+    d: Zugriffsschutz zu entfernen legt sensible Reaktionsdetails offen.

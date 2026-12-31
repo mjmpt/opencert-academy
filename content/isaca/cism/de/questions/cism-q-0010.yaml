@@ -1,0 +1,22 @@
+id: cism-q-0010
+exam: cism
+lang: de
+scenario: Eine Aufbewahrungsrichtlinie widerspricht einer Löschklausel im Kundenvertrag für einen Datensatz. Der Serviceeigentümer
+  bittet Security, die anzuwendende Regel zu wählen, damit der Start weitergehen kann.
+question: Was ist die beste Managementreaktion?
+options:
+- id: a
+  text: Die Regel anwenden, die sich auf der Plattform am leichtesten automatisieren lässt
+- id: b
+  text: Rechtlichen Geltungsbereich und Befugnis vor Freigabe klären
+- id: c
+  text: Daten unbegrenzt aufbewahren, während die Teams diskutieren
+- id: d
+  text: Kundenklausel befolgen, ohne andere geltende Pflichten zu prüfen
+explanation:
+  correct: Der scheinbare Konflikt verlangt qualifizierte Auslegung von Geltungsbereich und Befugnis. Die Organisation dokumentiert
+    das Problem und vermeidet eine unbelegte Rechtsentscheidung.
+  wrong:
+    a: Umsetzungskomfort bestimmt nicht, welche Pflicht gilt.
+    c: Unbegrenzte Aufbewahrung schafft zusätzliche Exposition und kann Pflichten verletzen.
+    d: Die Vertragsklausel ist zu berücksichtigen, aber nicht ohne Prüfung anderer geltender Pflichten umzusetzen.

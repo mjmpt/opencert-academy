@@ -1,0 +1,20 @@
+id: cisa-q-0039
+exam: cisa
+lang: fr
+scenario: Un service cloud traite des données client dans plusieurs pays. Le service juridique relève une obligation contractuelle d’avis absente de la conception.
+question: Que doit examiner d’abord l’auditeur ?
+options:
+  - id: a
+    text: L’application d’une obligation similaire à un autre service
+  - id: b
+    text: L’affirmation générale de conformité du fournisseur
+  - id: c
+    text: Le report de l’avis jusqu’au renouvellement
+  - id: d
+    text: La manière dont les obligations deviennent des contrôles attribués
+explanation:
+  correct: L’audit doit évaluer le processus qui repère les obligations et les transforme en exigences avec responsables.
+  wrong:
+    a: Un autre service peut avoir un périmètre et des faits différents.
+    b: Une affirmation générale ne traite pas forcément l’obligation précise ni le rôle du client.
+    c: Le report peut laisser une exigence actuelle sans réponse.

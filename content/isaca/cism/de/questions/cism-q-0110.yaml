@@ -1,0 +1,21 @@
+id: cism-q-0110
+exam: cism
+lang: de
+scenario: Internes Team testet eigene Kontrolle und meldet Erfolg. Kontrolle steuert privilegierte Änderungen an kritischer
+  Kundendatenbank.
+question: Welche zusätzliche Zusicherung ist passend?
+options:
+- id: a
+  text: Unabhängige prüfende Person für Umfang und Beleg nutzen
+- id: b
+  text: Nur Erklärung der implementierenden Person, Problem fehle
+- id: c
+  text: Gleiche Selbstprüfung ohne Unabhängigkeit wiederholen
+- id: d
+  text: Monatliche Datenbankanmeldungen zählen
+explanation:
+  correct: Sensible Kontrolle profitiert von prüfender Person außerhalb Umsetzung, die Umfang und Belege bewertet.
+  wrong:
+    b: Aussage der Implementierung allein ist nicht unabhängig.
+    c: Wiederholung derselben Prüfung löst Unabhängigkeits- oder Methodenlücken nicht.
+    d: Anmeldezählung testet Wirksamkeit privilegierter Änderungskontrolle nicht.

@@ -1,0 +1,48 @@
+id: cism-q-0048
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A risk assessment gives a precise likelihood percentage, but the team based it on an unverified assumption about
+  supplier access.
+question: How should the assessment report the result?
+options:
+- id: a
+  text: Keep the percentage and omit the assumption so the report is concise
+- id: b
+  text: Convert the percentage to a higher number to account for uncertainty
+- id: c
+  text: State assumptions and how they will be tested
+- id: d
+  text: Remove supplier access from scope until evidence is available
+answer:
+- c
+explanation:
+  correct: The report should disclose uncertainty and identify evidence needed to validate a material assumption.
+  wrong:
+    a: Omitting the assumption gives unsupported precision and can mislead decision makers.
+    b: Changing a number without a method does not resolve uncertainty.
+    d: Excluding a relevant dependency can understate risk rather than address the evidence gap.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk assessment and analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

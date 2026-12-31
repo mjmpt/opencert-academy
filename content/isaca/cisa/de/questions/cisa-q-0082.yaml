@@ -1,0 +1,21 @@
+id: cisa-q-0082
+exam: cisa
+lang: de
+scenario: Neues Lohnsystem hat Genehmigungskontrolle, aber Entwurf regelt weder Aufbewahrung abgelehnter
+  Vorgänge noch deren Prüfung.
+question: Was soll Kontrolldesign behandeln?
+options:
+- id: a
+  text: Zahl der Felder im Formular.
+- id: b
+  text: Nur normalen erfolgreichen Ablauf.
+- id: c
+  text: Ob Freigabeschaltfläche sichtbar ist.
+- id: d
+  text: Verantwortung und Belege für abgelehnte Ausnahmen definieren.
+explanation:
+  correct: Kontrollen regeln Ausnahmen, damit abgewiesene Posten nicht verloren oder umgangen werden.
+  wrong:
+    c: Sichtbarkeit legt Umgang und Verantwortung nicht fest.
+    a: Formularumfang legt Kontrolldesign nicht fest.
+    b: Normaler Pfad deckt Kontrollfehler nicht ab.

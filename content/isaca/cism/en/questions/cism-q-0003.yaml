@@ -1,0 +1,49 @@
+id: cism-q-0003
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public agency asks employees to use a protected transfer portal. A new performance target rewards support staff
+  for closing cases quickly, and staff have started sending files through personal accounts.
+question: Which response best addresses the governance problem?
+options:
+- id: a
+  text: Align incentives and set a secure transfer path
+- id: b
+  text: Increase the annual training requirement and keep the case target unchanged
+- id: c
+  text: Block all file transfers until the next performance cycle
+- id: d
+  text: Treat personal transfers as isolated employee misconduct and avoid changing team measures
+answer:
+- a
+explanation:
+  correct: The incentive and workflow are shaping behavior. Governance should align expectations and provide a practical secure
+    path that supports the agency’s service purpose.
+  wrong:
+    b: More training does not resolve a performance target that rewards bypassing the approved process.
+    c: A blanket block may prevent legitimate service and does not address the incentive or provide a safe alternative.
+    d: Individual actions matter, but the stated target is a systemic contributor that governance should address.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational purpose and culture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

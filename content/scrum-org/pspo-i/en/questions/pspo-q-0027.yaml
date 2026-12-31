@@ -1,0 +1,48 @@
+id: pspo-q-0027
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a Sprint, one Developer becomes unavailable. The remaining work still supports the Sprint Goal.
+question: Who adapts the plan?
+options:
+- id: a
+  text: The Product Owner assigns the work to available Developers.
+- id: b
+  text: The Scrum Master assigns tasks based on each person’s capacity.
+- id: c
+  text: Developers adapt the Sprint Backlog and coordinate.
+- id: d
+  text: The stakeholder chooses which Developer should continue.
+answer:
+- c
+explanation:
+  correct: Developers are self-managing and adapt their plan toward the Sprint Goal. The Product Owner can clarify value and
+    scope but does not assign tasks.
+  wrong:
+    a: This takes task assignment away from Developers.
+    b: The Scrum Master supports effectiveness but does not direct Developer task allocation.
+    d: Stakeholders do not manage the Developers’ internal plan.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

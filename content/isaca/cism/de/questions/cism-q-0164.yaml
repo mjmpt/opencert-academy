@@ -1,0 +1,20 @@
+id: cism-q-0164
+exam: cism
+lang: de
+scenario: Erster Bericht nennt ein betroffenes Konto. Späterer Cloud-Audit zeigt zweiten Token aus Lieferantennetz.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Ursprünglichen Umfang behalten, da Bericht freigegeben war
+- id: b
+  text: Umfang und Wirkung anhand neuer Belege überarbeiten
+- id: c
+  text: Früheren Bericht löschen, um Widerspruch zu vermeiden
+- id: d
+  text: Lieferantentoken als autorisiert annehmen, da Netz Anbieter gehört
+explanation:
+  correct: Neue Belege verlangen nachvollziehbare Umfangsänderung sowie erneute Wirkungs- und Pflichtprüfung.
+  wrong:
+    a: Früherer Umfang missachtet relevante neue Auditdaten.
+    c: Löschen entfernt Historie der Bewertungsänderung.
+    d: Lieferantennetz beweist keine autorisierte Token-Nutzung.

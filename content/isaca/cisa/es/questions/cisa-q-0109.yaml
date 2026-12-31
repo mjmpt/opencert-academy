@@ -1,0 +1,20 @@
+id: cisa-q-0109
+exam: cisa
+lang: es
+scenario: Un departamento usa una hoja de cálculo creada localmente para calcular créditos de clientes. El desarrollador se fue y la hoja no tiene historial de cambios ni revisión independiente.
+question: ¿Qué debe recomendar primero el auditor?
+options:
+  - id: a
+    text: Tratarla como inofensiva porque no es un sistema oficial.
+  - id: b
+    text: Evaluar la titularidad, el impacto, la lógica y el acceso de la herramienta.
+  - id: c
+    text: Eliminar la hoja antes de entender su uso.
+  - id: d
+    text: Pedir al antiguo desarrollador que apruebe los cálculos actuales.
+explanation:
+  correct: Las herramientas creadas por usuarios deben inventariarse y evaluarse según el impacto empresarial y el riesgo de control.
+  wrong:
+    c: Eliminarla de inmediato puede interrumpir operaciones y destruir evidencia.
+    d: El antiguo desarrollador quizá no esté disponible ni sea independiente.
+    a: Las herramientas no oficiales pueden afectar decisiones y datos importantes.

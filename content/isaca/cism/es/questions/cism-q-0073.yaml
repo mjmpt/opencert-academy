@@ -1,0 +1,22 @@
+id: cism-q-0073
+exam: cism
+lang: es
+scenario: Seguridad tiene fondos para una herramienta de monitoreo, pero no personal para integraciones
+  ni análisis de resultados.
+question: ¿Qué plan de recursos es más defendible?
+options:
+- id: a
+  text: Comprar la herramienta ahora y esperar que el personal actual absorba todo el trabajo adicional
+- id: b
+  text: Comparar las opciones de recursos con los resultados del servicio
+- id: c
+  text: Cancelar las mejoras de monitoreo porque hoy no hay personal disponible
+- id: d
+  text: Medir el éxito solo por el número de funciones habilitadas
+explanation:
+  correct: El programa debe comparar opciones de capacidad combinada e incluir las necesidades operativas,
+    en vez de tratar la tecnología como una solución independiente.
+  wrong:
+    a: Suponer que hay capacidad disponible puede dejar sin soporte las integraciones y las alertas.
+    c: La organización puede evaluar alternativas escalonadas en vez de abandonar el objetivo de capacidad.
+    d: Las funciones habilitadas no demuestran que el servicio pueda detectar y responder eficazmente.

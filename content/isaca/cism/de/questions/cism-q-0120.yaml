@@ -1,0 +1,21 @@
+id: cism-q-0120
+exam: cism
+lang: de
+scenario: Anbieter fügt Supportunterauftragnehmer mit Zugriff auf Produktionsprotokolle hinzu. Hauptanbieter sagt, er folge
+  derselben Richtlinie, liefert aber keinen Umfang oder Beleg.
+question: Was ist der beste nächste Schritt?
+options:
+- id: a
+  text: Unterauftragnehmerzugriff über Anbieter bewerten
+- id: b
+  text: Aussage akzeptieren, da Hauptanbieter verantwortlich bleibt
+- id: c
+  text: Unterauftragnehmer direkten Adminzugriff für einfachere Belege geben
+- id: d
+  text: Alle Produktionsprotokolle entfernen, um Exposition zu vermeiden
+explanation:
+  correct: Organisation versteht nachgelagerten Zugriff und fordert servicerelevante Belege über Anbieterbeziehung an.
+  wrong:
+    b: Allgemeine Aussage zeigt tatsächlichen Zugriff oder Kontrolle nicht.
+    c: Direkter Adminzugriff erhöht Risiko und ersetzt Belege nicht.
+    d: Protokolle zu entfernen schwächt Untersuchung und löst Anbieteraufsicht nicht.

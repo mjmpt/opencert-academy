@@ -1,0 +1,20 @@
+id: cisa-q-0143
+exam: cisa
+lang: es
+scenario: Una prueba de recuperación restaura un servidor, pero el propietario de la aplicación no valida las transacciones ni los servicios dependientes.
+question: ¿Qué evidencia falta?
+options:
+  - id: a
+    text: Validación integral del servicio recuperado.
+  - id: b
+    text: Una categoría nueva de incidentes.
+  - id: c
+    text: Un segundo inventario de servidores.
+  - id: d
+    text: Un manual técnico más extenso.
+explanation:
+  correct: El aseguramiento de recuperación debe incluir datos y funciones de negocio, no solo restaurar servidores.
+  wrong:
+    d: La extensión del manual no establece el resultado.
+    c: El inventario no valida el comportamiento del servicio.
+    b: Las etiquetas de incidentes no demuestran recuperación.

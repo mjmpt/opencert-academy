@@ -1,0 +1,20 @@
+id: cisa-q-0160
+exam: cisa
+lang: es
+scenario: No se pueden restaurar respaldos cifrados porque el responsable de la clave se fue y no se asignó la custodia de recuperación.
+question: ¿Qué debe concluir la auditoría?
+options:
+  - id: a
+    text: Gobernar el ciclo de vida de claves y su recuperación para respaldos cifrados.
+  - id: b
+    text: Aumentar el calendario de respaldos.
+  - id: c
+    text: Pedir al exempleado que regrese de inmediato.
+  - id: d
+    text: Los datos están protegidos porque están cifrados.
+explanation:
+  correct: El cifrado que no se puede recuperar no satisface las necesidades de disponibilidad y recuperación.
+  wrong:
+    d: La confidencialidad no establece la capacidad de recuperación.
+    b: Más respaldos no resuelven la falta de claves.
+    c: El proceso necesita titularidad duradera y recuperación controlada.

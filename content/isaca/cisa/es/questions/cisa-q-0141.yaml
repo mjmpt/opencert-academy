@@ -1,0 +1,20 @@
+id: cisa-q-0141
+exam: cisa
+lang: es
+scenario: Un ejercicio de continuidad termina con éxito, pero siguen pendientes fallos de contacto identificados y derechos de decisión poco claros.
+question: ¿Qué debe hacer la gerencia?
+options:
+  - id: a
+    text: Repetir el mismo ejercicio sin cambios.
+  - id: b
+    text: Quitar la información de contacto del plan.
+  - id: c
+    text: Cerrar los hallazgos porque terminó el ejercicio.
+  - id: d
+    text: Asignar responsables y verificar las acciones correctivas antes de depender del plan.
+explanation:
+  correct: Los hallazgos del ejercicio necesitan corrección rastreada y evidencia antes de considerar mejorada la capacidad.
+  wrong:
+    b: Se necesitan contactos para coordinar.
+    a: Repetirlo sin cambios puede reproducir las mismas brechas.
+    c: Terminar el ejercicio no resuelve los problemas encontrados.

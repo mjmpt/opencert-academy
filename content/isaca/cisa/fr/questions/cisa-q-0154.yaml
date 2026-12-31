@@ -1,0 +1,20 @@
+id: cisa-q-0154
+exam: cisa
+lang: fr
+scenario: Un portable est marqué conforme, mais sa dernière connexion date de trois mois et il accède à la production.
+question: Que doit tester l’auditeur ?
+options:
+  - id: a
+    text: Restreindre l’accès si les données de posture sont périmées
+  - id: b
+    text: Si l’ordinateur est plus récent que la moyenne
+  - id: c
+    text: Si l’utilisateur a suivi la formation
+  - id: d
+    text: Si l’écran est verrouillé
+explanation:
+  correct: Un état de conformité périmé ne constitue pas une assurance actuelle pour un accès sensible.
+  wrong:
+    c: La formation n’applique pas l’état de l’appareil.
+    d: Le verrouillage ne prouve pas la fraîcheur de posture.
+    b: L’âge ne remplace pas une preuve de configuration.

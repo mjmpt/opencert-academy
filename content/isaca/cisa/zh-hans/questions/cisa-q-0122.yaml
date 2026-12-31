@@ -1,0 +1,20 @@
+id: cisa-q-0122
+exam: cisa
+lang: zh-hans
+scenario: 监控团队称已收集所有应用日志，但数据摄取停止时不会触发警报。
+question: 最直接的控制缺口是什么？
+options:
+  - id: a
+    text: 维护期间系统应停止记录日志。
+  - id: b
+    text: 日志必然不准确。
+  - id: c
+    text: 应用产生的事件太多。
+  - id: d
+    text: 采集故障可能无法被发现。
+explanation:
+  correct: 应监控日志来源状态，以便发现并处理事件缺失。
+  wrong:
+    c: 事件量可能需要管理，但不能解释无声的数据丢失。
+    b: 没有事实表明已采集日志不准确。
+    a: 维护期间的缺口应获授权、可见并及时恢复。

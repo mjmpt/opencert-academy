@@ -1,0 +1,23 @@
+id: cism-q-0070
+exam: cism
+lang: fr
+scenario: Une revue de conception découvre qu’un segment réseau est partagé par les outils d’administration et les charges
+  de travail de recherche étudiante. Le propriétaire dit que la segmentation est inutile puisque tous les utilisateurs sont
+  salariés.
+question: Quelle réponse convient le mieux?
+options:
+- id: a
+  text: Évaluer la confiance et les accès des utilisateurs et charges de travail
+- id: b
+  text: Accepter la conception car toutes les identités salariées sont également fiables
+- id: c
+  text: Ajouter une zone réseau sans cartographier les flux d’identité et de données
+- id: d
+  text: Autoriser les accès larges et compter sur la formation annuelle
+explanation:
+  correct: L’architecture examine les rôles, charges de travail et chemins administratifs distincts au lieu de supposer que
+    tous les salariés ont le même besoin de confiance.
+  wrong:
+    b: Le statut de salarié ne démontre pas que tous les utilisateurs ont besoin des mêmes accès ou du même niveau de confiance.
+    c: Une zone supplémentaire peut aider, mais la conception suit les flux et frontières réels.
+    d: La formation ne remplace pas une architecture d’accès et des contrôles adaptés.

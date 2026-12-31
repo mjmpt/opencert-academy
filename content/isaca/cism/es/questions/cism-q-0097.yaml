@@ -1,0 +1,22 @@
+id: cism-q-0097
+exam: cism
+lang: es
+scenario: Un equipo se mide por hallazgos cerrados. Cierra tickets rápido, pero pruebas posteriores encuentran
+  las mismas brechas de acceso.
+question: ¿Qué cambio reduce el efecto no deseado?
+options:
+- id: a
+  text: Verificar la corrección, la recurrencia y la antigüedad del riesgo
+- id: b
+  text: Premiar el cierre más rápido sin importar el resultado de la nueva prueba
+- id: c
+  text: Eliminar todos los hallazgos de los informes de dirección
+- id: d
+  text: Usar la misma meta para todos los servicios sin importar su impacto
+explanation:
+  correct: La métrica debe premiar correcciones eficaces y mostrar riesgos recurrentes o antiguos, no
+    solo actividad de cierre.
+  wrong:
+    b: Premiar la rapidez sin medir la eficacia fomenta cierres superficiales.
+    c: Eliminar los informes oculta riesgos importantes a las personas responsables.
+    d: El impacto de cada servicio puede requerir prioridades y umbrales distintos.

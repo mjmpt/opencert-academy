@@ -1,0 +1,21 @@
+id: cism-q-0161
+exam: cism
+lang: es
+scenario: Una cuenta de nómina consultó un archivo restringido. El log se rotará esta noche y el empleado afirma que era una
+  tarea rutinaria.
+question: ¿Cuál es la primera acción investigativa?
+options:
+- id: a
+  text: Deshabilitar todas las cuentas de nómina
+- id: b
+  text: Preservar logs y accesos, documentar procedencia y establecer alcance inicial
+- id: c
+  text: Aceptar la explicación del empleado y cerrar el caso
+- id: d
+  text: Avisar de una brecha antes de identificar los datos afectados
+explanation:
+  correct: Preservar evidencia volátil y documentar su procedencia protege la investigación mientras se determina el alcance.
+  wrong:
+    a: Deshabilitar todas las cuentas es más amplio de lo que sustenta la evidencia y puede interrumpir el servicio.
+    c: La explicación del titular no es evidencia independiente del acceso.
+    d: Todavía no se conocen los datos afectados ni existe fundamento suficiente para el aviso.

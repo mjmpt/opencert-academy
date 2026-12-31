@@ -1,0 +1,48 @@
+id: cism-q-0156
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Analysts record endpoint isolation in one console and business approval in a ticket. In a review, nobody can link
+  the command to the approval.
+question: Which tool integration requirement addresses the gap?
+options:
+- id: a
+  text: Link approvals, evidence, timestamps and actions to the incident record
+- id: b
+  text: Send every alert to the same chat room
+- id: c
+  text: Allow analysts to edit the ticket after containment
+- id: d
+  text: Replace the ticketing tool with an endpoint dashboard
+answer:
+- a
+explanation:
+  correct: A linked, time-synchronized record preserves the relationship between authorization and action.
+  wrong:
+    b: A shared chat room does not link an isolation command to its authorization record.
+    c: Editing the ticket after action can weaken the integrity of the decision trail.
+    d: An endpoint dashboard cannot replace the business approval and case evidence record.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident management tools and techniques
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

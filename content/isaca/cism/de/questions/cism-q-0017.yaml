@@ -1,0 +1,22 @@
+id: cism-q-0017
+exam: cism
+lang: de
+scenario: Eine geplante Betrugsplattform verarbeitet Identitätsereignisse von Kunden. Der Business Case nimmt weniger Kontoverluste
+  an, aber Datenqualität und Personal für Prüfung wurden nicht bewertet.
+question: Welcher Punkt muss geklärt werden, bevor der prognostizierte Nutzen als zuverlässig gilt?
+options:
+- id: a
+  text: Ob Prognose das bevorzugte Lizenzpaket des Anbieters nutzt
+- id: b
+  text: Strategieannahmen zu Daten und Kapazität validieren
+- id: c
+  text: Ob Plattform vor jedem anderen Projekt eingeführt werden kann
+- id: d
+  text: Ob die Roadmap Einführungszahlen als wichtigstes Ergebnis melden kann
+explanation:
+  correct: Der erwartete Nutzen hängt von brauchbaren Daten und Personal zur Signalprüfung ab. Diese Annahmen müssen validiert
+    sein, bevor Strategie einen Nutzen behauptet.
+  wrong:
+    a: Lizenzwahl beeinflusst Kosten, validiert aber nicht die prognostizierte Risikominderung.
+    c: Zeitliche Priorität belegt nicht, dass die Plattform das erwartete Ergebnis erzielt.
+    d: Einführungszahl misst Bereitstellungsaktivität, nicht veränderte Betrugsexposition.

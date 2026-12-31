@@ -1,0 +1,22 @@
+id: cism-q-0084
+exam: cism
+lang: de
+scenario: Richtlinie wurde überarbeitet, doch Onboardingseiten und Lieferantenanweisungen verweisen weiter auf alte Version.
+  Neue Beschäftigte erhalten Widersprüche.
+question: Welche Korrektur ist am wichtigsten?
+options:
+- id: a
+  text: Gesteuerte Verweise aktualisieren und betroffene Eigentümer informieren
+- id: b
+  text: Annehmen, Beschäftigte finden aktuelle Richtlinie über Suche
+- id: c
+  text: Änderung ohne Wirksamkeitsdatum veröffentlichen
+- id: d
+  text: Lieferantenanweisungen unverändert lassen, da extern
+explanation:
+  correct: Richtlinienänderung braucht gesteuerte Veröffentlichung und Kommunikation, damit aktueller freigegebener Stand
+    genutzt wird.
+  wrong:
+    b: Suchverhalten garantiert nicht, dass Beschäftigte oder Anbieter richtige Ausgabe finden.
+    c: Ohne Wirksamkeitsdatum ist unklar, welche Anforderung gilt.
+    d: Externe Serviceanweisungen müssen geltenden Pflichten entsprechen.

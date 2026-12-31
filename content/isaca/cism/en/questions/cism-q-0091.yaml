@@ -1,0 +1,48 @@
+id: cism-q-0091
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A benefits portal sees account takeover attempts. A proposed control requires every applicant to use a smartphone,
+  but some users need assisted access.
+question: What should the control designer do?
+options:
+- id: a
+  text: Assess threat and workflow with the service owner
+- id: b
+  text: Deploy the smartphone-only rule because the strongest control is always preferred
+- id: c
+  text: Keep current access unchanged until the next annual review
+- id: d
+  text: Remove all account recovery because it can be abused
+answer:
+- a
+explanation:
+  correct: Control selection should address the threat while considering business purpose, user impact, and alternative safeguards.
+  wrong:
+    b: The strongest restriction may block legitimate service and has not been evaluated against user needs.
+    c: Known takeover attempts call for assessment rather than waiting without action.
+    d: Removing recovery may prevent legitimate access and does not provide a complete control design.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control design and selection
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

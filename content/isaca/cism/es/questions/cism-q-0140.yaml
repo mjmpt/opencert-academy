@@ -1,0 +1,23 @@
+id: cism-q-0140
+exam: cism
+lang: es
+scenario: Tras un proceso temporal de centro de llamadas, algunos casos quedan en hojas locales y otros
+  se capturaron en el sistema restaurado.
+question: ¿Quién debe supervisar la conciliación?
+options:
+- id: a
+  text: El responsable del proceso empresarial, con apoyo de los equipos de sistemas y registros
+- id: b
+  text: El equipo de instalaciones que proporcionó la oficina alternativa
+- id: c
+  text: El proveedor de telefonía sin acceso a los registros de casos
+- id: d
+  text: Cualquier empleado que detecte una entrada duplicada
+explanation:
+  correct: La persona responsable del proceso empresarial responde por la integridad y exactitud de los
+    registros del servicio, con apoyo de los equipos técnicos y de gestión documental.
+  wrong:
+    b: El equipo de instalaciones no es responsable de que las transacciones de registro estén completas.
+    c: El proveedor de telefonía no puede conciliar casos empresariales que no administra.
+    d: Los reportes individuales ayudan, pero se necesita una persona responsable que coordine la conciliación
+      completa.

@@ -1,0 +1,21 @@
+id: cism-q-0082
+exam: cism
+lang: de
+scenario: Alte Anwendung kann neue Verschlüsselungsnorm vor Kundenfrist nicht erfüllen. Eigentümer beantragt Ausnahme ohne
+  Enddatum oder Ersatzschutz.
+question: Was sollte Richtlinienbefugnis verlangen?
+options:
+- id: a
+  text: Begründung, Schutz, Freigabe und Prüftermin dokumentieren
+- id: b
+  text: Dauerhafte Ausnahme, da Migration schwierig ist
+- id: c
+  text: Richtlinie für alle Anwendungen so ändern, dass Verschlüsselung entfällt
+- id: d
+  text: Mündliche Zusage, Anwendung später zu ersetzen
+explanation:
+  correct: Ausnahme braucht Grenzen, zuständige Freigabe und Überwachung bis Bedingung behoben ist.
+  wrong:
+    b: Schwierigkeit begründet keine unbegrenzte Ausnahme ohne Prüfung.
+    c: Lokale Begrenzung rechtfertigt keine Schwächung für alle Services.
+    d: Mündliche Zusage hat weder Eigentümer, Beleg noch Prüfdatum.

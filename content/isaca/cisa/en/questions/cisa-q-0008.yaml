@@ -1,0 +1,49 @@
+id: cisa-q-0008
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: An audit program cites a procedure, but the procedure was superseded before the period under review.
+question: Which response best addresses the audit situation?
+options:
+- id: a
+  text: Verify the criteria for the audit period and document the basis.
+- id: b
+  text: Use the newest procedure for all prior transactions without checking effective dates.
+- id: c
+  text: Skip the control test because procedures changed.
+- id: d
+  text: Test against the old procedure because it is already in the audit program.
+answer:
+- a
+explanation:
+  correct: A defensible conclusion depends on criteria that applied to the period and process being examined. The auditor
+    should verify the effective requirement.
+  wrong:
+    d: An audit program does not make an obsolete criterion applicable.
+    c: A change in procedure calls for criterion analysis, not automatic omission of testing.
+    b: A newer procedure may not govern earlier transactions.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - IS Audit Standards, Guidelines, and Codes of Ethics
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: '2026-12-31'
+  expect:
+  - Perform their duties with objectivity, due diligence and professional care
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

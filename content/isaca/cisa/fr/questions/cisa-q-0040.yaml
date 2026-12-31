@@ -1,0 +1,20 @@
+id: cisa-q-0040
+exam: cisa
+lang: fr
+scenario: Une organisation utilise une correspondance avec un référentiel pour prétendre satisfaire une exigence contractuelle. Le contrôle associé ne couvre pas le délai de notification requis.
+question: Comment l’auditeur doit-il répondre ?
+options:
+  - id: a
+    text: Comparer les exigences du contrat aux contrôles mis en œuvre.
+  - id: b
+    text: Recommander tous les contrôles du référentiel.
+  - id: c
+    text: Tester seulement l’approbation de la correspondance.
+  - id: d
+    text: Accepter la correspondance comme preuve d’équivalence.
+explanation:
+  correct: La correspondance n’est qu’un point de départ. Il faut évaluer directement l’obligation précise et ses preuves.
+  wrong:
+    b: Des contrôles sans rapport ne comblent pas la lacune contractuelle.
+    d: Une correspondance large ne prouve pas le respect du délai.
+    c: L’approbation ne prouve pas la couverture réelle.

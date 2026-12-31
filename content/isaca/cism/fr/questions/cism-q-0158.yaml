@@ -1,0 +1,21 @@
+id: cism-q-0158
+exam: cism
+lang: fr
+scenario: Un analyste voit le même hôte répertorié deux fois sous des identifiants d’actif différents, et les actions de réponse
+  sont réparties entre plusieurs dossiers.
+question: Que doit faire le répondant en premier ?
+options:
+- id: a
+  text: Clore l’ancien dossier comme doublon sans le vérifier
+- id: b
+  text: Fusionner tous les dossiers et supprimer les identifiants d’origine
+- id: c
+  text: Réconcilier les actifs et préserver les liens vers les sources
+- id: d
+  text: Demander à l’utilisateur concerné de choisir le dossier correct
+explanation:
+  correct: La réconciliation des identités évite le traitement en double tout en préservant la provenance et les liens d’audit.
+  wrong:
+    a: Clore un dossier avant de confirmer l’identité peut éliminer des preuves concernant un actif distinct.
+    b: Fusionner les dossiers sans préserver les identifiants détruit la provenance et peut masquer des événements distincts.
+    d: L’utilisateur peut ne pas disposer des preuves nécessaires pour résoudre l’identité de l’actif.

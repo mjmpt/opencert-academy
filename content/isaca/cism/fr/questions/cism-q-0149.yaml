@@ -1,0 +1,22 @@
+id: cism-q-0149
+exam: cism
+lang: fr
+scenario: Après enquête, un dossier est rétrogradé car l’alerte provenait d’un compte de service valide. Plus tard, le propriétaire
+  découvre que ce compte était utilisé depuis un appareil non autorisé.
+question: Que doit faire le responsable de l’incident ?
+options:
+- id: a
+  text: Réévaluer et documenter la classification à la lumière des nouvelles preuves
+- id: b
+  text: Maintenir la catégorie inférieure puisqu’elle a déjà été signalée
+- id: c
+  text: Supprimer la classification initiale du dossier
+- id: d
+  text: Demander au compte de service de confirmer si l’activité était autorisée
+explanation:
+  correct: La classification doit évoluer avec les preuves, et le dossier doit consigner le fondement de la décision ainsi
+    que l’escalade qui en résulte.
+  wrong:
+    b: Un rapport antérieur ne l’emporte pas sur de nouvelles preuves d’utilisation non autorisée.
+    c: La décision initiale fait partie de l’historique de l’incident et doit être conservée.
+    d: Un compte de service ne peut fournir une confirmation responsable de sa propre activité.

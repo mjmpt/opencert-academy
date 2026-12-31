@@ -1,0 +1,21 @@
+id: cism-q-0076
+exam: cism
+lang: de
+scenario: Zusicherungsbericht des Anbieters zitiert Rahmen, schließt aber Schadenanwendung mit Gesundheitsakten aus. Serviceeigentümer
+  sagt, Rahmen sei anerkannt.
+question: Was sollte Programmeigentümer anfordern?
+options:
+- id: a
+  text: Für Schadenanwendung relevante Zusicherungsbelege nutzen
+- id: b
+  text: Rahmenlogo für Führungsbericht anfordern
+- id: c
+  text: Erklärung, jeder Service sei abgedeckt, weil Anbieter zertifiziert ist
+- id: d
+  text: Keine weiteren Belege, da Rahmenwahl freiwillig ist
+explanation:
+  correct: Organisation braucht Belege für ausgeschlossenen Service, nicht nur Verweis auf anerkannten Rahmen.
+  wrong:
+    b: Logo zeigt weder Serviceumfang noch Kontrollbelege.
+    c: Bericht schließt Anwendung ausdrücklich aus; pauschale Abdeckungsbehauptung ist unbelegt.
+    d: Freiwilliger Rahmen hebt Vertrags- oder Risikosicherungsbedarf nicht auf.

@@ -1,0 +1,20 @@
+id: cisa-q-0100
+exam: cisa
+lang: fr
+scenario: Une entreprise achète des ordinateurs portables sans enregistrer la garantie, l’utilisateur, le chiffrement ni la date de retrait.
+question: Quelle faiblesse de cycle de vie est la plus importante ?
+options:
+  - id: a
+    text: L’inventaire comporte trop de colonnes
+  - id: b
+    text: La propriété et le retrait des actifs sont difficiles à suivre
+  - id: c
+    text: La garantie est le seul contrôle manquant
+  - id: d
+    text: Les ordinateurs ont été achetés trop récemment
+explanation:
+  correct: La gestion des actifs doit suivre propriété et protections de l’acquisition au retrait.
+  wrong:
+    d: La date d’achat ne traite pas le suivi du cycle de vie.
+    a: Des champs utiles améliorent la gestion.
+    c: Plusieurs attributs de cycle de vie manquent.

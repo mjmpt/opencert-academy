@@ -1,0 +1,20 @@
+id: cisa-q-0174
+exam: cisa
+lang: es
+scenario: Un escáner de vulnerabilidades encuentra un componente obsoleto en un sistema de prueba aislado. El mismo componente está expuesto en un servicio crítico de producción.
+question: ¿Cómo debe priorizar la gerencia?
+options:
+  - id: a
+    text: Priorizar las pruebas según la exposición y el impacto empresarial.
+  - id: b
+    text: Ignorar el hallazgo de prueba porque está aislado.
+  - id: c
+    text: Priorizar solo según la puntuación del escáner.
+  - id: d
+    text: Tratar ambos hallazgos como idénticos porque coincide la versión.
+explanation:
+  correct: El contexto de riesgo varía según la exposición y el uso empresarial, aunque la versión del componente sea la misma.
+  wrong:
+    c: Las puntuaciones orientan, pero no sustituyen la evaluación de riesgos.
+    d: La misma versión puede tener contextos de riesgo diferentes.
+    b: El hallazgo de prueba puede orientar la corrección, pero no cubre producción.

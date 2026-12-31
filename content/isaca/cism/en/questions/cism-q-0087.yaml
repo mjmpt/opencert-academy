@@ -1,0 +1,49 @@
+id: cism-q-0087
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A research dataset was approved for one study. A second team wants to combine it with student records for a new
+  purpose.
+question: Who should determine whether the new use is permitted?
+options:
+- id: a
+  text: The storage administrator, because the data already resides in the platform
+- id: b
+  text: The data owner, with privacy and business input
+- id: c
+  text: The research tool vendor, because it hosts the analysis environment
+- id: d
+  text: Any team member who can access both datasets
+answer:
+- b
+explanation:
+  correct: A new purpose needs an accountable business owner and review of privacy and other obligations. Storage access does
+    not confer use authority.
+  wrong:
+    a: Technical custody does not establish business permission for a new data purpose.
+    c: The supplier can describe service behavior but does not authorize the organization’s use.
+    d: Technical ability to access data is not authority to combine it.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information asset identification and classification
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

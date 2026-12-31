@@ -1,0 +1,20 @@
+id: cism-q-0168
+exam: cism
+lang: de
+scenario: Nach Endpoint-Isolation stoppt Alarm. Host bleibt eingeschaltet, forensische Erhebung unvollständig.
+question: Wie sollte Team Eindämmung bestätigen?
+options:
+- id: a
+  text: Eindämmung als erfolgreich markieren, da Alarm endete
+- id: b
+  text: Normalbetrieb aufnehmen und sehen, ob Alarm wiederkommt
+- id: c
+  text: Isolation verifizieren und verbundene Kompromittierungszeichen überwachen
+- id: d
+  text: Endpointakte nach Quarantäne löschen
+explanation:
+  correct: Team bestätigt Isolationsgrenze und beobachtet Folgeaktivität, ohne Belege zu zerstören.
+  wrong:
+    a: Alarmende kann Telemetrieverlust statt Erfolg bedeuten.
+    b: Vor Prüfung zurückzukehren exponiert Service und verändert Belege.
+    d: Löschung entfernt nötige Eindämmungsbelege.

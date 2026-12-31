@@ -1,0 +1,20 @@
+id: cisa-q-0111
+exam: cisa
+lang: fr
+scenario: Un analyste a créé une base Access pour suivre les approbations fournisseurs. Plusieurs équipes en dépendent sans revue des changements ni rapprochement avec les achats.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Seulement la taille du fichier
+  - id: b
+    text: Évaluer propriété, accès et rapprochement de l’outil
+  - id: c
+    text: La préférence pour un outil commercial
+  - id: d
+    text: Le caractère descriptif du titre
+explanation:
+  correct: À mesure que la dépendance augmente, l’organisation doit gouverner l’outil et le rapprocher des dossiers faisant autorité.
+  wrong:
+    c: La préférence ne définit pas une exigence de contrôle.
+    a: La taille ne mesure pas le risque de contrôle.
+    d: Un titre n’établit ni propriété ni intégrité.

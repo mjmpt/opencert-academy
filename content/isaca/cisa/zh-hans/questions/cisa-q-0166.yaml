@@ -1,0 +1,20 @@
+id: cisa-q-0166
+exam: cisa
+lang: zh-hans
+scenario: 云供应商区域故障影响主服务，备用区域也使用同一身份租户和部署控制平面。
+question: 应评估什么韧性问题？
+options:
+  - id: a
+    text: 两个区域的名称是否不同。
+  - id: b
+    text: 备用区域是否有更多存储。
+  - id: c
+    text: 服务是否签署了云合同。
+  - id: d
+    text: 共享依赖可能妨碍独立恢复。
+explanation:
+  correct: 韧性取决于故障域是否独立，包括身份和管理依赖。
+  wrong:
+    c: 合同不能证明恢复能力。
+    b: 存储容量不能处理共享控制平面。
+    a: 名称不同不能证明相互独立。

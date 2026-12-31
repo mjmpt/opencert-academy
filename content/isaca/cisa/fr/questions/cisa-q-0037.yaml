@@ -1,0 +1,20 @@
+id: cisa-q-0037
+exam: cisa
+lang: fr
+scenario: Un réviseur qualité constate que deux équipes ont utilisé des définitions différentes d’une revue d’accès échouée.
+question: Quelle amélioration convient le mieux ?
+options:
+  - id: a
+    text: Accepter les deux résultats puisque le travail est documenté.
+  - id: b
+    text: Clarifier les critères et évaluer l’effet sur les conclusions antérieures.
+  - id: c
+    text: Supprimer le test des audits futurs.
+  - id: d
+    text: Imposer la même taille d’échantillon sans changer les définitions.
+explanation:
+  correct: Des critères cohérents améliorent la comparabilité. Il peut falloir réévaluer les travaux antérieurs.
+  wrong:
+    c: Supprimer un test pertinent évite le problème au lieu de le corriger.
+    d: La taille d’échantillon ne résout pas des définitions incohérentes.
+    a: La documentation ne corrige pas une incohérence méthodologique importante.

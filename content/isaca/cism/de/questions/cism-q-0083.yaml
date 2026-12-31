@@ -1,0 +1,21 @@
+id: cism-q-0083
+exam: cism
+lang: de
+scenario: Betreiber folgt lokalem Schlüsselwiederherstellungsverfahren, das freigegebenem Unternehmensstandard widerspricht.
+  Team sagt, lokal gehe es schneller.
+question: Was ist beste Managementreaktion?
+options:
+- id: a
+  text: Lokales Verfahren vorziehen, wenn Manager es bevorzugt
+- id: b
+  text: Beide Verfahren behalten und während Wiederherstellung wählen
+- id: c
+  text: Konflikt pausieren und Dokument- sowie Kontrolleigentümer konsultieren
+- id: d
+  text: Standard entfernen und lokales Verfahren unverändert lassen
+explanation:
+  correct: Konflikt wird durch Dokumentgovernance gelöst, bevor Teams widersprüchliche Anleitung nutzen.
+  wrong:
+    a: Informelle Vorliebe ändert genehmigten Standard nicht.
+    b: Mehrdeutige Regeln können uneinheitliche oder unsichere Wiederherstellungsentscheidungen verursachen.
+    d: Standard ohne Prüfung zu entfernen kann größere Kontrolllücke schaffen.

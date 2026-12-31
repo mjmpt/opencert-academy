@@ -1,0 +1,22 @@
+id: cism-q-0119
+exam: cism
+lang: fr
+scenario: Un fournisseur critique quittera un service l’année prochaine. L’organisation a une clause de résiliation, mais
+  n’a jamais testé la restitution des données, le retrait des accès ou le soutien à la transition.
+question: Que doit demander le propriétaire du service ?
+options:
+- id: a
+  text: Planifier la transition, le traitement des données, le retrait des accès et les preuves d’achèvement
+- id: b
+  text: Une copie de la clause de résiliation comme seule preuve de continuité
+- id: c
+  text: Une promesse du fournisseur de conserver tous les dossiers indéfiniment
+- id: d
+  text: Un arrêt immédiat avant la préparation d’un service de remplacement
+explanation:
+  correct: La préparation de sortie exige des étapes opérationnelles et des preuves, pas seulement un droit contractuel de
+    résilier.
+  wrong:
+    b: La clause ne prouve pas que la restitution des données et la transition sont réalisables.
+    c: La conservation indéfinie peut accroître l’exposition et contredire les exigences approuvées.
+    d: Un arrêt prématuré pourrait interrompre le service et ne constitue pas une transition planifiée.

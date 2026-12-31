@@ -1,0 +1,20 @@
+id: pspo-q-0035
+exam: pspo-i
+lang: zh-hans
+scenario: 客户说产品「很慢」，遥测显示响应时间正常，但任务放弃率很高。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 遥测正常，所以不理会投诉。
+- id: b
+  text: 让客户设定更快的响应时间目标。
+- id: c
+  text: 观察任务并检查用户在哪一步放弃。
+- id: d
+  text: 立即升级服务器。
+explanation:
+  correct: 遥测和客户陈述测量的是不同方面。观察任务能发现响应时间指标未显示的阻力。
+  wrong:
+    a: 技术指标正常不能否定用户体验。
+    b: 数值目标未必能解决任务问题。
+    d: 在没有性能原因证据时，升级服务器只是未经验证的方案假设。

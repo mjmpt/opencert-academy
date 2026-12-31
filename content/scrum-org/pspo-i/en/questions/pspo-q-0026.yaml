@@ -1,0 +1,50 @@
+id: pspo-q-0026
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The team’s organization-wide Definition of Done requires security checks. A Product Owner asks to skip them for
+  a demo.
+question: What should the team do?
+options:
+- id: a
+  text: Skip checks if the feature is not publicly released.
+- id: b
+  text: Follow org minimum; exclude failing work.
+- id: c
+  text: Let the stakeholder waive the Definition of Done.
+- id: d
+  text: Change the definition for this Sprint only.
+answer:
+- b
+explanation:
+  correct: The Scrum Guide says organizational Definition of Done standards are a minimum for Scrum Teams. Work that does
+    not meet it is not part of the Increment.
+  wrong:
+    a: Demo use does not remove the required quality boundary.
+    c: A stakeholder cannot waive the team’s applicable Definition of Done.
+    d: A temporary weaker rule undermines a shared quality standard.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Definition of Done is a formal description of the state of the Increment
+  - Work cannot be considered part of an Increment unless it meets the Definition of Done
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/done
+  title: Product Owner Learning Path, Done
+  checked: '2026-12-31'
+  expect:
+  - Done
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

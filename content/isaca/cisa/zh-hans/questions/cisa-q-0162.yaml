@@ -1,0 +1,20 @@
+id: cisa-q-0162
+exam: cisa
+lang: zh-hans
+scenario: 怀疑证书被入侵后，组织撤销了证书，但关键依赖应用仍接受该证书。
+question: 审计人员应测试什么？
+options:
+  - id: a
+    text: 在依赖系统中执行证书状态检查。
+  - id: b
+    text: 应用是否有变更工单。
+  - id: c
+    text: 证书是否由知名机构颁发。
+  - id: d
+    text: 证书文件是否可读。
+explanation:
+  correct: 只有依赖系统正确获取并强制执行状态时，撤销才有效。
+  wrong:
+    d: 文件可读性不能处理信任状态。
+    c: 可信颁发者并不能让已泄露证书变得安全。
+    b: 工单不能证明运行时执行了状态检查。

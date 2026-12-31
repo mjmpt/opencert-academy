@@ -1,0 +1,21 @@
+id: cisa-q-0068
+exam: cisa
+lang: de
+scenario: Führung erhält monatlich nur Zahl geschlossener IT-Tickets, keine Angaben zu Rückstandsalter,
+  Wirkung oder Trends.
+question: Welche Berichtsverbesserung ist am nützlichsten?
+options:
+- id: a
+  text: Risiko, Servicequalität und offene Arbeit berichten.
+- id: b
+  text: Alle qualitativen Zusammenhänge entfernen.
+- id: c
+  text: Bericht durch Beschäftigtenliste ersetzen.
+- id: d
+  text: Größere Ticketzahl melden.
+explanation:
+  correct: Nützlicher Bericht zeigt Trend und Wirkung, nicht bloß Aktivitätsmenge.
+  wrong:
+    b: Qualitativer Kontext erklärt Muster und Grenzen.
+    d: Mehr Menge schafft keine Aussage.
+    c: Namen beschreiben keine Serviceergebnisse.

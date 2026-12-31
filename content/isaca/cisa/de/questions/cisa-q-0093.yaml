@@ -1,0 +1,21 @@
+id: cisa-q-0093
+exam: cisa
+lang: de
+scenario: Bei Plattformstart laden lokale Teams Datensätze in verschiedenen Formaten und können Resultate
+  zentral nicht vergleichen.
+question: Was ist primäres Kontrollrisiko?
+options:
+- id: a
+  text: Migrationsprüfung unterscheidet sich je Standort.
+- id: b
+  text: Zu viele Sitzungen.
+- id: c
+  text: Lokale Teams sollen Probleme nicht melden.
+- id: d
+  text: Zentrale Stelle soll alle Ergebnisse ungeprüft akzeptieren.
+explanation:
+  correct: Einheitliche Abbildung und Prüfung ermöglicht Ergebnisvergleich und Fehlerbehebung.
+  wrong:
+    c: Problemberichte unterstützen Abhilfe.
+    b: Sitzungszahl behandelt Datenintegrität nicht.
+    d: Ungeprüfte Annahme schwächt Zusicherung.

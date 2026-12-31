@@ -1,0 +1,20 @@
+id: cisa-q-0130
+exam: cisa
+lang: es
+scenario: Un hospital califica todos los sistemas de información como críticos, por lo que los equipos de recuperación no pueden priorizar recursos limitados durante una interrupción regional.
+question: ¿Qué debe aclarar el análisis de impacto en el negocio?
+options:
+  - id: a
+    text: Qué departamento envía más tickets.
+  - id: b
+    text: Qué sistema tiene el hardware más reciente.
+  - id: c
+    text: El orden en que se compraron los sistemas.
+  - id: d
+    text: Clasificar las actividades de negocio por impacto y prioridad de recuperación.
+explanation:
+  correct: El análisis debe distinguir las consecuencias y dependencias empresariales para orientar el orden de recuperación.
+  wrong:
+    b: La antigüedad del hardware no establece la criticidad empresarial.
+    a: El volumen de tickets no es una medida completa del impacto.
+    c: El orden de compra no determina la prioridad de recuperación.

@@ -1,0 +1,22 @@
+id: cism-q-0093
+exam: cism
+lang: fr
+scenario: Une organisation choisit une fonction de surveillance parce qu’elle est incluse dans un ensemble de produits. Aucune
+  équipe n’a été chargée d’examiner les alertes produites.
+question: Que faut-il régler avant de compter sur cette fonction ?
+options:
+- id: a
+  text: Nommer le responsable des alertes, le processus de revue, le seuil et les preuves requises
+- id: b
+  text: L’ordre de présentation dans l’ensemble de produits
+- id: c
+  text: Le nombre de tableaux de bord attribués à chaque service
+- id: d
+  text: La palette de couleurs préférée du fournisseur pour la gravité des alertes
+explanation:
+  correct: Un contrôle de détection a besoin d’un propriétaire et d’un processus de réponse pour produire un résultat de risque
+    utile.
+  wrong:
+    b: L’ordre de présentation ne crée pas de responsabilité opérationnelle.
+    c: Le nombre de tableaux de bord ne montre pas si quelqu’un examine les alertes.
+    d: Les couleurs de gravité ne définissent ni l’escalade ni l’autorité de réponse.

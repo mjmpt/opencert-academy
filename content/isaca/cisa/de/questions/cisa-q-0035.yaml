@@ -1,0 +1,20 @@
+id: cisa-q-0035
+exam: cisa
+lang: de
+scenario: Der Prüfungsausschuss benötigt Status, während Behebung noch unvollständig ist.
+question: Was sollte knapper Bericht hervorheben?
+options:
+- id: a
+  text: Abschließende Zusicherung, die Feldarbeit nicht stützt.
+- id: b
+  text: Jedes Detail und Gesprächsprotokoll.
+- id: c
+  text: Nur Anzahl offener Tickets.
+- id: d
+  text: Problem, Exposition, Eigentümer und Behebungsstatus melden.
+explanation:
+  correct: Statusbericht teilt entscheidungsrelevante Tatsachen und trennt aktuellen Stand vom Abschlussurteil.
+  wrong:
+    a: Vor Beleglage darf keine Schlussfolgerung behauptet werden.
+    b: Roharbeitspapiere sind kein allgemeiner Statusbericht.
+    c: Ticketzahl lässt Risiko und Verantwortung aus.

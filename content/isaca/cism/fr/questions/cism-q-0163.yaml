@@ -1,0 +1,23 @@
+id: cism-q-0163
+exam: cism
+lang: fr
+scenario: Un ordinateur portable peut contenir des preuves de vol d’identifiants. L’employé travaille à distance, et l’appareil
+  est toujours allumé et connecté.
+question: Comment les enquêteurs doivent-ils procéder ?
+options:
+- id: a
+  text: Recueillir les preuves selon une chaîne de conservation documentée
+- id: b
+  text: Demander à l’employé d’envoyer par e-mail des captures d’écran des fenêtres ouvertes
+- id: c
+  text: Réinstaller l’appareil pour supprimer le logiciel malveillant suspecté
+- id: d
+  text: Copier les fichiers sur une clé USB non suivie pour les examiner plus tard
+explanation:
+  correct: Une acquisition contrôlée accompagnée d’une chaîne de conservation documentée protège l’intégrité des preuves et
+    préserve l’état utile.
+  wrong:
+    b: Les captures d’écran ne rendent pas compte de l’état de l’appareil et ne bénéficient ni d’une acquisition contrôlée
+      ni de registres de conservation.
+    c: La réinstallation détruit des preuves avant que les enquêteurs puissent les évaluer.
+    d: Une copie non suivie crée une lacune dans la chaîne de conservation et peut altérer les preuves.

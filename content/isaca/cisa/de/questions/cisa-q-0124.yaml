@@ -1,0 +1,21 @@
+id: cisa-q-0124
+exam: cisa
+lang: de
+scenario: Supportanbieter erfüllt 20-Minuten-Reaktionsziel, kritische Kundenvorgänge bleiben aber stundenlang
+  offen.
+question: Was soll Service-Level-Governance bewerten?
+options:
+- id: a
+  text: Ob Anbieter Monatsrechnung schickt.
+- id: b
+  text: Reaktionsziel löschen.
+- id: c
+  text: Geschäftsergebnis und Lösungszeit messen.
+- id: d
+  text: Eine Zielzeit für alle Ticketklassen.
+explanation:
+  correct: Bestätigung allein bildet Wiederherstellung und Kundenergebnis womöglich nicht ab.
+  wrong:
+    d: Unterschiedliche Auswirkungen brauchen eventuell unterschiedliche Ziele.
+    b: Reaktionsmaß kann neben Ergebnismaß nützlich bleiben.
+    a: Abrechnung zeigt Serviceleistung nicht.

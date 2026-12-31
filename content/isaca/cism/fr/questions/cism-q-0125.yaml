@@ -1,0 +1,21 @@
+id: cism-q-0125
+exam: cism
+lang: fr
+scenario: La définition d’un indicateur change ce mois-ci pour inclure les comptes de prestataires. Le nouveau résultat n’est
+  pas directement comparable aux périodes antérieures.
+question: Que doit faire le propriétaire du rapport ?
+options:
+- id: a
+  text: Conserver l’historique des versions de définition et expliquer le changement de population
+- id: b
+  text: Écraser les valeurs antérieures afin que le graphique paraisse continu
+- id: c
+  text: Garder l’ancienne étiquette et omettre le changement de définition
+- id: d
+  text: Cesser le rapport sans en informer les utilisateurs
+explanation:
+  correct: Une définition versionnée et expliquée préserve l’interprétation lorsque la population mesurée change.
+  wrong:
+    b: Écraser l’historique cache l’évolution du calcul.
+    c: Garder l’ancienne étiquette sans explication induit en erreur sur la comparabilité.
+    d: Un retrait silencieux empêche les dirigeants de comprendre la disparition de la mesure.

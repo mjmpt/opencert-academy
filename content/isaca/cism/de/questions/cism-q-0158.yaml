@@ -1,0 +1,20 @@
+id: cism-q-0158
+exam: cism
+lang: de
+scenario: Analyst sieht denselben Host mit zwei Anlagenkennungen; Maßnahmen liegen in getrennten Fallakten.
+question: Was sollte Einsatzkraft zuerst tun?
+options:
+- id: a
+  text: Ältere Akte ohne Prüfung als Dublette schließen
+- id: b
+  text: Alle Akten verschmelzen und Originalkennungen löschen
+- id: c
+  text: Anlagen abgleichen und Quellenverweise bewahren
+- id: d
+  text: Betroffene Person wählen lassen, welche Akte stimmt
+explanation:
+  correct: Identitätsabgleich vermeidet Doppelbearbeitung und bewahrt Herkunft sowie Prüfverweise.
+  wrong:
+    a: Vor Bestätigung schließen kann Beleg über separate Anlage verlieren.
+    b: Zusammenführen ohne Kennung erhält Herkunft nicht und kann Ereignisse verdecken.
+    d: Nutzer hat womöglich keine Belege für Anlagenidentität.

@@ -1,0 +1,21 @@
+id: cism-q-0126
+exam: cism
+lang: fr
+scenario: Un rançongiciel débute alors que le directeur d’incident nommé est injoignable. L’équipe n’a aucun suppléant documenté
+  autorisé à approuver le confinement.
+question: Qu’aurait dû prévoir l’organisation dans son plan ?
+options:
+- id: a
+  text: Nommer un suppléant avec une autorité déléguée
+- id: b
+  text: Une règle imposant d’attendre le retour du directeur
+- id: c
+  text: Une liste de téléphones d’analystes sans attribution de rôles
+- id: d
+  text: Un contact fournisseur autorisé à accepter le risque de l’organisation
+explanation:
+  correct: Le plan prévoit un suppléant pouvant agir dans une autorité claire lorsque le responsable principal est indisponible.
+  wrong:
+    b: Attendre peut laisser la menace causer davantage de préjudice et laisse l’autorité de réponse floue.
+    c: Des coordonnées sans rôles de décision n’établissent pas une autorité déléguée.
+    d: Un fournisseur n’accepte pas automatiquement le risque métier de l’organisation.

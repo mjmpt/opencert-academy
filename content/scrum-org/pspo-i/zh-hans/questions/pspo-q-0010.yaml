@@ -1,0 +1,20 @@
+id: pspo-q-0010
+exam: pspo-i
+lang: zh-hans
+scenario: 志愿者排班Increment已满足Definition of Done，但协调员没有处理重复分配的指引。
+question: 讨论发布时应考虑什么？
+options:
+- id: a
+  text: 代码达到Done就向所有地点发布。
+- id: b
+  text: 比较产品价值、重复分配风险和运营支持准备情况。
+- id: c
+  text: 必须等到Sprint Review后才能发布。
+- id: d
+  text: 直到每位协调员都满意，才撤销Done状态。
+explanation:
+  correct: Done是考虑发布的前提，但发布判断还要考虑价值和运营风险。
+  wrong:
+    a: 即使Done，全面发布也未必是最佳选择。
+    c: Scrum没有规定必须等到Review才能发布。
+    d: 意见有用，但不能成为质量或发布决策的唯一标准。

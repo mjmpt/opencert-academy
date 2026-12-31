@@ -1,0 +1,21 @@
+id: cism-q-0035
+exam: cism
+lang: es
+scenario: Un proyecto de seguridad no recibe fondos este trimestre. El dueño dice que el riesgo sigue dentro del apetito por
+  ahora, pero no fijó revisión.
+question: ¿Qué debe registrarse?
+options:
+- id: a
+  text: Dueño del riesgo residual, salvaguardas y disparador de revisión
+- id: b
+  text: Solo la decisión presupuestaria
+- id: c
+  text: Un plazo indefinido
+- id: d
+  text: Que el riesgo desapareció
+explanation:
+  correct: La decisión debe registrar quién acepta el riesgo y cuándo se reconsidera.
+  wrong:
+    b: El presupuesto no documenta aceptación ni supervisión.
+    c: Una fecha indefinida impide revisar cambios.
+    d: No financiar no elimina exposición.

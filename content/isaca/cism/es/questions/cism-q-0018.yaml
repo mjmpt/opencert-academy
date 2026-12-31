@@ -1,0 +1,21 @@
+id: cism-q-0018
+exam: cism
+lang: es
+scenario: Un programa informa trimestralmente que terminó 98 por ciento de tareas. El consejo pregunta si disminuyen riesgos
+  importantes de la empresa.
+question: ¿Qué cambio de reporte apoya mejor la revisión estratégica?
+options:
+- id: a
+  text: Añadir cantidad de personal asignado a cada tarea
+- id: b
+  text: Mostrar fechas de despliegue junto al porcentaje
+- id: c
+  text: Elevar la meta porcentual para acelerar equipos
+- id: d
+  text: Vincular iniciativas con resultados de riesgo y evidencia de decisión
+explanation:
+  correct: El reporte debe conectar actividades con exposición y resultados relevantes para decidir.
+  wrong:
+    a: El tamaño de equipo no demuestra reducción de riesgo.
+    b: Fechas de despliegue no muestran si cambia la exposición.
+    c: Una meta más alta puede aumentar actividad sin probar impacto.

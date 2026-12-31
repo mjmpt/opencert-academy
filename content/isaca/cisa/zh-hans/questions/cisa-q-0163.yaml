@@ -1,0 +1,20 @@
+id: cisa-q-0163
+exam: cisa
+lang: zh-hans
+scenario: 证书清单记录了到期日期，但没有服务负责人或依赖信息。
+question: 会产生什么运营风险？
+options:
+  - id: a
+    text: 证书今天自动失效。
+  - id: b
+    text: 指定证书续订责任人并记录依赖关系。
+  - id: c
+    text: 私钥必然已泄露。
+  - id: d
+    text: 清单太安全，无法使用。
+explanation:
+  correct: 缺少负责人和依赖信息时，团队可能错过续订及部署影响。
+  wrong:
+    a: 到期日期不能证明当前是否有效。
+    d: 可以在保护清单的同时确保它可用。
+    c: 缺少责任归属不能证明密钥已泄露。

@@ -1,0 +1,20 @@
+id: pspo-q-0058
+exam: pspo-i
+lang: ja
+scenario: Sprint PlanningでProduct OwnerがSprint前半に全項目を終えるよう要求しました。
+question: どのScrum上の責任が対応を導きますか。
+options:
+- id: a
+  text: Product OwnerはBacklogを順序付けるため要求を受け入れる。
+- id: b
+  text: 価値とGoalを話し合い、計画はDevelopersに任せる。
+- id: c
+  text: Scrum Masterに範囲の保証を頼む。
+- id: d
+  text: ステークホルダーに項目を割り当ててもらう。
+explanation:
+  correct: Product Ownerは製品価値を提案し、Sprint Goalに協働します。Developersは項目を選び計画を作ります。
+  wrong:
+    a: Backlogの順序付けでProduct OwnerがSprint計画を指示できるわけではありません。
+    c: Scrum Masterは提供範囲を保証しません。
+    d: ステークホルダーはDevelopersに作業を割り当てません。

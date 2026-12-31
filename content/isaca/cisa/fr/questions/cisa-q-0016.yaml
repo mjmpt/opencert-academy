@@ -1,0 +1,20 @@
+id: cisa-q-0016
+exam: cisa
+lang: fr
+scenario: Un audit de projet est prévu juste avant une mise en production. Le système gère les remboursements, mais l’équipe n’a pas rapproché son registre des risques avec les changements de conception récents.
+question: Quelle action de planification traite le mieux le problème ?
+options:
+  - id: a
+    text: Valider les changements et les risques avec les responsables concernés
+  - id: b
+    text: Tester seulement les fonctions à faible risque pour éviter un retard
+  - id: c
+    text: Utiliser le calendrier du projet comme seule base de portée
+  - id: d
+    text: Accepter le registre sans le comparer à la conception
+explanation:
+  correct: Les changements de conception peuvent modifier risques et contrôles. L’auditeur doit valider la situation avec les responsables.
+  wrong:
+    c: La pression du calendrier ne définit pas la portée de l’audit.
+    d: Le registre des risques doit être corroboré avec la conception actuelle.
+    b: Le traitement des remboursements à fort impact ne doit pas être exclu par commodité.

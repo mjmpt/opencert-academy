@@ -1,0 +1,20 @@
+id: cisa-q-0110
+exam: cisa
+lang: es
+scenario: Una hoja de cálculo usada para informes regulatorios obtiene datos mediante una cuenta personal y guarda los resultados en una carpeta sin gestionar.
+question: ¿Qué preocupación es más directa?
+options:
+  - id: a
+    text: La cuenta personal tiene una contraseña.
+  - id: b
+    text: El informe se produce cada mes.
+  - id: c
+    text: La hoja de cálculo contiene fórmulas.
+  - id: d
+    text: Controlar el acceso, los cambios y la retención de herramientas creadas por usuarios.
+explanation:
+  correct: Las cuentas y el almacenamiento sin gestionar pueden debilitar los controles de acceso, integridad y ciclo de vida de la información.
+  wrong:
+    a: Una contraseña por sí sola no proporciona una gobernanza adecuada.
+    c: Las fórmulas se pueden controlar y no son inseguras por naturaleza.
+    b: La frecuencia mensual no reduce la exposición de control.

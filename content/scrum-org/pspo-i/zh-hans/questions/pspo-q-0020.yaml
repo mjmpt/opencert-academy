@@ -1,0 +1,20 @@
+id: pspo-q-0020
+exam: pspo-i
+lang: zh-hans
+scenario: 利益相关者要求每个Product Backlog item开始前都要单独召开批准会议。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 把会议接纳为新的Scrum事件。
+- id: b
+  text: 让委员会负责Backlog排序。
+- id: c
+  text: 请Scrum Master批准Backlog。
+- id: d
+  text: 明确决策权并共同讨论选项。
+explanation:
+  correct: 利益相关者可以提供建议并检查结果，但Product Owner仍负责Backlog管理。Scrum事件应保持既定目的。
+  wrong:
+    a: 组织内部会议不是Scrum事件，可能造成不必要的延误。
+    b: Product Owner是一个人，不是委员会。
+    c: Scrum Master不拥有也不审批Product Backlog。

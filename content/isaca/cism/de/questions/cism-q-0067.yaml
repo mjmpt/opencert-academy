@@ -1,0 +1,21 @@
+id: cism-q-0067
+exam: cism
+lang: de
+scenario: Anwendungsentwurf verschlüsselt Datenbank. Analysten können Daten lokal exportieren, Sicherungen stellen alte Berechtigungen
+  wieder her.
+question: Was sollte Architekturprüfung verfolgen?
+options:
+- id: a
+  text: Nur aktivierte Datenbankverschlüsselung
+- id: b
+  text: Datenfluss durch Export, Analyse, Sicherung und Wiederherstellung abbilden
+- id: c
+  text: Anzahl installierter Sicherheitsprodukte
+- id: d
+  text: Allgemeine Datenschutzaussage des Anbieters
+explanation:
+  correct: Architektur schützt Informationen über Lebenszyklus einschließlich Kopien und wiederhergestellter Rechte.
+  wrong:
+    a: Datenbankverschlüsselung deckt lokale Exporte oder alte Rechte nicht ab.
+    c: Werkzeugzahl belegt Kontrollabdeckung des Datenpfads nicht.
+    d: Allgemeine Aussage belegt tatsächlichen Export- und Wiederherstellungsentwurf nicht.

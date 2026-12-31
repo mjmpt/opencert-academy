@@ -1,0 +1,20 @@
+id: pspo-q-0059
+exam: pspo-i
+lang: zh-hans
+scenario: 组织设定了Definition of Done最低标准。Scrum Team想在一个Sprint中省略安全检查。
+question: 关于成果物或质量状态，哪项说法正确？
+options:
+- id: a
+  text: 本Sprint采用较弱的团队定义。
+- id: b
+  text: 让Product Owner接受未完成工作。
+- id: c
+  text: 遵循组织最低标准，并清楚报告质量。
+- id: d
+  text: 先发布，之后再补安全检查。
+explanation:
+  correct: 组织标准是Scrum Team的最低要求。未达到Definition of Done的工作不属于Increment。
+  wrong:
+    a: 团队本地的Definition of Done不能低于组织最低标准。
+    b: Product Owner不能豁免适用的质量边界。
+    d: 发布不合格工作会歪曲质量状态并产生风险。

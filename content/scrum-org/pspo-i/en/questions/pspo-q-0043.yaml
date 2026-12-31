@@ -1,0 +1,48 @@
+id: pspo-q-0043
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A prototype gets favorable comments from three managers, but none performs the customer task.
+question: Which evidence-based product decision is best supported?
+options:
+- id: a
+  text: Treat manager approval as proof of user value.
+- id: b
+  text: Ship the prototype to every customer.
+- id: c
+  text: Gather user evidence and inspect behavior.
+- id: d
+  text: Discard the prototype because the sample is small.
+answer:
+- c
+explanation:
+  correct: The feedback is useful but comes from people who may not perform the workflow. Observe relevant users before generalizing.
+  wrong:
+    a: Approval from managers does not establish user outcomes.
+    b: A prototype reaction does not justify broad release.
+    d: A small sample can help identify questions even if it is not representative.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

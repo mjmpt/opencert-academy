@@ -1,0 +1,22 @@
+id: cism-q-0081
+exam: cism
+lang: es
+scenario: La política empresarial exige proteger datos de clientes, pero regiones usan procedimientos
+  distintos para claves y no saben qué regla es obligatoria.
+question: ¿Qué debe hacer el dueño documental?
+options:
+- id: a
+  text: Aclarar la jerarquía de políticas, los responsables y las reglas de excepción
+- id: b
+  text: Incorporar a la política el procedimiento de una región sin revisarlo
+- id: c
+  text: Permitir que cada equipo elija una interpretación local sin documentarla
+- id: d
+  text: Eliminar la política para que los procedimientos dejen de entrar en conflicto
+explanation:
+  correct: Una jerarquía clara conecta la orientación de la política con criterios obligatorios y procedimientos
+    locales, y asigna a una persona responsable de gestionar excepciones.
+  wrong:
+    b: Un procedimiento local quizá no exprese la orientación empresarial ni cubra todas las regiones.
+    c: Una interpretación no registrada mantiene la inconsistencia y debilita la rendición de cuentas.
+    d: Eliminar la política no resuelve las obligaciones ni protege la información.

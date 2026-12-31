@@ -1,0 +1,21 @@
+id: cism-q-0016
+exam: cism
+lang: de
+scenario: Eine Bank plant einen neuen digitalen Kontodienst. Die Sicherheitsroadmap priorisiert Endpoint-Austausch, doch Führungskräfte
+  fragen, wie der Plan Kundenvertrauen und Serviceausfallsicherheit unterstützt.
+question: Was sollte die Sicherheitsleitung zuerst tun?
+options:
+- id: a
+  text: Ersatzprodukt mit größtem Funktionsumfang wählen
+- id: b
+  text: Aktuelle Roadmap in eine längere Liste technischer Projekte umwandeln
+- id: c
+  text: Unternehmensziele und Risikobereitschaft mit Ergebnissen verknüpfen
+- id: d
+  text: Vorstand um Freigabe vorübergehend höherer Werkzeugausgaben bitten
+explanation:
+  correct: Strategie beginnt mit Geschäftsausrichtung und Risikokontext und übersetzt diese dann in Ergebnisse und Initiativen.
+  wrong:
+    a: Produktfunktionen bestimmen nicht, welche Unternehmensziele die Investition stützen soll.
+    b: Mehr Projekte beheben eine Roadmap ohne Geschäftsausrichtung nicht.
+    d: Finanzierung kann später nötig sein, aber strategischer Bedarf und Ziel müssen zuerst klar sein.

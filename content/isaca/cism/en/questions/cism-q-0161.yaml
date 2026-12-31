@@ -1,0 +1,48 @@
+id: cism-q-0161
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payroll account accessed a restricted employee file. The audit log is due to rotate overnight, and the employee
+  says the access was part of routine work.
+question: What is the best first investigative action?
+options:
+- id: a
+  text: Disable every payroll account
+- id: b
+  text: Preserve evidence and establish scope
+- id: c
+  text: Accept the employee explanation and close the case
+- id: d
+  text: Send a breach notice before identifying affected data
+answer:
+- b
+explanation:
+  correct: Preserving volatile evidence and documenting provenance protects the investigation while scope is established.
+  wrong:
+    a: Disabling every payroll account is broader than the evidence supports and can disrupt the service.
+    c: An explanation from the account holder is not independent evidence about the access.
+    d: The organization has not yet established affected data or a supported notification basis.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident investigation and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

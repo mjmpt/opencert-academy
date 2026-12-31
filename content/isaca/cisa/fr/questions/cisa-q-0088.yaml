@@ -1,0 +1,20 @@
+id: cisa-q-0088
+exam: cisa
+lang: fr
+scenario: Un développeur peut modifier directement la configuration de production puis ouvrir un ticket décrivant le travail.
+question: Quelle faiblesse de changement faut-il traiter ?
+options:
+  - id: a
+    text: Le ticket contient trop de détails
+  - id: b
+    text: Les changements peuvent contourner approbation et revue indépendante
+  - id: c
+    text: Le développeur possède une expertise technique
+  - id: d
+    text: L’environnement de production est documenté
+explanation:
+  correct: Les changements à risque exigent une autorisation contrôlée et une mise en œuvre traçable, avec des exceptions d’urgence adaptées.
+  wrong:
+    a: Le niveau de détail n’affaiblit pas le processus.
+    d: La documentation est utile, mais ne gouverne pas les changements.
+    c: La compétence ne remplace pas l’autorisation ou la supervision.

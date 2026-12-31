@@ -1,0 +1,20 @@
+id: pspo-q-0039
+exam: pspo-i
+lang: zh-hans
+scenario: 管理层表格中的Product Backlog顺序与实际Backlog不一致。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 让每位利益相关者采用自己喜欢的顺序。
+- id: b
+  text: 删除所有报告，因为Scrum禁止仪表盘。
+- id: c
+  text: 说明各视图，并以Product Backlog为准。
+- id: d
+  text: 要求Developers按表格安排Sprint计划。
+explanation:
+  correct: 单独的报告可以有用，但互相冲突的产品顺序会削弱透明度。Product Backlog排序由Product Owner负责。
+  wrong:
+    a: 多个未说明的排序会造成困惑和不一致的预期。
+    b: Scrum没有禁止有用的报告工具。
+    d: Sprint Backlog计划由Developers负责，应支持Sprint Goal。

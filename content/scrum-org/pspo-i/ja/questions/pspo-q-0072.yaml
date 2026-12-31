@@ -1,0 +1,20 @@
+id: pspo-q-0072
+exam: pspo-i
+lang: ja
+scenario: Product Goalは顧客の請求誤りを減らすことです。新たなマーケティング要望は紹介プログラムです。
+question: Product Ownerはこの製品情報にどう応じるべきですか。
+options:
+- id: a
+  text: 紹介を現在のGoalに加える。
+- id: b
+  text: その要望を永久に無視する。
+- id: c
+  text: DevelopersにProduct Goalを選ばせる。
+- id: d
+  text: 請求目標に照らして紹介案を評価する。
+explanation:
+  correct: 新しい要望は検討できますが、現在のGoalやBacklogの順序を自動的に置き換えません。
+  wrong:
+    a: 無関係な成果をまとめると焦点が弱まります。
+    b: 要望は背景なしに退けず、製品情報として検討します。
+    c: Product Goalを伝える責任はProduct Ownerにあります。

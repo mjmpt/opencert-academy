@@ -1,0 +1,20 @@
+id: cisa-q-0089
+exam: cisa
+lang: es
+scenario: Una canalización de versiones despliega código desde una rama en la que todos los desarrolladores pueden escribir y no conserva evidencia de aprobación.
+question: ¿Qué debe evaluar el auditor?
+options:
+  - id: a
+    text: Controlar el acceso al código fuente y rastrear los artefactos desplegados.
+  - id: b
+    text: Si las notas de versión son concisas.
+  - id: c
+    text: Si la canalización se ejecuta rápido.
+  - id: d
+    text: Si el nombre de la rama es descriptivo.
+explanation:
+  correct: La integridad de las versiones depende de controlar el código fuente y las aprobaciones, y vincular los artefactos desplegados con cambios autorizados.
+  wrong:
+    c: La velocidad no demuestra integridad.
+    b: Las notas de versión no prueban la gobernanza del código fuente o del despliegue.
+    d: Las convenciones de nombres no controlan cambios no autorizados.

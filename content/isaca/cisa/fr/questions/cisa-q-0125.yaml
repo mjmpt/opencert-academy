@@ -1,0 +1,20 @@
+id: cisa-q-0125
+exam: cisa
+lang: fr
+scenario: Un rapport exclut les tickets reclassés après réception et les cas non résolus disparaissent de la métrique.
+question: Quelles preuves l’auditeur doit-il comparer ?
+options:
+  - id: a
+    text: Recalculer les métriques à partir de l’historique source des tickets
+  - id: b
+    text: La page marketing du fournisseur
+  - id: c
+    text: Seulement le graphique résumé
+  - id: d
+    text: Le nombre d’employés du client
+explanation:
+  correct: La fiabilité des métriques exige des tests des données et règles, dont reclassement et traitement du délai.
+  wrong:
+    d: L’effectif ne valide pas les métriques de tickets.
+    c: Le résumé ne valide pas les données sous-jacentes.
+    b: Le marketing n’est pas une preuve d’exploitation.

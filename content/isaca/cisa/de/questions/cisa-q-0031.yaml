@@ -1,0 +1,21 @@
+id: cisa-q-0031
+exam: cisa
+lang: de
+scenario: Ein Dashboard zeigt, 98 Prozent der Zugriffsanträge hätten Serviceziel erfüllt. Anträge mit
+  ausstehender Genehmigung sind ausgeschlossen.
+question: Was sollte der Auditor zur Messung folgern?
+options:
+- id: a
+  text: Definition und einbezogene Population prüfen.
+- id: b
+  text: Genehmigungsverzögerung ist für Zugriffsergebnis bedeutungslos.
+- id: c
+  text: Automatisch erstelltes Dashboard gilt als korrekt.
+- id: d
+  text: 98 Prozent belegen wirksamen Dienst.
+explanation:
+  correct: Ausgeschlossene Wartezeit kann Gesamtprozess und Nutzerergebnis unvollständig darstellen.
+  wrong:
+    b: Genehmigungszeit kann Teil des End-to-End-Prozesses sein.
+    c: Automatisierung beweist keine Vollständigkeit oder Genauigkeit.
+    d: Hoher Wert ist ohne Definition nicht aussagekräftig.

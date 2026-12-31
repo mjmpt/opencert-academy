@@ -1,0 +1,20 @@
+id: pspo-q-0047
+exam: pspo-i
+lang: zh-hans
+scenario: 发布后图表显示平均响应时间改善，但等待最久的10%客户耗时更长。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 只报告已改善的平均值。
+- id: b
+  text: 不检查严重程度就回滚发布。
+- id: c
+  text: 检查各客户群的分布。
+- id: d
+  text: 把响应慢的客户从测量中排除。
+explanation:
+  correct: 平均值可能掩盖尾部恶化。适应前要检查分布和客户影响。
+  wrong:
+    a: 平均数忽略了体验变差的客户群。
+    b: 有证据后可以考虑回滚，但目前尚未证明需要回滚。
+    d: 排除受影响的用户是在掩盖伤害，不是透明。

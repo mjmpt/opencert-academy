@@ -1,0 +1,21 @@
+id: cisa-q-0113
+exam: cisa
+lang: de
+scenario: Nutzung verdreifacht sich saisonal. Serviceeigentümer hat keine Prognose, Schwelle oder genehmigte
+  Reaktion.
+question: Was ist zentrales Verfügbarkeitsrisiko?
+options:
+- id: a
+  text: Dienst skaliert automatisch in jeder Umgebung.
+- id: b
+  text: Saison ist irrelevant, weil Durchschnitt stabil ist.
+- id: c
+  text: Eigentümer soll auf Ausfall warten.
+- id: d
+  text: Nachfrage könnte Kapazität übersteigen, bevor reagiert wird.
+explanation:
+  correct: Kapazität berücksichtigt Spitzen und definiert Überwachung sowie Reaktion vor Ressourcenerschöpfung.
+  wrong:
+    a: Skalierung hängt von Gestaltung und Konfiguration ab.
+    b: Durchschnitt kann Spitzen verbergen.
+    c: Warten auf Fehler schafft vermeidbares Risiko.

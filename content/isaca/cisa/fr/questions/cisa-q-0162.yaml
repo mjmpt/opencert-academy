@@ -1,0 +1,20 @@
+id: cisa-q-0162
+exam: cisa
+lang: fr
+scenario: Un certificat est révoqué après suspicion de compromission, mais une application critique continue de l’accepter.
+question: Que doit tester l’auditeur ?
+options:
+  - id: a
+    text: Faire appliquer la vérification d’état aux systèmes dépendants
+  - id: b
+    text: La présence d’un ticket de changement
+  - id: c
+    text: L’émission par une autorité connue
+  - id: d
+    text: La lisibilité du fichier certificat
+explanation:
+  correct: La révocation n’est utile que si les systèmes dépendants vérifient et appliquent correctement l’état.
+  wrong:
+    d: La lisibilité ne traite pas l’état de confiance.
+    c: Un émetteur connu ne rend pas sûr un certificat compromis.
+    b: Un ticket ne prouve pas l’application en fonctionnement.

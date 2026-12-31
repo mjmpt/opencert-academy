@@ -1,0 +1,20 @@
+id: cisa-q-0124
+exam: cisa
+lang: es
+scenario: Un proveedor de soporte cumple su objetivo de respuesta de 20 minutos, pero transacciones críticas de clientes siguen sin resolverse durante horas.
+question: ¿Qué debe evaluar la gobernanza de niveles de servicio?
+options:
+  - id: a
+    text: Si el proveedor envía una factura mensual.
+  - id: b
+    text: Si se debe eliminar el objetivo de respuesta.
+  - id: c
+    text: Medir los resultados empresariales y el tiempo de resolución.
+  - id: d
+    text: Si todas las categorías de tickets usan un único objetivo.
+explanation:
+  correct: Acusar recibo no necesariamente representa la restauración ni los resultados para clientes.
+  wrong:
+    d: Los distintos niveles de impacto quizá necesiten objetivos diferenciados.
+    b: La medida de respuesta puede seguir siendo útil junto con las medidas de resultados.
+    a: La facturación no demuestra el rendimiento del servicio.

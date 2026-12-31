@@ -1,0 +1,22 @@
+id: cism-q-0019
+exam: cism
+lang: de
+scenario: Eine neue Vorschrift ändert Beleganforderungen für den Online-Service einer Bank. Die aktuelle Strategie wird jährlich
+  geprüft; die nächste Prüfung ist in sieben Monaten.
+question: Was sollte die Sicherheitsleitung empfehlen?
+options:
+- id: a
+  text: Strategie nach wesentlicher Änderung prüfen
+- id: b
+  text: Bis zur Jahresprüfung warten, da Strategie unterjährig unverändert bleiben soll
+- id: c
+  text: Unternehmensweite Risikobereitschaft ohne Führungsfreigabe ändern
+- id: d
+  text: Vorschrift in Rundschreiben eintragen und Programmplan unverändert lassen
+explanation:
+  correct: Eine wesentliche externe Änderung kann strategische Annahmen ungültig machen. Prüfen Sie betroffene Ergebnisse
+    und Arbeit vor dem Routinezyklus.
+  wrong:
+    b: Regelmäßiger Rhythmus verhindert keine Neubewertung nach wesentlicher Änderung.
+    c: Risikobereitschaft ist Führungsentscheidung und keine einseitige Sicherheitsänderung.
+    d: Kommunikation allein klärt nicht, ob Strategie oder Kontrollen angepasst werden müssen.

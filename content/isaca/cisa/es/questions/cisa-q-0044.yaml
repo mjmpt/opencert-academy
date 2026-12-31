@@ -1,0 +1,20 @@
+id: cisa-q-0044
+exam: cisa
+lang: es
+scenario: Un grupo directivo de tecnología se reúne cada trimestre, pero recibe informes de incidentes solo después de grandes interrupciones.
+question: ¿Qué fortalecería su supervisión?
+options:
+  - id: a
+    text: Aumentar las reuniones sin cambiar la información que recibe.
+  - id: b
+    text: Recibir cada mes solo una lista de tickets completados de la mesa de ayuda.
+  - id: c
+    text: Aprobar una política que delegue todas las decisiones al CIO.
+  - id: d
+    text: Recibir información oportuna sobre riesgos y criterios de escalamiento.
+explanation:
+  correct: La supervisión necesita información oportuna y útil para decidir, además de escalamientos cuando se superan los umbrales de riesgo.
+  wrong:
+    b: La cantidad de tickets quizá no revele el riesgo empresarial ni los resultados del servicio.
+    c: Delegar no elimina las responsabilidades de supervisión.
+    a: La frecuencia de las reuniones por sí sola no mejora la gobernanza.

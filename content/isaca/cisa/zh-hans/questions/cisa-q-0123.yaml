@@ -1,0 +1,20 @@
+id: cisa-q-0123
+exam: cisa
+lang: zh-hans
+scenario: 管理员使用共享账户更改客户限额。日志记录了账户，但没有个人身份或获批工单。
+question: 哪项结论有证据支持？
+options:
+  - id: a
+    text: 限额更改没有发生。
+  - id: b
+    text: 某位具名员工进行了更改。
+  - id: c
+    text: 记录无法识别是谁进行了更改。
+  - id: d
+    text: 因为账户有特权，所以更改已获批准。
+explanation:
+  correct: 共享身份和缺少变更关联会削弱归属识别及授权证据。
+  wrong:
+    a: 记录证明发生过活动，只是细节有限。
+    b: 日志没有指出具体个人。
+    d: 拥有特权不能证明某项具体操作已获批准。

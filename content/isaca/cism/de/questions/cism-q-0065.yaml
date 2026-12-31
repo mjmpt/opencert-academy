@@ -1,0 +1,20 @@
+id: cism-q-0065
+exam: cism
+lang: de
+scenario: Dashboard zeigt 100 Prozent Kontrollabdeckung, doch Quellinventar lässt kürzlich übernommenen Service aus.
+question: Was sollte Berichtseigentümer vor Präsentation tun?
+options:
+- id: a
+  text: Abdeckung mit Inventar abgleichen und Lücken offenlegen
+- id: b
+  text: Wert behalten, da Berechnung unverändert ist
+- id: c
+  text: Erworbenen Service ohne Kontrollprüfung als abgedeckt ergänzen
+- id: d
+  text: Abdeckungskennzahl durch Dashboard-Aufrufe ersetzen
+explanation:
+  correct: Abdeckung hängt von korrekter Population ab. Bericht gleicht aktuelle Services ab und legt offene Lücken offen.
+  wrong:
+    b: Unveränderte Berechnung kann bei unvollständigem Inventar falsch sein.
+    c: Service ohne Kontrolle zu testen als abgedeckt auszugeben ist unbelegt.
+    d: Dashboard-Aufrufe messen keine Kontrollabdeckung.

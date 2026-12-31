@@ -1,0 +1,137 @@
+[
+  [
+    "Governance exception review",
+    "A clinic merger introduces an emergency access exception. Confirm the service objective, decision authority, expiry condition and evidence needed for review.",
+    [
+      [
+        "cism-q-0001",
+        "Business purpose",
+        "One central access rule",
+        "Care continuity with approved emergency access",
+        "Allow all devices without logging",
+        "Ask the clinical owner to define the care outcome and the permitted emergency workflow.",
+        "Governance balances the service purpose with a named risk owner, safeguards and review trigger."
+      ]
+    ]
+  ],
+  [
+    "Risk treatment decision",
+    "A supplier finding affects a payment service. Separate the risk owner’s decision from the security team’s advice, then record the treatment and follow-up evidence.",
+    [
+      [
+        "cism-q-0012",
+        "Treatment authority",
+        "Security accepts risk for the business",
+        "Named business owner chooses treatment within delegated limits",
+        "Supplier chooses whether the customer accepts risk",
+        "Confirm who owns the affected service and the authority limit before recording treatment.",
+        "Security can advise on treatment, but the accountable business owner accepts residual business risk."
+      ]
+    ]
+  ],
+  [
+    "Architecture dependency review",
+    "A recovery environment depends on the same identity service that failed in production. Trace dependencies and identify a recovery design that meets the approved service objective.",
+    [
+      [
+        "cism-q-0025",
+        "Recovery dependency",
+        "Reuse the production identity service without a fallback",
+        "Document the dependency and test an independent recovery path",
+        "Disable identity controls during every recovery",
+        "Identify the shared dependency, then validate an alternate path against recovery requirements.",
+        "Architecture must expose shared failure domains and demonstrate that recovery objectives remain achievable."
+      ]
+    ]
+  ],
+  [
+    "Control assurance",
+    "A control owner reports that a safeguard is operating, but evidence is incomplete and the test population is unclear. Define a reliable verification step.",
+    [
+      [
+        "cism-q-0051",
+        "Test population",
+        "Only the recently changed server",
+        "Representative service population with repeatable evidence",
+        "A sample chosen by the control owner alone",
+        "Include systems selected across the service risk profile and retain the selection basis.",
+        "A representative sample makes the conclusion relevant to the stated scope."
+      ],
+      [
+        "cism-q-0062",
+        "Retest result",
+        "Finding closed when change ticket is approved",
+        "Finding closed after operating evidence confirms the fix",
+        "Finding closed when a new policy is published",
+        "Retest the control in operation and record the evidence before closing the issue.",
+        "A documented change does not establish that the control works as intended."
+      ]
+    ]
+  ],
+  [
+    "Program reporting",
+    "A security dashboard shows rising overdue exceptions but gives executives no owner, business impact or decision request. Improve the report so leaders can act.",
+    [
+      [
+        "cism-q-0076",
+        "Metric definition",
+        "Count only full-time staff",
+        "Publish population, period, owner and threshold with the result",
+        "Change denominator without a note",
+        "A stable definition lets leaders interpret whether the rate changed because of performance or scope.",
+        "A measure needs a clear population and period for reliable comparison."
+      ],
+      [
+        "cism-q-0083",
+        "Escalation threshold",
+        "Report only after the quarter ends",
+        "Route threshold breaches to the owner within the defined reporting interval",
+        "Send the same raw chart to every recipient",
+        "Timely escalation gives accountable leaders an opportunity to act while exposure remains.",
+        "A threshold without a response path does not support risk decisions."
+      ]
+    ]
+  ],
+  [
+    "Incident readiness and review",
+    "A data event may require notifications while teams investigate and restore service. Preserve decision authority, validate recovery, and convert exercise findings into tracked improvements.",
+    [
+      [
+        "cism-q-0111",
+        "Severity decision",
+        "Wait for counsel before assigning internal severity",
+        "Apply the approved internal criteria and escalate legal notification assessment",
+        "Call the event low severity until harm is confirmed",
+        "Use internal classification criteria promptly while the authorized legal function assesses external duties.",
+        "Internal response classification and legal notification analysis are related but separate decisions."
+      ],
+      [
+        "cism-q-0174",
+        "Recovery acceptance",
+        "Incident commander alone signs off every business service",
+        "Service owner accepts validated restoration against agreed criteria",
+        "Supplier confirms recovery without customer evidence",
+        "Define who accepts service restoration and what evidence demonstrates integrity and readiness.",
+        "Recovery acceptance belongs with the accountable service owner and follows agreed validation criteria."
+      ],
+      [
+        "cism-q-0177",
+        "Review scope",
+        "Measure uptime only",
+        "Review decisions, impact, dependencies, and control performance",
+        "Omit supplier actions from the timeline",
+        "Compare the plan with observed events and include dependencies that affected response or recovery.",
+        "A post-incident review should reveal systemic causes and improvement opportunities."
+      ],
+      [
+        "cism-q-0178",
+        "Action tracking",
+        "Record recommendations with no owner or date",
+        "Assign each corrective action an accountable owner, due date, and completion evidence",
+        "Close actions when meeting minutes are published",
+        "Track corrective actions to verified completion so review findings lead to control improvement.",
+        "Assigned ownership and evidence make improvement commitments measurable."
+      ]
+    ]
+  ]
+]

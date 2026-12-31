@@ -1,0 +1,20 @@
+id: cisa-q-0022
+exam: cisa
+lang: fr
+scenario: Un membre de l’équipe découvre qu’un test prévu est impossible parce que le client a désactivé la source de journaux nécessaire.
+question: Comment le responsable de mission doit-il réagir ?
+options:
+  - id: a
+    text: Évaluer l’effet sur la portée et réviser les procédures au besoin.
+  - id: b
+    text: Supposer qu’aucun événement n’a eu lieu faute de journaux.
+  - id: c
+    text: Demander au client de créer des journaux de remplacement après la période.
+  - id: d
+    text: Retirer l’objectif du rapport sans en discuter.
+explanation:
+  correct: Le responsable doit comprendre la limite des preuves, envisager des solutions de rechange et communiquer son effet sur la conclusion.
+  wrong:
+    c: Des enregistrements reconstruits ne remplacent pas forcément des preuves contemporaines fiables.
+    b: L’absence de dossiers ne prouve pas l’absence d’activité.
+    d: Une limite importante ne doit pas être omise sans explication.

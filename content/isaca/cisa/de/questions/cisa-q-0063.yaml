@@ -1,0 +1,21 @@
+id: cisa-q-0063
+exam: cisa
+lang: de
+scenario: Verwalteter Anbieter betreibt Datenbank. Jährlicher Prüfbericht schließt kundenseitige Zugriffskonfiguration
+  aus.
+question: Was sollte Auditor tun?
+options:
+- id: a
+  text: Prüfungsumfang und Kundenkonfiguration untersuchen.
+- id: b
+  text: Bericht decke alle Dienstkontrollen ab.
+- id: c
+  text: Anbieter Schlussfolgerung genehmigen lassen.
+- id: d
+  text: Bericht ignorieren und fehlende Kontrollen annehmen.
+explanation:
+  correct: Zusicherung ist innerhalb ihres Umfangs zu verstehen; Kundenpflichten brauchen separate Belege.
+  wrong:
+    b: Ausgeschlossene Kontrollen sind nicht abgedeckt.
+    d: Bericht kann Belege zu eingeschlossenen Bereichen liefern.
+    c: Anbieter genehmigt nicht Auditorurteil.

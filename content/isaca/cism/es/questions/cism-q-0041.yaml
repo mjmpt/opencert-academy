@@ -1,0 +1,21 @@
+id: cism-q-0041
+exam: cism
+lang: es
+scenario: Un escáner marca fallido un control de copia porque su cuenta no puede leer el repositorio. Operaciones dice que
+  los trabajos se ejecutaron, pero no aporta evidencia de restauración.
+question: ¿Qué debe concluir primero el evaluador?
+options:
+- id: a
+  text: El control falló porque el escáner indicó fallo
+- id: b
+  text: El control pasó porque operaciones dice que se ejecutaron trabajos
+- id: c
+  text: Validar alcance y acceso antes de clasificar el control
+- id: d
+  text: El dueño aceptó el riesgo al permitir copias programadas
+explanation:
+  correct: La falta de acceso limita la evidencia; hay que verificar alcance y registros antes de concluir.
+  wrong:
+    a: Una etiqueta de escáner no demuestra por sí sola el estado del control.
+    b: Que un trabajo termine no prueba que una restauración sea posible.
+    d: Programar una copia no equivale a aceptar formalmente el riesgo.

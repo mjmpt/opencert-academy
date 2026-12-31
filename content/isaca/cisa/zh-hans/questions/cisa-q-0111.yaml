@@ -1,0 +1,20 @@
+id: cisa-q-0111
+exam: cisa
+lang: zh-hans
+scenario: 分析人员创建 Access 数据库跟踪供应商审批。多个团队依赖该库，但无人复核变更或与采购系统对账。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 只检查数据库文件大小。
+  - id: b
+    text: 评估工具责任归属、访问和对账。
+  - id: c
+    text: 分析人员是否偏好商业工具。
+  - id: d
+    text: 数据库名称是否具有描述性。
+explanation:
+  correct: 随着依赖增加，组织应管理该工具并与权威记录对账。
+  wrong:
+    c: 偏好不能决定控制要求。
+    a: 文件大小不能衡量控制风险。
+    d: 名称不能证明责任归属或完整性。

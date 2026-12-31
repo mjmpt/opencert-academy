@@ -1,0 +1,21 @@
+id: cism-q-0048
+exam: cism
+lang: fr
+scenario: Une évaluation du risque donne un pourcentage précis de probabilité, mais l’équipe l’a fondé sur une hypothèse non
+  vérifiée concernant l’accès fournisseur.
+question: Comment présenter le résultat?
+options:
+- id: a
+  text: Garder le pourcentage et omettre l’hypothèse pour raccourcir le rapport
+- id: b
+  text: Augmenter le pourcentage pour tenir compte de l’incertitude
+- id: c
+  text: Exposer les hypothèses et la façon de les tester
+- id: d
+  text: Exclure l’accès fournisseur du périmètre en attendant les preuves
+explanation:
+  correct: Le rapport doit rendre l’incertitude visible et indiquer les preuves requises pour valider une hypothèse importante.
+  wrong:
+    a: Omettre l’hypothèse donne une précision injustifiée et peut tromper les décideurs.
+    b: Modifier un chiffre sans méthode ne résout pas l’incertitude.
+    d: Exclure une dépendance pertinente peut sous-estimer le risque au lieu de combler la lacune de preuve.

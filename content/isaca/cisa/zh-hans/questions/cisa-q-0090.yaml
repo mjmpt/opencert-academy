@@ -1,0 +1,20 @@
+id: cisa-q-0090
+exam: cisa
+lang: zh-hans
+scenario: 部署失败后执行了回滚，但团队没有核实数据库变更是否一致地恢复。
+question: 审计人员应寻找什么证据？
+options:
+  - id: a
+    text: 回滚命令已完成的记录。
+  - id: b
+    text: 明年的新发布计划。
+  - id: c
+    text: 回滚后应用和数据状态保持一致。
+  - id: d
+    text: 只查看用户满意度调查。
+explanation:
+  correct: 回滚成功需要验证相关数据和应用状态，而不只是命令是否执行。
+  wrong:
+    a: 命令执行完成并不能证明状态一致。
+    b: 未来计划不能验证本次回滚。
+    d: 用户反馈有帮助，但不是充分的技术证据。

@@ -1,0 +1,20 @@
+id: cisa-q-0069
+exam: cisa
+lang: es
+scenario: Una medida de desempeño cambia cada mes su denominador al añadir sistemas, pero el informe muestra un porcentaje en aumento.
+question: ¿Qué debe hacer el auditor?
+options:
+  - id: a
+    text: Aceptar la mejora porque aumenta el porcentaje.
+  - id: b
+    text: Validar la fórmula de la métrica y la población.
+  - id: c
+    text: Comparar solo el mes más reciente.
+  - id: d
+    text: Recomendar quitar el denominador de la medida.
+explanation:
+  correct: La comparación de tendencias requiere definiciones y poblaciones estables o explicadas.
+  wrong:
+    a: El porcentaje ascendente puede deberse a un cambio del denominador.
+    d: Se necesita un denominador para interpretar una tasa.
+    c: Un solo mes no establece una tendencia.

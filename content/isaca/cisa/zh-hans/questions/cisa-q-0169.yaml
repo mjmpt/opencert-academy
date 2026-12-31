@@ -1,0 +1,20 @@
+id: cisa-q-0169
+exam: cisa
+lang: zh-hans
+scenario: 一台移动设备被报告遗失，但其管理配置文件上周后就没有再连接。
+question: 应测试哪项响应能力？
+options:
+  - id: a
+    text: 用户是否拿到了新手机。
+  - id: b
+    text: 移动政策是否能在线查看。
+  - id: c
+    text: 限制访问并保护管理状态过时设备中的数据。
+  - id: d
+    text: 设备是否最近购买。
+explanation:
+  correct: 设备遗失流程必须考虑管理通信延迟和凭据暴露。
+  wrong:
+    d: 购买时间不能降低访问风险。
+    a: 新设备不能限制遗失设备的访问。
+    b: 政策在线可见并不能实际执行遏制措施。

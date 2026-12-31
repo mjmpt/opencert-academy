@@ -1,0 +1,48 @@
+id: cism-q-0093
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization selects a monitoring feature because it is included in a product bundle. No team has been assigned
+  to review the resulting alerts.
+question: What should be resolved before relying on the feature?
+options:
+- id: a
+  text: Name the alert owner, review process, threshold and required evidence
+- id: b
+  text: The product bundle’s presentation order
+- id: c
+  text: The number of dashboards each department receives
+- id: d
+  text: The vendor’s preferred color scheme for alert severity
+answer:
+- a
+explanation:
+  correct: A detection control needs an owner and response process to produce a meaningful risk outcome.
+  wrong:
+    b: Presentation order does not create operational responsibility.
+    c: Dashboard quantity does not show whether anyone reviews alerts.
+    d: Severity colors do not define escalation or response authority.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control design and selection
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

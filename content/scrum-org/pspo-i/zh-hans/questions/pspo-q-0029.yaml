@@ -1,0 +1,20 @@
+id: pspo-q-0029
+exam: pspo-i
+lang: zh-hans
+scenario: 客户、支持人员和监管机构对一项注册流程变更提出不同风险。
+question: Product Owner应该怎么做？
+options:
+- id: a
+  text: 比较不同观点和限制，再说明排序。
+- id: b
+  text: 让监管机构决定每个Backlog item的顺序。
+- id: c
+  text: 客户使用产品，所以选择客户的建议。
+- id: d
+  text: 让Developers独自解决利益相关者冲突。
+explanation:
+  correct: 利益相关者提供不同背景。Product Owner考虑证据和限制，并对排序负责。
+  wrong:
+    b: 监管限制重要，但监管机构不会自动排序所有产品工作。
+    c: 客户意见重要，但未必代表所有需求或约束。
+    d: Developers提供技术知识，产品取舍仍需Product Owner负责。

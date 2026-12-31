@@ -1,0 +1,22 @@
+id: cisa-q-0039
+exam: cisa
+lang: de
+scenario: Cloudservice verarbeitet Kundendaten in mehreren Ländern. Rechtsteam findet neue vertragliche
+  Meldepflicht, im Entwurf nicht abgebildet.
+question: Was prüft der Auditor zuerst?
+options:
+- id: a
+  text: Ob gleiche Pflicht für anderen Dienst galt.
+- id: b
+  text: Ob Anbieter allgemeine Einhaltung behauptet.
+- id: c
+  text: Ob Meldung bis Vertragsverlängerung warten kann.
+- id: d
+  text: Prüfen, wie Pflichten zu verantworteten Kontrollen werden.
+explanation:
+  correct: Auftrag bewertet Prozess zur Ermittlung relevanter Pflichten und deren Überführung in zugeordnete
+    Anforderungen.
+  wrong:
+    a: Anderer Dienst kann anderen Umfang und Fakten haben.
+    b: Allgemeine Anbieterbehauptung deckt konkrete Pflicht oder Kundenrolle nicht ab.
+    c: Aufschub kann aktuelle Pflicht unerfüllt lassen.

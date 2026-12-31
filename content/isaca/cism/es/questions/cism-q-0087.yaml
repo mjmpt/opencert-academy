@@ -1,0 +1,23 @@
+id: cism-q-0087
+exam: cism
+lang: es
+scenario: Un conjunto de investigación se aprobó para un estudio. Otro equipo quiere combinarlo con registros
+  de estudiantes para un propósito nuevo.
+question: ¿Quién debe decidir si el nuevo uso está permitido?
+options:
+- id: a
+  text: El administrador de almacenamiento, porque los datos ya están en la plataforma
+- id: b
+  text: El responsable de los datos, con aportes de privacidad y del negocio
+- id: c
+  text: El proveedor de la herramienta de investigación, porque aloja el entorno de análisis
+- id: d
+  text: Cualquier integrante del equipo que pueda acceder a ambos conjuntos de datos
+explanation:
+  correct: Un propósito nuevo requiere un responsable empresarial y revisión de privacidad y otras obligaciones.
+    El acceso técnico al almacenamiento no autoriza el uso.
+  wrong:
+    a: La custodia técnica no concede permiso empresarial para un nuevo propósito de uso de los datos.
+    c: El proveedor puede describir el funcionamiento del servicio, pero no autorizar el uso que hace
+      la organización.
+    d: La capacidad técnica para acceder a los datos no autoriza a combinarlos.

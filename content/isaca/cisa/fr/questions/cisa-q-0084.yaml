@@ -1,0 +1,20 @@
+id: cisa-q-0084
+exam: cisa
+lang: fr
+scenario: La conception conserve le résultat d’approbation, mais pas l’identité de l’approbateur ni l’heure.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Si les administrateurs peuvent exporter la base
+  - id: b
+    text: Enregistrer qui a approuvé chaque action et quand
+  - id: c
+    text: Si le système possède un manuel utilisateur
+  - id: d
+    text: Si la valeur est stockée en texte ou en nombre
+explanation:
+  correct: Un dossier de contrôle doit permettre l’attribution et démontrer la décision et son moment.
+  wrong:
+    d: Le type de données seul n’établit pas l’auditabilité.
+    c: La documentation ne remplace pas l’enregistrement.
+    a: L’export peut compter, mais ce n’est pas la lacune centrale.

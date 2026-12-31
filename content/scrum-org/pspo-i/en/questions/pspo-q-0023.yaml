@@ -1,0 +1,50 @@
+id: pspo-q-0023
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A school administrator requests a dashboard. In a recent observation, staff manually compare three spreadsheets
+  to find attendance gaps.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Add the dashboard because the administrator requested it.
+- id: b
+  text: Ask Developers to estimate a dashboard without speaking to staff.
+- id: c
+  text: Explore the attendance task and compare solutions.
+- id: d
+  text: Wait for several more administrators to repeat the request.
+answer:
+- c
+explanation:
+  correct: The observed work reveals a need and possible options. The Product Owner should understand the outcome before choosing
+    a specific dashboard.
+  wrong:
+    a: A request is important input, but it does not verify the proposed design.
+    b: Estimation without product context can anchor the team on an untested solution.
+    d: Repeated requests may add evidence, but the team can investigate the task now.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

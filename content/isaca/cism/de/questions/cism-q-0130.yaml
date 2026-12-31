@@ -1,0 +1,20 @@
+id: cism-q-0130
+exam: cism
+lang: de
+scenario: Planspiel zeigt verschiedene Aktivierungsschwellen von technischen Einsatzkräften und Geschäftsleitung.
+question: Welche Planverbesserung ist passend?
+options:
+- id: a
+  text: Gemeinsame Aktivierungskriterien und Eskalationsrollen festlegen
+- id: b
+  text: Jedes Team ohne Abstimmung Schwere wählen lassen
+- id: c
+  text: Kriterien entfernen und jeden Alarm als Großvorfall aktivieren
+- id: d
+  text: Bis echtem Vorfall warten, um Schwellen zu vergleichen
+explanation:
+  correct: Gemeinsame Kriterien leiten Vorfälle konsistent und erlauben Eskalation nach Wirkung und Belegen.
+  wrong:
+    b: Unkoordinierte Labels verzögern oder verdoppeln Reaktion.
+    c: Jeden Alarm als Großvorfall zu behandeln überlastet und verdeckt Prioritäten.
+    d: Übung zeigt bereits korrigierbare Lücke vor Vorfall.

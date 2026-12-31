@@ -1,0 +1,20 @@
+id: pspo-q-0091
+exam: pspo-i
+lang: zh-hans
+scenario: 某组织想服务乡村小诊所，但产品愿景只关注中央办公室报告。
+question: 哪种产品方向最符合客户结果和限制？
+options:
+- id: a
+  text: 增加中央办公室图表。
+- id: b
+  text: 把乡村诊所从所有产品决策中排除。
+- id: c
+  text: 将方向与诊所结果联系起来。
+- id: d
+  text: 设定报告功能的发布日期。
+explanation:
+  correct: 产品愿景应将战略选择与目标客户的收益联系起来。
+  wrong:
+    a: 增加报告未必能改善诊所服务。
+    b: 排除目标客户会破坏既定战略。
+    d: 日期没有描述客户结果。

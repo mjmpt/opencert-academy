@@ -1,0 +1,20 @@
+id: pspo-q-0030
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Review向三家大客户展示了新流程，但没有需要无障碍支持的用户参加。
+question: Product Owner应该考虑什么？
+options:
+- id: a
+  text: 把参与者的认可当作所有用户的证据。
+- id: b
+  text: 从未被代表的受影响用户收集证据。
+- id: c
+  text: 参与群体太小，所以丢弃所有反馈。
+- id: d
+  text: 只请Scrum Master决定流程是否无障碍。
+explanation:
+  correct: Review意见有用但有其范围。Product Owner要了解缺少哪些视角，并收集相关证据。
+  wrong:
+    a: 三家大客户不一定代表有不同访问需求的用户。
+    c: 范围有限的反馈仍可提供信息，只要说明限制。
+    d: 无障碍证据需要适当用户和产品检查，不能只依赖某个角色的意见。

@@ -1,0 +1,20 @@
+id: pspo-q-0032
+exam: pspo-i
+lang: ja
+scenario: チームのProduct Goalは配達の失敗を減らすことです。マネージャーが顧客向けロイヤルティバッジを求めました。
+question: 最善の対応はどれですか。
+options:
+- id: a
+  text: 顧客ロイヤルティは常に価値があるので追加する。
+- id: b
+  text: Product Goalは変えられないので却下する。
+- id: c
+  text: 小さな作業ならDevelopersに追加してもらう。
+- id: d
+  text: Goalまたは証拠のあるニーズに合うか確認する。
+explanation:
+  correct: Product Goalは製品案を評価する助けになります。Backlog順序を変える前に証拠と価値を検討します。
+  wrong:
+    a: 一般的な便益の主張だけでは配達成果を改善するとは限りません。
+    b: 証拠が有用な方向を変えるなら目標は適応できます。
+    c: 規模の小ささだけでは製品価値は確立しません。

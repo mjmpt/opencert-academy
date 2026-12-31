@@ -1,0 +1,20 @@
+id: cisa-q-0123
+exam: cisa
+lang: fr
+scenario: Un administrateur utilise un compte partagé pour changer une limite client. Les journaux indiquent le compte mais pas la personne ou le ticket approuvé.
+question: Quelle conclusion est étayée ?
+options:
+  - id: a
+    text: Le changement n’a pas eu lieu
+  - id: b
+    text: Un employé nommé a fait le changement
+  - id: c
+    text: Les dossiers ne permettent pas d’identifier l’auteur du changement
+  - id: d
+    text: Le changement était approuvé puisque le compte est privilégié
+explanation:
+  correct: L’identité partagée et l’absence de lien de changement affaiblissent l’attribution et la preuve d’autorisation.
+  wrong:
+    a: Le journal confirme une activité, même si les détails sont limités.
+    b: Le journal ne désigne pas une personne.
+    d: Un privilège ne prouve pas l’approbation d’une action donnée.

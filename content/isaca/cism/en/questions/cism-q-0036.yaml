@@ -1,0 +1,49 @@
+id: cism-q-0036
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier adds a subprocessor to an AI support feature. The original risk assessment covered only the primary provider
+  and did not include prompt retention.
+question: What should the service owner do?
+options:
+- id: a
+  text: Keep the existing rating because the supplier remains the contracting party
+- id: b
+  text: Review data flow, access, retention, and provider assumptions
+- id: c
+  text: Disable all supplier services across the enterprise immediately
+- id: d
+  text: Wait for an annual assessment before asking about the new subprocessor
+answer:
+- b
+explanation:
+  correct: The changed provider chain and retention assumptions can alter exposure, so the owner should reassess the affected
+    service.
+  wrong:
+    a: The contracting entity may remain the same while actual data handling and dependencies change.
+    c: A blanket shutdown is not proportional without evaluating affected services and evidence.
+    d: A material change can require review before the routine annual cycle.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - emerging risk and threat landscape
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

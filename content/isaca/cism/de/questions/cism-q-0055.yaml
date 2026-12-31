@@ -1,0 +1,21 @@
+id: cism-q-0055
+exam: cism
+lang: de
+scenario: Risikoeigentümer genehmigte befristete Ausnahme während Systemersatz. Migration verzögert sich und kompensierende
+  Kontrolle scheiterte beim letzten Test.
+question: Was sollte Sicherheitsleitung tun?
+options:
+- id: a
+  text: Ausnahme automatisch verlängern, da ursprüngliche Freigabe vorliegt
+- id: b
+  text: Risikodatensatz schließen, da Ersatzprojekt läuft
+- id: c
+  text: Ausnahme bis Jahresprüfung unverändert lassen
+- id: d
+  text: Exposition neu bewerten und Behandlung eskalieren
+explanation:
+  correct: Verzögerung und Schutzversagen ändern wichtige Annahmen der Risikoannahme. Eigentümer braucht aktuelle Entscheidung.
+  wrong:
+    a: Frühere Freigabe gilt nicht für geänderte Bedingungen oder ausgefallene Kompensation.
+    b: Aktives Projekt beseitigt aktuelle Exposition nicht.
+    c: Wesentliches Kontrollversagen braucht Prüfung vor Jahreszyklus.

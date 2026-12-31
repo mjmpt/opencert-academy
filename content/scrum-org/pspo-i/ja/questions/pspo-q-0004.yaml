@@ -1,0 +1,20 @@
+id: pspo-q-0004
+exam: pspo-i
+lang: ja
+scenario: 診療所の試験で患者が保険情報の画面で離脱します。Product Goalはオンライン予約を簡単にすることです。
+question: Product Ownerはまず何をすべきですか。
+options:
+- id: a
+  text: 保険欄をなくすGoalへ変更する。
+- id: b
+  text: 現在のフローを変えずに終わらせるよう指示する。
+- id: c
+  text: 試験で問題が出たのでSprintを中止する。
+- id: d
+  text: 原因を検査し、Goalを変える前に仮説を試す。
+explanation:
+  correct: 証拠はBacklog変更や実験を求めるかもしれませんが、望む将来状態は有効な可能性があります。原因を調べてからGoalが古いか判断します。
+  wrong:
+    a: 保険欄が原因とはまだ分からず、解決策を先に決めています。
+    b: Goalを保つことは失敗しそうな手段を維持する意味ではありません。
+    c: 試験結果だけでSprint Goalが無効になるわけではありません。

@@ -1,0 +1,23 @@
+id: cism-q-0100
+exam: cism
+lang: es
+scenario: Un indicador de riesgo supera su umbral aprobado. El informe muestra el número, pero no tiene
+  dueño de respuesta ni fecha de seguimiento.
+question: ¿Qué debe agregar el dueño del programa?
+options:
+- id: a
+  text: Nombrar a la persona responsable, la acción y el disparador de revisión
+- id: b
+  text: Añadir un gráfico más grande que muestre el mismo valor
+- id: c
+  text: Añadir una segunda puntuación de riesgo sin explicar cómo se calculó
+- id: d
+  text: Indicar que el umbral es solo informativo
+explanation:
+  correct: Un umbral debe vincularse con una persona responsable y una acción para que la métrica ayude
+    a dirigir, no solo a mostrar datos.
+  wrong:
+    b: Un gráfico más grande no resuelve la falta de una vía de respuesta.
+    c: Una puntuación sin explicación añade ambigüedad en vez de aclarar la acción.
+    d: Si el umbral no activa una respuesta, hay que revisar su propósito de gobierno, no descartar el
+      resultado.

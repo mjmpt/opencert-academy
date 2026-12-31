@@ -1,0 +1,20 @@
+id: pspo-q-0078
+exam: pspo-i
+lang: ja
+scenario: Sprint Goalには価値がありますが、選択した項目の一つが大きすぎると分かりました。
+question: どのScrum上の責任が対応を導きますか。
+options:
+- id: a
+  text: Product Ownerは元の項目を変えずに保つ必要がある。
+- id: b
+  text: Developersと範囲を再交渉し、Goalを保つ。
+- id: c
+  text: Scrum MasterがDevelopersの作業を分割する。
+- id: d
+  text: 項目が大きいのでSprintを中止する。
+explanation:
+  correct: 学びに応じて範囲を明確にし再交渉できます。Developersが計画を適応し、Product Ownerは製品上の選択を支援します。
+  wrong:
+    a: Goalが有効なら選択した作業を変えられます。
+    c: Scrum Masterは実装作業を指示しません。
+    d: 項目が大きいだけでGoalが陳腐化するわけではありません。

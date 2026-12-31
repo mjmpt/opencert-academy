@@ -1,0 +1,21 @@
+id: cisa-q-0129
+exam: cisa
+lang: de
+scenario: Wiederhergestellte Datenbank besteht Infrastrukturtest, aber Geschäft prüft weder Transaktionssummen
+  noch Anwendungsablauf.
+question: Was verlangt Wiederherstellungszusicherung?
+options:
+- id: a
+  text: Zweiter Infrastrukturtest.
+- id: b
+  text: Wiederherstellung nach Serverstart für abgeschlossen erklären.
+- id: c
+  text: Wiederhergestellte Daten und prioritäre Geschäftsabläufe validieren.
+- id: d
+  text: Neues Administratorkonto.
+explanation:
+  correct: Nutzbare Erholung verlangt Daten- und Geschäftsprüfung zusätzlich zu Infrastrukturverfügbarkeit.
+  wrong:
+    a: Infrastruktur belegt Transaktionsintegrität nicht.
+    d: Neues Konto validiert Daten nicht.
+    b: Serverstart belegt Servicebereitschaft nicht.

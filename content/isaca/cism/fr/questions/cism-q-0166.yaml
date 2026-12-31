@@ -1,0 +1,22 @@
+id: cism-q-0166
+exam: cism
+lang: fr
+scenario: Un compte de service compromis est utilisé sur trois nœuds d’application. Le renouvellement immédiat de son secret
+  peut interrompre le traitement des commandes.
+question: Que doit faire le commandant de l’incident ?
+options:
+- id: a
+  text: Coordonner le remplacement des identifiants avec le propriétaire du service concerné
+- id: b
+  text: Attendre que l’attaquant cesse d’utiliser les identifiants
+- id: c
+  text: Renouveler tous les secrets de l’entreprise en même temps
+- id: d
+  text: Demander au fournisseur de décider si le compte est sûr
+explanation:
+  correct: Une révocation coordonnée limite la poursuite de l’utilisation abusive, tandis que le propriétaire du service gère
+    une transition opérationnelle contrôlée.
+  wrong:
+    b: Attendre laisse à l’attaquant l’accès aux sessions malveillantes actives.
+    c: Le renouvellement à l’échelle de l’entreprise peut causer une perturbation étendue et ne cible pas le compte confirmé.
+    d: Le fournisseur ne peut pas décider de la réponse du client à une identité de service compromise.

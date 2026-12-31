@@ -1,0 +1,22 @@
+id: cism-q-0179
+exam: cism
+lang: fr
+scenario: Une équipe de revue comprend des répondants dont les décisions sont évaluées. Elle doit déterminer si le retard
+  d’une alerte venait d’un défaut d’outil ou d’un transfert manqué.
+question: Quelles preuves l’équipe doit-elle examiner ?
+options:
+- id: a
+  text: Une déclaration accusatrice du répondant
+- id: b
+  text: Uniquement l’horodatage final de la reprise
+- id: c
+  text: Comparer la chronologie de l’incident aux journaux, aux transferts et aux décisions consignées
+- id: d
+  text: Une enquête demandant au personnel s’il a apprécié le processus
+explanation:
+  correct: Des enregistrements corrélés peuvent distinguer un retard technique d’une lacune de transfert dans le processus
+    et étayer des conclusions équitables.
+  wrong:
+    a: Une accusation ne remplace pas des enregistrements fiables établissant la séquence des événements.
+    b: Le délai de reprise seul ne permet pas de distinguer un problème d’outil d’un transfert manqué.
+    d: Une enquête de satisfaction mesure des perceptions, pas la chronologie de l’incident ni le comportement du système.

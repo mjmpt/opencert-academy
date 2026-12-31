@@ -1,0 +1,50 @@
+id: pspo-q-0024
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A metric rises after a release, but its definition changed during the same week.
+question: What should the Scrum Team do before adapting the product?
+options:
+- id: a
+  text: Treat the increase as proof of the release’s effect.
+- id: b
+  text: Ignore all metrics and rely on the Product Owner’s judgment.
+- id: c
+  text: Wait until the next quarter to inspect any result.
+- id: d
+  text: Clarify the measurement and compare consistent evidence before concluding.
+answer:
+- d
+explanation:
+  correct: Transparency about definitions is necessary for meaningful inspection. The team should compare evidence with consistent
+    meaning and timing.
+  wrong:
+    a: A changed definition prevents a reliable direct comparison.
+    b: Judgment matters, but it should be informed by inspectable evidence.
+    c: Waiting may allow a harmful issue to continue; inspect proportionately.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

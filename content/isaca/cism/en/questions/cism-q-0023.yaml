@@ -1,0 +1,48 @@
+id: cism-q-0023
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier API passes shipment updates into a retailer’s order service. The design review does not name who validates
+  incoming events or handles supplier changes.
+question: Which architecture gap should be resolved?
+options:
+- id: a
+  text: Map the trust boundary, event validation and change process
+- id: b
+  text: The color scheme used for the API diagram
+- id: c
+  text: The order in which the project team presents its slides
+- id: d
+  text: The number of application boxes shown on the page
+answer:
+- a
+explanation:
+  correct: The service boundary needs an owner and controls for validating data and responding to supplier changes.
+  wrong:
+    b: Diagram appearance does not establish trust or control responsibilities.
+    c: Presentation order does not address the missing service decisions.
+    d: Counting components does not explain how the supplier event is trusted or handled.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - enterprise architecture
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

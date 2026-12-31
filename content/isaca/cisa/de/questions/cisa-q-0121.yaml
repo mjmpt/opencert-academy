@@ -1,0 +1,21 @@
+id: cisa-q-0121
+exam: cisa
+lang: de
+scenario: Bank bewahrt Datenbankprotokolle ein Jahr auf. Anwendungs- und Identitätsdaten nutzen aber unterschiedliche
+  Uhren und getrennte Konten.
+question: Was sollte Auditor zuerst testen?
+options:
+- id: a
+  text: Ob Teams getrennte Speicherordner haben.
+- id: b
+  text: Ob Datenbankserver genug Speicherplatz hat.
+- id: c
+  text: Zeitstempel und quellenübergreifende Korrelation validieren.
+- id: d
+  text: Ob alle Protokolle gleiche Aufbewahrung haben.
+explanation:
+  correct: Ermittlung hängt von verlässlichen Zeiten, Identitäten und verknüpfbaren Ereignissen ab.
+  wrong:
+    d: Frist allein belegt Zuverlässigkeit nicht.
+    a: Getrennte Ordner stützen Korrelation nicht.
+    b: Kapazität ist relevant, behebt Zuordnungsproblem aber nicht.

@@ -1,0 +1,20 @@
+id: cisa-q-0141
+exam: cisa
+lang: zh-hans
+scenario: 连续性演练顺利结束，但发现的联系人故障和不明确的决策权仍未解决。
+question: 管理层应怎么做？
+options:
+  - id: a
+    text: 不作改进，重复相同演练。
+  - id: b
+    text: 从计划中删除联系人信息。
+  - id: c
+    text: 因演练已结束而关闭发现项。
+  - id: d
+    text: 指定责任人并在依赖计划前验证纠正措施。
+explanation:
+  correct: 在认定能力改善并依赖计划前，应跟踪演练发现的整改并保留证据。
+  wrong:
+    b: 协调工作需要联系人信息。
+    a: 不作改变就重复演练，可能重现相同缺口。
+    c: 演练结束并没有解决发现的问题。

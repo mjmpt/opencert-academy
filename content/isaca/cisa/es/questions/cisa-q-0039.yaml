@@ -1,0 +1,20 @@
+id: cisa-q-0039
+exam: cisa
+lang: es
+scenario: Un servicio en la nube procesa registros de clientes en varios países. El área legal identifica un nuevo requisito contractual de notificación que no figura en el diseño del sistema.
+question: ¿Qué debe examinar primero el auditor?
+options:
+  - id: a
+    text: Si se aplicó una obligación similar a otro servicio.
+  - id: b
+    text: Si el proveedor afirma cumplir las regulaciones en general.
+  - id: c
+    text: Si la notificación puede aplazarse hasta la renovación.
+  - id: d
+    text: Evaluar cómo las obligaciones se convierten en controles con responsables.
+explanation:
+  correct: La auditoría debe evaluar el proceso que identifica obligaciones pertinentes y las convierte en requisitos asignados a responsables.
+  wrong:
+    a: Otro servicio puede tener un alcance y hechos diferentes.
+    b: Una afirmación general del proveedor quizá no cubra la obligación específica ni la función del cliente.
+    c: Aplazarla puede dejar sin cumplir un requisito vigente.

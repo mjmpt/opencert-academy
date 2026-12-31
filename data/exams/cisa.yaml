@@ -1,0 +1,110 @@
+# Facts checked on ISACA's CISA certification and exam outline pages on 2026-12-31.
+exams:
+  - id: cisa
+    vendor: ISACA
+    name: "Certified Information Systems Auditor"
+    code: CISA
+    archetype: gov-mgmt
+    version: "exam content outline effective 2024-08-01"
+    target_for_content: true
+    checked: 2026-12-31
+    version_notes: "ISACA labels the CISA content outline effective August 2024. Current exam and language details checked on the certification page on 2026-12-31."
+    exam_languages: [en, zh-hans, es, ja, fr, de, ko]
+    language_notes: "ISACA lists the exam languages on the CISA certification page. The Exam Languages table on page 6 of the 2026 candidate guide confirms Simplified Chinese. No country limits are listed for these languages. Checked 2026-12-31."
+    question_count: 150
+    question_types: [multiple choice]
+    duration_minutes: 240
+    passing_score: "450 on a scale of 200 to 800"
+    aliases: ["Certified Information Systems Auditor", "ISACA CISA"]
+    practice: { questions: 150, minutes: 240, scale_min: 200, scale_max: 800, pass: 450, estimated: [], note: "The simulation follows the exam length and time limit. Its scaled score is an estimate. ISACA does not publish a raw percentage needed to pass." }
+    price_usd: "US$575 for ISACA members, US$760 for nonmembers"
+    retirement: not stated
+    test_delivery: "Authorized PSI testing centers or remote proctoring"
+    sources:
+      - https://www.isaca.org/credentialing/cisa
+      - https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+      - https://www.isaca.org/credentialing/exam-candidate-guides
+      - https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf
+      - https://support.isaca.org/s/article/Exams-How-is-my-Certification-exam-scored-brief-version
+    objectives_checked: 2026-12-31
+    domains:
+      - id: cisa-1
+        name: Information Systems Auditing Process
+        weight: "18%"
+        objectives:
+          - { id: cisa-1A1, name: "Professional requirements and auditor conduct" }
+          - { id: cisa-1A2, name: "Assurance engagement formats" }
+          - { id: cisa-1A3, name: "Planning engagements around risk" }
+          - { id: cisa-1A4, name: "Control categories and design factors" }
+          - { id: cisa-1B1, name: "Managing audit engagements" }
+          - { id: cisa-1B2, name: "Test design and sampling approaches" }
+          - { id: cisa-1B3, name: "Obtaining and evaluating evidence" }
+          - { id: cisa-1B4, name: "Analytics for audit procedures" }
+          - { id: cisa-1B5, name: "Communicating findings and conclusions" }
+          - { id: cisa-1B6, name: "Reviewing and improving audit quality" }
+      - id: cisa-2
+        name: "Governance & Management of IT"
+        weight: "18%"
+        objectives:
+          - { id: cisa-2A1, name: "External obligations and professional frameworks" }
+          - { id: cisa-2A2, name: "Organization, technology oversight, and strategy" }
+          - { id: cisa-2A3, name: "Technology rules and operating practices" }
+          - { id: cisa-2A4, name: "Enterprise architecture oversight" }
+          - { id: cisa-2A5, name: "Organization-wide risk oversight" }
+          - { id: cisa-2A6, name: "Privacy governance and safeguards" }
+          - { id: cisa-2A7, name: "Data ownership and sensitivity handling" }
+          - { id: cisa-2B1, name: "Technology workforce and resource planning" }
+          - { id: cisa-2B2, name: "Third-party technology oversight" }
+          - { id: cisa-2B3, name: "Technology performance measures and reporting" }
+          - { id: cisa-2B4, name: "Technology quality management" }
+      - id: cisa-3
+        name: "Information Systems Acquisition, Development & Implementation"
+        weight: "12%"
+        objectives:
+          - { id: cisa-3A1, name: "Technology project oversight and delivery" }
+          - { id: cisa-3A2, name: "Investment rationale and viability" }
+          - { id: cisa-3A3, name: "System delivery life-cycle methods" }
+          - { id: cisa-3A4, name: "Identifying and designing system controls" }
+          - { id: cisa-3B1, name: "Readiness checks and release testing" }
+          - { id: cisa-3B2, name: "Configuration and release controls" }
+          - { id: cisa-3B3, name: "Migration, platform rollout, and data movement" }
+          - { id: cisa-3B4, name: "Reviewing delivered systems after launch" }
+      - id: cisa-4
+        name: "Information Systems Operations & Business Resilience"
+        weight: "26%"
+        objectives:
+          - { id: cisa-4A1, name: "Technology service components" }
+          - { id: cisa-4A2, name: "Technology asset life-cycle oversight" }
+          - { id: cisa-4A3, name: "Production scheduling and automation" }
+          - { id: cisa-4A4, name: "System integration points" }
+          - { id: cisa-4A5, name: "Unmanaged tools and user-built solutions" }
+          - { id: cisa-4A6, name: "Service availability and capacity planning" }
+          - { id: cisa-4A7, name: "Incident handling and root-cause management" }
+          - { id: cisa-4A8, name: "Change records, baselines, and updates" }
+          - { id: cisa-4A9, name: "Operational event records" }
+          - { id: cisa-4A10, name: "Service targets and provider performance" }
+          - { id: cisa-4A11, name: "Database administration and controls" }
+          - { id: cisa-4B1, name: "Business effect and recovery priorities" }
+          - { id: cisa-4B2, name: "Resilient systems and operations" }
+          - { id: cisa-4B3, name: "Backup lifecycle and recovery of data" }
+          - { id: cisa-4B4, name: "Continuity planning for critical work" }
+          - { id: cisa-4B5, name: "Technology recovery planning" }
+      - id: cisa-5
+        name: "Protection of Information Assets"
+        weight: "26%"
+        objectives:
+          - { id: cisa-5A1, name: "Security frameworks and control guidance" }
+          - { id: cisa-5A2, name: "Facility and environment safeguards" }
+          - { id: cisa-5A3, name: "Identity lifecycle and access decisions" }
+          - { id: cisa-5A4, name: "Network and device protection" }
+          - { id: cisa-5A5, name: "Preventing unintended data exposure" }
+          - { id: cisa-5A6, name: "Protecting information through cryptography" }
+          - { id: cisa-5A7, name: "Certificate and public-key trust services" }
+          - { id: cisa-5A8, name: "Cloud and virtual platform security" }
+          - { id: cisa-5A9, name: "Portable, wireless, and connected-device security" }
+          - { id: cisa-5B1, name: "Security learning and behavior programs" }
+          - { id: cisa-5B2, name: "Threat methods against information systems" }
+          - { id: cisa-5B3, name: "Methods and tools for security assessment" }
+          - { id: cisa-5B4, name: "Security telemetry and detection practices" }
+          - { id: cisa-5B5, name: "Coordinating response to security events" }
+          - { id: cisa-5B6, name: "Preserving and examining digital evidence" }

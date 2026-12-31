@@ -1,0 +1,48 @@
+id: cism-q-0097
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team is measured on the number of findings closed. It closes tickets quickly, but retests show the same access
+  gaps returning.
+question: What change best reduces the metric’s unintended effect?
+options:
+- id: a
+  text: Verify correction, recurrence, and aging risk
+- id: b
+  text: Reward faster closure regardless of retest results
+- id: c
+  text: Remove all findings from management reporting
+- id: d
+  text: Use the same target for every service regardless of impact
+answer:
+- a
+explanation:
+  correct: The measure should reward effective correction and expose recurring or aging risk, not closure activity alone.
+  wrong:
+    b: Speed without effectiveness encourages superficial closure.
+    c: Removing reporting hides material risk from owners.
+    d: Different service impacts may require different priorities and thresholds.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

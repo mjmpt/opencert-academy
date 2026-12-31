@@ -1,0 +1,20 @@
+id: cisa-q-0146
+exam: cisa
+lang: zh-hans
+scenario: 系统声称符合某项标准，但自评只检查政策文件，没有检查实际运营。
+question: 应报告哪项鉴证限制？
+options:
+  - id: a
+    text: 政策获批后，标准就不再相关。
+  - id: b
+    text: 审查涵盖设计，但没有证明控制运行。
+  - id: c
+    text: 只要有政策，系统就完全合规。
+  - id: d
+    text: 评估人员应替换所有控制。
+explanation:
+  correct: 政策证据可以说明设计，但无法证明控制在审查期间运行。
+  wrong:
+    a: 获批政策可以作为有效标准或证据来源。
+    d: 替换所有控制不是审计结论。
+    c: 只有政策不能证明运行情况。

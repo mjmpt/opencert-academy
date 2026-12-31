@@ -1,0 +1,20 @@
+id: cisa-q-0033
+exam: cisa
+lang: de
+scenario: Ein Entwurfsbericht beschreibt Kontrollfehler, nennt aber weder Kriterium noch Geschäftsrisiko.
+question: Welche Überarbeitung ist am wichtigsten?
+options:
+- id: a
+  text: Mehr technische Details ergänzen, ohne Erwartung zu nennen.
+- id: b
+  text: Zustand mit Kriterien verbinden und Wirkung erklären.
+- id: c
+  text: Management als fahrlässig bezeichnen.
+- id: d
+  text: Befund entfernen, weil Auswirkung nicht beziffert ist.
+explanation:
+  correct: Nützlicher Befund erklärt Zustand, Kriterium und belegte Wirkung.
+  wrong:
+    a: Technikdetails allein erklären nicht die Bedeutung.
+    c: Unbelegte Schuldzuweisung ist unangemessen.
+    d: Wirkung kann qualitativ beschrieben werden, falls genaue Zahl fehlt.

@@ -1,0 +1,20 @@
+id: cisa-q-0150
+exam: cisa
+lang: es
+scenario: Un generador de centro de datos supera una prueba mensual de arranque, pero no hay registro de que soporte la carga actual de refrigeración y servidores.
+question: ¿Qué debe examinar el auditor?
+options:
+  - id: a
+    text: La cantidad de oficinas del edificio.
+  - id: b
+    text: Si el personal puede oír el generador.
+  - id: c
+    text: Probar la capacidad, el mantenimiento y las dependencias de carga del generador.
+  - id: d
+    text: Solo la marca del generador.
+explanation:
+  correct: Una prueba de arranque no demuestra capacidad sostenida para la carga crítica actual.
+  wrong:
+    d: La marca no establece el rendimiento.
+    b: El sonido no es una prueba confiable de carga.
+    a: La cantidad de oficinas no es la demanda técnica pertinente.

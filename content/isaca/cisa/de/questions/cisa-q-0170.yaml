@@ -1,0 +1,21 @@
+id: cisa-q-0170
+exam: cisa
+lang: de
+scenario: Schulungsabschluss ist hoch, Beschäftigte wissen aber nicht, wie sie unerwartete Authentifizierungsanfrage
+  melden.
+question: Was sollen Programmverantwortliche bewerten?
+options:
+- id: a
+  text: Ob Dashboard eine Abschlussfarbe nutzt.
+- id: b
+  text: Erwartete Handlung lehren und Meldeweg bereitstellen.
+- id: c
+  text: Ob alle gleiche Beispiele erhalten.
+- id: d
+  text: Ob Kurs genau eine Stunde dauert.
+explanation:
+  correct: Wirksamkeit umfasst rollenrelevantes Verhalten und erreichbaren Reaktionsweg.
+  wrong:
+    d: Dauer beweist Lernen nicht.
+    c: Rollen können unterschiedliche Beispiele brauchen.
+    a: Farbe misst Verhalten nicht.

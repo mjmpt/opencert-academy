@@ -1,0 +1,20 @@
+id: cisa-q-0122
+exam: cisa
+lang: fr
+scenario: L’équipe dit collecter tous les journaux d’application, sans alerte lorsque l’ingestion s’arrête.
+question: Quelle lacune est la plus directe ?
+options:
+  - id: a
+    text: Le système doit cesser de journaliser pendant la maintenance
+  - id: b
+    text: Les journaux sont nécessairement inexacts
+  - id: c
+    text: L’application produit trop d’événements
+  - id: d
+    text: Les échecs de collecte peuvent passer inaperçus
+explanation:
+  correct: Il faut surveiller l’état des sources afin que les événements manquants soient visibles et traités.
+  wrong:
+    c: Le volume peut devoir être géré, mais n’explique pas la perte silencieuse.
+    b: Rien n’établit l’inexactitude des journaux collectés.
+    a: Les interruptions de maintenance doivent être autorisées, visibles et rétablies.

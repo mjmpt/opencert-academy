@@ -1,0 +1,21 @@
+id: cisa-q-0079
+exam: cisa
+lang: de
+scenario: Produktteam arbeitet in kurzen Iterationen, prüft Kontrollen und Abnahmebelege aber erst bei
+  Endfreigabe.
+question: Welche Lebenszykluslücke ist anzusprechen?
+options:
+- id: a
+  text: Jede Unterhaltung in einer großen Datei dokumentieren.
+- id: b
+  text: Tests erst nach Nutzerforderung starten.
+- id: c
+  text: Kontroll- und Abnahmearbeit durchgehend integrieren.
+- id: d
+  text: Iterative Methoden können keine Prüfungsbelege liefern.
+explanation:
+  correct: Unabhängig von Methode werden Kontrolle und Abnahme im ganzen Lebenszyklus berücksichtigt.
+  wrong:
+    b: Warten erhöht Risiko später Fehlererkennung.
+    a: Ein Dokument ersetzt keine klaren Belege.
+    d: Iterative Arbeit kann Belege und Kontrollen erzeugen.

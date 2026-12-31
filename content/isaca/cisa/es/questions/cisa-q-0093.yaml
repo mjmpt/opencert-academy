@@ -1,0 +1,20 @@
+id: cisa-q-0093
+exam: cisa
+lang: es
+scenario: Durante el despliegue de una plataforma, los equipos locales cargan registros con formatos distintos y no pueden comparar los resultados de manera centralizada.
+question: ¿Cuál es la principal preocupación de control?
+options:
+  - id: a
+    text: Las comprobaciones de migración varían entre ubicaciones.
+  - id: b
+    text: El despliegue tiene demasiadas reuniones.
+  - id: c
+    text: Los equipos locales deben dejar de informar problemas.
+  - id: d
+    text: El equipo central debe aceptar todos los resultados sin revisión.
+explanation:
+  correct: Se necesitan asignaciones y validaciones coherentes para comparar resultados de migración y resolver errores.
+  wrong:
+    c: Informar problemas favorece la corrección.
+    b: La frecuencia de reuniones no aborda la integridad de los datos.
+    d: Aceptar sin revisar debilita el aseguramiento.

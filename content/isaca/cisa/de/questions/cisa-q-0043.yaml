@@ -1,0 +1,21 @@
+id: cisa-q-0043
+exam: cisa
+lang: de
+scenario: Ein Unternehmen erwägt Ersatz seiner Kundenplattform oder Erweiterung stark angepassten Altsystems.
+  Vorstand sieht nur Kostenschätzung.
+question: Welche Informationen soll Governance bereitstellen?
+options:
+- id: a
+  text: Technische Empfehlung ohne Geschäftseigentümer.
+- id: b
+  text: Optionen, Ergebnisse, Risiken und Lebenszykluskosten vergleichen.
+- id: c
+  text: Nur Lizenzkosten des laufenden Jahres.
+- id: d
+  text: Anbieterrangfolge ohne interne Folgenprüfung.
+explanation:
+  correct: Entscheider brauchen vergleichbare Geschäfts-, Risiko-, Abhängigkeits- und Lebenszyklusinformationen.
+  wrong:
+    c: Anfangskosten lassen laufende und Übergangskosten aus.
+    d: Anbieterrangfolge ersetzt keine Organisationsanalyse.
+    a: Verantwortlicher Geschäftseigentümer wird für Ergebnis und Abwägungen gebraucht.

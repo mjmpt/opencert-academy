@@ -1,0 +1,21 @@
+id: cism-q-0153
+exam: cism
+lang: fr
+scenario: Un rapport d’exercice sur table indique que la notification a été « bien gérée », mais l’observateur n’a noté ni
+  l’heure de décision, ni l’approbateur, ni le destinataire.
+question: Quelles preuves le responsable de l’exercice doit-il recueillir la prochaine fois ?
+options:
+- id: a
+  text: Une liste de toutes les personnes présentes
+- id: b
+  text: Le diaporama utilisé lors de la présentation
+- id: c
+  text: Consigner l’approbation, l’escalade, le délai et la remise
+- id: d
+  text: Une enquête après l’exercice demandant si celui-ci a semblé réaliste
+explanation:
+  correct: Un journal horodaté consigne les décisions et résultats observables par rapport à l’objectif de l’exercice.
+  wrong:
+    a: La présence indique qui a participé, mais pas quelle décision a été prise ni à quel moment.
+    b: Le support de présentation ne montre pas si les participants ont suivi le processus pendant l’événement.
+    d: Les retours sur le ressenti sont utiles, mais ne prouvent pas la séquence d’approbation et de remise.

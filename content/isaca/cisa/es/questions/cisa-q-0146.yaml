@@ -1,0 +1,20 @@
+id: cisa-q-0146
+exam: cisa
+lang: es
+scenario: Un sistema afirma alinearse con una norma, pero su autoevaluación usa solo documentos de políticas y no inspecciona la operación.
+question: ¿Qué limitación de aseguramiento debe informarse?
+options:
+  - id: a
+    text: La norma deja de ser pertinente cuando se aprueba una política.
+  - id: b
+    text: La revisión cubre el diseño, pero no establece la operación.
+  - id: c
+    text: El sistema cumple plenamente porque existen políticas.
+  - id: d
+    text: El evaluador debe reemplazar todos los controles.
+explanation:
+  correct: La evidencia de política puede orientar el diseño, pero no demuestra que los controles funcionaran durante el período.
+  wrong:
+    a: Una política aprobada puede ser un criterio o fuente de evidencia válido.
+    d: Reemplazar controles no es una conclusión de auditoría.
+    c: Las políticas por sí solas no prueban la operación.

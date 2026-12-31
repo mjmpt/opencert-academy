@@ -1,0 +1,49 @@
+id: pspo-q-0056
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The team can release a small payment fix today or wait two weeks for a larger bundle.
+question: Which release or forecast decision is best supported?
+options:
+- id: a
+  text: Always wait for the full bundle.
+- id: b
+  text: Always release any Done item immediately.
+- id: c
+  text: Release only at Sprint end.
+- id: d
+  text: Compare early value, risk, and integration cost before deciding.
+answer:
+- d
+explanation:
+  correct: Release timing is a product decision informed by value, quality, and operational risk. Scrum does not prescribe
+    one cadence.
+  wrong:
+    a: The full bundle may delay useful value without enough benefit.
+    b: A Done Increment can still have release risks or dependencies.
+    c: Scrum does not require release only at Sprint end.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

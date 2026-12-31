@@ -1,0 +1,21 @@
+id: cisa-q-0101
+exam: cisa
+lang: de
+scenario: Endpunkt wird ausgemustert; Speichermedium geht ohne dokumentierte Bereinigung oder Verwahrung
+  zum Recycling.
+question: Was sollte Auditor prüfen?
+options:
+- id: a
+  text: Ob Nutzer Ersatz erhielt.
+- id: b
+  text: Ob Endpunkt aus Helpdesk-Warteschlange entfernt wurde.
+- id: c
+  text: Bereinigung, Verwahrung und Recyclerkontrollen verifizieren.
+- id: d
+  text: Ob Gerät Garantie hatte.
+explanation:
+  correct: Ausmusterung schützt Daten und steuert Medium und Entsorgungsanbieter.
+  wrong:
+    a: Ersatz behandelt Medium nicht.
+    b: Entfernung aus Warteschlange schützt gespeicherte Information nicht.
+    d: Garantie ist keine Entsorgungskontrolle.

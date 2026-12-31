@@ -1,0 +1,20 @@
+id: cisa-q-0086
+exam: cisa
+lang: es
+scenario: Una prueba de aceptación de usuarios no tiene resultados esperados documentados. Los participantes dicen que el flujo nuevo parece razonable.
+question: ¿Cuál es la principal limitación de aseguramiento?
+options:
+  - id: a
+    text: El auditor debe redactar resultados esperados después de observar el resultado.
+  - id: b
+    text: La prueba no es válida porque participaron usuarios.
+  - id: c
+    text: Se debe lanzar el flujo porque parece razonable.
+  - id: d
+    text: La prueba no puede establecer si se cumplieron los requisitos.
+explanation:
+  correct: Los resultados esperados deben definirse para evaluar si se cumplen los requisitos.
+  wrong:
+    b: La participación de usuarios es valiosa cuando está estructurada.
+    a: Definir criterios después puede sesgar la conclusión.
+    c: Las impresiones informales no demuestran el cumplimiento de requisitos.

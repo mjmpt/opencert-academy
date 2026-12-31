@@ -1,0 +1,23 @@
+id: cism-q-0135
+exam: cism
+lang: es
+scenario: Tres procesos necesitan recuperación simultánea, pero solo se puede restaurar uno primero.
+question: ¿Quién debe validar la prioridad empresarial?
+options:
+- id: a
+  text: Los responsables de los procesos afectados, con resolución ejecutiva si surge un conflicto fuera
+    de su autoridad
+- id: b
+  text: El proveedor de copias de seguridad según los valores predeterminados del producto
+- id: c
+  text: El administrador de sistemas más reciente
+- id: d
+  text: El equipo con más servidores de recuperación
+explanation:
+  correct: Los responsables del negocio entienden el impacto en los procesos; la dirección resuelve conflictos
+    que exceden la autoridad o capacidad local.
+  wrong:
+    b: Los valores predeterminados del proveedor no determinan la prioridad empresarial de la organización.
+    c: Un administrador técnico puede informar sobre viabilidad, pero no fija prioridades de servicio
+      para toda la empresa.
+    d: La capacidad de infraestructura no determina qué proceso es más importante para el negocio.

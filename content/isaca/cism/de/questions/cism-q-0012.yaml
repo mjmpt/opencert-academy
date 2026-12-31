@@ -1,0 +1,22 @@
+id: cism-q-0012
+exam: cism
+lang: de
+scenario: Eine Datenbankadministratorin setzt Zugriffsänderungen um und schließt zugleich zugehörige Kontrollfeststellungen.
+  Es gibt keine getrennte Prüfung privilegierter Ausnahmen.
+question: Welche Anpassung behebt die Rechenschaftslücke am direktesten?
+options:
+- id: a
+  text: Administratorin monatlich alle Änderungen per E-Mail bestätigen lassen
+- id: b
+  text: Alle Datenbankentscheidungen an den Prüfungsausschuss des Vorstands geben
+- id: c
+  text: Betrieb, Risikofreigabe und Belegprüfung trennen
+- id: d
+  text: Datenbankanbieter Ausnahmen genehmigen lassen, wenn internes Personal beschäftigt ist
+explanation:
+  correct: Die Trennung von Kontrollbetrieb, Risikofreigabe und Belegprüfung schafft Rechenschaft und angemessene Prüfung
+    sensibler Ausnahmen.
+  wrong:
+    a: Eine selbst gemeldete E-Mail bietet weder unabhängige Prüfung noch Klarheit über Risikoannahme.
+    b: Jede technische Entscheidung an den Vorstand zu eskalieren ist unverhältnismäßig und umgeht delegierte Befugnis.
+    d: Der Anbieter kann Service betreiben, aber nicht automatisch Geschäftsrisiko der Organisation annehmen.

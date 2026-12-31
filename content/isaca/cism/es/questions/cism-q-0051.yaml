@@ -1,0 +1,21 @@
+id: cism-q-0051
+exam: cism
+lang: es
+scenario: El sistema de facturación de una eléctrica tiene una brecha de acceso. Reemplazarlo tarda nueve meses y el próximo
+  ciclo comienza en tres semanas.
+question: ¿Qué respuesta atiende el periodo previo al reemplazo?
+options:
+- id: a
+  text: Aceptar exposición sin monitoreo hasta el sistema nuevo
+- id: b
+  text: Aplicar salvaguardas temporales con dueño, límites y fecha de revisión
+- id: c
+  text: Cancelar el servicio durante el reemplazo
+- id: d
+  text: Transferir riesgo al proveedor sin cambiar el contrato
+explanation:
+  correct: La exposición necesita tratamiento temporal y una condición de revisión mientras llega el reemplazo.
+  wrong:
+    a: Sin monitoreo, no se detecta cambio de exposición.
+    c: Cancelar todo el servicio puede causar impacto desproporcionado.
+    d: Un contrato no transfiere automáticamente el riesgo residual.

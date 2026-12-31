@@ -1,0 +1,22 @@
+id: cism-q-0003
+exam: cism
+lang: fr
+scenario: Une agence exige un portail protégé pour transférer des fichiers clients. Un nouvel objectif récompense la fermeture
+  rapide des dossiers et le support utilise des comptes personnels.
+question: Quelle réponse traite le mieux le problème de gouvernance?
+options:
+- id: a
+  text: Aligner les incitations et fournir un transfert sécurisé
+- id: b
+  text: Allonger la formation annuelle sans changer le processus
+- id: c
+  text: Bloquer tout transfert jusqu’au prochain cycle de performance
+- id: d
+  text: Traiter les transferts comme faute isolée sans changer les mesures d’équipe
+explanation:
+  correct: Les incitations et le flux de travail façonnent le comportement. La gouvernance aligne les attentes et fournit
+    un chemin sécurisé praticable.
+  wrong:
+    b: Plus de formation ne corrige pas un objectif qui récompense le contournement.
+    c: Un blocage général peut empêcher le service légitime et ne fournit pas d’alternative sûre.
+    d: Les actes individuels comptent, mais l’objectif indiqué contribue au problème systémique.

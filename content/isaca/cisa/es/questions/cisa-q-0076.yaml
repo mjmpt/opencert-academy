@@ -1,0 +1,20 @@
+id: cisa-q-0076
+exam: cisa
+lang: es
+scenario: Un portal de autoservicio propuesto tiene un pronóstico favorable de ingresos, pero la estimación omite costos de soporte y trabajo de integración de identidad.
+question: ¿Qué preocupación de análisis de inversión es más importante?
+options:
+  - id: a
+    text: El auditor debe elegir un proveedor.
+  - id: b
+    text: El caso de negocio incluye demasiadas suposiciones.
+  - id: c
+    text: Se debe rechazar el portal porque es nuevo.
+  - id: d
+    text: El caso de negocio omite costos importantes del ciclo de vida.
+explanation:
+  correct: Las decisiones de inversión necesitan costos, dependencias, beneficios y suposiciones completos a lo largo del ciclo de vida.
+  wrong:
+    b: Se deben probar las suposiciones, pero su existencia no es por sí sola el problema.
+    a: La selección del proveedor corresponde a la gerencia bajo la gobernanza.
+    c: Que una propuesta sea nueva no basta para rechazarla.

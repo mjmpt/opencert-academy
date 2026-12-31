@@ -1,0 +1,20 @@
+id: cisa-q-0076
+exam: cisa
+lang: fr
+scenario: Un portail libre-service prévoit des recettes, mais l’estimation omet les coûts de support et d’intégration des identités.
+question: Quelle préoccupation d’analyse d’investissement est la plus importante ?
+options:
+  - id: a
+    text: L’auditeur doit choisir le fournisseur
+  - id: b
+    text: Le dossier contient trop d’hypothèses
+  - id: c
+    text: Rejeter le portail parce qu’il est nouveau
+  - id: d
+    text: Le dossier omet des coûts importants de cycle de vie
+explanation:
+  correct: Les décisions d’investissement exigent les coûts, dépendances, bénéfices et hypothèses sur tout le cycle de vie.
+  wrong:
+    b: Les hypothèses doivent être testées, mais leur présence seule n’est pas le problème.
+    a: Le choix du fournisseur relève de la direction.
+    c: La nouveauté ne suffit pas à rejeter la proposition.

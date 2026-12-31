@@ -1,0 +1,21 @@
+id: cism-q-0117
+exam: cism
+lang: de
+scenario: Prüfbericht deckt Infrastruktur des Anbieters, schließt aber Kundenanwendung mit regulierten Akten aus.
+question: Wie sollte Kunde Beleg bewerten?
+options:
+- id: a
+  text: Infrastrukturbericht als vollständigen Beweis für ausgeschlossene Anwendung behandeln
+- id: b
+  text: Berichtsumfang vergleichen und relevante Zusicherung einholen
+- id: c
+  text: Anwendung in jeder Hinsicht als nicht konform annehmen
+- id: d
+  text: Ausschluss ignorieren, da Vertrag unterzeichnet ist
+explanation:
+  correct: Zusicherung muss zur tatsächlichen Servicegrenze passen. Ausgeschlossene Anwendung braucht passende Belege oder
+    Risikoreaktion.
+  wrong:
+    a: Infrastrukturbeleg deckt ausgeschlossene Anwendung nicht automatisch.
+    c: Zusicherungslücke beweist nicht, dass jede Kontrolle scheitert.
+    d: Unterschrift zeigt nicht, dass Zusicherungsanforderung erfüllt wurde.

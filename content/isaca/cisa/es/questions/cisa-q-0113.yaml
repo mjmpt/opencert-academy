@@ -1,0 +1,20 @@
+id: cisa-q-0113
+exam: cisa
+lang: es
+scenario: El uso se triplica durante una temporada. El responsable del servicio no tiene pronóstico, umbral ni plan de respuesta aprobado.
+question: ¿Cuál es el principal riesgo de disponibilidad?
+options:
+  - id: a
+    text: El servicio escalará automáticamente en todos los entornos.
+  - id: b
+    text: La estacionalidad es irrelevante porque los promedios se mantienen estables.
+  - id: c
+    text: El responsable debe esperar una interrupción para planificar.
+  - id: d
+    text: La demanda podría superar la capacidad antes de que los equipos respondan.
+explanation:
+  correct: La planificación de capacidad debe considerar los picos y definir supervisión y respuesta antes de que la demanda supere los recursos.
+  wrong:
+    a: El escalado depende del diseño y la configuración, no de una suposición.
+    b: Los promedios pueden ocultar picos de demanda.
+    c: Esperar al fallo crea un riesgo evitable para el servicio.

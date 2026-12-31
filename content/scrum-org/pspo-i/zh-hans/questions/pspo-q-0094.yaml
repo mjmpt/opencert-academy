@@ -1,0 +1,20 @@
+id: pspo-q-0094
+exam: pspo-i
+lang: zh-hans
+scenario: Developers发现报告依赖每周都会变化的外部数据结构。
+question: 哪项Backlog行动最能体现需求和风险？
+options:
+- id: a
+  text: 按当前估算承诺完整报告。
+- id: b
+  text: 预测前检查数据结构是否稳定。
+- id: c
+  text: 数据结构是公开的，所以忽略依赖。
+- id: d
+  text: 让客户为实现任务排序。
+explanation:
+  correct: 变化中的依赖会影响范围和预测信心。尽早检查有助于Backlog排序。
+  wrong:
+    a: 数据结构变化让当前估算带有不确定性。
+    c: 公开可用不代表稳定。
+    d: 客户说明需求，但不分派Developer任务。

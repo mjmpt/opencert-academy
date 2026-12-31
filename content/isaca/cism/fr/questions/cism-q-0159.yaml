@@ -1,0 +1,22 @@
+id: cism-q-0159
+exam: cism
+lang: fr
+scenario: Une nouvelle intégration d’outils d’incident est déployée. L’équipe pilote doit démontrer qu’une approbation d’isolation
+  apparaît dans le dossier final.
+question: Quel test démontre le mieux que l’intégration fonctionne ?
+options:
+- id: a
+  text: Compter les appels d’API réussis dans le rapport de déploiement
+- id: b
+  text: Rejouer un cas et vérifier sa trace de décision
+- id: c
+  text: Demander au développeur de l’intégration si la correspondance est correcte
+- id: d
+  text: Confirmer que le tableau de bord s’affiche sans erreur
+explanation:
+  correct: Un rejeu contrôlé de bout en bout valide les preuves et la trace de décision dont les répondants ont réellement
+    besoin.
+  wrong:
+    a: Le nombre d’appels API indique une connectivité, pas si l’approbation et les preuves atteignent le dossier du cas.
+    c: La confirmation du développeur ne constitue pas un test indépendant de bout en bout.
+    d: Un tableau de bord chargé ne démontre pas que les champs d’approbation et d’action sont correctement associés.

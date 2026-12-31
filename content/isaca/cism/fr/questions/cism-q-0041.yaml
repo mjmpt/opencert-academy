@@ -1,0 +1,22 @@
+id: cism-q-0041
+exam: cism
+lang: fr
+scenario: Un outil d’analyse indique qu’un contrôle de sauvegarde a échoué parce que son compte ne peut pas lire le dépôt.
+  L’exploitation dit que les tâches ont été exécutées, sans fournir de preuve de restauration.
+question: Quelle conclusion l’évaluateur doit-il d’abord tirer?
+options:
+- id: a
+  text: Le contrôle a échoué puisque l’outil a signalé un échec
+- id: b
+  text: Le contrôle a réussi puisque l’exploitation dit que les tâches ont tourné
+- id: c
+  text: Valider le périmètre et les accès avant de statuer sur le contrôle
+- id: d
+  text: Le propriétaire métier a accepté le risque en autorisant les sauvegardes planifiées
+explanation:
+  correct: Un scan qui n’a pas pu inspecter le dépôt ne permet d’établir ni réussite ni échec. Validez le périmètre du test
+    et obtenez des preuves opérationnelles pertinentes.
+  wrong:
+    a: Le scan signale un manque de visibilité, pas nécessairement l’échec du contrôle de sauvegarde.
+    b: Une déclaration d’opérateur sans périmètre ni preuve de restauration ne démontre pas l’efficacité.
+    d: Une activité planifiée ne prouve pas l’acceptation du risque résiduel.

@@ -1,0 +1,51 @@
+id: cisa-q-0123
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A9
+- cisa-5B6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An administrator uses a shared account to change a customer limit. Logs record the account but not an individual
+  or approved ticket.
+question: What conclusion is supported?
+options:
+- id: a
+  text: The limit change did not occur
+- id: b
+  text: A named employee made the change
+- id: c
+  text: The records cannot identify who made the change
+- id: d
+  text: The change was approved because the account was privileged
+answer:
+- c
+explanation:
+  correct: Shared identity and missing change linkage weaken attribution and authorization evidence.
+  wrong:
+    a: The event record supports that activity occurred, though details are limited.
+    b: The log does not identify a person.
+    d: Privilege does not establish approval for a specific action.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Operational Log Management
+  - Evaluate the organization's log management program
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Audit and Accountability
+  - Access Control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

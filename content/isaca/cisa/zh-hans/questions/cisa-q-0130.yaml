@@ -1,0 +1,20 @@
+id: cisa-q-0130
+exam: cisa
+lang: zh-hans
+scenario: 医院将所有信息系统都定为关键系统，导致区域性中断期间无法安排有限的恢复资源。
+question: 业务影响分析应明确什么？
+options:
+  - id: a
+    text: 哪个部门提交的工单最多。
+  - id: b
+    text: 哪个系统使用最新硬件。
+  - id: c
+    text: 系统的采购顺序。
+  - id: d
+    text: 根据影响和恢复优先级排列业务活动。
+explanation:
+  correct: 业务影响分析应区分业务后果和依赖关系，以确定恢复顺序。
+  wrong:
+    b: 硬件新旧不能决定业务关键程度。
+    a: 工单量不是完整的影响指标。
+    c: 采购顺序不能决定恢复优先级。

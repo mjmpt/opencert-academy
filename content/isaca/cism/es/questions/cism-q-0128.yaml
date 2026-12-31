@@ -1,0 +1,22 @@
+id: cism-q-0128
+exam: cism
+lang: es
+scenario: El plan solo se consulta mediante identidad corporativa, que podría no funcionar durante un
+  incidente cibernético.
+question: ¿Qué brecha de resiliencia debe corregirse?
+options:
+- id: a
+  text: Dar a quienes responden acceso seguro a los planes vigentes
+- id: b
+  text: Crear un documento más extenso con la configuración de todos los sistemas
+- id: c
+  text: Exigir que todas las personas memoricen el plan completo
+- id: d
+  text: Eliminar todos los controles de acceso al plan
+explanation:
+  correct: El plan necesita una vía de acceso protegida que siga disponible cuando se vea afectada la
+    dependencia normal de identidad.
+  wrong:
+    b: El tamaño del documento no resuelve el acceso durante una interrupción de identidad.
+    c: Memorizar no sustituye de manera fiable las instrucciones operativas vigentes.
+    d: Quitar controles de acceso puede exponer detalles sensibles de respuesta.

@@ -1,0 +1,20 @@
+id: cisa-q-0161
+exam: cisa
+lang: zh-hans
+scenario: 系统使用公钥加密数据，但组织无法确认谁控制对应私钥，也不知道如何更换。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 公钥是否显示在报告中。
+  - id: b
+    text: 管理密钥保管、恢复和证书。
+  - id: c
+    text: 用户是否能打开系统主页。
+  - id: d
+    text: 存储容量是否充足。
+explanation:
+  correct: 加密和 PKI 依赖受控的密钥保管和生命周期管理，包括私钥。
+  wrong:
+    d: 容量不是核心问题。
+    a: 显示公钥不能保护私钥控制。
+    c: 主页访问情况不能证明密码治理。

@@ -1,0 +1,20 @@
+id: cisa-q-0158
+exam: cisa
+lang: zh-hans
+scenario: DLP 仪表板没有记录通过新协作服务发送的敏感文件警报。
+question: 审计人员应测试什么？
+options:
+  - id: a
+    text: 验证 DLP 对实际服务和文件格式的覆盖范围。
+  - id: b
+    text: 仪表板是否可用。
+  - id: c
+    text: 员工是否有电子邮件地址。
+  - id: d
+    text: 所有警报是否都能导出为 PDF。
+explanation:
+  correct: DLP 鉴证应测试真实数据路径和格式，包括新采用的渠道。
+  wrong:
+    c: 邮件地址与协作流程覆盖无关。
+    b: 仪表板可用不代表检测覆盖充分。
+    d: 导出格式不能验证政策是否运行。

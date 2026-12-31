@@ -1,0 +1,22 @@
+id: cism-q-0038
+exam: cism
+lang: fr
+scenario: Une nouvelle fonction IA est approuvée pour un pilote limité. L’équipe n’a pas décidé quelles données peuvent être
+  saisies ni quelle condition arrêterait le pilote.
+question: Quel contrôle faut-il établir avant l’utilisation du pilote?
+options:
+- id: a
+  text: Définir les données IA permises, les accès, la surveillance et les règles d’arrêt
+- id: b
+  text: Laisser les utilisateurs décider quelles informations sont sûres à soumettre
+- id: c
+  text: Utiliser d’abord les données de production pour obtenir des résultats réalistes
+- id: d
+  text: Se fier à l’affirmation générale du fournisseur selon laquelle la fonction est sûre
+explanation:
+  correct: Un pilote exige un périmètre et des protections définis, car il peut exposer des informations ou influencer des
+    décisions métier.
+  wrong:
+    b: Un jugement individuel sans règle crée un usage incohérent et potentiellement dangereux.
+    c: Les données de production exigent un usage approuvé et des protections, pas seulement du réalisme.
+    d: Une affirmation générale ne définit ni l’usage de l’organisation ni les critères d’arrêt.

@@ -1,0 +1,22 @@
+id: cism-q-0008
+exam: cism
+lang: de
+scenario: Ein Kundenvertrag verlangt Meldung eines vermuteten Sicherheitsvorfalls. Das Reaktionsteam weiß nicht, ob der Vertragsauslöser
+  vom Meldeauslöser der Aufsicht abweicht.
+question: Wer sollte die vertragliche Meldebedingung auslegen?
+options:
+- id: a
+  text: Die Monitoringanalystin, da sie den Alarm zuerst erhält
+- id: b
+  text: Der Lieferant, da er die Meldung senden könnte
+- id: c
+  text: Der Systemadministrator, da er betroffene Protokolle verantwortet
+- id: d
+  text: Die zuständige Rechtsberatung anhand der bestätigten Fakten zum Vorfall
+explanation:
+  correct: Die Rechtsabteilung oder die für den Vertrag verantwortliche Person prüft die Meldeklausel anhand der bestätigten
+    Angaben des Einsatzteams.
+  wrong:
+    a: Die Analystin kann Belege liefern. Die Auslegung der Vertragsklausel fällt außerhalb ihrer Zuständigkeit.
+    b: Der Lieferant kann dem Kunden die Auslegung seiner vertraglichen Pflichten nicht vorgeben.
+    c: Der Administrator liefert technische Fakten, verantwortet aber keine Vertragsauslegung.

@@ -1,0 +1,20 @@
+id: cisa-q-0019
+exam: cisa
+lang: es
+scenario: El propietario de un control afirma que un supervisor revisa cada informe de excepciones. El auditor descubre que el informe omite transacciones procesadas mediante un canal nuevo.
+question: ¿Cuál es el principal problema de diseño?
+options:
+  - id: a
+    text: El auditor debe concluir que el control es eficaz porque hubo una revisión.
+  - id: b
+    text: El canal nuevo debe excluirse hasta el próximo año.
+  - id: c
+    text: El supervisor debe revisar los informes con más frecuencia, sin importar la cobertura.
+  - id: d
+    text: El control omite transacciones pertinentes.
+explanation:
+  correct: Una revisión no puede abordar excepciones que el informe no incluye. La integridad de la población es un aspecto del diseño.
+  wrong:
+    a: Que se haya realizado una revisión no demuestra que el control esté bien diseñado.
+    b: Un canal nuevo puede generar exposición actual y debe evaluarse.
+    c: La frecuencia no corrige una población incompleta en el informe.

@@ -1,0 +1,20 @@
+id: cisa-q-0106
+exam: cisa
+lang: fr
+scenario: Une intégration de paiement expire après validation par la source, mais avant la confirmation du destinataire.
+question: Que doit examiner l’auditeur ?
+options:
+  - id: a
+    text: La ressemblance des écrans des deux systèmes
+  - id: b
+    text: Contrôler les relances et rapprocher pertes ou doublons
+  - id: c
+    text: Si le délai a eu lieu pendant les heures de bureau
+  - id: d
+    text: Si l’intégration porte un nom de projet
+explanation:
+  correct: Un état de transaction ambigu exige des relances contrôlées et un rapprochement.
+  wrong:
+    a: L’apparence ne protège pas l’intégrité des transactions.
+    c: Le problème peut survenir à toute heure.
+    d: Le nom ne traite pas le mode de défaillance.

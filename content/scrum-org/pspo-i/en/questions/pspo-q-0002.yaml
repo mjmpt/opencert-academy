@@ -1,0 +1,50 @@
+id: pspo-q-0002
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A distributor wants to reduce rural spoilage. Leaders propose sensors, route optimization, and a new warehouse at
+  once.
+question: What should the Product Owner make clear before ordering the work?
+options:
+- id: a
+  text: A complete feature roadmap for all three initiatives.
+- id: b
+  text: State the strategy, outcome, and assumptions behind each option.
+- id: c
+  text: A promise that each initiative will reduce spoilage by the same amount.
+- id: d
+  text: A scoring formula that ranks the initiatives without showing the inputs.
+answer:
+- b
+explanation:
+  correct: A product bet should connect to the business choice and intended outcome. Making assumptions explicit lets stakeholders
+    inspect evidence and change the order when they learn.
+  wrong:
+    a: A roadmap of all initiatives does not explain which strategic choice matters or how the bets relate.
+    c: The benefits are hypotheses until evidence supports them. Claiming equal impact hides uncertainty.
+    d: A score can hide subjective weights. The Product Owner should show the reasoning and tradeoffs.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

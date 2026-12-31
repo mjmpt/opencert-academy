@@ -1,0 +1,48 @@
+id: cisa-q-0148
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A contractor badge is valid for a year, though the project lasts six weeks and the sponsor has no reminder to revoke
+  access.
+question: What should the auditor recommend?
+options:
+- id: a
+  text: Rely on the contractor to return the badge voluntarily
+- id: b
+  text: Review only camera retention settings
+- id: c
+  text: Limit contractor access to the engagement period
+- id: d
+  text: Allow all contractors to use the main entrance
+answer:
+- c
+explanation:
+  correct: Physical access should be time-bounded and removed when the business need ends.
+  wrong:
+    d: Entrance controls should be assessed, not broadly relaxed.
+    b: Video retention does not remove an active badge.
+    a: Voluntary return is not a reliable revocation control.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Physical and Environmental Controls
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Physical and Environmental Protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

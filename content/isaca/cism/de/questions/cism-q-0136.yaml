@@ -1,0 +1,21 @@
+id: cism-q-0136
+exam: cism
+lang: de
+scenario: Gehaltskontinuitätsplan verlegt Anrufe ins Ersatzbüro und nimmt Identität, Akten sowie geschultes Personal dort
+  an.
+question: Was sollte Planverantwortung validieren?
+options:
+- id: a
+  text: Personen, Daten und Abhängigkeiten im Betrieb prüfen
+- id: b
+  text: Ob genug Schreibtische vorhanden sind
+- id: c
+  text: Ob Hauptanwendung neueste Version hat
+- id: d
+  text: Ob Büromietvertrag nächstes Jahr verlängert wird
+explanation:
+  correct: Kontinuität braucht ausführbaren Geschäftsprozess mit Personen, Informationen, Systemen und Abhängigkeiten.
+  wrong:
+    b: Gebäude zählt, belegt aber weder Identität, Akten noch Fähigkeit.
+    c: Softwareversion belegt verfügbaren Ersatzprozess nicht.
+    d: Miettermin testet unmittelbare Kontinuität nicht.

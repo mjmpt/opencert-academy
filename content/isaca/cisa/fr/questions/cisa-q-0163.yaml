@@ -1,0 +1,20 @@
+id: cisa-q-0163
+exam: cisa
+lang: fr
+scenario: L’inventaire des certificats note les dates d’expiration sans propriétaires de service ni dépendances.
+question: Quel risque opérationnel en découle ?
+options:
+  - id: a
+    text: Le certificat est automatiquement invalide aujourd’hui
+  - id: b
+    text: Attribuer des propriétaires et dépendances au renouvellement
+  - id: c
+    text: La clé privée est nécessairement compromise
+  - id: d
+    text: L’inventaire est trop sécurisé pour servir
+explanation:
+  correct: Sans responsables ni dépendances, les équipes peuvent manquer un renouvellement ou ses effets de déploiement.
+  wrong:
+    a: La date d’expiration ne révèle pas la validité actuelle.
+    d: L’inventaire peut rester utilisable tout en étant protégé.
+    c: Le manque de responsabilité ne prouve pas une compromission.

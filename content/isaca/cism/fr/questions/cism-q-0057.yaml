@@ -1,0 +1,22 @@
+id: cism-q-0057
+exam: cism
+lang: fr
+scenario: Un administrateur de base de données demande une exception, l’applique puis marque son propre ticket comme revu
+  indépendamment. L’exception porte sur l’accès à des dossiers réglementés.
+question: Quelle modification de gouvernance convient le mieux?
+options:
+- id: a
+  text: Garder le processus car un administrateur agit plus vite
+- id: b
+  text: Séparer l’approbation et la revue de la mise en œuvre
+- id: c
+  text: Demander à l’administrateur d’écrire une explication plus longue dans le ticket
+- id: d
+  text: Supprimer le dossier d’exception pour éliminer le conflit
+explanation:
+  correct: Les exceptions sensibles exigent une approbation claire du risque et une revue adaptée, séparée de la mise en œuvre
+    lorsque c’est possible.
+  wrong:
+    a: La rapidité ne supprime pas le besoin de responsabilité et de revue des accès réglementés.
+    c: Une explication plus longue ne crée ni approbation indépendante ni revue des preuves.
+    d: Supprimer le dossier masque la décision au lieu de corriger la faiblesse.

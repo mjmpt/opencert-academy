@@ -1,0 +1,22 @@
+id: cism-q-0087
+exam: cism
+lang: fr
+scenario: Un jeu de recherche a été approuvé pour une étude. Une seconde équipe veut le combiner avec des dossiers étudiants
+  pour une nouvelle finalité.
+question: Qui doit décider si ce nouvel usage est permis?
+options:
+- id: a
+  text: L’administrateur du stockage car les données sont déjà dans la plateforme
+- id: b
+  text: Le propriétaire des données, avec l’avis de la vie privée et du métier
+- id: c
+  text: Le fournisseur de l’outil de recherche car il héberge l’analyse
+- id: d
+  text: Tout membre pouvant accéder aux deux jeux de données
+explanation:
+  correct: Une nouvelle finalité exige un propriétaire métier responsable et l’examen des obligations de vie privée et autres.
+    Un accès technique n’autorise pas l’usage.
+  wrong:
+    a: La garde technique ne confère pas d’autorisation métier pour une nouvelle finalité.
+    c: Le fournisseur décrit le service mais n’autorise pas l’usage des données par l’organisation.
+    d: La capacité technique d’accéder aux données n’autorise pas leur combinaison.

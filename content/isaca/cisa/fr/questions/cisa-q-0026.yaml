@@ -1,0 +1,20 @@
+id: cisa-q-0026
+exam: cisa
+lang: fr
+scenario: Un nouveau contrôle automatisé a commencé à mi-parcours. L’auditeur doit évaluer le contrôle sur tout le trimestre.
+question: Comment concevoir les tests ?
+options:
+  - id: a
+    text: Tester seulement le jour de l’installation.
+  - id: b
+    text: Exclure la période précédente sans décrire la portée.
+  - id: c
+    text: Appliquer rétrospectivement le contrôle actuel à tout le trimestre.
+  - id: d
+    text: Tester chaque période selon le contrôle alors applicable.
+explanation:
+  correct: La population doit refléter la conception et le fonctionnement du contrôle pendant chaque période.
+  wrong:
+    a: Le jour d’installation ne prouve pas le fonctionnement sur toute la période.
+    c: On ne peut supposer qu’un contrôle ultérieur fonctionnait plus tôt.
+    b: Toute période exclue doit être indiquée et son effet évalué.

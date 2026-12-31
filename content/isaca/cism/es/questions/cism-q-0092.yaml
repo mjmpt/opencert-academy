@@ -1,0 +1,22 @@
+id: cism-q-0092
+exam: cism
+lang: es
+scenario: La empresa añade verificación de inicio de sesión, pero el flujo de recuperación permite cambiar
+  el teléfono registrado con solo nombre y fecha de nacimiento.
+question: ¿Qué brecha debe atenderse?
+options:
+- id: a
+  text: Medir el nuevo control de inicio de sesión solo por inicios exitosos
+- id: b
+  text: Revisar y validar el control de recuperación
+- id: c
+  text: Eliminar el monitoreo porque el inicio de sesión es más seguro
+- id: d
+  text: Reemplazar la política de cuentas por un documento más largo
+explanation:
+  correct: Los controles deben evaluarse en todo el proceso. Una recuperación débil puede eludir una autenticación
+    más sólida.
+  wrong:
+    a: Los inicios de sesión exitosos no revelan si se puede abusar del proceso de recuperación.
+    c: Una verificación de inicio de sesión más fuerte no elimina la necesidad de monitoreo.
+    d: La longitud del documento no resuelve una debilidad específica del proceso de recuperación.

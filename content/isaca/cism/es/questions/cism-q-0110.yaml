@@ -1,0 +1,22 @@
+id: cism-q-0110
+exam: cism
+lang: es
+scenario: Un equipo interno prueba su propio control y dice que funciona. El control gestiona cambios
+  privilegiados a una base crítica de clientes.
+question: ¿Qué aseguramiento adicional conviene?
+options:
+- id: a
+  text: Usar una persona revisora independiente para el alcance y la evidencia
+- id: b
+  text: Aceptar la declaración del implementador de que no encontró problemas
+- id: c
+  text: Repetir la misma autoevaluación sin revisión independiente
+- id: d
+  text: Contar mensualmente los inicios de sesión en la base de datos
+explanation:
+  correct: Un control sensible se beneficia de una persona revisora separada de la implementación que
+    evalúe el alcance y la evidencia.
+  wrong:
+    b: La declaración de quien implementó el control no es evidencia independiente.
+    c: Repetir la misma autoevaluación no resuelve la falta de independencia ni las limitaciones del método.
+    d: El número de inicios de sesión no prueba la eficacia del control de cambios privilegiados.

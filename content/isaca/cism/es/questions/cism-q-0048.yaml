@@ -1,0 +1,21 @@
+id: cism-q-0048
+exam: cism
+lang: es
+scenario: Una evaluación asigna un porcentaje preciso de probabilidad, pero depende de un supuesto no verificado sobre acceso
+  del proveedor.
+question: ¿Cómo debe informarse?
+options:
+- id: a
+  text: Mantener porcentaje y ocultar el supuesto
+- id: b
+  text: Aumentar el porcentaje arbitrariamente
+- id: c
+  text: Declarar supuesto y plan para validarlo
+- id: d
+  text: Excluir acceso de proveedor del alcance hasta tener evidencia
+explanation:
+  correct: La cifra debe acompañarse de incertidumbre y del método previsto para validar la premisa.
+  wrong:
+    a: Omitir la premisa puede hacer que una estimación parezca más segura de lo que es.
+    b: Ajustar sin base no mejora la precisión.
+    d: Excluir un acceso relevante oculta una fuente de exposición.

@@ -1,0 +1,20 @@
+id: cisa-q-0034
+exam: cisa
+lang: zh-hans
+scenario: 管理层质疑一项审计发现，并提供证据，证明补偿性复核在整个期间都有效运行。
+question: 审计人员应如何回应？
+options:
+  - id: a
+    text: 公开原始证据来解决争议。
+  - id: b
+    text: 为保持一致而保留原结论。
+  - id: c
+    text: 因管理层提出异议而删除审计发现。
+  - id: d
+    text: 评估新证据并修订结论。
+explanation:
+  correct: 结论应反映相关证据，包括讨论中收到的证据。
+  wrong:
+    c: 单纯的分歧不能决定结果。
+    b: 保持一致不能成为忽略可靠新证据的理由。
+    a: 应保密处理证据，并以适当方式总结。

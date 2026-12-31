@@ -1,0 +1,20 @@
+id: cisa-q-0135
+exam: cisa
+lang: es
+scenario: Un sitio alternativo tiene capacidad suficiente, pero comparte el mismo tenant de identidad en la nube que el entorno principal.
+question: ¿Qué escenario debe evaluar la gerencia?
+options:
+  - id: a
+    text: Si el sitio alternativo tiene escritorios.
+  - id: b
+    text: Si el entorno principal usa más almacenamiento.
+  - id: c
+    text: Si ambos sitios tienen etiquetas coincidentes.
+  - id: d
+    text: Probar un fallo de identidad compartida en los entornos de recuperación.
+explanation:
+  correct: Una dependencia de identidad compartida puede causar fallos o compromisos correlacionados entre entornos.
+  wrong:
+    a: Los espacios de trabajo pueden importar, pero no son el riesgo de dependencia descrito.
+    c: Las etiquetas no demuestran independencia operativa.
+    b: El uso de almacenamiento no aborda la identidad.

@@ -1,0 +1,20 @@
+id: cisa-q-0127
+exam: cisa
+lang: zh-hans
+scenario: 数据库管理员具有广泛的生产权限，可在没有独立复核的情况下修改客户余额。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 数据库是否使用当前版本。
+  - id: b
+    text: 测试实际权限并复核数据库活动。
+  - id: c
+    text: 只看管理员的职位名称。
+  - id: d
+    text: 管理员是否完成年度培训。
+explanation:
+  correct: 审计应检查实际能力，以及授权和复核证据。
+  wrong:
+    a: 版本更新情况相关，但不能说明交易权限。
+    d: 培训不能替代访问和活动控制。
+    c: 职位名称无法说明实际权限。

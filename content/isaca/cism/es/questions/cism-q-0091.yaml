@@ -1,0 +1,25 @@
+id: cism-q-0091
+exam: cism
+lang: es
+scenario: Un portal de prestaciones detecta intentos de toma de cuenta. Un control propuesto exige smartphone
+  para cada solicitante, pero algunos necesitan asistencia.
+question: ¿Qué debe hacer el diseñador del control?
+options:
+- id: a
+  text: Evaluar la amenaza y el flujo de trabajo con el responsable del servicio
+- id: b
+  text: Implementar la regla solo para teléfonos inteligentes porque el control más estricto siempre es
+    preferible
+- id: c
+  text: Mantener el acceso actual hasta la próxima revisión anual
+- id: d
+  text: Eliminar toda recuperación de cuentas porque se puede abusar de ella
+explanation:
+  correct: La selección del control debe abordar la amenaza y considerar el propósito empresarial, el
+    impacto en usuarios y las salvaguardas alternativas.
+  wrong:
+    b: La restricción más fuerte puede bloquear un servicio legítimo y no se ha evaluado frente a las
+      necesidades de los usuarios.
+    c: Los intentos conocidos de apropiación de cuentas requieren una evaluación, no una espera sin actuar.
+    d: Eliminar la recuperación puede impedir el acceso legítimo y no constituye un diseño de control
+      completo.

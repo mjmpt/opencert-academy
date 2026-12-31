@@ -1,0 +1,20 @@
+id: cisa-q-0157
+exam: cisa
+lang: zh-hans
+scenario: DLP 规则阻止了一项获批的薪资传输，用户开始改用个人云存储。
+question: 管理层应怎么做？
+options:
+  - id: a
+    text: 提供获批工作流程并监控 DLP 例外。
+  - id: b
+    text: 永久允许使用个人存储作为绕过方式。
+  - id: c
+    text: 先处罚用户，不调查临时处理方式。
+  - id: d
+    text: 禁用所有 DLP 规则。
+explanation:
+  correct: 控制应支持安全的合法工作，并发现不安全的替代方式。
+  wrong:
+    b: 永久绕过会削弱政策和可见性。
+    c: 应先调查临时处理方式并解决流程问题。
+    d: 移除控制会增加风险暴露。

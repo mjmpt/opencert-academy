@@ -1,0 +1,20 @@
+id: cism-q-0033
+exam: cism
+lang: es
+scenario: Un proyecto estima una reducción anual precisa de pérdidas, pero no validó frecuencia de cortes ni impacto a clientes.
+question: ¿Cómo debe presentar la estimación?
+options:
+- id: a
+  text: Como ahorro garantizado
+- id: b
+  text: Como estimación con supuestos, incertidumbre y plan de validación
+- id: c
+  text: Solo como número final
+- id: d
+  text: Sin incluir supuestos para simplificar
+explanation:
+  correct: La dirección necesita ver supuestos y cómo se comprobarán.
+  wrong:
+    a: El resultado no está garantizado con insumos sin validar.
+    c: El número aislado oculta incertidumbre.
+    d: Omitir supuestos impide juzgar confiabilidad.

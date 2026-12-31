@@ -1,0 +1,23 @@
+id: cism-q-0142
+exam: cism
+lang: es
+scenario: El equipo restaura base desde copia. Nadie comprobó si los registros cambiaron ni si el punto
+  de restauración satisface necesidades de negocio.
+question: ¿Qué hace falta antes de aceptar la restauración?
+options:
+- id: a
+  text: Verificar la integridad de los datos, la recuperación, el acceso y el procesamiento de transacciones
+- id: b
+  text: Confirmar solo que terminó el trabajo de copia de seguridad
+- id: c
+  text: Pedir al proveedor de almacenamiento que declare restaurado el servicio
+- id: d
+  text: Eliminar todos los registros de recuperación cuando arranque la base de datos
+explanation:
+  correct: La aceptación de la recuperación requiere evidencia de que los datos y accesos son confiables
+    y de que el servicio empresarial funciona.
+  wrong:
+    b: Que termine una tarea no demuestra una restauración exitosa ni la integridad adecuada de los datos.
+    c: El proveedor aporta evidencia técnica, pero el responsable del negocio acepta el resultado del
+      servicio.
+    d: Los registros respaldan la validación y revisión; eliminarlos pronto debilita la evidencia.

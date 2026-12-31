@@ -1,0 +1,20 @@
+id: pspo-q-0068
+exam: pspo-i
+lang: zh-hans
+scenario: Developer请Product Owner在两种数据库设计中作选择。差异影响运营成本，但不影响客户行为。
+question: 哪项Scrum职责应引导团队的回应？
+options:
+- id: a
+  text: 选择功能最多的设计。
+- id: b
+  text: 让利益相关者对数据库投票。
+- id: c
+  text: 请Scrum Master批准设计。
+- id: d
+  text: 澄清成本，由Developers决定设计。
+explanation:
+  correct: Product Owner澄清产品和成本限制。Developers决定如何构建Increment。
+  wrong:
+    a: 功能数量可能与技术取舍无关。
+    b: 利益相关者不负责技术实现决策。
+    c: Scrum Master不审批架构选项。

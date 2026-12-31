@@ -1,0 +1,22 @@
+id: cism-q-0080
+exam: cism
+lang: es
+scenario: Un cruce de marco marca un control implementado, pero su dueño no tiene prueba reciente ni sabe
+  quién revisa excepciones.
+question: ¿Cuál es el estado más preciso?
+options:
+- id: a
+  text: Informar que está implementado y es eficaz porque existe una correspondencia con el marco
+- id: b
+  text: Registrar la evidencia operativa y las brechas de responsabilidad
+- id: c
+  text: Declarar incumplimiento en toda la empresa sin más evaluación
+- id: d
+  text: Marcarlo como no aplicable porque el responsable no conservó una prueba
+explanation:
+  correct: Existe la correspondencia, pero la falta de pruebas y de una persona responsable de las excepciones
+    deja brechas de evidencia y operación.
+  wrong:
+    a: Una correspondencia por sí sola no demuestra operación ni eficacia actuales.
+    c: La evidencia disponible se limita a este control y no demuestra un fallo en toda la empresa.
+    d: La falta de evidencia no convierte automáticamente el control en no aplicable.

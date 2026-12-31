@@ -1,0 +1,21 @@
+id: cisa-q-0042
+exam: cisa
+lang: de
+scenario: Vorstand genehmigt Digitalvertriebsziel, doch niemand verantwortet bereichsübergreifende Abhängigkeiten
+  oder Risikoabwägung.
+question: Welche Governance-Verbesserung ist am relevantesten?
+options:
+- id: a
+  text: Nur Projekttermine messen.
+- id: b
+  text: Alle Technologieentscheidungen an Helpdesk geben.
+- id: c
+  text: Technologie-Entscheidungsrechte und Geschäftsaufsicht zuweisen.
+- id: d
+  text: Anbieter Unternehmensprioritäten festlegen lassen.
+explanation:
+  correct: Governance stimmt Befugnis und Verantwortung mit Geschäftsbedarf ab.
+  wrong:
+    d: Anbieter erbringen Dienste, legen aber keine Organisationsprioritäten fest.
+    b: Support ersetzt keine Unternehmensaufsicht.
+    a: Zeitplan allein behandelt keine Ausrichtung oder Risiken.

@@ -1,0 +1,20 @@
+id: cisa-q-0119
+exam: cisa
+lang: es
+scenario: Un despliegue de parches informa éxito en todos los hosts, pero el inventario incluye servidores que estaban desconectados durante la ventana.
+question: ¿Qué debe verificar el auditor?
+options:
+  - id: a
+    text: Verificar la instalación y dar seguimiento a los sistemas desconectados.
+  - id: b
+    text: Si se envió el correo del despliegue.
+  - id: c
+    text: Si los servidores están físicamente en la misma sala.
+  - id: d
+    text: Si compras aprobó el parche.
+explanation:
+  correct: El estado de despliegue debe conciliarse con el estado real de los hosts y el seguimiento de sistemas inaccesibles.
+  wrong:
+    d: La aprobación de compras no verifica el despliegue.
+    b: Entregar el correo no demuestra la instalación.
+    c: La ubicación física no establece el estado del parche.

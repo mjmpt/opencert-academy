@@ -1,0 +1,21 @@
+id: cism-q-0053
+exam: cism
+lang: es
+scenario: Un control del proveedor no cumplirá el contrato antes de la renovación. El dueño propone aceptar la brecha seis
+  meses.
+question: ¿Qué información debe acompañar la solicitud?
+options:
+- id: a
+  text: Solo la fecha adicional que pide el proveedor
+- id: b
+  text: Una promesa de renovar sin importar el riesgo
+- id: c
+  text: Servicio, exposición residual, salvaguardas, dueño y revisión
+- id: d
+  text: Material de marketing del proveedor
+explanation:
+  correct: La aceptación debe describir servicio, riesgo restante y cómo se controlará y revisará.
+  wrong:
+    a: Una fecha por sí sola no explica impacto o salvaguardas.
+    b: La decisión no puede ignorar riesgo residual.
+    d: El material comercial no es evidencia del tratamiento.

@@ -1,0 +1,22 @@
+id: cism-q-0178
+exam: cism
+lang: fr
+scenario: La revue a constaté que le plan d’incident ne contenait pas la voie de contact du fournisseur. Le responsable fournisseur
+  est disponible, tandis que le responsable de l’incident possède la mise à jour du plan.
+question: Qui doit être responsable de l’action corrective ?
+options:
+- id: a
+  text: Le seul responsable fournisseur, puisque la lacune concerne un fournisseur
+- id: b
+  text: Le responsable de l’incident, avec la contribution du responsable fournisseur
+- id: c
+  text: L’auditeur qui a signalé la lacune
+- id: d
+  text: Personne, puisque le service a été restauré
+explanation:
+  correct: Le responsable de l’incident possède le plan de réponse, tandis que le responsable fournisseur apporte les informations
+    actuelles sur la dépendance.
+  wrong:
+    a: Le responsable fournisseur apporte les coordonnées, mais ne possède pas le plan d’incident du client.
+    c: Un auditeur peut signaler la lacune, mais n’est pas le responsable opérationnel de la correction du plan.
+    d: La restauration du service ne supprime pas la nécessité de corriger une lacune identifiée dans le plan de réponse.

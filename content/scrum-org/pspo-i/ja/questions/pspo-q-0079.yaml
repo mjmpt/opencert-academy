@@ -1,0 +1,20 @@
+id: pspo-q-0079
+exam: pspo-i
+lang: ja
+scenario: チームのIncrementはDoneとなり火曜日にリリースされました。Sprint Reviewは金曜日です。
+question: 成果物や品質状態について正しい説明はどれですか。
+options:
+- id: a
+  text: 金曜日までリリースを戻さなければならない。
+- id: b
+  text: リリース後はSprint Reviewが不要である。
+- id: c
+  text: Review前にリリースし、Reviewで検査し適応する。
+- id: d
+  text: ステークホルダーが承認するまでIncrementはDoneではない。
+explanation:
+  correct: ScrumではSprint終了前の提供が認められています。Sprint Reviewは成果の検査と今後の適応に引き続き重要です。
+  wrong:
+    a: Scrum GuideではSprint Reviewは価値提供の関門ではありません。
+    b: リリース後もイベントの製品検査という目的は必要です。
+    d: ステークホルダーの承認はDefinition of Doneではありません。

@@ -1,0 +1,49 @@
+id: cism-q-0151
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Executives cannot identify who may approve customer notification during the annual tabletop. The public-relations
+  director is present, but the legal duty and delegation schedule are not in the exercise packet.
+question: What should the exercise controller add before the next run?
+options:
+- id: a
+  text: Name approver, deadline, and escalation route
+- id: b
+  text: A longer briefing on the organization chart
+- id: c
+  text: A requirement that public relations send all notices without review
+- id: d
+  text: A rule that the incident commander approves every external message
+answer:
+- a
+explanation:
+  correct: The exercise needs the actual approval boundary and escalation path so participants can make a timely, authorized
+    decision.
+  wrong:
+    b: Role descriptions alone do not tell participants who may approve a notice or when to escalate.
+    c: Sending without review can release unverified facts and bypass the delegated approval path.
+    d: The incident commander may coordinate response, but the policy assigns privacy and legal notification decisions elsewhere.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident management training, testing, and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities
+  checked: 2026-12-31
+  expect:
+  - Guide to Test, Training, and Exercise Programs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

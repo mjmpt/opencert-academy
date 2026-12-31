@@ -1,0 +1,20 @@
+id: cisa-q-0158
+exam: cisa
+lang: de
+scenario: DLP-Dashboard meldet keine Warnung bei sensibler Datei über neuen Kollaborationsdienst.
+question: Was sollte Auditor testen?
+options:
+- id: a
+  text: DLP-Abdeckung für echte Dienste und Dateiformate testen.
+- id: b
+  text: Dashboardverfügbarkeit.
+- id: c
+  text: Ob Beschäftigte E-Mail-Adresse haben.
+- id: d
+  text: Ob Warnungen als PDF exportierbar sind.
+explanation:
+  correct: DLP-Prüfung testet reale Datenpfade und Formate einschließlich neuer Kanäle.
+  wrong:
+    c: E-Mailadressen sind für Kollaboration nicht relevant.
+    b: Betriebszeit belegt Erkennung nicht.
+    d: Exportformat validiert Richtlinie nicht.

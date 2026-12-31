@@ -1,0 +1,21 @@
+id: cism-q-0137
+exam: cism
+lang: fr
+scenario: Pendant une panne, le personnel utilise des feuilles de calcul locales pour consigner les changements de paie. Le
+  plan n’explique pas comment protéger ou rapprocher ensuite les entrées.
+question: Que faut-il ajouter au processus de continuité ?
+options:
+- id: a
+  text: Protéger les dossiers de rechange et les rapprocher ensuite
+- id: b
+  text: Exiger la conservation permanente des copies locales
+- id: c
+  text: Suspendre les vérifications d’identité des employés pendant l’interruption
+- id: d
+  text: Supprimer tous les dossiers temporaires dès le retour du système
+explanation:
+  correct: Les dossiers de rechange ont besoin de protection, d’un propriétaire et d’un processus contrôlé de rapprochement.
+  wrong:
+    b: Des copies permanentes peuvent créer des risques non gérés de conservation et d’accès.
+    c: L’interruption ne supprime pas automatiquement le besoin d’une vérification d’identité adaptée.
+    d: Une suppression immédiate peut faire perdre des informations nécessaires au rapprochement métier.

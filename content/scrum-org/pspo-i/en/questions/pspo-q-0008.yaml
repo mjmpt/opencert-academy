@@ -1,0 +1,50 @@
+id: pspo-q-0008
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer asks for “single sign-on for partners,” but no identity providers or account recovery rules are known.
+question: What is a suitable refinement outcome?
+options:
+- id: a
+  text: Promise the complete integration before renewal.
+- id: b
+  text: Ask the Product Owner to assign one Developer to estimate it alone.
+- id: c
+  text: Split the item into frontend and backend tasks and call it ready.
+- id: d
+  text: Clarify the need and constraints, then identify a bounded learning or delivery option.
+answer:
+- d
+explanation:
+  correct: Refinement creates shared understanding and useful options. The unknown providers and recovery rules may require
+    discovery before the team can forecast the full change.
+  wrong:
+    a: The available information does not support a reliable delivery promise.
+    b: Developers contribute sizing and technical options; the Product Owner should not assign an individual or isolate the
+      estimate.
+    c: Technical layers do not clarify the customer outcome or reduce the key uncertainty.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - This is an ongoing activity
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

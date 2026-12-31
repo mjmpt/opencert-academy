@@ -1,0 +1,22 @@
+id: cism-q-0098
+exam: cism
+lang: es
+scenario: Una métrica de revisión de acceso informa 90 por ciento, pero no dice si incluye contratistas
+  o cuentas de servicio privilegiadas.
+question: ¿Qué debe añadir el dueño de la métrica?
+options:
+- id: a
+  text: Definir población, exclusiones, fuente, periodo y responsable
+- id: b
+  text: Añadir otro gráfico con el mismo porcentaje en otro color
+- id: c
+  text: Fijar una meta del 100 % sin definir la población
+- id: d
+  text: Añadir una nota para que los gerentes decidan qué significa la cifra
+explanation:
+  correct: Se necesitan definiciones de alcance y datos para interpretar la cobertura y saber si la métrica
+    ayuda a tomar decisiones.
+  wrong:
+    b: Un segundo gráfico no aclara quién está incluido ni excluido.
+    c: Una meta no tiene sentido si se desconoce el denominador.
+    d: Una interpretación sin definir produce decisiones incoherentes.

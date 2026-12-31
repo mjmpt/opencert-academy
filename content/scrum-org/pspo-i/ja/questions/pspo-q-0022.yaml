@@ -1,0 +1,20 @@
+id: pspo-q-0022
+exam: pspo-i
+lang: ja
+scenario: Product Goalはオンライン予約を簡単にすることです。ステークホルダーが新しい配色を求めました。
+question: Backlogの順序変更を判断する基準は何ですか。
+options:
+- id: a
+  text: 依頼者の役職が高いか。
+- id: b
+  text: Goalと証拠に合うか確認する。
+- id: c
+  text: チームが早く実装できるか。
+- id: d
+  text: ユーザーストーリーとして記述できるか。
+explanation:
+  correct: Product GoalはBacklogの判断目標です。役職、規模、形式だけでなく価値と証拠を検討します。
+  wrong:
+    a: 役職だけでは製品価値は確立しません。
+    c: 小さな項目が役立つことはありますが、速さだけで順序は決まりません。
+    d: ストーリーの形式でも製品改善は証明されません。

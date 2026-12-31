@@ -1,0 +1,20 @@
+id: cisa-q-0060
+exam: cisa
+lang: es
+scenario: Una empresa incorpora una plataforma en la nube, pero no asigna personal para vigilar la configuración, los cambios de identidad ni los avisos del proveedor.
+question: ¿Qué acción de planificación es más pertinente?
+options:
+  - id: a
+    text: Transferir la responsabilidad al equipo de compras.
+  - id: b
+    text: Esperar al primer incidente para definir las funciones.
+  - id: c
+    text: Asignar las competencias y responsabilidades continuas del servicio.
+  - id: d
+    text: Suponer que el proveedor realiza toda la supervisión del lado del cliente.
+explanation:
+  correct: La planificación de recursos debe cubrir las competencias y funciones necesarias para operar el servicio de forma segura.
+  wrong:
+    b: Las funciones deben estar claras antes de un incidente.
+    a: Compras puede coordinar contratos, pero no reemplaza las operaciones técnicas.
+    d: La responsabilidad del proveedor depende del servicio y no cubre todas las tareas del cliente.

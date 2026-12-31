@@ -1,0 +1,23 @@
+id: cisa-q-0010
+exam: cisa
+lang: de
+scenario: Ein Prozessverantwortlicher bietet an, die Arbeitspapiere des Prüfungsteams
+  auf einem breit zugänglichen gemeinsamen Laufwerk zu speichern.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Nur Screenshots hochladen und Nachweisdateien in E-Mails belassen.
+- id: b
+  text: Das Laufwerk annehmen und den Zugriff nach Prüfungsabschluss entfernen.
+- id: c
+  text: Das Laufwerk nutzen, weil es dem Prozessverantwortlichen gehört.
+- id: d
+  text: Ein genehmigtes Repository mit eingeschränktem Zugriff verwenden.
+explanation:
+  correct: Arbeitspapiere können vertrauliche Informationen enthalten. Der Zugriff
+    muss während des Auftrags kontrolliert sein, nicht erst nach dessen Ende.
+  wrong:
+    a: Screenshots und E-Mails können dieselben sensiblen Informationen offenlegen
+      und die Nachweiskontrolle schwächen.
+    b: Ein später Zugriffsentzug lässt Informationen während der Prüfung offen liegen.
+    c: Das Eigentum des Prozessverantwortlichen macht breiten Zugriff nicht angemessen.

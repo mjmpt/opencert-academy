@@ -1,0 +1,21 @@
+id: cism-q-0014
+exam: cism
+lang: es
+scenario: Un proveedor de nube hace triaje para un servicio. El cliente conserva la decisión de suspenderlo, pero el contrato
+  no identifica dueño interno.
+question: ¿Cuál es la corrección de gobierno?
+options:
+- id: a
+  text: Asignar al proveedor toda decisión de incidente y negocio
+- id: b
+  text: Pedir al help desk decidir según antigüedad del ticket
+- id: c
+  text: Enviar todos los incidentes al consejo sin importar impacto
+- id: d
+  text: Nombrar dueño interno y límites del proveedor
+explanation:
+  correct: El cliente debe nombrar a quien decide y definir tareas y escalamiento del proveedor.
+  wrong:
+    a: La operación del proveedor no le transfiere todas las decisiones empresariales.
+    b: La edad del ticket no representa impacto ni autoridad.
+    c: No todo incidente necesita decisión del consejo.

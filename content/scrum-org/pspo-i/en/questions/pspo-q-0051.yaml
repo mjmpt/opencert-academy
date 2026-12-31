@@ -1,0 +1,49 @@
+id: pspo-q-0051
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital wants to “digitize care.” Nurses say shift handoffs lose medication context.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: Choose a vendor platform first.
+- id: b
+  text: Publish a list of digitization projects.
+- id: c
+  text: Define the desired care outcome first.
+- id: d
+  text: Use the slogan as the Product Goal.
+answer:
+- c
+explanation:
+  correct: The product direction should name a meaningful benefit and affected people. The proposed technology is still open
+    to evidence.
+  wrong:
+    a: Vendor choice is implementation detail, not product purpose.
+    b: A project list does not connect work to a common outcome.
+    d: A slogan does not define an inspectable future state.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

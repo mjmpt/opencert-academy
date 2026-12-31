@@ -1,0 +1,20 @@
+id: cisa-q-0155
+exam: cisa
+lang: es
+scenario: Un cortafuegos permite todo el tráfico entre dos zonas internas después de un cambio temporal para resolver problemas.
+question: ¿Qué debe examinar el auditor?
+options:
+  - id: a
+    text: Revisar el propósito, la aprobación y el vencimiento de la regla del cortafuegos.
+  - id: b
+    text: Si los usuarios pueden acceder a la intranet.
+  - id: c
+    text: Si el cambio se realizó durante el día.
+  - id: d
+    text: Si el cortafuegos tiene un contrato de soporte.
+explanation:
+  correct: Las reglas amplias deben justificarse, tener plazo, revisarse y eliminarse cuando ya no sean necesarias.
+  wrong:
+    d: El contrato de soporte no gobierna el contenido de las reglas.
+    b: La conectividad básica no establece privilegio mínimo.
+    c: La hora del cambio no determina el riesgo.

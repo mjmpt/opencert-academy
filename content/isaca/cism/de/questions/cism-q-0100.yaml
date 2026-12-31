@@ -1,0 +1,20 @@
+id: cism-q-0100
+exam: cism
+lang: de
+scenario: Risikoindikator überschreitet freigegebene Schwelle. Bericht zeigt Zahl, aber keine Reaktionsperson oder Folgedatum.
+question: Was sollte Programmeigentümer ergänzen?
+options:
+- id: a
+  text: Eigentümer, Maßnahme und Prüfauslöser benennen
+- id: b
+  text: Größere Grafik mit demselben Wert
+- id: c
+  text: Zweiten Risikowert ohne Berechnungsmethode
+- id: d
+  text: Schwelle als nur informativ bezeichnen
+explanation:
+  correct: Schwelle verknüpft Kennzahl mit Eigentümer und Maßnahme, damit sie Management unterstützt.
+  wrong:
+    b: Größere Grafik löst fehlenden Reaktionsweg nicht.
+    c: Unerklärter Wert macht Handeln unklarer.
+    d: Fehlt Reaktion, Zweck prüfen statt Ergebnis abzutun.

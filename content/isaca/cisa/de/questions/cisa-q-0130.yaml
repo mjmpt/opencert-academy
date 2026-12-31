@@ -1,0 +1,21 @@
+id: cisa-q-0130
+exam: cisa
+lang: de
+scenario: Krankenhaus stuft jedes System kritisch ein; Teams können begrenzte Ressourcen bei regionaler
+  Störung nicht priorisieren.
+question: Was soll BIA klären?
+options:
+- id: a
+  text: Welche Abteilung die meisten Tickets meldet.
+- id: b
+  text: Welches System neueste Hardware hat.
+- id: c
+  text: Kaufreihenfolge der Systeme.
+- id: d
+  text: Geschäftsaktivitäten nach Wirkung und Wiederherstellung priorisieren.
+explanation:
+  correct: BIA unterscheidet Geschäftsauswirkungen und Abhängigkeiten für Wiederherstellungsreihenfolge.
+  wrong:
+    b: Hardwarealter belegt Geschäftskritikalität nicht.
+    a: Ticketmenge ist keine vollständige Wirkungsmessung.
+    c: Kaufzeitpunkt bestimmt Priorität nicht.

@@ -1,0 +1,20 @@
+id: cisa-q-0157
+exam: cisa
+lang: fr
+scenario: Une règle DLP bloque un transfert de paie approuvé et les utilisateurs se tournent vers un stockage cloud personnel.
+question: Que doit faire la direction ?
+options:
+  - id: a
+    text: Fournir des flux approuvés et surveiller les exceptions DLP
+  - id: b
+    text: Autoriser le stockage personnel comme contournement permanent
+  - id: c
+    text: Sanctionner avant de comprendre le contournement
+  - id: d
+    text: Désactiver toutes les règles DLP
+explanation:
+  correct: Un contrôle doit permettre le travail légitime en sécurité et détecter les solutions dangereuses.
+  wrong:
+    b: Un contournement permanent affaiblit politique et visibilité.
+    c: Il faut examiner le contournement et ses causes opérationnelles.
+    d: Retirer les contrôles peut augmenter l’exposition.

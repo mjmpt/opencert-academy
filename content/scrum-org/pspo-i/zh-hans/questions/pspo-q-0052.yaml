@@ -1,0 +1,20 @@
+id: pspo-q-0052
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal是让客户无需支持即可续订。新证据表明某些套餐按计费规则必须由专员处理。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 因为有一个例外就删除Product Goal。
+- id: b
+  text: 强制所有套餐使用自助流程。
+- id: c
+  text: 把Product Goal改为「增加专员按钮」。
+- id: d
+  text: 保留目标；明确哪些路径可自助。
+explanation:
+  correct: 证据可以细化范围和Backlog方案，而预期改进仍可能有价值。
+  wrong:
+    a: 一个例外不足以证明整个未来状态已过时。
+    b: 强迫客户使用不适合的流程会造成伤害。
+    c: 按钮是解决方案细节，不是未来状态。

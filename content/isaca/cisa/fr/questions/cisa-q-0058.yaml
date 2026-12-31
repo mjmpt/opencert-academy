@@ -1,0 +1,20 @@
+id: cisa-q-0058
+exam: cisa
+lang: fr
+scenario: Le propriétaire approuve un extrait de données pour un fournisseur. Le contrat prend fin, mais le fournisseur garde des copies sans preuve de destruction.
+question: Quel axe d’audit est le plus solide ?
+options:
+  - id: a
+    text: Vérifier si le fournisseur a encore un site web
+  - id: b
+    text: Vérifier si le système source est toujours disponible
+  - id: c
+    text: Vérifier le retour, la destruction et les accès résiduels
+  - id: d
+    text: Vérifier si l’extrait vient d’un tableur
+explanation:
+  correct: La propriété des données couvre le partage, la conservation, le retour ou la destruction et les accès après contrat.
+  wrong:
+    d: Le format n’est pas l’enjeu central du cycle de vie.
+    b: La disponibilité du système ne traite pas les copies du fournisseur.
+    a: Un site web ne prouve pas le traitement des données.

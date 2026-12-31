@@ -1,0 +1,21 @@
+id: cisa-q-0166
+exam: cisa
+lang: de
+scenario: Ausfall einer Cloudregion betrifft primären Dienst. Ersatzregion nutzt denselben Identitätsmandanten
+  und Steuerungsebene.
+question: Welches Resilienzproblem ist zu bewerten?
+options:
+- id: a
+  text: Ob Regionen verschiedene Namen haben.
+- id: b
+  text: Ob Ersatzregion mehr Speicher hat.
+- id: c
+  text: Ob Cloudvertrag besteht.
+- id: d
+  text: Gemeinsame Abhängigkeiten können unabhängige Erholung verhindern.
+explanation:
+  correct: Resilienz hängt von unabhängigen Fehlerdomänen einschließlich Identität und Verwaltung ab.
+  wrong:
+    c: Vertrag belegt Wiederherstellbarkeit nicht.
+    b: Speicher löst gemeinsame Steuerung nicht.
+    a: Namen beweisen keine Unabhängigkeit.

@@ -1,0 +1,21 @@
+id: cism-q-0018
+exam: cism
+lang: de
+scenario: Ein Sicherheitsprogramm berichtet quartalsweise, dass 98 Prozent geplanter Aufgaben erledigt wurden. Der Vorstand
+  will wissen, ob wichtige Unternehmensrisiken sinken.
+question: Welche Berichtsänderung unterstützt die strategische Prüfung des Vorstands am besten?
+options:
+- id: a
+  text: Personalzahl je Sicherheitsaufgabe ergänzen
+- id: b
+  text: Werkzeugtermine neben Erledigungsquote zeigen
+- id: c
+  text: Prozentziel erhöhen, damit Teams schneller arbeiten
+- id: d
+  text: Initiativen mit Risiko- und Entscheidungsbelegen verknüpfen
+explanation:
+  correct: Strategiebericht zeigt, ob Programm Unternehmensziele unterstützt und Exposition verändert, nicht nur Aufgabenerledigung.
+  wrong:
+    a: Personalzahlen beschreiben Ressourcen, zeigen aber nicht, ob wesentliches Risiko sich änderte.
+    b: Einführungsdaten zeigen Projektaktivität, nicht Wirksamkeit.
+    c: Ein höheres Aufgabenziel kann Aktivität steigern, ohne die Vorstandsfrage zu beantworten.

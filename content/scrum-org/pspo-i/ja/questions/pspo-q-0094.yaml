@@ -1,0 +1,20 @@
+id: pspo-q-0094
+exam: pspo-i
+lang: ja
+scenario: Developersはレポートが毎週変わる外部スキーマに依存すると発見しました。
+question: ニーズとリスクを反映するBacklog対応はどれですか。
+options:
+- id: a
+  text: 現在の見積もりで完全版レポートを約束する。
+- id: b
+  text: 予測前にスキーマの安定性を調べる。
+- id: c
+  text: スキーマは公開されているので依存を無視する。
+- id: d
+  text: 顧客に実装タスクを順序付けさせる。
+explanation:
+  correct: 変化する依存関係は範囲と予測の確信度に影響します。早期検査がBacklog順序付けに役立ちます。
+  wrong:
+    a: スキーマが変わるため現在の見積もりは不確実です。
+    c: 公開されていても安定性は保証されません。
+    d: 顧客はニーズを伝えますがDeveloperのタスクを割り当てません。

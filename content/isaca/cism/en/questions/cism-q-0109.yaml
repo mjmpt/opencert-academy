@@ -1,0 +1,49 @@
+id: cism-q-0109
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A vulnerability fix was deployed and the remediation ticket was closed. A later scan shows the same issue on a production
+  host that was outside the original change scope.
+question: What should the assessor do?
+options:
+- id: a
+  text: Verify population and retest intended scope
+- id: b
+  text: Keep the finding closed because one system was patched
+- id: c
+  text: Reopen every security finding in the organization
+- id: d
+  text: Update the dashboard to exclude the host
+answer:
+- a
+explanation:
+  correct: The assessor should check the intended population and whether remediation covered the full scope before determining
+    closure.
+  wrong:
+    b: One patched system does not show that the full affected population was corrected.
+    c: The evidence concerns a defined scope and does not justify reopening unrelated findings.
+    d: Excluding an affected host hides the gap rather than resolving it.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security control testing and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

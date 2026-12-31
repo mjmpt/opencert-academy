@@ -1,0 +1,22 @@
+id: cism-q-0148
+exam: cism
+lang: fr
+scenario: Une catégorie d’événement appelée « incident de données » sert aussi bien pour un mauvais acheminement accidentel
+  que pour un accès non autorisé confirmé. Les rapports ne permettent pas de distinguer leur impact.
+question: Quelle modification de taxonomie convient le mieux ?
+options:
+- id: a
+  text: Définir les catégories d’événements et déterminer la gravité selon l’impact de l’incident
+- id: b
+  text: Retirer toutes les descriptions d’événements des dossiers de cas
+- id: c
+  text: Appliquer la même gravité à chaque événement lié aux données
+- id: d
+  text: Laisser les analystes inventer une nouvelle catégorie pour chaque cas
+explanation:
+  correct: Une taxonomie utile distingue les types d’incidents et permet de décider de leur gravité selon l’impact et les
+    preuves.
+  wrong:
+    b: La suppression des descriptions réduit les informations nécessaires à la réponse et à l’analyse des tendances.
+    c: Une gravité uniforme ignore les différences d’étendue et de conséquences.
+    d: Des catégories incontrôlées nuisent à la cohérence de l’acheminement et des rapports.

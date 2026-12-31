@@ -1,0 +1,20 @@
+id: pspo-q-0056
+exam: pspo-i
+lang: ja
+scenario: 小さな決済修正は今日リリースできますが、大きな一括リリースを待つと二週間かかります。
+question: どのリリース判断が妥当ですか。
+options:
+- id: a
+  text: 常に全体の一括リリースを待つ。
+- id: b
+  text: Doneの項目は全て即時リリースする。
+- id: c
+  text: Sprintの終了時だけリリースする。
+- id: d
+  text: 価値と展開リスクを比べる。
+explanation:
+  correct: リリース時期は価値、品質、運用リスクに基づく製品判断です。Scrumは一つの頻度を定めません。
+  wrong:
+    a: 一括リリースは十分な便益なしに有用な価値を遅らせるかもしれません。
+    b: DoneのIncrementにもリリース上のリスクや依存関係があり得ます。
+    c: ScrumはSprint終了時だけのリリースを求めません。

@@ -1,0 +1,49 @@
+id: cism-q-0041
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A scanner labels a backup control as failed because its account cannot read the repository. Operations says jobs
+  ran but has not provided restore evidence.
+question: What should the assessor conclude first?
+options:
+- id: a
+  text: The control failed because the scanner returned a failure
+- id: b
+  text: The control passed because operations says the jobs ran
+- id: c
+  text: Validate scope and access before control disposition
+- id: d
+  text: The business owner accepted the risk by allowing scheduled backups
+answer:
+- c
+explanation:
+  correct: A scan that could not inspect the repository cannot establish failure or success. Validate test scope and obtain
+    relevant operational evidence.
+  wrong:
+    a: The scan reports a visibility problem, not necessarily a failed backup control.
+    b: An operator statement without supporting scope or restore evidence is not enough to prove effectiveness.
+    d: Scheduled activity does not demonstrate that the owner accepted residual risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - vulnerability and control deficiency analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

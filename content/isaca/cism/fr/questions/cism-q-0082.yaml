@@ -1,0 +1,21 @@
+id: cism-q-0082
+exam: cism
+lang: fr
+scenario: Une application ancienne ne peut respecter une nouvelle norme de chiffrement avant l’échéance client. Son propriétaire
+  demande une exception sans date de fin ni protection compensatoire.
+question: Que doit exiger l’autorité de la règle?
+options:
+- id: a
+  text: Consigner la justification, les protections, l’approbateur et la date de revue
+- id: b
+  text: Une exception permanente car la migration est difficile
+- id: c
+  text: Une réécriture supprimant le chiffrement pour toutes les applications
+- id: d
+  text: Une promesse verbale que l’application sera remplacée plus tard
+explanation:
+  correct: Une exception est limitée, approuvée par la bonne autorité et surveillée jusqu’à résolution.
+  wrong:
+    b: La difficulté ne justifie pas une exception illimitée sans revue.
+    c: Une limitation locale ne justifie pas d’affaiblir l’exigence générale pour tous les services.
+    d: Une promesse verbale n’a ni responsable, ni preuve, ni date ou déclencheur de revue.

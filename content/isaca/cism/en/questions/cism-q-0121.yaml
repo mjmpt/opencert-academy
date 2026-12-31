@@ -1,0 +1,49 @@
+id: cism-q-0121
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A board report shows 96 percent control coverage, but the calculation excludes a recently acquired business unit
+  and does not state the population.
+question: What should the reporting owner do before presenting the result?
+options:
+- id: a
+  text: Reconcile population and disclose remaining exposure
+- id: b
+  text: Keep the figure because the calculation was used last quarter
+- id: c
+  text: Add the acquired unit as covered without testing its controls
+- id: d
+  text: Remove the metric and report the number of slides instead
+answer:
+- a
+explanation:
+  correct: A management report needs a defined and current population. Exclusions should be visible so the board can interpret
+    coverage.
+  wrong:
+    b: A prior calculation can become misleading when the enterprise population changes.
+    c: Untested services cannot be reported as covered.
+    d: Slide count does not measure program outcomes or provide decision context.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics, communications, and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

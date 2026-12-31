@@ -1,0 +1,21 @@
+id: cism-q-0044
+exam: cism
+lang: es
+scenario: Un escáner reporta una falla crítica en servidor de producción. El dueño confirma que el software está instalado,
+  pero dice que la función vulnerable está desactivada.
+question: ¿Qué evidencia debe revisarse antes de priorizar el tratamiento?
+options:
+- id: a
+  text: Solo si el servidor aparece en inventario
+- id: b
+  text: La etiqueta del escáner sin contexto del sistema
+- id: c
+  text: Versión, accesibilidad y salvaguardas
+- id: d
+  text: Cuántos usuarios abrieron el informe
+explanation:
+  correct: La prioridad depende de versión, rutas alcanzables y controles activos.
+  wrong:
+    a: El inventario confirma existencia, pero no exposición de la función.
+    b: La severidad requiere contexto técnico y empresarial.
+    d: La cantidad de lectores no mide explotación ni impacto.

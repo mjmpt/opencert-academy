@@ -1,0 +1,20 @@
+id: cisa-q-0023
+exam: cisa
+lang: fr
+scenario: Un auditeur principal examine les dossiers d’un nouveau membre. Les étapes sont consignées, mais le fondement de la conclusion n’est pas clair.
+question: Que doit faire le réviseur ?
+options:
+  - id: a
+    text: Exiger des preuves reliant les tests, les résultats et les conclusions.
+  - id: b
+    text: Réécrire la conclusion sans examiner les preuves.
+  - id: c
+    text: Approuver le travail parce que le membre est expérimenté.
+  - id: d
+    text: Demander au propriétaire du processus si le test est acceptable.
+explanation:
+  correct: La revue doit établir si le travail est suffisamment documenté et étaye la conclusion.
+  wrong:
+    b: On ne peut réécrire une conclusion de façon responsable sans évaluer les preuves.
+    d: Le propriétaire du processus ne remplace pas la revue de qualité d’audit.
+    c: L’expérience ne remplace pas l’examen des preuves.

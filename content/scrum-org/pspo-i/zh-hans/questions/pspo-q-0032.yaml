@@ -1,0 +1,20 @@
+id: pspo-q-0032
+exam: pspo-i
+lang: zh-hans
+scenario: 团队的Product Goal是减少配送失败。经理提出客户忠诚徽章。
+question: 最佳回应是什么？
+options:
+- id: a
+  text: 客户忠诚总有价值，所以加上徽章。
+- id: b
+  text: Product Goal不能改变，所以拒绝。
+- id: c
+  text: 如果工作量很小就让Developers加入。
+- id: d
+  text: 检查它是否符合目标或有证据的需求。
+explanation:
+  correct: Product Goal帮助团队评估产品方案。Product Owner应先考虑证据和价值，再改变Backlog顺序。
+  wrong:
+    a: 泛泛地说能提升忠诚度，不能证明徽章改善配送结果。
+    b: 证据改变了有效方向时，可以调整Goal。
+    c: 规模小本身不能证明产品价值。

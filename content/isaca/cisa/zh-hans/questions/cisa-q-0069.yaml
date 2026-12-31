@@ -1,0 +1,20 @@
+id: cisa-q-0069
+exam: cisa
+lang: zh-hans
+scenario: 每月新增系统后，绩效指标的分母都会变化，但报告显示百分比不断提高。
+question: 审计人员应怎么做？
+options:
+  - id: a
+    text: 因百分比上升而接受绩效改善。
+  - id: b
+    text: 验证指标公式和总体。
+  - id: c
+    text: 只比较最近一个月。
+  - id: d
+    text: 建议从指标中删除分母。
+explanation:
+  correct: 比较趋势时应确保定义和总体稳定，或说明其变化。
+  wrong:
+    a: 百分比上升可能由分母变化造成。
+    d: 要解释比率就需要分母。
+    c: 单月数据无法确定趋势。

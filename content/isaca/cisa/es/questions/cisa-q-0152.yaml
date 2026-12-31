@@ -1,0 +1,20 @@
+id: cisa-q-0152
+exam: cisa
+lang: es
+scenario: Una cuenta de servicio tiene permisos amplios y no tiene responsable. El proveedor de la aplicación dice que la cuenta es necesaria, pero no puede describir su uso.
+question: ¿Qué debe recomendar el auditor?
+options:
+  - id: a
+    text: Contar la cuenta como un usuario humano.
+  - id: b
+    text: Asignar un responsable y revisar los derechos de la cuenta de servicio.
+  - id: c
+    text: Permitir al proveedor conservar acceso sin restricciones.
+  - id: d
+    text: Eliminar la cuenta de inmediato sin analizar el impacto.
+explanation:
+  correct: Las identidades no humanas necesitan titularidad, propósito, alcance y revisión.
+  wrong:
+    a: El tipo de cuenta debe representarse con precisión.
+    c: Las afirmaciones del proveedor no justifican acceso sin restricciones.
+    d: Eliminar sin analizar dependencias puede interrumpir el servicio.

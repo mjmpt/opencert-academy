@@ -1,0 +1,49 @@
+id: cism-q-0031
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A utility requests a second recovery environment after an outage. Finance asks which business service gains protection
+  and what operating costs continue after launch.
+question: Which business case element is most important to add?
+options:
+- id: a
+  text: Compare costs, risk reduction, dependencies and service outcomes
+- id: b
+  text: A list of the proposed environment’s technical features
+- id: c
+  text: A forecast that assumes the environment will prevent every outage
+- id: d
+  text: A request for the largest available budget to avoid future changes
+answer:
+- a
+explanation:
+  correct: A business case should connect investment to service outcomes, compare feasible options, and describe cost and
+    remaining risk.
+  wrong:
+    b: Features alone do not explain business value, operational cost, or risk reduction.
+    c: A recovery environment cannot guarantee that every cause of outage is prevented.
+    d: A larger budget request without rationale is not a decision-ready case.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - strategic planning
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

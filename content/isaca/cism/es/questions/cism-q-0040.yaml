@@ -1,0 +1,21 @@
+id: cism-q-0040
+exam: cism
+lang: es
+scenario: El modelo de soporte del proveedor mueve accesos a otra región e incorpora un subcontratista. Compras ya renovó
+  el servicio, sin incidentes conocidos.
+question: ¿Cuál es la mejor respuesta ahora?
+options:
+- id: a
+  text: Esperar hasta que ocurra un incidente
+- id: b
+  text: Confiar en la renovación contractual
+- id: c
+  text: Deshabilitar el servicio de inmediato
+- id: d
+  text: Reevaluar acceso y flujo de datos con el dueño del servicio
+explanation:
+  correct: El cambio de acceso y subcontratación requiere una revisión con el dueño.
+  wrong:
+    a: La gestión de riesgo es preventiva.
+    b: Renovar no valida el cambio operativo.
+    c: La interrupción inmediata no sustituye una evaluación proporcional.

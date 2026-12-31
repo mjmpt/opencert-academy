@@ -1,0 +1,20 @@
+id: cisa-q-0155
+exam: cisa
+lang: zh-hans
+scenario: 为临时故障排除修改后，防火墙允许两个内部区域之间的所有流量。
+question: 审计人员应检查什么？
+options:
+  - id: a
+    text: 审查防火墙规则的目的、审批和到期时间。
+  - id: b
+    text: 用户是否能访问内网。
+  - id: c
+    text: 更改是否在白天进行。
+  - id: d
+    text: 防火墙是否有支持合同。
+explanation:
+  correct: 宽泛规则应有理由、时限、复核，并在不再需要时删除。
+  wrong:
+    d: 支持合同不管理规则内容。
+    b: 基本连通性不能证明符合最小权限。
+    c: 更改时间不能决定风险。

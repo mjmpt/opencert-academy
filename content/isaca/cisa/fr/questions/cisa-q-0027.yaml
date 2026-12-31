@@ -1,0 +1,20 @@
+id: cisa-q-0027
+exam: cisa
+lang: fr
+scenario: Le propriétaire affirme qu’un rapprochement mensuel a été effectué. L’auditeur reçoit une liste signée, mais aucun total source ni preuve d’analyse des écarts.
+question: Que doit faire l’auditeur ensuite ?
+options:
+  - id: a
+    text: Traiter l’absence de justificatifs comme preuve de fraude.
+  - id: b
+    text: Accepter la signature comme preuve que les soldes concordaient.
+  - id: c
+    text: Vérifier le rapprochement et le traitement des exceptions.
+  - id: d
+    text: Demander une seconde signature sur une liste.
+explanation:
+  correct: L’auditeur a besoin de preuves du travail accompli et du règlement des écarts.
+  wrong:
+    b: Une signature seule n’établit ni les étapes ni le résultat du contrôle.
+    a: L’absence de preuves ne prouve pas à elle seule une fraude.
+    d: Une autre signature sans justificatif ne comble pas la lacune.

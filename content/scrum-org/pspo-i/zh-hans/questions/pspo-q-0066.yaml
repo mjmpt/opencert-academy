@@ -1,0 +1,20 @@
+id: pspo-q-0066
+exam: pspo-i
+lang: zh-hans
+scenario: 发布计划在假期冻结前，但使用量最大的客户路径尚未完成验收检查。
+question: 哪种发布决策最有依据？
+options:
+- id: a
+  text: 日期固定，所以冻结前发布。
+- id: b
+  text: 固定日期前检查质量和范围。
+- id: c
+  text: 标为Done，假期后再测试。
+- id: d
+  text: 等下一次Sprint Review才决定。
+explanation:
+  correct: 日期是约束，但质量和可用性仍重要。团队应检查可行范围与风险。
+  wrong:
+    a: 日期固定不能让未完成路径变得安全。
+    c: 未测试的工作不应报告为达到Definition of Done。
+    d: Sprint Review不是发布关卡。

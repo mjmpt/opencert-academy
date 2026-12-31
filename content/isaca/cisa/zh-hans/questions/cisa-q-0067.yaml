@@ -1,0 +1,20 @@
+id: cisa-q-0067
+exam: cisa
+lang: zh-hans
+scenario: IT 仪表板报告可用性为 99.9%，但客户表示业务最繁忙时经常发生故障。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 年度平均可用性是否超过目标。
+  - id: b
+    text: 验证定义和高峰时段服务结果。
+  - id: c
+    text: 仪表板是否使用绿色。
+  - id: d
+    text: 能否从报告中删除客户投诉。
+explanation:
+  correct: 平均值可能掩盖高峰时段故障，应核实指标定义和服务结果。
+  wrong:
+    c: 视觉呈现不能证明指标质量。
+    a: 年度平均值可能掩盖关键时段的问题。
+    d: 投诉可能是相关证据，不应压下。

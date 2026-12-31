@@ -1,0 +1,20 @@
+id: cisa-q-0036
+exam: cisa
+lang: es
+scenario: Un equipo encuentra un problema que podría involucrar información personal sensible y un proveedor externo.
+question: ¿Qué enfoque de comunicación es mejor?
+options:
+  - id: a
+    text: Enviar todos los registros sin procesar a la lista completa del proyecto.
+  - id: b
+    text: Escalar mediante canales aprobados a las partes interesadas autorizadas.
+  - id: c
+    text: Pedir al proveedor que decida si la organización debe escalar el asunto.
+  - id: d
+    text: Esperar al informe anual porque el asunto es sensible.
+explanation:
+  correct: Los problemas sensibles y potencialmente importantes deben escalarse sin demora por canales autorizados y con confidencialidad adecuada.
+  wrong:
+    a: Una distribución amplia puede exponer información sensible.
+    d: La demora puede impedir una respuesta oportuna al riesgo.
+    c: La organización conserva la responsabilidad de sus decisiones de escalamiento.

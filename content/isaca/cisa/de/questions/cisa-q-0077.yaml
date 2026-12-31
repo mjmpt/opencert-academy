@@ -1,0 +1,21 @@
+id: cisa-q-0077
+exam: cisa
+lang: de
+scenario: Führung fordert Ersatz einer unbeliebten Plattform. Es fehlen Servicedaten, Risikoanalyse und
+  Alternativen.
+question: Was sollen Entscheider anfordern?
+options:
+- id: a
+  text: Nur Anbietervorführung.
+- id: b
+  text: Bedarf, Optionen, Risiken, Nutzen und Machbarkeit vergleichen.
+- id: c
+  text: Technikentwurf ohne Kosten oder Verantwortung.
+- id: d
+  text: Sofortige Freigabe, um Beschwerden zu vermeiden.
+explanation:
+  correct: Vertretbare Investitionsentscheidung vergleicht Alternativen, Wert, Risiko und Machbarkeit.
+  wrong:
+    c: Architektur allein lässt Kosten und Zuständigkeit aus.
+    d: Beschwerde ist Beleg, aber kein vollständiger Geschäftsfall.
+    a: Vorführung zeigt Funktionen, nicht organisatorische Tragfähigkeit.

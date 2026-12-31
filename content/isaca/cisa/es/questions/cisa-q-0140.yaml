@@ -1,0 +1,20 @@
+id: cisa-q-0140
+exam: cisa
+lang: es
+scenario: Durante una interrupción de red, el personal usa pedidos en papel, pero no registra identificadores de transacción únicos.
+question: ¿Qué riesgo genera esto durante la recuperación?
+options:
+  - id: a
+    text: Ninguno si la interrupción es breve.
+  - id: b
+    text: Una reducción garantizada del impacto en clientes.
+  - id: c
+    text: Transacciones duplicadas o faltantes durante la conciliación.
+  - id: d
+    text: Solo un costo mayor de papel.
+explanation:
+  correct: El registro del trabajo debe permitir verificar la integridad y unicidad al volver a ingresar transacciones.
+  wrong:
+    a: Incluso una interrupción breve puede generar registros duplicados u omitidos.
+    d: El costo no es el principal riesgo de conciliación.
+    b: El procesamiento manual puede reducir algunos efectos, pero no garantiza resultados.

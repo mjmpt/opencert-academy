@@ -1,0 +1,20 @@
+id: cisa-q-0115
+exam: cisa
+lang: zh-hans
+scenario: 服务账户遭入侵后，在多次访问警报下得到遏制。响应记录随即关闭，却没有确定原因或分配后续工作。
+question: 事件管理应改进什么？
+options:
+  - id: a
+    text: 禁止重启服务。
+  - id: b
+    text: 更快关闭事件工单。
+  - id: c
+    text: 扩大中断仪表板。
+  - id: d
+    text: 调查根本原因并跟踪纠正措施。
+explanation:
+  correct: 重复发生的事件需要分析原因，并验证纠正措施。
+  wrong:
+    a: 重启可能有助于遏制或恢复。
+    c: 单靠仪表板不能解决根本原因。
+    b: 关闭速度无法防止事件重现。

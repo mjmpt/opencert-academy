@@ -1,0 +1,20 @@
+id: pspo-q-0026
+exam: pspo-i
+lang: zh-hans
+scenario: 组织统一的Definition of Done要求安全检查。Product Owner要求演示时跳过检查。
+question: 团队应该怎么做？
+options:
+- id: a
+  text: 如果功能不公开发布就跳过检查。
+- id: b
+  text: 遵循组织最低标准；排除不合格工作。
+- id: c
+  text: 让利益相关者豁免Definition of Done。
+- id: d
+  text: 仅为这个Sprint修改定义。
+explanation:
+  correct: Scrum Guide指出组织Definition of Done标准是Scrum Team的最低标准。不符合要求的工作不属于Increment。
+  wrong:
+    a: 仅供演示也不能取消必要的质量边界。
+    c: 利益相关者不能豁免适用的Definition of Done。
+    d: 临时降低标准会削弱共同的质量要求。

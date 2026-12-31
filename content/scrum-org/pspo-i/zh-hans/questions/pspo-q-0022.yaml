@@ -1,0 +1,20 @@
+id: pspo-q-0022
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal旨在让线上预约更容易。利益相关者要求更换配色主题。
+question: 什么应该引导Backlog顺序是否改变？
+options:
+- id: a
+  text: 利益相关者是否职位更高。
+- id: b
+  text: 检查是否符合目标和证据。
+- id: c
+  text: 团队是否能快速实现。
+- id: d
+  text: 该事项能否写成用户故事。
+explanation:
+  correct: Product Goal为Backlog选择提供目标。排序要考虑价值和证据，而非地位、规模或格式。
+  wrong:
+    a: 职位高低本身不能证明产品价值。
+    c: 小事项可能有用，但速度本身不足以决定优先级。
+    d: 写成故事也不能证明事项会改善产品。

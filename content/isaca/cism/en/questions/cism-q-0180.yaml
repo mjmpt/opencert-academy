@@ -1,0 +1,48 @@
+id: cism-q-0180
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A corrective action to test a supplier’s emergency contact path is marked complete, but there is no test record
+  or confirmation from the supplier.
+question: How should the review lead close the action?
+options:
+- id: a
+  text: Accept the owner’s verbal assurance
+- id: b
+  text: Close it when the meeting minutes are approved
+- id: c
+  text: Keep it open until the team documents a successful test of the supplier contact process
+- id: d
+  text: Remove it from the tracker because the incident is over
+answer:
+- c
+explanation:
+  correct: An action needs completion evidence that demonstrates the supplier path works under the agreed conditions.
+  wrong:
+    a: Verbal assurance does not show that the contact path was tested under the agreed conditions.
+    b: Minutes record discussion but do not prove the supplier route worked.
+    d: Ending the incident does not close an unverified corrective action.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - post-incident review practices
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

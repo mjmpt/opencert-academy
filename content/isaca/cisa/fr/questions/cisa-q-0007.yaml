@@ -1,0 +1,20 @@
+id: cisa-q-0007
+exam: cisa
+lang: fr
+scenario: Un commanditaire métier offre un cadeau coûteux à un auditeur pendant les travaux sur le terrain.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: L’accepter après la publication du rapport.
+  - id: b
+    text: Le garder si l’auditeur estime que cela n’a pas influencé son jugement.
+  - id: c
+    text: L’accepter si le commanditaire dit que c’est une coutume.
+  - id: d
+    text: Le refuser et déclarer l’offre selon la procédure éthique.
+explanation:
+  correct: Un avantage personnel peut menacer l’indépendance ou donner une apparence de partialité. L’offre doit être refusée et traitée avec transparence.
+  wrong:
+    c: Une coutume n’élimine pas un conflit potentiel ni son apparence.
+    b: L’opinion de l’auditeur ne constitue pas à elle seule une protection ou une déclaration suffisante.
+    a: Le moment du cadeau ne supprime pas l’avantage personnel.

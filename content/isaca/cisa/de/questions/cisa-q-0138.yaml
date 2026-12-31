@@ -1,0 +1,21 @@
+id: cisa-q-0138
+exam: cisa
+lang: de
+scenario: Wiederherstellungstest liest Daten, nutzt aber alten Schlüssel, der im normalen Ausfall nicht
+  verfügbar ist.
+question: Was sollte Auditor bewerten?
+options:
+- id: a
+  text: Ob Sicherung um Mitternacht lief.
+- id: b
+  text: Ob Dateien kurze Namen haben.
+- id: c
+  text: Ob Dateneigentümer alle Anwendungsänderung genehmigen.
+- id: d
+  text: Schlüsselverwahrung und Wiederherstellungsabhängigkeiten prüfen.
+explanation:
+  correct: Erholung verlangt Schlüssel und sonstige Abhängigkeiten zur Nutzung wiederhergestellter Daten.
+  wrong:
+    a: Zeitplan löst Schlüsselzugriff nicht.
+    b: Dateinamen bestimmen Erholbarkeit nicht.
+    c: Änderungsfreigabe ist getrennt von Schlüsselrückholung.

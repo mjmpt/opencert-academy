@@ -1,0 +1,20 @@
+id: cisa-q-0128
+exam: cisa
+lang: fr
+scenario: Un rapport de facturation dérive de la base, mais les écarts avec l’application sont corrigés manuellement sans trace de rapprochement.
+question: Quelle préoccupation d’intégrité est clé ?
+options:
+  - id: a
+    text: La base possède une sauvegarde
+  - id: b
+    text: Le rapport est imprimé chaque mois
+  - id: c
+    text: Les corrections manquent de trace d’approbation
+  - id: d
+    text: Les écrans diffèrent entre application et base
+explanation:
+  correct: Les modifications manuelles exigent autorisation, preuves avant-après et rapprochement.
+  wrong:
+    b: La fréquence n’explique pas la lacune.
+    d: Les écrans ne sont pas le problème d’intégrité.
+    a: Les sauvegardes aident la reprise, pas la validation des corrections.

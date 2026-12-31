@@ -1,0 +1,48 @@
+id: cism-q-0080
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A framework mapping shows a control as implemented, but the owner cannot provide a recent test or identify who reviews
+  exceptions.
+question: What is the most accurate status?
+options:
+- id: a
+  text: Implemented and effective because the framework mapping exists
+- id: b
+  text: Record operating evidence and ownership gaps
+- id: c
+  text: Noncompliant across the enterprise with no further assessment
+- id: d
+  text: Not applicable because the owner did not retain a test
+answer:
+- b
+explanation:
+  correct: The mapping exists, but lack of testing and exception ownership leaves an evidence and operation gap.
+  wrong:
+    a: A mapping alone does not demonstrate current operation or effectiveness.
+    c: The available evidence is scoped to this control and does not establish enterprise-wide failure.
+    d: Missing evidence does not make the control automatically not applicable.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security industry standards and frameworks
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0085
+exam: cisa
+lang: zh-hans
+scenario: 候选版本通过功能测试，但新增组映射后没有测试角色限制。
+question: 发布前审计人员应建议什么？
+options:
+  - id: a
+    text: 因功能未变而依赖上次发布结果。
+  - id: b
+    text: 测试变更涉及角色的授权情况。
+  - id: c
+    text: 根据已执行测试数量批准发布。
+  - id: d
+    text: 先部署，再让用户报告访问问题。
+explanation:
+  correct: 组映射变化可能影响访问，应根据预期权限进行测试。
+  wrong:
+    c: 测试数量不能证明相关范围覆盖充分。
+    d: 用户报告不能代替发布前验证。
+    a: 之前的结果可能未覆盖身份行为变化。

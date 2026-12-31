@@ -1,0 +1,50 @@
+id: cisa-q-0030
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A retailer has millions of point-of-sale records. An auditor wants to identify duplicate refunds and then validate
+  whether the exceptions represent control failures.
+question: Which approach is strongest?
+options:
+- id: a
+  text: Treat every flagged item as a confirmed loss
+- id: b
+  text: Review only records selected by the refund manager
+- id: c
+  text: Use the analytics output without checking the underlying data
+- id: d
+  text: Use analytics to flag and validate candidate exceptions
+answer:
+- d
+explanation:
+  correct: Analytics can focus procedures, but the auditor should validate data and investigate exceptions before concluding.
+  wrong:
+    b: Management-selected records may omit relevant exceptions.
+    a: A flag is an exception candidate, not proof of loss.
+    c: Unvalidated data or logic may produce misleading results.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Audit Data Analytics
+  - Utilize data analytics tools to enhance audit processes
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+  - analyzing assessment results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0011
+exam: cisa
+lang: fr
+scenario: Un lecteur de service contient des dossiers de paie avec des données personnelles et reste largement accessible au personnel hors mission.
+question: Que doit faire d’abord l’auditeur pour protéger les informations ?
+options:
+  - id: a
+    text: Ne déplacer que les captures d’écran vers le lecteur partagé.
+  - id: b
+    text: Maintenir l’accès large jusqu’à la fin des travaux.
+  - id: c
+    text: Limiter l’accès aux dossiers de travail au personnel d’audit autorisé.
+  - id: d
+    text: Donner l’accès au propriétaire du processus pour qu’il le gère.
+explanation:
+  correct: Les dossiers de travail peuvent contenir des informations confidentielles. L’accès doit être limité pendant toute la mission.
+  wrong:
+    b: L’exposition existe pendant les travaux, pas seulement après leur fin.
+    a: Les captures peuvent aussi révéler des informations protégées et ne résolvent pas le contrôle d’accès.
+    d: Le propriétaire du processus ne doit pas gérer l’accès aux dossiers d’audit sans autorisation.

@@ -1,0 +1,22 @@
+id: cism-q-0150
+exam: cism
+lang: es
+scenario: Un evento alcanza el umbral interno de severidad alta, pero legal aún no determina si debe notificarse
+  al regulador.
+question: ¿Qué debe hacer el líder del incidente?
+options:
+- id: a
+  text: Separar la gravedad de la evaluación de notificación legal
+- id: b
+  text: Suponer que una gravedad interna alta exige automáticamente todos los avisos externos
+- id: c
+  text: Suponer que no se requiere aviso porque el incidente aún no está confirmado
+- id: d
+  text: Dejar que el proveedor de monitoreo decida la obligación legal de la empresa
+explanation:
+  correct: La clasificación interna guía la respuesta; los responsables legales y de privacidad evalúan
+    las obligaciones externas según los hechos del incidente.
+  wrong:
+    b: La gravedad interna no determina automáticamente todos los desencadenantes regulatorios o contractuales.
+    c: La incertidumbre debe revisarse pronto, no usarse para descartar una obligación potencial.
+    d: El proveedor puede aportar evidencia, pero no interpreta las obligaciones legales de la organización.

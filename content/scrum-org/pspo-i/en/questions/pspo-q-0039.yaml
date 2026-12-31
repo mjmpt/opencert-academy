@@ -1,0 +1,49 @@
+id: pspo-q-0039
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A leadership spreadsheet conflicts with the Product Backlog order.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Let each stakeholder use whichever order they prefer.
+- id: b
+  text: Delete all reporting because Scrum forbids dashboards.
+- id: c
+  text: Clarify each view; keep the Product Backlog as source.
+- id: d
+  text: Ask Developers to align their Sprint plan to the spreadsheet.
+answer:
+- c
+explanation:
+  correct: A separate report may have a purpose, but conflicting product orders weaken transparency. Product Backlog ordering
+    is the Product Owner’s accountability.
+  wrong:
+    a: Different silent orders create confusion and inconsistent expectations.
+    b: Scrum does not prohibit useful reporting tools.
+    d: The Sprint Backlog plan belongs to Developers and should support the Sprint Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Sprint Backlog is a plan by and for the Developers
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: pspo-q-0081
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An insurer’s vision is “make claims effortless.” Claims handlers say complex claims need careful review, while customers
+  want clear progress.
+question: Which product direction best fits the customer outcome and constraints?
+options:
+- id: a
+  text: Balance speed with appropriate review.
+- id: b
+  text: Optimize only for fewer review steps.
+- id: c
+  text: Add a progress bar to every screen.
+- id: d
+  text: Promise that all claims will be instant.
+answer:
+- a
+explanation:
+  correct: The direction needs a meaningful outcome and a constraint that protects appropriate review.
+  wrong:
+    b: Fewer steps may reduce necessary checks.
+    c: A progress bar is one design option, not the product purpose.
+    d: An absolute promise may be unsafe and unsupported.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Product Goal describes a future state of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-vision
+  title: Product Owner Learning Path, Product Vision
+  checked: '2026-12-31'
+  expect:
+  - Product Vision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

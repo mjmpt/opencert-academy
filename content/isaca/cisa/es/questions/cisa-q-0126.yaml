@@ -1,0 +1,20 @@
+id: cisa-q-0126
+exam: cisa
+lang: es
+scenario: El responsable de un servicio acepta un objetivo que solo puede cumplirse si un equipo del cliente proporciona acceso dentro de un plazo definido.
+question: ¿Qué debe aclarar el acuerdo?
+options:
+  - id: a
+    text: Que el proveedor es responsable de todas las dependencias.
+  - id: b
+    text: Definir responsables de dependencias y medidas del servicio.
+  - id: c
+    text: Que las demoras pueden excluirse sin documentarlas.
+  - id: d
+    text: Solo la tarifa del proveedor.
+explanation:
+  correct: Los objetivos necesitan responsabilidades y tratamiento claros de dependencias para evaluar el desempeño de manera justa.
+  wrong:
+    c: Las exclusiones deben definirse y ser transparentes.
+    d: Las tarifas no establecen responsabilidades operativas.
+    a: El proveedor no controla todas las dependencias del cliente.

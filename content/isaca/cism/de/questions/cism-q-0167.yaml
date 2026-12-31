@@ -1,0 +1,20 @@
+id: cism-q-0167
+exam: cism
+lang: de
+scenario: Vermutete C2-Verbindung erreicht ein Subnetz. Isolation könnte auch Sicherheitsüberwachungsdienst trennen.
+question: Welche Eingabe braucht nächste Eindämmungsentscheidung?
+options:
+- id: a
+  text: Vorliebe der Leitung ohne Systemkontext
+- id: b
+  text: Ausbreitungsbelege und Sicherheitswirkung an jeder Grenze bewerten
+- id: c
+  text: Welche Änderung Netzteam am schnellsten schafft
+- id: d
+  text: Jeden Verkehr bis Untersuchungsende blockieren
+explanation:
+  correct: Umfang berücksichtigt Technikbelege und Folgen für abhängige Services.
+  wrong:
+    a: Vorliebe ohne Wirkungsbeleg kann sicheren Betrieb unterbrechen.
+    c: Tempo allein zeigt nicht, ob Grenze Bedrohung sicher eindämmt.
+    d: Alles zu blockieren kann vermeidbaren Betriebsschaden erzeugen.

@@ -1,0 +1,22 @@
+id: cism-q-0012
+exam: cism
+lang: fr
+scenario: Un administrateur de base de données applique les changements d’accès et clôt également les constats de contrôle
+  associés. L’organisation ne prévoit aucune revue distincte des exceptions d’accès privilégié.
+question: Quel ajustement corrige directement cette faiblesse de responsabilité?
+options:
+- id: a
+  text: Lui demander un courriel mensuel confirmant tous les changements
+- id: b
+  text: Transférer toutes les décisions de base de données au comité d’audit du conseil
+- id: c
+  text: Séparer l’exploitation, l’approbation du risque et la revue des preuves
+- id: d
+  text: Autoriser le fournisseur de base de données à approuver les exceptions quand le personnel manque
+explanation:
+  correct: La séparation de l’exploitation du contrôle, de l’approbation du risque et de la revue des preuves renforce la
+    responsabilité et vérifie les exceptions sensibles.
+  wrong:
+    a: Une déclaration par courriel ne fournit pas de revue indépendante et ne clarifie pas qui accepte le risque.
+    b: Transmettre chaque décision technique au conseil est disproportionné et contourne les délégations.
+    d: Le fournisseur peut exploiter un service, mais il ne peut pas automatiquement accepter le risque métier de l’organisation.

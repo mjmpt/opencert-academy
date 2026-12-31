@@ -1,0 +1,48 @@
+id: cism-q-0160
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The ticketing system timestamps in local time while endpoint logs use UTC. A containment approval appears to occur
+  after the isolation command.
+question: What should the incident manager require?
+options:
+- id: a
+  text: Normalize system timestamps before event sequencing
+- id: b
+  text: A new monthly alert count
+- id: c
+  text: Removal of timestamps from the summary
+- id: d
+  text: A note that analysts should remember local time differences
+answer:
+- a
+explanation:
+  correct: A consistent time basis is needed to reconstruct decision order across systems.
+  wrong:
+    b: Alert volume says nothing about whether the approval preceded containment.
+    c: Removing timestamps prevents reviewers from reconstructing event order.
+    d: Analysts should not have to infer chronology from inconsistent local time settings.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident management tools and techniques
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

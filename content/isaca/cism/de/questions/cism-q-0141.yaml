@@ -1,0 +1,20 @@
+id: cism-q-0141
+exam: cism
+lang: de
+scenario: Logistikdatenbank ist wiederherstellbar, Service braucht aber auch Identität, DNS, Lageranbindung und Speditionsverbindung.
+question: Was sollte Wiederherstellungsleitung tun?
+options:
+- id: a
+  text: Abhängigkeiten für Reihenfolge nutzen und wiederhergestellten Service prüfen
+- id: b
+  text: Wiederherstellung erklären, sobald Datenbankprozess startet
+- id: c
+  text: Alle Komponenten gleichzeitig starten
+- id: d
+  text: Identitätsprüfung überspringen, da Datenbank verfügbar ist
+explanation:
+  correct: Geschäftsservice hängt von mehreren Komponenten ab. Reihenfolge und Abnahmetest umfassen gesamte Kette.
+  wrong:
+    b: Laufende Datenbank beweist nicht Lager- oder Speditionsbetrieb.
+    c: Paralleler Start kann Abhängigkeits- und Datenkonsistenzprobleme erzeugen.
+    d: Identität gehört zum Servicepfad und muss validiert werden.

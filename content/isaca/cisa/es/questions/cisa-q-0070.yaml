@@ -1,0 +1,20 @@
+id: cisa-q-0070
+exam: cisa
+lang: es
+scenario: Un equipo de lanzamiento informa que todo el trabajo superó su lista de verificación, pero se repiten defectos similares después del lanzamiento.
+question: ¿Qué evidencia de aseguramiento de calidad es más útil?
+options:
+  - id: a
+    text: Contar solo los campos completados de la lista de verificación.
+  - id: b
+    text: Preguntar a los desarrolladores si las pruebas parecieron adecuadas.
+  - id: c
+    text: Dejar de recopilar defectos después del despliegue.
+  - id: d
+    text: Comparar los defectos escapados con las pruebas y acciones correctivas.
+explanation:
+  correct: El aseguramiento de calidad debe evaluar si los controles detectan defectos y si se tratan sus causas.
+  wrong:
+    c: Los defectos posteriores al lanzamiento son evidencia importante para mejorar.
+    b: La confianza declarada por el equipo no demuestra resultados.
+    a: Completar una lista no demuestra que se hayan hecho comprobaciones significativas.

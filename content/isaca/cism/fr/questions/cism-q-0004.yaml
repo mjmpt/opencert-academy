@@ -1,0 +1,22 @@
+id: cism-q-0004
+exam: cism
+lang: fr
+scenario: Une banque régionale lance un service numérique pour des clients âgés. La conception suppose que chaque personne
+  peut répondre à une invite sur smartphone, alors que le service doit aussi permettre une aide.
+question: Qui doit valider le besoin du service avant de finaliser le contrôle?
+options:
+- id: a
+  text: L’ingénieur du contrôle, car l’implémentation fixe le besoin d’accès
+- id: b
+  text: Le fournisseur, propriétaire de la plateforme
+- id: c
+  text: L’auditeur sécurité qui testera plus tard
+- id: d
+  text: Le propriétaire métier, avec avis sécurité et accessibilité
+explanation:
+  correct: Le propriétaire métier connaît la mission et valide l’accès assisté. Les spécialistes sécurité et accessibilité
+    conseillent.
+  wrong:
+    a: L’ingénieur évalue les options, mais ne possède pas le besoin du service.
+    b: Le fournisseur décrit les fonctions, mais ne fixe pas l’objectif de service de la banque.
+    c: L’auditeur évaluera les preuves plus tard, sans posséder le besoin métier.

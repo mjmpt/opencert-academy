@@ -1,0 +1,21 @@
+id: cisa-q-0143
+exam: cisa
+lang: de
+scenario: Recoverytest stellt Server her, aber Anwendungsbesitzer prüft weder Vorgänge noch abhängige
+  Dienste.
+question: Welcher Beleg fehlt?
+options:
+- id: a
+  text: End-to-End-Validierung des wiederhergestellten Dienstes.
+- id: b
+  text: Neue Vorfallkategorie.
+- id: c
+  text: Zweites Serverinventar.
+- id: d
+  text: Längeres Technik-Runbook.
+explanation:
+  correct: Zusicherung umfasst Daten und Geschäftsfunktion, nicht nur Serverwiederherstellung.
+  wrong:
+    d: Runbooklänge beweist Ergebnis nicht.
+    c: Inventar validiert Dienstverhalten nicht.
+    b: Vorfalllabel demonstriert Recovery nicht.

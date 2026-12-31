@@ -1,0 +1,20 @@
+id: cisa-q-0078
+exam: cisa
+lang: fr
+scenario: Une prévision annonce des bénéfices dès le premier mois, alors que la migration et la formation sont nécessaires avant l’usage du nouveau processus.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: La capacité de l’équipe à modifier les résultats réels
+  - id: b
+    text: La formulation positive des bénéfices
+  - id: c
+    text: Valider les hypothèses d’adoption des bénéfices prévus
+  - id: d
+    text: L’utilisation d’un tableur standard
+explanation:
+  correct: Les bénéfices dépendent de l’adoption et des conditions de transition, qui doivent être explicites et crédibles.
+  wrong:
+    d: Le format du tableur ne valide pas les hypothèses.
+    a: Le problème porte sur la validité des prévisions, pas seulement l’accès aux résultats.
+    b: Une formulation positive ne rend pas les bénéfices réalisables.

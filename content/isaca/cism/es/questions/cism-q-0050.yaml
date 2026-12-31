@@ -1,0 +1,21 @@
+id: cism-q-0050
+exam: cism
+lang: es
+scenario: Un dueño dice que el riesgo del portal es bajo porque el servicio nunca falló. Seguridad encuentra dependencia de
+  identidad no probada y no hay acceso alterno.
+question: ¿Qué debe hacer el evaluador?
+options:
+- id: a
+  text: Mapear dependencia y validar impacto con el dueño
+- id: b
+  text: Aceptar la clasificación sin revisar evidencia técnica
+- id: c
+  text: Declarar riesgo alto solo porque la dependencia no se probó
+- id: d
+  text: Excluir el portal hasta que ocurra una falla
+explanation:
+  correct: Debe evaluarse la dependencia y sus consecuencias con el dueño del servicio.
+  wrong:
+    b: La opinión del dueño no sustituye evidencia sobre dependencia crítica.
+    c: La incertidumbre requiere análisis, no una calificación automática.
+    d: Esperar una falla ignora el riesgo preventivo.

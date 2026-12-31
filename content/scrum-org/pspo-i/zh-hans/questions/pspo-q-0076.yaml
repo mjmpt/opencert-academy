@@ -1,0 +1,20 @@
+id: pspo-q-0076
+exam: pspo-i
+lang: zh-hans
+scenario: 团队完成了Increment，客户需求正在增长，但支持团队没有能力应对广泛推广。
+question: 哪种发布决策最有依据？
+options:
+- id: a
+  text: 需求很大，所以向所有客户推广。
+- id: b
+  text: 等下一次Sprint Review才发布。
+- id: c
+  text: 降低Definition of Done以减少支持需求。
+- id: d
+  text: 一起规划推广范围和支持能力。
+explanation:
+  correct: 发布计划要考虑价值和运营准备。需求高并不能证明全面推广安全。
+  wrong:
+    a: 大规模推广可能压垮支持团队并损害客户结果。
+    b: Review不是发布关卡。
+    c: 改变质量标准不会增加支持能力。

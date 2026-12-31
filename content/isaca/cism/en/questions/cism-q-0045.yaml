@@ -1,0 +1,48 @@
+id: cism-q-0045
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An audit finding says access review evidence is missing for a supplier account. The supplier’s portal is unavailable
+  during the review.
+question: What is the best disposition?
+options:
+- id: a
+  text: Record evidence gap and verify access records
+- id: b
+  text: Mark the control effective because the supplier passed a prior review
+- id: c
+  text: Mark the account compromised without further evidence
+- id: d
+  text: Delete the finding because the portal outage is outside the customer’s control
+answer:
+- a
+explanation:
+  correct: The reviewer should accurately record that evidence is unavailable and establish a path to verify the control.
+  wrong:
+    b: A prior review does not prove current access or review operation.
+    c: Missing evidence does not establish compromise.
+    d: A provider portal outage does not remove the customer’s need to assess its supplier access risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - vulnerability and control deficiency analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

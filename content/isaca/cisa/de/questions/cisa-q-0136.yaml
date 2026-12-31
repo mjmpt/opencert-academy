@@ -1,0 +1,21 @@
+id: cisa-q-0136
+exam: cisa
+lang: de
+scenario: Sicherungsjobs melden Erfolg, aber Wiederherstellungstest prüfte nicht, ob Anwendung die Daten
+  nutzen kann.
+question: Welcher Beleg ist am wichtigsten?
+options:
+- id: a
+  text: Anbieteraussage zur Haltbarkeit.
+- id: b
+  text: Größeres Sicherungsdashboard.
+- id: c
+  text: Daten wiederherstellen und Integrität mit Geschäftseigentümern prüfen.
+- id: d
+  text: Zahl der Sicherungsdateien.
+explanation:
+  correct: Wiederherstellung und Validierung zeigen Erholbarkeit direkter als Jobstatus.
+  wrong:
+    a: Haltbarkeit belegt Anwendungswiederherstellung nicht.
+    b: Dashboard beweist nutzbare Wiederherstellung nicht.
+    d: Dateizahl belegt Integrität nicht.

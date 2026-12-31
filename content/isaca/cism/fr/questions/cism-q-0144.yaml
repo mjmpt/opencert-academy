@@ -1,0 +1,22 @@
+id: cism-q-0144
+exam: cism
+lang: fr
+scenario: Un exercice de reprise a respecté le délai cible pour la base de données, mais l’interface de l’entrepôt est restée
+  indisponible et le personnel a utilisé des fiches d’expédition temporaires.
+question: Que doit indiquer le rapport de reprise ?
+options:
+- id: a
+  text: Maintenir ouvertes la reprise du service et la réconciliation
+- id: b
+  text: Le service métier a été entièrement repris puisque la base de données était en ligne
+- id: c
+  text: Les fiches temporaires peuvent être éliminées puisque le test est terminé
+- id: d
+  text: La cible de reprise doit être ramenée au temps de démarrage de la base de données
+explanation:
+  correct: Le rapport doit distinguer la reprise d’un composant de celle du service métier et signaler les travaux de réconciliation
+    restants.
+  wrong:
+    b: L’interface de l’entrepôt était indisponible, donc le service complet n’a pas été repris.
+    c: Les fiches temporaires peuvent être nécessaires pour réconcilier les expéditions réellement effectuées.
+    d: Modifier la cible masquerait la dépendance du service au lieu de la traiter.

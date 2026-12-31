@@ -1,0 +1,49 @@
+id: cism-q-0138
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier provides a continuity plan for its call center. The customer has not confirmed whether the service is
+  included in the supplier’s recovery test.
+question: What should the service owner do?
+options:
+- id: a
+  text: Confirm service scope through a relevant exercise
+- id: b
+  text: Accept the plan because the supplier has a continuity document
+- id: c
+  text: Assume the service is covered because it appears in the contract
+- id: d
+  text: Replace the customer’s own continuity plan with the supplier document
+answer:
+- a
+explanation:
+  correct: The service owner should verify the actual scope and evidence rather than rely on document existence or a broad
+    contract reference.
+  wrong:
+    b: A plan may not cover the customer’s service or demonstrate that it was tested.
+    c: A contract reference does not prove the service was included in a recovery exercise.
+    d: The supplier plan cannot replace the customer’s process continuity responsibilities.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - business continuity plan (bcp)
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: Contingency Planning Guide for Federal Information Systems
+  checked: 2026-12-31
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

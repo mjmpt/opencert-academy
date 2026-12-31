@@ -1,0 +1,21 @@
+id: cism-q-0021
+exam: cism
+lang: es
+scenario: Un diagrama de migración a nube muestra aplicaciones, pero omite proveedor de identidad y flujos de datos de clientes.
+  El equipo quiere aprobar el diseño objetivo.
+question: ¿Qué debe solicitar arquitectura antes de aprobar?
+options:
+- id: a
+  text: Comparación de productos que muestre qué servicio en la nube tiene más funciones de seguridad
+- id: b
+  text: Mapa de capacidades, identidades, datos y dependencias
+- id: c
+  text: Declaración de que todos los servicios usarán la configuración de red predeterminada
+- id: d
+  text: Lista de hitos del proyecto sin límites de sistemas
+explanation:
+  correct: La revisión de arquitectura empresarial necesita las capacidades del negocio y sus dependencias, incluidas las identidades y los flujos de información, para evaluar los límites de seguridad.
+  wrong:
+    a: La comparación de funciones no revela cómo dependen entre sí los servicios y los datos de la organización.
+    c: Los valores predeterminados pueden no corresponder al riesgo del servicio y no definen los límites del diseño objetivo.
+    d: Los hitos muestran el calendario, no la arquitectura necesaria para evaluar el riesgo.

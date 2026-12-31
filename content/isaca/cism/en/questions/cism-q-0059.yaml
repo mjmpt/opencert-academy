@@ -1,0 +1,49 @@
+id: cism-q-0059
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2b2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A supplier operates a control and reports a failure. The internal service owner believes the supplier owns the risk
+  because the contract includes security clauses.
+question: What should the service owner understand?
+options:
+- id: a
+  text: Keep internal risk ownership despite contract delegation
+- id: b
+  text: The supplier automatically accepts every consequence when it operates a control
+- id: c
+  text: The control failure has no effect until the contract is renewed
+- id: d
+  text: The auditor who tests the supplier becomes the risk owner
+answer:
+- a
+explanation:
+  correct: The supplier may have contractual duties, but the organization needs internal accountability for its service risk
+    and decisions.
+  wrong:
+    b: Operating a control does not transfer all legal, operational, and business consequences.
+    c: A current failure needs review now, not only at renewal.
+    d: Testing provides assurance but does not transfer risk ownership to the auditor.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk and control ownership
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

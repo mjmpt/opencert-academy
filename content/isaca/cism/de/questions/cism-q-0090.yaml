@@ -1,0 +1,20 @@
+id: cism-q-0090
+exam: cism
+lang: de
+scenario: Rechtliche Aufbewahrungssperre gilt für Teile von Kundenakten, normale Frist verlangt Löschung älterer Kopien.
+question: Was sollte Eigentümer vor Löschung tun?
+options:
+- id: a
+  text: Sperre und Entsorgungsbefugnis bestätigen
+- id: b
+  text: Alle Kopien nach Normalfrist löschen
+- id: c
+  text: Alle Informationen unbegrenzt ohne Prüfung behalten
+- id: d
+  text: Speicheradministrator entscheiden lassen, welche Pflicht gilt
+explanation:
+  correct: Eigentümer klärt Umfang von Sperre und Aufbewahrung mit zuständigen Fachstellen vor Entsorgung.
+  wrong:
+    b: Rechtliche Sperre kann normale Löschung für betroffene Akten übersteuern.
+    c: Unbegrenzte Aufbewahrung schafft Risiko und kann genehmigte Anforderungen überschreiten.
+    d: Administrator findet Kopien, ist aber keine Rechtsbefugnis zur Entsorgung.

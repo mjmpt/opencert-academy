@@ -1,0 +1,21 @@
+id: cisa-q-0072
+exam: cisa
+lang: de
+scenario: Fehler gilt nach Codeänderung als behoben, aber niemand testet erneut oder bewertet verwandte
+  Funktion.
+question: Was sollte Qualitätsmanagement verlangen?
+options:
+- id: a
+  text: Zufriedenheitswert statt Technikprüfung.
+- id: b
+  text: Korrektur erneut testen und Regressionsrisiko vor Abschluss prüfen.
+- id: c
+  text: Zweites Ticket mit gleicher Beschreibung.
+- id: d
+  text: Sofort schließen, um Fehlerzahl zu senken.
+explanation:
+  correct: Abschluss braucht Beleg, dass Fehler behoben und Verhalten stabil ist.
+  wrong:
+    a: Zufriedenheit gibt Kontext, bestätigt aber technische Änderung nicht.
+    d: Abschluss ohne Validierung schwächt Fehlerdaten.
+    c: Duplikat beweist keine Korrektur.

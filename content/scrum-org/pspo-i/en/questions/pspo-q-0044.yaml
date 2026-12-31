@@ -1,0 +1,48 @@
+id: pspo-q-0044
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has five competing requests and no clear evidence about which one affects renewal risk.
+question: What backlog action best reflects the stated need and risk?
+options:
+- id: a
+  text: Choose the request from the highest-paid customer.
+- id: b
+  text: Start the smallest request regardless of outcome.
+- id: c
+  text: Ask each Developer to select one request.
+- id: d
+  text: Order a learning step that clarifies renewal impact.
+answer:
+- d
+explanation:
+  correct: A bounded learning item may improve the ordering decision when renewal impact is uncertain.
+  wrong:
+    a: Revenue context matters but does not alone identify which request reduces risk.
+    b: Small size is not a sufficient value rationale.
+    c: The Product Owner is accountable for backlog ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-backlog-management
+  title: Product Owner Learning Path, Product Backlog Management
+  checked: '2026-12-31'
+  expect:
+  - Product Backlog Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

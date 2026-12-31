@@ -1,0 +1,21 @@
+id: cism-q-0040
+exam: cism
+lang: de
+scenario: Neues Supportmodell eines Lieferanten verschiebt Zugriff in andere Region und fügt Unterauftragnehmer hinzu. Noch
+  kein Vorfall; Beschaffung hat Service bereits verlängert.
+question: Welche Reaktion ist jetzt am besten?
+options:
+- id: a
+  text: Änderung ignorieren, da Verlängerung abgeschlossen ist
+- id: b
+  text: Annehmen, Modell sei unsicher, und sofort kündigen
+- id: c
+  text: Auf Vorfall warten, um Relevanz zu bestimmen
+- id: d
+  text: Geänderten Zugriff und Datenpfad mit Eigentümer neu bewerten
+explanation:
+  correct: Serviceänderung kann frühere Annahmen ungültig machen. Neubewertung ermöglicht angemessene beleggestützte Reaktion.
+  wrong:
+    a: Abgeschlossene Verlängerung macht veränderte Risikoannahmen nicht irrelevant.
+    b: Kündigung ist ohne Bewertung von Umfang, Wirkung und Alternativen nicht begründet.
+    c: Auf Schaden zu warten ist keine geeignete Reaktion auf wesentliche Expositionsänderung.

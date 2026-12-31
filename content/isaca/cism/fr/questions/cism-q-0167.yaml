@@ -1,0 +1,22 @@
+id: cism-q-0167
+exam: cism
+lang: fr
+scenario: Une connexion suspecte de commande et contrôle atteint un sous-réseau. L’isolation réseau pourrait aussi déconnecter
+  un service de surveillance utilisé pour les alertes de sécurité.
+question: Quelle information doit guider la prochaine décision de confinement ?
+options:
+- id: a
+  text: La préférence du commandant de l’incident sans contexte sur les systèmes
+- id: b
+  text: Évaluer les preuves de propagation et l’impact sur la sécurité à chaque limite
+- id: c
+  text: Déterminer si l’équipe réseau peut effectuer le changement plus rapidement
+- id: d
+  text: Décider de bloquer tout le trafic jusqu’à la fin de l’enquête
+explanation:
+  correct: Le périmètre du confinement doit tenir compte des preuves techniques et des conséquences d’une interruption des
+    services dépendants.
+  wrong:
+    a: Une préférence sans preuves d’impact peut déconnecter un service nécessaire à la sécurité des opérations.
+    c: La rapidité seule ne prouve pas que la limite choisie confine la menace sans danger.
+    d: Bloquer tout le trafic avant d’évaluer les dépendances peut causer un préjudice opérationnel évitable.

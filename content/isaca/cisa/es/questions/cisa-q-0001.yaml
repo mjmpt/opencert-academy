@@ -1,0 +1,20 @@
+id: cisa-q-0001
+exam: cisa
+lang: es
+scenario: Un gerente de nómina pide al auditor que elimine una excepción de aprobación documentada porque no se ha detectado ninguna pérdida.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Conservar la evidencia y evaluar la excepción.
+  - id: b
+    text: Sustituir el criterio de auditoría por la explicación del gerente.
+  - id: c
+    text: Denunciar al gerente por fraude antes de terminar la auditoría.
+  - id: d
+    text: Eliminar la excepción porque no hubo una pérdida financiera.
+explanation:
+  correct: El auditor debe conservar la evidencia pertinente y determinar qué demuestra. No conocer una pérdida no prueba que el control haya funcionado.
+  wrong:
+    d: Eliminar una excepción respaldada distorsionaría el expediente.
+    c: Una excepción de control por sí sola no demuestra fraude.
+    b: Cambiar los criterios después de ver los resultados debilita la evaluación objetiva.

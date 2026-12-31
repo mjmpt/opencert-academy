@@ -1,0 +1,49 @@
+id: pspo-q-0087
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team’s release note says “all users can now reset passwords,” but some accounts require support intervention.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Leave the statement because most users can self-serve.
+- id: b
+  text: Remove the support path from the product data.
+- id: c
+  text: Expose the limitation and inspect affected accounts.
+- id: d
+  text: Wait for the next release to correct the statement.
+answer:
+- c
+explanation:
+  correct: Transparency requires an accurate view of product behavior and its limits. The team can then decide what to improve.
+  wrong:
+    a: A broad claim misrepresents the capability for affected users.
+    b: Removing evidence hides the remaining need.
+    d: The current communication can be corrected now.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: cism-q-0135
+exam: cism
+lang: de
+scenario: Drei Geschäftsprozesse brauchen gleichzeitig Wiederherstellung, Organisation kann aber nur einen zuerst zurückbringen.
+question: Wer sollte Geschäftspriorität validieren?
+options:
+- id: a
+  text: Betroffene Prozesseigentümer; Führung löst Konflikte außerhalb ihrer Befugnis
+- id: b
+  text: Sicherungsanbieter anhand Produktstandards
+- id: c
+  text: Neuster Systemadministrator
+- id: d
+  text: Team mit größtem Wiederherstellungsserver
+explanation:
+  correct: Geschäftseigentümer kennen Prozesswirkung; Führung löst Konflikte über lokale Befugnis oder gemeinsame Kapazität
+    hinaus.
+  wrong:
+    b: Anbieterstandard bestimmt keine Geschäftspriorität.
+    c: Technikadmin liefert Machbarkeit, setzt aber keine Unternehmensservicepriorität.
+    d: Infrastrukturkapazität zeigt nicht, welcher Prozess geschäftlich am wichtigsten ist.

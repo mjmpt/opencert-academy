@@ -1,0 +1,20 @@
+id: cisa-q-0049
+exam: cisa
+lang: zh-hans
+scenario: 拟议系统重复了另一部门正在使用的能力。申请团队称需求独特，但没有比较接口或数据需求。
+question: 哪项审查最有用？
+options:
+  - id: a
+    text: 只比较采购价格。
+  - id: b
+    text: 审查企业架构和复用方案。
+  - id: c
+    text: 请供应商确认是否确有重复需要。
+  - id: d
+    text: 为避免延误团队而批准采购。
+explanation:
+  correct: 架构审查应评估企业范围内的复用、集成、数据和能力需求。
+  wrong:
+    a: 价格没有考虑生命周期、支持和集成影响。
+    c: 供应商不能独立判断企业需求。
+    d: 紧迫性不能证明重复建设合理。

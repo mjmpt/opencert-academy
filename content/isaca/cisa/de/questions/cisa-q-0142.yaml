@@ -1,0 +1,21 @@
+id: cisa-q-0142
+exam: cisa
+lang: de
+scenario: Recovery-Runbook braucht normale Identitätsplattform für Zugriff auf Recoveryumgebung, obwohl
+  Szenario deren Ausfall annimmt.
+question: Was soll Auditor bewerten?
+options:
+- id: a
+  text: Warten, bis Identität zurückkehrt.
+- id: b
+  text: Alternativen Recoveryzugriff unabhängig testen.
+- id: c
+  text: Ob Primärdienst Sicherung hat.
+- id: d
+  text: Ob Runbook aktuelles Datum hat.
+explanation:
+  correct: Wiederherstellungsverfahren behandelt Abhängigkeit, die im selben Szenario ausfällt.
+  wrong:
+    d: Aktuelles Datum beweist keinen nutzbaren Zugang.
+    c: Sicherung löst Wiederherstellungsanmeldung nicht.
+    a: Warten kann genehmigtes Wiederherstellungsziel überschreiten.

@@ -1,0 +1,20 @@
+id: cisa-q-0035
+exam: cisa
+lang: es
+scenario: El comité de auditoría necesita una actualización breve mientras la corrección sigue incompleta.
+question: ¿Qué debe destacar el informe?
+options:
+  - id: a
+    text: Una conclusión final de aseguramiento que el trabajo no respalda todavía.
+  - id: b
+    text: Cada detalle de los papeles de trabajo y transcripciones de entrevistas.
+  - id: c
+    text: Solo la cantidad de tickets abiertos.
+  - id: d
+    text: El problema, la exposición, el responsable y el estado de corrección.
+explanation:
+  correct: Una actualización de estado debe comunicar hechos pertinentes para las decisiones y distinguir el estado actual de las conclusiones finales.
+  wrong:
+    a: El informe no debe afirmar una conclusión antes de que la evidencia la respalde.
+    b: Los papeles de trabajo sin procesar no son un resumen de estado adecuado para una distribución amplia.
+    c: La cantidad de tickets omite el contexto de riesgo y responsabilidad.

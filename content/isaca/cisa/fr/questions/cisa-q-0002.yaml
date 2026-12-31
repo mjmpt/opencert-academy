@@ -1,0 +1,20 @@
+id: cisa-q-0002
+exam: cisa
+lang: fr
+scenario: Une auditrice est chargée d’examiner un processus d’approbation des accès qu’elle a conçu l’année précédente.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Poursuivre sans le déclarer puisque les opérations sont désormais responsables du processus.
+  - id: b
+    text: Demander au propriétaire du processus d’approuver la conclusion d’audit.
+  - id: c
+    text: Déclarer son rôle dans la conception et organiser une revue indépendante.
+  - id: d
+    text: Limiter les tests aux transactions qui ont réussi le processus.
+explanation:
+  correct: Le rôle antérieur de conception crée un risque d’autoévaluation. L’équipe doit le déclarer et mettre en place une mesure de protection appropriée.
+  wrong:
+    d: Des tests sélectifs biaiseraient le résultat au lieu de protéger l’objectivité.
+    a: Le transfert actuel de responsabilité aux opérations n’efface pas la responsabilité antérieure de l’auditrice.
+    b: La direction peut fournir des faits, mais ne doit pas approuver la conclusion de l’auditeur.

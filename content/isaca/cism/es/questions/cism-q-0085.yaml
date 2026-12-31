@@ -1,0 +1,22 @@
+id: cism-q-0085
+exam: cism
+lang: es
+scenario: La política de cifrado fue aprobada y confirmada por el personal. Una muestra muestra que una
+  región guarda claves en una carpeta compartida.
+question: ¿Qué debe concluir el dueño del programa?
+options:
+- id: a
+  text: La política es eficaz porque todos los empleados confirmaron su lectura
+- id: b
+  text: Revisar la operación y asignar a una persona responsable de corregirla
+- id: c
+  text: La carpeta compartida es aceptable porque está dentro de la red de la empresa
+- id: d
+  text: Cancelar la revisión porque la política ya está aprobada
+explanation:
+  correct: Publicar la política y confirmar su lectura no demuestra que se haya implementado. El proceso
+    requiere revisión y una persona responsable.
+  wrong:
+    a: El registro de lectura no muestra la conducta operativa ni la protección de claves.
+    c: La ubicación dentro de la red no demuestra que el acceso o manejo de claves sea adecuado.
+    d: La aprobación no elimina la necesidad de probar la implementación.

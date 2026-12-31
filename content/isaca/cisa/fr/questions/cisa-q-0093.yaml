@@ -1,0 +1,20 @@
+id: cisa-q-0093
+exam: cisa
+lang: fr
+scenario: Lors du déploiement, les équipes locales chargent les dossiers dans des formats différents, empêchant une comparaison centrale.
+question: Quelle est la principale préoccupation ?
+options:
+  - id: a
+    text: Les contrôles de migration diffèrent selon les sites
+  - id: b
+    text: Le déploiement comporte trop de réunions
+  - id: c
+    text: Les équipes locales doivent cesser de signaler les problèmes
+  - id: d
+    text: L’équipe centrale doit tout accepter sans revue
+explanation:
+  correct: Des correspondances et validations cohérentes permettent de comparer les résultats et de résoudre les erreurs.
+  wrong:
+    c: Le signalement des problèmes soutient leur correction.
+    b: Le nombre de réunions ne traite pas l’intégrité des données.
+    d: L’acceptation sans revue affaiblit l’assurance.

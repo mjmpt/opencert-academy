@@ -1,0 +1,22 @@
+id: cism-q-0025
+exam: cism
+lang: fr
+scenario: Un site de reprise partage le service d’identité de la production. Pendant une panne d’identité, l’équipe de reprise
+  ne peut pas se connecter pour restaurer l’application critique.
+question: Que faut-il d’abord mettre à jour?
+options:
+- id: a
+  text: Cartographier les dépendances de reprise et les accès alternatifs
+- id: b
+  text: Le rapport de projet standard pour indiquer que le site est construit
+- id: c
+  text: La brochure du fournisseur dans la bibliothèque d’architecture
+- id: d
+  text: La priorité du ticket auprès du support du service d’identité principal
+explanation:
+  correct: La conception de reprise a une dépendance partagée critique. Les responsables d’architecture et de reprise doivent
+    définir et tester une voie alternative.
+  wrong:
+    b: Un site terminé ne prouve pas qu’il peut reprendre le service quand l’identité échoue.
+    c: Une brochure ne décrit pas la dépendance de l’organisation ni sa conception de reprise.
+    d: La priorité du support peut accélérer une réponse, mais ne supprime pas la dépendance.

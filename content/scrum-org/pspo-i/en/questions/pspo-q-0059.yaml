@@ -1,0 +1,49 @@
+id: pspo-q-0059
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization sets a minimum Definition of Done. A Scrum Team wants to omit security checks for one Sprint.
+question: Which statement about the artifact or quality state is accurate?
+options:
+- id: a
+  text: Use a weaker team definition for this Sprint.
+- id: b
+  text: Ask the Product Owner to accept the unfinished work.
+- id: c
+  text: Meet org minimum; report quality clearly.
+- id: d
+  text: Release first and add security checks later.
+answer:
+- c
+explanation:
+  correct: Organizational standards are a minimum for Scrum Teams. Work not meeting the Definition of Done is not part of
+    the Increment.
+  wrong:
+    a: A local Definition of Done cannot weaken the organizational minimum.
+    b: The Product Owner cannot waive the applicable quality boundary.
+    d: Releasing nonconforming work misrepresents quality and creates risk.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Sprint Backlog is a plan by and for the Developers
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

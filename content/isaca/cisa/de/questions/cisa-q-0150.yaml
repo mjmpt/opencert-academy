@@ -1,0 +1,21 @@
+id: cisa-q-0150
+exam: cisa
+lang: de
+scenario: Generator besteht monatlichen Starttest, doch kein Beleg zeigt Leistung für aktuelle Kühl- und
+  Serverlast.
+question: Was sollte Auditor prüfen?
+options:
+- id: a
+  text: Gebäudezahl der Büros.
+- id: b
+  text: Ob Beschäftigte Generator hören.
+- id: c
+  text: Kapazität, Wartung und Lastabhängigkeiten testen.
+- id: d
+  text: Nur Generatorhersteller.
+explanation:
+  correct: Starttest belegt keine anhaltende Kapazität für aktuelle kritische Last.
+  wrong:
+    d: Marke belegt Leistung nicht.
+    b: Geräusch ist kein verlässlicher Lasttest.
+    a: Bürozahl ist keine maßgebliche technische Nachfrage.

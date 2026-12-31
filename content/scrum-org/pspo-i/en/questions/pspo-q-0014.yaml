@@ -1,0 +1,48 @@
+id: pspo-q-0014
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team’s plan changes after a supplier delays data access.
+question: Which behavior best reflects self-management?
+options:
+- id: a
+  text: The Product Owner assigns new work to each Developer.
+- id: b
+  text: Developers adapt the Sprint Backlog toward its Goal.
+- id: c
+  text: The team waits for management to write a replacement plan.
+- id: d
+  text: The Product Owner cancels the Sprint whenever a dependency changes.
+answer:
+- b
+explanation:
+  correct: Developers own and adapt the Sprint Backlog plan. The Product Owner clarifies product impact and discusses scope
+    when needed.
+  wrong:
+    a: The Product Owner does not assign individual implementation tasks.
+    c: The Scrum Team is self-managing; management does not need to prescribe the plan.
+    d: A dependency change does not automatically make the Sprint Goal obsolete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

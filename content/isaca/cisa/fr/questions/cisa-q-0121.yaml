@@ -1,0 +1,20 @@
+id: cisa-q-0121
+exam: cisa
+lang: fr
+scenario: Une banque conserve ses journaux un an, mais les systèmes d’application et d’identité utilisent des horloges et comptes distincts.
+question: Que doit tester l’auditeur en premier ?
+options:
+  - id: a
+    text: Si chaque équipe dispose d’un dossier distinct
+  - id: b
+    text: Si le serveur a assez d’espace disque
+  - id: c
+    text: Valider les horodatages et la corrélation entre sources
+  - id: d
+    text: Si tous les journaux ont la même durée de conservation
+explanation:
+  correct: L’enquête dépend d’horodatages et identités fiables et d’événements reliables entre systèmes.
+  wrong:
+    d: La conservation seule n’établit pas la fiabilité des journaux.
+    a: Des dossiers séparés n’aident pas à corréler.
+    b: La capacité ne traite pas le problème d’attribution.

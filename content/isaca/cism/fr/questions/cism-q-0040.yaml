@@ -1,0 +1,22 @@
+id: cism-q-0040
+exam: cism
+lang: fr
+scenario: Le nouveau modèle de support d’un fournisseur transfère les accès vers une autre région et ajoute un sous-traitant.
+  Aucun incident ne s’est produit et les achats ont déjà renouvelé le service.
+question: Quelle réponse au risque convient maintenant?
+options:
+- id: a
+  text: Ignorer le changement car le renouvellement est terminé
+- id: b
+  text: Supposer que le nouvel arrangement est dangereux et résilier immédiatement
+- id: c
+  text: Attendre un incident pour déterminer si le changement compte
+- id: d
+  text: Réévaluer les accès et le parcours des données modifiés avec le propriétaire
+explanation:
+  correct: Le changement de service peut invalider les hypothèses précédentes. Une nouvelle évaluation permet au propriétaire
+    de choisir une réponse proportionnée selon les preuves.
+  wrong:
+    a: Le renouvellement achevé ne rend pas les hypothèses modifiées sans importance.
+    b: Une résiliation immédiate n’est pas justifiée sans évaluer le périmètre, l’impact et les options.
+    c: Attendre un préjudice ne constitue pas une bonne réponse à un changement important d’exposition.

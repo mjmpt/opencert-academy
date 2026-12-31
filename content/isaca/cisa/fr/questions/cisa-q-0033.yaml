@@ -1,0 +1,20 @@
+id: cisa-q-0033
+exam: cisa
+lang: fr
+scenario: Un projet de rapport décrit une défaillance de contrôle sans préciser les critères ni le risque métier touché.
+question: Quelle révision est la plus importante ?
+options:
+  - id: a
+    text: Ajouter du détail technique sans préciser l’attente de contrôle.
+  - id: b
+    text: Relier la situation aux critères et expliquer son effet.
+  - id: c
+    text: Affirmer que la direction a fait preuve de négligence.
+  - id: d
+    text: Retirer le constat faute d’impact quantifié.
+explanation:
+  correct: Un constat utile explique la situation, les critères et les effets étayés pour rendre le problème compréhensible.
+  wrong:
+    a: Le détail technique seul n’explique pas forcément l’importance du problème.
+    c: Une attribution sans preuve n’est pas appropriée.
+    d: L’impact peut être décrit qualitativement sans mesure exacte.

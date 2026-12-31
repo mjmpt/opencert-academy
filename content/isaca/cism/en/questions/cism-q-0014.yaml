@@ -1,0 +1,49 @@
+id: cism-q-0014
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cloud provider performs incident triage for a customer service. The customer retains responsibility for deciding
+  whether to suspend the service, but its contract does not identify an internal decision owner.
+question: What is the best governance correction?
+options:
+- id: a
+  text: Assign the provider as owner of every incident and business decision
+- id: b
+  text: Require the help desk to make the suspension decision based on ticket age
+- id: c
+  text: Route all incidents directly to the board regardless of service impact
+- id: d
+  text: Name internal owner and provider boundaries
+answer:
+- d
+explanation:
+  correct: The organization needs an internal accountable owner while defining which tasks the provider performs and when
+    the customer decides.
+  wrong:
+    a: The provider can perform contracted work but does not automatically own the customer’s business decision.
+    b: Ticket age does not establish service impact or delegated authority to suspend operations.
+    c: The board is not the appropriate default owner for every operational event.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - organizational structures, roles, and responsibilities
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

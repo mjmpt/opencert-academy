@@ -1,0 +1,20 @@
+id: pspo-q-0090
+exam: pspo-i
+lang: ja
+scenario: Sprint Reviewには経営幹部が参加しましたが、顧客の苦情を聞く現場サポート担当は参加していません。
+question: Product Ownerはこのステークホルダー情報をどう使いますか。
+options:
+- id: a
+  text: 経営幹部の意見を全関係者の入力とみなす。
+- id: b
+  text: 一般化する前に現場の証拠を集める。
+- id: c
+  text: サポート担当は顧客ではないので除外する。
+- id: d
+  text: どの意見が妥当かDevelopersに決めさせる。
+explanation:
+  correct: 参加者によってステークホルダー意見の範囲は限られます。現場サポートは顧客成果の有用な証拠を持つかもしれません。
+  wrong:
+    a: 経営幹部は現場の顧客問題を直接経験していないかもしれません。
+    c: サポート担当は最終利用者でなくても有用な背景を提供できます。
+    d: Developersは技術的視点を加えますが、製品証拠はProduct Ownerが評価します。

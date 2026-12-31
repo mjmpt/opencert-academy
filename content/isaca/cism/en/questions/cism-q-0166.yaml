@@ -1,0 +1,48 @@
+id: cism-q-0166
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compromised service account is being used across three application nodes. Rotating its secret immediately may
+  interrupt order processing.
+question: What should the incident commander do?
+options:
+- id: a
+  text: Coordinate the credential replacement with the affected service owner
+- id: b
+  text: Wait for the attacker to stop using the credential
+- id: c
+  text: Rotate every enterprise secret at once
+- id: d
+  text: Ask the supplier to decide whether the account is safe
+answer:
+- a
+explanation:
+  correct: A coordinated revocation limits continued misuse while the service owner manages a controlled operational transition.
+  wrong:
+    b: Waiting leaves active malicious sessions available to the attacker.
+    c: Enterprise-wide rotation can cause broad disruption and is not tied to the confirmed account.
+    d: The supplier cannot decide the customer’s response to a compromised service identity.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident containment methods
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

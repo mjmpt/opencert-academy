@@ -1,0 +1,49 @@
+id: cisa-q-0005
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An auditor is asked to assess custom database logic but lacks the skills to validate the code.
+question: Which response best addresses the audit situation?
+options:
+- id: a
+  text: Stop the entire audit without discussing scope or support.
+- id: b
+  text: Accept the code owner's assurance that the logic is correct.
+- id: c
+  text: Reach a conclusion from a screenshot of the configuration.
+- id: d
+  text: Obtain qualified technical support for the audit question.
+answer:
+- d
+explanation:
+  correct: Professionals should undertake only work they can reasonably complete with necessary competence. Qualified support
+    can address a specialized part of the engagement.
+  wrong:
+    c: A screenshot may not establish how the logic behaves.
+    a: A skill limitation should be addressed through scope and resourcing decisions, not an unexplained stop.
+    b: The code owner's statement is not independent validation.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - IS Audit Standards, Guidelines, and Codes of Ethics
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: '2026-12-31'
+  expect:
+  - Perform their duties with objectivity, due diligence and professional care
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

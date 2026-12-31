@@ -1,0 +1,22 @@
+id: cisa-q-0132
+exam: cisa
+lang: de
+scenario: Dienst hat Vierstundenziel zur Wiederherstellung, alleinige Identitätsabhängigkeit aber genehmigtes
+  Zwölfstundenziel.
+question: Was soll Management lösen?
+options:
+- id: a
+  text: Widersprüchliche Ziele über Abhängigkeiten hinweg abgleichen.
+- id: b
+  text: Identitätsdienst aus BIA entfernen.
+- id: c
+  text: Auditor Zieländerung wählen lassen.
+- id: d
+  text: Dienstziel als erreichbar annehmen.
+explanation:
+  correct: Ziele müssen über Abhängigkeiten hinweg konsistent sein und von Verantwortlichen genehmigt
+    werden.
+  wrong:
+    d: Widerspruch untergräbt Machbarkeit.
+    c: Management entscheidet Ziele; Audit bewertet Konflikt.
+    b: Abhängigkeitsanalyse darf Identität nicht auslassen.

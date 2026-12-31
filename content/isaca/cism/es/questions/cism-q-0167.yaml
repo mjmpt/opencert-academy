@@ -1,0 +1,21 @@
+id: cism-q-0167
+exam: cism
+lang: es
+scenario: Una conexión de comando y control llega a una subred. Aislarla también podría desconectar un servicio de alertas
+  de seguridad.
+question: ¿Qué dato se necesita para decidir el límite de contención?
+options:
+- id: a
+  text: Preferencia del comandante sin contexto del sistema
+- id: b
+  text: Evidencia de propagación e impacto de seguridad y continuidad por límite
+- id: c
+  text: Qué equipo de red puede cambiarlo más rápido
+- id: d
+  text: Bloquear todo tráfico antes de revisar dependencias
+explanation:
+  correct: El alcance debe considerar evidencia técnica y consecuencias de interrumpir servicios dependientes.
+  wrong:
+    a: Una preferencia sin evaluación puede desconectar un servicio necesario para operar de forma segura.
+    c: La velocidad no demuestra que el límite contenga la amenaza sin daño operativo.
+    d: Bloquear tráfico sin revisar dependencias puede causar un impacto evitable.

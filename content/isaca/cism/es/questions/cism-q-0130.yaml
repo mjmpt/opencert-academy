@@ -1,0 +1,22 @@
+id: cism-q-0130
+exam: cism
+lang: es
+scenario: Un ejercicio muestra que respondedores técnicos y dirección usan umbrales distintos para activar
+  incidentes.
+question: ¿Qué mejora del plan conviene?
+options:
+- id: a
+  text: Definir criterios comunes de activación y funciones de escalamiento
+- id: b
+  text: Permitir que cada equipo elija una etiqueta de gravedad sin coordinación
+- id: c
+  text: Eliminar los criterios de gravedad y activar todas las alertas como incidentes mayores
+- id: d
+  text: Esperar al próximo incidente real para comparar los umbrales
+explanation:
+  correct: Los criterios compartidos permiten encaminar incidentes de forma coherente y escalar según
+    el impacto y la evidencia.
+  wrong:
+    b: Las etiquetas sin coordinación pueden retrasar o duplicar la respuesta.
+    c: Tratar toda alerta como incidente mayor puede saturar la respuesta y ocultar prioridades.
+    d: La brecha ya detectada en el ejercicio puede corregirse antes de un incidente real.

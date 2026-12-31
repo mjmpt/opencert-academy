@@ -1,0 +1,48 @@
+id: pspo-q-0017
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team’s sign-up conversion improved, while new-customer renewals declined.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Inspect cohorts and support evidence before scaling.
+- id: b
+  text: Scale the new flow because conversion is the leading metric.
+- id: c
+  text: Reverse the change because renewal fell.
+- id: d
+  text: Combine both measures into one score and follow it.
+answer:
+- a
+explanation:
+  correct: Multiple signals conflict. Inspect definitions, cohorts, and possible causes before making a wider product investment.
+  wrong:
+    b: One output or conversion measure does not establish durable customer value.
+    c: The decline may have another cause; evidence is needed before attribution.
+    d: A composite score can hide tradeoffs and does not explain causality.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - An Increment is a concrete stepping stone toward the Product Goal
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/product-value
+  title: Product Owner Learning Path, Product Value
+  checked: '2026-12-31'
+  expect:
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

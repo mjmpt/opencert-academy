@@ -1,0 +1,21 @@
+id: cism-q-0102
+exam: cism
+lang: es
+scenario: Un control exige aprobación del gerente antes de otorgar acceso, pero el flujo registra la aprobación
+  después de aprovisionar la cuenta.
+question: ¿Cuál es la corrección más directa?
+options:
+- id: a
+  text: Exigir aprobación antes de aprovisionar el acceso y registrar la decisión
+- id: b
+  text: Añadir otro informe mensual de acceso después del aprovisionamiento
+- id: c
+  text: Mantener la secuencia y pedir a los gerentes que revisen su bandeja de entrada
+- id: d
+  text: Eliminar de la política el requisito de aprobación
+explanation:
+  correct: El control debe integrar la aprobación antes del evento de acceso que pretende gobernar.
+  wrong:
+    b: Un informe posterior puede detectar un problema, pero no evita el aprovisionamiento no autorizado.
+    c: Revisar la bandeja de entrada no garantiza una aprobación oportuna antes de conceder acceso.
+    d: Eliminar el control evita el problema del flujo de trabajo a costa de crear una brecha de gobierno.

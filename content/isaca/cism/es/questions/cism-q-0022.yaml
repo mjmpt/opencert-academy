@@ -1,0 +1,21 @@
+id: cism-q-0022
+exam: cism
+lang: es
+scenario: Dos empresas de logística adquiridas usan identidades distintas. La migración al servicio compartido tardará seis
+  meses y deben conservar cuentas locales temporalmente.
+question: ¿Cómo gobernar mejor la transición?
+options:
+- id: a
+  text: Mantener activas todas las cuentas locales hasta completar el sistema objetivo
+- id: b
+  text: Migrar todas las cuentas de inmediato y resolver después las quejas de acceso
+- id: c
+  text: Registrar salvaguardas temporales, dueños y condiciones de salida
+- id: d
+  text: Tratar el diagrama objetivo como evidencia suficiente de los controles actuales
+explanation:
+  correct: La arquitectura de transición debe identificar la exposición temporal, las personas responsables, las salvaguardas y las condiciones para terminar el estado provisional.
+  wrong:
+    a: Las cuentas locales sin revisar crean exposición y carecen de una fecha o condición definida para cerrarlas.
+    b: Una migración apresurada puede interrumpir el servicio y causar errores de acceso si no se valida.
+    d: El diseño objetivo no demuestra que los controles actuales funcionen durante la migración.

@@ -1,0 +1,22 @@
+id: cism-q-0086
+exam: cism
+lang: fr
+scenario: Un lecteur partagé contient un tableur de recommandations client sans propriétaire. Le nom semble désigner un rapport
+  courant, mais il contient des données de santé sans règle de conservation.
+question: Que doit faire d’abord l’organisation?
+options:
+- id: a
+  text: Déterminer la finalité, le responsable, le contenu et le cycle de vie
+- id: b
+  text: Le supprimer immédiatement car il n’est pas à l’inventaire
+- id: c
+  text: Le classer public car son nom est générique
+- id: d
+  text: Le laisser jusqu’à la revue annuelle de l’inventaire
+explanation:
+  correct: L’organisation doit établir la finalité, le responsable, la sensibilité et les obligations avant de décider du
+    traitement.
+  wrong:
+    b: La suppression peut contredire un besoin métier, une obligation de conservation ou un gel juridique.
+    c: Le nom du fichier ne détermine pas la sensibilité de son contenu.
+    d: Un actif informationnel inconnu ne doit pas rester sans responsable jusqu’à une revue de routine.

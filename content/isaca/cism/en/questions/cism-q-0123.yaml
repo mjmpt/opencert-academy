@@ -1,0 +1,48 @@
+id: cism-q-0123
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A provider meets its response-time target, but customer escalations remain unresolved because no internal owner
+  is available after hours.
+question: How should the program report this service?
+options:
+- id: a
+  text: Report provider measure with customer handoff impact
+- id: b
+  text: Report only that the provider met its target
+- id: c
+  text: Remove after-hours events from the population without explanation
+- id: d
+  text: Count all escalations as resolved when the provider acknowledges them
+answer:
+- a
+explanation:
+  correct: Reporting should cover the end-to-end outcome and disclose where the customer’s own process is failing.
+  wrong:
+    b: Provider performance alone omits the unresolved customer handoff.
+    c: An unexplained exclusion hides a material service condition.
+    d: Acknowledgment does not mean the business issue was resolved.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program metrics, communications, and reporting
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

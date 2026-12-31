@@ -1,0 +1,20 @@
+id: pspo-q-0005
+exam: pspo-i
+lang: zh-hans
+scenario: 账单导出下载量增加了35%，但会计人员仍花很多时间对账。
+question: 下载量增长能说明什么？
+options:
+- id: a
+  text: 导出请求增加了，但不能说明对账变得容易。
+- id: b
+  text: 它证明对账时间已经缩短。
+- id: c
+  text: 它证明所有客户的导出数据都准确。
+- id: d
+  text: 它证明Product Owner应该增加更多导出格式。
+explanation:
+  correct: 下载量是输出信号，并不能证明客户结果改善。团队需要了解实际对账工作量和差异原因。
+  wrong:
+    b: 下载量没有测量修正或对账所需的时间。
+    c: 数量不能证明准确性。
+    d: 使用增加本身不足以证明扩展格式是最佳选择。

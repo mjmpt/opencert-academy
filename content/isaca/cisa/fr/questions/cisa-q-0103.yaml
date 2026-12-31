@@ -1,0 +1,20 @@
+id: cisa-q-0103
+exam: cisa
+lang: fr
+scenario: Un traitement nocturne échoue, réessaie sans cesse et envoie des doublons au système aval.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: La couleur du tableau de bord des lots
+  - id: b
+    text: La présence d’une date dans le nom du traitement
+  - id: c
+    text: Seulement l’installation du planificateur
+  - id: d
+    text: Contrôler dépendances, reprises, doublons et échecs
+explanation:
+  correct: Les traitements par lots doivent maîtriser séquencement, reprises, doublons et réponse aux exceptions.
+  wrong:
+    a: L’apparence ne contrôle pas le traitement.
+    b: Le nom facilite l’identification, pas la prévention des doublons.
+    c: L’installation ne prouve pas le bon fonctionnement.

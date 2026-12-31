@@ -1,0 +1,21 @@
+id: cism-q-0019
+exam: cism
+lang: es
+scenario: Una regulación nueva cambia evidencia requerida para el servicio bancario en línea. La estrategia se revisa anualmente
+  y faltan siete meses.
+question: ¿Qué debe recomendar seguridad?
+options:
+- id: a
+  text: Revisar la estrategia ante el cambio material
+- id: b
+  text: Esperar la revisión anual porque no se cambia a mitad de año
+- id: c
+  text: Cambiar el apetito empresarial sin aprobación ejecutiva
+- id: d
+  text: Anunciar la regulación y dejar igual el plan
+explanation:
+  correct: Un cambio externo material puede invalidar premisas y exige revisar trabajo afectado antes del ciclo regular.
+  wrong:
+    b: La periodicidad no impide reevaluar un cambio importante.
+    c: El apetito de riesgo es decisión de gobierno ejecutivo.
+    d: Comunicar la regulación no determina cambios necesarios en estrategia y controles.

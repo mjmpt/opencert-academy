@@ -1,0 +1,20 @@
+id: cisa-q-0119
+exam: cisa
+lang: de
+scenario: Patchbericht meldet Erfolg bei allen Hosts, doch einige waren während Verteilung offline.
+question: Was soll Auditor bestätigen?
+options:
+- id: a
+  text: Installation und Nacharbeit für Offline-Systeme prüfen.
+- id: b
+  text: Ob Verteilungs-E-Mail gesendet wurde.
+- id: c
+  text: Ob Server im selben Raum stehen.
+- id: d
+  text: Ob Einkauf Patch genehmigte.
+explanation:
+  correct: Status ist mit realem Zustand abzugleichen und unerreichbare Systeme nachzuverfolgen.
+  wrong:
+    d: Einkaufsfreigabe verifiziert Installation nicht.
+    b: E-Mail belegt keinen Patch.
+    c: Standort belegt Patchstatus nicht.

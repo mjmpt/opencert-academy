@@ -1,0 +1,22 @@
+id: cism-q-0082
+exam: cism
+lang: es
+scenario: Una aplicación heredada no llega al estándar nuevo de cifrado antes del plazo del cliente. El
+  dueño pide excepción sin fecha final ni salvaguarda compensatoria.
+question: ¿Qué debe exigir la autoridad de política?
+options:
+- id: a
+  text: Registrar la justificación, las salvaguardas, la persona aprobadora y la fecha de revisión
+- id: b
+  text: Conceder una excepción permanente porque la migración es difícil
+- id: c
+  text: Conservar solo la aprobación verbal del responsable
+- id: d
+  text: Reescribir la política para eliminar el cifrado de todas las aplicaciones
+explanation:
+  correct: Una excepción debe tener límites, ser aprobada por la autoridad adecuada y supervisarse hasta
+    resolver la condición.
+  wrong:
+    b: La dificultad no justifica una excepción sin límites ni revisión.
+    c: Una limitación local no justifica debilitar un requisito empresarial para todos los servicios.
+    d: Una promesa verbal carece de responsable, evidencia y fecha o condición de revisión.

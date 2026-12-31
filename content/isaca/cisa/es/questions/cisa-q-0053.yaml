@@ -1,0 +1,20 @@
+id: cisa-q-0053
+exam: cisa
+lang: es
+scenario: Una unidad acepta durante seis meses una brecha conocida de control de acceso. La excepción no tiene responsable de riesgo, revisión de vencimiento ni control compensatorio.
+question: ¿Qué debe concluir el auditor?
+options:
+  - id: a
+    text: La excepción es válida hasta que un usuario informe un daño.
+  - id: b
+    text: El auditor debe elegir directamente un control sustituto.
+  - id: c
+    text: La aceptación del riesgo carece de supervisión adecuada.
+  - id: d
+    text: La brecha está resuelta porque la gerencia la aceptó.
+explanation:
+  correct: La aceptación de riesgo debe identificar responsables, alcance, fundamento y condiciones de revisión o tratamiento.
+  wrong:
+    d: Registrar la aceptación reconoce la exposición, pero no la corrige.
+    b: La gerencia es responsable de elegir controles. El auditor evalúa y recomienda.
+    a: Esperar a que ocurra un daño no es un mecanismo razonable de revisión.

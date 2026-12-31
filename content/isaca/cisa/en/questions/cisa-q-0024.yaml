@@ -1,0 +1,50 @@
+id: cisa-q-0024
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A company has 8,000 access changes during the audit period. The auditor wants to test whether required approvals
+  occurred.
+question: Which step should precede sample selection?
+options:
+- id: a
+  text: Use the same sample size as the prior audit without reassessment
+- id: b
+  text: Ask management to choose representative transactions
+- id: c
+  text: Select the first 25 records in the export
+- id: d
+  text: Define the population and sampling objective
+answer:
+- d
+explanation:
+  correct: A defensible sample depends on a defined population and the attributes relevant to the audit objective.
+  wrong:
+    a: Prior sample size may not suit current risk or population.
+    c: Convenience selection may be biased.
+    b: Management-selected items may not represent the population.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Audit Testing and Sampling Methodology
+  - Audit Evidence Collection Techniques
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+  - analyzing assessment results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: cism-q-0175
+exam: cism
+lang: fr
+scenario: Une sauvegarde réussit son contrôle de somme de contrôle, mais l’application restaurée contient toujours le composant
+  vulnérable utilisé lors de l’incident.
+question: Que doit faire l’équipe de reprise ?
+options:
+- id: a
+  text: Reprendre l’utilisation normale puisque le contrôle de somme a réussi
+- id: b
+  text: Corriger la faille et tester le service restauré
+- id: c
+  text: Supprimer la sauvegarde et poursuivre depuis l’hôte compromis
+- id: d
+  text: Demander aux clients s’ils remarquent un problème
+explanation:
+  correct: L’intégrité de la sauvegarde ne corrige pas la faiblesse exploitable. Une correction et des tests du service sont
+    nécessaires.
+  wrong:
+    a: Un contrôle de somme vérifie la copie de sauvegarde, pas la vulnérabilité persistante de l’application.
+    c: L’hôte compromis peut conserver des modifications de l’attaquant et ne constitue pas une source fiable.
+    d: Les observations des clients ne constituent pas une validation contrôlée de la vulnérabilité ou de la restauration.

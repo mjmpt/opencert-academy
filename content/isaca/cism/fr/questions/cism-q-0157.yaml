@@ -1,0 +1,23 @@
+id: cism-q-0157
+exam: cism
+lang: fr
+scenario: La plateforme d’incident peut isoler automatiquement des appareils. La procédure de réponse ne précise pas quand
+  l’automatisation peut agir sans approbation humaine.
+question: Qui doit établir cette limite d’autorité ?
+options:
+- id: a
+  text: L’administrateur de la plateforme, sur la seule base de son autorité de configuration technique
+- id: b
+  text: Les responsables désignés de l’incident et de l’activité
+- id: c
+  text: Le service d’assistance du fournisseur des terminaux
+- id: d
+  text: L’analyste qui voit l’alerte en premier
+explanation:
+  correct: L’autorité d’automatisation doit être approuvée par les responsables désignés de l’incident et de l’activité, avec
+    des limites définies par la politique.
+  wrong:
+    a: L’administrateur exploite la plateforme, mais peut ne pas avoir reçu la délégation nécessaire pour accepter l’impact
+      opérationnel.
+    c: Le fournisseur ne peut pas fixer les limites internes de risque et d’approbation du client.
+    d: Le premier analyste peut ignorer l’impact métier ou ne pas disposer de l’autorité d’approbation.

@@ -1,0 +1,20 @@
+id: cisa-q-0180
+exam: cisa
+lang: es
+scenario: Se entrega una copia forense a los investigadores, pero el registro de transferencia no identifica quién la manejó ni cuándo.
+question: ¿Qué aseguramiento se debilita?
+options:
+  - id: a
+    text: La disponibilidad de red del origen.
+  - id: b
+    text: La cadena de custodia y procedencia de la evidencia.
+  - id: c
+    text: La cantidad de almacenamiento disponible.
+  - id: d
+    text: La garantía del dispositivo.
+explanation:
+  correct: Los registros de custodia establecen el historial de manejo y respaldan la confianza en la integridad de la evidencia.
+  wrong:
+    c: La capacidad de almacenamiento no indica quién transfirió la copia.
+    d: La garantía no establece el manejo de evidencia.
+    a: La disponibilidad de red es independiente de la custodia.

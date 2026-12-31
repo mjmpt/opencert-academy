@@ -1,0 +1,22 @@
+id: cism-q-0059
+exam: cism
+lang: fr
+scenario: Un fournisseur exploite un contrôle et signale une défaillance. Le propriétaire interne pense que le fournisseur
+  possède le risque parce que le contrat contient des clauses de sécurité.
+question: Que doit comprendre le propriétaire du service?
+options:
+- id: a
+  text: Garder la responsabilité interne du risque malgré la délégation contractuelle
+- id: b
+  text: Le fournisseur accepte automatiquement toutes les conséquences lorsqu’il exploite un contrôle
+- id: c
+  text: La défaillance n’a aucun effet avant le renouvellement du contrat
+- id: d
+  text: L’auditeur qui teste le fournisseur devient propriétaire du risque
+explanation:
+  correct: Le fournisseur peut avoir des obligations contractuelles, mais l’organisation conserve une responsabilité interne
+    pour le risque de service et ses décisions.
+  wrong:
+    b: L’exploitation d’un contrôle ne transfère pas toutes les conséquences juridiques, opérationnelles et métier.
+    c: Une défaillance actuelle doit être examinée maintenant, pas uniquement au renouvellement.
+    d: Un audit fournit une assurance, mais ne transfère pas la propriété du risque à l’auditeur.

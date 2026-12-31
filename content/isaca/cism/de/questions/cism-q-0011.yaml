@@ -1,0 +1,22 @@
+id: cism-q-0011
+exam: cism
+lang: de
+scenario: Nach einer Übernahme genehmigen zwei Teams jeweils Ausnahmen für Produktionszugriff. Ihre Risikogrenzen unterscheiden
+  sich. Keines weiß, wann ein organisationsübergreifender Sachverhalt eskaliert werden muss.
+question: Was sollte der Executive Sponsor einrichten?
+options:
+- id: a
+  text: Entscheidungsrechte, Konsultation und Eskalation abbilden
+- id: b
+  text: Ein neues Gremium, das jede Zugriffsanfrage ungeachtet des Risikos prüft
+- id: c
+  text: Regel, dass Security alle geschäftlichen Zugriffsentscheidungen genehmigt
+- id: d
+  text: Gemeinsames Postfach für Ausnahmeanträge beider Teams
+explanation:
+  correct: Eine Entscheidungskarte klärt Rechenschaft, Beiträge und Zeitpunkt, an dem organisationsübergreifendes Risiko lokale
+    Befugnis übersteigt.
+  wrong:
+    b: Zentrale Prüfung jeder Anfrage kann verzögern, ohne Entscheidungsrechte zu definieren.
+    c: Security berät und überwacht, doch Geschäftseigentümer entscheiden innerhalb ihrer Befugnis über Zugriff und Risiko.
+    d: Ein Postfach sammelt Anträge, weist aber keine verantwortliche Person oder Eskalationsschwelle zu.

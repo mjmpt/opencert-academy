@@ -1,0 +1,20 @@
+id: pspo-q-0010
+exam: pspo-i
+lang: ja
+scenario: ボランティア予定表のIncrementはDefinition of Doneを満たしましたが、調整担当者に重複割当の手順がありません。
+question: リリース判断で何を考えるべきですか。
+options:
+- id: a
+  text: コードがDoneなら全拠点に提供する。
+- id: b
+  text: 製品価値、重複リスク、運用支援を比べる。
+- id: c
+  text: Sprint Reviewまでは提供できない。
+- id: d
+  text: 全調整担当者が好むまでDoneを撤回する。
+explanation:
+  correct: Doneはリリースを考える前提ですが、提供判断では価値と運用リスクも確認します。
+  wrong:
+    a: Doneでも広い展開が最善とは限りません。
+    c: ScrumはReviewまでの保留を義務付けません。
+    d: 意見は有用ですが品質やリリースの唯一基準ではありません。

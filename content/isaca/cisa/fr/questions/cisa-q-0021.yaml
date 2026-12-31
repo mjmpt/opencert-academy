@@ -1,0 +1,20 @@
+id: cisa-q-0021
+exam: cisa
+lang: fr
+scenario: Trois missions se disputent l’unique spécialiste de bases de données. Deux périodes de terrain se chevauchent et un rapport doit être remis au comité d’audit.
+question: Quelle action de gestion convient le mieux ?
+options:
+  - id: a
+    text: Donner le même nombre d’heures à chaque mission, quel que soit le risque.
+  - id: b
+    text: Affecter des ressources qualifiées selon les risques et les échéances.
+  - id: c
+    text: Annuler la mission dont le responsable coopère le moins.
+  - id: d
+    text: Demander au spécialiste de travailler sans portée ni supervision.
+explanation:
+  correct: L’affectation des ressources doit refléter le risque, les compétences, les délais et les besoins approuvés.
+  wrong:
+    c: La coopération du responsable ne doit pas déterminer seule la priorité d’audit.
+    d: Le travail spécialisé nécessite une portée, une direction et une revue.
+    a: Un partage égal peut mal affecter une expertise rare.

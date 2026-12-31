@@ -1,0 +1,21 @@
+id: cism-q-0062
+exam: cism
+lang: de
+scenario: Führungsdashboard meldet durchschnittliche Behebungszeit. Mittelwert verbesserte sich, doch wichtige Lieferantenfeststellung
+  ist seit fünf Monaten offen.
+question: Welche Berichtsänderung ist am nützlichsten?
+options:
+- id: a
+  text: Alte Feststellung entfernen, da sie Trend verzerrt
+- id: b
+  text: Alte, wichtige Ausnahmen neben Mittelwerten zeigen
+- id: c
+  text: Mittelwert durch Zahl erledigter Tickets ersetzen
+- id: d
+  text: Nur Gesamtwert des Lieferanten berichten
+explanation:
+  correct: Durchschnitt kann wesentlichen Ausreißer verdecken. Alter, Wirkung, Umfang und Aktion geben Führung Entscheidungskontext.
+  wrong:
+    a: Ausreißer zu entfernen verbirgt Exposition statt sie zu erläutern.
+    c: Abschlusszahlen zeigen offenes Hochrisiko nicht.
+    d: Gesamtwert zeigt alte Feststellung oder benötigte Reaktion womöglich nicht.

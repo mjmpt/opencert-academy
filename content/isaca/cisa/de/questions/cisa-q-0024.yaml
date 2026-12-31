@@ -1,0 +1,20 @@
+id: cisa-q-0024
+exam: cisa
+lang: de
+scenario: Im Prüfzeitraum gab es 8.000 Zugriffsänderungen. Auditor will erforderliche Genehmigungen testen.
+question: Welcher Schritt muss der Stichprobenauswahl vorausgehen?
+options:
+- id: a
+  text: Alte Stichprobengröße ohne Neubewertung übernehmen.
+- id: b
+  text: Management repräsentative Transaktionen wählen lassen.
+- id: c
+  text: Erste 25 Exportzeilen auswählen.
+- id: d
+  text: Population und Stichprobenziel definieren.
+explanation:
+  correct: Vertretbare Stichprobe setzt definierte Population und relevante Merkmale voraus.
+  wrong:
+    a: Alte Größe passt möglicherweise nicht zu Risiko oder Population.
+    c: Bequemlichkeitsauswahl kann verzerrt sein.
+    b: Von Management ausgewählte Posten vertreten Population möglicherweise nicht.

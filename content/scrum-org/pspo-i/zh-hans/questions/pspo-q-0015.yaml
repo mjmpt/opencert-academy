@@ -1,0 +1,20 @@
+id: pspo-q-0015
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Review中，临床人员和患者对预约变更意见不同。
+question: Product Owner应该如何处理反馈？
+options:
+- id: a
+  text: 让人数最多的利益相关者群体决定Backlog顺序。
+- id: b
+  text: 为避免分歧，将两项请求都加入下一个Sprint。
+- id: c
+  text: 依据证据和Product Goal判断是否重新排序。
+- id: d
+  text: 让Developers决定哪个客户群更重要。
+explanation:
+  correct: 利益相关者为产品判断提供信息。Product Owner仍对Product Backlog排序负责，并应说明理由。
+  wrong:
+    a: 群体规模本身不能证明产品价值。
+    b: 同时加入两项请求可能忽视能力限制和实际取舍。
+    d: Developers提供技术理解，但排序责任属于Product Owner。

@@ -1,0 +1,50 @@
+id: pspo-q-0004
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clinic pilot shows patients abandon appointment booking at the insurance step. The Product Goal is easier online
+  scheduling.
+question: What should the Product Owner do first?
+options:
+- id: a
+  text: Replace the Product Goal with “remove the insurance field.”
+- id: b
+  text: Keep the goal and require Developers to finish the current flow unchanged.
+- id: c
+  text: Cancel the Sprint because the pilot showed a problem.
+- id: d
+  text: Inspect the evidence and test the cause before changing the Product Goal.
+answer:
+- d
+explanation:
+  correct: The evidence may call for a backlog change or experiment while the desired future state remains useful. Inspect
+    the cause before concluding that the Product Goal is obsolete.
+  wrong:
+    a: Removing one field is a proposed solution. The data does not yet show that the field is the cause.
+    b: Keeping the goal does not require the team to preserve a solution that may be failing.
+    c: A pilot result does not by itself make a Sprint Goal obsolete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Goal describes a future state of the product
+  - The Product Owner is accountable for maximizing the value of the product
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

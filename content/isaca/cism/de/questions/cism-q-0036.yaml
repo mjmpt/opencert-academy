@@ -1,0 +1,21 @@
+id: cism-q-0036
+exam: cism
+lang: de
+scenario: Ein Anbieter fügt einem KI-Support eine Unterauftragnehmerin hinzu. Frühere Risikobewertung umfasste nur Hauptanbieter
+  und berücksichtigte Prompt-Aufbewahrung nicht.
+question: Was sollte Serviceeigentümer tun?
+options:
+- id: a
+  text: Bestehende Bewertung behalten, da Vertragspartner gleich ist
+- id: b
+  text: Datenfluss, Zugriff, Aufbewahrung und Anbieterannahmen prüfen
+- id: c
+  text: Alle Lieferantendienste im Unternehmen sofort abschalten
+- id: d
+  text: Bis Jahresprüfung warten, ehe Unterauftragnehmer erfragt wird
+explanation:
+  correct: Geänderte Anbieterkette und Aufbewahrung können Exposition verändern. Eigentümer bewertet betroffenen Service erneut.
+  wrong:
+    a: Vertragspartner kann gleich bleiben, während tatsächliche Datenbehandlung und Abhängigkeiten wechseln.
+    c: Pauschale Abschaltung ist ohne Bewertung von Services und Belegen unverhältnismäßig.
+    d: Wesentliche Änderung kann Prüfung vor Jahreszyklus erfordern.

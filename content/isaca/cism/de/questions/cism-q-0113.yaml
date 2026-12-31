@@ -1,0 +1,21 @@
+id: cism-q-0113
+exam: cism
+lang: de
+scenario: Phishingübung zeigt, dass Beschäftigte Nachrichten rasch melden. Vorgesetzte loben aber Personen, die sie anklicken,
+  um Fallquoten zu erreichen.
+question: Welches Programmproblem ist zu beheben?
+options:
+- id: a
+  text: Anreize ändern, die Meldungen entmutigen
+- id: b
+  text: Zahl der Symbole im Meldewerkzeug
+- id: c
+  text: Nur Datum des Jahreskurses
+- id: d
+  text: Fähigkeit von Security, mehr Simulationen zu senden
+explanation:
+  correct: Verhalten der Leitung kann Schulung untergraben. Anreize sollen gewünschte Meldepraxis unterstützen.
+  wrong:
+    b: Darstellung des Werkzeugs ist nicht die genannte Ursache des widersprüchlichen Verhaltens.
+    c: Kurstermin löst keinen Anreiz der Aufsicht, der gegenteiliges Verhalten belohnt.
+    d: Mehr Simulationen beheben widersprüchliche Führungssignale nicht.

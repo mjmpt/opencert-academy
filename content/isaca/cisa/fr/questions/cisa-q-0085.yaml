@@ -1,0 +1,20 @@
+id: cisa-q-0085
+exam: cisa
+lang: fr
+scenario: Une version candidate réussit les tests fonctionnels, mais les restrictions de rôle ne sont pas testées après une nouvelle correspondance de groupes.
+question: Que doit recommander l’auditeur avant la mise en production ?
+options:
+  - id: a
+    text: Se fier aux tests antérieurs puisque la fonction n’a pas changé
+  - id: b
+    text: Tester l’autorisation des rôles touchés par le changement
+  - id: c
+    text: Approuver selon le nombre de cas de test exécutés
+  - id: d
+    text: Déployer puis demander aux utilisateurs de signaler les problèmes
+explanation:
+  correct: Un changement de correspondance peut modifier les accès et doit être testé selon les permissions attendues.
+  wrong:
+    c: Le nombre de tests ne prouve pas la couverture pertinente.
+    d: Les signalements utilisateurs ne remplacent pas la validation avant livraison.
+    a: Les résultats passés peuvent ne pas couvrir le comportement d’identité modifié.

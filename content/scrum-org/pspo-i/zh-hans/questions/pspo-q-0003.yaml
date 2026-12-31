@@ -1,0 +1,20 @@
+id: pspo-q-0003
+exam: pspo-i
+lang: zh-hans
+scenario: 某图书馆联盟的Product Goal是「在九月前为所有图书馆部署中央身份系统」。读者希望网络中断时也能预约。
+question: 这个Goal的主要弱点是什么？
+options:
+- id: a
+  text: 没有附带Product Backlog item。
+- id: b
+  text: 应该为每个分馆改成一个Sprint Goal。
+- id: c
+  text: 它规定了实现方式和日期，却没有说明有用的产品未来状态。
+- id: d
+  text: 要求利益相关者提供了过多细节。
+explanation:
+  correct: Product Goal描述产品的未来状态。只有技术和日期，无法说明读者结果或连接限制。
+  wrong:
+    a: Goal之后可以再细化Backlog item，缺少清单并非核心问题。
+    b: Product Goal是长期目标，不等同于Sprint Goal。
+    d: 利益相关者的意见有帮助，问题在于陈述过度偏向解决方案。

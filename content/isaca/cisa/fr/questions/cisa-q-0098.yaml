@@ -1,0 +1,20 @@
+id: cisa-q-0098
+exam: cisa
+lang: fr
+scenario: Un outil de surveillance réseau est remplacé, mais le centre de support envoie toujours les alertes à l’ancienne équipe.
+question: Quel contrôle opérationnel est le plus directement touché ?
+options:
+  - id: a
+    text: Le budget d’achat de logiciels
+  - id: b
+    text: La formation achevée du personnel
+  - id: c
+    text: La responsabilité et l’escalade du service de surveillance
+  - id: d
+    text: La méthode de développement
+explanation:
+  correct: Les changements de composants doivent actualiser responsables et escalades pour acheminer les alertes.
+  wrong:
+    d: La méthode de développement n’est pas le problème opérationnel immédiat.
+    a: Le budget peut compter, mais ne corrige pas l’acheminement.
+    b: La formation ne corrige pas la désignation du responsable.

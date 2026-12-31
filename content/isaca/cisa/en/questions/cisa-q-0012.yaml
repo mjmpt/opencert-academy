@@ -1,0 +1,50 @@
+id: cisa-q-0012
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: The audit committee asks whether a proposed engagement should provide an independent conclusion on a defined control
+  set or offer advice while management designs the controls.
+question: Which engagement format best fits an independent conclusion?
+options:
+- id: a
+  text: Choose assurance work with defined criteria and evidence
+- id: b
+  text: An operational review performed by the control owner
+- id: c
+  text: A consulting engagement where the auditor approves management choices
+- id: d
+  text: A training session that replaces evidence collection
+answer:
+- a
+explanation:
+  correct: Assurance work evaluates evidence against suitable criteria and communicates an independent conclusion.
+  wrong:
+    b: The control owner is not independent of the process being assessed.
+    c: Consulting may advise, but it does not produce the same assurance conclusion.
+    d: Training does not assess whether controls operate.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Types of Audits, Assessments, and Reviews
+  - Plan an audit to determine whether information systems are protected
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+  - building effective security and privacy assessment plans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

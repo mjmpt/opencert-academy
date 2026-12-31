@@ -1,0 +1,49 @@
+id: pspo-q-0030
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Sprint Review shows a new workflow to three large customers, but no users with accessibility needs attend.
+question: What should the Product Owner consider?
+options:
+- id: a
+  text: Treat the attendees’ approval as evidence for all users.
+- id: b
+  text: Seek evidence from affected users who were not represented.
+- id: c
+  text: Discard all feedback because the group was small.
+- id: d
+  text: Ask only the Scrum Master to decide whether it is accessible.
+answer:
+- b
+explanation:
+  correct: The Review feedback is useful but limited. The Product Owner should understand whose perspectives are missing and
+    gather relevant evidence.
+  wrong:
+    a: Three large customers may not represent users with different access needs.
+    c: Limited feedback can still be informative when its scope is clear.
+    d: Accessibility evidence requires appropriate users and product checks, not a single role’s opinion.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

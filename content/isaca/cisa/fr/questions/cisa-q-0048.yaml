@@ -1,0 +1,20 @@
+id: cisa-q-0048
+exam: cisa
+lang: fr
+scenario: Deux unités conservent des données client distinctes avec des identifiants différents. Un service analytique doit consolider les clients.
+question: Que doit traiter d’abord la gouvernance d’architecture ?
+options:
+  - id: a
+    text: Le nombre de sessions de formation
+  - id: b
+    text: Le modèle de données préféré du fournisseur, sans revue
+  - id: c
+    text: Définir la propriété des données et les sources faisant autorité
+  - id: d
+    text: Les couleurs du tableau de bord
+explanation:
+  correct: Les décisions d’architecture doivent établir le sens, la propriété, l’intégration et les sources faisant autorité.
+  wrong:
+    b: Les propositions du fournisseur doivent être évaluées selon les besoins métier et de contrôle.
+    d: La présentation visuelle ne résout pas l’architecture des données.
+    a: La formation ne corrige pas des identifiants ou une propriété incompatibles.

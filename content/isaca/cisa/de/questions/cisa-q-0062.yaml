@@ -1,0 +1,21 @@
+id: cisa-q-0062
+exam: cisa
+lang: de
+scenario: Anbieter hostet kritischen Ablauf. Vertrag verspricht Vorfallmeldung, regelt aber weder relevante
+  Protokolle noch Wiederherstellungshilfe.
+question: Was sollte Anbieteraufsicht prüfen?
+options:
+- id: a
+  text: Ob Vertrag Reaktion und Wiederherstellung umfasst.
+- id: b
+  text: Ob Anbieter viele Kunden hat.
+- id: c
+  text: Ob interne Teams Prüfung vermeiden können.
+- id: d
+  text: Nur Anbieterfinanzen.
+explanation:
+  correct: Aufsicht bewertet vertragliche und betriebliche Unterstützung für Sicherheit, Beleg und Kontinuität.
+  wrong:
+    c: Auslagerung beseitigt Kundenaufsicht nicht.
+    b: Kundenzahl belegt keine Zusicherung.
+    d: Finanzlage ist relevant, behandelt aber Vorfallbeleg und Wiederherstellung nicht.

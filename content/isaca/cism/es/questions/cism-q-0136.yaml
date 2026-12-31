@@ -1,0 +1,23 @@
+id: cism-q-0136
+exam: cism
+lang: es
+scenario: Un plan de continuidad de nómina mueve llamadas a una oficina alterna, suponiendo que allí hay
+  identidad, registros y personal capacitado.
+question: ¿Qué debe validar el dueño del plan?
+options:
+- id: a
+  text: Verificar en operación a las personas, los datos y las dependencias
+- id: b
+  text: Comprobar si la oficina alternativa tiene suficientes escritorios
+- id: c
+  text: Ver si la aplicación principal de nómina tiene la versión más reciente
+- id: d
+  text: Comprobar si el contrato de arrendamiento de la oficina se renueva el próximo año
+explanation:
+  correct: La continuidad requiere un proceso empresarial viable, con personas, información, sistemas
+    y dependencias.
+  wrong:
+    b: Las instalaciones importan, pero no demuestran que estén disponibles la identidad, los registros
+      o la capacidad del personal.
+    c: La versión del software no demuestra que el proceso alternativo esté disponible.
+    d: La fecha de renovación del arrendamiento no prueba la capacidad inmediata de continuidad.

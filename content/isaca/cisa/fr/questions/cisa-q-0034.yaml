@@ -1,0 +1,20 @@
+id: cisa-q-0034
+exam: cisa
+lang: fr
+scenario: La direction conteste un constat et fournit des preuves qu’une revue compensatoire a fonctionné pendant toute la période.
+question: Comment l’auditeur doit-il répondre ?
+options:
+  - id: a
+    text: Publier les preuves brutes pour régler le désaccord.
+  - id: b
+    text: Garder la conclusion initiale pour rester cohérent.
+  - id: c
+    text: Retirer le constat puisque la direction le conteste.
+  - id: d
+    text: Évaluer les nouvelles preuves et réviser les conclusions.
+explanation:
+  correct: Les conclusions doivent refléter les preuves pertinentes, y compris celles reçues lors des échanges.
+  wrong:
+    c: Le désaccord seul ne détermine pas le résultat.
+    b: La cohérence ne justifie pas d’ignorer des preuves nouvelles et fiables.
+    a: Les preuves doivent rester confidentielles et être résumées correctement.

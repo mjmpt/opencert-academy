@@ -1,0 +1,22 @@
+id: cism-q-0113
+exam: cism
+lang: fr
+scenario: Une simulation d’hameçonnage montre que les employés signalent rapidement les messages, mais les superviseurs félicitent
+  ceux qui cliquent pour atteindre leurs quotas de réponse.
+question: Quel problème du programme faut-il traiter ?
+options:
+- id: a
+  text: Modifier les incitations qui découragent le signalement des incidents
+- id: b
+  text: Le nombre d’icônes de l’outil de signalement
+- id: c
+  text: Uniquement la date d’achèvement du cours annuel
+- id: d
+  text: La capacité de l’équipe sécurité à envoyer davantage de messages simulés
+explanation:
+  correct: Le comportement de la direction peut miner la formation. L’organisation aligne les incitations sur la pratique
+    de signalement attendue.
+  wrong:
+    b: L’apparence de l’outil n’est pas la cause indiquée du comportement contradictoire.
+    c: La date d’un cours ne corrige pas une incitation des superviseurs à agir à l’inverse.
+    d: Davantage de simulations ne règle pas les signaux de direction qui découragent le signalement.

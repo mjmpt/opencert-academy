@@ -1,0 +1,20 @@
+id: cism-q-0003
+exam: cism
+lang: es
+scenario: Una entidad pública pide al personal que use un portal protegido para transferencias. Una nueva meta de rendimiento premia al personal de soporte por cerrar casos rápidamente, y el personal ha empezado a enviar archivos mediante cuentas personales.
+question: ¿Qué respuesta atiende mejor el problema de gobierno?
+options:
+- id: a
+  text: Alinear los incentivos y establecer una vía segura de transferencia
+- id: b
+  text: Aumentar la capacitación anual y mantener sin cambios la meta de casos
+- id: c
+  text: Bloquear todas las transferencias de archivos hasta el próximo ciclo de rendimiento
+- id: d
+  text: Tratar las transferencias personales como una falta aislada y no cambiar las métricas del equipo
+explanation:
+  correct: Los incentivos y el flujo de trabajo influyen en la conducta. El gobierno debe alinear las expectativas y ofrecer una vía segura y práctica que apoye el propósito del servicio de la entidad.
+  wrong:
+    b: Más capacitación no resuelve una meta de rendimiento que premia eludir el proceso aprobado.
+    c: Un bloqueo general puede impedir servicios legítimos y no aborda el incentivo ni ofrece una alternativa segura.
+    d: Las acciones individuales importan, pero la meta indicada es un factor sistémico que el gobierno debe abordar.

@@ -1,0 +1,21 @@
+id: cisa-q-0128
+exam: cisa
+lang: de
+scenario: Monatlicher Abrechnungsbericht stammt aus Datenbank, Abweichungen zur Anwendung werden manuell
+  ohne Prüfspur korrigiert.
+question: Was ist zentrale Integritätsfrage?
+options:
+- id: a
+  text: Datenbank hat Sicherung.
+- id: b
+  text: Bericht wird monatlich gedruckt.
+- id: c
+  text: Korrekturen haben keine nachvollziehbare Genehmigung.
+- id: d
+  text: Anwendung und Datenbank haben andere Bildschirme.
+explanation:
+  correct: Manuelle Änderung braucht Genehmigung, Vorher-Nachher-Beleg und Abgleich.
+  wrong:
+    b: Häufigkeit erklärt Kontrolllücke nicht.
+    d: Oberfläche ist nicht Integritätsfrage.
+    a: Sicherung stützt Erholung, validiert Korrektur nicht.

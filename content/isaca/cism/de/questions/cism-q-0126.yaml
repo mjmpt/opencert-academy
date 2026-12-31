@@ -1,0 +1,20 @@
+id: cism-q-0126
+exam: cism
+lang: de
+scenario: Ransomwarevorfall beginnt, Vorfalldirektor ist unerreichbar. Es gibt keine benannte Vertretung mit Eindämmungsbefugnis.
+question: Was sollte Organisation im Plan festgelegt haben?
+options:
+- id: a
+  text: Vertretung mit delegierter Befugnis benennen
+- id: b
+  text: Bis Rückkehr der Direktorin warten
+- id: c
+  text: Analystenkontakte ohne Rollen aufzählen
+- id: d
+  text: Lieferantenkontakt das Organisationsrisiko annehmen lassen
+explanation:
+  correct: Plan braucht Vertretung, die bei Abwesenheit innerhalb klarer Befugnis handeln kann.
+  wrong:
+    b: Warten kann Schaden vergrößern und lässt Befugnis unklar.
+    c: Kontakte ohne Entscheidungsrollen definieren keine Delegation.
+    d: Anbieter nimmt nicht automatisch Geschäftsrisiko an.

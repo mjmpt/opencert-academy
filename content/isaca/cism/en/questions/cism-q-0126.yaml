@@ -1,0 +1,48 @@
+id: cism-q-0126
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A ransomware incident begins while the named incident director is unreachable. The response team has no documented
+  alternate who can authorize containment.
+question: What should the organization have established in its plan?
+options:
+- id: a
+  text: Name an alternate with delegated authority
+- id: b
+  text: A rule to wait until the director returns
+- id: c
+  text: A list of analyst phone numbers without role assignments
+- id: d
+  text: A supplier contact who can accept the organization’s risk
+answer:
+- a
+explanation:
+  correct: The plan needs an alternate who can act within clear authority when the primary lead is unavailable.
+  wrong:
+    b: Waiting can allow the threat to cause more harm and leaves response authority unclear.
+    c: Contact details without decision roles do not establish delegated authority.
+    d: A supplier does not automatically accept the organization’s business risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - incident response plan
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

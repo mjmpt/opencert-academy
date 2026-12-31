@@ -1,0 +1,48 @@
+id: cism-q-0076
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier’s assurance report cites a framework but excludes the claims application that stores health records.
+  The service owner says the framework name is recognized.
+question: What should the program owner request?
+options:
+- id: a
+  text: Use assurance evidence relevant to the claims application
+- id: b
+  text: A copy of the framework logo for the executive report
+- id: c
+  text: A statement that all services are covered because the supplier is certified
+- id: d
+  text: No additional evidence because framework choice is voluntary
+answer:
+- a
+explanation:
+  correct: The organization needs evidence relevant to the excluded service, not just a recognized framework reference.
+  wrong:
+    b: A logo does not show service scope or control evidence.
+    c: The report explicitly excludes the application, so a broad coverage claim is unsupported.
+    d: Voluntary selection does not remove contractual or risk assurance needs.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security industry standards and frameworks
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

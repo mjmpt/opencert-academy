@@ -1,0 +1,23 @@
+id: cism-q-0075
+exam: cism
+lang: es
+scenario: El monitoreo del proveedor cumple su tiempo de respuesta, pero escalaciones quedan sin resolver
+  porque dueños internos no están disponibles fuera de horario.
+question: ¿Qué recurso debe abordar la dirección?
+options:
+- id: a
+  text: Determinar quién conserva la responsabilidad interna en cada traspaso del proveedor
+- id: b
+  text: Revisar solo la definición del proveedor para acusar recibo de tickets
+- id: c
+  text: Contar los tableros que utiliza el proveedor
+- id: d
+  text: Cambiar la imagen de marca del proveedor en el catálogo de servicios
+explanation:
+  correct: La capacidad integral incluye responsables del cliente que puedan actuar después del escalamiento
+    del proveedor.
+  wrong:
+    b: El proveedor cumple su medida de acuse; la brecha está en el traspaso interno del cliente que sigue
+      sin resolverse.
+    c: La cantidad de tableros no proporciona cobertura para tomar decisiones.
+    d: La marca no aborda la autoridad ni la dotación de personal fuera del horario laboral.

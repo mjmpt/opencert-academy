@@ -1,0 +1,22 @@
+id: cism-q-0037
+exam: cism
+lang: de
+scenario: Bedrohungsbericht beschreibt Angriffe auf Remote-Supportwerkzeug. Organisation nutzt es, kann aber nicht feststellen,
+  ob exponierte Services betroffene Version einsetzen.
+question: Was ist der beste erste Schritt?
+options:
+- id: a
+  text: Jedes Remote-Supportprodukt in allen Bereichen sperren
+- id: b
+  text: Bericht als irrelevant behandeln, da kein Vorfall erfasst wurde
+- id: c
+  text: Serviceexposition und Produktversion bestätigen
+- id: d
+  text: Unternehmensrisikowert ohne Systemprüfung aktualisieren
+explanation:
+  correct: Bedrohungsinformation ist handlungsrelevant, wenn sie tatsächlichen Anlagen und Exposition zugeordnet wird. Eigentümer
+    prüfen Anwendbarkeit.
+  wrong:
+    a: Breite Sperre kann Services unterbrechen und ist ohne Expositionsprüfung voreilig.
+    b: Kein erfasster Vorfall beweist nicht, dass Exposition fehlt.
+    d: Wertänderung ohne betroffene Systeme zu bestätigen ist unbelegt.

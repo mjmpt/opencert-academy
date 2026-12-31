@@ -1,0 +1,49 @@
+id: cism-q-0113
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A phishing simulation shows that employees report messages quickly, but supervisors praise staff who click through
+  them to meet response quotas.
+question: Which program issue should be addressed?
+options:
+- id: a
+  text: Change the incentives that discourage people from reporting incidents
+- id: b
+  text: The number of icons in the reporting tool
+- id: c
+  text: The annual course completion date only
+- id: d
+  text: The security team’s ability to send more simulated messages
+answer:
+- a
+explanation:
+  correct: Management behavior can undermine training. The organization should align incentives with the desired reporting
+    practice.
+  wrong:
+    b: Tool appearance is not the stated cause of the conflicting behavior.
+    c: A course date does not correct a supervisor incentive that rewards the opposite action.
+    d: More simulations do not resolve management signals that discourage reporting.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security awareness and training
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: Building a Cybersecurity and Privacy Learning Program
+  checked: 2026-12-31
+  expect:
+  - Building a Cybersecurity and Privacy Learning Program
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

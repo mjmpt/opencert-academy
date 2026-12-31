@@ -1,0 +1,20 @@
+id: cisa-q-0082
+exam: cisa
+lang: fr
+scenario: Un système de paie a un contrôle d’approbation, mais sa conception ne précise pas la conservation ou la revue des transactions rejetées.
+question: Que doit traiter la conception du contrôle ?
+options:
+  - id: a
+    text: Le nombre de champs du formulaire de paie
+  - id: b
+    text: Seulement le parcours normal des transactions réussies
+  - id: c
+    text: La visibilité du bouton d’approbation
+  - id: d
+    text: Définir les responsables et les preuves des exceptions rejetées
+explanation:
+  correct: Le traitement des exceptions doit être défini pour éviter leur perte ou contournement.
+  wrong:
+    c: La visibilité ne définit ni le traitement ni la responsabilité.
+    a: La complexité du formulaire ne définit pas la conception du contrôle.
+    b: Le parcours normal ne couvre pas les défaillances.

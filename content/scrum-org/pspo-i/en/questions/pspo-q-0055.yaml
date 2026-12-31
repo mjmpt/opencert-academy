@@ -1,0 +1,50 @@
+id: pspo-q-0055
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A customer asks for an alert. Observation shows staff already see the event but cannot act because permissions block
+  the workflow.
+question: What is the best way to learn about the customer need?
+options:
+- id: a
+  text: Add a louder alert to the interface.
+- id: b
+  text: Reject the request because the event is already visible.
+- id: c
+  text: Investigate permissions before designing alerts.
+- id: d
+  text: Ask the customer to order a permission backlog item.
+answer:
+- c
+explanation:
+  correct: Observation reveals that the barrier may be action permission rather than awareness. Product discovery should clarify
+    the need.
+  wrong:
+    a: A louder alert does not enable staff to act.
+    b: The workflow problem remains even if information is visible.
+    d: The customer provides evidence but does not own Product Backlog ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - The Sprint Review is to inspect the outcome of the Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/stakeholders-and-customers
+  title: Product Owner Learning Path, Stakeholders and Customers
+  checked: '2026-12-31'
+  expect:
+  - Stakeholders and Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

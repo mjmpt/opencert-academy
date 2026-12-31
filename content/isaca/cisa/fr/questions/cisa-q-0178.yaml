@@ -1,0 +1,20 @@
+id: cisa-q-0178
+exam: cisa
+lang: fr
+scenario: Une source d’événements de sécurité cesse d’envoyer des données, mais la console reste verte.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Si la source produisait des événements l’an dernier
+  - id: b
+    text: L’existence d’un slogan écrit
+  - id: c
+    text: Surveiller la santé de la source et attribuer la réponse aux lacunes
+  - id: d
+    text: La capacité à changer le thème de la console
+explanation:
+  correct: La surveillance doit détecter les échecs de collecte et les acheminer à des responsables.
+  wrong:
+    b: Un slogan ne fait pas fonctionner un contrôle.
+    a: Une activité passée ne prouve pas l’ingestion actuelle.
+    d: L’apparence n’indique pas l’état de la source.

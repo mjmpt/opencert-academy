@@ -1,0 +1,21 @@
+id: cism-q-0075
+exam: cism
+lang: de
+scenario: Monitoringdienst eines Anbieters erfüllt Reaktionsfrist, doch Kundeneskalationen bleiben offen, da interne Eigentümer
+  außerhalb der Arbeitszeit fehlen.
+question: Welches Programmressourcenproblem sollte Leitung beheben?
+options:
+- id: a
+  text: Interne Eigentümerschaft über Anbieterübergaben abdecken
+- id: b
+  text: Nur Anbieterdefinition der Ticketbestätigung ändern
+- id: c
+  text: Zahl der Anbieter-Dashboards erhöhen
+- id: d
+  text: Anbieterbranding im Servicekatalog ändern
+explanation:
+  correct: Ende-zu-Ende-Fähigkeit umfasst Kundenverantwortliche, die nach Anbietereskalation handeln können.
+  wrong:
+    b: Anbieter erfüllt Bestätigungsmaß; Lücke liegt in ungelöster Kundenübergabe.
+    c: Dashboardzahl schafft keine Entscheidungsabdeckung.
+    d: Branding löst Befugnis und Personal außerhalb der Arbeitszeit nicht.

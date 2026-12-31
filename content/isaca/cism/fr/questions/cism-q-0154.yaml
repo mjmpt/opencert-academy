@@ -1,0 +1,21 @@
+id: cism-q-0154
+exam: cism
+lang: fr
+scenario: Un participant à l’exercice propose de prévenir les clients avant la fin de l’évaluation de l’impact. Le plan exige
+  des faits vérifiés et l’approbation du responsable de la confidentialité.
+question: Que doit observer le facilitateur pour évaluer le processus ?
+options:
+- id: a
+  text: Vérifier si le facilitateur peut expliquer le plan
+- id: b
+  text: Observer les vérifications des faits, l’approbation et le respect des délais
+- id: c
+  text: Vérifier si le groupe termine l’exercice en avance
+- id: d
+  text: Vérifier si l’équipe envoie une notification malgré l’absence de faits
+explanation:
+  correct: L’exercice doit évaluer à la fois la rapidité d’action et les contrôles requis de validation et d’approbation.
+  wrong:
+    a: La connaissance du facilitateur ne mesure pas la capacité de l’organisation à appliquer son propre plan.
+    c: Terminer rapidement ne prouve pas que les revues et approbations requises ont eu lieu.
+    d: Envoyer une notification malgré l’absence de faits contredit le plan et risque d’en diffuser un contenu inexact.

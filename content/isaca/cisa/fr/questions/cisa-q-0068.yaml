@@ -1,0 +1,20 @@
+id: cisa-q-0068
+exam: cisa
+lang: fr
+scenario: Les dirigeants reçoivent le nombre mensuel de tickets clos, mais pas l’ancienneté du retard, son impact ni les tendances.
+question: Quelle amélioration du rapport est la plus utile ?
+options:
+  - id: a
+    text: Rapporter les risques, la qualité de service et les travaux non résolus
+  - id: b
+    text: Supprimer tout contexte qualitatif
+  - id: c
+    text: Remplacer le rapport par une liste de noms
+  - id: d
+    text: Rapporter un plus grand nombre de tickets
+explanation:
+  correct: Un rapport utile à la décision montre les tendances et l’impact, pas seulement le volume d’activité.
+  wrong:
+    b: Le contexte qualitatif peut expliquer des tendances et des limites importantes.
+    d: Le volume seul n’a pas de signification.
+    c: Les noms ne décrivent pas les résultats du service.

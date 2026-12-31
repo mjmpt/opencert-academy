@@ -1,0 +1,20 @@
+id: cisa-q-0080
+exam: cisa
+lang: fr
+scenario: Un contrat de développement précise les livrables, mais pas la gestion des exigences de sécurité, des défauts et des modifications de conception.
+question: Que faut-il examiner ?
+options:
+  - id: a
+    text: La possibilité de supprimer toutes les exigences du contrat
+  - id: b
+    text: Seulement le calendrier de facturation
+  - id: c
+    text: Le plan de marketing du fournisseur
+  - id: d
+    text: Définir les responsabilités de changement, sécurité et acceptation
+explanation:
+  correct: Le cycle de livraison doit attribuer la responsabilité des changements, contrôles, défauts et acceptation.
+  wrong:
+    a: Retirer les exigences affaiblit la responsabilité.
+    c: Le marketing n’est pas un critère de contrôle.
+    b: Le calendrier de paiement ne garantit pas la livraison.

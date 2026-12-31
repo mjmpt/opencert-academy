@@ -1,0 +1,20 @@
+id: pspo-q-0004
+exam: pspo-i
+lang: zh-hans
+scenario: 诊所试点发现患者在保险信息页面放弃预约。Product Goal是简化线上预约。
+question: Product Owner首先应该做什么？
+options:
+- id: a
+  text: 把Goal改成「移除保险栏」。
+- id: b
+  text: 指示Developers保持当前流程不变直到结束。
+- id: c
+  text: 因为试点发现问题而取消Sprint。
+- id: d
+  text: 检查证据并测试原因，再决定是否改变Goal。
+explanation:
+  correct: 证据可能支持调整Backlog或试验，但预期未来状态仍可能有效。先查明原因，再判断Goal是否已经过时。
+  wrong:
+    a: 保险栏未必是原因，这样做过早选定了解决方案。
+    b: 保留Goal不代表必须坚持可能失败的方案。
+    c: 试点结果本身并不意味着Sprint Goal已经失效。

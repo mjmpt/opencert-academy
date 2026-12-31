@@ -1,0 +1,48 @@
+id: cism-q-0038
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new AI feature is approved for a limited pilot. The team has not decided what data may be entered or what condition
+  would stop the pilot.
+question: Which control should be established before pilot use?
+options:
+- id: a
+  text: Set permitted AI data, access, monitoring, and stop rules
+- id: b
+  text: Let users decide which information is safe to submit
+- id: c
+  text: Use production data first so the pilot produces realistic results
+- id: d
+  text: Rely on the supplier’s general statement that the feature is secure
+answer:
+- a
+explanation:
+  correct: A pilot needs defined scope and safeguards because it can still expose information or influence business decisions.
+  wrong:
+    b: Individual judgment without a rule creates inconsistent and potentially unsafe use.
+    c: Production data requires an approved purpose and safeguards, not just realism.
+    d: A general supplier claim does not define the organization’s use or stop criteria.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - emerging risk and threat landscape
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

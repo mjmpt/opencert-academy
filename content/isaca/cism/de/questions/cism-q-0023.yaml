@@ -1,0 +1,21 @@
+id: cism-q-0023
+exam: cism
+lang: de
+scenario: Eine Lieferanten-API überträgt Sendungsupdates in den Bestellservice eines Händlers. Die Prüfung nennt weder Zuständigkeit
+  für Ereignisvalidierung noch Lieferantenänderungen.
+question: Welche Architekturlücke ist zu beheben?
+options:
+- id: a
+  text: Vertrauensgrenze, Ereignisvalidierung und Änderungspfad abbilden
+- id: b
+  text: Farbschema des API-Diagramms
+- id: c
+  text: Reihenfolge der Projektfolien
+- id: d
+  text: Zahl der Anwendungsblöcke auf der Seite
+explanation:
+  correct: Die Servicegrenze braucht Eigentümer und Kontrollen zur Datenprüfung und Reaktion auf Lieferantenänderungen.
+  wrong:
+    b: Darstellung belegt keine Vertrauens- oder Kontrollzuständigkeit.
+    c: Präsentationsfolge behandelt fehlende Serviceentscheidungen nicht.
+    d: Komponentenzahl erklärt nicht, wie Lieferantenereignisse vertraut und bearbeitet werden.

@@ -1,0 +1,47 @@
+id: cism-q-0168
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-4b3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After endpoint isolation, the alert stops. The host remains powered and forensic collection is incomplete.
+question: How should the team verify containment?
+options:
+- id: a
+  text: Mark containment successful because the alert stopped
+- id: b
+  text: Resume normal use to see if the alert returns
+- id: c
+  text: Verify that isolation worked and monitor related signs of compromise
+- id: d
+  text: Delete the endpoint record after quarantine
+answer:
+- c
+explanation:
+  correct: The team must confirm the isolation boundary and watch for related activity without destroying evidence.
+  wrong:
+    a: A stopped alert can reflect telemetry loss rather than successful containment.
+    b: Resuming use before verifying isolation can expose the service or alter evidence.
+    d: Deleting the record removes the evidence needed to assess containment.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: '2026-12-31'
+  expect:
+  - incident containment methods
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-31
+  expect:
+  - Incident Response Recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

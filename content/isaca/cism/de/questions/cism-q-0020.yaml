@@ -1,0 +1,22 @@
+id: cism-q-0020
+exam: cism
+lang: de
+scenario: 'Eine Bank konkurriert mit drei Initiativen um begrenztes Budget: kritischen Identitätspfad schützen, unwichtiges
+  Labor erneuern und Kundenservice-Wiederherstellung verbessern.'
+question: Welche Grundlage sollte die Priorisierung leiten?
+options:
+- id: a
+  text: Welche Initiative die sichtbarste Technikvorführung bietet
+- id: b
+  text: Welches Projekt den einfachsten Zeitplan hat
+- id: c
+  text: Ziele, Risikobereitschaft, Wirkung und Abhängigkeiten bewerten
+- id: d
+  text: Gleiches Budget für jedes Team
+explanation:
+  correct: Priorisierung richtet sich nach Unternehmensergebnissen, Risiko, Abhängigkeiten und Fähigkeit, nicht allein nach
+    Sichtbarkeit oder Bequemlichkeit.
+  wrong:
+    a: Vorführung hilft vielleicht bei Kommunikation, ist allein aber keine gute Risiko- oder Geschäftspriorität.
+    b: Ein einfacher Zeitplan kann attraktiv sein, während wichtigeres Unternehmensrisiko unbehandelt bleibt.
+    d: Gleichverteilung berücksichtigt unterschiedliche Servicewirkungen und Risikostufen nicht.

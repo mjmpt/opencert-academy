@@ -1,0 +1,20 @@
+id: cisa-q-0006
+exam: cisa
+lang: es
+scenario: Un borrador de informe omite una excepción importante porque avergonzaría a un alto ejecutivo.
+question: ¿Qué respuesta aborda mejor la situación de auditoría?
+options:
+  - id: a
+    text: Evitar hablar de los resultados de auditoría con los propietarios de los procesos.
+  - id: b
+    text: Comunicar los hechos importantes a las partes adecuadas.
+  - id: c
+    text: Mantener toda la evidencia de auditoría confidencial para los destinatarios autorizados.
+  - id: d
+    text: Mantener el calendario del proyecto de la organización.
+explanation:
+  correct: Ocultar un hecho importante puede distorsionar los resultados comunicados. El auditor debe comunicar los hechos respaldados a las partes adecuadas.
+  wrong:
+    d: La gestión del calendario no justifica suprimir un resultado importante.
+    a: Los auditores pueden comunicarse con los propietarios de procesos y conservar su juicio independiente.
+    c: La confidencialidad protege la información de divulgaciones indebidas, no impide informar a destinatarios autorizados.

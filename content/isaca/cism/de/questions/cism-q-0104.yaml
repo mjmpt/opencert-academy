@@ -1,0 +1,21 @@
+id: cism-q-0104
+exam: cism
+lang: de
+scenario: Integration kann fehlgeschlagenen Entzug erneut versuchen. Wiederholung erstellt manchmal doppelte Tickets und Konto
+  bleibt aktiv.
+question: Was sollte das Design vorsehen?
+options:
+- id: a
+  text: Doppelte Versuche behandeln und Zugriffszustand abgleichen
+- id: b
+  text: Mehr Wiederholungen ohne Ergebniskontrolle
+- id: c
+  text: Alle wiederholten Ereignisse ignorieren
+- id: d
+  text: Manuelle Tabelle statt Quell- und Zielakten verwenden
+explanation:
+  correct: Integration behandelt Wiederholung sicher und prüft, ob vorgesehener Zugriffszustand erreicht ist.
+  wrong:
+    b: Mehr Versuche wiederholen Fehler und belegen keinen Entzug.
+    c: Einige Wiederholungen sind nötige Versuche und müssen verarbeitet werden.
+    d: Tabelle allein ist keine zuverlässige Quell-Zielkontrolle.

@@ -1,0 +1,21 @@
+id: cism-q-0001
+exam: cism
+lang: es
+scenario: Una red de clínicas estandariza acceso tras una fusión. Seguridad propone bloquear todo acceso de emergencia fuera
+  de la sede principal, pero el personal clínico advierte que sigue atendiendo durante cortes de red.
+question: ¿Qué debe hacer primero el responsable de seguridad?
+options:
+- id: a
+  text: Aprobar la regla central porque la coherencia es el principal resultado de gobierno
+- id: b
+  text: Mapear las necesidades asistenciales y consultar al responsable clínico
+- id: c
+  text: Pedir al proveedor de identidad que decida las necesidades de acceso
+- id: d
+  text: Posponer la decisión hasta terminar la migración
+explanation:
+  correct: Hay que comprender el propósito asistencial y el flujo operativo antes de elegir un control restrictivo.
+  wrong:
+    a: La coherencia puede ayudar, pero bloquear atención urgente puede contradecir el propósito del servicio.
+    c: El proveedor explica el producto, pero no decide la necesidad clínica ni acepta el riesgo del cliente.
+    d: El riesgo existe durante la transición y requiere una decisión temporal.

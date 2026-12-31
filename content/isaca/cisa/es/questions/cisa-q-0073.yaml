@@ -1,0 +1,20 @@
+id: cisa-q-0073
+exam: cisa
+lang: es
+scenario: Un patrocinador pide al equipo comenzar el desarrollo antes de que un responsable empresarial apruebe los resultados previstos o la autoridad de aceptación.
+question: ¿Qué brecha de gobernanza del proyecto debe identificar el auditor?
+options:
+  - id: a
+    text: El patrocinador no aumentó el presupuesto del proyecto.
+  - id: b
+    text: El proyecto carece de resultados acordados y derechos de decisión.
+  - id: c
+    text: El proyecto debería usar otro lenguaje de programación.
+  - id: d
+    text: Los desarrolladores no eligieron una combinación de colores.
+explanation:
+  correct: Los proyectos necesitan patrocinio claro, resultados empresariales, autoridad para decidir y responsabilidades de aceptación.
+  wrong:
+    a: El presupuesto puede importar, pero la brecha descrita es la falta de aprobación y titularidad.
+    d: El diseño de interfaz no es el asunto central de gobernanza.
+    c: La elección de tecnología no reemplaza la gobernanza.

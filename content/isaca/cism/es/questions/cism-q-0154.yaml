@@ -1,0 +1,21 @@
+id: cism-q-0154
+exam: cism
+lang: es
+scenario: Una persona propone avisar a clientes antes de terminar el análisis de impacto. El plan exige hechos verificados
+  y aprobación del responsable de privacidad.
+question: ¿Qué debe observar el facilitador para evaluar el proceso?
+options:
+- id: a
+  text: Si el facilitador puede explicar el plan
+- id: b
+  text: Si se verifican hechos, se obtiene aprobación y se controla el plazo
+- id: c
+  text: Si el grupo termina pronto
+- id: d
+  text: Si se envía un aviso pese a los datos faltantes
+explanation:
+  correct: El ejercicio debe probar tanto la oportunidad como la validación y aprobación requeridas.
+  wrong:
+    a: El conocimiento del facilitador no mide la capacidad de la organización para ejecutar el plan.
+    c: Terminar rápido no demuestra que se completaron las revisiones necesarias.
+    d: Enviar con datos faltantes contradice el plan y puede generar información inexacta.

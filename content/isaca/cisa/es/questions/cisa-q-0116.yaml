@@ -1,0 +1,20 @@
+id: cisa-q-0116
+exam: cisa
+lang: es
+scenario: Un equipo de incidentes resuelve un fallo de base de datos, pero no avisa al responsable de la aplicación, que sigue reintentando transacciones.
+question: ¿Cuál es la principal brecha de gestión?
+options:
+  - id: a
+    text: El motor de base de datos necesariamente tiene un defecto.
+  - id: b
+    text: El incidente se resolvió demasiado lentamente.
+  - id: c
+    text: Los responsables del servicio no tienen una respuesta coordinada.
+  - id: d
+    text: El responsable de la aplicación no debe recibir el estado.
+explanation:
+  correct: La gestión de incidentes debe coordinar a los equipos cuyas acciones afectan el comportamiento de un servicio compartido.
+  wrong:
+    a: El escenario no establece la causa.
+    b: El tiempo puede importar, pero el problema descrito es de coordinación.
+    d: Los responsables necesitan información para gestionar su servicio dependiente.

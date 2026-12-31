@@ -1,0 +1,20 @@
+id: cisa-q-0068
+exam: cisa
+lang: zh-hans
+scenario: 高管每月只收到已关闭 IT 工单数量，没有积压时长、影响或服务趋势信息。
+question: 哪项报告改进最有用？
+options:
+  - id: a
+    text: 报告风险、服务质量和未解决工作。
+  - id: b
+    text: 删除所有定性背景。
+  - id: c
+    text: 用员工姓名清单替代报告。
+  - id: d
+    text: 报告更多工单数量。
+explanation:
+  correct: 有助于决策的报告应显示趋势和影响，而不只是活动数量。
+  wrong:
+    b: 定性背景可以解释重要模式和限制。
+    d: 数量增加本身不代表绩效好坏。
+    c: 个人姓名无法描述服务结果。

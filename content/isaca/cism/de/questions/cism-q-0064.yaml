@@ -1,0 +1,22 @@
+id: cism-q-0064
+exam: cism
+lang: de
+scenario: Serviceeigentümer nahm Risiko anhand quartalsweiser Zugriffsprüfung des Anbieters an. Aktuelle Prüfung fehlt und
+  neue Supportrolle wurde hinzugefügt.
+question: Was sollte jetzt geschehen?
+options:
+- id: a
+  text: Annahme beibehalten, da frühere Prüfung genügte
+- id: b
+  text: Risikodatensatz bis zum nächsten Bericht schließen
+- id: c
+  text: Beleglücke und Zwischenreaktion neu bewerten
+- id: d
+  text: Rolle als sicher annehmen, da Anbieter sie anlegte
+explanation:
+  correct: Fehlender aktueller Beleg und neue Rolle ändern Annahmen der Risikoannahme. Eigentümer bewertet und entscheidet
+    über Zwischenmaßnahme.
+  wrong:
+    a: Früherer Beleg belegt aktuellen Zugriff nach Rollenänderung nicht.
+    b: Schließen würde offene Beleg- und Zugriffsänderung verbergen.
+    d: Vom Anbieter eingerichtete Rolle ist dadurch nicht für Kundenrisiko geeignet.

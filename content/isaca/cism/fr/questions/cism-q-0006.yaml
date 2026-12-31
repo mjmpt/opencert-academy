@@ -1,0 +1,22 @@
+id: cism-q-0006
+exam: cism
+lang: fr
+scenario: Un détaillant en ligne commence à traiter des demandes de support dans un nouveau pays. L’équipe produit veut réutiliser
+  le calendrier de conservation sans examiner les obligations locales ni le nouveau contrat fournisseur.
+question: Que doit recommander la sécurité avant le lancement?
+options:
+- id: a
+  text: Laisser le fournisseur appliquer sa durée standard et accepter le résultat
+- id: b
+  text: Copier la durée la plus longue utilisée par une unité
+- id: c
+  text: Cartographier les flux aux obligations juridiques et contractuelles
+- id: d
+  text: Attendre la première demande de suppression
+explanation:
+  correct: Nouvelle juridiction et nouveau fournisseur modifient le contexte des obligations. Cartographiez les flux réels
+    et faites confirmer les devoirs avant mise en œuvre.
+  wrong:
+    a: La durée standard peut ne pas satisfaire les devoirs du détaillant ou le contrat.
+    b: La durée la plus longue peut contredire suppression ou minimisation.
+    d: Attendre laisse l’organisation sans processus pour les obligations actuelles.

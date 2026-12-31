@@ -1,0 +1,20 @@
+id: cisa-q-0011
+exam: cisa
+lang: es
+scenario: Una unidad compartida contiene papeles de trabajo de nómina con datos personales y es legible por muchos empleados ajenos al encargo.
+question: ¿Qué debe hacer primero el auditor para proteger la información?
+options:
+  - id: a
+    text: Mover solo las capturas de pantalla a la unidad compartida.
+  - id: b
+    text: Permitir el acceso amplio hasta que termine el trabajo de campo.
+  - id: c
+    text: Limitar el acceso a los papeles de trabajo al personal de auditoría autorizado.
+  - id: d
+    text: Dar acceso al propietario del proceso para que lo gestione por el equipo.
+explanation:
+  correct: Los papeles de trabajo pueden contener información confidencial. El acceso debe limitarse durante todo el encargo.
+  wrong:
+    b: La exposición existe durante el trabajo de campo, no solo después de que termine.
+    a: Las capturas también pueden revelar información protegida y no resuelven el control de acceso.
+    d: El propietario del proceso no debe gestionar el acceso a los registros de auditoría sin autorización.

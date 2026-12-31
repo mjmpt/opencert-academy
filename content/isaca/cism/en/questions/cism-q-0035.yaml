@@ -1,0 +1,48 @@
+id: cism-q-0035
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security project is not funded this quarter. Its risk owner says the exposure remains within appetite for now,
+  but no one has set a review condition.
+question: What should be recorded with the funding decision?
+options:
+- id: a
+  text: Record residual risk owner, safeguards, and review trigger
+- id: b
+  text: A note that the security team will revisit the issue whenever time allows
+- id: c
+  text: A statement that lack of funding eliminates the project risk
+- id: d
+  text: A permanent closure status because the budget cycle has ended
+answer:
+- a
+explanation:
+  correct: The risk remains despite the funding decision. An authorized owner and review trigger keep it visible and governed.
+  wrong:
+    b: An undefined future review has no owner, timing, or trigger.
+    c: Not funding treatment does not remove the underlying exposure.
+    d: Budget closure does not resolve or eliminate the risk.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - strategic planning
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

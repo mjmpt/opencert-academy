@@ -1,0 +1,22 @@
+id: cism-q-0111
+exam: cism
+lang: fr
+scenario: Le personnel de soutien continue d’envoyer des fichiers clients sensibles par ses comptes personnels après la formation
+  annuelle. Le processus de transfert approuvé est lent et peu clair dans les cas urgents.
+question: Que doit faire d’abord le propriétaire du programme de sensibilisation ?
+options:
+- id: a
+  text: Examiner le flux de travail et le comportement avant de répéter la formation
+- id: b
+  text: Allonger le cours sans changer le processus de transfert
+- id: c
+  text: Supprimer le canal de signalement pour que le personnel ne révèle pas ses erreurs
+- id: d
+  text: Mesurer uniquement le nombre d’employés qui ont ouvert la page de formation
+explanation:
+  correct: Le comportement peut provenir de frictions dans le flux. Le propriétaire identifie les causes et fournit une voie
+    sécurisée utilisable.
+  wrong:
+    b: Une formation plus longue ne corrigera pas un processus difficile à utiliser sous contrainte de temps.
+    c: Supprimer le signalement réduit la visibilité et ne règle pas les transferts dangereux.
+    d: Les consultations de page ne montrent pas si le personnel sait utiliser le bon flux.

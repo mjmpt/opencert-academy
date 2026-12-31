@@ -1,0 +1,49 @@
+id: pspo-q-0019
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-products-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release candidate meets the Definition of Done, but only one pilot clinic has tried the workflow.
+question: What is a sound release discussion?
+options:
+- id: a
+  text: Release to every clinic because the Increment is Done.
+- id: b
+  text: Wait for the Sprint Review because release can only happen then.
+- id: c
+  text: Compare pilot evidence, risk, and value before expanding.
+- id: d
+  text: Ask each clinic to decide independently without product coordination.
+answer:
+- c
+explanation:
+  correct: Done supports a release decision but does not automatically require broad release. Consider product evidence and
+    rollout risk.
+  wrong:
+    a: An Increment being Done does not prove that wide deployment is the best option.
+    b: Scrum does not make the Sprint Review a release gate.
+    d: Local feedback matters, but uncoordinated rollout can create inconsistent product behavior.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - An Increment is a concrete stepping stone toward the Product Goal
+  - Multiple Increments may be created within a Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/managing-products-with-agility/forecasting-and-release-planning
+  title: Product Owner Learning Path, Forecasting and Release Planning
+  checked: '2026-12-31'
+  expect:
+  - Forecasting and Release Planning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

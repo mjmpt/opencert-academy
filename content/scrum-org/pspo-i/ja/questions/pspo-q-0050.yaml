@@ -1,0 +1,20 @@
+id: pspo-q-0050
+exam: pspo-i
+lang: ja
+scenario: Sprint Review中に顧客が機能を提案し、すぐ追加されると期待しています。
+question: Product Ownerはこのステークホルダー情報をどう使いますか。
+options:
+- id: a
+  text: すぐ現在のSprintに追加する。
+- id: b
+  text: フィードバックをProduct Backlog内で評価する。
+- id: c
+  text: 顧客にProduct Backlogの順序を決めてもらう。
+- id: d
+  text: 次のProduct Goalまで全ての新案を断る。
+explanation:
+  correct: Sprint Reviewの意見は適応に役立ちます。Product Ownerは検討し、Product Backlogに説明責任を持ちます。
+  wrong:
+    a: DevelopersはSprint計画を所有します。新しい要望を自動的に挿入するものではありません。
+    c: 顧客は製品判断に情報を加えますが、順序付けの責任者ではありません。
+    d: 新しい証拠があればProduct Goal期間中でもBacklogを適応できます。

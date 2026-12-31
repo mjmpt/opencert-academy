@@ -1,0 +1,20 @@
+id: cisa-q-0097
+exam: cisa
+lang: es
+scenario: Una aplicación crítica depende de una base de datos, un servicio de identidad, DNS, una ruta de red y una API de proveedor. El inventario de servicios solo enumera el servidor de aplicaciones.
+question: ¿Qué debe establecer la gestión de operaciones?
+options:
+  - id: a
+    text: Una lista de pantallas de la aplicación.
+  - id: b
+    text: Inventariar las dependencias del servicio y sus responsables.
+  - id: c
+    text: Una cantidad mayor de servidores.
+  - id: d
+    text: Un archivo de facturas del proveedor.
+explanation:
+  correct: La gestión del servicio debe comprender los componentes y dependencias que afectan su operación y recuperación.
+  wrong:
+    c: La cantidad de servidores no captura las dependencias del servicio.
+    d: Las facturas no identifican dependencias técnicas ni empresariales.
+    a: Las pantallas no establecen la arquitectura de soporte del servicio.

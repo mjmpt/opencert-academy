@@ -1,0 +1,22 @@
+id: cism-q-0034
+exam: cism
+lang: de
+scenario: Der Versorger finanziert einen Wiederherstellungspilot. Eine Datenbank wird im Zielzeitraum zurückgespielt, doch
+  Geschäftsservice hängt weiter von nicht verfügbarer Identität ab.
+question: Welcher Beleg sollte breitere Einführung freigeben?
+options:
+- id: a
+  text: Zweiter Datenbanktest mit derselben Identitätsabhängigkeit
+- id: b
+  text: Projektabschlussbescheinigung des Infrastrukturteams
+- id: c
+  text: Kostenbericht über Einhaltung des Pilotbudgets
+- id: d
+  text: Ende-zu-Ende-Wiederherstellung des Geschäftsservices testen
+explanation:
+  correct: Investition soll Servicewiederherstellung unterstützen. Ausbau hängt daher vom funktionierenden vollständigen Abhängigkeitspfad
+    ab.
+  wrong:
+    a: Erneuter Komponententest lässt Identitätsabhängigkeit ungelöst.
+    b: Bescheinigung kann Lieferung zeigen, nicht Wiederherstellungsfähigkeit.
+    c: Budgetlage beweist nicht, dass Geschäftsservice zurückkehrt.

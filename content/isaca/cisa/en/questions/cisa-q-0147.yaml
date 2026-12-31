@@ -1,0 +1,55 @@
+id: cisa-q-0147
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-5A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An organization excludes a security control because implementation is expensive, but no risk analysis or executive
+  acceptance is recorded.
+question: What is the appropriate audit focus?
+options:
+- id: a
+  text: Whether the audit team can implement it
+- id: b
+  text: Whether the cost is lower than last year
+- id: c
+  text: Whether the control is popular in the industry
+- id: d
+  text: Approve exclusions with risk treatment and review
+answer:
+- d
+explanation:
+  correct: Tailoring and exceptions need an accountable, risk-based rationale and review.
+  wrong:
+    a: Audit does not own implementation choices.
+    c: Popularity does not establish applicability.
+    b: Cost comparison alone omits exposure and alternatives.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Information Asset Security Frameworks, Standards, and Guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - security and privacy controls
+  - organizational operations and assets
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT Enterprise Governance of Information and Technology
+  checked: 2026-12-31
+  expect:
+  - governance objectives
+  - business priorities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

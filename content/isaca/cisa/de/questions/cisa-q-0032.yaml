@@ -1,0 +1,21 @@
+id: cisa-q-0032
+exam: cisa
+lang: de
+scenario: Ein Auditor vergleicht mit Skript Bankdaten von Anbietern aus Zahlungsdateien. Neue Quelldatei
+  hat andere Spaltenfolge und Datumsform.
+question: Was ist vor Ergebnisverwendung nötig?
+options:
+- id: a
+  text: Umgewandelte Felder mit bekannten Quelldatensätzen validieren.
+- id: b
+  text: Jede Abweichung als bestätigte unbefugte Änderung melden.
+- id: c
+  text: Format sei korrekt gelesen, weil Skript lief.
+- id: d
+  text: Nicht lesbare Datensätze löschen und fortfahren.
+explanation:
+  correct: Geänderte Struktur verlangt Prüfung, ob Umwandlung weiterhin richtige Daten darstellt.
+  wrong:
+    b: Abweichung braucht Untersuchung und Kontext.
+    c: Erfolgreiche Ausführung beweist keine korrekte Verarbeitung.
+    d: Ausgelassene Datensätze können verzerren und sind zu verstehen.

@@ -1,0 +1,21 @@
+id: cism-q-0146
+exam: cism
+lang: de
+scenario: Zwei Teams stufen verdächtige Anmeldung unterschiedlich als geringes Ereignis und Großvorfall ein. Schwerebegriffe
+  unterscheiden sich.
+question: Was sollte Vorfallgovernance festlegen?
+options:
+- id: a
+  text: Nach Wirkung, Umfang und Dringlichkeit klassifizieren
+- id: b
+  text: Jeden Alarm zum Großvorfall erklären
+- id: c
+  text: Lokale Labels ohne Unternehmenszuordnung behalten
+- id: d
+  text: Schwere allein nach Anbieterwert bestimmen
+explanation:
+  correct: Gemeinsame Kriterien stützen einheitliche Zuweisung und Eskalation unter Berücksichtigung des Servicekontexts.
+  wrong:
+    b: Jeder Alarm als Großvorfall überlastet und verdeckt Priorität.
+    c: Nicht zugeordnete Labels verhindern konsistente Unternehmensberichte.
+    d: Anbieterwert erfasst Geschäftswirkung und Belegsicherheit nicht allein.

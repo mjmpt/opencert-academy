@@ -1,0 +1,20 @@
+id: cisa-q-0044
+exam: cisa
+lang: fr
+scenario: Un comité de pilotage technologique se réunit chaque trimestre, mais ne reçoit les rapports d’incident qu’après les grandes pannes.
+question: Qu’est-ce qui renforcerait sa supervision ?
+options:
+  - id: a
+    text: Ajouter des réunions sans changer les informations fournies
+  - id: b
+    text: Recevoir chaque mois seulement le nombre de tickets clos
+  - id: c
+    text: Déléguer toutes les décisions au directeur informatique
+  - id: d
+    text: Fournir des informations de risque opportunes et des seuils d’escalade
+explanation:
+  correct: La supervision nécessite des informations utiles en temps voulu et une escalade lorsque les seuils sont dépassés.
+  wrong:
+    b: Le nombre de tickets peut masquer les risques d’entreprise ou les résultats de service.
+    c: La délégation ne supprime pas les responsabilités de supervision.
+    a: La fréquence des réunions ne renforce pas à elle seule la gouvernance.

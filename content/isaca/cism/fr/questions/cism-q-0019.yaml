@@ -1,0 +1,22 @@
+id: cism-q-0019
+exam: cism
+lang: fr
+scenario: Une nouvelle réglementation modifie les exigences de preuve pour le service bancaire en ligne. La stratégie actuelle
+  est revue chaque année et la prochaine revue aura lieu dans sept mois.
+question: Que doit recommander le responsable sécurité?
+options:
+- id: a
+  text: Revoir la stratégie après un changement important
+- id: b
+  text: Attendre la revue annuelle, car une stratégie ne doit pas changer en cours d’année
+- id: c
+  text: Modifier l’appétit pour le risque de l’entreprise sans approbation des dirigeants
+- id: d
+  text: Mentionner la règle dans une lettre d’information et ne pas changer le plan
+explanation:
+  correct: Un changement externe important peut invalider des hypothèses stratégiques. Il faut revoir les résultats et travaux
+    concernés avant le cycle régulier.
+  wrong:
+    b: Une cadence périodique n’empêche pas une réévaluation après un changement majeur.
+    c: L’appétit pour le risque relève d’une décision de gouvernance exécutive, pas d’un changement unilatéral de la sécurité.
+    d: Informer ne détermine pas si la stratégie ou les contrôles doivent changer.

@@ -1,0 +1,20 @@
+id: cism-q-0147
+exam: cism
+lang: de
+scenario: Hochstufenalarm betrifft externe Anmeldung zu öffentlichem Service mit sensiblen Kundendaten. Alarm ist ungeprüft.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Mit vorläufiger Stufe eskalieren und Belege validieren
+- id: b
+  text: Alarm schließen, da Ereignis nicht bestätigt ist
+- id: c
+  text: Kundennachricht vor Faktenprüfung senden
+- id: d
+  text: Bis monatlichem Einstufungstermin warten
+explanation:
+  correct: Mögliche hohe Wirkung rechtfertigt rasche Eskalation; erste Einstufung bleibt bis Prüfung vorläufig.
+  wrong:
+    b: Fehlende Bestätigung verlangt Untersuchung, nicht automatische Schließung.
+    c: Externe Kommunikation braucht geprüfte Fakten und Freigabeweg.
+    d: Mögliche wesentliche Wirkung wartet nicht bis Monatsmeeting.

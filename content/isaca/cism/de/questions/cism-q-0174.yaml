@@ -1,0 +1,21 @@
+id: cism-q-0174
+exam: cism
+lang: de
+scenario: Technik meldet saubere Systeme nach Wiederherstellung. Serviceeigentümer testete Transaktionsintegrität nicht und
+  nahm Service nicht ab.
+question: Wer genehmigt Normalbetrieb?
+options:
+- id: a
+  text: Serviceeigentümer nach validierter Wiederherstellung
+- id: b
+  text: Sicherungsanbieter nach erfolgreichem Auftrag
+- id: c
+  text: Vorfallleitung ungeachtet Servicebefugnis
+- id: d
+  text: Erste Analystin, die Malwarealarm verschwunden sieht
+explanation:
+  correct: Verantwortlicher Serviceeigentümer nimmt nach Prüfkriterien ab; Technikbelege stützen Entscheidung.
+  wrong:
+    b: Sicherungserfolg validiert Kundenserviceintegrität nicht.
+    c: Vorfallleitung ersetzt nicht automatisch delegierte Abnahme.
+    d: Alarmende belegt keine korrekten Transaktionen und Funktionen.

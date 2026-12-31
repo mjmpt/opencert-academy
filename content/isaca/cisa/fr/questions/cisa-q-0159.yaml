@@ -1,0 +1,20 @@
+id: cisa-q-0159
+exam: cisa
+lang: fr
+scenario: Une exception DLP autorise tout un service à envoyer des données classifiées à l’extérieur pour un projet fournisseur.
+question: Quelle préoccupation de gouvernance est principale ?
+options:
+  - id: a
+    text: Le fournisseur possède un site web
+  - id: b
+    text: L’exception figure dans un tableur
+  - id: c
+    text: L’exception dépasse son objectif déclaré
+  - id: d
+    text: La politique utilise le mot « classifié »
+explanation:
+  correct: Une exception doit limiter but, utilisateurs, données, destination, durée et protections.
+  wrong:
+    d: Le vocabulaire seul ne limite pas la permission.
+    b: Le format tableur n’est pas le fond de l’exception.
+    a: La présence du fournisseur ne rend pas le partage sûr.

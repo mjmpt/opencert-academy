@@ -1,0 +1,20 @@
+id: cisa-q-0059
+exam: cisa
+lang: fr
+scenario: Une équipe manque de personnel pour revoir les accès privilégiés. Des prestataires effectuent la revue, mais leur compétence n’est pas évaluée et la direction ne les supervise pas.
+question: Que doit évaluer l’auditeur ?
+options:
+  - id: a
+    text: Si la direction peut éviter toutes ses responsabilités de revue
+  - id: b
+    text: Si la liste d’accès est courte
+  - id: c
+    text: Si les prestataires coûtent moins cher que les salariés
+  - id: d
+    text: Garantir la qualification du personnel et la supervision du fournisseur
+explanation:
+  correct: La planification doit garantir un travail qualifié et une supervision responsable, y compris pour le travail externalisé.
+  wrong:
+    b: Une courte liste nécessite aussi une revue adaptée.
+    c: Le coût seul ne montre pas l’efficacité des contrôles.
+    a: La direction reste responsable du contrôle.

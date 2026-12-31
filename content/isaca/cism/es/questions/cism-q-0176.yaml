@@ -1,0 +1,21 @@
+id: cism-q-0176
+exam: cism
+lang: es
+scenario: La restauración limpia terminó aislada. Aún no se verificaron monitoreo, acceso ni conexión del proveedor antes
+  de volver a producción.
+question: ¿Qué debe comprobarse antes de liberarla?
+options:
+- id: a
+  text: Disponibilidad de un comunicado público
+- id: b
+  text: Solo si se cumplió el objetivo de tiempo
+- id: c
+  text: Configuración de seguridad, monitoreo, integridad y reconexión controlada
+- id: d
+  text: Si se puede cerrar el ticket
+explanation:
+  correct: El tiempo por sí solo no demuestra que el servicio esté seguro para reconectarse.
+  wrong:
+    a: Un comunicado no establece preparación técnica.
+    b: Cumplir el tiempo no prueba controles, monitoreo ni integridad de datos.
+    d: Cerrar el ticket es una tarea administrativa, no una validación de recuperación.

@@ -1,0 +1,22 @@
+id: cism-q-0009
+exam: cism
+lang: de
+scenario: Eine Datenflusskarte zeigt Kundenakten bei einem Unterauftragnehmer, der in der Lieferantenprüfung nicht genannt
+  ist. Der Hauptanbieter sagt, der Subunternehmer falle unter seine Standardbedingungen.
+question: Welche Belege sollte die Beschaffung zuerst anfordern?
+options:
+- id: a
+  text: Aktuellen Service und Datenverarbeitung des Unterauftragnehmers abbilden
+- id: b
+  text: Eine Erklärung, alle Unterauftragnehmer befolgten die allgemeine Sicherheitspolitik des Anbieters
+- id: c
+  text: Marketingübersicht des Unterauftragnehmers zum Datenschutzprogramm
+- id: d
+  text: Kopie der internen Zugriffspolitik des Kunden
+explanation:
+  correct: Die Organisation braucht servicespezifische Belege, die Unterauftragnehmer mit Datenzugriff und Vertragspflichten
+    verbinden.
+  wrong:
+    b: Eine allgemeine Richtlinienbehauptung nennt weder Umfang noch Kontrollen oder Pflichten dieses Unterauftragnehmers.
+    c: Marketingmaterial reicht als Beleg für konkreten Datenfluss und Vertragspflicht nicht aus.
+    d: Die interne Richtlinie des Kunden zeigt nicht, was der nachgelagerte Anbieter tut oder tun muss.

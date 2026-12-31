@@ -1,0 +1,20 @@
+id: cisa-q-0069
+exam: cisa
+lang: fr
+scenario: Le dénominateur d’une mesure change chaque mois avec l’ajout de systèmes, mais le rapport montre un pourcentage en hausse.
+question: Que doit faire l’auditeur ?
+options:
+  - id: a
+    text: Accepter l’amélioration puisque le pourcentage monte
+  - id: b
+    text: Valider la formule et la population de la mesure
+  - id: c
+    text: Comparer seulement le mois récent
+  - id: d
+    text: Recommander la suppression du dénominateur
+explanation:
+  correct: Les tendances exigent des définitions et populations stables ou expliquées.
+  wrong:
+    a: La hausse peut résulter d’un changement du dénominateur.
+    d: Un dénominateur est nécessaire pour interpréter un taux.
+    c: Un seul mois ne démontre pas une tendance.

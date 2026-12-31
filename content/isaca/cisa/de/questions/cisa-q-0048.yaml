@@ -1,0 +1,21 @@
+id: cisa-q-0048
+exam: cisa
+lang: de
+scenario: Zwei Bereiche führen Kundendatensätze mit unterschiedlichen Kennungen. Analysedienst braucht
+  konsolidierte Kundenansicht.
+question: Was muss Architektursteuerung zuerst klären?
+options:
+- id: a
+  text: Zahl der Nutzerschulungen.
+- id: b
+  text: Vom Anbieter bevorzugtes Datenmodell ohne Prüfung.
+- id: c
+  text: Informationsverantwortung und maßgebliche Datenquellen festlegen.
+- id: d
+  text: Farbpalette des Dashboards.
+explanation:
+  correct: Architektur braucht Semantik, Eigentum, Integration und maßgebliche Quellen.
+  wrong:
+    b: Anbieterangebot muss an Geschäfts- und Kontrollbedarf gemessen werden.
+    d: Darstellung löst Datenarchitektur nicht.
+    a: Schulung beseitigt widersprüchliche Kennungen oder Verantwortung nicht.

@@ -1,0 +1,50 @@
+id: cisa-q-0033
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1B5
+- cisa-1B6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A draft audit report describes a control failure but does not state the criteria or affected business risk.
+question: What revision is most important?
+options:
+- id: a
+  text: Add more technical detail without identifying the control expectation
+- id: b
+  text: Connect the condition to criteria and explain its effect
+- id: c
+  text: State that management is negligent
+- id: d
+  text: Remove the finding because impact is not yet quantified
+answer:
+- b
+explanation:
+  correct: A useful finding explains condition, criteria, and supported effect so readers understand the issue.
+  wrong:
+    a: Technical detail alone may not explain why the issue matters.
+    c: Unsupported attribution is not appropriate.
+    d: Impact can be described qualitatively when exact quantification is unavailable.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Reporting and Communication Techniques
+  - Communicate and collect feedback on audit progress, findings, results, and recommendations with stakeholders
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics
+  checked: 2026-12-31
+  expect:
+  - Inform appropriate parties of the results of work performed
+  - disclosure of all significant facts known to them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

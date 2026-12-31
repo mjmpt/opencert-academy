@@ -1,0 +1,22 @@
+id: cism-q-0137
+exam: cism
+lang: es
+scenario: Durante una caída, el personal usa hojas locales para cambios de nómina. El plan no explica
+  cómo protegerlas ni conciliarlas después.
+question: ¿Qué debe añadirse?
+options:
+- id: a
+  text: Proteger los registros alternativos y conciliarlos después
+- id: b
+  text: Conservar permanentemente las copias locales
+- id: c
+  text: Omitir la comprobación de identidad de empleados durante una interrupción
+- id: d
+  text: Borrar todos los registros temporales cuando vuelva el sistema
+explanation:
+  correct: Los registros alternativos necesitan protección, responsabilidad y un proceso controlado de
+    conciliación.
+  wrong:
+    b: Las copias permanentes pueden crear riesgos de retención y acceso sin gestionar.
+    c: Una interrupción no elimina automáticamente la necesidad de verificar la identidad de forma adecuada.
+    d: Eliminar de inmediato puede perder información necesaria para conciliar transacciones.

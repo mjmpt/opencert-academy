@@ -1,0 +1,20 @@
+id: cisa-q-0140
+exam: cisa
+lang: de
+scenario: Bei Netzausfall erfassen Beschäftigte Papierbestellungen ohne eindeutige Vorgangsnummern.
+question: Welches Risiko entsteht bei Wiederherstellung?
+options:
+- id: a
+  text: Keins bei kurzem Ausfall.
+- id: b
+  text: Garantiert geringere Kundenwirkung.
+- id: c
+  text: Doppelte oder fehlende Vorgänge beim Abgleich.
+- id: d
+  text: Nur höhere Papierkosten.
+explanation:
+  correct: Erfassung muss Vollständigkeit und Eindeutigkeit beim Nachtragen unterstützen.
+  wrong:
+    a: Auch kurzer Ausfall kann Duplikate und Lücken erzeugen.
+    d: Kosten sind nicht zentrales Abgleichrisiko.
+    b: Manuell mindert vielleicht Wirkung, garantiert aber kein Ergebnis.

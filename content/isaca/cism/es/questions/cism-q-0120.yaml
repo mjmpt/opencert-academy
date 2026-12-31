@@ -1,0 +1,22 @@
+id: cism-q-0120
+exam: cism
+lang: es
+scenario: Un proveedor añade un subcontratista de soporte que accede a logs de producción. El proveedor
+  dice que sigue la misma política, sin alcance ni evidencia.
+question: ¿Cuál es el siguiente paso?
+options:
+- id: a
+  text: Evaluar el acceso del subcontratista a través del proveedor
+- id: b
+  text: Aceptar la declaración porque el proveedor principal sigue siendo responsable
+- id: c
+  text: Dar al subcontratista acceso directo de administrador para facilitar la recopilación de evidencia
+- id: d
+  text: Eliminar todos los registros de producción para evitar la exposición del subcontratista
+explanation:
+  correct: La organización debe comprender el acceso posterior y solicitar evidencia pertinente al servicio
+    mediante la relación con su proveedor.
+  wrong:
+    b: La declaración general del proveedor no muestra el acceso ni los controles reales del subcontratista.
+    c: El acceso directo de administrador puede aumentar el riesgo y no sustituye la evidencia.
+    d: Eliminar registros debilita la investigación y no resuelve la supervisión del proveedor.

@@ -1,0 +1,49 @@
+id: cism-q-0047
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-2a3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A hospital’s imaging service has a low risk score because no outage has been recorded. Its only restore test failed,
+  and clinicians rely on the service for urgent decisions.
+question: Which assessment input should change the rating discussion?
+options:
+- id: a
+  text: The absence of an incident record as the only evidence
+- id: b
+  text: Validate restore evidence and clinical impact
+- id: c
+  text: The number of servers in the imaging environment
+- id: d
+  text: The vendor’s general availability statement
+answer:
+- b
+explanation:
+  correct: The failed restore and clinical impact directly inform control effectiveness and consequence. They should be included
+    in the assessment.
+  wrong:
+    a: No recorded outage does not prove that recovery capability is effective.
+    c: Server count alone does not establish service impact or restoration capability.
+    d: A general statement does not demonstrate this hospital’s restore result or dependency.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - risk assessment and analysis
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: Guide for Conducting Risk Assessments
+  checked: 2026-12-31
+  expect:
+  - Guide for Conducting Risk Assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

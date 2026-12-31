@@ -1,0 +1,20 @@
+id: cism-q-0093
+exam: cism
+lang: de
+scenario: Organisation wählt Monitoringfunktion, da sie im Produktpaket enthalten ist. Niemand ist für Alarmprüfung zuständig.
+question: Was ist vor Vertrauen auf Funktion zu klären?
+options:
+- id: a
+  text: Alarmverantwortung, Prüfung, Schwelle und Belegbedarf benennen
+- id: b
+  text: Reihenfolge der Produktpaketpräsentation
+- id: c
+  text: Zahl der Dashboards pro Abteilung
+- id: d
+  text: Bevorzugte Alarmfarben des Anbieters
+explanation:
+  correct: Erkennung braucht Eigentümer und Reaktionsablauf für sinnvolles Risikoziel.
+  wrong:
+    b: Präsentation schafft keine Betriebszuständigkeit.
+    c: Dashboardzahl zeigt nicht, ob jemand Alarme prüft.
+    d: Farben legen Eskalation oder Befugnis nicht fest.

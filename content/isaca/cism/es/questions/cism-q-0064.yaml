@@ -1,0 +1,22 @@
+id: cism-q-0064
+exam: cism
+lang: es
+scenario: Un dueño aceptó riesgo usando la revisión trimestral de acceso del proveedor. Falta la revisión
+  más reciente y se añadió un rol nuevo de soporte.
+question: ¿Qué debe ocurrir ahora?
+options:
+- id: a
+  text: Mantener la aceptación porque la revisión trimestral anterior fue satisfactoria
+- id: b
+  text: Cerrar el registro de riesgo hasta que el proveedor entregue el próximo informe
+- id: c
+  text: Reevaluar la brecha de evidencia y la respuesta provisional
+- id: d
+  text: Suponer que el rol es seguro porque lo creó el proveedor
+explanation:
+  correct: La falta de evidencia actual y el nuevo rol de soporte afectan las premisas de la aceptación.
+    La persona responsable debe reevaluar y decidir una medida provisional.
+  wrong:
+    a: La evidencia anterior no demuestra el acceso actual después de un cambio de rol.
+    b: Cerrar el registro ocultaría un cambio de acceso y una brecha de evidencia que siguen sin resolverse.
+    d: Que el proveedor haya creado un rol no demuestra que sea adecuado para el riesgo del cliente.

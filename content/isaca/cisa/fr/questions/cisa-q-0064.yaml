@@ -1,0 +1,20 @@
+id: cisa-q-0064
+exam: cisa
+lang: fr
+scenario: Un fournisseur est approuvé pour le support de production, mais son contrat ne précise pas le retrait d’accès lors des départs.
+question: Quel contrôle de supervision est le plus pertinent ?
+options:
+  - id: a
+    text: Maintenir un accès permanent pour accélérer les réponses
+  - id: b
+    text: Attribuer et rapprocher les accès actifs du fournisseur
+  - id: c
+    text: Examiner seulement les factures de support
+  - id: d
+    text: Compter sur le fournisseur pour se souvenir des départs
+explanation:
+  correct: Les accès tiers exigent des contrôles de cycle de vie et des preuves de retrait dès qu’ils ne sont plus nécessaires.
+  wrong:
+    d: La mémoire informelle n’est pas une gouvernance d’accès fiable.
+    a: Un accès permanent augmente l’exposition et doit être limité.
+    c: Les factures n’identifient pas les privilèges actifs.

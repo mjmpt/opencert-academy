@@ -1,0 +1,20 @@
+id: cisa-q-0065
+exam: cisa
+lang: es
+scenario: Un proveedor informa que todos los incidentes se resolvieron dentro de su objetivo. La organización no registra el impacto en clientes ni si las correcciones evitaron que se repitieran.
+question: ¿Qué debe añadir la gestión del desempeño del proveedor?
+options:
+  - id: a
+    text: Solo más reuniones de estado con el proveedor.
+  - id: b
+    text: Exigir al proveedor que informe menos incidentes.
+  - id: c
+    text: Medir resultados de negocio, impacto y acciones correctivas.
+  - id: d
+    text: Suponer que cumplir los objetivos demuestra la calidad del servicio.
+explanation:
+  correct: La supervisión del desempeño debe evaluar los resultados y si los incidentes generan cambios eficaces.
+  wrong:
+    a: Más reuniones no garantizan evidencia útil para decidir.
+    d: Los objetivos quizá omitan resultados para clientes o causas recurrentes.
+    b: Suprimir la cantidad de incidentes reduce la transparencia.

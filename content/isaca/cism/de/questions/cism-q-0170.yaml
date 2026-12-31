@@ -1,0 +1,20 @@
+id: cism-q-0170
+exam: cism
+lang: de
+scenario: Rechtsberatung nennt Meldefrist vor nächstem Vorstandstermin. Team hat vorläufige eingegrenzte Wirkungsanalyse.
+question: Was sollte geschehen?
+options:
+- id: a
+  text: Auf endgültige Technikdetails warten
+- id: b
+  text: Delegierten Freigabeweg für Frist nutzen
+- id: c
+  text: Anbieter Kundenbericht senden lassen
+- id: d
+  text: Vorläufige Analyse ungeprüft veröffentlichen
+explanation:
+  correct: Organisation nutzt befugte Eskalation und Freigabe, um Frist mit belegten Fakten einzuhalten.
+  wrong:
+    a: Warten kann Frist verpassen, obwohl vorläufige Meldung möglich ist.
+    c: Anbieter meldet nicht im Namen des Kunden, sofern Vereinbarung dies nicht zuweist.
+    d: Ungeprüfte Analyse kann Pflichtfakten auslassen oder Gewissheit übertreiben.

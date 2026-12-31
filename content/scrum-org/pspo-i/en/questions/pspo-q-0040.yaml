@@ -1,0 +1,48 @@
+id: pspo-q-0040
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-teams-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new compliance constraint appears during a Sprint. The goal is still valuable, but one selected item is infeasible.
+question: What should happen?
+options:
+- id: a
+  text: Keep all selected items even if the plan no longer works.
+- id: b
+  text: The Product Owner assigns replacement work to each person.
+- id: c
+  text: Cancel the Sprint because any constraint invalidates the plan.
+- id: d
+  text: Developers and the Product Owner renegotiate scope while preserving the Sprint Goal.
+answer:
+- d
+explanation:
+  correct: Scope can be clarified and renegotiated as more is learned. Developers adapt their plan; the Product Owner helps
+    with product tradeoffs.
+  wrong:
+    a: The Sprint plan can change as evidence appears.
+    b: The Product Owner does not assign individual work.
+    c: A new constraint does not automatically make the goal obsolete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - They are also self-managing, meaning they internally decide who does what, when, and how
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

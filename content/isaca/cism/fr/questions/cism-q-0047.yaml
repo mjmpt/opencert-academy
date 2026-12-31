@@ -1,0 +1,22 @@
+id: cism-q-0047
+exam: cism
+lang: fr
+scenario: Le service d’imagerie d’un hôpital a un score de risque faible car aucune panne n’est enregistrée. Son seul test
+  de restauration a échoué et les cliniciens en dépendent pour les décisions urgentes.
+question: Quelle donnée doit changer la discussion sur la note?
+options:
+- id: a
+  text: L’absence d’incident comme seule preuve
+- id: b
+  text: Valider la preuve de restauration et l’impact clinique
+- id: c
+  text: Le nombre de serveurs dans l’environnement d’imagerie
+- id: d
+  text: La déclaration générale de disponibilité du fournisseur
+explanation:
+  correct: L’échec de restauration et l’impact clinique renseignent directement sur l’efficacité du contrôle et les conséquences.
+    Ils doivent entrer dans l’évaluation.
+  wrong:
+    a: L’absence de panne enregistrée ne prouve pas l’efficacité de la reprise.
+    c: Le nombre de serveurs ne précise ni l’impact sur le service ni la capacité de restauration.
+    d: Une déclaration générale ne démontre pas le résultat de restauration ni les dépendances de cet hôpital.

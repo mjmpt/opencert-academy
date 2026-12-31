@@ -1,0 +1,21 @@
+id: cisa-q-0126
+exam: cisa
+lang: de
+scenario: Serviceeigentümer akzeptiert Ziel, das nur erreichbar ist, wenn Kundenteam innerhalb Zeitfenster
+  Zugriff gewährt.
+question: Was soll Vereinbarung klären?
+options:
+- id: a
+  text: Anbieter sei für jede Abhängigkeit verantwortlich.
+- id: b
+  text: Eigentümer von Abhängigkeiten und Servicemessungen definieren.
+- id: c
+  text: Verzögerungen ohne Dokumentation ausschließen.
+- id: d
+  text: Nur Anbietergebühr.
+explanation:
+  correct: Ziele brauchen klare Zuständigkeit und Behandlung von Abhängigkeiten für faire Bewertung.
+  wrong:
+    c: Ausschlüsse sind offen zu definieren.
+    d: Gebühr bestimmt betriebliche Verantwortung nicht.
+    a: Anbieter kontrolliert nicht jede Kundenabhängigkeit.

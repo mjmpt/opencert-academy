@@ -1,0 +1,21 @@
+id: cisa-q-0026
+exam: cisa
+lang: de
+scenario: Neue automatisierte Kontrolle lief erst ab Mitte des Prüfzeitraums. Der ganze Quartalszeitraum
+  ist zu beurteilen.
+question: Wie sollte der Test gestaltet sein?
+options:
+- id: a
+  text: Nur Tag der Installation testen.
+- id: b
+  text: Frühere Zeit ohne Beschreibung auslassen.
+- id: c
+  text: Aktuelle Kontrolle rückwirkend für Quartal annehmen.
+- id: d
+  text: Jeden Zeitraum unter der jeweils geltenden Kontrolle testen.
+explanation:
+  correct: Population berücksichtigt Gestaltung und Betrieb der Kontrolle in jedem Zeitraum.
+  wrong:
+    a: Ein Installationstag belegt keinen Betrieb im ganzen Zeitraum.
+    c: Spätere Kontrolle darf nicht als früher wirksam unterstellt werden.
+    b: Ausgeschlossener Zeitraum muss offengelegt und bewertet werden.

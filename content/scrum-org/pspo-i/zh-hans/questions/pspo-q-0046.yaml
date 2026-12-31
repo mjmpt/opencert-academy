@@ -1,0 +1,20 @@
+id: pspo-q-0046
+exam: pspo-i
+lang: zh-hans
+scenario: 发布窗口固定，但不同客户的迁移时间差异很大。
+question: 哪种发布或预测决策最有依据？
+options:
+- id: a
+  text: 承诺在固定日期完成所有迁移。
+- id: b
+  text: 预测可选方案并说明迁移假设。
+- id: c
+  text: 等所有客户迁移完再做预测。
+- id: d
+  text: 要求Developers夜间工作以减少变化。
+explanation:
+  correct: Product Owner应说明已知事项、迁移依赖以及范围或时间可能如何改变。
+  wrong:
+    a: 日期固定不能让多变的迁移工作变得可预测。
+    c: 明确假设后仍可作出有用预测。
+    d: 加班无法消除依赖风险，也不能保护质量。

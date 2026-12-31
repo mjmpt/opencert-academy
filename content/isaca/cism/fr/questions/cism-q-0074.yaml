@@ -1,0 +1,21 @@
+id: cism-q-0074
+exam: cism
+lang: fr
+scenario: Un nouveau centre de distribution utilisera un contact sécurité local pendant les pannes réseau. Cette personne
+  n’a pas été formée et ne peut pas isoler les équipements.
+question: Que faut-il régler avant de compter sur ce rôle local?
+options:
+- id: a
+  text: La marque Wi-Fi et le thème de bureau du site
+- id: b
+  text: Un tableau central plus grand avec davantage de panneaux d’alerte
+- id: c
+  text: Former chaque rôle à ses tâches, escalades et preuves requises
+- id: d
+  text: Un accusé de lecture des règles par tout le personnel
+explanation:
+  correct: La ressource a besoin de capacités, d’autorité et de procédures sûres définies avant d’aider la réponse.
+  wrong:
+    a: La marque ne montre pas que le contact peut accomplir le travail attribué.
+    b: Un tableau central ne fournit ni autorité locale ni procédure de panne.
+    d: L’accusé de lecture ne prouve pas que le contact peut effectuer la tâche d’incident.

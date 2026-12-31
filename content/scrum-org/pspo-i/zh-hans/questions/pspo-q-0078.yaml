@@ -1,0 +1,20 @@
+id: pspo-q-0078
+exam: pspo-i
+lang: zh-hans
+scenario: Sprint Goal仍有价值，但一个已选事项现在显得过大。
+question: 哪项Scrum职责应引导团队的回应？
+options:
+- id: a
+  text: Product Owner必须让原事项保持不变。
+- id: b
+  text: 与Developers重新协商范围并保留目标。
+- id: c
+  text: Scrum Master替Developers拆分工作。
+- id: d
+  text: 有一项过大就取消Sprint。
+explanation:
+  correct: 团队学习后可以澄清和重新协商范围。Developers调整计划，Product Owner参与产品取舍。
+  wrong:
+    a: 目标仍有效时可以改变已选工作。
+    c: Scrum Master不指挥实现任务。
+    d: 事项过大不会自动让Goal失效。

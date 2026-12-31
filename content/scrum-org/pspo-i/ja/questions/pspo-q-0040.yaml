@@ -1,0 +1,20 @@
+id: pspo-q-0040
+exam: pspo-i
+lang: ja
+scenario: Sprint中に新しいコンプライアンス制約が現れました。Goalには価値がありますが、選択した項目の一つは実現できません。
+question: どうすべきですか。
+options:
+- id: a
+  text: 計画が機能しなくても全項目を維持する。
+- id: b
+  text: Product Ownerが一人ずつ代替作業を割り当てる。
+- id: c
+  text: 制約が一つ出たのでSprintを中止する。
+- id: d
+  text: Developersと範囲を再交渉し、Goalを保つ。
+explanation:
+  correct: 学びが増えたら範囲を明確にして再交渉できます。Developersは計画を適応し、Product Ownerは製品上のトレードオフを支援します。
+  wrong:
+    a: 証拠が得られればSprint計画は変えられます。
+    b: Product Ownerは個人に作業を割り当てません。
+    c: 新しい制約だけでGoalが陳腐化するとは限りません。

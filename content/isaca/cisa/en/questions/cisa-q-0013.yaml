@@ -1,0 +1,49 @@
+id: cisa-q-0013
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: After an acquisition, executives want an audit team to recommend an access model and help configure roles.
+question: What should the audit leader clarify before accepting the work?
+options:
+- id: a
+  text: Define advisory scope and safeguard future assurance work
+- id: b
+  text: That evidence requirements can be skipped because the work is advisory
+- id: c
+  text: That the audit team will own the access approvals
+- id: d
+  text: That a later audit may assume the proposed design is effective
+answer:
+- a
+explanation:
+  correct: The team should define advisory responsibilities and address any self-review threat if it later audits the design.
+  wrong:
+    d: A design proposal is not evidence that the control works.
+    c: Management must retain ownership of access decisions.
+    b: Advisory work still needs clear scope and suitable work records.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Types of Audits, Assessments, and Reviews
+  - Plan an audit to determine whether information systems are protected
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+  - building effective security and privacy assessment plans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

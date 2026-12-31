@@ -1,0 +1,21 @@
+id: cisa-q-0014
+exam: cisa
+lang: de
+scenario: Eine Aufsichtsbehörde verlangt Belege, dass eine bestimmte Kontrolle im Vorquartal funktionierte.
+  Der interne Plan sieht eine breitere Prüfung nächstes Jahr vor.
+question: Welche Reaktion ist am geeignetsten?
+options:
+- id: a
+  text: Kontrolleigentümer ohne Bestätigung ihre Funktion bescheinigen lassen.
+- id: b
+  text: Gezielten Auftrag mit klaren Kriterien und Zeitraum planen.
+- id: c
+  text: Unverwandten Bericht aus dem Vorjahr senden.
+- id: d
+  text: Unabhängig von der Anfrage bis zur breiten Prüfung warten.
+explanation:
+  correct: Ein gezielter Auftrag kann Kontrolle und Zeitraum mit passenden Belegen untersuchen.
+  wrong:
+    a: Bestätigung des Eigentümers kann Kontext liefern, ersetzt aber keine Bestätigung.
+    c: Der Bericht betrifft weder angefragte Periode noch Kontrolle.
+    d: Der Prüfungsplan ist relevant, beseitigt aber keinen aktuellen Zusicherungsbedarf.

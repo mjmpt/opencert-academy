@@ -1,0 +1,21 @@
+id: cism-q-0109
+exam: cism
+lang: de
+scenario: Schwachstellenkorrektur wurde bereitgestellt und Ticket geschlossen. Späterer Scan findet Problem auf Produktionshost
+  außerhalb ursprünglichen Änderungsumfangs.
+question: Was sollte prüfende Person tun?
+options:
+- id: a
+  text: Population prüfen und vorgesehenen Umfang erneut testen
+- id: b
+  text: Feststellung behalten als geschlossen, da ein System gepatcht ist
+- id: c
+  text: Jede Sicherheitsfeststellung im Unternehmen wieder öffnen
+- id: d
+  text: Host aus Dashboard ausschließen
+explanation:
+  correct: Prüfperson klärt beabsichtigte Population und ob Korrektur gesamten Umfang erfasste, bevor sie Abschluss bewertet.
+  wrong:
+    b: Ein gepatchtes System belegt nicht, dass gesamte betroffene Population korrigiert wurde.
+    c: Beleg betrifft definierten Umfang und rechtfertigt kein Öffnen anderer Fälle.
+    d: Host auszuschließen verbirgt Lücke statt sie zu lösen.

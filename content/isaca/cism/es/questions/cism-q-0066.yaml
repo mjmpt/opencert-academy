@@ -1,0 +1,23 @@
+id: cism-q-0066
+exam: cism
+lang: es
+scenario: Una plataforma de investigación tiene zonas de red separadas, pero todos los flujos usan la
+  misma identidad de servicio y pueden escribir en el mismo almacén.
+question: ¿Qué cuestión debe atender arquitectura?
+options:
+- id: a
+  text: Controlar la identidad de las cargas de trabajo y la autorización de los datos
+- id: b
+  text: Revisar el ancho de cada zona de red en el diagrama
+- id: c
+  text: Cambiar la imagen de marca de la interfaz del proyecto
+- id: d
+  text: Cambiar el orden de presentación de las diapositivas de arquitectura
+explanation:
+  correct: La separación de red no distingue las acciones del flujo de trabajo ni limita el acceso a los
+    datos. Hay que definir los límites de identidad y autorización de las cargas.
+  wrong:
+    b: El tamaño de la zona puede importar, pero no aborda las identidades compartidas ni el acceso común
+      de escritura.
+    c: La imagen de marca de la interfaz no guarda relación con la brecha de arquitectura de acceso descrita.
+    d: El orden de presentación no cambia las protecciones de identidad y datos del servicio.

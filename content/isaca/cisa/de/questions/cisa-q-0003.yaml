@@ -1,0 +1,24 @@
+id: cisa-q-0003
+exam: cisa
+lang: de
+scenario: Ein Team entdeckt bei Tests von Zugriffsgenehmigungen personenbezogene Payroll-Daten.
+  Eine Kollegin außerhalb des Auftrags bittet für eine Präsentation um eine Kopie.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Die Anfrage ablehnen und nur genehmigte Auftragsinformationen teilen.
+- id: b
+  text: Die Datei nach Entfernen der Mitarbeiternamen senden.
+- id: c
+  text: Die ganze Datei teilen, weil die Kollegin für dieselbe Organisation arbeitet.
+- id: d
+  text: Die Datei unter einem öffentlichen Link mit Ablaufdatum hochladen.
+explanation:
+  correct: Prüfungsinformationen müssen vertraulich bleiben und dürfen nicht an unberechtigte
+    Personen gehen. Entfernte Namen beseitigen nicht unbedingt alle identifizierenden
+    Angaben.
+  wrong:
+    c: Eine Beschäftigung in derselben Organisation begründet keinen berechtigten
+      Informationsbedarf.
+    d: Ein öffentlicher Link ist kein genehmigter vertraulicher Übermittlungsweg.
+    b: Teilweise Maskierung belegt weder eine Berechtigung noch eine sichere Offenlegung.

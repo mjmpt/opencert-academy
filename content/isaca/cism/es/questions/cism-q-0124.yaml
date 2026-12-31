@@ -1,0 +1,22 @@
+id: cism-q-0124
+exam: cism
+lang: es
+scenario: El informe al consejo aparece verde aunque un hallazgo crítico del proveedor está vencido. El
+  patrocinador debe decidir si acepta la demora o exige salvaguarda temporal.
+question: ¿Qué debe incluir el informe?
+options:
+- id: a
+  text: Informar antigüedad, impacto, responsable, opciones y fecha de decisión
+- id: b
+  text: Mostrar solo la puntuación general verde para no distraer a la junta
+- id: c
+  text: Incluir la marca del proveedor y su historial de productos
+- id: d
+  text: Añadir una puntuación nueva sin explicar sus componentes
+explanation:
+  correct: La junta necesita contexto específico, opciones, responsabilidad y plazos para decidir sobre
+    el riesgo vencido.
+  wrong:
+    b: Un agregado verde puede ocultar una excepción que requiere una decisión de la dirección.
+    c: La marca y el historial no describen el hallazgo actual ni la decisión necesaria.
+    d: Una puntuación sin explicar no respalda una decisión defendible.

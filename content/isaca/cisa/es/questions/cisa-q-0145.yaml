@@ -1,0 +1,20 @@
+id: cisa-q-0145
+exam: cisa
+lang: es
+scenario: Se adopta un marco de control en toda la empresa, pero los propietarios de sistemas no pueden explicar qué controles aplican a sus servicios.
+question: ¿Qué debe proporcionar la gobernanza?
+options:
+  - id: a
+    text: Un logotipo de certificación en la página de cada servicio.
+  - id: b
+    text: El requisito de implementar todos los controles sin adaptación.
+  - id: c
+    text: Adaptar los controles al riesgo y definir la evidencia.
+  - id: d
+    text: Solo un recordatorio anual de la política.
+explanation:
+  correct: El uso de un marco debe definir controles pertinentes, responsables y evidencia de aseguramiento para el alcance real.
+  wrong:
+    d: Los recordatorios no establecen aplicabilidad ni operación.
+    b: La adopción indiscriminada puede ser inadecuada y no demuestra implementación.
+    a: La marca no es evidencia de control.

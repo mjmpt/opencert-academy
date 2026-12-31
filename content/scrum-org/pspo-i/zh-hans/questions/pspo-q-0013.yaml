@@ -1,0 +1,20 @@
+id: pspo-q-0013
+exam: pspo-i
+lang: zh-hans
+scenario: 功能代码已合并，但必需的无障碍检查尚未通过。利益相关者要求标为Done。
+question: Product Owner应该如何报告？
+options:
+- id: a
+  text: 达到Definition of Done之前，它不属于Increment。
+- id: b
+  text: 代码合并后就是Done。
+- id: c
+  text: 只要利益相关者接受风险，该项就完成。
+- id: d
+  text: 为了避免显示未完成工作，暂时从定义中删除无障碍检查。
+explanation:
+  correct: 未满足Definition of Done的工作不属于Increment。产品状态必须保持透明。
+  wrong:
+    b: 仅合并代码并不能证明工作可用或Done。
+    c: 利益相关者接受风险也不会取消团队约定的质量边界。
+    d: 改变质量标准来掩盖未完成工作会损害透明度。

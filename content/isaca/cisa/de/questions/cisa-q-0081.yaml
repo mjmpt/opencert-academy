@@ -1,0 +1,21 @@
+id: cisa-q-0081
+exam: cisa
+lang: de
+scenario: Projekt führt getrennte Entwurfs- und Testakten, zentrale Anforderung lässt sich aber keinem
+  Test oder Betrieb zuordnen.
+question: Welche Zusicherungssorge ist am direktesten?
+options:
+- id: a
+  text: Problem ist gelöst, wenn Nutzer Freigabenotiz unterschreibt.
+- id: b
+  text: Zentrale Anforderungen durch Entwurf, Test und Betrieb verfolgen.
+- id: c
+  text: Genehmigte Anforderung gilt als umgesetzt.
+- id: d
+  text: Projekt hat zu viele Dokumentformate.
+explanation:
+  correct: Rückverfolgbarkeit zeigt, dass Anforderungen entworfen, getestet und in Betrieb überführt wurden.
+  wrong:
+    c: Genehmigung beweist keine Umsetzung oder Validierung.
+    a: Freigabebestätigung beweist Kontrollanforderung nicht.
+    d: Format ist zweitrangig gegenüber vollständiger Verknüpfung.

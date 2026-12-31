@@ -1,0 +1,20 @@
+id: cisa-q-0088
+exam: cisa
+lang: es
+scenario: Un desarrollador puede modificar directamente la configuración de producción y abrir después un ticket de cambio para describir el trabajo.
+question: ¿Qué debilidad de control de cambios debe abordarse?
+options:
+  - id: a
+    text: El ticket contiene demasiados detalles.
+  - id: b
+    text: Los cambios pueden eludir la aprobación y la revisión independiente.
+  - id: c
+    text: El desarrollador tiene experiencia técnica.
+  - id: d
+    text: El entorno de producción está documentado.
+explanation:
+  correct: Los cambios de alto riesgo necesitan autorización controlada e implementación rastreable, con excepciones de emergencia adecuadas.
+  wrong:
+    a: El nivel de detalle no debilita el proceso.
+    d: La documentación es útil, pero no gobierna los cambios.
+    c: La competencia no sustituye la autorización ni la supervisión.

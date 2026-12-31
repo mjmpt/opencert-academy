@@ -1,0 +1,24 @@
+id: cism-q-0095
+exam: cism
+lang: es
+scenario: Un control de nube se seleccionó para el diseño inicial. Ahora el servicio procesa otra categoría
+  de datos e incorpora un proveedor de identidad externo.
+question: ¿Qué debe hacer el dueño del control?
+options:
+- id: a
+  text: Reevaluar los cambios en los riesgos de datos e identidad
+- id: b
+  text: Suponer que la selección original sigue siendo eficaz porque el nombre del servicio no cambió
+- id: c
+  text: Quitar el control del registro de arquitectura
+- id: d
+  text: Esperar a que ocurra un fallo del control antes de revisar el diseño
+explanation:
+  correct: Los cambios importantes pueden invalidar las premisas de un control y deben activar una revisión
+    de su diseño y eficacia.
+  wrong:
+    b: Que el nombre del servicio no cambie no significa que sigan iguales las premisas sobre datos, identidad
+      o riesgo.
+    c: Eliminar el registro oculta la necesidad de evaluar el cambio.
+    d: Esperar a que ocurra un fallo puede permitir una exposición evitable y no es un disparador adecuado
+      para revisar.

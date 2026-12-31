@@ -1,0 +1,20 @@
+id: cisa-q-0019
+exam: cisa
+lang: fr
+scenario: Le propriétaire du contrôle dit qu’un superviseur examine chaque rapport d’exception. L’auditeur constate que le rapport omet les transactions traitées par un nouveau canal.
+question: Quel est le principal problème de conception ?
+options:
+  - id: a
+    text: Conclure à l’efficacité du contrôle puisqu’une revue a eu lieu
+  - id: b
+    text: Exclure le nouveau canal jusqu’à l’année prochaine
+  - id: c
+    text: Faire examiner les rapports plus souvent, quelle que soit leur couverture
+  - id: d
+    text: Le contrôle omet des transactions pertinentes
+explanation:
+  correct: Une revue ne peut pas traiter les exceptions qu’un rapport n’inclut pas. L’exhaustivité de la population relève de la conception.
+  wrong:
+    a: Le fait qu’une revue ait eu lieu ne prouve pas que le contrôle est bien conçu.
+    b: Un nouveau canal peut créer une exposition actuelle qui doit être évaluée.
+    c: La fréquence ne corrige pas une population incomplète.

@@ -1,0 +1,21 @@
+id: cisa-q-0030
+exam: cisa
+lang: de
+scenario: Ein Händler hat Millionen Verkaufsdaten. Auditor sucht doppelte Rückerstattungen und will Kontrollfehler
+  untersuchen.
+question: Welches Vorgehen ist am stärksten?
+options:
+- id: a
+  text: Jeden markierten Datensatz als bestätigten Verlust werten.
+- id: b
+  text: Nur vom Rückerstattungsmanager gewählte Datensätze prüfen.
+- id: c
+  text: Analyseausgabe ohne Datenprüfung verwenden.
+- id: d
+  text: Analyse zum Markieren nutzen und mögliche Ausnahmen validieren.
+explanation:
+  correct: Analyse lenkt Verfahren, aber Daten und Ausnahmen sind vor Schlussfolgerung zu validieren.
+  wrong:
+    b: Von Management gewählte Fälle können relevante Ausnahmen auslassen.
+    a: Markierung ist ein möglicher Ausnahmefall, kein Verlustbeweis.
+    c: Ungeprüfte Daten oder Logik können irreführen.

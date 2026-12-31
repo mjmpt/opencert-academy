@@ -1,0 +1,20 @@
+id: cisa-q-0169
+exam: cisa
+lang: es
+scenario: Se informa la pérdida de un dispositivo móvil, pero su perfil de gestión no se conectó desde la semana anterior.
+question: ¿Qué capacidad de respuesta debe probarse?
+options:
+  - id: a
+    text: Si el usuario tiene un teléfono nuevo.
+  - id: b
+    text: Si la política móvil está disponible en línea.
+  - id: c
+    text: Contener el acceso y proteger datos en dispositivos móviles desconectados.
+  - id: d
+    text: Si el dispositivo se compró recientemente.
+explanation:
+  correct: Los procedimientos para dispositivos perdidos deben considerar demoras de comunicación con la gestión y exposición de credenciales.
+  wrong:
+    d: La fecha de compra no mitiga el acceso.
+    a: Un reemplazo no contiene el dispositivo perdido.
+    b: Que la política esté disponible no ejecuta la contención.

@@ -1,0 +1,21 @@
+id: cism-q-0124
+exam: cism
+lang: de
+scenario: Vorstandsunterlage ist grün, kritische Lieferantenfeststellung aber überfällig. Sponsor muss Verzögerung annehmen
+  oder Zwischenschutz verlangen.
+question: Was sollte Bericht enthalten?
+options:
+- id: a
+  text: Alter, Wirkung, Eigentümer, Optionen und Entscheidungsdatum melden
+- id: b
+  text: Nur Gesamtwert zeigen, um Vorstand nicht abzulenken
+- id: c
+  text: Lieferantenbranding und Produkthistorie
+- id: d
+  text: Neuen Wert ohne Eingaben erklären
+explanation:
+  correct: Vorstand braucht Kontext, Optionen, Eigentümer und Zeitpunkt für informierte Entscheidung zum überfälligen Risiko.
+  wrong:
+    b: Grüner Aggregatwert kann handlungsbedürftige Ausnahme verbergen.
+    c: Marke und Historie beschreiben weder aktuelle Feststellung noch Entscheidung.
+    d: Unerklärter Wert stützt keine belastbare Entscheidung.

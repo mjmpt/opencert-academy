@@ -1,0 +1,50 @@
+id: cisa-q-0119
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A8
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A patch deployment reports success for all hosts, but the inventory includes servers that were offline during the
+  deployment window.
+question: What should the auditor verify?
+options:
+- id: a
+  text: Verify installation and follow up on offline systems
+- id: b
+  text: Whether the deployment email was sent
+- id: c
+  text: Whether the servers are physically in the same room
+- id: d
+  text: Whether the patch was approved by procurement
+answer:
+- a
+explanation:
+  correct: Deployment status should be reconciled with actual host state and follow-up for unreachable systems.
+  wrong:
+    d: Procurement approval does not verify deployment.
+    b: Email delivery does not prove installation.
+    c: Physical location does not establish patch state.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - IT Change, Configuration, and Patch Management
+  - Evaluate the organization's change, configuration, release, and patch management programs
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Configuration Management
+  - System and Information Integrity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: cism-q-0119
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A critical supplier will exit a service next year. The organization has a contract termination clause but has never
+  tested data return, access removal, or transition support.
+question: What should the service owner request?
+options:
+- id: a
+  text: Plan the transition, data handling, access removal and evidence of completion
+- id: b
+  text: A copy of the termination clause as the only continuity evidence
+- id: c
+  text: A promise that the supplier will retain all records indefinitely
+- id: d
+  text: An immediate shutdown before an alternate service is prepared
+answer:
+- a
+explanation:
+  correct: Exit readiness requires operational steps and evidence, not only a contractual right to terminate.
+  wrong:
+    b: The clause does not show that data return and service transition can be performed.
+    c: Indefinite retention can create additional exposure and may conflict with approved requirements.
+    d: A premature shutdown could disrupt the service and is not a planned transition.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - management of external services
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Cybersecurity Supply Chain Risk Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

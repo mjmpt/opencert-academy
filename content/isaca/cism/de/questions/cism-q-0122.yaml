@@ -1,0 +1,22 @@
+id: cism-q-0122
+exam: cism
+lang: de
+scenario: Bericht zeigt halbierte Hochrisikofeststellungen nach neuem Scanwerkzeug. Umfang änderte sich, keine Korrektur wurde
+  verifiziert.
+question: Was sollte Führung mitgeteilt werden?
+options:
+- id: a
+  text: Rückgang beweist halbiertes Risiko
+- id: b
+  text: Werkzeugbereitstellung garantiert Kontrollwirksamkeit
+- id: c
+  text: Vor Rückgangsaussage brauchen Zahlen vergleichbaren Umfang und geprüfte Korrektur
+- id: d
+  text: Feststellungszahl künftig ganz entfernen
+explanation:
+  correct: Geänderter Umfang und fehlender Wiederholungstest stützen keine Aussage über gesunkenes Risiko. Bericht erklärt
+    Grenze.
+  wrong:
+    a: Niedrigere Zahl kann durch anderen Suchumfang statt weniger Exposition entstehen.
+    b: Einführung ist Aktivität und kein Wirksamkeitsbeleg.
+    d: Kennzahl kann nach Korrektur von Umfang und Definition weiter nützen.

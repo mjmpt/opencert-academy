@@ -1,0 +1,20 @@
+id: cisa-q-0082
+exam: cisa
+lang: es
+scenario: Un sistema nuevo de nómina tiene un control de aprobación, pero el diseño no especifica cómo se conservan ni revisan las transacciones rechazadas.
+question: ¿Qué debe abordar el diseño del control?
+options:
+  - id: a
+    text: La cantidad de campos del formulario de nómina.
+  - id: b
+    text: Solo la ruta normal de las transacciones exitosas.
+  - id: c
+    text: Si el botón de aprobación está visible.
+  - id: d
+    text: Definir responsables y evidencia para las excepciones rechazadas.
+explanation:
+  correct: Los controles necesitan un tratamiento definido de excepciones para que los elementos rechazados no se pierdan ni se eludan.
+  wrong:
+    c: La visibilidad no define el manejo ni la rendición de cuentas.
+    a: La complejidad del formulario no establece el diseño del control.
+    b: La ruta normal no cubre los fallos de control.

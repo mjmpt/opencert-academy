@@ -1,0 +1,20 @@
+id: cism-q-0180
+exam: cism
+lang: de
+scenario: Maßnahme zum Test eines Notfallkontakts beim Lieferanten als erledigt markiert, aber Testakte und Bestätigung fehlen.
+question: Wie sollte Prüfleitung Maßnahme schließen?
+options:
+- id: a
+  text: Mündliche Zusicherung des Eigentümers akzeptieren
+- id: b
+  text: Schließen, wenn Sitzungsprotokoll freigegeben ist
+- id: c
+  text: Offen lassen, bis erfolgreicher Test dokumentiert ist
+- id: d
+  text: Aus Tracker entfernen, da Vorfall vorbei ist
+explanation:
+  correct: Maßnahme braucht Abschlussbeleg, dass Lieferantenweg unter vereinbarten Bedingungen funktioniert.
+  wrong:
+    a: Mündliche Zusicherung belegt keinen Test unter vereinbarten Bedingungen.
+    b: Protokoll zeigt Gespräch, nicht funktionierenden Kontaktweg.
+    d: Vorfallsende schließt ungeprüfte Korrektur nicht.

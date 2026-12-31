@@ -1,0 +1,20 @@
+id: cisa-q-0054
+exam: cisa
+lang: fr
+scenario: Une équipe veut combiner les conversations du support et les données de localisation pour prédire le départ des clients. L’avis décrit chaque source séparément.
+question: Que doit traiter la gouvernance de la confidentialité ?
+options:
+  - id: a
+    text: Seulement le chiffrement des fichiers source
+  - id: b
+    text: La commodité du tableau de bord prédictif
+  - id: c
+    text: Évaluer la finalité, la transparence, la minimisation et la conservation
+  - id: d
+    text: L’existence d’une politique de confidentialité chez le fournisseur
+explanation:
+  correct: La combinaison de jeux de données peut créer de nouveaux effets sur la vie privée à gouverner pendant tout le cycle.
+  wrong:
+    d: La politique du fournisseur ne rend pas approprié l’usage de l’organisation.
+    a: Le chiffrement est une protection parmi d’autres, pas une évaluation complète.
+    b: L’ergonomie ne traite pas les effets sur la confidentialité.

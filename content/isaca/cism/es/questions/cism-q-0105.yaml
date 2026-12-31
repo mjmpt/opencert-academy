@@ -1,0 +1,24 @@
+id: cism-q-0105
+exam: cism
+lang: es
+scenario: Un conector de RR. HH. puede desactivar cuentas en varias aplicaciones. La prueba también quita
+  acceso a una identidad de servicio de otro equipo.
+question: ¿Qué debe ocurrir antes de despliegue amplio?
+options:
+- id: a
+  text: Mapear las identidades y probar cambios acotados con los responsables
+- id: b
+  text: Desplegarlo globalmente porque la revocación automatizada siempre es más segura
+- id: c
+  text: Desactivar permanentemente la identidad de servicio sin comprobar su propósito
+- id: d
+  text: Permitir que el proveedor de la integración decida qué cuentas siguen activas
+explanation:
+  correct: La integración debe respetar el alcance de identidad y la responsabilidad empresarial, con
+    pruebas representativas antes del despliegue.
+  wrong:
+    b: La automatización amplia puede interrumpir el servicio si no se han mapeado los tipos de identidad
+      y las responsabilidades.
+    c: La identidad de servicio puede respaldar una función importante y debe revisarse con su responsable.
+    d: El proveedor puede explicar el funcionamiento de la integración, pero no decidir las necesidades
+      empresariales de acceso de la organización.

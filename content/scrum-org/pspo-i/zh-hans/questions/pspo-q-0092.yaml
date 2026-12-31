@@ -1,0 +1,20 @@
+id: pspo-q-0092
+exam: pspo-i
+lang: zh-hans
+scenario: Product Goal是让课程报名更容易。政策变化新增了身份验证要求。
+question: Product Owner应该如何响应这项产品信息？
+options:
+- id: a
+  text: 忽略政策并保留旧流程。
+- id: b
+  text: 把Product Goal改成「身份验证」。
+- id: c
+  text: 等政策撤销后再继续工作。
+- id: d
+  text: 调整路径；保留报名价值。
+explanation:
+  correct: 新限制会改变解决方案选项，但不一定使期望的未来状态失效。
+  wrong:
+    a: 忽略要求会造成合规风险。
+    b: 必需步骤不是产品更广泛的未来状态。
+    c: 团队可以在新限制下检查方案。

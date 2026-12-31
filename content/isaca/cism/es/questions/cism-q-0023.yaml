@@ -1,0 +1,21 @@
+id: cism-q-0023
+exam: cism
+lang: es
+scenario: Una API de proveedor envía estados de envío al sistema de pedidos. El diseño no dice quién valida eventos entrantes
+  ni cómo se manejan cambios del proveedor.
+question: ¿Qué brecha arquitectónica debe resolver?
+options:
+- id: a
+  text: Mapa de límite de confianza, validación de eventos y ruta de cambios
+- id: b
+  text: El esquema de colores del diagrama de la API
+- id: c
+  text: El orden en que el equipo presenta sus diapositivas
+- id: d
+  text: La cantidad de recuadros de aplicaciones que aparecen en la página
+explanation:
+  correct: Deben definirse confianza, validación y gestión de cambios de la interfaz.
+  wrong:
+    b: La apariencia del diagrama no establece la confianza ni las responsabilidades de control.
+    c: El orden de la presentación no resuelve las decisiones de servicio que faltan.
+    d: Contar componentes no explica cómo se confía en el evento del proveedor ni cómo se procesa.

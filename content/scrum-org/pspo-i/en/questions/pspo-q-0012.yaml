@@ -1,0 +1,48 @@
+id: pspo-q-0012
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A director asks the Product Owner to assign one Developer to a vendor adapter and approve the implementation.
+question: What is the appropriate response?
+options:
+- id: a
+  text: Assign the most senior Developer to ensure speed.
+- id: b
+  text: Ask the Scrum Master to choose the technical design.
+- id: c
+  text: Have the customer assign implementation tasks.
+- id: d
+  text: Clarify the outcome and dependency, then let Developers organize the plan.
+answer:
+- d
+explanation:
+  correct: The Product Owner clarifies product value and constraints. Developers decide who does what, when, and how.
+  wrong:
+    a: Individual assignment belongs to Developers, not the Product Owner.
+    b: The Scrum Master supports Scrum and effectiveness, not technical design ownership.
+    c: Customers provide needs and feedback but do not direct the Developers’ internal plan.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Owner is accountable for maximizing the value of the product
+  - Developers are the people in the Scrum Team that are committed to creating any aspect of a usable Increment each Sprint
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-roles
+  title: Product Owner Learning Path, Scrum Team
+  checked: '2026-12-31'
+  expect:
+  - Scrum Team
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

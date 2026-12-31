@@ -1,0 +1,20 @@
+id: cism-q-0108
+exam: cism
+lang: de
+scenario: Prüfperson kann Produktionskonfiguration nicht ansehen, da Testkonto Rechte fehlen. Eigentümer bietet Sandbox-Screenshot.
+question: Wie sollte Testergebnis dokumentiert werden?
+options:
+- id: a
+  text: Als nicht abschließend markieren und begrenzte Belege anfordern
+- id: b
+  text: Bestanden, da Sandboxbild richtig aussieht
+- id: c
+  text: Bestätigter Produktionsfehler, da Zugriff verweigert wurde
+- id: d
+  text: Geschlossen, da Eigentümer kooperierte
+explanation:
+  correct: Produktionskontrolle wurde nicht getestet. Grenze und nächster Belegschritt dokumentieren, ohne Übertreibung.
+  wrong:
+    b: Sandboxbeleg kann von Produktionskonfiguration abweichen.
+    c: Zugriffslücke beim Test beweist kein Produktionsversagen.
+    d: Kooperation belegt keine Wirksamkeit und schließt Beleglücke nicht.

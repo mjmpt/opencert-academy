@@ -1,0 +1,22 @@
+id: cism-q-0094
+exam: cism
+lang: de
+scenario: Neue Zugriffskontrolle verhindert Betrug, erzeugt aber viel mehr Kundensupport. Beschäftigte melden nicht genehmigte
+  Umgehung durch Nutzer.
+question: Was sollte Serviceeigentümer tun?
+options:
+- id: a
+  text: Kontrolle ohne Betrugsprüfung für alle entfernen
+- id: b
+  text: Kontrolle unverändert lassen, da sie Angriffe blockt
+- id: c
+  text: Sichere Designs vergleichen und Umgehung behandeln
+- id: d
+  text: Support auffordern, Beschwerden nicht aufzuzeichnen
+explanation:
+  correct: Eigentümer prüft Sicherheitswirkung und Servicebelastung und wählt nachhaltiges Design, das unsichere Umgehung
+    reduziert.
+  wrong:
+    a: Breite Entfernung kann ursprüngliches Betrugsrisiko wiederherstellen.
+    b: Wirksame Kontrolle kann Neuentwurf brauchen, wenn sie Umgehung auslöst.
+    d: Beschwerden zu unterdrücken beseitigt Usabilityproblem nicht.

@@ -1,0 +1,21 @@
+id: cisa-q-0175
+exam: cisa
+lang: de
+scenario: Helpdeskmitarbeiter erhält dringenden Anruf eines angeblichen Vorstandsmitglieds mit Anfrage
+  zum Multifaktorreset.
+question: Welche Schutzmaßnahme behandelt Angriff am besten?
+options:
+- id: a
+  text: Code an angegebene Telefonnummer senden.
+- id: b
+  text: Anrufende nach Vorstandsname fragen.
+- id: c
+  text: Identität unabhängig prüfen, bevor Zugriff geändert wird.
+- id: d
+  text: Wegen Dringlichkeit Reset ausführen.
+explanation:
+  correct: Unabhängige Identitätsprüfung mindert soziale Manipulation bei Wiederherstellung.
+  wrong:
+    a: Angegebenes Ziel kann dem Angreifer gehören.
+    b: Namenskenntnis beweist Identität nicht.
+    d: Dringlichkeit kann Manipulation sein.

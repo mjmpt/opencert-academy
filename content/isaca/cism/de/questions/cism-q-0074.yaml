@@ -1,0 +1,21 @@
+id: cism-q-0074
+exam: cism
+lang: de
+scenario: Neuer Verteilstandort nutzt bei Netzausfall lokale Sicherheitskontaktperson. Sie ist nicht geschult und darf Geräte
+  nicht isolieren.
+question: Was ist zu klären, bevor man sich auf lokale Rolle verlässt?
+options:
+- id: a
+  text: WLAN-Marke und Desktopdesign des Standorts
+- id: b
+  text: Größeres zentrales Dashboard mit mehr Alarmfeldern
+- id: c
+  text: Rollen für Aufgaben, Eskalation und Belege schulen
+- id: d
+  text: Richtlinienbestätigung aller Standortmitarbeitenden
+explanation:
+  correct: Ressource braucht definierte Fähigkeit, Befugnis und sichere Verfahren, ehe sie Reaktion stützt.
+  wrong:
+    a: Marke zeigt nicht, ob Kontaktperson Aufgabe ausführen kann.
+    b: Dashboard verleiht keine lokale Befugnis oder Ausfallverfahren.
+    d: Bestätigung beweist keine Fähigkeit für konkrete Vorfallaufgabe.

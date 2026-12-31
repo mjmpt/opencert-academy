@@ -1,0 +1,22 @@
+id: cism-q-0116
+exam: cism
+lang: de
+scenario: Subunternehmer eines Cloudanbieters unterstützt Produktionspipeline. Hauptvertrag nennt nicht, wie Änderungen des
+  Unterauftragnehmers gemeldet werden.
+question: Was sollten Beschaffung und Serviceeigentümer festlegen?
+options:
+- id: a
+  text: Serviceumfang, Pflichten und Meldung nachgelagerter Änderungen abbilden
+- id: b
+  text: Unterauftragnehmer alle Kundenrisiken entscheiden lassen
+- id: c
+  text: Nachgelagerte Anbieter von Prüfung ausnehmen
+- id: d
+  text: Nur Erinnerung zur Verlängerung ohne Service- oder Datendetails
+explanation:
+  correct: Wichtige nachgelagerte Parteien beeinflussen Service und Datenrisiko. Organisation braucht Sichtbarkeit, Anforderungen
+    und operativen Meldeweg.
+  wrong:
+    b: Anbieter kann Kundenrisiko nicht automatisch für Kunden annehmen.
+    c: Relevante Abhängigkeit auszuschließen verbirgt Exposition.
+    d: Kalenderhinweis legt Sicherheitspflichten und Änderungsbehandlung nicht fest.

@@ -1,0 +1,21 @@
+id: cism-q-0148
+exam: cism
+lang: de
+scenario: Kategorie „Datenvorfall“ umfasst versehentliche Fehlleitung und bestätigten unbefugten Zugriff. Berichte können
+  Wirkung nicht unterscheiden.
+question: Welche Taxonomieänderung ist am besten?
+options:
+- id: a
+  text: Vorfallarten definieren und Schwere nach Wirkung bestimmen
+- id: b
+  text: Alle Ereignisbeschreibungen entfernen
+- id: c
+  text: Für alle Datenereignisse gleiche Schwere nutzen
+- id: d
+  text: Analysten für jeden Fall eigene Kategorie erfinden lassen
+explanation:
+  correct: Nützliche Taxonomie unterscheidet Vorfalltypen und unterstützt Schwereentscheidung anhand Wirkung und Belegen.
+  wrong:
+    b: Entfernung senkt für Reaktion und Trend nötige Information.
+    c: Gleiche Stufe ignoriert unterschiedliche Folgen und Umfänge.
+    d: Unkontrollierte Kategorien verhindern konsistente Zuweisung.

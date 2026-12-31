@@ -1,0 +1,20 @@
+id: cisa-q-0103
+exam: cisa
+lang: zh-hans
+scenario: 夜间结算作业失败后反复重试，并向下游系统发送重复记录。
+question: 审计人员应评估什么？
+options:
+  - id: a
+    text: 批处理仪表板的颜色。
+  - id: b
+    text: 作业名称是否含有日期。
+  - id: c
+    text: 只检查调度程序是否已安装。
+  - id: d
+    text: 控制作业依赖关系、重试、重复和失败处理。
+explanation:
+  correct: 批处理应控制顺序、重试、重复和异常响应。
+  wrong:
+    a: 外观不能控制处理过程。
+    b: 名称有助识别，但不能避免重复结果。
+    c: 安装程序不代表运营正确。

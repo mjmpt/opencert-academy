@@ -1,0 +1,20 @@
+id: cisa-q-0090
+exam: cisa
+lang: fr
+scenario: Une livraison échoue et est annulée, mais l’équipe ne vérifie pas la cohérence du retour des changements de base de données.
+question: Quelle preuve l’auditeur doit-il demander ?
+options:
+  - id: a
+    text: La trace de fin de la commande de retour arrière
+  - id: b
+    text: Un nouveau plan de livraison pour l’année suivante
+  - id: c
+    text: La cohérence des données et de l’application après retour arrière
+  - id: d
+    text: Un sondage de satisfaction seulement
+explanation:
+  correct: Une annulation réussie exige la validation des états des données et de l’application, pas seulement la commande.
+  wrong:
+    a: La fin de la commande ne prouve pas la cohérence.
+    b: La planification future ne valide pas le retour actuel.
+    d: Les avis peuvent aider, mais ne constituent pas une preuve technique suffisante.

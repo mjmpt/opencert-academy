@@ -1,0 +1,22 @@
+id: cism-q-0120
+exam: cism
+lang: fr
+scenario: Un fournisseur ajoute un sous-traitant de soutien qui peut consulter les journaux de production. Le fournisseur
+  principal affirme qu’il suit la même politique, sans fournir de périmètre ni de preuves.
+question: Quelle est la meilleure prochaine étape ?
+options:
+- id: a
+  text: Évaluer les accès du sous-traitant par l’intermédiaire du fournisseur
+- id: b
+  text: Accepter l’affirmation puisque le fournisseur principal reste responsable
+- id: c
+  text: Donner au sous-traitant un accès administrateur direct pour simplifier la collecte de preuves
+- id: d
+  text: Supprimer toute journalisation de production pour éviter l’exposition au sous-traitant
+explanation:
+  correct: L’organisation comprend les accès en aval et demande des preuves pertinentes au service par l’intermédiaire de
+    sa relation fournisseur.
+  wrong:
+    b: L’affirmation générale du fournisseur ne montre pas les accès ni les contrôles réels du sous-traitant.
+    c: Un accès administrateur direct peut accroître le risque et ne remplace pas des preuves.
+    d: Supprimer les journaux affaiblit l’enquête et ne règle pas la surveillance fournisseur.

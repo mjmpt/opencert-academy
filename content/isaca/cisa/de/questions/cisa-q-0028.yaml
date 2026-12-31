@@ -1,0 +1,21 @@
+id: cisa-q-0028
+exam: cisa
+lang: de
+scenario: Ein Systembericht stützt eine Aussage zu ausgeschiedenen Nutzern. Auditor kennt Erstellungsweise
+  nicht.
+question: Welcher Belegschritt ist besonders wichtig?
+options:
+- id: a
+  text: Bericht wegen IT-Herkunft für zuverlässig halten.
+- id: b
+  text: Vollständigkeit und Genauigkeit des Berichts validieren.
+- id: c
+  text: Anderen Bericht ohne Quellenprüfung nutzen.
+- id: d
+  text: Nur Titel und Datum des Berichts prüfen.
+explanation:
+  correct: Systembericht ist auf Zuverlässigkeit, einschließlich Vollständigkeit und Genauigkeit, zu prüfen.
+  wrong:
+    d: Format beweist nicht Integrität der Population.
+    a: Abteilung als Quelle macht Bericht nicht automatisch zuverlässig.
+    c: Auch ein anderer Bericht braucht Validierung.

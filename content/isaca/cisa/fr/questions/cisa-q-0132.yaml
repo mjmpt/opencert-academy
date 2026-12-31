@@ -1,0 +1,20 @@
+id: cisa-q-0132
+exam: cisa
+lang: fr
+scenario: Un service vise une reprise en quatre heures, mais son unique dépendance d’identité a une cible approuvée de douze heures.
+question: Que doit résoudre la direction ?
+options:
+  - id: a
+    text: Résoudre les cibles incompatibles entre dépendances
+  - id: b
+    text: Retirer l’identité de l’analyse d’impact
+  - id: c
+    text: Laisser l’auditeur choisir la cible à modifier
+  - id: d
+    text: Supposer la cible atteignable
+explanation:
+  correct: Les cibles doivent être cohérentes entre dépendances et approuvées par leurs responsables.
+  wrong:
+    d: Le conflit compromet la faisabilité.
+    c: La direction décide; l’audit évalue le conflit.
+    b: L’analyse des dépendances ne doit pas omettre l’identité.

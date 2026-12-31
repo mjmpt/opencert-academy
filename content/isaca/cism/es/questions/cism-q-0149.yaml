@@ -1,0 +1,22 @@
+id: cism-q-0149
+exam: cism
+lang: es
+scenario: Se reduce la severidad de un caso al atribuir la alerta a cuenta de servicio válida. Después
+  se descubre que se usó desde un dispositivo no autorizado.
+question: ¿Qué debe hacer el líder?
+options:
+- id: a
+  text: Reevaluar y documentar la clasificación cuando haya nueva evidencia
+- id: b
+  text: Mantener la categoría baja porque ya se informó
+- id: c
+  text: Eliminar del registro la clasificación original
+- id: d
+  text: Pedir a la cuenta de servicio que confirme si la actividad fue autorizada
+explanation:
+  correct: La clasificación debe actualizarse cuando aparezca nueva evidencia, registrando la justificación
+    y el escalamiento correspondiente.
+  wrong:
+    b: Un informe anterior no prevalece sobre nueva evidencia de uso no autorizado.
+    c: La decisión original forma parte del historial del incidente y debe conservarse.
+    d: Una cuenta de servicio no puede confirmar de forma responsable su propia actividad.

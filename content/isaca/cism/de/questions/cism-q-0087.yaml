@@ -1,0 +1,22 @@
+id: cism-q-0087
+exam: cism
+lang: de
+scenario: Forschungsdatensatz wurde für eine Studie freigegeben. Ein zweites Team will ihn für neuen Zweck mit Studierendenakten
+  kombinieren.
+question: Wer sollte Zulässigkeit der neuen Nutzung bestimmen?
+options:
+- id: a
+  text: Speicheradministrator, da Daten auf Plattform liegen
+- id: b
+  text: Dateneigentümer mit Datenschutz- und Geschäftsbeiträgen
+- id: c
+  text: Analyseanbieter, da er Umgebung hostet
+- id: d
+  text: Jedes Teammitglied mit Zugriff auf beide Datensätze
+explanation:
+  correct: Neuer Zweck braucht verantwortlichen Geschäftseigentümer und Prüfung von Datenschutzpflichten. Speicherzugriff
+    verleiht keine Nutzungsbefugnis.
+  wrong:
+    a: Technische Verwahrung begründet keine Geschäftserlaubnis für neuen Zweck.
+    c: Anbieter beschreibt Service, genehmigt aber Organisationsnutzung nicht.
+    d: Zugriffsmöglichkeit ist keine Befugnis zur Datenverknüpfung.

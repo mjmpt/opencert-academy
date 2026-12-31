@@ -1,0 +1,21 @@
+id: cism-q-0051
+exam: cism
+lang: de
+scenario: Altes Abrechnungssystem eines Versorgers hat Zugriffsschwäche. Ersatz dauert neun Monate, nächste Abrechnung beginnt
+  in drei Wochen.
+question: Welche Reaktion behandelt Zeitraum vor Ersatz am besten?
+options:
+- id: a
+  text: Exposition ohne Überwachung bis zum neuen System annehmen
+- id: b
+  text: Zwischenschutz, Eigentümer, Grenzen und Prüftermin festlegen
+- id: c
+  text: Abrechnung für gesamte Ersatzphase einstellen
+- id: d
+  text: Risiko an Softwareanbieter übertragen, ohne Vertrag zu ändern
+explanation:
+  correct: Begrenzte Zwischenmaßnahme verringert Exposition bis zur Ziellösung und führt zu verantworteter Prüfung des Restrisikos.
+  wrong:
+    a: Unüberwachte Annahme behandelt Exposition nicht und legt keine Neubewertung fest.
+    c: Komplettstopp kann großen Geschäftsschaden erzeugen; engere Optionen wurden nicht verglichen.
+    d: Anbieter übernimmt Risiko nicht allein, weil er Software bereitstellt.

@@ -1,0 +1,21 @@
+id: cism-q-0026
+exam: cism
+lang: es
+scenario: Dos unidades asignan controles similares a términos distintos de un marco. La dirección no puede comparar cobertura
+  y un mapeo omite administradores de proveedor.
+question: ¿Qué debería hacer el responsable?
+options:
+- id: a
+  text: Exigir que cada unidad use de inmediato la misma redacción de control
+- id: b
+  text: Crear una tabla cruzada de resultados, alcance y brechas
+- id: c
+  text: Elegir el marco usado por la unidad más grande sin revisar la brecha
+- id: d
+  text: Informar cobertura completa en ambos mapeos porque usan etiquetas similares
+explanation:
+  correct: La tabla cruzada debe comparar resultados reales, alcance, responsables y evidencia. Los términos parecidos no demuestran una cobertura equivalente.
+  wrong:
+    a: Una redacción coherente puede ayudar, pero normalizarla de inmediato quizá no revele si los controles cubren los mismos resultados.
+    c: Que un marco sea popular en la empresa no resuelve la omisión del alcance de proveedores.
+    d: Las etiquetas similares no justifican afirmar cobertura completa cuando faltan administradores de proveedores.

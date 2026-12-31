@@ -1,0 +1,22 @@
+id: cism-q-0099
+exam: cism
+lang: fr
+scenario: Un tableau de bord de contrôle passe au vert après une acquisition, mais exclut l’entreprise acquise jusqu’à l’intégration
+  de ses systèmes.
+question: Comment le rapport exécutif doit-il présenter le résultat ?
+options:
+- id: a
+  text: Montrer le statut vert et omettre l’acquisition pour préserver la tendance
+- id: b
+  text: Présenter le périmètre, les exclusions, le risque et le plan d’intégration
+- id: c
+  text: Compter les systèmes acquis comme couverts avant de les tester
+- id: d
+  text: Supprimer toutes les données historiques parce que la population a changé
+explanation:
+  correct: Le rapport indique le périmètre et l’exclusion afin que les dirigeants comprennent le résultat et l’exposition
+    restante.
+  wrong:
+    a: Omettre l’exclusion crée une fausse assurance sur la couverture de l’entreprise.
+    c: Un système non testé ne peut pas être rapporté comme couvert.
+    d: La tendance historique reste utile si le changement de population est expliqué.

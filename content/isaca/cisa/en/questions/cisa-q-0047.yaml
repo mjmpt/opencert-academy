@@ -1,0 +1,50 @@
+id: cisa-q-0047
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A policy owner updates a security procedure but does not notify affected contractors or confirm that training materials
+  match.
+question: Which control weakness is most direct?
+options:
+- id: a
+  text: Contractors are outside all organizational policy responsibilities
+- id: b
+  text: The policy should be replaced with a vendor contract
+- id: c
+  text: Training materials are irrelevant after a policy update
+- id: d
+  text: Teams lack evidence of rollout and communication
+answer:
+- d
+explanation:
+  correct: A policy change needs controlled communication and implementation for affected parties.
+  wrong:
+    a: Contractor obligations depend on the organization relationship and agreements.
+    c: Training and job aids should stay aligned with current requirements.
+    b: A contract may supplement, but does not replace internal procedure governance.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - IT Policies, Standards, Procedures and Practices
+  - Evaluate the organization's management of IT policies and practices
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - policies, standards, and guidelines
+  - catalog of security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

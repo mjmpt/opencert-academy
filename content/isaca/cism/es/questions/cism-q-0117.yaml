@@ -1,0 +1,22 @@
+id: cism-q-0117
+exam: cism
+lang: es
+scenario: El informe de aseguramiento cubre infraestructura, pero excluye la aplicación alojada que guarda
+  registros regulados.
+question: ¿Cómo debe evaluar evidencia el cliente?
+options:
+- id: a
+  text: Tratar el informe de infraestructura como prueba completa de la aplicación excluida
+- id: b
+  text: Comparar el alcance del informe y obtener aseguramiento pertinente
+- id: c
+  text: Suponer que la aplicación incumple en todos los aspectos
+- id: d
+  text: Ignorar la exclusión porque el contrato está firmado
+explanation:
+  correct: El aseguramiento debe corresponder al límite real del servicio. La aplicación excluida necesita
+    evidencia pertinente o una respuesta al riesgo.
+  wrong:
+    a: La evidencia de infraestructura no cubre automáticamente una aplicación excluida.
+    c: Una brecha de aseguramiento no demuestra que hayan fallado todos los controles.
+    d: Un contrato firmado no demuestra que se haya cumplido el requisito de aseguramiento del cliente.

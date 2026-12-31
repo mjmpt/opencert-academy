@@ -1,0 +1,23 @@
+id: cism-q-0086
+exam: cism
+lang: es
+scenario: Un disco analítico compartido contiene una hoja sin dueño con referencias de clientes. El nombre
+  parece rutinario, pero incluye datos de salud y no tiene retención definida.
+question: ¿Qué debe hacer primero la organización?
+options:
+- id: a
+  text: Identificar el propósito, responsable, contenido y ciclo de vida
+- id: b
+  text: Eliminarlo de inmediato porque no figura en el inventario
+- id: c
+  text: Clasificarlo como público porque el nombre del archivo es genérico
+- id: d
+  text: Dejarlo en su sitio hasta la próxima revisión anual del inventario
+explanation:
+  correct: Antes de decidir cómo tratar el activo, la organización debe determinar su propósito, responsable,
+    sensibilidad y obligaciones.
+  wrong:
+    b: Eliminarlo podría entrar en conflicto con una necesidad empresarial, una conservación legal o una
+      obligación de retención.
+    c: El nombre del archivo no determina la sensibilidad de su contenido.
+    d: Un activo de información desconocido no debe quedar sin responsable hasta una revisión rutinaria.

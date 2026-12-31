@@ -1,0 +1,48 @@
+id: cism-q-0114
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3b3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: New engineers complete a policy module but still store production credentials in shared team notes. The team says
+  the module did not cover deployment work.
+question: What should the training owner change?
+options:
+- id: a
+  text: Practise credential handling during deployment
+- id: b
+  text: Repeat the same module and measure completion again
+- id: c
+  text: Allow shared notes if the repository is internal
+- id: d
+  text: Stop collecting feedback because it may lower course satisfaction
+answer:
+- a
+explanation:
+  correct: Training should reflect the job’s real tasks and give engineers a safe method for credential use.
+  wrong:
+    b: Repeated general training does not address the missing deployment scenario.
+    c: Internal location does not make shared credential storage appropriate.
+    d: Feedback can reveal gaps and should be used to improve learning and workflow.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security awareness and training
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: Building a Cybersecurity and Privacy Learning Program
+  checked: 2026-12-31
+  expect:
+  - Building a Cybersecurity and Privacy Learning Program
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

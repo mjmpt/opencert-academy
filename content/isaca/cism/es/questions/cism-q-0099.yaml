@@ -1,0 +1,22 @@
+id: cism-q-0099
+exam: cism
+lang: es
+scenario: Un tablero se vuelve verde tras una adquisición, pero excluye el negocio adquirido hasta integrar
+  sus sistemas.
+question: ¿Cómo presentar el resultado a ejecutivos?
+options:
+- id: a
+  text: Mostrar el estado verde y omitir el detalle de la adquisición para conservar la tendencia
+- id: b
+  text: Informar el alcance, las exclusiones, el riesgo y el plan de integración
+- id: c
+  text: Contar los sistemas adquiridos como cubiertos antes de probarlos
+- id: d
+  text: Eliminar todos los datos históricos porque cambió la población
+explanation:
+  correct: El informe debe revelar el alcance y las exclusiones para que la dirección comprenda el resultado
+    y la exposición restante.
+  wrong:
+    a: Omitir la exclusión crea una falsa seguridad sobre la cobertura empresarial.
+    c: No se puede informar que los sistemas están cubiertos si no se han probado.
+    d: La tendencia histórica puede seguir siendo útil si se explica el cambio de población.

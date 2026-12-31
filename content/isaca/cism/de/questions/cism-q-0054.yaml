@@ -1,0 +1,21 @@
+id: cism-q-0054
+exam: cism
+lang: de
+scenario: Zugriffsbeschränkung verringert Exposition, verhindert aber dringende Wartung durch Lieferanten. Aufgabe unterstützt
+  kritischen Service.
+question: Wie sollten Behandlungsoptionen verglichen werden?
+options:
+- id: a
+  text: Strengste Option wählen, da Kontrollen Betrieb nie beeinflussen dürfen
+- id: b
+  text: Risikominderung, Wirkung, Kosten und Restrisiko vergleichen
+- id: c
+  text: Anbieter bis nächster Prüfung uneingeschränkten Zugriff erlauben
+- id: d
+  text: Security jedes verbleibende Betriebsrisiko annehmen lassen
+explanation:
+  correct: Behandlung berücksichtigt Risiko und Geschäftswirkung und leitet Zielkonflikt an befugten Eigentümer.
+  wrong:
+    a: Kontrollen beeinflussen Betrieb; Entwurf sollte angemessen sein und Service sicher unterstützen.
+    c: Uneingeschränkter Zugriff ist nicht allein wegen dringender Wartung gerechtfertigt.
+    d: Security nimmt nicht automatisch Geschäftsrisiko für Serviceeigentümer an.

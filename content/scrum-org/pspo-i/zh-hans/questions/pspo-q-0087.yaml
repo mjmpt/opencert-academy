@@ -1,0 +1,20 @@
+id: pspo-q-0087
+exam: pspo-i
+lang: zh-hans
+scenario: 发布说明写着「所有用户现在都能重置密码」，但部分账户仍需支持人员介入。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 大多数用户能自助，所以保留此说法。
+- id: b
+  text: 从产品数据中删除支持路径。
+- id: c
+  text: 公开限制并检查受影响账户。
+- id: d
+  text: 等下个版本再修正说明。
+explanation:
+  correct: 透明度要求准确呈现产品行为及其限制，之后团队才能判断改进方向。
+  wrong:
+    a: 笼统说法会错误描述受影响用户的能力。
+    b: 删除证据会掩盖尚未满足的需求。
+    d: 现在就能修正当前沟通。

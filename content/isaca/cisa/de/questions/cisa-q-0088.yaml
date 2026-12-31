@@ -1,0 +1,21 @@
+id: cisa-q-0088
+exam: cisa
+lang: de
+scenario: Entwickler kann Produktionskonfiguration direkt ändern und danach Ticket eröffnen.
+question: Welche Änderungskontrolllücke ist zu beheben?
+options:
+- id: a
+  text: Ticket ist zu detailliert.
+- id: b
+  text: Änderung umgeht Freigabe und unabhängige Prüfung.
+- id: c
+  text: Entwickler ist fachkundig.
+- id: d
+  text: Produktion ist dokumentiert.
+explanation:
+  correct: Hochrisikoänderung braucht gesteuerte Freigabe und Nachvollziehbarkeit, mit kontrollierter
+    Ausnahme.
+  wrong:
+    a: Detail schwächt Prozess nicht.
+    d: Dokumentation steuert Änderung nicht.
+    c: Kompetenz ersetzt Genehmigung und Aufsicht nicht.

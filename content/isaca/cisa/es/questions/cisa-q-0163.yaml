@@ -1,0 +1,20 @@
+id: cisa-q-0163
+exam: cisa
+lang: es
+scenario: Un inventario de certificados registra fechas de vencimiento, pero no responsables de servicios ni dependencias.
+question: ¿Qué riesgo operativo se deriva?
+options:
+  - id: a
+    text: El certificado queda inválido automáticamente hoy.
+  - id: b
+    text: Asignar responsables y dependencias para renovar certificados.
+  - id: c
+    text: La clave privada necesariamente está comprometida.
+  - id: d
+    text: El inventario es demasiado seguro para usarlo.
+explanation:
+  correct: Sin responsables ni dependencias, los equipos pueden pasar por alto la renovación y su impacto en despliegues.
+  wrong:
+    a: La fecha de vencimiento no demuestra la validez actual.
+    d: El inventario puede protegerse y seguir siendo utilizable.
+    c: La falta de titularidad no demuestra que la clave esté comprometida.

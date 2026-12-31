@@ -1,0 +1,20 @@
+id: cisa-q-0090
+exam: cisa
+lang: es
+scenario: Se revierte una implementación fallida, pero el equipo no comprueba si los cambios de base de datos se revirtieron de manera coherente.
+question: ¿Qué evidencia debe buscar el auditor?
+options:
+  - id: a
+    text: Un registro de que terminó el comando de reversión.
+  - id: b
+    text: Un plan de lanzamiento nuevo para el próximo año.
+  - id: c
+    text: Estados coherentes de la aplicación y los datos después de revertir.
+  - id: d
+    text: Solo una encuesta de satisfacción de usuarios.
+explanation:
+  correct: El éxito de una reversión requiere validar los estados relacionados de datos y aplicación, no solo la ejecución del comando.
+  wrong:
+    a: Que termine el comando no demuestra coherencia.
+    b: La planificación futura no valida la reversión actual.
+    d: Los comentarios de usuarios pueden ayudar, pero no son evidencia técnica suficiente.

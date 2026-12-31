@@ -1,0 +1,20 @@
+id: cisa-q-0004
+exam: cisa
+lang: fr
+scenario: Un responsable conteste un constat d’audit et fournit un historique du processus qui ne figurait pas dans les preuves initiales.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Écarter l’historique parce qu’il est arrivé après les travaux sur le terrain.
+  - id: b
+    text: Garder le constat initial inchangé pour démontrer l’indépendance.
+  - id: c
+    text: Évaluer les nouvelles preuves et réviser la conclusion si nécessaire.
+  - id: d
+    text: Retirer le constat parce que la direction n’est pas d’accord.
+explanation:
+  correct: L’objectivité exige d’évaluer les preuves pertinentes, y compris celles fournies dans une réponse. La conclusion finale doit refléter les preuves et les critères.
+  wrong:
+    b: L’indépendance ne consiste pas à refuser les preuves pertinentes.
+    d: Un désaccord ne réfute pas à lui seul un constat.
+    a: Les nouvelles preuves peuvent être pertinentes et doivent être évaluées, pas automatiquement écartées.

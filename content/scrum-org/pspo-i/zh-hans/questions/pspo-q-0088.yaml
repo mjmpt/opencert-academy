@@ -1,0 +1,20 @@
+id: pspo-q-0088
+exam: pspo-i
+lang: zh-hans
+scenario: 利益相关者希望在Sprint中加入请求。Developers说这会威胁Sprint Goal。
+question: 哪项Scrum职责应引导团队的回应？
+options:
+- id: a
+  text: Product Owner负责Backlog排序，所以直接插入。
+- id: b
+  text: 请利益相关者替换Sprint Goal。
+- id: c
+  text: 要求Developers加班以纳入请求。
+- id: d
+  text: 与Developers讨论价值和范围；保护目标。
+explanation:
+  correct: Product Owner可以与Developers讨论产品价值和范围。Sprint Goal仍是重点，Developers适应计划。
+  wrong:
+    a: Backlog排序不授权单方面修改Sprint计划。
+    b: Sprint Goal由Scrum Team建立，不能由利益相关者单方面替换。
+    c: 加班不能替代产品取舍。

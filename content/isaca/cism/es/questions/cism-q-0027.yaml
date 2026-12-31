@@ -1,0 +1,21 @@
+id: cism-q-0027
+exam: cism
+lang: es
+scenario: Un proveedor muestra un certificado de su empresa de alojamiento. El contrato exige garantía sobre la aplicación
+  de reclamaciones alojada, que el certificado excluye.
+question: ¿Cuál es la conclusión más defendible?
+options:
+- id: a
+  text: El certificado del marco satisface el contrato porque el proveedor está certificado
+- id: b
+  text: El cliente debería eliminar la cláusula porque los marcos son voluntarios
+- id: c
+  text: Verificar que la garantía cubra el riesgo de la aplicación
+- id: d
+  text: La aplicación incumple todos los controles de seguridad porque está excluida
+explanation:
+  correct: La evidencia se aplica al alcance que declara. La aplicación excluida requiere evidencia adicional u otra respuesta conforme al contrato.
+  wrong:
+    a: El certificado tiene alcance limitado.
+    b: Un certificado de marco no modifica el compromiso contractual del cliente.
+    d: Una brecha de aseguramiento no demuestra que hayan fallado todos los controles de la aplicación.

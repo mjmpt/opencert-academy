@@ -1,0 +1,21 @@
+id: cism-q-0075
+exam: cism
+lang: fr
+scenario: Le service de surveillance fournisseur respecte son objectif de temps de réponse, mais les escalades client restent
+  sans résolution car les responsables de service ne sont pas disponibles le soir.
+question: Quel problème de ressources du programme la direction doit-elle traiter?
+options:
+- id: a
+  text: Identifier qui demeure responsable en interne à chaque transfert fournisseur
+- id: b
+  text: La seule définition de l’accusé de réception des tickets fournisseur
+- id: c
+  text: Le nombre de tableaux de bord exploités par le fournisseur
+- id: d
+  text: La marque du fournisseur dans le catalogue de services
+explanation:
+  correct: La capacité de bout en bout inclut les responsables client capables d’agir après l’escalade fournisseur.
+  wrong:
+    b: Le fournisseur respecte sa mesure d’accusé de réception; la lacune concerne le transfert client non résolu.
+    c: Le nombre de tableaux ne fournit pas de couverture décisionnelle.
+    d: La marque ne règle ni l’autorité ni les effectifs hors heures.

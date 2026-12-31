@@ -1,0 +1,21 @@
+id: cism-q-0152
+exam: cism
+lang: es
+scenario: Durante un ejercicio de ransomware, los directivos discrepan sobre si el propietario del negocio o comunicaciones
+  puede aprobar un aviso a clientes. La política solo dice «aprobación de la dirección».
+question: ¿Qué cambio de gobierno resuelve la ambigüedad?
+options:
+- id: a
+  text: Nombrar a quien redacta los mensajes
+- id: b
+  text: Definir el rol aprobador, sus límites de delegación y un suplente
+- id: c
+  text: Dejar que el primer directivo en la llamada decida
+- id: d
+  text: Asignar todas las comunicaciones a asesoría legal
+explanation:
+  correct: La política debe indicar autoridad, alcance y continuidad si el aprobador principal no está disponible.
+  wrong:
+    a: Nombrar a quien redacta no define quién autoriza la publicación.
+    c: El primer directivo puede carecer de delegación o de información suficiente.
+    d: Asesoría legal interpreta obligaciones, pero la responsabilidad de comunicación sigue siendo interna.

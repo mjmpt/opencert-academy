@@ -1,0 +1,20 @@
+id: pspo-q-0077
+exam: pspo-i
+lang: zh-hans
+scenario: 产品团队看到满意度提高，但不知道是哪些客户群作出了回应。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 按客户群拆分证据并检查样本限制。
+- id: b
+  text: 把总体分数视为每位客户的代表。
+- id: c
+  text: 等下一年度调查。
+- id: d
+  text: 立即为所有客户群设定目标。
+explanation:
+  correct: 总体结果可能掩盖不同客户群的不同结果。要检查参与者和样本代表性。
+  wrong:
+    b: 总体分数未必反映每个客户群。
+    c: 不必等一年后才进一步检查。
+    d: 应先明确决策和证据，再设定目标。

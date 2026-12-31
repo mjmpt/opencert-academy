@@ -1,0 +1,50 @@
+id: pspo-q-0077
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A product team sees higher satisfaction but does not know which customer segment responded.
+question: What should the Scrum Team inspect before adapting?
+options:
+- id: a
+  text: Segment the evidence and inspect sample limits.
+- id: b
+  text: Treat the overall score as representative of every customer.
+- id: c
+  text: Wait for the next annual survey.
+- id: d
+  text: Set a target for every segment immediately.
+answer:
+- a
+explanation:
+  correct: The aggregate result may conceal different outcomes across segments. Inspect who responded and what the sample
+    represents.
+  wrong:
+    b: An overall score may not reflect every customer group.
+    c: Further inspection can be timely before a year passes.
+    d: Targets should follow a clear decision and evidence, not precede understanding.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - Scrum is founded on empiricism
+  - Transparency enables inspection
+- url: https://www.scrum.org/pathway/product-owner-learning-path
+  title: Product Owner Learning Path
+  checked: '2026-12-31'
+  expect:
+  - Empiricism
+  - Product Value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0015
+exam: cisa
+lang: es
+scenario: Un proveedor de atención médica planea revisar su plataforma de programación de pacientes. Hubo interrupciones anteriores en clínicas y un nuevo proveedor obtuvo acceso administrativo recientemente.
+question: ¿Qué debe hacer primero el auditor al planificar?
+options:
+  - id: a
+    text: Evaluar los objetivos, riesgos, alcance y cambios recientes.
+  - id: b
+    text: Solicitar credenciales administrativas de producción para usarlas sin restricciones.
+  - id: c
+    text: Empezar probando todos los controles de la auditoría anterior.
+  - id: d
+    text: Elegir el tamaño de la muestra antes de identificar el proceso.
+explanation:
+  correct: La planificación debe establecer el propósito, riesgo, alcance y condiciones cambiantes del encargo antes de seleccionar procedimientos.
+  wrong:
+    b: El acceso debe estar autorizado, ser necesario y tener límites.
+    c: El trabajo previo puede orientar la planificación, pero no sustituye una evaluación actual del riesgo.
+    d: El diseño de la muestra depende de la población y del objetivo de auditoría.

@@ -1,0 +1,20 @@
+id: pspo-q-0014
+exam: pspo-i
+lang: ja
+scenario: 供給元がデータアクセスを遅らせたため、チームの計画が変わりました。
+question: 自己管理を最もよく表す行動はどれですか。
+options:
+- id: a
+  text: Product Ownerが各Developerに新しい作業を割り当てる。
+- id: b
+  text: DevelopersはGoalに向けてSprint Backlogを適応する。
+- id: c
+  text: 管理職が新しい計画を書くまで待つ。
+- id: d
+  text: 依存関係が変わるたびにProduct OwnerがSprintを中止する。
+explanation:
+  correct: DevelopersはSprint Backlogの計画を所有し、適応します。必要ならProduct Ownerは製品への影響を明らかにし、範囲を相談します。
+  wrong:
+    a: Product Ownerは個々の実装タスクを割り当てません。
+    c: Scrum Teamは自己管理し、管理職が計画を指示する必要はありません。
+    d: 依存関係の変化だけでSprint Goalが必ず陳腐化するわけではありません。

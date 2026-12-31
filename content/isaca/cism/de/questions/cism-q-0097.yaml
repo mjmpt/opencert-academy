@@ -1,0 +1,21 @@
+id: cism-q-0097
+exam: cism
+lang: de
+scenario: Team wird nach Anzahl geschlossener Feststellungen bewertet. Tickets werden schnell geschlossen, aber Wiederholungstests
+  finden dieselben Zugriffslücken.
+question: Welche Änderung mindert Fehlanreiz am besten?
+options:
+- id: a
+  text: Korrektur, Wiederholung und Risikoalter verifizieren
+- id: b
+  text: Schnellen Abschluss unabhängig vom Wiederholungstest belohnen
+- id: c
+  text: Alle Feststellungen aus Managementbericht entfernen
+- id: d
+  text: Gleiches Ziel unabhängig von Servicewirkung nutzen
+explanation:
+  correct: Kennzahl belohnt wirksame Korrektur und zeigt wiederkehrendes oder altes Risiko statt nur Abschlussaktivität.
+  wrong:
+    b: Tempo ohne Wirkung fördert oberflächlichen Abschluss.
+    c: Berichtsentfernung verbirgt wesentliches Risiko.
+    d: Servicewirkung kann unterschiedliche Prioritäten und Schwellen verlangen.

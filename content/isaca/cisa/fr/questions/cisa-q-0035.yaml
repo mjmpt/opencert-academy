@@ -1,0 +1,20 @@
+id: cisa-q-0035
+exam: cisa
+lang: fr
+scenario: Le comité d’audit a besoin d’un bref point de situation alors que la correction reste incomplète.
+question: Que doit mettre en avant le rapport ?
+options:
+  - id: a
+    text: Une conclusion finale que les travaux n’étayent pas encore.
+  - id: b
+    text: Chaque détail de dossier et chaque transcription d’entretien.
+  - id: c
+    text: Le seul nombre de tickets ouverts.
+  - id: d
+    text: Le problème, l’exposition, le responsable et l’état de correction.
+explanation:
+  correct: Un point de situation communique des faits utiles à la décision et distingue l’état actuel des conclusions finales.
+  wrong:
+    a: Le rapport ne doit pas conclure avant que les preuves le permettent.
+    b: Les dossiers bruts ne constituent pas un résumé adapté à une large diffusion.
+    c: Le nombre de tickets omet le contexte de risque et de responsabilité.

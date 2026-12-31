@@ -1,0 +1,21 @@
+id: cism-q-0017
+exam: cism
+lang: es
+scenario: Una plataforma de fraude consumirá eventos de identidad de clientes. El caso prevé menos pérdidas, pero el banco
+  no verificó calidad de eventos ni personal de revisión.
+question: ¿Qué cuestión debe resolverse antes de confiar en el beneficio previsto?
+options:
+- id: a
+  text: Si el pronóstico usa el paquete de licencias preferido por el proveedor
+- id: b
+  text: Validar supuestos de datos y capacidad
+- id: c
+  text: Si puede desplegarse antes que todos los proyectos
+- id: d
+  text: Si la hoja de ruta puede medir cantidad de despliegues
+explanation:
+  correct: El beneficio depende de datos utilizables y capacidad para revisar resultados.
+  wrong:
+    a: El paquete de licencias no valida supuestos de resultado.
+    c: La secuencia de despliegue no prueba beneficio ni operación sostenible.
+    d: Contar despliegues no demuestra reducción de fraude.

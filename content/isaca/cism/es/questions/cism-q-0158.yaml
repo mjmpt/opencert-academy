@@ -1,0 +1,20 @@
+id: cism-q-0158
+exam: cism
+lang: es
+scenario: Un analista ve el mismo host con dos identificadores de activo y las acciones están divididas entre casos distintos.
+question: ¿Qué debe hacer primero?
+options:
+- id: a
+  text: Cerrar el caso antiguo sin revisión
+- id: b
+  text: Combinar todo y borrar los identificadores originales
+- id: c
+  text: Conciliar la identidad y conservar vínculos a los registros de origen
+- id: d
+  text: Pedir al usuario que elija el registro correcto
+explanation:
+  correct: Conciliar evita duplicidad y conserva procedencia y trazabilidad.
+  wrong:
+    a: Cerrar antes de confirmar la identidad puede descartar evidencia de otro activo.
+    b: Borrar identificadores de origen rompe la procedencia y puede ocultar eventos distintos.
+    d: El usuario quizá no tenga evidencia para resolver la identidad del activo.

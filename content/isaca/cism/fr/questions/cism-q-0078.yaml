@@ -1,0 +1,22 @@
+id: cism-q-0078
+exam: cism
+lang: fr
+scenario: Un référentiel de contrôle est actualisé, mais la correspondance de l’organisation vise encore une ancienne édition.
+  Les équipes divergent sur la conformité de leurs contrôles au nouveau résultat.
+question: Quelle réponse de gouvernance convient le mieux?
+options:
+- id: a
+  text: Évaluer les changements et valider les contrôles concernés
+- id: b
+  text: Continuer à déclarer une couverture complète jusqu’au prochain audit externe
+- id: c
+  text: Laisser chaque équipe choisir son interprétation sans la consigner
+- id: d
+  text: Supprimer la correspondance pour éviter les désaccords
+explanation:
+  correct: Une correspondance maintenue a besoin d’un responsable qui interprète les changements et vérifie les contrôles
+    actuels.
+  wrong:
+    b: Attendre l’audit laisse l’organisation sans base actuelle pour sa déclaration de couverture.
+    c: Des interprétations locales non consignées affaiblissent une gouvernance cohérente.
+    d: Supprimer la correspondance ne règle ni les obligations ni les besoins de contrôle.

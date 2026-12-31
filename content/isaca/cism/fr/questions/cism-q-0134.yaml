@@ -1,0 +1,21 @@
+id: cism-q-0134
+exam: cism
+lang: fr
+scenario: L’analyse d’une agence indique qu’une application de rapports peut être indisponible plusieurs jours. Une nouvelle
+  règle exige des rapports plus fréquents.
+question: Que doit faire le propriétaire de continuité ?
+options:
+- id: a
+  text: Réexaminer les hypothèses d’impact avec les propriétaires métier et juridiques
+- id: b
+  text: Conserver l’ancien objectif parce qu’il a été approuvé l’an dernier
+- id: c
+  text: Fixer l’objectif le plus rapide possible sans évaluer la faisabilité
+- id: d
+  text: Attendre un rapport réellement manqué avant de revoir l’analyse
+explanation:
+  correct: Un changement d’obligation peut invalider les hypothèses antérieures d’impact et de reprise, et exige une revue.
+  wrong:
+    b: Une approbation antérieure ne rend pas actuelle une hypothèse périmée.
+    c: L’objectif repose sur le besoin métier et une capacité réalisable.
+    d: Attendre un manquement n’est pas une réponse adaptée à un changement connu.

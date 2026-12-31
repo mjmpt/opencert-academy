@@ -1,0 +1,21 @@
+id: cism-q-0091
+exam: cism
+lang: de
+scenario: Bei einem Leistungsportal gibt es Versuche, Konten zu übernehmen. Kontrolle verlangt Smartphone für alle Antragsteller,
+  einige brauchen unterstützten Zugang.
+question: Was sollte Kontrolldesigner tun?
+options:
+- id: a
+  text: Bedrohung und Ablauf mit Serviceeigentümer bewerten
+- id: b
+  text: Smartphone-Regel einführen, da stärkste Kontrolle immer vorzuziehen ist
+- id: c
+  text: Zugriff bis Jahresprüfung unverändert lassen
+- id: d
+  text: Alle Kontowiederherstellung entfernen, da sie missbrauchbar ist
+explanation:
+  correct: Kontrolle behandelt Bedrohung und berücksichtigt Geschäftszweck, Nutzerwirkung und alternative Schutzmaßnahmen.
+  wrong:
+    b: Stärkste Einschränkung kann legitimen Service blockieren und wurde nicht an Nutzerbedarf geprüft.
+    c: Bekannte Übernahmeversuche erfordern Bewertung statt Untätigkeit bis später.
+    d: Entfernte Wiederherstellung verhindert legitimen Zugriff und ist kein vollständiger Kontrollentwurf.

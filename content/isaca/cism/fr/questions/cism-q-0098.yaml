@@ -1,0 +1,22 @@
+id: cism-q-0098
+exam: cism
+lang: fr
+scenario: Une mesure de revue d’accès indique 90 % d’achèvement, sans préciser si la population comprend les prestataires
+  ou les comptes de service privilégiés.
+question: Qu’est-ce que le propriétaire de la mesure doit ajouter ?
+options:
+- id: a
+  text: Définir la population, les exclusions, la source, la période et le propriétaire
+- id: b
+  text: Un second graphique affichant le même pourcentage dans une autre couleur
+- id: c
+  text: Une cible de 100 % sans définir la population
+- id: d
+  text: Une note demandant aux responsables d’interpréter librement le chiffre
+explanation:
+  correct: Il faut définir le périmètre et les données pour interpréter la couverture et déterminer si la mesure soutient
+    une décision.
+  wrong:
+    b: Un second affichage n’explique pas qui est inclus ou exclu.
+    c: Une cible n’a pas de sens quand le dénominateur est inconnu.
+    d: Une interprétation non précisée entraîne des décisions incohérentes.

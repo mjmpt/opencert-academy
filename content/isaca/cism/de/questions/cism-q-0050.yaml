@@ -1,0 +1,21 @@
+id: cism-q-0050
+exam: cism
+lang: de
+scenario: Geschäftseigentümer sagt, Portalrisiko sei niedrig, da Service nie ausgefallen sei. Security erkennt ungeprüfte
+  Identitätsabhängigkeit und keinen alternativen Zugriff.
+question: Was sollte prüfende Person als Nächstes tun?
+options:
+- id: a
+  text: Abhängigkeit abbilden und Wirkung mit Eigentümer validieren
+- id: b
+  text: Bewertung ohne technische Belege übernehmen
+- id: c
+  text: Nur wegen ungeprüfter Abhängigkeit hohes Risiko erklären
+- id: d
+  text: Portal bis zum Ausfall aus Bewertung entfernen
+explanation:
+  correct: Prüfende Person validiert Szenario und Abhängigkeit mit Geschäfts- und Technikbelegen, bevor Wert bestätigt wird.
+  wrong:
+    b: Eigentümereinschätzung zählt, braucht aber Belege zu wesentlicher Abhängigkeit.
+    c: Ungeprüfte Abhängigkeit ist Anlass zur Prüfung, Wert richtet sich nach Wirkung, Wahrscheinlichkeit und Kontext.
+    d: Auf Ausfall zu warten vermeidet bekannte Unsicherheit statt sie zu klären.

@@ -1,0 +1,20 @@
+id: cism-q-0150
+exam: cism
+lang: de
+scenario: Datenereignis erfüllt interne hohe Schwelle, Recht hat Meldepflicht gegenüber Aufsicht noch nicht beurteilt.
+question: Was sollte Vorfallleitung tun?
+options:
+- id: a
+  text: Schweregrad von rechtlicher Meldeprüfung trennen
+- id: b
+  text: Annehmen, hohe interne Schwere verlangt jede externe Meldung
+- id: c
+  text: Annehmen, keine Meldung, da Vorfall nicht bestätigt
+- id: d
+  text: Monitoringanbieter Rechtsverpflichtung entscheiden lassen
+explanation:
+  correct: Interne Einstufung steuert Reaktion, Rechts- und Datenschutzverantwortung prüft externe Pflichten anhand Fakten.
+  wrong:
+    b: Interne Stufe bestimmt nicht automatisch jeden regulatorischen oder vertraglichen Auslöser.
+    c: Unsicherheit wird zügig geprüft, nicht zum Abtun möglicher Pflicht genutzt.
+    d: Anbieter liefert Belege, legt Rechtsverpflichtung aber nicht aus.

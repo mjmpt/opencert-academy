@@ -1,0 +1,22 @@
+id: cism-q-0050
+exam: cism
+lang: fr
+scenario: Un responsable métier estime le risque du portail faible car le service n’a jamais échoué. La sécurité repère une
+  dépendance d’identité non testée et l’absence d’accès alternatif.
+question: Que doit faire ensuite l’évaluateur?
+options:
+- id: a
+  text: Cartographier la dépendance et valider l’impact avec le responsable
+- id: b
+  text: Accepter la note sans examiner les preuves techniques
+- id: c
+  text: Déclarer le risque élevé uniquement parce que la dépendance n’est pas testée
+- id: d
+  text: Retirer le portail de l’évaluation jusqu’à la prochaine panne
+explanation:
+  correct: L’évaluateur valide le scénario et la dépendance au moyen de preuves métier et techniques avant de confirmer la
+    note.
+  wrong:
+    b: L’avis du responsable compte, mais une dépendance importante exige aussi des preuves.
+    c: Une dépendance non testée est préoccupante, mais la note doit refléter impact, probabilité et contexte.
+    d: Attendre une panne éviterait d’évaluer une incertitude connue au lieu de la résoudre.

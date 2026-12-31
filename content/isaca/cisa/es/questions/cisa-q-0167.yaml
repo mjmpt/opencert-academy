@@ -1,0 +1,20 @@
+id: cisa-q-0167
+exam: cisa
+lang: es
+scenario: Un sensor de campo usa una credencial predeterminada compartida y envía lecturas a un servicio en la nube. El dispositivo no aparece en el inventario.
+question: ¿Qué debe priorizar el auditor?
+options:
+  - id: a
+    text: Pedir al proveedor que certifique que no existe riesgo.
+  - id: b
+    text: Reemplazar todos los sensores de inmediato sin evaluar el impacto.
+  - id: c
+    text: Inventariar el dispositivo y proteger la identidad y las actualizaciones.
+  - id: d
+    text: Suponer que las lecturas son confiables porque están cifradas.
+explanation:
+  correct: El inventario, la identidad única, la restricción de acceso y el soporte del ciclo de vida son controles básicos de IoT.
+  wrong:
+    a: La certificación del proveedor necesita alcance y evidencia.
+    d: El cifrado no establece confianza en el origen ni autorización.
+    b: El reemplazo debe basarse en riesgo y planificarse.

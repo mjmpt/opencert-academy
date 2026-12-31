@@ -1,0 +1,21 @@
+id: cism-q-0057
+exam: cism
+lang: de
+scenario: Datenbankadministrator beantragt und setzt Ausnahme um und markiert dasselbe Ticket als unabhängig geprüft. Ausnahme
+  betrifft regulierte Daten.
+question: Welche Governanceänderung ist am geeignetsten?
+options:
+- id: a
+  text: Ablauf behalten, da eine Person schneller handelt
+- id: b
+  text: Freigabe und Prüfung von Umsetzung trennen
+- id: c
+  text: Administrator längere Ticketbegründung schreiben lassen
+- id: d
+  text: Ausnahmeakte löschen, damit Konflikt verschwindet
+explanation:
+  correct: Sensible Ausnahmen brauchen klare Risikofreigabe und geeignete, möglichst von Umsetzung getrennte Prüfung.
+  wrong:
+    a: Tempo beseitigt Bedarf an Rechenschaft und Prüfung regulierten Zugriffs nicht.
+    c: Längere Begründung schafft weder unabhängige Freigabe noch Belegprüfung.
+    d: Akte zu löschen verbirgt Entscheidung statt Kontrollschwäche zu beheben.

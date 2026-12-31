@@ -1,0 +1,26 @@
+id: cisa-q-0007
+exam: cisa
+lang: de
+scenario: Ein geschäftlicher Sponsor bietet einem Auditor während der Feldarbeit ein
+  teures Geschenk an.
+question: Welche Reaktion behandelt die Prüfungssituation am besten?
+options:
+- id: a
+  text: Das Geschenk nach Veröffentlichung des Berichts annehmen.
+- id: b
+  text: Es behalten, wenn der Auditor glaubt, dass es das Urteil nicht beeinflusst
+    hat.
+- id: c
+  text: Es annehmen, wenn der Sponsor sagt, dass dies üblich sei.
+- id: d
+  text: Ablehnen und das Geschenk über den Ethikprozess offenlegen.
+explanation:
+  correct: Ein persönlicher Vorteil kann die Unabhängigkeit gefährden oder den Anschein
+    von Voreingenommenheit schaffen. Das Angebot sollte abgelehnt und transparent
+    behandelt werden.
+  wrong:
+    c: Übliche Praxis beseitigt weder einen möglichen Konflikt noch den Anschein eines
+      Problems.
+    b: Die eigene Einschätzung des Auditors ist keine ausreichende Schutzmaßnahme
+      oder Offenlegung.
+    a: Der Zeitpunkt beseitigt den persönlichen Vorteil nicht.

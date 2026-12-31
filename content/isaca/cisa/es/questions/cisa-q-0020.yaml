@@ -1,0 +1,20 @@
+id: cisa-q-0020
+exam: cisa
+lang: es
+scenario: Una empresa agrega un segundo aprobador a un flujo de pagos de alto valor. El mismo administrador puede editar ambos grupos de aprobadores y cambiar la regla de pago.
+question: ¿Qué problema de diseño debe plantear el auditor?
+options:
+  - id: a
+    text: Un administrador puede modificar ambas salvaguardas.
+  - id: b
+    text: El rol de administrador es irrelevante si los pagos están cifrados.
+  - id: c
+    text: El flujo de pago tiene demasiados usuarios para auditarlo.
+  - id: d
+    text: El segundo aprobador garantiza que todos los cambios estén autorizados.
+explanation:
+  correct: El diseño del control debe considerar si una persona puede eludir varias salvaguardas modificando tanto los grupos como las reglas.
+  wrong:
+    c: El tamaño de la población no es la debilidad principal del diseño.
+    d: Una segunda aprobación no ayuda si un administrador puede debilitar el control.
+    b: El cifrado no aborda los riesgos de autorización ni de cambios administrativos.

@@ -1,0 +1,50 @@
+id: cisa-q-0122
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A9
+- cisa-5B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A monitoring team reports that all application logs are collected, but there is no alert when ingestion stops.
+question: Which control gap is most direct?
+options:
+- id: a
+  text: The system should stop logging during maintenance
+- id: b
+  text: The logs are necessarily inaccurate
+- id: c
+  text: The application produces too many events
+- id: d
+  text: Collection failures could go undetected
+answer:
+- d
+explanation:
+  correct: Log source health should be monitored so missing events are visible and addressed.
+  wrong:
+    c: Event volume may need management but does not explain silent loss.
+    b: No fact establishes that collected logs are inaccurate.
+    a: Maintenance gaps should be authorized, visible, and restored.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Operational Log Management
+  - Evaluate the organization's log management program
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Audit and Accountability
+  - Access Control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

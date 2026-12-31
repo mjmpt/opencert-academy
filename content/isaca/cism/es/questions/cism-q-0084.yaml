@@ -1,0 +1,23 @@
+id: cism-q-0084
+exam: cism
+lang: es
+scenario: Se revisó una política, pero páginas de incorporación e instrucciones de proveedores siguen
+  enlazando a la versión vieja. El personal recibe direcciones opuestas.
+question: ¿Qué corrección es más importante?
+options:
+- id: a
+  text: Actualizar las referencias controladas y avisar a los responsables afectados
+- id: b
+  text: Suponer que el personal encontrará la política más reciente mediante una búsqueda
+- id: c
+  text: Reimprimir solo la portada
+- id: d
+  text: Publicar la revisión sin fecha de entrada en vigor
+explanation:
+  correct: Un cambio de política requiere publicación controlada y comunicación para que el personal operativo
+    use el requisito aprobado vigente.
+  wrong:
+    b: El comportamiento de búsqueda no garantiza que el personal o los proveedores encuentren la versión
+      correcta.
+    c: Sin fecha de entrada en vigor, los equipos quizá no sepan qué requisito se aplica.
+    d: Las instrucciones externas que rigen el servicio también deben cumplir las obligaciones aprobadas.

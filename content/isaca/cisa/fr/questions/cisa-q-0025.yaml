@@ -1,0 +1,20 @@
+id: cisa-q-0025
+exam: cisa
+lang: fr
+scenario: Un contrôle devrait s’appliquer à chaque changement privilégié. Un test sur un petit échantillon révèle un changement non autorisé.
+question: Quelle est l’étape suivante la plus appropriée ?
+options:
+  - id: a
+    text: Ignorer l’exception parce que l’échantillon est petit.
+  - id: b
+    text: Conclure que tous les changements privilégiés étaient non autorisés.
+  - id: c
+    text: Examiner l’exception et élargir les tests selon le risque.
+  - id: d
+    text: Remplacer l’échantillon par des transactions choisies par le propriétaire.
+explanation:
+  correct: Il faut comprendre l’exception. Elle peut justifier des tests supplémentaires et une évaluation selon l’objectif du contrôle.
+  wrong:
+    b: Une exception ne prouve pas que toutes les transactions ont échoué.
+    d: Le choix du propriétaire peut introduire un biais et ne résout pas le problème observé.
+    a: Un échantillon réduit ne rend pas automatiquement une exception sans importance.

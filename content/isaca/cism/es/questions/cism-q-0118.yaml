@@ -1,0 +1,22 @@
+id: cism-q-0118
+exam: cism
+lang: es
+scenario: El proveedor cumple disponibilidad, pero un incidente se demoró porque su aviso llegó a un buzón
+  compartido sin monitoreo.
+question: ¿Qué debe mejorar el dueño del servicio?
+options:
+- id: a
+  text: Asignar la responsabilidad por el aviso, el escalamiento y la prueba de entrega
+- id: b
+  text: Cambiar los colores de la página pública de estado del proveedor
+- id: c
+  text: Contar los cuestionarios de proveedores enviados cada año
+- id: d
+  text: Revisar solo la fecha de renovación del contrato
+explanation:
+  correct: La métrica del nivel de servicio no cubre el manejo de avisos de incidentes. El cliente necesita
+    una vía interna supervisada y una respuesta responsable.
+  wrong:
+    b: La apariencia de una página de estado no corrige un aviso perdido.
+    c: La cantidad de cuestionarios no garantiza que el aviso llegue a una persona responsable.
+    d: La fecha de renovación no resuelve el flujo actual de notificación.

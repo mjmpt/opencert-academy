@@ -1,0 +1,21 @@
+id: cisa-q-0060
+exam: cisa
+lang: de
+scenario: Unternehmen führt Cloudplattform ein, hat aber niemanden für Konfiguration, Identitätsänderung
+  und Anbietermeldungen zugewiesen.
+question: Welche Planungshandlung ist relevant?
+options:
+- id: a
+  text: Verantwortung an Einkauf übertragen.
+- id: b
+  text: Bis erstem Vorfall mit Rollen warten.
+- id: c
+  text: Fähigkeiten und laufende Serviceverantwortung zuweisen.
+- id: d
+  text: Annehmen, Anbieter überwache Kundenseite vollständig.
+explanation:
+  correct: Ressourcenplanung deckt Fähigkeiten und Rollen für sicheren Betrieb ab.
+  wrong:
+    b: Rollen müssen vor Vorfall klar sein.
+    a: Einkauf koordiniert vielleicht Vertrag, ersetzt aber keinen Technikbetrieb.
+    d: Anbieterzuständigkeit hängt von Dienst ab und umfasst nicht alle Kundenaufgaben.

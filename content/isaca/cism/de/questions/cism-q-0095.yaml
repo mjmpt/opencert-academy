@@ -1,0 +1,21 @@
+id: cism-q-0095
+exam: cism
+lang: de
+scenario: Cloudkontrolle wurde für ersten Entwurf ausgewählt. Service verarbeitet nun neue Kundendatenart und bindet anderen
+  Identitätsanbieter ein.
+question: Was sollte Kontrolleeigentümer tun?
+options:
+- id: a
+  text: Geänderte Daten- und Identitätsrisiken neu bewerten
+- id: b
+  text: Ursprüngliche Auswahl als wirksam annehmen, da Servicename gleich blieb
+- id: c
+  text: Kontrolle aus Architekturakte entfernen
+- id: d
+  text: Erst nach Kontrollfehler Entwurf prüfen
+explanation:
+  correct: Wesentliche Änderungen können Annahmen entkräften und Prüfung von Entwurf und Wirkung auslösen.
+  wrong:
+    b: Gleicher Servicename bedeutet nicht gleiche Daten-, Identitäts- oder Risikoannahmen.
+    c: Datensatz zu löschen verbirgt Änderungsbedarf.
+    d: Auf Fehler zu warten kann vermeidbare Exposition erlauben.

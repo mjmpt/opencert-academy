@@ -1,0 +1,20 @@
+id: cisa-q-0176
+exam: cisa
+lang: zh-hans
+scenario: 渗透测试报告列出多个高风险发现，却没有说明测试资产、排除范围或方法。
+question: 审计人员应要求什么？
+options:
+  - id: a
+    text: 记录测试范围、方法和证据。
+  - id: b
+    text: 保证不存在其他弱点。
+  - id: c
+    text: 只保留严重性标签的短报告。
+  - id: d
+    text: 只提供测试人员姓名，不提供测试细节。
+explanation:
+  correct: 结果需要背景和方法，才能支持解释和整改。
+  wrong:
+    b: 没有任何测试能保证不存在所有弱点。
+    c: 严重性标签本身不足以支持判断。
+    d: 人员身份本身不能说明评估情况。

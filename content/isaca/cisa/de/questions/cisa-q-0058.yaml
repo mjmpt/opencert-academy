@@ -1,0 +1,21 @@
+id: cisa-q-0058
+exam: cisa
+lang: de
+scenario: Vertrag endet, doch Anbieter behält Datenkopien und Vernichtungsnachweis fehlt.
+question: Welcher Prüfungsfokus ist am stärksten?
+options:
+- id: a
+  text: Ob Anbieter noch Website hat.
+- id: b
+  text: Ob ursprüngliches System verfügbar bleibt.
+- id: c
+  text: Rückgabe, Vernichtung und verbleibenden Anbieterzugriff verifizieren.
+- id: d
+  text: Ob Export in Tabellenprogramm entstand.
+explanation:
+  correct: Datenverantwortung umfasst kontrollierte Freigabe, Aufbewahrung, Rückgabe oder Löschung und
+    Zugriff nach Vertragsende.
+  wrong:
+    d: Dateiformat ist nicht zentrales Lebenszyklusproblem.
+    b: Systemverfügbarkeit behandelt Anbieterkopien nicht.
+    a: Website sagt nichts über Datenhandhabung.

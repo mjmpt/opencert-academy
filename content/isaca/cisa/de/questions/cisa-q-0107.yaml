@@ -1,0 +1,20 @@
+id: cisa-q-0107
+exam: cisa
+lang: de
+scenario: API ändert Feld von optional zu erforderlich. Niemand beurteilt nachgelagerte Verbraucher.
+question: Welche Kontrollfrage ist relevant?
+options:
+- id: a
+  text: Jeder Verbraucher fällt zwingend aus.
+- id: b
+  text: Schnittstellenänderung und Abhängigkeiten bewerten.
+- id: c
+  text: API sofort ersetzen.
+- id: d
+  text: Feldnamen verkürzen.
+explanation:
+  correct: Schnittstellenänderung braucht Zuständigkeit, Folgenanalyse, Test und gesteuerte Einführung.
+  wrong:
+    a: Wirkung ist zu prüfen, nicht anzunehmen.
+    d: Benennung behandelt Kompatibilität nicht.
+    c: Notwendigkeit eines Ersatzes ist nicht belegt.

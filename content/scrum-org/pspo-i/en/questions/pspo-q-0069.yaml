@@ -1,0 +1,48 @@
+id: pspo-q-0069
+exam: pspo-i
+exam_version: Current PSPO I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- pspo-framework-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The Sprint Backlog still shows the plan from Planning, although Developers changed the approach yesterday.
+question: Which statement about the artifact or quality state is accurate?
+options:
+- id: a
+  text: Developers update their current Sprint plan.
+- id: b
+  text: Keep the original plan to preserve commitment.
+- id: c
+  text: Have the Product Owner rewrite it.
+- id: d
+  text: Move the Sprint items to the Product Backlog.
+answer:
+- a
+explanation:
+  correct: The Sprint Backlog is a real-time plan by and for Developers and should be updated as more is learned.
+  wrong:
+    b: A stale plan is not transparent and does not support adaptation.
+    c: The Product Owner does not own the Sprint Backlog plan.
+    d: The Sprint Backlog and Product Backlog have different purposes.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-31'
+  expect:
+  - The Product Backlog is an emergent, ordered list
+  - The Sprint Backlog is a plan by and for the Developers
+- url: https://www.scrum.org/pathway/product-owner-learning-path/understanding-and-applying-the-scrum-framework/scrum-artifacts
+  title: Product Owner Learning Path, Scrum Artifacts
+  checked: '2026-12-31'
+  expect:
+  - Scrum Artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cisa-q-0097
+exam: cisa
+lang: fr
+scenario: Une application critique dépend d’une base de données, d’une identité, du DNS, d’une route réseau et d’une API fournisseur. L’inventaire ne liste que le serveur applicatif.
+question: Que doit établir la gestion des opérations ?
+options:
+  - id: a
+    text: Une liste d’écrans de l’application
+  - id: b
+    text: Inventorier les dépendances du service et leurs responsables
+  - id: c
+    text: Un plus grand nombre de serveurs
+  - id: d
+    text: Une archive des factures fournisseur
+explanation:
+  correct: La gestion doit comprendre les composants et dépendances qui affectent le fonctionnement et la reprise.
+  wrong:
+    c: Le nombre de serveurs ne décrit pas les dépendances du service.
+    d: Les factures n’identifient pas les dépendances techniques ou métier.
+    a: Les écrans ne décrivent pas l’architecture de support.

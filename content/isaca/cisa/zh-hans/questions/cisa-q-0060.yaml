@@ -1,0 +1,20 @@
+id: cisa-q-0060
+exam: cisa
+lang: zh-hans
+scenario: 公司采用云平台，但没有安排人员监控配置、身份变更或供应商通知。
+question: 哪项规划行动最相关？
+options:
+  - id: a
+    text: 把责任转交给采购团队。
+  - id: b
+    text: 等首次事件发生后再确定职责。
+  - id: c
+    text: 安排所需技能和持续服务责任。
+  - id: d
+    text: 假定供应商负责所有客户侧监控。
+explanation:
+  correct: 资源规划应涵盖安全运营服务所需的技能和职责。
+  wrong:
+    b: 应在事件发生前明确职责。
+    a: 采购可以协调合同，但不能替代技术运营。
+    d: 供应商责任取决于服务，并不涵盖客户的所有任务。

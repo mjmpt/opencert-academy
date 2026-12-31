@@ -1,0 +1,20 @@
+id: cisa-q-0001
+exam: cisa
+lang: fr
+scenario: Un responsable de la paie demande à un auditeur de supprimer une exception d’approbation documentée, car aucune perte n’a été constatée.
+question: Quelle réponse traite le mieux la situation d’audit ?
+options:
+  - id: a
+    text: Préserver les preuves et évaluer l’exception.
+  - id: b
+    text: Remplacer le critère d’audit par l’explication du responsable.
+  - id: c
+    text: Signaler le responsable pour fraude avant la fin de l’audit.
+  - id: d
+    text: Supprimer l’exception puisqu’aucune perte financière n’a eu lieu.
+explanation:
+  correct: L’auditeur doit conserver les preuves pertinentes et déterminer ce qu’elles établissent. L’absence de perte connue ne prouve pas que le contrôle a fonctionné.
+  wrong:
+    d: Supprimer une exception étayée fausserait le dossier.
+    c: Une exception de contrôle ne prouve pas à elle seule une fraude.
+    b: Modifier les critères après examen des résultats compromet l’évaluation objective.

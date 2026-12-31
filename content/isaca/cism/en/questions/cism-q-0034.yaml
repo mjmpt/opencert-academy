@@ -1,0 +1,49 @@
+id: cism-q-0034
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The utility funds a recovery pilot. The pilot restores a database within target time, but the business service still
+  depends on an unavailable identity system.
+question: What evidence should gate broader rollout?
+options:
+- id: a
+  text: A second database restore result with the same identity dependency
+- id: b
+  text: A project completion certificate from the infrastructure team
+- id: c
+  text: A cost report showing that the pilot stayed within budget
+- id: d
+  text: Test end-to-end recovery of the business service
+answer:
+- d
+explanation:
+  correct: The investment is intended to support service recovery, so rollout should depend on evidence that the full dependency
+    chain works.
+  wrong:
+    a: Repeating the component test leaves the identity dependency unresolved.
+    b: A certificate can show delivery but not recovery capability.
+    c: Budget performance does not establish that the business service can recover.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - strategic planning
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

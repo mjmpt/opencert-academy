@@ -1,0 +1,20 @@
+id: pspo-q-0019
+exam: pspo-i
+lang: zh-hans
+scenario: 发布候选版本达到Definition of Done，但只有一家试点诊所试用了该流程。
+question: 哪种发布讨论比较稳妥？
+options:
+- id: a
+  text: Increment已Done，所以向所有诊所发布。
+- id: b
+  text: 等Sprint Review，因为只能在那时发布。
+- id: c
+  text: 扩大前比较试点证据、风险和价值。
+- id: d
+  text: 各诊所自行决定，不需要产品协调。
+explanation:
+  correct: Done支持发布判断，但不自动意味着应全面部署。要考虑产品证据和推广风险。
+  wrong:
+    a: Increment完成并不能证明全面部署就是最佳选择。
+    b: Scrum没有规定Sprint Review是发布关卡。
+    d: 地方反馈重要，但缺乏协调的推广会造成产品行为不一致。

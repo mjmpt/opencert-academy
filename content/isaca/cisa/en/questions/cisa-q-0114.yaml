@@ -1,0 +1,49 @@
+id: cisa-q-0114
+exam: cisa
+exam_version: exam content outline effective 2024-08-01
+lang: en
+objective_ids:
+- cisa-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A team proposes adding capacity, but the service depends on a single external identity provider with no alternate
+  arrangement.
+question: What should the auditor consider?
+options:
+- id: a
+  text: Assess dependencies that can block service
+- id: b
+  text: Whether the service has enough disk space only
+- id: c
+  text: Whether the provider logo is displayed
+- id: d
+  text: Whether capacity reports are generated as PDFs
+answer:
+- a
+explanation:
+  correct: Availability depends on external authentication and other service dependencies, not just local resources.
+  wrong:
+    b: Disk space is only one possible constraint.
+    c: Branding does not establish availability.
+    d: Report format does not address the dependency.
+sources:
+- url: https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline
+  title: CISA Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - Systems Availability and Capacity Management
+  - Evaluate the organization's ability to continue business operations
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: Assessing Security and Privacy Controls in Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - assessment procedures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

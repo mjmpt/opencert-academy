@@ -1,0 +1,20 @@
+id: cisa-q-0030
+exam: cisa
+lang: es
+scenario: Un minorista tiene millones de registros de punto de venta. Un auditor quiere identificar reembolsos duplicados y validar si las excepciones representan fallos de control.
+question: ¿Qué enfoque es más sólido?
+options:
+  - id: a
+    text: Tratar cada elemento marcado como una pérdida confirmada.
+  - id: b
+    text: Revisar solo los registros elegidos por el gerente de reembolsos.
+  - id: c
+    text: Usar el resultado del análisis sin comprobar los datos subyacentes.
+  - id: d
+    text: Usar análisis para marcar y validar posibles excepciones.
+explanation:
+  correct: El análisis puede enfocar los procedimientos, pero el auditor debe validar los datos e investigar las excepciones antes de concluir.
+  wrong:
+    b: Los registros elegidos por la gerencia pueden omitir excepciones pertinentes.
+    a: Una alerta es una excepción posible, no una prueba de pérdida.
+    c: Los datos o la lógica sin validar pueden producir resultados engañosos.

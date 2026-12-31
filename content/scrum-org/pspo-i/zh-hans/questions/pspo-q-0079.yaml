@@ -1,0 +1,20 @@
+id: pspo-q-0079
+exam: pspo-i
+lang: zh-hans
+scenario: Increment周二达到Done并已发布，Sprint Review安排在周五。
+question: 关于成果物或质量状态，哪项说法正确？
+options:
+- id: a
+  text: 周五前必须回滚发布。
+- id: b
+  text: 发布之后就不需要Sprint Review。
+- id: c
+  text: 可在Review前发布；Review用于检查和适应。
+- id: d
+  text: 利益相关者批准前Increment不能算Done。
+explanation:
+  correct: Scrum允许在Sprint结束前交付。Sprint Review仍用于检查结果和适应后续工作。
+  wrong:
+    a: Scrum Guide说明Sprint Review不是发布价值的关卡。
+    b: 发布不会取消Review检查产品的作用。
+    d: 利益相关者批准不是Definition of Done。

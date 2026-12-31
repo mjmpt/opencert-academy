@@ -1,0 +1,49 @@
+id: cism-q-0017
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1b1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A proposed fraud platform will consume customer identity events. The business case assumes the platform will reduce
+  account loss, but the bank has not checked event quality or staffing for review.
+question: Which issue should be resolved before treating the forecast benefit as reliable?
+options:
+- id: a
+  text: Whether the forecast uses the supplier’s preferred license bundle
+- id: b
+  text: Validate strategy assumptions about data and capacity
+- id: c
+  text: Whether the platform can be deployed before every other project
+- id: d
+  text: Whether the roadmap can report deployment count as its main outcome
+answer:
+- b
+explanation:
+  correct: The expected outcome depends on usable data and staff who can review signals. Those assumptions need validation
+    before the strategy claims a benefit.
+  wrong:
+    a: License choices affect cost but do not validate the forecast risk reduction.
+    c: Schedule priority does not prove that the platform can achieve the expected result.
+    d: Deployment count measures delivery activity, not whether fraud exposure changed.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security strategy development
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

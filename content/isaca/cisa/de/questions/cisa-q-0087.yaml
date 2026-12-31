@@ -1,0 +1,20 @@
+id: cisa-q-0087
+exam: cisa
+lang: de
+scenario: Leistungstest nutzte kleine Datenmenge; Produktion verarbeitet viel höhere Monatsendlast.
+question: Was sollten Freigabeentscheider beachten?
+options:
+- id: a
+  text: Ob normale Wochentagsaktivität bestand.
+- id: b
+  text: Ob Leistungstest nach Start entfallen kann.
+- id: c
+  text: Repräsentative Produktionslast und Spitzenkapazität testen.
+- id: d
+  text: Ob Testumgebung dieselben Bildschirmfarben hatte.
+explanation:
+  correct: Testbeleg bildet relevante Last und Spitzenbedingungen ab.
+  wrong:
+    b: Überwachung nach Start ersetzt risikobasierte Vorabtests nicht.
+    d: Optik ist kein wesentliches Leistungskriterium.
+    a: Monatsendspitze ist ausdrücklich relevant.

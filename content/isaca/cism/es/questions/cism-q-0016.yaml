@@ -1,0 +1,22 @@
+id: cism-q-0016
+exam: cism
+lang: es
+scenario: Un banco planea un nuevo servicio de cuentas digitales. La hoja de ruta de seguridad prioriza sustituir herramientas
+  de endpoint, pero la dirección pregunta cómo apoya el plan la confianza de los clientes y la resiliencia del servicio.
+question: ¿Qué debe hacer primero el responsable de seguridad?
+options:
+- id: a
+  text: Elegir el producto de reemplazo con más funciones
+- id: b
+  text: Convertir la hoja de ruta en una lista mayor de proyectos técnicos
+- id: c
+  text: Vincular metas empresariales y apetito de riesgo con resultados
+- id: d
+  text: Pedir al consejo un aumento temporal del gasto en herramientas
+explanation:
+  correct: La estrategia comienza con la dirección empresarial y el contexto de riesgo, y luego los traduce en resultados
+    e iniciativas.
+  wrong:
+    a: Las funciones del producto no definen qué resultados empresariales debe apoyar la inversión.
+    b: Más proyectos no corrigen una hoja de ruta sin alineación empresarial.
+    d: Tal vez haga falta financiación, pero primero se aclaran la necesidad estratégica y el resultado buscado.

@@ -1,0 +1,20 @@
+id: cisa-q-0162
+exam: cisa
+lang: es
+scenario: Se revoca un certificado tras sospechar que fue comprometido, pero una aplicación crítica que confía en él sigue aceptándolo.
+question: ¿Qué debe probar el auditor?
+options:
+  - id: a
+    text: Aplicar comprobaciones de estado de certificados en los sistemas que confían en ellos.
+  - id: b
+    text: Si la aplicación tiene un ticket de cambio.
+  - id: c
+    text: Si el certificado lo emitió una autoridad conocida.
+  - id: d
+    text: Si se puede leer el archivo de certificado.
+explanation:
+  correct: La revocación importa solo si los sistemas que confían en el certificado obtienen y aplican correctamente su estado.
+  wrong:
+    d: Que el archivo se pueda leer no aborda el estado de confianza.
+    c: Un emisor confiable no hace seguro un certificado comprometido.
+    b: El ticket no demuestra la aplicación en tiempo de ejecución.

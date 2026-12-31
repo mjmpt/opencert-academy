@@ -1,0 +1,22 @@
+id: cism-q-0115
+exam: cism
+lang: fr
+scenario: Une fiche de transfert sécurisé a été mise à jour, mais les équipes utilisent toujours l’ancienne version conservée
+  dans leurs dossiers d’accueil.
+question: Que doit faire le propriétaire du programme de sensibilisation ?
+options:
+- id: a
+  text: Mettre à jour les parcours et vérifier que le personnel peut les utiliser
+- id: b
+  text: Supposer que le personnel cherchera la nouvelle version au besoin
+- id: c
+  text: Ajouter la fiche récente sans retirer l’ancienne
+- id: d
+  text: Mesurer uniquement l’achèvement du cours initial
+explanation:
+  correct: Les supports d’apprentissage ont besoin de mises à jour contrôlées et d’un parcours utilisable vers le processus
+    actuel. Le programme vérifie l’adoption.
+  wrong:
+    b: Une recherche non contrôlée peut laisser des instructions obsolètes en usage.
+    c: Conserver des versions contradictoires complique le suivi du processus courant.
+    d: L’achèvement du cours ne montre pas si le personnel utilise la fiche actuelle.

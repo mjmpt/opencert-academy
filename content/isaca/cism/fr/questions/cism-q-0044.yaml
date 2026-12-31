@@ -1,0 +1,21 @@
+id: cism-q-0044
+exam: cism
+lang: fr
+scenario: Un scan de vulnérabilité signale un problème critique sur un serveur de production. Le propriétaire confirme que
+  le logiciel est installé, mais affirme que la fonction vulnérable est désactivée.
+question: Quelles preuves vérifier avant de définir la priorité de traitement?
+options:
+- id: a
+  text: Vérifier uniquement la présence du serveur dans l’inventaire des actifs
+- id: b
+  text: Le niveau de gravité du scanner sans contexte système
+- id: c
+  text: Vérifier la version, l’accessibilité et les protections
+- id: d
+  text: Le nombre d’utilisateurs ayant ouvert le rapport de scan
+explanation:
+  correct: La priorité dépend de la configuration réelle, de l’exposition et des contrôles, pas uniquement du libellé du scanner.
+  wrong:
+    a: L’inventaire confirme une fiche d’actif, pas l’exposition de la condition vulnérable.
+    b: La gravité est une donnée utile, mais ne décrit ni le contexte de service ni les protections compensatoires.
+    d: La lecture du rapport ne mesure pas l’exposition technique ni l’impact.

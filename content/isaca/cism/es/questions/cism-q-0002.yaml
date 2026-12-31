@@ -1,0 +1,20 @@
+id: cism-q-0002
+exam: cism
+lang: es
+scenario: Un área de soporte reporta pocos incidentes. El personal dice que evita informar errores porque los gerentes culpan a quien los plantea.
+question: ¿Qué evidencia ayudaría mejor a evaluar la cultura de reporte?
+options:
+- id: a
+  text: Número de políticas publicadas en el área de soporte
+- id: b
+  text: Número de cursos anuales completados por el personal de soporte
+- id: c
+  text: Revisar entrevistas, tendencias y respuestas de los gerentes
+- id: d
+  text: Porcentaje de sistemas cubiertos por software para endpoints
+explanation:
+  correct: La cultura se refleja en el comportamiento real. Las entrevistas, los patrones de reporte y las respuestas de la gerencia ayudan a distinguir un proceso de reporte saludable de uno suprimido.
+  wrong:
+    a: La cantidad de políticas muestra documentación, no si el personal se siente seguro al informar incidentes.
+    b: Completar cursos no muestra si el personal comunica inquietudes ni cómo responde la gerencia.
+    d: La cobertura de endpoints mide el alcance del control técnico, no la cultura humana de reporte.

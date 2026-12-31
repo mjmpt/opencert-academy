@@ -1,0 +1,20 @@
+id: cisa-q-0150
+exam: cisa
+lang: fr
+scenario: Le groupe électrogène réussit un démarrage mensuel, sans preuve de capacité pour la charge actuelle de refroidissement et de serveurs.
+question: Que doit examiner l’auditeur ?
+options:
+  - id: a
+    text: Le nombre de bureaux du bâtiment
+  - id: b
+    text: Si le personnel l’entend fonctionner
+  - id: c
+    text: Tester capacité, maintenance et dépendances de charge
+  - id: d
+    text: Seulement la marque du générateur
+explanation:
+  correct: Un test de démarrage ne prouve pas une capacité durable pour la charge critique actuelle.
+  wrong:
+    d: La marque n’établit pas la performance.
+    b: Le son n’est pas un test fiable de charge.
+    a: Le nombre de bureaux n’est pas la demande technique pertinente.

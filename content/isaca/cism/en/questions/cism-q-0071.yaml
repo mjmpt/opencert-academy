@@ -1,0 +1,49 @@
+id: cism-q-0071
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-3a2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer’s alert queue grows after it opens new distribution sites. Leadership can fund more analysts or a monitoring
+  service, but neither proposal explains why the backlog exists.
+question: What should the program owner assess before selecting a resource?
+options:
+- id: a
+  text: Analyze backlog causes, coverage, skills, costs
+- id: b
+  text: Which option has the most features in its vendor presentation
+- id: c
+  text: Whether the team can report a larger number of alerts next quarter
+- id: d
+  text: Whether all new sites can use the same process without local review
+answer:
+- a
+explanation:
+  correct: Resource choices should address the actual capability gap and include people, process, technology, and ongoing
+    operations.
+  wrong:
+    b: Feature breadth does not show whether the service addresses the cause or can be operated.
+    c: A higher alert count is not evidence that risk coverage improved.
+    d: Site requirements may differ, so local dependencies should be checked.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - information security program resources
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: Managing Information Security Risk
+  checked: 2026-12-31
+  expect:
+  - Managing Information Security Risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

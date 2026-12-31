@@ -1,0 +1,20 @@
+id: cisa-q-0160
+exam: cisa
+lang: zh-hans
+scenario: 由于密钥负责人离职且没有安排恢复保管，已加密备份无法还原。
+question: 审计应得出什么结论？
+options:
+  - id: a
+    text: 管理加密备份的密钥生命周期和恢复流程。
+  - id: b
+    text: 增加备份频率。
+  - id: c
+    text: 立即请前员工返回。
+  - id: d
+    text: 数据已经加密，所以受到保护。
+explanation:
+  correct: 无法恢复的加密数据不能满足可用性和恢复需求。
+  wrong:
+    d: 机密性不能证明数据可恢复。
+    b: 增加备份数量无法解决密钥缺失。
+    c: 流程需要持续的责任归属和受控恢复。

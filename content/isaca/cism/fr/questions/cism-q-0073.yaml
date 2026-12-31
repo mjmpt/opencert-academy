@@ -1,0 +1,22 @@
+id: cism-q-0073
+exam: cism
+lang: fr
+scenario: L’équipe sécurité dispose d’un budget pour un outil de surveillance, mais manque de personnel pour maintenir les
+  intégrations et examiner les résultats.
+question: Quel plan de ressources est le plus défendable?
+options:
+- id: a
+  text: Acheter l’outil et attendre que l’équipe actuelle absorbe tout le travail
+- id: b
+  text: Comparer les choix de ressources aux résultats de service
+- id: c
+  text: Annuler toute amélioration car le personnel manque aujourd’hui
+- id: d
+  text: Mesurer la réussite uniquement par le nombre de fonctions activées
+explanation:
+  correct: Le programme compare les options de capacité complètes et leurs besoins opérationnels, au lieu de traiter la technologie
+    isolément.
+  wrong:
+    a: Supposer que la capacité existe peut laisser les intégrations et alertes sans prise en charge.
+    c: L’organisation peut évaluer des étapes ou options différentes au lieu d’abandonner l’objectif.
+    d: Les fonctions activées ne montrent pas si le service détecte et traite les événements.

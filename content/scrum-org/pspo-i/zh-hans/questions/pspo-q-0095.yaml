@@ -1,0 +1,20 @@
+id: pspo-q-0095
+exam: pspo-i
+lang: zh-hans
+scenario: 发布后团队观察到支付失败增加，但监控系统也发生了变化。
+question: 适应之前Scrum Team应该检查什么？
+options:
+- id: a
+  text: 把失败归因于此次发布。
+- id: b
+  text: 监控已变，所以忽略增长。
+- id: c
+  text: 先检查测量方式和受影响路径。
+- id: d
+  text: 让Product Owner选择一种原因。
+explanation:
+  correct: 监控同时变化会限制因果判断。适应前应先检查数据和产品行为。
+  wrong:
+    a: 时间上同时发生并不能证明原因。
+    b: 信号仍可能表示真实问题，因此应检查。
+    d: Product Owner应依据证据，而非猜测。

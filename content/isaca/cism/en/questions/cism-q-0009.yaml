@@ -1,0 +1,49 @@
+id: cism-q-0009
+exam: cism
+exam_version: exam content outline effective 2026-11-03
+objective_ids:
+- cism-1a2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data map shows customer records flowing to a subcontractor that is not named in the vendor review. The primary
+  supplier says the subcontractor is covered by its standard terms.
+question: What evidence should procurement request first?
+options:
+- id: a
+  text: Map current service and subprocessor data handling
+- id: b
+  text: A statement that all subcontractors follow the supplier’s general security policy
+- id: c
+  text: The subcontractor’s marketing summary of its privacy program
+- id: d
+  text: A copy of the customer’s own internal access policy
+answer:
+- a
+explanation:
+  correct: The organization needs service-specific evidence that connects the subprocessor to data access and contractual
+    duties.
+  wrong:
+    b: A general policy claim does not identify this subcontractor’s scope, controls, or obligations.
+    c: Marketing material is not sufficient evidence for a specific data flow and contract requirement.
+    d: The customer’s internal policy does not show what the downstream provider does or is required to do.
+sources:
+- url: https://www.isaca.org/credentialing/cism/cism-exam-content-outline
+  title: CISM Exam Content Outline
+  checked: 2026-12-31
+  expect:
+  - legal, regulatory, and contractual requirements
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: Risk Management Framework for Information Systems and Organizations
+  checked: 2026-12-31
+  expect:
+  - Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
