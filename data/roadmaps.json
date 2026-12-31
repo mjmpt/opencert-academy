@@ -5,7 +5,8 @@
         "az-900",
         "clf-c02",
         "gcp-cdl",
-        "oracle-1z0-1085-26"
+        "oracle-1z0-1085-26",
+        "focp"
       ],
       [
         "az-104",
@@ -550,6 +551,11 @@
     ],
     "encor": [
       "network",
+      "operations"
+    ],
+    "focp": [
+      "cloud",
+      "governance",
       "operations"
     ],
     "gcp-ace": [

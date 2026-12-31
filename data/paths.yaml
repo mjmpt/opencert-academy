@@ -24,6 +24,7 @@ sources:
   Redis: https://redis.io/certifications/developer/
   Scrum.org: https://www.scrum.org/assessments/professional-scrum-master-i-certification
   ISTQB: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  FinOps Foundation: https://www.finops.org/framework/
   Microsoft: https://learn.microsoft.com/en-us/credentials/browse/
   AWS: https://aws.amazon.com/certification/
   Google Cloud: https://cloud.google.com/learn/certification
@@ -268,6 +269,9 @@ certs:
 
   # ISTQB
   - { id: istqb-ctfl, vendor: ISTQB, code: "CTFL 4.0", name: "Certified Tester Foundation Level (CTFL) v4.0", level: 1, domains: [development], exam: istqb-ctfl, url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/" }
+
+  # FinOps Foundation
+  - { id: finops-focp, vendor: "FinOps Foundation", code: FOCP, name: "FinOps Certified Practitioner (FOCP)", level: 1, domains: [cloud, business], exam: focp, url: "https://learn.finops.org/path/finops-certified-practitioner-self-paced" }
 
   # Infrastructure paths checked 2026-12-18. Both VMware administrator VCPs
   # and the VCF architect VCP are professional credentials. Arrows suggest a study sequence.

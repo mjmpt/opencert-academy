@@ -264,6 +264,9 @@ const region=at(0,20,.89,deck)+at(-38,14,.62,server(2))+at(52,21,.76,cylinder(2)
 draw('az-104','Managing compute resources and settings','azure',pair(152,113,1.02,server(3),267,146,.88,configuration))
 draw('az-305','An architecture plan for cloud infrastructure','blue',pair(157,111,1.02,blueprint,259,144,.72,region))
 draw('clf-c02','Cloud services and cost estimates','amber',pair(166,110,1.3,cloud(),285,119,1.14,calculator))
+draw('focp','Cloud billing data, cost report and optimization decisions','ocean',
+  ground+lead('M126 142 200 108 274 142')+at(200,82,.95,cloud())+at(124,150,.78,cylinder(3))+at(276,148,.86,browser(report,true))+
+  node(200,108),'')
 draw('saa-c03','Connecting cloud services to compute and data','gold',ground+at(192,146,1.05,region)+at(267,72,.95,cloud()))
 draw('sap-c03','Traffic across multiple regions','amber',fork+
   at(200,69,1,globe)+at(111,143,.67,region)+at(291,143,.67,region),'')
