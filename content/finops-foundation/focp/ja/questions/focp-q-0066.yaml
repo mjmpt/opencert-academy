@@ -1,0 +1,43 @@
+id: focp-q-0066
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "チームが、クラウド契約の bring-your-own-licence の権利の下ですでに動いているワークロードのために、クラウド マーケットプレイスでデータベース ライセンスを買おうとしています。"
+question: "フレームワークはこの購入について何を警告していますか。"
+options:
+- id: a
+  text: "組織がすでに BYOL の権利を持つとき、マーケットプレイスを通じた重複の購入は無駄になり得ます。"
+- id: b
+  text: "マーケットプレイスの購入は常に組織契約より安いです。"
+- id: c
+  text: "マーケットプレイスの購入はクラウド リソースで使えません。"
+- id: d
+  text: "BYOL の権利はデータセンターのインストールにだけ当てはまり、クラウド リソースには決して当てはまりません。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは、一部のライセンスと SaaS 製品がクラウド プロバイダーのマーケットプレイスで入手できると記し、組織がすでに BYOL としてクラウドでソフトウェアを使う権利を持つ場合、マーケットプレイスを通じた重複の購入は無駄になり得ると警告しています。また、マーケットプレイスの購入の条件は組織が使う条件と異なることがあると記しています。"
+  wrong:
+    b: "フレームワークは価格の水準を比べていません。マーケットプレイスはよりオンデマンドに近い体験を提供し、条件は組織の条件と異なることがあると述べています。"
+    c: "マーケットプレイスの購入は、クラウド リソースで使うためにクラウド プロバイダーのマーケットプレイスを通じて提供されます。警告は互換性ではなく重複についてです。"
+    d: "BYOL はまさに既存のライセンスの権利をクラウドで使うことです。フレームワークは、クラウドで、または顧客所有のデータセンターでライセンスをいつどう使えるかを覆う複雑なルールを説明しています。"
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "buying a duplicate through the marketplace may be wasteful"
+  - "bring your own license or byol rights"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

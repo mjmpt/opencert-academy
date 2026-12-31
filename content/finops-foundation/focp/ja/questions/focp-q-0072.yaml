@@ -1,0 +1,45 @@
+id: focp-q-0072
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある小売銀行は、使用率がほぼゼロのストレージ ボリュームを一定期間後に廃止するポリシーを持っています。ポリシーは監査の指摘の後に書かれ、現在は設計レビューの際に手作業で確認されています。プラクティスは walk から run へ移行しており、手作業の確認を減らしたいと考えています。"
+question: "プラクティスの成熟に伴い、フレームワークの指針に合う進め方はどれですか。"
+options:
+- id: a
+  text: "ポリシーをガイドラインに変え、チームが準拠するかどうかを選べるようにします。"
+- id: b
+  text: "自動化は例外の経路を取り除くので、設計レビューの手作業の確認を続けます。"
+- id: c
+  text: "通知、既定のアクション、例外の経路を備えて、確認を自動化します。"
+- id: d
+  text: "エンタープライズ リスク機能が FinOps チームに代わってポリシーを自動化するのを待ちます。"
+answer:
+- c
+explanation:
+  correct: "フレームワークは、FinOps プラクティスの成熟に伴って自動化を通じて実装されるガバナンスの割合を増やすべきだとし、自動化がポリシー遵守をシステムとプロセスに直接組み込むと述べています。フレームワーク自身のガバナンスの例は、使用率ゼロのリソースをチームに通知し、文書化された保持の正当性が提出されない限り自動で廃止するもので、例外の経路を残しています。"
+  wrong:
+    a: "ガイドラインは必須ではなく助言的であり、銀行が守られるべきだと決めたポリシーを弱めることになります。フレームワークは、正しい進め方が状況によって変わる場合にガイドラインを用います。"
+    b: "自動化が例外を取り除く必要はありません。フレームワークの例は自動検出と定義された例外の経路を組み合わせており、上書きと誤検知をガバナンスの指標として追跡しています。"
+    d: "このケイパビリティにおける FinOps プラクティショナーの役割には、ガードレールや自動化を含むガバナンスの仕組みの実装を調整することが含まれるため、別の機能を待つと空白が残ります。"
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the proportion of governance implemented through automation should increase"
+  - "automation encodes policy compliance directly into systems and processes"
+  - "false positive rate"
+  - "service impact"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

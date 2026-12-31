@@ -1,0 +1,43 @@
+id: focp-q-0044
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: チームが、承認されていたが一度も購入されなかった 30 台の仮想マシンの拡張計画を中止しました。プラットフォーム リードは、その金額を現在のランレートの節約として報告したいと考えています。
+question: この主張はどう分類すべきですか。
+options:
+- id: a
+  text: コスト節約。請求書がそうでなかった場合より低くなるから
+- id: b
+  text: コスト回避。支出は計画されたがランレートに入らなかったから
+- id: c
+  text: コスト削減。保有資産が前四半期より小さいから
+- id: d
+  text: 異常検知によるコスト回避。拡張は購入もプロビジョニングもされなかったから
+answer:
+- b
+explanation:
+  correct: フレームワークはコスト回避を、既存のランレートからの削減ではなく、防いだ将来の支出と定義し、後者がコスト節約です。マシンは承認されたが購入されなかったので、反事実は一度も現れなかった支出であり、主張には請求書の比較ではなく文書化されたベースラインが必要です。
+  wrong:
+    a: 節約は、同じ使用量について新しいランレートを前のランレートと比較します。ランレートにそのマシンは含まれていなかったので、減らすものがありません。
+    c: コスト削減は以前より低いランレートを指します。起きなかった購入を中止しても保有資産は変わりません。
+    d: 異常検知によるコスト回避は、異常として特定され是正された支出のための特定の尺度です。中止された拡張は計画された回避のケースであり、異常ではありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: KPIs & Benchmarking (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - cost avoidance is future expenditure prevented
+  - not a reduction from the existing run rate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

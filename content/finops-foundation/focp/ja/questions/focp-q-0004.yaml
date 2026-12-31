@@ -1,0 +1,43 @@
+id: focp-q-0004
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 勉強会がレビューの前に FinOps Foundation の原則ページのメモを確認しています。メンバーの 1 人が、他の誰もページで見つけられない記述を読み上げました。
+question: FinOps Foundation が公表する 6 つの FinOps 原則に含まれない記述はどれですか。
+options:
+- id: a
+  text: 利用可能な最も安い単価が常に勝つ。
+- id: b
+  text: FinOps のデータはアクセス可能で、タイムリーで、正確であるべき。
+- id: c
+  text: チームは協働する必要がある。
+- id: d
+  text: クラウドの変動費モデルを活かす。
+answer:
+- a
+explanation:
+  correct: 6 つの原則は、チームは協働する必要がある、ビジネス価値が技術の判断を導く、全員が自分の技術利用の所有権を持つ、FinOps のデータはアクセス可能でタイムリーで正確であるべき、FinOps は中心的に支援されるべき、クラウドの変動費モデルを活かす、です。最も安い単価が常に勝つというルールはどこにも現れず、フレームワークが求めるトレードオフと矛盾します。
+  wrong:
+    b: アクセス可能でタイムリーで正確なデータは 6 つの原則の 1 つで、フレームワークはコスト データが入手可能になるとすぐ共有されることを求めます。
+    c: チームは協働する必要があるはページに挙げられた最初の原則で、財務、技術、プロダクト、経営を覆います。
+    d: クラウドの変動費モデルは 6 つの原則の 1 つで、フレームワークは他のカテゴリが従量課金になっていくにつれてこの考えを広げます。
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - these principles are in no particular order, and they are each important to finops success
+  - finops data should be accessible, timely, and accurate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

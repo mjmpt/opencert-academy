@@ -1,0 +1,43 @@
+id: focp-q-0074
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "新任の FinOps リードが、プラクティスの最初のアセスメントを実施しようとしています。5 つの事業部が使える状態で、中核チームは 3 名です。"
+question: "フレームワークによれば、最初に誰のアセスメントを行うべきですか。"
+options:
+- id: a
+  text: "最も大きな事業部です。最も多くの支出を抱えているからです。"
+- id: b
+  text: "外部のベンチマーク企業です。最初のスコアが独立するからです。"
+- id: c
+  text: "すべてのチーム リードです。サンプルが完全になるからです。"
+- id: d
+  text: "他の対象グループを評価する前に、FinOps チーム自身です。"
+answer:
+- d
+explanation:
+  correct: "フレームワークは、FinOps チームが他の対象グループに移る前に自己評価を行うべきだと述べています。狭い範囲の会話のほうが、評価者は現在の成熟度と有効性についてより深い対話を進められ、チームは後で他の対象グループと比較できる基準を得られます。"
+  wrong:
+    a: "最大の事業部は後で妥当な対象グループですが、フレームワークはチームが最初に自己評価を行うことを求めています。"
+    b: "State of FinOps の業界データとのベンチマークは比較の選択肢として挙げられていますが、フレームワークの順序は自己評価から始まります。"
+    c: "すべてのチーム リードを一度に評価すると、アンケートより深い対話になるよう小さな対象グループを使うというフレームワークの助言に反します。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "finops teams should self-assess before moving out to other target groups"
+  - "a subset of the organization consisting of a mix of representative personas"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

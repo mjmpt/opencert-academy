@@ -1,0 +1,43 @@
+id: focp-q-0070
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Contoso Group は、独自のコスト ツールを持ち、タグ標準も FinOps の実践もない、小規模な物流会社を買収しました。既存の FinOps チームは 4 年間運営されており、導入プログラムは昨年完了したと見なされていました。"
+question: "導入の段階について、フレームワークは次に何が起きるべきだと述べていますか。"
+options:
+- id: a
+  text: "買収した事業は crawl の成熟レベルから再開し、チームが関わるまで 1 年待たなければなりません。"
+- id: b
+  text: "グループ全体で導入がすでに定着しているため、買収はプラクティスに影響しません。"
+- id: c
+  text: "買収は、組織全体の 22 のケイパビリティすべての即時の再評価を引き起こします。"
+- id: d
+  text: "新たに加わった組織の部分に対して、段階が短縮されたステップで繰り返されます。"
+answer:
+- d
+explanation:
+  correct: "フレームワークは導入を、計画から FinOps の概念の浸透、組織の準備、文化的な実践の定着へと続く一連の段階として説明しています。そのうえで、組織の新しい部分が加わるとき、組織変更で責任が移るとき、買収が行われるとき、新しいリーダーやテクノロジー カテゴリが加わるときに、一部のステップを短縮してプロセスが繰り返されると述べています。"
+  wrong:
+    a: "フレームワークは、買収した部門が待つことも crawl から始めることも求めていません。段階は短縮されたステップで繰り返されると述べており、新規の立ち上げより速いものです。"
+    b: "導入を完了したと扱うのが罠です。フレームワークは買収を、影響を受ける組織の部分でループを再び回す出来事として挙げています。"
+    c: "アセスメントが続くことはありますが、フレームワークはフレームワーク全体の演習ではなく、ケイパビリティの一部と小さな対象グループを勧めており、買収を全面的な再評価に結び付けてはいません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "as reorganization changes responsibilities, as acquisitions are made, as new leaders or teams are introduced"
+  - "from initial planning, to socializing finops concepts across persona groups"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

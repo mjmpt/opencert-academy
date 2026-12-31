@@ -1,0 +1,43 @@
+id: focp-q-0058
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "アナリストが最適化の機会を、フレームワークが使用量最適化に挙げるカテゴリに分けています。"
+question: "無駄の削減の例はどれですか。"
+options:
+- id: a
+  text: "テスト環境を勤務時間外に停止するようスケジュールすること。"
+- id: b
+  text: "プロビジョニングされたがもうアタッチも使用もされていないストレージ ボリュームを取り除くこと。"
+- id: c
+  text: "スケールできず低使用率で動くデータベースのサイズを下げること。"
+- id: d
+  text: "コンピュートが安い夜間にバッチ ジョブを動かすこと。"
+answer:
+- b
+explanation:
+  correct: "無駄の削減は、作られた、またはプロビジョニングされたがもう必要ない、または使われていないリソースと使用量を取り除きます。フレームワークの例には、放置されたストレージ ボリューム、過剰なバックアップやスナップショット、使われていないサンドボックス リソース、重複したライセンス、非アクティブな SaaS ユーザーのエンタイトルメントが含まれます。"
+  wrong:
+    a: "それはワークロード管理で、リソースをワークロードが必要とするときだけ動かします。"
+    c: "それは rightsizing で、スケールできないリソースのサイズ、スケール、サービス ティアを下げます。"
+    d: "それは時間的なシフトで、特定の時刻に縛られないプロセスを、より安い、または炭素の少ない時間帯へ移します。"
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "stranded storage volumes, excessive backups or snapshots"
+  - "removing resources and usage that were created or provisioned but are no longer needed"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

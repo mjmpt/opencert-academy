@@ -1,0 +1,43 @@
+id: focp-q-0059
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "プラットフォーム リードが、開発者がいつでも環境を必要とするかもしれないので、本番前環境は 24 時間動かす必要があると言います。監視では平日の 08:00 から 19:00 の外にトラフィックがありません。"
+question: "この場合にフレームワークが勧めるのはどれですか。"
+options:
+- id: a
+  text: "本番前のリソースは最大の対象であり、可能ならローンチ時に起動と停止のスケジュールを必須にすべきです。"
+- id: b
+  text: "開発者がどの時間にも環境を必要とすることがあるので、開発のニーズを理由に本番前環境を最適化から外すべきです。"
+- id: c
+  text: "料金が下がるよう、本番前環境をコミットメントでカバーすべきです。"
+- id: d
+  text: "スケジューリングはテストの実行を壊すので、本番前環境は rightsizing だけにすべきです。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは、本番前のリソースが最大の対象であり、可能ならローンチ時に起動と停止のスケジュールを常に必須にすべきこと、環境やリソースが動く時間をスケジュールすることがコストと環境への影響の両方を減らすことを明記しています。"
+  wrong:
+    b: "フレームワークは本番前を例外ではなく最初の対象として挙げています。表明された開発のニーズは、資産を動かしたままにすることではなく、名前付きの例外ウィンドウで扱います。"
+    c: "コミットメントは料金を下げますがアイドル時間の課金は残り、環境をスケジュールする動機をなくします。"
+    d: "スケジューリングはこのパターンに対してフレームワークが最初に勧めるレバーです。rightsizing は時間ではなくサイズを変え、適用には中断が必要です。"
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "pre-production resources are the biggest targets"
+  - "scheduling the time when an environment or resource runs saves both cost and environmental impact"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

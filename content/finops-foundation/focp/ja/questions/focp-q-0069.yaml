@@ -1,0 +1,43 @@
+id: focp-q-0069
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "中堅の保険会社で、2 つのエンジニアリング チームが同じ週に割引のコンピュート コミットメントを申請しました。財務は自分たちが決めるべきだと考え、エンジニアリングは FinOps が決めるべきだと考えており、2 つのチームがメールをやり取りする間、購入は止まっています。プラクティスには文書化された作業スコープと月次の見直しがありますが、意思決定モデルはありません。"
+question: "walk レベルでの FinOps プラクティス オペレーションのケイパビリティを最もよく反映するアクションはどれですか。"
+options:
+- id: a
+  text: "誰が決め、誰が助言するかを文書化し、そのモデルを定期的に使います。"
+- id: b
+  text: "前例ができるまで、コミットメントの購入を毎回最高財務責任者にエスカレーションします。"
+- id: c
+  text: "次の年次の計画サイクルが予算を決めるまで、コミットメントの購入を止めます。"
+- id: d
+  text: "先に申請したチームにコミットメントを割り当てるよう、ベンダーに依頼します。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは、誰が意思決定権限を持ち誰が助言の役割を担うかを含む、明確で文書化された意思決定と説明責任の構造を求め、既存の意思決定とガバナンスの仕組みを使うことをチームに求めています。walk では、迅速な複数分野の意思決定を必要とする活動が理解され文書化され、モデルが定期的に運用されます。このプラクティスに欠けているのはまさにそれです。"
+  wrong:
+    b: "エスカレーションはモデルの一部になり得ますが、毎回エスカレーションすると曖昧さが残り、フレームワークが無駄を避けられる速さで行われると期待する意思決定が遅くなります。"
+    c: "購入を止めることは、意思決定権限の空白を支出の凍結として扱うことであり、カバレッジを逃すという新たな無駄を生みます。"
+    d: "申請の順序は意思決定権限ではありません。フレームワークは、ペルソナ間の責任がベンダーのキューに委ねられるのではなく明確であることを期待しています。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "who has decision making authority versus who has an advisory role"
+  - "use existing decision making and governance mechanisms"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

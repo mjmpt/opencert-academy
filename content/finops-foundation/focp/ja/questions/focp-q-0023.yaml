@@ -1,0 +1,43 @@
+id: focp-q-0023
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 買収の後、Northwind は 3 つ目のプロバイダーの請求エクスポートを取り込んでいます。列名と課金の種類は他の 2 つのプロバイダーと異なり、2 つのチームが別々のレポートを作ったため財務は比較できません。
+question: データ取り込みケイパビリティに合う行動はどれですか。
+options:
+- id: a
+  text: プロバイダーに、エクスポートする列名を既存のスキーマに合わせて変更するよう依頼する。
+- id: b
+  text: 2 つのレポートを 1 つのダッシュボードに置き、財務がレビューの間に 2 つのビューを切り替えられるようにする。
+- id: c
+  text: 両方のプロバイダーのディメンションとコスト指標を共通の仕様に正規化する。
+- id: d
+  text: 買収先は独自のプロバイダーのままにし、1 年間は別々に報告する。
+answer:
+- c
+explanation:
+  correct: データ取り込みケイパビリティは、クエリ可能で文脈を持ったリポジトリを作るために存在し、フレームワークはソース間でコスト指標を正規化する方法として FOCUS を挙げています。両方のプロバイダーをあなたのリポジトリで 1 つの仕様に対応付ければ、プロバイダーにエクスポートの変更を求めずに、財務へ 1 つの比較可能なデータセットを渡せます。
+  wrong:
+    a: プロバイダーは特定の顧客のために列名を変更しません。正規化はあなたのリポジトリで行われ、だからこそフレームワークはそれをプラクティスが担う作業として説明しています。
+    b: 共有のダッシュボードは提示を変えますが、定義は変えません。1 つの画面の裏に互換性のない 2 つのスキーマがあれば、やはり 2 つの数字が出ます。
+    d: 買収先を切り離すと問題が残り、さらに 1 年分の手作業の比較が加わります。
+sources:
+- url: https://www.finops.org/framework/capabilities/data-ingestion/
+  title: Data Ingestion (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - normalizing cost metrics between sources to provide consistent repository
+  - each provider has traditionally used proprietary schemas and data structures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

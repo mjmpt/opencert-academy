@@ -1,0 +1,43 @@
+id: focp-q-0050
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: チームが、四半期の AI イニシアチブについてコスト パフォーマンス指標 0.82 を報告しました。期間の予算コストは正確に満たされていました。
+question: 実務者はこの結果をどう読むべきですか。
+options:
+- id: a
+  text: 予算のクラウド コストに対して、成果が計画より高い
+- id: b
+  text: チームは予算のクラウド コストより 18 パーセント少なく支出した
+- id: c
+  text: 予算のクラウド コストに対して、成果が計画より低い
+- id: d
+  text: イニシアチブはコスト節約ではなくコスト回避に該当する
+answer:
+- c
+explanation:
+  correct: フレームワークはコスト パフォーマンス指標を次のように解釈します。1 より上なら予算のクラウド コストに対して成果が計画より高く、ちょうど 1 なら成果が計画と一致し、1 より下なら成果が計画より低い。0.82 は最後の帯に入ります。
+  wrong:
+    a: それは 1 より上の値の読み方です。0.82 では、イニシアチブは与えられた予算に対して計画より少なく届けました。
+    b: 指標は届けた成果を支出したコストと比較し、有効コストに対するアーンド バリューを使います。支出の分散ではなく、問題文は予算コストが満たされたと述べています。
+    d: 回避と節約は別の概念で、指標はどちらにも分類しません。計画と実績の単位経済指標を必要とし、フレームワークがそれらの指標を計算に必要だと記すのはこの理由です。
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: Unit Economics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - outcomes are lower than planned for the budgeted cloud cost
+  - unit economic metrics are required to compute this kpi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

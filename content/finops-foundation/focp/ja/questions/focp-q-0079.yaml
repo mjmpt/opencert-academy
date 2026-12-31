@@ -1,0 +1,44 @@
+id: focp-q-0079
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "コンサルティング会社が、小売企業の月次 showback パックを 2 年間作成してきました。契約は来月終了し、配賦のマッピングに関する詳細なメモはコンサルタントの手元にだけあります。小売企業では誰もそのプロセスを端から端まで実行していません。"
+question: "この状況でフレームワークが求めるアクションはどれですか。"
+options:
+- id: a
+  text: "月次のパックが中断なく続くよう、同じ条件で契約を更新します。"
+- id: b
+  text: "知識の捕捉を契約のスコープに入れ、契約が終わる前にプロセスを実行します。"
+- id: c
+  text: "契約が終わる前に、コンサルティング会社を FinOps プラットフォームの購入に置き換えます。"
+- id: d
+  text: "その都度の質問に対応できるよう、コンサルタントに時間単位で待機してもらいます。"
+answer:
+- b
+explanation:
+  correct: "フレームワークはプラクティショナーに、専門サービスの契約を、開始時に明確なスコープ、成果物、成功基準を定め、組織の目標に対して成果を追跡し、契約を通じて生み出された知識と成果物を捕捉して共有し、価値が契約の終了後も続くように管理することを求めています。また、専門サービスへの過度な依存は組織の依存を生み、社内の成熟を制限することがあると警告しており、この小売企業はその状態にあります。"
+  wrong:
+    a: "同じ条件での更新は依存を繰り返します。フレームワークは専門サービスを、社内のケイパビリティの恒久的な代替ではなく加速装置として位置付けています。"
+    c: "プラットフォームを買っても、マッピングの知識はコンサルタントのメモから出てきません。選定は要件と build、buy、automate の分析に従うべきです。"
+    d: "その都度の質問のためにコンサルタントを残しても、小売企業がプロセスを実行できないままになり、それはフレームワークが警告する依存です。"
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "capturing and socializing knowledge and artifacts generated through the engagement"
+  - "over-reliance on professional services can create organizational dependency"
+  - "manage professional services engagements by establishing clear scope, deliverables, and success criteria at the outset"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

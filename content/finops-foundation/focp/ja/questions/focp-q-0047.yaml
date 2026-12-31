@@ -1,0 +1,43 @@
+id: focp-q-0047
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: チームが単位経済のダッシュボードを作っており、4 つの候補指標があります。保存ギガバイトあたりコスト、トークンあたりコスト、解決ケースあたりコスト、サービス提供コストです。
+question: ビジネスの単位指標である組はどれですか。
+options:
+- id: a
+  text: 保存ギガバイトあたりコストとトークンあたりコスト
+- id: b
+  text: 保存ギガバイトあたりコストと解決ケースあたりコスト
+- id: c
+  text: トークンあたりコストとサービス提供コスト
+- id: d
+  text: 解決ケースあたりコストとサービス提供コスト
+answer:
+- d
+explanation:
+  correct: フレームワークは単位指標を 2 つの大きなカテゴリに分けます。ビジネスの単位指標にはテナントあたりコスト、トランザクションあたりコスト、サービス提供コスト、解決ケースあたりコストが含まれます。リソース効率の指標には保存ギガバイトあたりコスト、転送ギガバイトあたりコスト、仮想 CPU あたりコスト、使用シートあたりコスト、トークンあたりコストが含まれます。
+  wrong:
+    a: どちらもエンジニアが自分の領域内で直接制御できるリソース効率の指標です。
+    b: 保存ギガバイトあたりコストはリソース効率の指標です。ビジネスの家族に属するのは解決ケースの尺度だけです。
+    c: トークンあたりコストはリソース効率の指標です。サービス提供コストがこの組のビジネスの単位指標です。
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: Unit Economics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - resource efficiency unit metrics
+  - cost per tenant, cost per transaction, cost to serve, cost per case resolved
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

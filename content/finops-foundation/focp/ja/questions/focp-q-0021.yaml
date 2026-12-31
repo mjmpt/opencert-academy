@@ -1,0 +1,48 @@
+id: focp-q-0021
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: ある製造会社が、パブリック クラウド、SaaS、データ センター、AI の支出に対して 1 つの最適化プレイブックを求めています。スポンサーは、FinOps Framework のケイパビリティはどこでも同じなのだから、同じ手法が当てはまるはずだと主張します。
+question: 最も正確な応答はどれですか。
+options:
+- id: a
+  text: スポンサーが正しい。ケイパビリティは同一なので、1 組の手法がすべてのカテゴリに当てはまる。
+- id: b
+  text: ケイパビリティは同じ目標を保つが、その入力、KPI、成熟度、成功の尺度はスコープとカテゴリによって変わるので、手法は異なる。
+- id: c
+  text: 最適化できるのはパブリック クラウドの支出だけなので、他のカテゴリは報告だけにすべきだ。
+- id: d
+  text: カテゴリはレポートの形式にだけ影響し、最適化の判断はカテゴリをまたいで同じだ。
+answer:
+- b
+explanation:
+  correct: フレームワークは、ケイパビリティの目標は一貫したままだが、その入力、KPI、成熟度、成功の尺度はスコープによって変わることがあると述べ、各技術カテゴリに独自の調達モデル、料金の構造、コストの可視性の特徴、運用手順の力学があると述べています。したがって同じケイパビリティが各カテゴリで違う作業を生みます。
+  wrong:
+    a: 共通のケイパビリティの集合は共通の手法ではありません。インスタンスのサイズ変更には、SaaS のシートや減価償却するサーバーに相当するものがありません。
+    c: フレームワークはパブリック クラウド、SaaS、データ センター、データ クラウド プラットフォーム、AI のガイダンスを公表し、それぞれにケイパビリティを適用しています。
+    d: 調達と料金はカテゴリによって異なり、レポートの形式だけでなく判断そのものを変えます。
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - each with its own procurement models, pricing constructs, cost visibility characteristics, and operational dynamics
+  - technology categories represent types of technology through which organizations consume and spend
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - while the goal of the capability remains consistent, its inputs, kpis, maturity, and measures of success may vary by scope
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0089
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: コンサルティング会社が、テクノロジー支出がクラウド、SaaS、AI、ライセンス、データ センターに広がるクライアントのために、経営戦略の整合の仕組みを整えています。スポンサーは、このケイパビリティが誰に向けて書かれているのかを尋ねました。
+question: 経営戦略の整合について、フレームワークが挙げる対象は誰ですか。
+options:
+- id: a
+  text: 年間のテクノロジー予算を承認し、四半期ごとの再予測を決裁する C レベルの経営陣。
+- id: b
+  text: 最大のクラウド アカウントをオーナーするエンジニアリング マネージャー。
+- id: c
+  text: ベンダー契約を交渉する調達のリード。
+- id: d
+  text: 多くの場合 C レベルより 1 つ下の層の経営幹部と、彼らと組む FinOps チーム。
+answer:
+- d
+explanation:
+  correct: フレームワークは、この指針が、FinOps プラクティスを形成し後援する経営幹部、多くの場合 C レベルより 1 つ下の層（VP、SVP、EVP）に向けたものだと述べています。あわせて、意思決定支援、共有された説明責任、ビジネスに関係する尺度を通じて整合を支えるために、そうしたリーダーと組む FinOps チームにも向けています。
+  wrong:
+    a: フレームワークは対象を C レベルより 1 つ下、VP、SVP、EVP に置いており、C スイートそのものではありません。この区別は定義に直接書かれています。
+    b: エンジニアリング マネージャーはアカウントをオーナーし使用量に対応しますが、このケイパビリティは経営層のレベルで支出をビジネス戦略に結び付けることについてです。
+    c: 調達はライセンスと契約の関連ペルソナです。経営戦略の整合で挙げられる対象ではありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - typically one level below c-level
+  - executive strategy alignment connects technology-related spend, usage and adoption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

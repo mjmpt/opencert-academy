@@ -1,0 +1,43 @@
+id: focp-q-0080
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 地域の病院に新たに着任した FinOps リードが、プラクティスとして最初のトレーニング計画を作るよう求められました。組織には、テクノロジー コストに何らか関わるエンジニアリング、財務、調達、プロダクトの担当者がいます。リードは、一般的なコース一覧ではなく FinOps Framework に沿った計画にしたいと考えています。
+question: FinOps の教育と有効化ケイパビリティの機能的な活動に合うのは、どの進め方ですか。
+options:
+- id: a
+  text: 全従業員に同じ入門コースを 1 本配信し、出席を記録する。
+- id: b
+  text: カリキュラムを人事に渡し、社内での FinOps トレーニングの提供をやめる。
+- id: c
+  text: プログラムを選ぶ前に、ペルソナごと、チームごとにトレーニングのニーズを文書化する。
+- id: d
+  text: エンジニアリングのすべての職種に認定資格のバウチャーを購入する。
+answer:
+- c
+explanation:
+  correct: このケイパビリティの機能的な活動は組織の整合から始まります。ペルソナごと、次にチームごとにトレーニングまたは有効化のニーズを定義して文書化し、組織のトレーニングおよび開発のプログラムと調整し、職務定義、スキル、役割記述についても調整します。プログラムの選択はその次の段階です。
+  wrong:
+    a: 全員に同じコースを 1 本では、ペルソナの段階を飛ばしています。フレームワークは、トレーニング、スキル開発、実践的な活動を、一般的な聴衆ではなくペルソナに向けたものとして扱います。
+    b: FinOps チームは職務記述やオンボーディングについて人事や社内のトレーニング組織と調整しますが、このケイパビリティは FinOps プラクティスのケイパビリティのままです。引き渡すと、フレームワークが描く整合の作業が失われます。
+    d: 認定資格は、FinOps の基礎的な理解を提供する方法の 1 つとして挙げられています。1 つの職種にバウチャーを買うことは、フレームワークが描くニーズの定義ではありませんし、認定資格はすべてのペルソナに必須でもありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-education-enablement/
+  title: FinOps Education & Enablement (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - define and document training or enablement needs by persona
+  - training, skill development, and practical activities that enable teams
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

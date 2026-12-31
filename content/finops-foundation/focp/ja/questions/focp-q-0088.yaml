@@ -1,0 +1,43 @@
+id: focp-q-0088
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: データ プラットフォームの契約が金曜日に署名されました。3 年後に更新を決めるのは誰か、プラットフォームが置き換わる場合に退出を進めるのは誰か、コミットしたキャパシティの消費に説明責任を持つのは誰か、誰も答えられません。FinOps リードは、次の契約の扱い方を変えたいと考えています。
+question: フレームワークが関連する分野でのシフト レフトとして描くのは、どの行動ですか。
+options:
+- id: a
+  text: 契約の更新日の 6 か月前に、更新のオーナーシップを後任者とともに割り当てる。
+- id: b
+  text: 次の契約交渉に更新の条項を加える。
+- id: c
+  text: 署名時に、調達と財務とともに更新、退出、消費のオーナーを名指しする。
+- id: d
+  text: ベンダーのアカウント マネージャーに、プロバイダー ポータルで更新日を追跡してもらう。
+answer:
+- c
+explanation:
+  correct: フレームワークは、関連する分野でのシフト レフトを、署名の時点で、後日の更新、退出、消費の説明責任の意思決定を誰がオーナーするかを定義することだとしています。契約を引き継いだ誰かに任せることではありません。walk レベルでは、それらの説明責任が調達と財務と並んで署名時に割り当てられます。
+  wrong:
+    a: 更新日の 6 か月前というのは crawl のパターンで、更新と退出のオーナーシップが満了の近くまで未定義のままです。その時点では交渉の窓はすでに狭くなっています。
+    b: 条項は契約の文言を変えるだけです。更新、退出、消費に説明責任を持つ人を割り当てるわけではなく、ケイパビリティが求めているのはそこです。
+    d: ベンダー ポータルはデータの源です。そこで日付を追跡しても、組織の中で誰が意思決定をオーナーするかは決まりません。
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - renewal and exit ownership is undefined until the contract is close to expiring
+  - defining, at the point of signature, who owns the renewal, exit, and consumption-accountability decision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

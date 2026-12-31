@@ -1,0 +1,43 @@
+id: focp-q-0065
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "ソフトウェア ベンダーがライセンスの見直しを求めています。チームは 48 のエンタイトルメントに対して 52 のプロセッサ コアが使われているのを見つけました。"
+question: "フレームワークはこの状態をどう説明しますか。"
+options:
+- id: a
+  text: "under-deployment で、shelfware と無駄です。"
+- id: b
+  text: "請求の誤りです。ライセンスはシート単位でしか課金されないからです。"
+- id: c
+  text: "正常な状態です。ライセンスは追加コストなしの true up を認めるからです。"
+- id: d
+  text: "over-deployment で、コンプライアンスのリスクです。"
+answer:
+- d
+explanation:
+  correct: "フレームワークはこのケイパビリティを、コンプライアンスのリスクと呼ぶ over-deployment と、shelfware と無駄と呼ぶ under-deployment を最小化することの周りに定義しています。エンタイトルメントより多く使うことは over-deployment で、フレームワークは許可されたより多くのライセンスが使われると監査とコンプライアンスが求められることがあると記しています。"
+  wrong:
+    a: "under-deployment は逆の事例で、支払って使っていないライセンスです。ここでは契約が許すより多くが使われています。"
+    b: "フレームワークはシート、ユーザー、コア、ストレージの量による課金など複数の変動するコスト要素を挙げています。これは請求の誤りではなくライセンスの状態です。"
+    c: "true up は組織が支払うライセンスの数を増やせます。超過使用を無料にするものではなく、許可されたより多くが使われると罰則が付くことがあります。"
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "minimize over-deployment (a compliance risk) or under-deployment (shelfware/waste)"
+  - "audits and compliance can be called for"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

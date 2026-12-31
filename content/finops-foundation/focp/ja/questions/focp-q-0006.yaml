@@ -1,0 +1,43 @@
+id: focp-q-0006
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: エンジニアリング チームが火曜日にストレージ階層を変えました。コストへの影響を見る方法は、翌月の 5 営業日に届く請求書だけで、チームにはサービス別のコストを示すダッシュボードがありません。
+question: この状況が最も直接的に破っている原則はどれですか。
+options:
+- id: a
+  text: クラウドの変動費モデルを活かす。
+- id: b
+  text: FinOps のデータはアクセス可能で、タイムリーで、正確であるべき。
+- id: c
+  text: FinOps は中心的に支援されるべき。
+- id: d
+  text: ビジネス価値が技術の判断を導く。
+answer:
+- b
+explanation:
+  correct: この原則は、コスト データが入手可能になるとすぐ処理され共有されること、速いフィードバック ループ、あらゆる階層での一貫した可視性を求めます。月次の請求書は正確ですが、火曜日の変更を導くには遅すぎます。
+  wrong:
+    a: 変動費の原則は、購買と計画をコストの形に合わせることについてです。コスト データがチームにどれだけ速く届くかは扱いません。
+    c: 中心的な支援は、中心の機能、戦略の整合、料金の最適化を覆います。このシナリオには支援がどこに置かれるかについての事柄はありません。
+    d: ビジネス価値は単位経済とトレードオフについての原則です。ここでのチームにはタイムリーなデータがまったくなく、それが説明されている問題です。
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops data should be accessible, timely, and accurate
+  - process and share cost data as soon as it becomes available
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

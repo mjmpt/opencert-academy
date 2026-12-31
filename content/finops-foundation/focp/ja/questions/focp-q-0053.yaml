@@ -1,0 +1,43 @@
+id: focp-q-0053
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "組織は、コスト、価値、主権、回復力、サステナビリティを天秤にかける文書化されたトレードオフ モデルを持っています。ビルド チームは実装中にリソース タイプを変えるとき、それを参照することを求められます。"
+question: "これはどの実践を表していますか。"
+options:
+- id: a
+  text: "料金最適化のクロール成熟度です。購入はオンデマンド価格を既定とし、買う前の比較の手順がありません。"
+- id: b
+  text: "中央 FinOps チームが持つコミットメント カバレッジのポリシーです。四半期ごとに資産のどれだけを購入した割引でカバーすべきかを定めます。"
+- id: c
+  text: "誰も担当していないリソースを取り除く無駄の削減プロセスです。"
+- id: d
+  text: "アーキテクチャとワークロード配置における左へのシフトです。設計時のトレードオフ モデルがビルドを通じて有効に保たれます。"
+answer:
+- d
+explanation:
+  correct: "フレームワークはこのケイパビリティの左へのシフトを、設計時に使ったトレードオフ モデルが、設計が承認された時点で捨てられるのではなく、ワークロードに付いてビルドへ引き継がれることと定義しています。ウォーク成熟度レベルは、ビルドの統制の中で再び参照される、コスト、価値、主権、回復力、サステナビリティを覆う文書化されたトレードオフ モデルを導入します。"
+  wrong:
+    a: "クロール成熟度は逆の状態です。配置は文書化されたトレードオフ モデルなしに既定のパターンと経験則に従い、料金の判断はオンデマンドを既定とします。"
+    b: "コミットメント カバレッジのポリシーは料金最適化に属し、使用量のどれだけが購入した割引でカバーされるかに関わります。ビルド時の統制については何も述べていません。"
+    c: "無駄の削減は、もう必要ないリソースと使用量を取り除く使用量最適化のレバーです。結果であって、設計時のモデルではありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the trade-off model used at design time follows the workload into build"
+  - "placement follows default patterns and rules of thumb"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

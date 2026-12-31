@@ -1,0 +1,43 @@
+id: focp-q-0056
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "プラットフォーム チームが、料金が安いので状態を持つ夜間ビルドを中断可能なインスタンスで動かすと提案しています。ビルドは 5 時間かかり、進捗を最後にしか書きません。"
+question: "この提案がリスクである主な理由は何ですか。"
+options:
+- id: a
+  text: "中断可能な容量はバッチ ワークロード向けに提供されていないので、プロバイダーは購入時に要求を拒否します。"
+- id: b
+  text: "プロバイダーがインスタンスを回収することがあり、ビルドはチェックポイントされた進捗なしでは再開できません。"
+- id: c
+  text: "中断可能なインスタンスは Savings Plan でカバーできません。"
+- id: d
+  text: "長時間動くジョブでは料金がオンデマンドより高くなります。"
+answer:
+- b
+explanation:
+  correct: "フレームワークは Spot インスタンスを、別のユーザーが Spot 以外の料金で購入するとクラウド プロバイダーが回収できる、割引料金で提供される余剰容量と説明しています。さらに Spot の使用はそれを利用するシステムのアーキテクチャに重要な影響を与えると述べており、ここでのギャップはまさにそれです。最後にしか状態を保存しない 5 時間のビルドは、回収ですべてを失います。"
+  wrong:
+    a: "主要なクラウドはどれも中断可能な容量を提供しており、ジョブをチェックポイントしたりリトライしたりできるならバッチ作業はよく合います。"
+    c: "Savings Plan がその使用量をカバーするかは別の問いです。シナリオが描くリスクは回収であって、割引の手段ではありません。"
+    d: "フレームワークは Spot 容量を割引料金で提供されると説明しています。このシナリオの問題は料金ではありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "spot instances are essentially spare capacity offered at a discounted rate"
+  - "use of spot instances for compute has important implications to the architecture of the systems using them"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

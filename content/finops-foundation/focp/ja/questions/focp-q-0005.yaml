@@ -1,0 +1,43 @@
+id: focp-q-0005
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: メディア会社の 4 つのプロダクト チームが、それぞれ同じクラウド プロバイダーと独自に割引を交渉しました。割引は異なり、2 つの契約は重なっており、財務リードはコミットメントと割引の交渉をすべて 1 つの中心チームが扱うべきだと提案しました。
+question: 財務リードの提案を最もよく支える原則はどれですか。
+options:
+- id: a
+  text: 全員が自分の技術利用の所有権を持つ。
+- id: b
+  text: ビジネス価値が技術の判断を導く。
+- id: c
+  text: FinOps は中心的に支援されるべき。
+- id: d
+  text: チームは協働する必要がある。
+answer:
+- c
+explanation:
+  correct: フレームワークは、中心化された FinOps の機能がベスト プラクティスを促し、広め、可能にすると述べ、料金、コミットメント、割引の最適化は、規模の経済を活かし、エンジニアが使用量の最適化に集中できるようにするため、中心に置くのが最善だと述べています。それはまさに財務リードの提案です。
+  wrong:
+    a: 現場の所有権はリソースを使う判断に関わります。同じベンダーとの別々の交渉を主張するものではなく、この原則は中心での料金の仕事を明示的に支持します。
+    b: ビジネス価値が技術の判断を導くは、単位指標とトレードオフの背後の原則です。誰が割引を交渉するかは扱いません。
+    d: 協働はどの体制でも必要ですが、それだけでは交渉を中心化することを正当化しません。料金の仕事を中心に置くことへの具体的な支持は、支援の原則から来ます。
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops should be enabled centrally
+  - rate, commitment, and discount optimization are best centralized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

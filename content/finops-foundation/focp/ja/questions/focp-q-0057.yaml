@@ -1,0 +1,43 @@
+id: focp-q-0057
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "アーキテクトが、フレームワークが Spot 容量を料金レバーと使用量最適化の両方として扱う理由を尋ねました。"
+question: "フレームワークの論理に合う説明はどれですか。"
+options:
+- id: a
+  text: "Spot はコミットメントのように価格が付くので、カバレッジの義務を負います。"
+- id: b
+  text: "Spot は交渉による割引なので、調達が契約を通じて管理します。"
+- id: c
+  text: "Spot は料金だけを変え、ワークロードはまったくそのままです。"
+- id: d
+  text: "Spot は料金を変え、回収に耐えられるようワークロードを変えることを要求します。"
+answer:
+- d
+explanation:
+  correct: "フレームワークは、Spot は使用量最適化とも考えられる、その提供を支えて使うためにワークロードを変えることを含むからだと述べています。割引は現実で、回収に耐えるために必要なエンジニアリングの変更も現実です。"
+  wrong:
+    a: "Spot はコミットメントではなく、カバレッジの義務を負いません。フレームワークはコミットメントを、期間にわたってリソースや支出をカバーするものと説明しており、別の手段です。"
+    b: "交渉による割引は調達が管理する組織固有の条件です。Spot 容量はプロバイダーがあらゆる購入者に提供し、インスタンス単位で購入します。"
+    c: "それはフレームワークの点の逆です。Spot が両方のケイパビリティに現れる理由は、ワークロードを変える必要があるからです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "spot can also be considered usage optimization"
+  - "assist with understanding where it will provide value in excess of the risk and architectural work required"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

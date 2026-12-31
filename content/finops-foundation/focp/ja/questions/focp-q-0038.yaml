@@ -1,0 +1,43 @@
+id: focp-q-0038
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 新しいアナリストが FinOps チームに加わり、データ プラットフォームの予測を、先月エンジニアリング チームが同じワークロードについて作った見積りと並べて読みます。
+question: FinOps Foundation の予測の定義に合う記述はどれですか。
+options:
+- id: a
+  text: 特定のスコープについて将来の支出のモデルであり、ステークホルダーの間に期待として合意されたもの
+- id: b
+  text: 提案された変更に対する競合するシナリオの探索的な比較
+- id: c
+  text: 組織がチームを合意された水準で資金提供するコミットメント
+- id: d
+  text: 入手可能なデータが許す限り正確に将来のコストを予測することを目的とする統計的な作業
+answer:
+- a
+explanation:
+  correct: フレームワークは予測を、IT システムの将来のコストと価値の予想モデルを作ることと定義し、すべてのステークホルダーの間に期待を確立することとして記述しています。ケイパビリティの定義は、特定のスコープについて将来の支出のモデルです。
+  wrong:
+    b: 競合するシナリオを比較することは、planning and estimating の探索的な作業であり、フレームワークはそれを探索的なアイデア出しと呼びます。
+    c: 資金のコミットメントは予算編成の定義であり、組織がエンジニアリング オーナーやプロダクト オーナーを一定の水準で資金提供するとコミットするものです。
+    d: フレームワークは反対の論点を示すために Paul Saffo を引用します。予測の目的は未来を予測することではなく、現在意味のある行動を取るために何を知る必要があるかを教えることです。
+sources:
+- url: https://www.finops.org/framework/capabilities/forecasting/
+  title: Forecasting (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - forecasting defines a model of future spending for a particular scope
+  - the goal of forecasting is not to predict the future
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

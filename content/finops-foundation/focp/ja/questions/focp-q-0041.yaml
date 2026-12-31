@@ -1,0 +1,43 @@
+id: focp-q-0041
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: プロダクト オーナーが、決済プラットフォームの来年の予測を提出しました。財務は承認額と予算オーナーの名前を返信します。プロダクト オーナーは、2 つの文書がどう違うのかを FinOps アナリストに尋ねます。
+question: FinOps Foundation はその違いをどう説明していますか。
+options:
+- id: a
+  text: 予測は組織の資金提供のコミットメントであり、予算はチームが価値を届ける約束である
+- id: b
+  text: 2 つの文書は同じコミットメントであり、予算は予測を報告単位に丸めたものにすぎない
+- id: c
+  text: 予測はチームが支出に対して価値を届ける約束であり、予算は資金のコミットメントである
+- id: d
+  text: 予算は競合する選択肢を持つ探索的なシナリオであり、予測はチームが超えてはならない上限である
+answer:
+- c
+explanation:
+  correct: フレームワークは、予測はエンジニアリング オーナーとプロダクト オーナーが、ある支出に対してある価値を届ける約束であり、予算編成は組織がそれらのオーナーを一定の水準で資金提供するコミットメントであると述べています。予測はオーナーの約束で、予算は資金の答えです。
+  wrong:
+    a: 2 つを入れ替えています。資金のコミットメントは予算で、支出と価値についての約束は予測です。
+    b: フレームワークは両者を、オーナーも目的も異なる別個のケイパビリティとして扱っており、同じ数値の 2 つのバージョンとしては扱っていません。
+    d: 探索的なシナリオは planning and estimating に属します。予算は上限を設定し作業に資金を出すもので、探索ではありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/budgeting/
+  title: Budgeting (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - while forecasting is a promise by the engineering and product owners to deliver some amount of value
+  - commitment to those engineering or product owners to fund them at a certain level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

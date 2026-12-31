@@ -1,0 +1,43 @@
+id: focp-q-0082
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: FinOps リードがステアリング グループに、提供した FinOps 学習機会の件数が今年 6 件から 19 件に増えたと報告しました。リポジトリの参照は動かず、社内イベントへの参加は横ばいで、本番アカウントの tagging カバレッジは 61 パーセントのままです。
+question: ステアリング グループは、学習機会の増加をどう読むべきですか。
+options:
+- id: a
+  text: プラクティスは run レベルに達した。いまや組織のすべてのペルソナにトレーニングが提供されている。
+- id: b
+  text: 学習機会の件数は導入の指標なので、有効化は機能している。
+- id: c
+  text: tagging カバレッジは有効化と無関係なので、レポートから外すべきだ。
+- id: d
+  text: この件数は提供したコースを測るもので導入ではない。相談または参加の指標が必要だ。
+answer:
+- d
+explanation:
+  correct: フレームワークは、提供した FinOps 学習機会の件数を、主要ペルソナと支援ペルソナ向けに開発して提供した FinOps コースの数を測る指標として定義しています。供給を数えるものです。導入には別の指標が必要で、たとえば相談比率や社内イベントへの参加です。tagging カバレッジが動いていないことは、トレーニングがまだ行動を変えていないことを示唆しています。
+  wrong:
+    a: コースを増やしたことは、到達範囲や必須化について何も語りません。run ではトレーニングはすべてのペルソナに必須で事前に指定され、フレームワークは社内イベントが持続的でステークホルダーを動かすことを期待します。
+    b: フレームワーク自身の指標の説明は、開発して提供したコースについてであり、導入についてではありません。これを導入と読むのが、この問題が試す混同です。
+    c: tagging カバレッジはエンジニアリングのペルソナにとって妥当な行動指標です。動かなかったという理由で指標を外すと、ステアリング グループが求めた証拠を取り除くことになります。
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-education-enablement/
+  title: FinOps Education & Enablement (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - count of finops learning opportunities offered
+  - percentage of finops personas who have completed training
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

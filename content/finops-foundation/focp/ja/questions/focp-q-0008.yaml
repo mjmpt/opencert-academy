@@ -1,0 +1,48 @@
+id: focp-q-0008
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: IT アセット管理チームが、更新前に 2 つのソフトウェア契約を照合するため、FinOps の実務者にライセンス データを求めました。実務者は、これがコスト レビューからの脱線ではないかと迷っています。
+question: FinOps フレームワークはこの関係をどう説明していますか。
+options:
+- id: a
+  text: IT アセット管理は関連ペルソナで、交差する分野のケイパビリティを通じて FinOps と協調する。
+- id: b
+  text: ライセンス コストは技術支出に含まれるので、IT アセット管理は中核ペルソナだ。
+- id: c
+  text: IT アセット管理は、ソフトウェアと SaaS のすべての判断で FinOps の実務者に代わる。
+- id: d
+  text: IT アセット管理はフレームワークの外にあり、FinOps のデータを受け取るべきではない。
+answer:
+- a
+explanation:
+  correct: ペルソナのページは IT アセット管理を関連ペルソナに置き、伝統的または新興の分野で働くと述べ、その役割は交差する分野のケイパビリティと整合すると述べています。このケイパビリティは、FinOps チームがそれらの分野と協調し、協力し、協働するために存在します。
+  wrong:
+    b: 中核ペルソナは常に実践に関わる 6 つのグループです。IT アセット管理は、ライセンス コストが技術支出に含まれるとしても、関連ペルソナとして説明されています。
+    c: 関連ペルソナは実践と協調しますが、実務者に代わるものではありません。ケイパビリティのページは、意図は協調であり、他分野を吸収することではないと述べています。
+    d: フレームワークは IT アセット管理を、アセットの検出、ライセンス管理、コスト分析について FinOps、財務、調達と協働する関連分野の 1 つとして挙げています。
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - it asset management teams, when they exist, collaborate with finops, finance, and procurement
+  - their roles align with the "intersecting disciplines" framework capability
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - coordinate, cooperate, and collaborate with other technology and it management disciplines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

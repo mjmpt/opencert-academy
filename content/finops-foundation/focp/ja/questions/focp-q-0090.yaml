@@ -1,0 +1,43 @@
+id: focp-q-0090
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 2 度のコスト超過の後、CFO は小さなしきい値を超えるすべての支出変更を FinOps チームが承認する案を出しました。プロダクト オーナーは、自サービスのコストはすでに自分たちの目標に含まれており、二重の承認層は望まないと答えます。
+question: 経営戦略の整合について、フレームワークが描く説明責任のモデルはどれですか。
+options:
+- id: a
+  text: 連邦型モデル。エンジニアリングとプロダクトのオーナーが説明責任を持ち、FinOps は統制するのではなく可能にします。
+- id: b
+  text: 中央型モデル。合意したしきい値を超えるすべての支出変更を FinOps が承認し、四半期ごとに例外をレビューします。
+- id: c
+  text: 財務モデル。経理担当者が各プロダクト チームのコストの意思決定をオーナーします。
+- id: d
+  text: ベンダー モデル。プロバイダーのコスト ツールが予算のガードレールを強制します。
+answer:
+- a
+explanation:
+  correct: フレームワークは、支出の説明責任を連邦型モデルで制度化することを描いています。説明責任はエンジニアリングとプロダクトのオーナーにあり、FinOps は統制するのではなく可能にします。その例は、コスト効率への期待を人事評価やプロダクト チームの OKR に組み込むことで、シナリオのプロダクト オーナーが保ちたいと述べているのはまさにこれです。
+  wrong:
+    b: すべての変更に承認の列を設けるのは、フレームワークが連邦型の説明責任と対比する統制モデルです。意思決定の権限とガードレールは定義する必要がありますが、説明責任はオーナーに残ります。
+    c: 財務は予算と台帳をオーナーします。フレームワークはテクノロジー消費の説明責任を、エンジニアリングとプロダクトのオーナーに置いています。
+    d: プロバイダーのツールはデータとアラートを提供します。組織の説明責任を負うことも、プラクティスがリーダーシップと合意するガードレールを設定することもできません。
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops enables rather than polices
+  - embed cost and value decisions into existing performance and governance structures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

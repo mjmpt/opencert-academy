@@ -1,0 +1,43 @@
+id: focp-q-0061
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "ストレージの見直しが、ライフサイクル ルールをプラットフォーム チームに提案する前に 4 つのデータセットを潜在的な非効率で順位付けしています。"
+question: "フレームワークによれば、潜在的な非効率が相対的に高いのはどのデータセットですか。"
+options:
+- id: a
+  text: "アクセス パターンが要求する階層に保存された暗号化されたデータ。"
+- id: b
+  text: "毎日読む高性能階層に置かれた、最近書かれたデータ。"
+- id: c
+  text: "アーカイブ階層にある重複排除され圧縮されたデータ。"
+- id: d
+  text: "高コストで高性能な階層に保存された、めったにアクセスされないデータ。"
+answer:
+- d
+explanation:
+  correct: "フレームワークはこの事例をそのまま挙げています。めったにアクセスされないが高コストで高性能なストレージ階層に保存されたデータは潜在的な非効率が相対的に高く、その階層はデータが持たないアクセス パターンに価格が付いているからです。"
+  wrong:
+    a: "フレームワークは、暗号化されたデータは取り戻せるものが残っていないので、潜在的な非効率が相対的に低いかないと述べています。"
+    b: "アクセス パターンが要求する階層のデータはよく合っています。フレームワークの高非効率の例は、ストレージと使用の不一致についてです。"
+    c: "圧縮と重複排除はすでに容易な削減を取り除いています。圧縮についてのフレームワークの高非効率の例は、圧縮可能だが圧縮されていないデータです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "highly compressible but uncompressed data has relatively high latent inefficiency"
+  - "for some resource types, such as storage, it may be necessary to estimate latent inefficiency"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

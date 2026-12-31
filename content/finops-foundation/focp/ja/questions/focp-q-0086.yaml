@@ -1,0 +1,43 @@
+id: focp-q-0086
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ある小売企業には、独立したソフトウェア アセット管理チームがありません。CIO は FinOps リードに、プラクティスがソフトウェア ライセンスをオーナーするようになったと伝え、ベンダー ポータルとエンタイトルメント記録を引き継ぐ計画を求めました。
+question: 関連する分野のケイパビリティに合う対応はどれですか。
+options:
+- id: a
+  text: 既存の分野と連携する。FinOps 自身が SAM の機能を担うこともある。
+- id: b
+  text: まずソフトウェア アセット管理を正式な FinOps ケイパビリティとして採用する。
+- id: c
+  text: 契約の更新に関わる前に、SAM チームが採用されるのを待つ。
+- id: d
+  text: 不足を埋めるためにベンダー ポータルとエンタイトルメント記録を引き継ぐ。
+answer:
+- a
+explanation:
+  correct: フレームワークは、このケイパビリティの意図は FinOps チームが他の分野をどう遂行すべきかを定義することではなく、それらが存在するときに連携し協働するための共通の活動を提供することだと述べています。あわせて、組織によっては FinOps チームがソフトウェア アセット管理の機能を担うことがあるとも注記しており、仕事を吸収すること自体は可能です。ケイパビリティが求めるのは、調達、財務、ITSM など、実際に存在する関連分野との連携です。
+  wrong:
+    b: フレームワークは、このケイパビリティの狙いが組織に他の分野の採用を促すことではないと明言しています。新しい SAM ケイパビリティを作ることは別の判断です。
+    c: 採用を待つ間、更新は管理されないままになります。ケイパビリティは、すでに存在する分野との連携を求めています。ここでは調達と財務がそれに当たります。
+    d: オーナーシップ、用語、データ フローを合意せずに記録を引き継ぐのは、ケイパビリティが警告する重複です。連携が先に来ます。
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - coordinating finops activities with other interconnected disciplines
+  - the intention of this capability is not to define how finops teams should perform these other disciplines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

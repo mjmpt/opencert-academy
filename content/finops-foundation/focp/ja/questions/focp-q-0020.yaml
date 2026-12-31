@@ -1,0 +1,43 @@
+id: focp-q-0020
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: データ クラウド プラットフォームの分析ウェアハウスの請求額が先月 30 パーセント上がりました。プラットフォーム チームは請求の合計を見られますが、どの活動が増加を駆動したかを説明できません。
+question: 増加を最もよく説明するデータはどれですか。
+options:
+- id: a
+  text: 直近 12 か月の請求期間別の請求合計。
+- id: b
+  text: プラットフォームにアカウントを持つ従業員の数。
+- id: c
+  text: プラットフォームの裏のサーバーの減価償却スケジュール。
+- id: d
+  text: クエリ、ジョブ、パイプライン、プラットフォームのメタデータなどのワークロード テレメトリ。
+answer:
+- d
+explanation:
+  correct: フレームワークは、データ クラウド プラットフォームの FinOps ケイパビリティが、可視性を高め共有コンピュートをまたいだ説明責任を強めるために、ワークロードのテレメトリ（クエリ、ジョブ、パイプライン、プラットフォームのメタデータ）に適用されると説明しています。
+  wrong:
+    a: 月次の合計はコストが上がったことを示しますが、それはすでに分かっています。増加を活動や所有者に帰属させられません。
+    b: アカウント数はデータ クラウド プラットフォームの消費の尺度ではありません。そこではコストはクエリとジョブが使うコンピュートに従います。
+    c: 減価償却はデータ センターの所有ハードウェアに当てはまります。データ クラウド プラットフォームの請求は消費を反映します。
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops capabilities are applied to workload telemetry (queries, jobs, pipelines, and platform metadata)
+  - governing and optimizing consumption based data and analytics spend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -15,12 +15,12 @@ exams:
     version: "FinOps Framework 2026"
     target_for_content: true
     version_notes: "The FinOps Foundation publishes no numbered exam blueprint. The exam is aligned to the FinOps Framework, whose current edition is the 2026 framework (framework poster dated March 2026). Objectives follow the four published domains and 22 capabilities plus the framework foundation pages."
-    exam_languages: [en]
-    language_notes: "Checked 2026-12-31. The training FAQ states that all courses and certifications are offered in English and that the FinOps Certified Practitioner certification course and exam are also offered in Japanese. Only the English edition is published so far; the vendor language list stays at English until a Japanese edition exists. Browser translation is offered by the vendor as a study aid, not as an exam language."
+    exam_languages: [en, ja]
+    language_notes: "Checked 2026-12-31. The training FAQ states that all courses and certifications are offered in English and that the FinOps Certified Practitioner certification course and exam are also offered in Japanese. The Japanese editions are listed at learn.finops.org/path/finops-certified-practitioner-japanese and learn.finops.org/finops-certified-practitioner-certification-exam-self-paced-japanese, and Linux Foundation Japan announced the Japanese course and exam on 2026-05-12. No country limit is stated on either page. Browser translation is offered by the vendor as a study aid, not as an exam language."
     question_count: "50"
     question_types: [multiple choice]
     duration_minutes: 60
-    passing_score: "to confirm (75% on the self-paced course page, 80% on the standalone exam page)"
+    passing_score: "75% (self-paced course page) or 80% (exam-only page); the vendor pages disagree"
     aliases: ["FOCP", "FinOps Certified Practitioner", "FinOps Practitioner", "FinOps Foundation FOCP", "FinOps certification"]
     practice: { questions: 50, minutes: 60, percent: true, pass: 80, note: "Matches the published 50-question, one-hour, unproctored format. The two vendor pages disagree on the pass mark (75% with the self-paced course, 80% exam only), so practice uses the stricter 80%." }
     price_usd: "325 (exam only); 500 (self-paced course and exam)"
@@ -41,6 +41,8 @@ exams:
       - https://learn.finops.org/path/finops-certified-practitioner-self-paced
       - https://learn.finops.org/finops-certified-practitioner-certification-exam
       - https://learn.finops.org/training-certification/training-faqs/
+      - https://learn.finops.org/path/finops-certified-practitioner-japanese
+      - https://learn.finops.org/finops-certified-practitioner-certification-exam-self-paced-japanese
     domains:
       - id: focp-1
         name: FinOps foundations

@@ -1,0 +1,43 @@
+id: focp-q-0011
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: プロダクト チームが、チェックアウト サービスの裏のコンピュートについて 1 年の予約をコミットしたいと考えています。FinOps の実務者が、この選択肢を誰が進めるべきかを尋ねられました。
+question: フレームワークによれば、この料金最適化の判断にどのペルソナが協働すべきですか。
+options:
+- id: a
+  text: 主にエンジニアリング チーム。ワークロードを知っているから。
+- id: b
+  text: プロダクトと財務だけ。コミットメントはプロダクトの予算に影響するから。
+- id: c
+  text: セキュリティと IT アセット管理。契約がリスクを生むから。
+- id: d
+  text: 調達と経営。料金最適化の選択肢はその協働を必要とするから。
+answer:
+- d
+explanation:
+  correct: フェーズのページは 2 つの最適化の系統を分けています。使用量の最適化は主にエンジニアリング チームとの協働を必要とし、料金最適化の選択肢は調達と経営との協働を必要とします。予約は支払う料金を変えるので、料金の判断です。
+  wrong:
+    a: エンジニアリングはライトサイジングやスケジュール設定など使用量の最適化を主導します。チームはワークロードを知っていますが、契約条件の交渉を持つわけではありません。
+    b: プロダクトと財務は判断に役割を持ちますが、フレームワークは料金の選択肢の協働相手として調達と経営を挙げています。
+    c: セキュリティと IT アセット管理はリスクのために契約をレビューすることがありますが、それはフレームワークが料金最適化に挙げる協働ではありません。
+sources:
+- url: https://www.finops.org/framework/phases/
+  title: FinOps Phases (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - usage optimization requires collaboration with engineering teams primarily
+  - rate optimization options require collaboration with procurement and leadership
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

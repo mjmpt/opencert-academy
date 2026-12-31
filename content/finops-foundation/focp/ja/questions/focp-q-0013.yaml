@@ -1,0 +1,43 @@
+id: focp-q-0013
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 評価で、あるケイパビリティが組織内で理解され従われており、難しいエッジ ケースが特定され、今は対応しないという意識的な決定がなされていることが分かりました。
+question: これはどの成熟度レベルを説明していますか。
+options:
+- id: a
+  text: Crawl 段階
+- id: b
+  text: Walk 段階
+- id: c
+  text: Run 段階
+- id: d
+  text: レベルを割り当てるだけの根拠が足りない。
+answer:
+- b
+explanation:
+  correct: どちらの特徴も walk の列に現れます。ケイパビリティは組織内で理解され従われており、難しいエッジ ケースは特定されているが対応しない決定、いわゆる informed ignoring が採用されています。
+  wrong:
+    a: Crawl は、主要チームのすべてが従っているわけではないが理解されているケイパビリティを説明し、基本的なプロセスと手を付けやすい案件への計画を持ちます。
+    c: Run ではケイパビリティがすべてのチームに従われ、難しいエッジ ケースは脇に置かれるのではなく対応されています。
+    d: 説明された根拠は walk の特徴に十分近く、レベルを割り当てられます。
+sources:
+- url: https://www.finops.org/framework/maturity-model/
+  title: FinOps Maturity Model (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - capability is understood and followed within the organization
+  - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

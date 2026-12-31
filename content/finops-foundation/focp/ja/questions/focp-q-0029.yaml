@@ -1,0 +1,43 @@
+id: focp-q-0029
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: レビュアーがプラットフォーム コストのダッシュボードを開き、どのアカウントが含まれるのか、数字が amortized なのか、データがどれだけ古いのかを尋ねます。ダッシュボードには 1 つの数字とトレンド ラインだけがあります。
+question: レビュアーの問いに答えるレポートの実践はどれですか。
+options:
+- id: a
+  text: 数字がプロバイダーの請求エクスポートから来ていると説明する脚注をダッシュボードに加える。
+- id: b
+  text: レポートにデータ境界、通貨、コスト基準、最後の更新を明示し、見積りに印を付ける。
+- id: c
+  text: ダッシュボードの背後のクエリをレビュアーに送り、ロジックを確認できるようにする。
+- id: d
+  text: 数字が常に最新になるよう更新頻度を上げる。
+answer:
+- b
+explanation:
+  correct: フレームワークのレポートの成功指標は、レポートがデータ境界、通貨、コスト基準、最後に成功した更新を明示し、実際の値、見積り、予測値を区別することを求めています。その 6 つの事実が紙面にあれば、会話なしでレビュアーの問いに答えます。
+  wrong:
+    a: 情報源の脚注は由来を名指ししますが、スコープ、基準、古さは書きません。レビュアーの 3 つの問いはすべて開いたままです。
+    c: クエリは方法の証拠であって、スコープや鮮度の証拠ではなく、説明をレポートではなく 1 人に載せることになります。
+    d: 基準が書かれていないより新しい数字は、別の基準を使うレポートと比較できないままです。
+sources:
+- url: https://www.finops.org/framework/capabilities/reporting-analytics/
+  title: Reporting and Analytics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - reports state their data boundary, currency, cost basis, and last successful refresh
+  - distinguish actual, estimated, and forecast values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0045
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 実務者がライトサイジング プログラムから $120,000 のコスト回避を主張しています。証拠は最終数値だけのスライドで、主張されたベースラインは去年の予測から事後的に再構成されました。
+question: 信頼できる回避の主張に対して FinOps Foundation が期待する証拠の一覧はどれですか。
+options:
+- id: a
+  text: 署名されたコミットメント購入、同じ使用量の請求書比較、主張に署名する経営スポンサー
+- id: b
+  text: 外部ベンチマーク、業界の同業者グループ、公表されたケース スタディ
+- id: c
+  text: 文書化された反事実ベースライン、一貫した需要の前提、介入の証拠、行動後の検証
+- id: d
+  text: タグベースの配賦、月次のダッシュボード、分散しきい値
+answer:
+- c
+explanation:
+  correct: フレームワークは、信頼できる主張には文書化された反事実ベースライン、一貫した需要とサービスの前提、介入の証拠、定義された時間枠、行動後の検証が必要だと述べています。クロール成熟度では回避の主張は文書化されたベースラインや反事実なしに断言され、このシナリオはまさにそれです。
+  wrong:
+    a: コミットメント購入と請求書比較は節約の証拠です。回避は一度も発生しなかった支出に関するので、比較する請求書がありません。
+    b: 外部ベンチマークは、KPI を同業者と比較する別の活動です。内部の回避の主張を検証するものではありません。
+    d: 配賦とダッシュボードは測定を支えますが、フレームワークが求める反事実ベースラインや行動後の検証を提供しません。
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: KPIs & Benchmarking (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - a credible claim requires a documented counterfactual baseline
+  - post-action validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: focp-q-0016
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 新任の実務者が、チームが FinOps スコープをどう定義しているかを説明するよう求められました。同僚は、スコープとは会社の主要なクラウド サブスクリプションのことだと提案します。
+question: FinOps スコープを最もよく説明する記述はどれですか。
+options:
+- id: a
+  text: スコープは主要なクラウド サブスクリプションだ。技術支出のほとんどがそこにあるから。
+- id: b
+  text: スコープは重なってはならないので、各コスト センターはちょうど 1 つのスコープに属する。
+- id: c
+  text: 経営が支出について挙げる質問ごとに新しいスコープを作るべきだ。
+- id: d
+  text: スコープは、プロダクト、コスト センター、環境などのビジネスの構成要素に沿って区切られた支出のセグメントである。
+answer:
+- d
+explanation:
+  correct: フレームワークは FinOps スコープを、プロダクト、コスト センター、環境などのビジネスの構成要素に沿って、技術カテゴリをまたいで区切られた支出のセグメントであり、FinOps の適用を導くものと定義しています。それは判断の文脈と利害関係者の共有の参照点を確立します。
+  wrong:
+    a: サブスクリプションはインフラの境界です。フレームワークは、スコープがインフラの境界ではなく判断の文脈を反映すると述べています。
+    b: スコープは常に相互排他ではありません。異なるビジネス成果が当てはまるとき、技術の使用量は複数のスコープに含まれることがあります。
+    c: 新しいスコープは、別個のビジネス成果、制約、判断の文脈が要求するときにだけ導入すべきで、多くのスコープを維持すると間接コストが生じます。
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops scopes establish the decision context and a shared reference
+  - scopes reflect decision context, not infrastructure boundaries
+  - finops scopes are not always mutually exclusive
+- url: https://www.finops.org/framework/
+  title: FinOps Framework (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - a finops scope is a defined segment of spending across technology categories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

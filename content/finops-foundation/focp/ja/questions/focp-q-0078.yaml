@@ -1,0 +1,44 @@
+id: focp-q-0078
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "新任の FinOps リードは、2 つのダッシュボード、3 つのスプレッドシート、誰も文書化していないスケジューラ スクリプト、そしてコンサルティング会社とのリテイナーを引き継ぎました。3 つのベンダーがすでに、プラットフォームについての会議を求めるメールを送ってきています。"
+question: "リードはベンダーの提案を評価する前に何をすべきですか。"
+options:
+- id: a
+  text: "最も多くのケイパビリティをカバーするプラットフォームのベンダーと概念実証（proof of concept）を行います。"
+- id: b
+  text: "3 つのベンダーに期限付きで提案依頼書を出します。"
+- id: c
+  text: "調達に依頼して、3 つのベンダーを 1 つの基本契約にまとめます。"
+- id: d
+  text: "現在使っているものを棚卸しし、優先する成果を定め、そのうえでケイパビリティに対応付けます。"
+answer:
+- d
+explanation:
+  correct: "フレームワークの機能的な活動は、現在使用中の自動化の手法、FinOps ツール、専門サービスの契約を棚卸しして評価することから始まり、次に組織の目標から最も優先度の高い成果を特定し、そのうえでそれらの活動を FinOps フレームワークのケイパビリティに対応付けてギャップと機会を見つけます。選定基準と build、buy、automate のユース ケースは、その対応付けの後に来ます。"
+  wrong:
+    a: "概念実証は、要件が存在する前に候補のソリューションを評価するものであり、要件収集も build、buy、automate の分析もないという crawl の失敗の型です。"
+    b: "要件も基準もない提案依頼は、ベンダーに要件を定義させることになり、フレームワークはまずケイパビリティと優先度に沿った選定基準を求めています。"
+    c: "契約をまとめることは調達上の成果であり、組織がどのケイパビリティを必要とし、現在のギャップがどこにあるかを知ることの代わりにはなりません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "inventory and assess current automation practices, finops software tools, and finops professional services engagements in use"
+  - "define a collection of use cases"
+  - "interoperability and open standards as key criteria"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

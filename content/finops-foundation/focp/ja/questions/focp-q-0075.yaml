@@ -1,0 +1,44 @@
+id: focp-q-0075
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "分散したメディア企業は、中核チームと四半期ごとに FinOps アセスメントを 1 年間続けています。事業部の評価は中央チームが時々行い、結果はスプレッドシートに保存され、アセスメントは 1 人がすべて実施しています。チームはこのケイパビリティで run レベルに達したいと考えています。"
+question: "run レベルの説明に最も合う変更の組はどれですか。"
+options:
+- id: a
+  text: "年次のアセスメントに移り、都合のよい形式で手作業で文書化します。"
+- id: b
+  text: "両方の場所で評価者を訓練し、チャンピオンが事業部を定期的に評価し、中央リポジトリを維持します。"
+- id: c
+  text: "アセスメントを、グループ全体の 22 のケイパビリティすべてのアンケートに置き換えます。"
+- id: d
+  text: "中央チームが事業部の評価を時々続けるが、より一貫した形式で行います。"
+answer:
+- b
+explanation:
+  correct: "run では、フレームワークは中核チームに訓練を受けた複数の FinOps 評価者がいること、チャンピオンまたは事業部に訓練を受けた評価者がいること、事業部のアセスメントが専任のチャンピオンによって定期的に行われ結果が共有されること、そしてケイパビリティ別に整理された標準の探索質問を備えた過去のアセスメントの中央リポジトリがあることを期待しています。"
+  wrong:
+    a: "手作業の文書化を伴う年次のアセスメントは crawl の説明であり、現在の頻度から後退です。"
+    c: "フレームワーク全体のアンケートは、ケイパビリティの一部を小さな対象グループで評価するという助言と衝突し、アセスメントが依存する対話を取り除きます。"
+    d: "一貫した形式での時々の事業部評価は walk の説明であり、会社がすでにいる場所に近いものです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "there are multiple trained finops assessors on the core finops team"
+  - "finops assessments are completed in the business units by a dedicated finops champions on a regular cadence"
+  - "there is a central repository of past finops assessments"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

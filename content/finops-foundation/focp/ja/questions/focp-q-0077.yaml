@@ -1,0 +1,44 @@
+id: focp-q-0077
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "物流会社が外部の企業を雇い、月次の showback パックの作成と、アナリストへのチャージバックのトレーニングを任せました。同僚がこの取り決めを FinOps ツールの購入と呼んでいます。"
+question: "フレームワークはこの取り決めをどう分類しますか。"
+options:
+- id: a
+  text: "FinOps 専門サービスです。第三者として FinOps の成果を届けるからです。"
+- id: b
+  text: "FinOps 自動化ソリューションです。月次のパックはワークフローで作られるからです。"
+- id: c
+  text: "FinOps ツールです。成果物が定期的なレポートだからです。"
+- id: d
+  text: "テクノロジー カテゴリです。契約が複数の FinOps スコープにまたがるからです。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは FinOps 専門サービスを、トレーニング、コンサルティング、マネージド サービス、プラクティスの特定部分のアウトソーシングなど、FinOps ケイパビリティに関連する成果を届ける第三者との契約と定義しています。委託された showback パックとアナリストのトレーニングはその定義に当てはまります。"
+  wrong:
+    b: "自動化ソリューションは、組織が使うスクリプト、ワークフロー、API その他のプログラム的な手法です。ここでの決め手は第三者との契約であり、ワークフローではありません。"
+    c: "FinOps ツールは、1 つ以上の FinOps ケイパビリティを可能にする機能や性能を備えたソフトウェアです。コンサルティング会社が作るレポートはソフトウェアではありません。"
+    d: "テクノロジー カテゴリは、クラウド、SaaS、AI/ML など、使用中のテクノロジーの種類を表します。契約の分類ではありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "a finops professional service refers to a third-party engagement"
+  - "a finops tool refers to software with features or functionality"
+  - "a finops automation solution refers to the use of scripting, workflows, apis"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

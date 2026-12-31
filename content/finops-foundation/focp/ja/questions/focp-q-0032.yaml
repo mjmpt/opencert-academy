@@ -1,0 +1,43 @@
+id: focp-q-0032
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: あるプロダクト チームが、これまで大きなコストを見たことのないアカウントで新しいトレーニング環境を立ち上げました。異常管理ツールは最初の夜にアラートを上げ、チーム リードはツールが壊れているのかと尋ねます。
+question: この状況でフレームワークは何を期待しますか。
+options:
+- id: a
+  text: 新しいアカウントに安定したベースラインが確立するまでアラートを抑制する。
+- id: b
+  text: アラートを誤検知として扱い、追加の作業なしに閉じる。
+- id: c
+  text: インシデントとして調査し、当日に経営層へエスカレーションする。
+- id: d
+  text: アラートを認識し、検知された理由を文書化し、他のペルソナに伝える。
+answer:
+- d
+explanation:
+  correct: フレームワークはまさにこの状況を、予期される異常の例として使っています。検知は現在の使用量を過去の使用量と比べるからです。チームは異常アラートを見る用意をし、発生したときに管理し文書化できるべきであり、フレームワークはアラートを引き起こす大きな計画支出について他のペルソナへ先回りしてアラートすることをチームに求めています。
+  wrong:
+    a: 新しいアカウントのアラートを抑制すると、支出が最も速く伸びる場所から検知を奪います。フレームワークはアラートを期待し、それが文書化されることを期待しています。
+    b: 誤検知は検知の誤りです。ここでは検知は正しく、原因だけが予想されていました。
+    c: チームがすでに理解している計画されたローンチにインシデント エスカレーションは要りません。その対応は、将来のアラートを無視するよう人を訓練します。
+sources:
+- url: https://www.finops.org/framework/capabilities/anomaly-management/
+  title: Anomaly Management (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - a new training environment service is being launched and creates a sudden spike in usage
+  - acknowledge the anomaly and document the reasons it was detected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

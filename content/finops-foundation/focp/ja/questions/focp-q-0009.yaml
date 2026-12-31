@@ -1,0 +1,43 @@
+id: focp-q-0009
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 40 人規模のソフトウェア会社に、ベンダー契約の交渉とクラウド請求書のレビューも行う財務マネージャーが 1 人います。専任の調達チームも、専任の FinOps の役割もありません。
+question: フレームワークがこの状況をどう扱うかを最もよく表す記述はどれですか。
+options:
+- id: a
+  text: 6 つの中核ペルソナを別々のチームとして配置するまで、その会社は FinOps を実践できない。
+- id: b
+  text: 財務マネージャーは 1 つのペルソナを選び、他の責務を手放す必要がある。
+- id: c
+  text: 非常に小さな組織では 1 人の人が複数の FinOps ペルソナの役割を担うことがあり、仕事は依然としてエンジニアリング、財務、プロダクトの協働を必要とする。
+- id: d
+  text: ペルソナは個人なので、その会社にはペルソナがちょうど 1 つある。
+answer:
+- c
+explanation:
+  correct: フレームワークは、ペルソナが協働しなければならない幅広い利害関係者のグループを表し、個人ではないと述べ、非常に小さな組織では 1 人の人が複数の FinOps ペルソナの役割を担うことがあると述べています。実践は依然としてグループが協働することに依存します。
+  wrong:
+    a: フレームワークのどこにも別々のチームは要求されていません。ペルソナは発生しなければならない仕事を説明しており、1 人がそのいくつかを覆えます。
+    b: フレームワークは小さな組織での重なりを想定しています。責務を手放せば、判断の所有者がいなくなります。
+    d: ペルソナのページは、ペルソナが個人ではないと明言しています。小さな会社は人が少ないだけで、ペルソナが少ないわけではありません。
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - personas represent broad stakeholder groups that must collaborate, not individual people
+  - in very small organizations, a single person may perform the duties of multiple finops personas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0083
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ソフトウェア企業に着任したばかりの経理担当者が、自チームが毎月受け取る showback レポートと、財務が計上するチャージバック ファイルの違いを FinOps リードに尋ねました。どちらかが他方の進んだ版なのかを知りたいと考えています。
+question: showback とチャージバックの関係を最もよく表しているのはどれですか。
+options:
+- id: a
+  text: チャージバックはより成熟したレポートの形であり、いずれすべてのチームの showback を置き換えるべきだ。
+- id: b
+  text: チャージバックは費用を正式な予算に計上し、showback はグループにそのスコープのコストを示す。
+- id: c
+  text: showback は総勘定元帳との整合が必要で、チャージバックは必要ない。
+- id: d
+  text: どちらも任意で、組織の会計ポリシーによる。
+answer:
+- b
+explanation:
+  correct: フレームワークは、showback とチャージバックの主な違いは、費用を正式な会計予算に送るかどうかの公式度だと述べています。showback はどの粒度でも使え、グループが責任を持つスコープのコストを示します。一方、チャージバックはその費用を正式な予算または財務システムに計上します。
+  wrong:
+    a: フレームワークは、どちらのレポートも他方より成熟しているとはみなすべきでないと明言しています。チャージバックは公式度の判断であり、成熟度の段階ではありません。
+    c: コスト センター、総勘定元帳のコード、締めのカレンダーとの整合はチャージバックに属します。showback は受け取るグループが必要とするどの粒度でも作れます。
+    d: showback はどの FinOps プラクティスでも常に必須です。組織の会計ポリシーと正式な再課金が必要かどうかにかかわるのは、チャージバックだけです。
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - the primary difference between showback and chargeback is the formality
+  - neither type of reporting should be considered more mature than the other
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

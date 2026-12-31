@@ -1,0 +1,43 @@
+id: focp-q-0060
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "FinOps アナリストが、一貫して低使用率でスケールできないデータベースを見つけました。推奨はより小さいインスタンス クラスへ移すことです。"
+question: "フレームワークは、この変更から何を予期すべきだと言っていますか。"
+options:
+- id: a
+  text: "インスタンスのサイズだけが変わるので、エンジニアリングを関与させずに FinOps チームがメンテナンス ウィンドウで適用できます。"
+- id: b
+  text: "構成の変更だけなので、ユーザーには見えません。"
+- id: c
+  text: "通常はリソースの再作成または再構成を必要とし、エンジニアリングと調整すべきサービスの中断を伴うことがあります。"
+- id: d
+  text: "リソースには変動する需要があるので、autoscaling ポリシーに置き換えるべきです。"
+answer:
+- c
+explanation:
+  correct: "フレームワークは rightsizing を、スケールできず一貫して低い使用率のリソースのサイズ、スケール、サービス ティアを下げることと説明し、rightsizing は通常リソースの再作成または再構成を必要とし、エンジニアリングや他の関係するペルソナと慎重に調整すべきサービスの中断を伴うことがあると警告しています。"
+  wrong:
+    a: "この作業は主にエンジニアリングが行い、FinOps は戦略を作り分析を生みます。アナリストが変更を適用するのではありません。"
+    b: "フレームワークはサービスの中断の可能性を説明しているので、変更は見えませんでは済みません。だからウィンドウと検証の段階が必要です。"
+    d: "シナリオはリソースがスケールできないと述べています。スケーリングは変動する需要に合わせて伸び縮みできるリソースのためです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "rightsizing typically requires recreating or reconfiguring resources"
+  - "this work is primarily done by engineering"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

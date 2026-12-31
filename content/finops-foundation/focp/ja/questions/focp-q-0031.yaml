@@ -1,0 +1,43 @@
+id: focp-q-0031
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 月の 2 日に、プロバイダーのエクスポートは前月の最後の 2 日分をまだ届けていません。月次レポートは支出が 12 パーセント減ったと示し、プレゼンの草稿はそれを最適化の成果だと説明しています。
+question: レポートはその期間をどう扱うべきですか。
+options:
+- id: a
+  text: その期間を不完全としてフラグを立て、欠けた日を見積りとして印を付け、原因を記す。
+- id: b
+  text: データが届くまでレポート全体を保留し、今月は何も公開しない。
+- id: c
+  text: 欠けた日を前月の 1 日平均で埋め、値を見積りとしてラベル付けしない。
+- id: d
+  text: 読者にデータの隙間が見えないようトレンド ラインを外す。
+answer:
+- a
+explanation:
+  correct: フレームワークは、レポートが古くなった期間や不完全な期間にフラグを立てること、実際の値、見積り、予測値を区別することを期待しています。また、データの遅れや不完全さ、あるいはコスト基準の不一致による差異が意思決定者に届く前に識別されることも期待しています。2 日分をラベル付けすれば、レポートは有用なままで、データの隙間が成果として提示されるのを防げます。
+  wrong:
+    b: 何も公開しないのは、データ取り込みの問題をビジネスに輸出することです。フレームワークはレポートが注意書きを運ぶことを求め、消えることを求めていません。
+    c: ラベルのない補完は見積りを実際の値として提示し、フレームワークの指標が防ごうとしている失敗です。
+    d: トレンドを隠すと読者が必要とする証拠が消えます。隙間は隠すのではなく印を付けるべきです。
+sources:
+- url: https://www.finops.org/framework/capabilities/reporting-analytics/
+  title: Reporting and Analytics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - reports flag stale or incomplete periods
+  - variances caused by late or incomplete data, or by mismatched cost bases, are identified before they reach decision-makers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

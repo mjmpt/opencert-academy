@@ -1,0 +1,43 @@
+id: focp-q-0037
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: エンジニアリング チームが、新しい分析環境をコードとしてのインフラで作成し、3 日間動かし、その後削除するという方法で見積もることを提案しました。財務のビジネス パートナーが、その 3 日間の支出をどう扱うべきか尋ねます。
+question: この手法のコストについて、FinOps Foundation は何と述べていますか。
+options:
+- id: a
+  text: 無料である。請求期間が締まる前に環境が削除されるから
+- id: b
+  text: 見積り対象のアプリケーションの本番予算に課すべき
+- id: c
+  text: 避けるべきである。見積りは組織のクラウド環境にリソースを作成してはならないから
+- id: d
+  text: 少量のコストを生み、研究開発または予算化された資金から計上される
+answer:
+- d
+explanation:
+  correct: フレームワークは試行実行による見積りを、環境を作成し、1 日から 3 日のような短期間動かし、その後削除することとして記述しています。試行実行は少量のコストを生み、それは研究開発または事前に予算化された資金から計上しなければならず、環境を構築するスクリプトのテストにもなると述べています。
+  wrong:
+    a: 環境を削除しても、動いていた期間の料金は消えません。フレームワークは少量のコストが生まれると明言しています。
+    b: フレームワークは研究開発または事前に予算化された資金を情報源として挙げています。試行を、見積り対象のアプリケーションの本番予算に課すことは記述していません。
+    c: 試行実行による見積りは禁止ではなく有効な手法として示されています。概念実証の予算が必要な場合、財務が関与して提供することがあります。
+sources:
+- url: https://www.finops.org/framework/capabilities/planning-estimating/
+  title: Planning & Estimating (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - trial run creates a small amount of cost
+  - must be accounted for from r&d or previously budgeted funds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

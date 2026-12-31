@@ -1,0 +1,43 @@
+id: focp-q-0034
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Northwind の異常アラートは、組織全体で 1 つのしきい値を持つ 1 つの配布リストに届きます。エンジニアリングはほとんどをノイズとして無視し、財務は前四半期に重要な超過を 2 件見逃し、月次レビューは何件のアラートが行動につながったのかを言えません。
+question: フレームワークが説明する成熟した実践に合う変更の組み合わせはどれですか。
+options:
+- id: a
+  text: 組織全体で 1 つのしきい値を保ち、毎週月曜日にすべてのアラートの週次ダイジェストを経営層へ送る。
+- id: b
+  text: コスト センターごとにしきい値を設定し、アラートは FinOps ツールに置き、月末にレビューする。
+- id: c
+  text: ペルソナと重要度ごとにしきい値を設定し、サービス コンポーネントに結び付け、アラートをチケットへ振り分ける。
+- id: d
+  text: すべてのスパイクを捕まえるまでしきい値を全体で下げ、誤検知を四半期ごとにレビューする。
+answer:
+- c
+explanation:
+  correct: フレームワークは、アラートとしきい値がペルソナと責任のレベルごとに異なる設定になり、粒度の細かい文脈関連のしきい値がサービス コンポーネントに直接リンクされることを説明しています。また、適切な規模や緊急度のアラートがイベント管理やチケット システムと統合され、各アラートの解決が捕捉されることで、対応された異常の件数や通知までの時間といった指標を報告できることも期待しています。
+  wrong:
+    a: 全員に 1 つのしきい値は現在の設計です。ダイジェストは届け方を変えますが、アラートと行動できる人の適合は変えません。
+    b: コスト センターごとは部分的な改善ですが、月末のレビューは crawl のパターンです。請求書がすでに支払われてしまうまでアラートを寝かせます。
+    d: しきい値を全体で下げると、エンジニアリングがすでに無視しているノイズが増えます。ノイズへのフレームワークの答えは、よりよい標的設定と文書化された例外で、アラートを増やすことではありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/anomaly-management/
+  title: Anomaly Management (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - alerting and thresholds set differently for different personas and levels of responsibility
+  - alerts of an appropriate scale or urgency can integrate to event management or ticketing systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

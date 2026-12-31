@@ -1,0 +1,43 @@
+id: focp-q-0033
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Northwind の異常検知はアカウント レベルでしか動いていません。共有アカウント内の 1 つのサービスが 6 日間支出を 3 倍にしましたが、アカウントの合計が通常の範囲に収まっていたため、アラートは一度も上がりませんでした。
+question: 検知の隙間を埋める変更はどれですか。
+options:
+- id: a
+  text: アカウント レベルのしきい値を、サービスのスパイクが破るまで段階的に下げる。
+- id: b
+  text: 検知を、アカウントの合計ではなく配賦メタデータを使ってサービスとリソース別に分ける。
+- id: c
+  text: 検知を試みる前に、すべての共有アカウントをサービスごとに 1 つのアカウントへ分割する。
+- id: d
+  text: プロバイダーの異常サービスに、個々のリソースでアラートするよう依頼する。
+answer:
+- b
+explanation:
+  correct: フレームワークは、検知ツールが集計された使用量だけでなくサブカテゴリ内の使用量も調べるべきであり、効果的な配賦メタデータが効果的な異常検知に不可欠だと述べています。配賦メタデータを通じてサービスとリソース別に分けると、アカウントの合計が平常に見える間にスパイクを見る粒度をツールに与えられます。
+  wrong:
+    a: アカウントのしきい値を下げると、同じ死角でアラートが増えるだけです。スパイクは他のサービスに相殺されていたので、合計はやはり誤った信号です。
+    c: すべてのアカウントを再構成するのは大きな取り組みで、それでもリソースはタグなしのまま、共有プラットフォームは分割されないままです。フレームワークの粒度への道は配賦メタデータです。
+    d: プロバイダーのアラート サービスも、与えられたディメンションに制約されます。欠けているディメンションはプロバイダーの検知モデルではなく、あなたの配賦メタデータです。
+sources:
+- url: https://www.finops.org/framework/capabilities/anomaly-management/
+  title: Anomaly Management (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - detection tools should examine not only aggregate usage but usage within subcategories
+  - effective allocation metadata are critical to effective anomaly detection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0019
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 大学が図書館のデータ センターを所有し、サーバーを 5 年で減価償却し、ホストのコストを使用する学部に配賦しています。キャパシティの判断のほとんどはリフレッシュの時点で行われます。
+question: これはどの技術カテゴリを説明しており、どのような FinOps の仕事を必要としますか。
+options:
+- id: a
+  text: データ センター。ケイパビリティが、キャパシティ、消費、ビジネス需要を整合させる計画、配賦、最適化の判断を支える。
+- id: b
+  text: パブリック クラウド。ライトサイジングとコミットメントのカバレッジが消費コストを下げる。
+- id: c
+  text: SaaS。シートの利用率と更新が仕事を駆動する。
+- id: d
+  text: AI。支出の予測不能性が予測とガバナンスを要求する。
+answer:
+- a
+explanation:
+  correct: フレームワークはデータ センターの FinOps を、オンプレミスのインフラ投資に対する可視性と意思決定の改善と説明し、ケイパビリティは計画、配賦、最適化の判断を支えるためにデータ センターの使用量とコストに適用されます。
+  wrong:
+    b: パブリック クラウドの仕事は消費、ライトサイジング、コミットメントを中心にします。所有され減価償却されるハードウェアは従量の消費ではありません。
+    c: SaaS の仕事はマネージド ソフトウェア、シート、更新を中心にします。シナリオは所有されたインフラを説明しています。
+    d: AI の仕事はコストの複雑さと予測できない支出に対応します。シナリオには推論やモデルの支出はありません。
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - improving visibility and decision-making for on-premises infrastructure investments
+  - finops capabilities are applied to data center usage and costs to support planning, allocation, and optimization decisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

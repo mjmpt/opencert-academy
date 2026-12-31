@@ -1,0 +1,49 @@
+id: focp-q-0003
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: プラットフォーム部門長が、会社は FinOps を行っていると報告しました。財務が毎月 5 営業日にコスト センター別のコスト レポートをメールしているからです。エンジニアリングはレポートを受け取りますが、それを話し合う場がなく、財務の外で誰もそれに応じてリソースを変えていません。
+question: 組織は FinOps の定義のどの部分を満たしていませんか。
+options:
+- id: a
+  text: 欠けている部分はない。コスト センター別の月次コスト レポートは FinOps の実践の定義を満たしている。
+- id: b
+  text: レポートは財務ではなくエンジニアリングが作るべきで、そうすれば実践は完成する。
+- id: c
+  text: 組織には月内のコストを示す請求ツールがなく、それだけが欠けている要素だ。
+- id: d
+  text: 技術の判断を下すチームとの協働を通じた、タイムリーなデータに基づく意思決定と財務的な説明責任を可能にしていない。
+answer:
+- d
+explanation:
+  correct: 定義は 3 つの約束を挙げます。ビジネス価値、タイムリーなデータに基づく意思決定、そしてエンジニアリング、財務、ビジネス チームの協働を通じた財務的な説明責任です。月が締まったあとに届き、場も行動の変化もないレポートは、協働もタイムリーさも満たしません。
+  wrong:
+    a: 月次レポートは成果物です。定義は協働とタイムリーな判断を要求しており、エンジニアリングがレポートを議論できず、リソースが変わらないなら、どちらもありません。
+    b: レポートを作る人を変えても、変わるのは作者であって実践ではありません。欠けているのは協働と遅いデータであり、メールの差出人ではありません。
+    c: より速いダッシュボードは役に立つかもしれませんが、定義は運用モデルと文化を説明しています。ツールだけでは説明責任も共通の場も生まれません。
+sources:
+- url: https://www.finops.org/introduction/what-is-finops/
+  title: What is FinOps? (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - enables timely data-driven decision making
+  - creates financial accountability through collaboration between engineering, finance, and business teams
+- url: https://www.finops.org/framework/
+  title: FinOps Framework (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - an operational framework and cultural practice which maximizes the business value of technology
+  - the framework is flexible and non-prescriptive
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

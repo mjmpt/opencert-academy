@@ -1,0 +1,43 @@
+id: focp-q-0046
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 調達リードが、同条件での比較を得るために、組織の詳細な料率表と使用量を同業者グループと共有すると申し出ました。FinOps の実務者がその交換の承認を求められています。
+question: 外部ベンチマークについて、FinOps Foundation は何を助言していますか。
+options:
+- id: a
+  text: 料金、使用量、その他商業的に機密な情報を保護するために慎重に行うべきである
+- id: b
+  text: コスト データは組織間で比較できないので、完全に避けるべきである
+- id: c
+  text: 組織内のすべてのチームが同じ数値を見るよう、同じ内部ベンチマーク レポートを使うべきである
+- id: d
+  text: 同業者が詳細なデータと料率表で応じられるよう、公開で公表すべきである
+answer:
+- a
+explanation:
+  correct: フレームワークは、外部ベンチマークは料金、使用量、その他商業的に機密な情報を保護するために慎重に行うべきだと述べています。そして FinOps Foundation コミュニティ、State of FinOps のデータ、アナリストやサービス プロバイダーからの集約または要約された情報といった信頼された経路を挙げます。
+  wrong:
+    b: フレームワークは情報が入手可能なときは外部ベンチマークを促し、FinOps Foundation コミュニティが同業組織と非公式に情報を共有する機会をしばしば提供すると記しています。
+    c: 内部ベンチマークは組織内のチームとスコープを比較します。同じレポートを外部の比較に使うことはできません。
+    d: 詳細な料率表の公開は、商業的に機密な情報を保護するというフレームワークの助言の反対です。信頼された経路を通じた集約または要約データが提案されるアプローチです。
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: KPIs & Benchmarking (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - external benchmarking should be performed carefully to protect pricing, usage, and other commercially sensitive information
+  - state of finops data can provide useful insights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

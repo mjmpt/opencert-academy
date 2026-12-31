@@ -1,0 +1,43 @@
+id: focp-q-0087
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: FinOps チームが、8 か月後にサブスクリプションが更新されるパブリッシャーについて、bring your own license モデルを提案しています。提案は消費の料金を下げますが、既存のライセンスの使われ方を変えます。
+question: 提案を財務に出す前に、FinOps チームはどの関連チームを加えるべきですか。
+options:
+- id: a
+  text: エンタープライズ アーキテクチャ チーム
+- id: b
+  text: ソフトウェア アセット管理チーム
+- id: c
+  text: セキュリティ チーム
+- id: d
+  text: ポートフォリオ管理チーム
+answer:
+- b
+explanation:
+  correct: フレームワークはこの事例そのものを walk レベルで使っています。関連ペルソナは意思決定のために定期的に相談を受け、FinOps チームは bring your own license モデルを提案するときにソフトウェア アセット管理チームを加えます。ソフトウェア パブリッシャーとの既存の契約上のコミットメントへの影響がよく理解されているからです。
+  wrong:
+    a: エンタープライズ アーキテクチャは標準とテクノロジー戦略を定めます。設計をレビューすることはありますが、ライセンスの変更で影響を受ける契約上のコミットメントはアセット管理にあります。
+    c: セキュリティはセキュリティの態勢を管理します。パブリッシャーのエンタイトルメントやライセンス契約のオーナーではありません。
+    d: ポートフォリオ管理は投資の意思決定のためにアプリケーションをまとめます。ライセンスの変更が依存するエンタイトルメントと契約の記録は持ちません。
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - software asset management (sam) teams when suggesting bring your own license
+  - allied personas are consulted regularly for decision making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

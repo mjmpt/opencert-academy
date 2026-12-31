@@ -1,0 +1,43 @@
+id: focp-q-0048
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: サブスクリプション課金プラットフォームが、パッケージングと料金についてプロダクト オーナーと話すための単位指標を求めています。エンジニアリング チームはすでに仮想 CPU あたりコストと保存ギガバイトあたりコストを報告しています。
+question: プロダクト オーナーとの会話に最も合う指標はどれで、なぜですか。
+options:
+- id: a
+  text: 仮想 CPU あたりコスト。すでに測られており、エンジニアが設計レビューで行動できるから
+- id: b
+  text: トランザクションあたりコスト。ビジネスの単位指標はコスト、スピード、リスクをまたいだトレードオフの文脈を与えるから
+- id: c
+  text: 転送ギガバイトあたりコスト。ネットワークとストレージが通常は最大のコスト行だから
+- id: d
+  text: サービス リクエストあたりコスト。技術的な尺度はプラットフォームが扱うトラフィックに直接比例するから
+answer:
+- b
+explanation:
+  correct: フレームワークは、ビジネスの単位指標を実装することでより広い組織の文脈が提供され、リーダーシップとプロダクト オーナーがコスト、スピード、品質、リスクをまたいだ明示的なトレードオフを行えるようになり、これがより高い成熟度の指標であることが多いと述べています。トランザクションあたりコストは、フレームワークが挙げるビジネスの単位指標の 1 つです。
+  wrong:
+    a: 仮想 CPU あたりコストはリソース効率の指標です。エンジニアが制御できますが、パッケージングの判断が必要とするビジネス活動 1 単位の価値やコストを表しません。
+    c: 転送ギガバイトあたりコストもリソース効率の指標であり、問題文はどのコスト行が最大かについて何の証拠も与えていません。
+    d: サービス リクエストあたりコストは技術的な尺度です。パッケージングと料金のトレードオフではなく、エンジニアリングの設計判断を支えます。
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: Unit Economics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - implementing business unit metrics provides broader organizational context
+  - make explicit tradeoffs across cost, speed, quality, and risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

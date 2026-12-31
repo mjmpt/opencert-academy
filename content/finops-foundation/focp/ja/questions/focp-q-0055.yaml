@@ -1,0 +1,47 @@
+id: focp-q-0055
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "チームは今月 1,000 単位の対象コンピュート使用量を持っています。そのコミットメントは 700 単位をカバーし、コミットした単位のうち 600 が消費されました。"
+question: "このコミットメントの使用率はいくらですか。"
+options:
+- id: a
+  text: "60 パーセント"
+- id: b
+  text: "70 パーセント"
+- id: c
+  text: "約 86 パーセント"
+- id: d
+  text: "約 95 パーセント"
+answer:
+- c
+explanation:
+  correct: "使用率は消費単位をコミット単位で割るので、600 を 700 で割って約 86 パーセントです。残りの 100 単位は空きで、支払ったが使っていない分です。"
+  wrong:
+    a: "60 パーセントは消費単位を対象単位で割ったものです。2 つの指標を混ぜていて、カバレッジでも使用率でもありません。"
+    b: "70 パーセントはコミット単位を対象単位で割ったもので、カバレッジです。問いは使用率です。"
+    d: "95 パーセントはこれらの数字からは出ません。ほとんどすべてのコミット単位が消費されたことを意味しますが、700 のうち 600 というのはそうではありません。"
+sources:
+- url: https://focus.finops.org/focus-specification/
+  title: "FOCUS Specification (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "calculate commitment discount coverage rate with eligibility-adjusted denominator"
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "analyze recommendations and report coverage and vacancy"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

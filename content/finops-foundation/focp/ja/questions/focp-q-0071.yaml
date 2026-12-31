@@ -1,0 +1,44 @@
+id: focp-q-0071
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "プラットフォーム チームが新しいプロビジョニング ワークフローのルールを書いています。1 つの提案は、テスト環境により安価なストレージ ティアを勧める設計チェックリストです。もう 1 つは、承認済みインスタンス ファミリだけを提示するテンプレートです。"
+question: "2 つの提案のうちどちらがガードレールで、その理由は何ですか。"
+options:
+- id: a
+  text: "チェックリストです。エンジニアが従うべき文書化された標準を示すからです。"
+- id: b
+  text: "テンプレートです。準拠しない選択肢を検討対象から外すからです。"
+- id: c
+  text: "チェックリストです。推奨が承認ワークフローで執行されるからです。"
+- id: d
+  text: "テンプレートです。テンプレートは自動化であり、自動化は常にポリシーより強いからです。"
+answer:
+- b
+explanation:
+  correct: "フレームワークはガードレールを、ポリシーに準拠した行動の必須の経路を定義する正式なプロセス、アーキテクチャ上の統制、構造的な制約と定義し、準拠しない選択肢を検討対象から外すことで価値の低い判断における人の判断の必要性を減らすと述べています。承認済みインスタンス ファミリだけを提示するテンプレートはまさにそれをします。チェックリストはガイドラインであり、フレームワークはそれを必須ではなく助言的だと説明しています。"
+  wrong:
+    a: "推奨される手法のチェックリストは、フレームワークにおけるガイドラインの例であり、必須ではなく助言的なものです。"
+    c: "チェックリストは執行されていません。フレームワークは、どこで公開されているかに関係なく、助言的な推奨をガイドラインのカテゴリに置いています。"
+    d: "テンプレートは構造的な制約なのでガードレールですが、フレームワークは一般に自動化をポリシーより上位に置いていません。ガイドライン、ガードレール、自動化を、ポリシーを現実のものにする 3 つの仕組みとして説明しています。"
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "guardrails are formal processes, architectural controls, and structural constraints"
+  - "guardrails reduce the need for human judgment on lower-value decisions"
+  - "they are advisory rather than mandatory"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0067
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "監視 SaaS の契約が 120 日後に更新されます。調達リードが、FinOps チームは交渉に何を持ってくるべきか尋ねました。"
+question: "成熟した実践のためのフレームワークのガイダンスに合うパッケージはどれですか。"
+options:
+- id: a
+  text: "ベンダーの予測と期間延長の要求です。長いコミットメントは通常どちらの当事者にもより良い料金をもたらすからです。"
+- id: b
+  text: "割り当てられたすべてのシートの一覧と更新日。"
+- id: c
+  text: "使用量データからの検証済みの需要と、価格、コミットメント、マーケットプレイス、BYOL の選択肢を比べる署名前のチェックリスト。"
+- id: d
+  text: "料金を固定するためにピークのシート数に合わせたコミットメント。"
+answer:
+- c
+explanation:
+  correct: "フレームワークのウォーク成熟度レベルは、価格、コミットメント、マーケットプレイス、BYOL の選択肢を検証済みの需要と比べる署名前のチェックリストを説明しています。また、ライセンスと SaaS の更新プロセスの間に FinOps の相談を置き、判断に役立つデータを提供するとしています。"
+  wrong:
+    a: "ベンダーの予測は検証済みの需要ではありません。フレームワークは組織自身の消費データを求めますし、長い期間はすばやく変えられない契約の柔軟性を下げます。"
+    b: "割り当てられたシートは使用を過大に示します。誰かが製品を使わなくなっても割り当ては残るからです。フレームワークの活動は、割り当てとエンタイトルメントを実際の消費と比べることです。"
+    d: "ピークに合わせたサイジングは、ピークを下回る月すべてに shelfware を組み込みます。フレームワークは under-deployment を無駄として警告しています。"
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "a pre-signature checklist compares pricing, commitment, marketplace, and byol options"
+  - "license and saas terms are reviewed at renewal"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

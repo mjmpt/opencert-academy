@@ -1,0 +1,43 @@
+id: focp-q-0051
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Northwind Logistics は新しい経路計画サービスを設計しており、コンピュート プラットフォームをまだ選んでいません。若手アナリストが、この段階でのコンテナ プラットフォーム、マネージド キュー、仮想マシンの選択をどのケイパビリティが扱うのか尋ねました。"
+question: "この判断を扱う FinOps のケイパビリティはどれですか。"
+options:
+- id: a
+  text: "料金最適化です。この選択が後で利用できる割引の手段を決めるからです。"
+- id: b
+  text: "使用量最適化です。選んだリソースはローンチ後に rightsizing が必要になるからです。"
+- id: c
+  text: "アーキテクチャとワークロード配置です。ワークロードの設計と配置が決められている最中だからです。"
+- id: d
+  text: "ライセンスと SaaS です。マネージド サービスは更新時に照合すべきライセンス条件を持ち、プラットフォーム契約の外にあることがあるからです。"
+answer:
+- c
+explanation:
+  correct: "フレームワークはこのケイパビリティを、テクノロジー カテゴリの内側とカテゴリ間でワークロードの配置を評価し方向づけることと説明し、新規のワークロード需要に適用されるとしています。価値とコスト効率はシステムの設計に組み込むことで最もよく実現されるので、ビルド前にされるプラットフォームの選択はここに属します。"
+  wrong:
+    a: "料金最適化は、すでに選択されたリソースに支払う料金を管理します。このシナリオでは料金もコミットメントも比べられていません。"
+    b: "使用量最適化は、サイジング、スケジューリング、構成を通じて存在するリソースを調整します。まだ何も動いていないので、最適化する使用率はありません。"
+    d: "ライセンスと SaaS は、ソフトウェア ライセンスやサブスクリプションが購入または消費されるときに当てはまります。ここでの判断は、どのコンピュート プラットフォームの上に構築するかです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "evaluating and directing workload placement within and across technology categories"
+  - "value and cost efficiency is best achieved by architecting it into a system"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

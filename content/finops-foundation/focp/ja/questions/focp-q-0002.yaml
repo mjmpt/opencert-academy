@@ -1,0 +1,49 @@
+id: focp-q-0002
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 物流会社の最高財務責任者が、四半期の終わりまでにクラウド支出を 20 パーセント削減するよう求めました。最も大きなワークロードを動かすのは payments チームで、その注文あたりコストは 5 パーセント上がっているのに注文量は横ばいで、利益率が圧迫されています。
+question: FinOps のアプローチに最も沿った次の一手はどれですか。
+options:
+- id: a
+  text: 全チームに 20 パーセントの削減目標を送り、四半期の終わりに結果を報告する。
+- id: b
+  text: payments チームと一緒に、注文あたりコストをそのサービスが生む利益率と比べ、どの変更を行うか合意する。
+- id: c
+  text: すべてのワークロードを利用可能な最も安いリージョンに移し、削減額を報告する。
+- id: d
+  text: 次の請求書を待ち、増加が 1 か月だけの事象かどうかを確認する。
+answer:
+- b
+explanation:
+  correct: 定義は実践をビジネス価値と、エンジニアリング、財務、ビジネス チームの協働に結び付けます。注文あたりコストは支出を成果につなぐ単位指標であり、ワークロードを所有するチームだけがそれを変えられます。そのチームとともに行う判断は、コスト、品質、速度を意識して交換できます。
+  wrong:
+    a: 一律の目標は、リソースを変えられる人から判断を遠ざけ、財務に監視する数字を与えます。それはコスト削減プログラムであり、所有権に基づく実践ではありません。
+    c: ワークロードの移転は、価格だけでなくレイテンシ、データの居住地、信頼性も変えます。フレームワークはコスト、品質、速度のあいだの意識的なトレードオフを求め、最低の単価を求めていません。
+    d: 請求書を待つことは、判断から実践を外します。フレームワークはコスト データが入手可能になるとすぐ共有されること、エンジニアが設計から運用までコストを持つことを求めます。
+sources:
+- url: https://www.finops.org/introduction/what-is-finops/
+  title: What is FinOps? (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops is about getting the most value out of technology to drive efficient growth
+  - identify, communicate, and optimize the value behind technology decisions
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - make conscious trade-off decisions among cost, quality, and speed
+  - accountability of usage and cost is pushed to the edge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

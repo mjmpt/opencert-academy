@@ -1,0 +1,43 @@
+id: focp-q-0030
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Northwind のエンジニアリング チームは FinOps ダッシュボードを一度も開きません。コストの問いはチャットで中央チームに届き、アナリストは週 2 日を、同じ 3 つのサービスについての同じ 5 つの問いに答えるのに使っています。
+question: フレームワークが説明するレポートの成熟度に合う変更はどれですか。
+options:
+- id: a
+  text: エンジニアリング リードに月次のコスト レビューへの出席を義務付け、問いはオフラインで扱う。
+- id: b
+  text: ダッシュボードへのアクセスを財務に限定し、エンジニアリングの依頼はすべて財務を通す。
+- id: c
+  text: コスト指標を、エンジニアリングがすでに使っているダッシュボードとワーク キューへ、キュレーションされたデータセットの上でプッシュする。
+- id: d
+  text: アナリストが週ごとに 5 つの問いへ速く答えられるよう、中央ダッシュボードにフィルタを増やす。
+answer:
+- c
+explanation:
+  correct: フレームワークは成熟したレポートを、分析結果がエンジニアリング チームの使うダッシュボードとワーク キューにプッシュされることとして説明し、成功をセルフサービスと調査時間の短縮で測ります。数字を仕事が起きる場所に置くことが変化で、キュレーションされたデータセットがセルフサービスを安全にします。
+  wrong:
+    a: 会議は問いを移しますが、データは移しません。アナリストは今も答え、しかも部屋で答えます。
+    b: エンジニアリングの依頼を財務経由にすると、現在のボトルネックに 1 段階が加わり、回答がさらに遅れます。
+    d: 同じ 5 つの問いへの回答が速くなっても、アナリストが届ける仕組みのままです。それが crawl のパターンです。
+sources:
+- url: https://www.finops.org/framework/capabilities/reporting-analytics/
+  title: Reporting and Analytics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - analytics results are pushed into dashboards and work queues used by engineering teams
+  - most (if not all) teams find value in self-service reporting and analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

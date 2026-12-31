@@ -1,0 +1,43 @@
+id: focp-q-0091
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: あるメディア企業では、クラウドのエンタープライズ割引プログラムが 3 月にプラットフォーム チームによって、大きな SaaS の更新が 6 月に調達によって、AI プラットフォームの契約が 9 月にデータ チームによって署名されました。どれも自らの予算に対しては妥当に見えました。翌年にデータ センターの更新が予定されており、財務はその余地を見つけられません。
+question: この状況でフレームワークが挙げるリスクは何で、プラクティスの対応は何ですか。
+options:
+- id: a
+  text: リスクはカテゴリをまたぐ単位コストの変動で、対応はすべての AI ワークロードに対するトークンあたりコストと推論あたりコストの報告です。
+- id: b
+  text: リスクは義務の重複と最適化の機会の見逃しで、対応はコミットメントを 1 つのポートフォリオとして予測し統制することです。
+- id: c
+  text: リスクは為替のエクスポージャーで、対応はカテゴリごとに別のチャージバック ファイルです。
+- id: d
+  text: リスクは監査での指摘で、対応は投資委員会向けの 2 ページから 3 ページのビューです。
+answer:
+- b
+explanation:
+  correct: フレームワークは複数年の投資戦略の中でこれに直接触れています。統合されたテクノロジー ポートフォリオ全体で長期のコミットメントを管理することです。カテゴリをまたいで個別に下されたコミットメントの決定は、義務の重複や最適化の機会の見逃しを生むからです。描かれている対応は、ポートフォリオ全体で複数年のベンダー コミットメントを予測し統制し、主要な承認の前に見通しとライフサイクル コスト分析を提供することです。
+  wrong:
+    a: 単位の尺度はケイパビリティの一部ですが、シナリオが描くのは、別々に結ばれたコミットメントがいま将来の投資を縛っている状況で、測定の問題ではなくポートフォリオのコミットメントの問題です。
+    c: ここでの制約は為替ではなく、カテゴリごとのチャージバック ファイルは問題を生んだ分断を再現します。チャージバックは請求とチャージバックのケイパビリティに属します。
+    d: 監査の問題は描かれておらず、短い経営層向けのビューはコミュニケーションの形式です。重複したコミットメントを解消しません。
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - commitment decisions made in isolation across these categories
+  - forecast and govern multi-year vendor commitments across cloud enterprise discount programs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0042
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 新しい予算オーナーが、来年の承認済み資金を見直すと、ホールドバックの金額が付いていることに気付きます。彼女はホールドバックが何のためで、誰が使えるのかを尋ねます。
+question: FinOps Foundation のホールドバックの説明に合う記述はどれですか。
+options:
+- id: a
+  text: 特定の目的に配賦されていない資金で、期間中の変更や超過のために予算オーナーが利用できる
+- id: b
+  text: 財務が中央で保持し、年次の予算レビュー時または正式な依頼の後にだけ解放する準備金
+- id: c
+  text: 年内に使い切らなければならないコミットメント購入のための予算の部分
+- id: d
+  text: チームが分散しきい値を超えたときに課される料金
+answer:
+- a
+explanation:
+  correct: フレームワークはホールドバックを、特定の目的に配賦されていないが、予算期間中に必要な変更、超過、予測の誤り、その他の小さな修正を計上するために予算オーナーが利用できる資金と説明しています。
+  wrong:
+    b: 財務による中央管理はクロール成熟度の実務であり、そこでもホールドバックは予算オーナーのために指定されます。より高い成熟度では、組織全体の少数またはより多数の予算オーナーが管理します。
+    c: このケイパビリティには、ホールドバックをコミットメント購入に結び付ける記述はありません。変更、超過、予測の誤りのために存在します。
+    d: ホールドバックは予算オーナーが引き出せる資金源であり、罰則ではありません。分散しきい値は通知と行動を引き起こすために使う別の概念です。
+sources:
+- url: https://www.finops.org/framework/capabilities/budgeting/
+  title: Budgeting (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - money that is not allocated to a specific purpose but is available to a budget owner
+  - changes, overages, forecasting errors and other small corrections
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0052
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "チームが、アプリケーションをデータセンターからパブリック クラウドの仮想マシンへ、同じ 4 台のサーバーの設計のまま移す提案をしています。提案は 3 つの選択肢の価格を付けていますが、制約を挙げていません。"
+question: "フレームワークによれば、実行可能な選択肢の集合を検証する前に何をすべきですか。"
+options:
+- id: a
+  text: "移行前に料金を固定するため、現在の設計に対して 3 年のコミットメントを買う。"
+- id: b
+  text: "セキュリティ、信頼性、規制、パフォーマンス、コンプライアンス、サステナビリティなどの制約と非機能要件を確認する。"
+- id: c
+  text: "切り替え後にサイズが正しくなるよう、移行したインスタンスの rightsizing の見直しを予定する。"
+- id: d
+  text: "調達にプロバイダーとのプライベートな割引交渉を開くよう求める。"
+answer:
+- b
+explanation:
+  correct: "フレームワークは制約の確認を、実行可能な候補集合を検証する前に置いており、セキュリティ、信頼性、規制、パフォーマンス、コンプライアンス、サステナビリティを挙げています。制約を満たさない選択肢は、安い選択肢ではなく、選択肢ではありません。"
+  wrong:
+    a: "コミットメントの購入は、これから変わる設計に対して行う料金の判断です。配置の判断より先にカバレッジを買うのは、コミットメント割引はリソースではないとフレームワークが述べるときの罠です。"
+    c: "rightsizing は存在するリソースに対する使用量最適化の行動です。設計の判断を置き換えられず、ワークロードが配置された後に来ます。"
+    d: "交渉による割引は、何を買ってもその料金を変えます。設計が非機能要件を満たすかどうかは確かめません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "confirm constraints and non-functional requirements"
+  - "placement follows default patterns and rules of thumb"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

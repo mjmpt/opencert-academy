@@ -1,0 +1,42 @@
+id: focp-q-0027
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Northwind は 72,000 の共有プラットフォーム コストを直接支出に比例して配賦しています。Retail は 180,000、Logistics は 300,000、Wholesale は 420,000 を使い、合計は 900,000 です。
+question: 72,000 のうち Wholesale に配賦される額はいくらですか。
+options:
+- id: a
+  text: 33,600
+- id: b
+  text: 24,000
+- id: c
+  text: 14,400
+- id: d
+  text: 36,000
+answer:
+- a
+explanation:
+  correct: Wholesale のドライバーの取り分は 420,000 を 900,000 で割った 46.7 パーセントです。それに共有コストの 72,000 を掛けると 33,600 になります。Retail は 14,400、Logistics は 24,000 で、3 つの取り分の合計は 72,000 になり、これがフレームワークの按分指標が説明する検証チェックです。
+  wrong:
+    b: 24,000 は Logistics で、ドライバーの取り分は 300,000 を 900,000 で割ったものです。妥当な取り分ですが、ビジネス ユニットが違います。
+    c: 14,400 は Retail で、ドライバーの取り分は 180,000 を 900,000 で割ったものです。
+    d: 36,000 は共有コストの半分で、2 者間の均等分割の答えであり、3 ユニットへの比例分割の答えではありません。
+sources:
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - total apportionment of shared costs / total shared costs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

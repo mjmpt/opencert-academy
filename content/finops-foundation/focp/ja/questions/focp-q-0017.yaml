@@ -1,0 +1,44 @@
+id: focp-q-0017
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 最高経営責任者が FinOps の実務者に、会社は AI にいくら使っているのかを尋ねました。2 つの AI 機能は SaaS 契約のなかで課金され、1 つはデータ クラウド プラットフォームで動いています。
+question: 実務者は最初に何をすべきですか。
+options:
+- id: a
+  text: クラウド アカウントで AI タグを持つすべてのリソースを覆う AI スコープを作る。
+- id: b
+  text: 5 回のなぜなどの手法を使って、その情報がなぜ求められ、ビジネスがどんな成果を達成しようとしているかを尋ねる。
+- id: c
+  text: 月次のコスト レポートに AI のセクションを加え、次の四半期にレビューする。
+- id: d
+  text: AI の支出を識別できるよう、エンジニアリングにすべてのリソースのタグを付け直すよう求める。
+answer:
+- b
+explanation:
+  correct: スコープのページは、FinOps スコープは話題が面白いから作られるものではなく、実務者の役割はその情報がなぜ求められ、ビジネスがどんな成果を達成しようとしているかを理解することだと述べています。5 回のなぜなどの手法が、スコープを定義する前にその文脈を引き出します。
+  wrong:
+    a: タグのクエリは、SaaS 契約のなかで課金される 2 つの機能とデータ クラウド プラットフォームでの作業を見落とし、スコープを判断ではなく技術で定義してしまいます。
+    c: 月次レポートにセクションを加えることは、スコープが支える判断を確立せずに、ビューで問いに答えることです。
+    d: タグの付け直しは、スコープが何のためのものかという判断のあとに来るデータの作業です。リソース タグを持たない SaaS 契約の内側の支出にはタグを付けられません。
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops scopes are not created because a topic is interesting
+  - techniques such as the five whys can be used to draw out this context
+  - only create a new scope when it enables better decisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: focp-q-0028
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Northwind の経営層は来四半期からの正式なチャージバックを求めています。配賦のカバレッジは 78 パーセント、共有プラットフォーム コストには文書化された分割方法がなく、正規化した合計とプロバイダー請求書の差はまだ約 2 パーセントあります。CFO は計画を求めています。
+question: invoicing and chargeback ケイパビリティに合う計画はどれですか。
+options:
+- id: a
+  text: 来四半期にチャージバックを計上し、差額は締め後の次の期間に精算する。
+- id: b
+  text: 配賦済みの 78 パーセントを今すぐチャージバックし、残りは中央の予算に残す。
+- id: c
+  text: 今は showback を公開し、カバレッジ、方法、照合が成り立ってからチャージバックへ移る。
+- id: d
+  text: チャージバックはより成熟した形のレポートなので、showback は完全に省く。
+answer:
+- c
+explanation:
+  correct: showback は常に必要で、チャージバックは組織の会計方針に依存するので、プラクティスは負担額を計上せずにすぐ公開できます。フレームワークはチャージバックを、所有権の粒度やコスト センターを指定できるかといった配賦の判断に結び付けており、請求書との照合を請求プロセスの一部として扱っています。それら 3 つの隙間を先に埋めるのが計画です。
+  wrong:
+    a: 後で精算すると、コスト センターの帳簿が閉じた後にセンター間でお金が動きます。プロバイダーの請求書は月末から数日後に届き、使用量データはさらに後に届くことがあるので、照合されていない計上がまさにそうした訂正を生みます。
+    b: 部分的なチャージバックを計上すると、共有コストは方法も所有者も持たないまま残り、それが共有コスト戦略が埋めるために存在する隙間です。
+    d: フレームワークは、どちらの種類のレポートも他より成熟していると見なすべきでないこと、そしてチャージバックが常に必要とは限らないことを述べています。
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing and Chargeback (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - showback is always required in any finops practice, but chargeback is dependent on organizational accounting policies
+  - neither type of reporting should be considered more mature than the other
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - define mechanisms to share costs for each shared cost item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

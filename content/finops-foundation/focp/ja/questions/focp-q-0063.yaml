@@ -1,0 +1,47 @@
+id: focp-q-0063
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "チームが、サステナビリティの見直しで来年統合して縮小すべきとされたコンピュート フリートに、3 年の予約を買う計画です。"
+question: "この状況についてフレームワークが説明する衝突はどれですか。"
+options:
+- id: a
+  text: "予約は炭素の報告義務を負うワークロードには適用できません。"
+- id: b
+  text: "サステナビリティの報告は測定データを必要とするので、コミットメントに署名する前に、そのリージョンを覆うベンダーの排出レポートを待たなければなりません。"
+- id: c
+  text: "特定のリソースへの予約割引がそれらを最適化したりスケールダウンしたりするのを妨げることがあり、カバレッジは実際に必要なリソースに合わせるべきです。"
+- id: d
+  text: "炭素の影響はオンプレミスの機器にだけ当てはまるので、クラウドのフリートは対象外です。"
+answer:
+- c
+explanation:
+  correct: "フレームワークは、サステナビリティの取り組みが、特定のリソースへの予約割引がそれらを最適化したりスケールダウンしたりするのを妨げる場合、料金最適化の取り組みにおけるコスト削減と逆行することがあると述べています。結論は、最適なアプローチはその時点で実際に必要なリソースのレベルに対してだけ料金割引を購入することを検討するというものです。"
+  wrong:
+    a: "フレームワークには報告義務を持つワークロードをコミットメントから除外する記述はありません。衝突は行動的かつ財務的なもので、禁止ではありません。"
+    b: "データ品質は判断を妨げません。フレームワークは主な目標は不完全であっても利用できるデータを使うことだと述べています。"
+    d: "フレームワークはサステナビリティをクラウド、データセンター、データ プラットフォーム、AI を含むすべてのテクノロジー カテゴリに当てはめます。"
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "reserved discounts on certain resources might discourage optimizing them"
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: focp-q-0018
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: あるプロダクト ポートフォリオが 2 つのパブリック クラウドと 1 つの SaaS プラットフォームで動いています。投資の判断が 3 つすべてにまたがるので、実践はポートフォリオに 1 つのスコープを定義しています。
+question: このスコープはどの考えを示していますか。
+options:
+- id: a
+  text: スコープはインフラの境界に従うので、各プラットフォームに独自のスコープを持つべきだ。
+- id: b
+  text: スコープはパブリック クラウドの支出にだけ当てはまる。
+- id: c
+  text: スコープはインフラの境界ではなく判断の文脈を反映する。
+- id: d
+  text: 二重計上を避けるため、スコープは相互排他でなければならない。
+answer:
+- c
+explanation:
+  correct: フレームワークは、スコープがインフラの境界ではなく判断の文脈を反映すると述べ、判断と成果が技術をまたぐとき、スコープは複数のプロダクト、コスト センター、環境にまたがることがあると述べています。
+  wrong:
+    a: プラットフォームの境界に沿ってスコープを引くと、投資の判断が 3 つのスコープに分かれます。フレームワークは逆を述べています。
+    b: フレームワークはスコープを技術カテゴリをまたいで適用し、そのページはクラウド、SaaS、データ プラットフォームにまたがるスコープを説明しています。
+    d: スコープは常に相互排他ではありません。重なるところでは、実務者は相互作用を明示的に管理します。
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - scopes reflect decision context, not infrastructure boundaries
+  - a scope may span multiple products, cost centers, or environments
+  - multiple scopes may exist within a single area of spend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

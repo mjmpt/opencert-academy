@@ -1,0 +1,43 @@
+id: focp-q-0084
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ある製造業では、会計の締めが毎月 4 営業日目で、クラウド プロバイダーの請求書は通常 9 日目に届きます。経理担当者は、何かを計上する前に請求書を待つことを提案しており、そうすると毎月の締めが遅れます。
+question: このタイミングのずれについて、請求とチャージバックのケイパビリティはどの進め方を描いていますか。
+options:
+- id: a
+  text: プロバイダーの請求書が届くまで会計の締めを遅らせ、それから実際のコストを計上する。
+- id: b
+  text: 各コスト センターに前月の額を課し、二度と調整しない。
+- id: c
+  text: 合意した基準で見積りを計上し、データが揃ったら true-up を仕訳する。
+- id: d
+  text: 請求日を変えて締めの前に請求書が届くようプロバイダーに頼む。
+answer:
+- c
+explanation:
+  correct: フレームワークは、請求書は月次で、多くの場合前月の末日から 3 日から 12 日後に届く一方、使用量データは継続的に届くと注記しています。締めが請求書より先に来る場合、不完全なデータを使い、総支出と明細行の見積りを行う必要があり、データと請求が揃った段階で仕訳と照合する適切なプロセスが求められます。
+  wrong:
+    a: 待つと毎月の締めが遅れ、ずれは解決しません。ケイパビリティは、プロバイダーの請求カレンダーではなく、締めのカレンダーに沿って見積りと照合で締めを回すことを期待しています。
+    b: 調整なしに前月の額を繰り返すのは true-up のない見積りで、フレームワークはそれを実績との差が大きい crawl レベルの慣行として説明しています。
+    d: 請求のタイミングは組織が制御できないプロバイダーのプロセスです。ケイパビリティは到着時期を所与として扱い、その周りに照合を組み立てます。
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - invoices are received monthly between 3 and 12 days after the end
+  - ledger estimates with incomplete data often require additional entries to true-up actual cost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

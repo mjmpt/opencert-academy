@@ -1,0 +1,44 @@
+id: focp-q-0007
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: FinOps の実務者が、地域の病院で技術コストに触れる利害関係者を整理しています。一覧にはエンジニアリング、財務、調達、プロダクト、経営、そしてエネルギーと排出のデータを取締役会に報告するサステナビリティ チームが含まれます。
+question: これらのグループのうち、中核ペルソナではなく関連ペルソナはどれですか。
+options:
+- id: a
+  text: エンジニアリング
+- id: b
+  text: 財務
+- id: c
+  text: 調達
+- id: d
+  text: サステナビリティ
+answer:
+- d
+explanation:
+  correct: フレームワークはエンジニアリング、財務、プロダクト、調達、経営、FinOps の実務者を中核ペルソナとして挙げています。サステナビリティは関連ペルソナに挙げられ、伝統的または新興の分野で働き、FinOps の実務者と協調します。
+  wrong:
+    a: エンジニアリングは中核ペルソナで、技術インフラの設計、構築、管理、最適化を担います。
+    b: 財務は中核ペルソナで、財務の専門知識を提供し、予測、予算、チャージバックについて実務者と密に働きます。
+    c: 調達は中核ペルソナで、技術の調達とベンダー関係および契約の管理を担います。
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - there are personas who will always be involved in the practice of finops
+  - these allied personas work within traditional or emerging disciplines
+  - sustainability teams, when they exist, collaborate with finops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

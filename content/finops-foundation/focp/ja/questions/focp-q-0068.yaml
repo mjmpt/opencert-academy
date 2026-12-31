@@ -1,0 +1,43 @@
+id: focp-q-0068
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Northwind Health は FinOps プラクティスを、財務とプラットフォーム エンジニアリングのスタッフによる月次の委員会として運営しており、専任の人員はいません。新しい部長が、このグループは FinOps Framework の下で FinOps チームに当たるのかと尋ねます。"
+question: "フレームワークが FinOps チームをどう扱っているかを最もよく表す記述はどれですか。"
+options:
+- id: a
+  text: "専任の人員を持つ中央チームだけが FinOps チームに当たります。"
+- id: b
+  text: "FinOps チームに当たるには、財務機能に報告しなければなりません。"
+- id: c
+  text: "この用語は、どう組織されているかに関係なく、FinOps を可能にする人々を指します。"
+- id: d
+  text: "FinOps チームは、独自の予算とスタッフを持つ独立した部門でなければなりません。"
+answer:
+- c
+explanation:
+  correct: "フレームワークは finops team を、プラクティスを可能にし、実行し、支える人々の集まりを表す包括的な用語として使い、どう組織され、どう呼ばれているかは問いません。仮想委員会、ハブ アンド スポークの設計、プラットフォーム エンジニアリング内に置かれたプラクティスのいずれも当てはまり、フレームワークはグループがテクノロジー ビジネス オフィスなど別の名前を持つ場合もあると注記しています。"
+  wrong:
+    a: "中央チームは有効な設計の 1 つであり、定義ではありません。フレームワークは仮想チーム、ハブ アンド スポーク モデル、その他の設計を並べて挙げています。"
+    b: "レポートラインはさまざまです。フレームワークは、チームはテクノロジー利用を成功させる責任を負う経営層に報告する傾向があると述べており、それは CFO だけでなく CIO や CTO のこともあります。"
+    d: "フレームワークはプラクティスをプラットフォーム エンジニアリング チームやクラウド センター オブ エクセレンスの内部から運営することを明確に認めているため、独立した部門は必要ありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the finops team is the group of people who enable finops in an organization"
+  - "the group of people enabling, performing, and supporting the finops practice"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

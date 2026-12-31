@@ -1,0 +1,43 @@
+id: focp-q-0035
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: プラットフォーム チームは、コードが存在する前に、新規のカスタマー ポータル サービスの最初の月額コスト数値を出す必要があります。組織はすでに、同じアーキテクチャと似たトラフィック パターンを持つ 3 つのポータル サービスを運用しています。
+question: この状況に対して、FinOps Foundation はどの見積り手法を挙げていますか。
+options:
+- id: a
+  text: コスト計算ツールを使い、計画された各リソースをその月のリスト料率で価格付けする
+- id: b
+  text: 過去コストからの外挿により、稼働中の保有資産内の単一サービスの変更を切り出して見る
+- id: c
+  text: 類似アプリケーションとして、新しいシステムを同じパターンを共有するシステムと比較する
+- id: d
+  text: 試行実行による見積りとして、環境を作成し 1 日から 3 日動かす
+answer:
+- c
+explanation:
+  correct: フレームワークは、一貫したアーキテクチャやアプリケーションを持つ組織にとって、新しいシステムが似たパターンに従うことがある場合の手法として類似アプリケーションを挙げています。エンジニアがコストとパフォーマンスを比較し、少なくとも見積りを始められるようにします。
+  wrong:
+    a: コスト計算ツールは単純なサービスの置き換えにはよく機能しますが、フレームワークは、組織に現在存在しないアプリケーション全体や環境にはあまり機能しないと記しています。
+    b: 過去コストからの外挿は、既存の大きなシステムの中で個別のサービスの変更を切り出すときに機能します。これはコスト履歴のない新規サービスです。
+    d: 試行実行は正当な手法ですが、環境を作り、動かし、削除する必要があり、実際の支出をコミットします。問題文は確立されたパターンから最初の数値を出す話であり、それが類似アプリケーションのケースです。
+sources:
+- url: https://www.finops.org/framework/capabilities/planning-estimating/
+  title: Planning & Estimating (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - similar applications
+  - new systems may follow similar patterns
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

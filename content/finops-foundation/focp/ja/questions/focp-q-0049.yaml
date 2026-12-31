@@ -1,0 +1,43 @@
+id: focp-q-0049
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 注文サービスは直接コストで月 $21,000 かかり、750,000 件の注文を処理します。$18,000 の共有プラットフォーム請求が、測定された使用ドライバーに基づいてその請求の 50 パーセントで注文サービスに配賦されます。プロダクト オーナーはフル ロードの注文あたりコストを求めています。
+question: フル ロードの注文あたりコストはいくらですか。
+options:
+- id: a
+  text: $0.04
+- id: b
+  text: $0.028
+- id: c
+  text: $0.052
+- id: d
+  text: $0.09
+answer:
+- a
+explanation:
+  correct: 配賦されるシェアは $18,000 の 50 パーセントで $9,000 です。直接コスト $21,000 を加えて $30,000 とし、750,000 件の注文で割ります。結果は 1 件あたり $0.04 です。
+  wrong:
+    b: これは直接コストだけです。$21,000 を 750,000 件の注文で割ったものです。プラットフォームの配賦シェアを除いているので、フル ロードの数値ではありません。
+    c: $18,000 のプラットフォーム請求全体を注文サービスに課しており、$39,000 を 750,000 件の注文で割ることになります。このプロダクトに属するのは 50 パーセントのシェアだけです。
+    d: これは別のコスト基準と量に対する正しい数値であり、問題文の数値からは導かれません。
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: Unit Economics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - unit metrics incorporate fully loaded costs
+  - define allocation rules and cost structures supporting fully loaded business unit metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

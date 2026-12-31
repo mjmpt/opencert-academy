@@ -1,0 +1,42 @@
+id: focp-q-0073
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある SaaS ベンダーが 1 四半期に 2 回値上げをしました。FinOps チームの予測の乖離は、キャパシティ計画とプロダクト投資の判断がもはや信頼できないほど大きく、取締役会はどのリスク カテゴリとして記録すべきかと尋ねています。"
+question: "この状況に最も当てはまる、フレームワークが挙げるリスク カテゴリはどれですか。"
+options:
+- id: a
+  text: "予測と計画のリスクです。乖離が計画の信頼性を損なっているからです。"
+- id: b
+  text: "財務リスクです。ベンダーが値上げをして支出が増えたからです。"
+- id: c
+  text: "契約とベンダー リスクです。第三者の契約条件が変わったからです。"
+- id: d
+  text: "意思決定の透明性リスクです。経営層がコミットメントへの可視性を欠いたからです。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは予測と計画のリスクを、信頼できる予算編成、キャパシティ計画、プロダクト投資の判断を損なうほど大きな予測の乖離としています。説明されている帰結はまさにそれで、予測が動いたためにキャパシティ計画と投資判断が信頼できなくなりました。"
+  wrong:
+    b: "フレームワークにおける財務リスクは、予算化された権限を超える支出、または重大な財務エクスポージャーを生む支出です。このシナリオの損害は、予算超過ではなく計画の信頼性に対するものです。"
+    c: "契約とベンダー リスクは、契約上の義務を満たせないことと、十分に交渉されていない、または監視されていないコミットメントによるエクスポージャーをカバーします。予測を壊す値上げではありません。"
+    d: "意思決定の透明性リスクは、計画、支出、コミットメントへの可視性の欠如です。ここでは取締役会が乖離を目の前にしているので、可視性は問題ではありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "forecast variance high enough to undermine reliable budgeting, capacity planning, or product investment decisions"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

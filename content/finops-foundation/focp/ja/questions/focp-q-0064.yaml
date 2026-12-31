@@ -1,0 +1,43 @@
+id: focp-q-0064
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "クラウド プロバイダーが資産の 3 分の 2 について炭素の推定値を提供しています。サステナビリティ チームは残りの 3 分の 1 が測定されるまでテクノロジーのレポートを遅らせると提案しています。"
+question: "フレームワークは何を勧めますか。"
+options:
+- id: a
+  text: "公表する基準値を監査人や規制当局に挑まれないよう、測定データがすべてのサービスとすべてのリージョンを覆うまでレポートを遅らせる。"
+- id: b
+  text: "カバレッジが不完全であっても基準値の排出データを確立し、正確なデータがない場合は方向として正しい推定を使う。"
+- id: c
+  text: "測定済みの 3 分の 1 だけを報告し、残りを報告の境界から除く。"
+- id: d
+  text: "推定値を支出ベースの数字に置き換え、データ品質のフラグを外す。"
+answer:
+- b
+explanation:
+  correct: "フレームワークは、カバレッジが不完全であっても基準値の排出データを確立し、正確なデータがない場合は方向として正しい推定を使うようチームに求め、主な目標は不完全であっても利用できるデータを使って推奨を行うことだと述べています。"
+  wrong:
+    a: "フレームワークは、すべての努力が方向として正しい推奨ではなくデータ品質に集中していると、アーキテクチャ、使用効率、料金最適化の判断がサステナビリティの入力なしに続けられると警告しています。"
+    c: "境界はクラウド、データセンター、SaaS、AI、エンドユーザー コンピューティングを含むすべてのテクノロジー カテゴリを覆います。資産の 3 分の 2 を落とすと、フットプリントを過小に示すレポートになります。"
+    d: "前提、推定の方法、データ品質の制限は、透明性を確保し誤解釈や規制上の露出のリスクを下げるために明確に文書化すべきです。"
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "establish baseline emissions data even where coverage is incomplete"
+  - "use whatever data is available, even when it is incomplete"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

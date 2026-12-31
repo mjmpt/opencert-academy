@@ -1,0 +1,43 @@
+id: focp-q-0025
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: Northwind の 3 つのアカウントは移行中に請負業者が作成し、所有者タグを持っていません。毎月 unallocated の行に落ち、FinOps チームは請求書が届いた後に聞いて回って修正しています。
+question: 症状ではなく原因に対処する変更はどれですか。
+options:
+- id: a
+  text: リソースがプロビジョニングされる前に所有権とメタデータのフィールドを必須にし、エスカレーション経路を設ける。
+- id: b
+  text: 請求書がリポジトリに届いた後に、タグのないリソースへタグを付ける毎月の作業を追加する。
+- id: c
+  text: 月次の例外レポートを引き起こす unallocated コストのしきい値を上げる。
+- id: d
+  text: 3 つのアカウントを 1 つの中央コスト センターに移し、調査を終える。
+answer:
+- a
+explanation:
+  correct: フレームワークは配賦の run 段階を、所有権とメタデータのフィールドがプロビジョニングの前提条件として強制され、必須フィールドが欠けた要求がブロックされ、合意したしきい値を超える変更にエスカレーション経路があることとして説明しています。これが左へのシフトで、メタデータは後から再構成されるのではなく、作成時に捕捉されます。
+  wrong:
+    b: 請求書の後のタグ付けは現在のプロセスを繰り返すだけです。その月のコストはすでに unallocated として報告されています。
+    c: しきい値を上げると、何も配賦せずに unallocated の行が隠れます。報告される問題が小さくなるだけで、実際の問題は小さくなりません。
+    d: アカウントを 1 つのコスト センターにまとめると、配賦ケイパビリティが生み出すべき説明責任が失われます。
+sources:
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - ownership and metadata fields are enforced as a precondition for provisioning
+  - ownership and metadata standards are enforced at the point a resource is created
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

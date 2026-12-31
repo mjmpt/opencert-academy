@@ -1,0 +1,43 @@
+id: focp-q-0085
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 7 月、クラウド管理ツールはコスト センター CC-4210 のプロバイダー支出として 200,000 を示しています。財務アプリケーションは、そのコスト センターの総勘定元帳にクラウド支出 180,000 を仕訳として記録しています。
+question: コスト センター単位の総勘定元帳 recharge レートは何を示し、何を意味しますか。
+options:
+- id: a
+  text: 111 パーセント。台帳が支出に対してそのコスト センターに過大に課していることを示す。
+- id: b
+  text: 100 パーセント。チャージバック ファイルがプロバイダーの請求書と照合していることを示す。
+- id: c
+  text: 10 パーセント。そのコスト センターの支出の 1 割だけが配賦されたことを示す。
+- id: d
+  text: 90 パーセント。記録された支出と仕訳の間に 20,000 の差があることを示す。
+answer:
+- d
+explanation:
+  correct: フレームワークは、コスト センター単位の総勘定元帳 recharge レートを、その月のコスト センターごとの総クラウド支出のうち総勘定元帳に仕訳として記録された額を、そのコスト センターの総クラウド支出で割ったものと定義しています。ここでは 180,000 を 200,000 で割った 90 パーセントで、経理と FinOps チームが説明すべき 20,000 の差を名指ししています。
+  wrong:
+    a: 111 パーセントは式を逆にしています。recharge レートは仕訳額をクラウド管理ツールの支出で割るもので、その逆ではありません。
+    b: 100 パーセントなら、仕訳額が記録された支出と等しいことを意味します。それはフレームワークが挙げる月全体の例であり、このコスト センターではありません。
+    c: 10 パーセントは支出に対する差の大きさで、recharge レートではありません。レートは仕訳額と支出を比較します。
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - general ledger recharge rate per cost center
+  - total cloud spend in the cloud management tool per cost center
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

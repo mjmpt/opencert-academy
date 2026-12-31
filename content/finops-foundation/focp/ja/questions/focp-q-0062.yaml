@@ -1,0 +1,43 @@
+id: focp-q-0062
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "エンジニアリング部長が、クラウドの請求と資産の炭素フットプリントを同時に減らすレバーはどれかと尋ねました。"
+question: "フレームワークは、コストと炭素の両方の削減の主要なレバーとして何を挙げていますか。"
+options:
+- id: a
+  text: "使用効率です。必要なものを必要なときだけ使うことです。"
+- id: b
+  text: "資産全体の予約容量を 3 年間購入すること。"
+- id: c
+  text: "すべてのワークロードを利用可能な最も安いリージョンへ移すこと。"
+- id: d
+  text: "月次の財務パックで排出量を報告すること。"
+answer:
+- a
+explanation:
+  correct: "フレームワークは、使用効率をコストと炭素の両方の削減の主要なレバーとして扱うと述べ、サステナビリティの改善は無駄を減らしリソースの使用率を高める同じ最適化活動から生まれるときに最も長続きするとしています。"
+  wrong:
+    b: "特定のリソースへの予約割引は、それらを最適化したりスケールダウンしたりするのを妨げることがあり、それがフレームワークが警告する衝突であって、炭素削減のレバーではありません。"
+    c: "特定の場所にある一部のリソースやサービスはより安いが炭素強度が高いことがあるので、最も安いリージョンがより悪い選択になることがあります。"
+    d: "報告は影響を見えるようにしコンプライアンスを支えます。使用量や排出を減らすものではありません。"
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "treat usage efficiency as the primary lever for both cost and carbon reduction"
+  - "right-size workloads to match actual demand, rationalize unused saas licenses"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

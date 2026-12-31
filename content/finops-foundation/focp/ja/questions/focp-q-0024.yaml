@@ -1,0 +1,43 @@
+id: focp-q-0024
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Northwind は 1 月に 12 か月のコミットメントを前払いしました。2 月、財務の照合は BilledCost を合計して請求書と一致し、プロダクト チームの月次レポートは EffectiveCost を合計しています。CFO は、2 月は 2 つの合計が違うのに年間では一致する理由を尋ねます。
+question: この違いについて正しい説明はどれですか。
+options:
+- id: a
+  text: EffectiveCost は交渉済みの割引を含まないので、プロダクト レポートは毎月低くなる。
+- id: b
+  text: BilledCost は税金を含み EffectiveCost は含まないので、差は税金の影響である。
+- id: c
+  text: EffectiveCost は請求書が発行されるまで見積りであり、後で 2 つは収束する。
+- id: d
+  text: BilledCost は前払いの購入を一度だけ計上し、EffectiveCost は期間全体に分散する。
+answer:
+- d
+explanation:
+  correct: BilledCost は請求書作成の基準で、前払い費用の償却を含まないため、購入は 1 つの期間に落ちます。EffectiveCost は、すべての割引率、割引、そして前払い購入の該当部分を適用した後の課金の償却コストです。月次の合計は購入の未償却分だけ違い、期間の合計は一致します。
+  wrong:
+    a: EffectiveCost はすべての割引率と割引を適用するので、割引前の見方ではありません。割引を無視するのは ListCost の列です。
+    b: ここでの仕組みは税金ではありません。差は、前払いの購入が時間のどこに置かれるかから来ており、税金の行からではありません。
+    c: EffectiveCost は見積りではなく実際のコストの見方です。課金をカバーした購入から作られており、だからこそ期間で合計が合います。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus
+  title: FOCUS cost and usage details file schema (Microsoft Learn)
+  checked: 2026-12-31
+  expect:
+  - a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts
+  - the amortized cost of the charge after applying all reduced rates, discounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

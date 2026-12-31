@@ -1,0 +1,44 @@
+id: focp-q-0014
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 小売チェーンが支出の 88 パーセントを既知の所有者に配賦し、実績の 6 パーセント以内で予測しています。異常検知はアラートを持ちますがレビューの頻度がありません。経営は 1 年以内にすべてのケイパビリティを run の成熟度にしたいと考えています。
+question: FinOps の成熟度モデルと整合する助言はどれですか。
+options:
+- id: a
+  text: 1 年以内にすべてのケイパビリティを run に移す。run が成熟した実践の目標状態だから。
+- id: b
+  text: 配賦が 90 パーセントに届くまで他のすべての作業を止め、それから異常検知を始める。
+- id: c
+  text: 最も高いビジネス価値をもたらすケイパビリティを優先し、成功の尺度を満たしているケイパビリティには追加投資は不要だと受け入れる。
+- id: d
+  text: 配賦が 90 パーセント未満のケイパビリティは、他の根拠にかかわらずすべて crawl と報告する。
+answer:
+- c
+explanation:
+  correct: フレームワークは、組織の目標はすべてのケイパビリティで run の成熟度を達成することであってはならないと述べ、最も高いビジネス価値をもたらすケイパビリティを優先するよう実務者に求めています。小売チェーンの予測はすでに強い成功の尺度を満たしており、異常検知はレビューの頻度がなく、より価値の高い次の一手です。
+  wrong:
+    a: モデルはすべてを run にすることを目標として明確に退けます。すでに成功の尺度を満たすケイパビリティを成熟させる努力は利点をもたらさないことがあります。
+    b: フレームワークには、あるケイパビリティのしきい値が別のケイパビリティの関門になるものはありません。88 パーセントの配賦はすでに walk のサンプル範囲にあり、異常検知は並行して進められます。
+    d: レベルは各ケイパビリティの根拠から来ます。88 パーセントの配賦は walk のサンプル目標に合致し、他の根拠も重要です。
+sources:
+- url: https://www.finops.org/framework/maturity-model/
+  title: FinOps Maturity Model (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - prioritize maturing the capabilities that provide your organization the highest business value
+  - every capability and functional activity can be at a different level of maturity
+  - able to allocate at least 85% of cost to known owner commitments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

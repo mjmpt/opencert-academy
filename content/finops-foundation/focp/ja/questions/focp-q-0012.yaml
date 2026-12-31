@@ -1,0 +1,43 @@
+id: focp-q-0012
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: チームが、担当者と予想影響を添えた優先順位付きの最適化の選択肢リストを持っています。次の一歩は変更を行い、何が起きたかを記録することです。
+question: 前のフェーズで特定された変更を実施するのはどのフェーズですか。
+options:
+- id: a
+  text: 運用する
+- id: b
+  text: 知らせる
+- id: c
+  text: 最適化する
+- id: d
+  text: 評価する
+answer:
+- a
+explanation:
+  correct: 運用するフェーズは、技術資産の状態を改善するために最適化のフェーズで特定された変更を実施し、結果を測定できるように知らせるへ戻ります。
+  wrong:
+    b: 知らせるはデータを集めて配賦し、ビューを作ります。選択肢リストの前に来るもので、後ではありません。
+    c: 最適化は選択肢を特定し文書化します。実施はその次のフェーズです。
+    d: 評価は 3 つのフェーズの 1 つではありません。フレームワークは知らせる、最適化する、運用するを挙げています。
+sources:
+- url: https://www.finops.org/framework/phases/
+  title: FinOps Phases (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - implementing changes identified in the optimize phase to improve the state of the technology estate
+  - finops practitioners cycle through the inform, optimize, and operate phases rapidly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0076
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "最高財務責任者が、各事業部の FinOps アセスメントのスコアをその事業部の年次の業績評価に含めたいと考えています。FinOps リードは、その目的のための採点列を追加し、事業部レベルの結果をすべてのマネージャーに共有するよう求められています。"
+question: "フレームワークに基づく、この結果の使い方に反対する最も強い理由はどれですか。"
+options:
+- id: a
+  text: "アセスメントの結果は事業部間で比較できないので、スコアは誤解を招くからです。"
+- id: b
+  text: "フレームワークは、アセスメントの結果を中核の FinOps チーム内で秘密に保つことを求めているからです。"
+- id: c
+  text: "アセスメントは正直な対話に依存しており、業績評価はそれを損なうからです。"
+- id: d
+  text: "アセスメントのスコアはツーリングの成熟度だけを測るので、事業部の業績について何も言えないからです。"
+answer:
+- c
+explanation:
+  correct: "フレームワークはアセスメントの副次的な目的として、ペルソナ間および組織の階層を越えた協働と理解を育み、よい行動と共通の用語を促すことを挙げています。また、プロダクト、財務、調達、エンジニアリングの各ペルソナに、率直で正直な対話を持ち、あるケイパビリティに関する自分の知識について自由に話すことを求めています。業績評価はその正直さをリスクに変え、アセスメントはそれが依拠する根拠を失います。"
+  wrong:
+    a: "比較可能性は形式に依存します。フレームワークは対象グループ間および時間をまたいで結果を比較できるよう一貫した形式を求めているので、この主張は理由になりません。"
+    b: "フレームワークは秘密保持を求めていません。run では、事業部のアセスメントの結果を中核チームとパートナー チームに共有することを求めています。"
+    d: "アセスメントはツールだけではなく FinOps のすべてのケイパビリティをカバーするので、この記述はスコアが表すものを過小評価しています。"
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "foster collaboration and understanding across personas and organizational hierarchies"
+  - "i will bring open and honest dialogue to the assessments and speak freely with my knowledge on a specific capability"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

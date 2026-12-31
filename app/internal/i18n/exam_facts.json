@@ -380,6 +380,12 @@
     "ko": "일반적으로 채점 60문항과 예비 문항 약 10~15개이며 시험에 따라 다릅니다.",
     "pt-br": "Em geral, 60 pontuadas e cerca de 10 a 15 em teste. O total pode variar."
   },
+  "FinOps Framework 2026": {
+    "ja": "FinOps フレームワーク 2026"
+  },
+  "75% (self-paced course page) or 80% (exam-only page); the vendor pages disagree": {
+    "ja": "75%（セルフペース コースのページ）または 80%（試験のみのページ）。ベンダーのページで記載が異なる"
+  },
   "ICA curriculum released 2025-08-12": {
     "*": "ICA (2025-08-12)"
   },
