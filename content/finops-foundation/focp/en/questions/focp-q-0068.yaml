@@ -1,0 +1,43 @@
+id: focp-q-0068
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Northwind Health runs its FinOps practice as a monthly committee of finance and platform engineering staff, with no dedicated headcount. A new director asks whether the group qualifies as a FinOps team under the FinOps Framework."
+question: "Which statement best describes how the framework treats the FinOps team?"
+options:
+- id: a
+  text: "Only a dedicated central team with its own headcount qualifies as a FinOps team."
+- id: b
+  text: "A FinOps team must report to the finance function to qualify as a FinOps team."
+- id: c
+  text: "The term covers the people who enable FinOps, however they are organized."
+- id: d
+  text: "A FinOps team must be a separate department with its own budget and staff."
+answer:
+- c
+explanation:
+  correct: "The framework uses finops team as an inclusive term for the group of people who enable, perform and support the practice, regardless of how they are organized or named. A virtual committee, a hub and spoke design, or a practice hosted in platform engineering all fit, and the framework notes that some groups carry other names such as technology business office."
+  wrong:
+    a: "A central team is one valid design, not the definition. The framework lists virtual teams, hub and spoke models and other designs alongside it."
+    b: "Reporting lines vary. The framework says teams tend to report to the executive responsible for technology use being successful, which may be a CIO or CTO as well as a CFO."
+    d: "The framework explicitly allows the practice to run from within a platform engineering team or a cloud center of excellence, so a separate department is not required."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the finops team is the group of people who enable finops in an organization"
+  - "the group of people enabling, performing, and supporting the finops practice"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

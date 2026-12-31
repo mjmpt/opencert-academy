@@ -1,0 +1,43 @@
+id: focp-q-0056
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team proposes running a stateful nightly build on interruptible instances because the rate is lower. The build takes five hours and writes progress only at the end."
+question: "What is the main reason this proposal is risky?"
+options:
+- id: a
+  text: "Interruptible capacity is not offered for batch workloads, so the provider would reject the request at purchase time."
+- id: b
+  text: "The provider may recall the instance, and the build cannot resume without checkpointed progress."
+- id: c
+  text: "Interruptible instances cannot be covered by a savings plan."
+- id: d
+  text: "The rate is higher than on-demand for long-running jobs."
+answer:
+- b
+explanation:
+  correct: "The framework describes spot instances as spare capacity offered at a discounted rate where the cloud provider may recall the instance if purchased by another user at a non-spot rate. It adds that use of spot has important implications to the architecture of the systems using them, which is exactly the gap here: a five-hour build that only saves state at the end loses everything on a recall."
+  wrong:
+    a: "Every one of the major clouds offers interruptible capacity, and batch work is a common fit when the job can be checkpointed or retried."
+    c: "Whether a savings plan covers the usage is a separate question. The risk described in the scenario is the recall, not the discount instrument."
+    d: "The framework describes spot capacity as offered at a discounted rate. The rate is not the problem in this scenario."
+sources:
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "spot instances are essentially spare capacity offered at a discounted rate"
+  - "use of spot instances for compute has important implications to the architecture of the systems using them"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

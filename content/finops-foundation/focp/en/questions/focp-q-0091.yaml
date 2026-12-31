@@ -1,0 +1,43 @@
+id: focp-q-0091
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: At a media company, a cloud enterprise discount program was signed in March by the platform team, a large SaaS renewal was signed in June by procurement, and an AI platform contract was signed in September by the data team. Each looked reasonable against its own budget. A data center refresh is now scheduled for the following year and finance cannot find room for it.
+question: What risk does the framework identify in this situation, and what is the practice response?
+options:
+- id: a
+  text: The risk is unit cost drift across categories; the response is cost per token and cost per inference reporting for every AI workload.
+- id: b
+  text: The risk is overlapping obligations and missed optimization windows; the response is forecasting and governing commitments as one portfolio.
+- id: c
+  text: The risk is currency exposure; the response is a separate chargeback file per category.
+- id: d
+  text: The risk is an audit finding; the response is a two or three page view for the investment committee.
+answer:
+- b
+explanation:
+  correct: 'The framework addresses this directly under multi-year investment strategy: manage long-term commitments across a converged technology portfolio, because commitment decisions made in isolation across categories can create overlapping obligations or missed optimization windows. The response it describes is forecasting and governing multi-year vendor commitments across the portfolio, and providing projections and lifecycle cost analysis before major approvals.'
+  wrong:
+    a: Unit measures are part of the capability, but the scenario describes commitments made separately that now constrain a future investment, which is a portfolio commitment problem rather than a measurement one.
+    c: Currency is not the constraint here, and a chargeback file per category reproduces the separation that caused the problem. Chargeback belongs to the invoicing and chargeback capability.
+    d: No audit issue is described, and the short executive view is a communication format. It would not resolve the overlapping commitments.
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - commitment decisions made in isolation across these categories
+  - forecast and govern multi-year vendor commitments across cloud enterprise discount programs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

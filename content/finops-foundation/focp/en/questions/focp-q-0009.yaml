@@ -1,0 +1,43 @@
+id: focp-q-0009
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A 40 person software company has a finance manager who also negotiates vendor contracts and reviews the cloud bill. There is no separate procurement team and no dedicated FinOps role.
+question: Which statement best reflects how the framework treats this situation?
+options:
+- id: a
+  text: The company cannot practice FinOps until it staffs all six core personas as separate teams.
+- id: b
+  text: The finance manager must pick one persona and drop the other responsibilities.
+- id: c
+  text: In very small organizations a single person may perform the duties of multiple FinOps personas, and the work still requires engineering, finance, and product to collaborate.
+- id: d
+  text: Personas are individual people, so the company has exactly one persona.
+answer:
+- c
+explanation:
+  correct: The framework states that personas represent broad stakeholder groups that must collaborate, not individual people, and that in very small organizations a single person may perform the duties of multiple FinOps personas. The practice still depends on the groups working together.
+  wrong:
+    a: Nothing in the framework requires separate teams. Personas describe the work that has to happen, and one person can cover several of them.
+    b: The framework expects overlap in small organizations. Dropping a responsibility would leave a decision without an owner.
+    d: The persona page is explicit that personas are not individual people. A small company has fewer people, not fewer personas.
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - personas represent broad stakeholder groups that must collaborate, not individual people
+  - in very small organizations, a single person may perform the duties of multiple finops personas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

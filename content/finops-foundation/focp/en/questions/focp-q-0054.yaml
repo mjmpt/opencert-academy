@@ -1,0 +1,43 @@
+id: focp-q-0054
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance analyst is sorting the commitment instruments a cloud provider offers into the two families the framework names, before a purchase meeting."
+question: "Which instrument is a spend-based commitment discount?"
+options:
+- id: a
+  text: "A savings plan that commits to an amount of spend per period."
+- id: b
+  text: "A reserved instance for a specific instance family in a specific region."
+- id: c
+  text: "A committed use discount on a fixed resource configuration."
+- id: d
+  text: "A spot instance taken from the provider's spare capacity."
+answer:
+- a
+explanation:
+  correct: "The framework describes spend-based commitment discounts as primarily savings plans and resource-based commitment discounts as primarily reserved instances and committed use discounts. A savings plan commits to an amount of spend and can cover a range of eligible usage."
+  wrong:
+    b: "A reserved instance is resource-based: it names a resource configuration, which is why the framework lists reserved instances under resource-based commitment discounts."
+    c: "A committed use discount is also resource-based. It covers matching resource usage within the committed terms rather than an amount of spend."
+    d: "Spot capacity is not a commitment discount at all. It is spare capacity offered at a discounted rate that the provider may recall."
+sources:
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "spend-based commitment discounts and resource-based commitment discounts are the most popular rate optimizations"
+  - "commitment discounts are not resources"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

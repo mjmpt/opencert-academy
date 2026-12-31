@@ -1,0 +1,43 @@
+id: focp-q-0024
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Northwind prepaid a twelve month commitment in January. In February the finance reconciliation sums BilledCost and matches the invoice, while the product team's monthly report sums EffectiveCost. The CFO asks why the two totals differ in February but agree for the full year.
+question: Which explanation of the difference is correct?
+options:
+- id: a
+  text: EffectiveCost excludes negotiated discounts, so the product report is lower in every month.
+- id: b
+  text: BilledCost includes taxes and EffectiveCost excludes them, so the gap is a tax effect.
+- id: c
+  text: EffectiveCost is an estimate until the invoice is issued, and the two converge later.
+- id: d
+  text: BilledCost books the prepaid purchase once, while EffectiveCost spreads it over the term.
+answer:
+- d
+explanation:
+  correct: BilledCost is the basis for invoicing and excludes the amortization of upfront charges, so the purchase lands in one period. EffectiveCost is the amortized cost of the charge after applying all reduced rates, discounts, and the applicable portion of prepaid purchases. The monthly totals differ by the unamortized part of the purchase, and the term total reconciles.
+  wrong:
+    a: EffectiveCost applies all reduced rates and discounts, so it is not a pre-discount view. ListCost is the column that ignores discounts.
+    b: Tax is not the mechanism here. The difference comes from how the prepaid purchase is placed in time, not from a tax line.
+    c: EffectiveCost is a real cost view, not an estimate. It is built from the purchase that covered the charge, which is why it reconciles over the term.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus
+  title: FOCUS cost and usage details file schema (Microsoft Learn)
+  checked: 2026-12-31
+  expect:
+  - a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts
+  - the amortized cost of the charge after applying all reduced rates, discounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

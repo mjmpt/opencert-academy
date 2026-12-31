@@ -1,0 +1,43 @@
+id: focp-q-0083
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new controller at a software company asks the FinOps lead to explain the difference between the showback report her team receives each month and the chargeback file that finance posts. She wants to know whether one is a more advanced version of the other.
+question: Which statement best describes the relationship between showback and chargeback?
+options:
+- id: a
+  text: Chargeback is the more mature form of reporting and should eventually replace showback for every team.
+- id: b
+  text: Chargeback posts expenses to official budgets; showback shows a group the cost of its scope.
+- id: c
+  text: Showback requires general ledger alignment; chargeback does not.
+- id: d
+  text: Both are optional and depend on the organization's accounting policy.
+answer:
+- b
+explanation:
+  correct: The framework states that the primary difference between showback and chargeback is the formality of sending expenses to official accounting budgets. Showback can be used at any granularity to show any group the cost of the scope it is responsible for, while chargeback posts the charge into official budgets or finance systems.
+  wrong:
+    a: The framework is explicit that neither type of reporting should be considered more mature than the other. Chargeback is a formality decision, not a maturity step.
+    c: The alignment to cost centers, general ledger codes and the close calendar belongs to chargeback. Showback can be produced at any granularity the receiving group needs.
+    d: Showback is always required in any FinOps practice. Only chargeback depends on organizational accounting policies and on whether official recharge is needed.
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - the primary difference between showback and chargeback is the formality
+  - neither type of reporting should be considered more mature than the other
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

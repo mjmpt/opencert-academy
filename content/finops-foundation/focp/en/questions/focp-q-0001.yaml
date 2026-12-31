@@ -1,0 +1,49 @@
+id: focp-q-0001
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new finance analyst reads the FinOps Foundation definition and asks what the practice actually is. The analyst has worked in a finance operations team that produces monthly cost reports and expects FinOps to be the same function under a new name.
+question: Which description matches the FinOps Foundation's definition of FinOps?
+options:
+- id: a
+  text: A finance function that reviews technology invoices and reports variances to leadership each month.
+- id: b
+  text: A software platform that collects billing data from providers and shows cost dashboards.
+- id: c
+  text: An operational framework and cultural practice that maximizes the value of technology through collaboration between engineering, finance, and business teams.
+- id: d
+  text: A procurement process for negotiating discounts and commitments with technology vendors.
+answer:
+- c
+explanation:
+  correct: The Foundation defines FinOps as an operational framework and cultural practice which maximizes the business value of technology, enables timely data-driven decision making, and creates financial accountability through collaboration between engineering, finance, and business teams. The definition names a practice and a culture, not a department and not a product.
+  wrong:
+    a: Monthly invoice review is one possible output of a practice. It describes reporting to finance and leaves out the collaboration and the ownership of usage that the definition requires.
+    b: A billing platform is a tool that a practice may use. The definition does not mention tools, and a dashboard without owners and decisions is reporting.
+    d: Negotiating discounts is part of rate optimization, one activity inside the framework. It is not the definition of the practice.
+sources:
+- url: https://www.finops.org/introduction/what-is-finops/
+  title: What is FinOps? (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - an operational framework and cultural practice which maximizes the business value of technology
+  - creates financial accountability through collaboration between engineering, finance, and business teams
+- url: https://www.finops.org/framework/
+  title: FinOps Framework (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - an operational framework and cultural practice which maximizes the business value of technology
+  - the framework is flexible and non-prescriptive
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

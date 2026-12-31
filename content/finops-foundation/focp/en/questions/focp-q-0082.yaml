@@ -1,0 +1,43 @@
+id: focp-q-0082
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A FinOps lead reports to the steering group that the number of FinOps learning opportunities offered rose from 6 to 19 this year. Repository consultations have not moved, participation in internal events is flat, and tag coverage on production accounts is unchanged at 61 percent.
+question: How should the steering group read the increase in learning opportunities?
+options:
+- id: a
+  text: The practice has reached the run level, because training is now offered to every persona in the organization.
+- id: b
+  text: The count of learning opportunities is a measure of adoption, so enablement is working.
+- id: c
+  text: Tag coverage is unrelated to enablement and should be dropped from the report.
+- id: d
+  text: The count measures courses offered, not adoption; a consultation or participation measure is needed.
+answer:
+- d
+explanation:
+  correct: The framework defines the count of FinOps learning opportunities offered as a measure of the number of FinOps courses developed and offered to primary and supporting personas. It counts supply. Adoption needs a different indicator, such as the consultation ratio or participation in internal events, and the unchanged tag coverage suggests the training has not changed behavior yet.
+  wrong:
+    a: Offering more courses says nothing about reach or requirement. At run, training is required for all personas and specified in advance, and the framework expects internal events to be lasting and to mobilize stakeholders.
+    b: The framework's own description of the indicator is about courses developed and offered, not about adoption. Reading it as adoption is the confusion this question tests.
+    c: Tag coverage is a reasonable behavior indicator for an engineering persona. Dropping an indicator because it did not move removes the evidence the steering group asked for.
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-education-enablement/
+  title: FinOps Education & Enablement (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - count of finops learning opportunities offered
+  - percentage of finops personas who have completed training
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

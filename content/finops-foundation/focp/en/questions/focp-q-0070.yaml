@@ -1,0 +1,43 @@
+id: focp-q-0070
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Contoso Group acquires a smaller logistics business that has its own cost tooling, no tagging standard and no FinOps practices. The existing FinOps team has run for four years and its adoption program was considered complete last year."
+question: "What does the framework say should happen next with the adoption stages?"
+options:
+- id: a
+  text: "The acquired business must restart at the crawl maturity level and wait a year before the team engages."
+- id: b
+  text: "The acquisition has no effect on the practice because adoption was already operationalized for the group."
+- id: c
+  text: "The acquisition triggers an immediate reassessment of all 22 capabilities across the whole organization."
+- id: d
+  text: "The stages repeat with abbreviated steps for a newly added part of the organization."
+answer:
+- d
+explanation:
+  correct: "The framework describes adoption as a series of stages from planning, to socializing FinOps concepts, to preparing the organization, to operationalizing the cultural practices. It then says the process will be repeated with some abbreviated steps when new parts of the organization are brought in, when reorganizations change responsibilities, when acquisitions are made, or when new leaders or technology categories arrive."
+  wrong:
+    a: "The framework does not require the acquired unit to wait or to start from crawl. It says the stages repeat with abbreviated steps, which is faster than a fresh start."
+    b: "Treating adoption as finished is the trap. The framework lists acquisitions among the events that restart the loop for the affected part of the organization."
+    c: "Assessments may follow, but the framework recommends a subset of capabilities and a small target group rather than a framework-wide exercise, and it does not tie acquisitions to a full reassessment."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "as reorganization changes responsibilities, as acquisitions are made, as new leaders or teams are introduced"
+  - "from initial planning, to socializing finops concepts across persona groups"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

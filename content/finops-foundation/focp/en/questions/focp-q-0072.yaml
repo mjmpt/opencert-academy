@@ -1,0 +1,45 @@
+id: focp-q-0072
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail bank has a policy that retires storage volumes with near-zero utilization after a defined period. The policy was written after an audit finding and is currently checked by hand during design review. The practice is moving from walk toward run and wants fewer manual checks."
+question: "Which approach matches the framework's guidance as the practice matures?"
+options:
+- id: a
+  text: "Convert the policy into a guideline so teams can choose whether to comply."
+- id: b
+  text: "Keep the manual design review check, because automation removes the exception route."
+- id: c
+  text: "Automate the check with notification, a default action and an exception pathway."
+- id: d
+  text: "Wait for the enterprise risk function to automate the policy on the FinOps team's behalf."
+answer:
+- c
+explanation:
+  correct: "The framework states that as a FinOps practice matures, the proportion of governance implemented through automation should increase, and that automation encodes policy compliance directly into systems and processes. Its own example of governance in action notifies teams of zero-utilization resources and decommissions them automatically unless a documented retention justification is submitted, which keeps an exception pathway in place."
+  wrong:
+    a: "A guideline is advisory rather than mandatory, so it would weaken a policy that the bank has decided must hold. The framework reserves guidelines for cases where the right approach varies by context."
+    b: "Automation does not have to remove exceptions. The framework's example combines automated detection with a defined exception pathway, and it tracks overrides and false positives as governance measures."
+    d: "The FinOps practitioner role in this capability includes coordinating implementation of governance mechanisms including guardrails and automation, so waiting for another function leaves the gap open."
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the proportion of governance implemented through automation should increase"
+  - "automation encodes policy compliance directly into systems and processes"
+  - "false positive rate"
+  - "service impact"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

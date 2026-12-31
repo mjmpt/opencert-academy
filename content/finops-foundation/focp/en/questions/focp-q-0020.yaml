@@ -1,0 +1,43 @@
+id: focp-q-0020
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The analytics warehouse bill on a data cloud platform rose 30 percent last month. The platform team can see the invoice total but cannot explain which activity drove the increase.
+question: Which data would best explain the increase?
+options:
+- id: a
+  text: The invoice total by billing period for the last twelve months.
+- id: b
+  text: The number of employees with an account on the platform.
+- id: c
+  text: The depreciation schedule for the servers behind the platform.
+- id: d
+  text: Workload telemetry such as queries, jobs, pipelines, and platform metadata.
+answer:
+- d
+explanation:
+  correct: The framework describes FinOps capabilities for data cloud platforms as being applied to workload telemetry (queries, jobs, pipelines, and platform metadata) to improve visibility and strengthen accountability across shared compute.
+  wrong:
+    a: Monthly totals show that cost rose, which is already known. They cannot attribute the increase to an activity or an owner.
+    b: Account counts are not a consumption measure on a data cloud platform, where cost follows the compute used by queries and jobs.
+    c: Depreciation applies to owned hardware in a data center. A data cloud platform bill reflects consumption.
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops capabilities are applied to workload telemetry (queries, jobs, pipelines, and platform metadata)
+  - governing and optimizing consumption based data and analytics spend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

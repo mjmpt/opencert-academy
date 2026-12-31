@@ -1,0 +1,43 @@
+id: focp-q-0062
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering director asks which lever will reduce both the cloud bill and the carbon footprint of the estate at the same time."
+question: "What does the framework describe as the primary lever for both cost and carbon reduction?"
+options:
+- id: a
+  text: "Usage efficiency: using only what is needed, and only when it is needed."
+- id: b
+  text: "Purchasing reserved capacity for the full estate for three years."
+- id: c
+  text: "Moving every workload to the cheapest available region."
+- id: d
+  text: "Reporting emissions in the monthly finance pack."
+answer:
+- a
+explanation:
+  correct: "The framework says to treat usage efficiency as the primary lever for both cost and carbon reduction, and that sustainability improvements are most durable when they emerge from the same optimization activities that reduce waste and improve resource utilization."
+  wrong:
+    b: "Reserved discounts on certain resources might discourage optimizing them or scaling them down, which is the conflict the framework warns about, not a carbon reduction lever."
+    c: "Some technology resources or services in certain locations may be less expensive but more carbon intensive, so the cheapest region can be the worse choice."
+    d: "Reporting makes the impact visible and supports compliance. It does not reduce the usage or the emissions."
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "treat usage efficiency as the primary lever for both cost and carbon reduction"
+  - "right-size workloads to match actual demand, rationalize unused saas licenses"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

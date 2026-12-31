@@ -1,0 +1,43 @@
+id: focp-q-0066
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to buy a database licence through the cloud marketplace for a workload that already runs under a bring-your-own-licence right in the cloud agreement."
+question: "What does the framework warn about this purchase?"
+options:
+- id: a
+  text: "Buying a duplicate through the marketplace may be wasteful when the organization already holds BYOL rights."
+- id: b
+  text: "Marketplace purchases are always cheaper than organizational agreements."
+- id: c
+  text: "Marketplace purchases cannot be used with cloud resources."
+- id: d
+  text: "BYOL rights apply only to data centre installations and never to cloud resources."
+answer:
+- a
+explanation:
+  correct: "The framework notes that some licences and SaaS products are available through cloud provider marketplaces, and warns that in cases where the organization already has the rights to use a piece of software in the cloud as BYOL, buying a duplicate through the marketplace may be wasteful. It also notes the terms of marketplace purchases may differ from those used by your organization."
+  wrong:
+    b: "The framework does not compare the price levels. It says marketplace can provide more of an on-demand experience and that the terms may differ from your organization's."
+    c: "Marketplace purchases are offered through cloud provider marketplaces for use with cloud resources. The warning is about duplication, not compatibility."
+    d: "BYOL is precisely about using existing licence rights in the cloud. The framework describes complex rules covering when and how licences can be used in the cloud versus customer-owned data centres."
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "buying a duplicate through the marketplace may be wasteful"
+  - "bring your own license or byol rights"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

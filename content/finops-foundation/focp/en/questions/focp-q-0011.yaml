@@ -1,0 +1,43 @@
+id: focp-q-0011
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A product team wants to commit to a one year reservation for the compute behind its checkout service. The FinOps practitioner is asked who should work on the option.
+question: According to the framework, which personas should collaborate on this rate optimization decision?
+options:
+- id: a
+  text: Engineering teams primarily, because they know the workload.
+- id: b
+  text: Product and finance only, because the commitment affects the product budget.
+- id: c
+  text: Security and IT asset management, because the contract creates risk.
+- id: d
+  text: Procurement and leadership, because rate optimization options require that collaboration.
+answer:
+- d
+explanation:
+  correct: 'The phases page separates the two optimization families: usage optimization requires collaboration with engineering teams primarily, while rate optimization options require collaboration with procurement and leadership. A reservation changes the rate paid, so it is a rate decision.'
+  wrong:
+    a: Engineering leads usage optimization, such as right sizing or scheduling. The team knows the workload but does not own the commercial negotiation.
+    b: Product and finance have roles in the decision, but the framework names procurement and leadership as the collaborators for rate options.
+    c: Security and IT asset management may review a contract for risk, but that is not the collaboration the framework names for rate optimization.
+sources:
+- url: https://www.finops.org/framework/phases/
+  title: FinOps Phases (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - usage optimization requires collaboration with engineering teams primarily
+  - rate optimization options require collaboration with procurement and leadership
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

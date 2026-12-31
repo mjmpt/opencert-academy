@@ -1,0 +1,43 @@
+id: focp-q-0069
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "At a mid-sized insurer, two engineering teams have requested discounted compute commitments in the same week. Finance believes it owns the decision, engineering believes FinOps owns it, and the purchase waits while the two teams exchange emails. The practice has a written scope of work and a monthly review but no decision model."
+question: "Which action best reflects the FinOps practice operations capability at the walk level?"
+options:
+- id: a
+  text: "Document who decides and who advises, then use the model regularly."
+- id: b
+  text: "Escalate each commitment purchase to the chief financial officer until a precedent exists."
+- id: c
+  text: "Pause commitment purchases until the next annual planning cycle sets the budget."
+- id: d
+  text: "Ask the vendor to assign the commitments to whichever team requested first."
+answer:
+- a
+explanation:
+  correct: "The framework asks for a clear and documented decision and accountability structure, including who has decision making authority versus who has an advisory role, and it asks teams to use existing decision making and governance mechanisms. At walk, activities that need timely cross-discipline decisions are understood and documented and the model is exercised regularly, which is exactly what this practice lacks."
+  wrong:
+    b: "Escalation can be part of a model, but escalating every instance leaves the ambiguity in place and slows decisions the framework expects to be made at the speed that avoids waste."
+    c: "Pausing purchases treats a decision rights gap as a spending freeze and creates new waste in the form of missed coverage."
+    d: "Request order is not a decision right. The framework expects responsibilities among personas to be clear rather than delegated to a vendor's queue."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-practice-operations/
+  title: "FinOps Practice Operations (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "who has decision making authority versus who has an advisory role"
+  - "use existing decision making and governance mechanisms"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

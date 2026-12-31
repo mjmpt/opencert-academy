@@ -1,0 +1,43 @@
+id: focp-q-0025
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Three Northwind accounts were created by a contractor during a migration and carry no owner tag. They land in the unallocated line every month, and the FinOps team fixes them by asking around after the bill arrives.
+question: Which change addresses the cause rather than the symptom?
+options:
+- id: a
+  text: Require ownership and metadata fields before a resource is provisioned, with an escalation path.
+- id: b
+  text: Add a monthly task that tags untagged resources after the invoice has arrived in the repository.
+- id: c
+  text: Raise the unallocated cost threshold that triggers the monthly exception report.
+- id: d
+  text: Move the three accounts into one central cost center and close the investigation.
+answer:
+- a
+explanation:
+  correct: The framework describes the run stage of allocation as ownership and metadata fields enforced as a precondition for provisioning, with requests missing required fields blocked and an escalation path for changes above agreed thresholds. That is the shift left move, where the metadata is captured at creation rather than reconstructed after the fact.
+  wrong:
+    b: Tagging after the invoice repeats the current process. The cost has already been reported as unallocated for that month.
+    c: Raising the threshold hides the unallocated line without allocating anything, which lowers the reported problem and not the real one.
+    d: Collapsing the accounts into one cost center removes the accountability the allocation capability is meant to create.
+sources:
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - ownership and metadata fields are enforced as a precondition for provisioning
+  - ownership and metadata standards are enforced at the point a resource is created
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

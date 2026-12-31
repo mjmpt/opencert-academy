@@ -1,0 +1,44 @@
+id: focp-q-0075
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A distributed media company runs quarterly FinOps assessments with its core team and has done so for a year. Business units are assessed occasionally by the central team, results are kept in spreadsheets, and one person runs every assessment. The team wants to reach the run level for this capability."
+question: "Which set of changes best matches the run level description?"
+options:
+- id: a
+  text: "Move to an annual assessment and document it manually in a convenient format."
+- id: b
+  text: "Train assessors in both places, have champions assess business units regularly, and keep a central repository."
+- id: c
+  text: "Replace assessments with a survey of all 22 capabilities across the group."
+- id: d
+  text: "Have the central team continue assessing business units occasionally but in a more consistent format."
+answer:
+- b
+explanation:
+  correct: "At run, the framework expects multiple trained FinOps assessors on the core team and trained assessors among champions or business units, business unit assessments completed by dedicated champions on a regular cadence with results shared back, and a central repository of past assessments with standard discovery questions organized by capability."
+  wrong:
+    a: "Annual assessment with manual documentation is the crawl description, which is a step back from the company's current cadence."
+    c: "A framework-wide survey conflicts with the advice to assess a subset of capabilities with a small target group, and it removes the dialogue the assessment depends on."
+    d: "Occasional business unit assessments in a consistent format is the walk description, which is close to where the company already is."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "there are multiple trained finops assessors on the core finops team"
+  - "finops assessments are completed in the business units by a dedicated finops champions on a regular cadence"
+  - "there is a central repository of past finops assessments"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

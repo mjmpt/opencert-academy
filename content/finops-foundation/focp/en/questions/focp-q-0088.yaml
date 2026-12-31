@@ -1,0 +1,43 @@
+id: focp-q-0088
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A contract for a data platform is signed on Friday. Nobody can say who will decide on renewal in three years, who would run an exit if the platform is replaced, or who is accountable for consumption of the committed capacity. The FinOps lead wants to change how the next contracts are handled.
+question: Which action matches what the framework describes as shifting left in intersecting disciplines?
+options:
+- id: a
+  text: Assign renewal ownership six months before the contract anniversary date, with a named backup.
+- id: b
+  text: Add a renewal clause to the next contract negotiation.
+- id: c
+  text: Name the renewal, exit and consumption owners at signature with procurement and finance.
+- id: d
+  text: Ask the vendor account manager to track the renewal dates in the provider portal.
+answer:
+- c
+explanation:
+  correct: The framework defines shifting left in intersecting disciplines as defining, at the point of signature, who owns the renewal, exit and consumption accountability decision later, rather than leaving it to whoever inherits the contract. At the walk level those accountabilities are assigned at signature, alongside procurement and finance.
+  wrong:
+    a: Six months before the anniversary is the crawl pattern, where renewal and exit ownership is undefined until the contract is close to expiring. The negotiation window is already narrow at that point.
+    b: A clause changes the contract text. It does not assign the people accountable for renewal, exit and consumption, which is what the capability asks for.
+    d: A vendor portal is a data source. Tracking a date there does not establish who in the organization owns the decision.
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - renewal and exit ownership is undefined until the contract is close to expiring
+  - defining, at the point of signature, who owns the renewal, exit, and consumption-accountability decision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

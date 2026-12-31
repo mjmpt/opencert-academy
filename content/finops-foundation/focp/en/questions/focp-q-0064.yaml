@@ -1,0 +1,43 @@
+id: focp-q-0064
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The cloud provider supplies carbon estimates for two thirds of the estate. The sustainability team proposes delaying the technology report until the remaining third is measured."
+question: "What does the framework recommend?"
+options:
+- id: a
+  text: "Delay the report until measured data covers every service and every region, so the published baseline cannot be challenged by auditors or regulators."
+- id: b
+  text: "Establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable."
+- id: c
+  text: "Report only the measured third and exclude the rest from the reporting boundary."
+- id: d
+  text: "Replace the estimates with spend-based figures and remove the data quality flags."
+answer:
+- b
+explanation:
+  correct: "The framework asks teams to establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable, and says the primary goal is to use whatever data is available, even when it is incomplete, to make recommendations."
+  wrong:
+    a: "The framework warns that architectural, usage efficiency, and rate optimization decisions will continue to be made without sustainability input if all efforts are centered on data quality rather than on directionally correct recommendations."
+    c: "The boundary covers all technology categories, including cloud, data centre, SaaS, AI, and end-user computing. Dropping two thirds of the estate produces a report that understates the footprint."
+    d: "Assumptions, estimation methodologies, and data quality limitations should be clearly documented to ensure transparency and reduce the risk of misinterpretation or regulatory exposure."
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "establish baseline emissions data even where coverage is incomplete"
+  - "use whatever data is available, even when it is incomplete"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

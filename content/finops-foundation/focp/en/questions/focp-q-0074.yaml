@@ -1,0 +1,43 @@
+id: focp-q-0074
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A newly appointed FinOps lead wants to run the first assessment of the practice. She has five business units available and a small core team of three people."
+question: "Whose assessment should come first according to the framework?"
+options:
+- id: a
+  text: "The largest business unit, because it carries the most spend."
+- id: b
+  text: "An external benchmarking firm, so the first score is independent."
+- id: c
+  text: "Every team lead, so the sample is complete."
+- id: d
+  text: "The FinOps team itself, before other target groups are assessed."
+answer:
+- d
+explanation:
+  correct: "The framework states that FinOps teams should self-assess before moving out to other target groups. A narrower conversation lets the assessors drive deeper dialogue about the level of maturity and effectiveness today, and it gives the team a baseline it can compare against later target groups."
+  wrong:
+    a: "The largest business unit is a reasonable later target group, but the framework asks the team to assess itself first."
+    b: "Benchmarking against industry data from State of FinOps is a listed option for comparison, but the framework's sequence starts with a self-assessment."
+    c: "Assessing every team lead at once works against the framework's advice to use a small target group so the dialogue goes deeper than a survey."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "finops teams should self-assess before moving out to other target groups"
+  - "a subset of the organization consisting of a mix of representative personas"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

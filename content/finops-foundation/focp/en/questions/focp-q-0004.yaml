@@ -1,0 +1,43 @@
+id: focp-q-0004
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A study group is checking its notes on the FinOps Foundation principles page before a review session. One member reads out a statement that the others cannot find on the page.
+question: Which statement is not one of the six FinOps principles published by the FinOps Foundation?
+options:
+- id: a
+  text: The lowest available unit price always wins.
+- id: b
+  text: FinOps data should be accessible, timely, and accurate.
+- id: c
+  text: Teams need to collaborate.
+- id: d
+  text: Take advantage of the variable cost model of the cloud.
+answer:
+- a
+explanation:
+  correct: The six principles are teams need to collaborate, business value drives technology decisions, everyone takes ownership for their technology usage, FinOps data should be accessible, timely, and accurate, FinOps should be enabled centrally, and take advantage of the variable cost model of the cloud. A rule that the lowest unit price always wins appears nowhere in them, and it contradicts the trade-offs the framework asks for.
+  wrong:
+    b: Accessible, timely, and accurate data is one of the six principles, and the framework asks for cost data to be shared as soon as it becomes available.
+    c: Teams need to collaborate is the first principle listed on the page, covering finance, technology, product, and leaders.
+    d: The variable cost model of the cloud is one of the six principles, and the framework extends the idea to other categories as they become consumption based.
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - these principles are in no particular order, and they are each important to finops success
+  - finops data should be accessible, timely, and accurate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

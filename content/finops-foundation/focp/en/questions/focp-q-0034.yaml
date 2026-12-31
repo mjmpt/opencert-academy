@@ -1,0 +1,43 @@
+id: focp-q-0034
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Northwind's anomaly alerts go to one distribution list with one threshold for the whole organization. Engineering ignores most of them as noise, Finance missed two material breaches last quarter, and the monthly review cannot say how many alerts led to an action.
+question: Which set of changes matches the mature practice the framework describes?
+options:
+- id: a
+  text: Keep one threshold for the organization and send a weekly digest of every alert to leadership each Monday.
+- id: b
+  text: Set thresholds per cost center, keep alerts in the FinOps tool, and review them at month end.
+- id: c
+  text: Set thresholds per persona and severity, tie them to service components, and route alerts into ticketing.
+- id: d
+  text: Lower thresholds everywhere until every spike is captured, and review false positives quarterly.
+answer:
+- c
+explanation:
+  correct: The framework describes alerting and thresholds set differently for different personas and levels of responsibility, with granular context-related thresholds linked directly to service components. It also expects alerts of an appropriate scale or urgency to integrate with event management or ticketing systems, and the resolution of each alert to be captured so that measures such as actioned anomalies and time to notify can be reported.
+  wrong:
+    a: One threshold for everyone is the current design. A digest changes the delivery, not the fit between the alert and the person who can act on it.
+    b: Per cost center is a partial improvement, but a month end review is the crawl pattern. It leaves alerts sitting until the bill is already paid.
+    d: Lowering thresholds everywhere increases the noise that engineering is already ignoring. The framework's answer to noise is better targeting and documented exceptions, not more alerts.
+sources:
+- url: https://www.finops.org/framework/capabilities/anomaly-management/
+  title: Anomaly Management (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - alerting and thresholds set differently for different personas and levels of responsibility
+  - alerts of an appropriate scale or urgency can integrate to event management or ticketing systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

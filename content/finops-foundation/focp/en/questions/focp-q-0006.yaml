@@ -1,0 +1,43 @@
+id: focp-q-0006
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineering team changes a storage tier on Tuesday. The only way to see the cost effect is the invoice that arrives on the fifth working day of the following month, and the team has no dashboard that shows cost by service.
+question: Which principle does this situation most directly violate?
+options:
+- id: a
+  text: Take advantage of the variable cost model of the cloud.
+- id: b
+  text: FinOps data should be accessible, timely, and accurate.
+- id: c
+  text: FinOps should be enabled centrally.
+- id: d
+  text: Business value drives technology decisions.
+answer:
+- b
+explanation:
+  correct: The principle asks for cost data to be processed and shared as soon as it becomes available, with fast feedback loops and consistent visibility at all levels. A monthly invoice is accurate but arrives far too late to steer a change made on Tuesday.
+  wrong:
+    a: The variable cost principle is about matching purchasing and planning to the shape of the cost. It does not address how quickly cost data reaches a team.
+    c: Central enablement covers the central function, strategy alignment, and rate optimization. Nothing in the scenario concerns where enablement sits.
+    d: Business value is the principle about unit economics and trade-offs. The team here has no timely data at all, which is the issue described.
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops data should be accessible, timely, and accurate
+  - process and share cost data as soon as it becomes available
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

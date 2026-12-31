@@ -1,0 +1,43 @@
+id: focp-q-0037
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering team proposes to estimate a new analytics environment by creating it with infrastructure as code, running it for three days, and then deleting it. A finance business partner asks how the spend from those three days should be handled."
+question: "What does the FinOps Foundation say about the cost of this technique?"
+options:
+- id: a
+  text: "It is free, because the environment is removed before the billing period closes"
+- id: b
+  text: "It should be charged to the production budget of the application being estimated"
+- id: c
+  text: "It should be avoided, because an estimate may not create resources in an organization's cloud environment"
+- id: d
+  text: "It creates a small amount of cost, accounted for from research and development or budgeted funds"
+answer:
+- d
+explanation:
+  correct: "The framework describes trial-run estimation as creating an environment, letting it run for a short period such as one to three days, then removing it. It states that the trial run creates a small amount of cost, which must be accounted for from research and development or previously budgeted funds, and it also tests the scripting that builds the environment."
+  wrong:
+    a: "Removing the environment does not remove the charges for the period it ran. The framework is explicit that a small amount of cost is created."
+    b: "The framework names research and development or previously budgeted funds as the source. It does not describe charging the trial to the production budget of the application being estimated."
+    c: "Trial-run estimation is presented as a valid technique, not a prohibited one. Where a proof of concept budget is needed, finance may be involved to provide it."
+sources:
+- url: https://www.finops.org/framework/capabilities/planning-estimating/
+  title: "Planning & Estimating (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "trial run creates a small amount of cost"
+  - "must be accounted for from r&d or previously budgeted funds"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

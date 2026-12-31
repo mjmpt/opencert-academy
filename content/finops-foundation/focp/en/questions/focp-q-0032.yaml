@@ -1,0 +1,43 @@
+id: focp-q-0032
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product team launches a new training environment in an account that has never carried significant cost. The anomaly tool raises an alert on the first night, and the team lead asks whether the tool is broken.
+question: What does the framework expect in this situation?
+options:
+- id: a
+  text: Suppress alerts for new accounts until a stable baseline has been established for them.
+- id: b
+  text: Treat the alert as a false positive and close it without further work.
+- id: c
+  text: Investigate it as an incident and escalate to leadership the same day.
+- id: d
+  text: Acknowledge the alert, document why it was detected, and tell the other personas.
+answer:
+- d
+explanation:
+  correct: The framework uses this exact situation as its example of an expected anomaly, since detection compares current usage with past usage. Teams should be prepared to see anomaly alerts and to manage and document them when they occur, and the framework asks teams to proactively alert other personas about large planned spending that will trigger alerts.
+  wrong:
+    a: Suppressing alerts for new accounts removes detection where spend is growing fastest. The framework expects the alert and expects it to be documented.
+    b: A false positive is a detection error. Here the detection was correct; only the cause was anticipated.
+    c: A planned launch that the team already understands does not need an incident escalation. That response trains people to ignore future alerts.
+sources:
+- url: https://www.finops.org/framework/capabilities/anomaly-management/
+  title: Anomaly Management (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - a new training environment service is being launched and creates a sudden spike in usage
+  - acknowledge the anomaly and document the reasons it was detected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

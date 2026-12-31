@@ -1,0 +1,49 @@
+id: focp-q-0003
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform director reports that the company does FinOps because finance emails a cost report by cost center on the fifth working day of each month. Engineering receives the report but has no forum to discuss it, and no one outside finance has changed a resource in response.
+question: Which part of the FinOps definition is the organization failing to meet?
+options:
+- id: a
+  text: None. A monthly cost report by cost center satisfies the definition of a FinOps practice.
+- id: b
+  text: The report should be produced by engineering rather than by finance, and the practice would then be complete.
+- id: c
+  text: The organization lacks a billing tool that shows cost within the month, which is the only missing element.
+- id: d
+  text: It does not enable timely data-driven decision making or financial accountability through collaboration with the teams that make technology decisions.
+answer:
+- d
+explanation:
+  correct: 'The definition names three commitments: business value, timely data-driven decision making, and financial accountability through collaboration between engineering, finance, and business teams. A report delivered after the month closes, with no forum and no change in behavior, meets neither the collaboration nor the timeliness part.'
+  wrong:
+    a: A monthly report is an artifact. The definition requires collaboration and timely decisions, and neither is present when engineering cannot discuss the report and no resource changes.
+    b: Shifting who produces the report changes the author, not the practice. The gap is the missing collaboration and the late data, not the name on the email.
+    c: A faster dashboard could help, but the definition describes an operating model and culture. Tooling alone does not create accountability or a shared forum.
+sources:
+- url: https://www.finops.org/introduction/what-is-finops/
+  title: What is FinOps? (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - enables timely data-driven decision making
+  - creates financial accountability through collaboration between engineering, finance, and business teams
+- url: https://www.finops.org/framework/
+  title: FinOps Framework (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - an operational framework and cultural practice which maximizes the business value of technology
+  - the framework is flexible and non-prescriptive
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

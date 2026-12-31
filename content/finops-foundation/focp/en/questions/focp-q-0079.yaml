@@ -1,0 +1,44 @@
+id: focp-q-0079
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A consultancy has produced a retailer's monthly showback pack for two years. The engagement ends next month, and the only detailed notes on the allocation mapping sit with the consultant. Nobody at the retailer has run the process end to end."
+question: "Which action does the framework call for in this situation?"
+options:
+- id: a
+  text: "Renew the engagement on the same terms so the monthly pack continues without interruption."
+- id: b
+  text: "Put knowledge capture in the engagement scope and run the process before it closes."
+- id: c
+  text: "Replace the consultancy with a FinOps platform purchase before the contract ends."
+- id: d
+  text: "Ask the consultant to remain available on an hourly basis for ad hoc questions."
+answer:
+- b
+explanation:
+  correct: "The framework asks practitioners to manage professional services engagements by establishing clear scope, deliverables and success criteria at the outset, tracking outcomes against organizational objectives, and capturing and socializing the knowledge and artifacts generated through the engagement so value lasts beyond it. It also warns that over-reliance on professional services can create organizational dependency and limit internal maturity, which is the position this retailer is in."
+  wrong:
+    a: "Renewing on the same terms repeats the dependency. The framework frames professional services as an accelerator, not a permanent substitute for internal capability."
+    c: "Buying a platform does not move the mapping knowledge out of the consultant's notes, and selection should follow requirements and a build, buy or automate analysis."
+    d: "Retaining the consultant for ad hoc questions still leaves the retailer unable to run the process, and it is the dependency the framework warns about."
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "capturing and socializing knowledge and artifacts generated through the engagement"
+  - "over-reliance on professional services can create organizational dependency"
+  - "manage professional services engagements by establishing clear scope, deliverables, and success criteria at the outset"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

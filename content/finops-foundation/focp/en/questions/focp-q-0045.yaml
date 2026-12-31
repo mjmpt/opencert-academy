@@ -1,0 +1,43 @@
+id: focp-q-0045
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A practitioner claims $120,000 of cost avoidance from a rightsizing programme. The only evidence is a slide with the final number, and the claimed baseline was reconstructed after the fact from last year's forecast."
+question: "Which list matches the evidence the FinOps Foundation expects for a credible avoidance claim?"
+options:
+- id: a
+  text: "A signed commitment purchase, an invoice comparison for the same usage, and an executive sponsor who signs the claim"
+- id: b
+  text: "An external benchmark, an industry peer group and a published case study"
+- id: c
+  text: "A documented counterfactual baseline, consistent demand assumptions, intervention evidence and post-action validation"
+- id: d
+  text: "A tag-based allocation, a monthly dashboard and a variance threshold"
+answer:
+- c
+explanation:
+  correct: "The framework states that a credible claim requires a documented counterfactual baseline, consistent demand and service assumptions, intervention evidence, a defined time horizon and post-action validation. At crawl maturity avoidance claims are asserted without a documented baseline or counterfactual, which is what this scenario describes."
+  wrong:
+    a: "Commitment purchases and invoice comparisons are savings evidence. Avoidance concerns spend that never occurred, so there is no invoice to compare."
+    b: "External benchmarking is a separate activity that compares KPIs with peers. It does not validate an internal avoidance claim."
+    d: "Allocation and dashboards support measurement, but they do not supply the counterfactual baseline or the post-action validation the framework asks for."
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: "KPIs & Benchmarking (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "a credible claim requires a documented counterfactual baseline"
+  - "post-action validation"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

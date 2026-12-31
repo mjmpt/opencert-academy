@@ -1,0 +1,43 @@
+id: focp-q-0084
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: At a manufacturer, the accounting close is on the fourth working day of the month and the cloud provider invoice typically arrives on day nine. The controller proposes waiting for the invoice before posting anything, which would delay the close every month.
+question: What approach does the invoicing and chargeback capability describe for this timing gap?
+options:
+- id: a
+  text: Delay the accounting close until the provider invoice arrives, then post the actual cost.
+- id: b
+  text: Charge each cost center the previous month's amount and never adjust it.
+- id: c
+  text: Book an estimate on an agreed basis and post a true-up when data is complete.
+- id: d
+  text: Ask the provider to change the billing date so the invoice arrives before close.
+answer:
+- c
+explanation:
+  correct: The framework notes that invoices arrive monthly, in most cases three to twelve days after the end of the previous month, while usage data arrives continuously. Where the close happens before the invoice, it may be necessary to use incomplete data and make estimates for total spend and line items, with proper processes in place to reconcile with journal entries once data and invoicing are complete.
+  wrong:
+    a: Waiting delays the close every month and does not address the gap. The capability expects the close to run on its calendar with estimates and reconciliation, not on the provider's billing calendar.
+    b: Repeating the previous month's amount without adjustment is an estimate with no true-up, which the framework describes as a crawl-level practice with material variance from actual spend.
+    d: Invoice timing is a provider process the organization does not control. The capability treats the arrival window as a given and builds reconciliation around it.
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - invoices are received monthly between 3 and 12 days after the end
+  - ledger estimates with incomplete data often require additional entries to true-up actual cost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

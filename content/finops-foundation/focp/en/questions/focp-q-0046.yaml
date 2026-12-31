@@ -1,0 +1,43 @@
+id: focp-q-0046
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A procurement lead offers to share the organization's detailed rate cards and usage volumes with a peer group to get a like for like comparison. The FinOps practitioner is asked to approve the exchange."
+question: "What does the FinOps Foundation advise about external benchmarking?"
+options:
+- id: a
+  text: "It should be performed carefully to protect pricing, usage and other commercially sensitive information"
+- id: b
+  text: "It should be avoided entirely, because cost data cannot be compared across organizations"
+- id: c
+  text: "It should use the same internal benchmark report so that every team in the organization sees identical numbers"
+- id: d
+  text: "It should be published openly so that peers can reciprocate with their own detailed data and rate cards"
+answer:
+- a
+explanation:
+  correct: "The framework states that external benchmarking should be performed carefully to protect pricing, usage and other commercially sensitive information. It points to trusted channels such as the FinOps Foundation community, State of FinOps data, and aggregated or summary information from analysts and service providers."
+  wrong:
+    b: "The framework encourages external benchmarking whenever information is available and notes that the FinOps Foundation community often provides opportunities to share information informally with peer organizations."
+    c: "Internal benchmarking compares teams and scopes inside the organization. The same report cannot serve as an external comparison."
+    d: "Open publication of detailed rate cards is the opposite of the framework's advice to protect commercially sensitive information. Aggregated or summary data through trusted channels is the suggested approach."
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: "KPIs & Benchmarking (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "external benchmarking should be performed carefully to protect pricing, usage, and other commercially sensitive information"
+  - "state of finops data can provide useful insights"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

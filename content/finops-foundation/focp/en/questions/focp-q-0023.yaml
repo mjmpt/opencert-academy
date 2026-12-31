@@ -1,0 +1,43 @@
+id: focp-q-0023
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After an acquisition Northwind ingests a third provider's billing export. The column names and charge types differ from the other two providers, and two teams have built separate reports that Finance cannot compare.
+question: Which action fits the data ingestion capability?
+options:
+- id: a
+  text: Ask the provider to rename its exported columns to match the existing schema.
+- id: b
+  text: Put both reports on one dashboard so Finance can switch between the two views during the review.
+- id: c
+  text: Normalize dimensions and cost metrics from both providers to a common specification.
+- id: d
+  text: Keep the acquisition on its own provider and report it separately for a year.
+answer:
+- c
+explanation:
+  correct: The ingestion capability exists to create a queryable, contextualized repository, and the framework names FOCUS as the way to normalize cost metrics between sources. Mapping both providers to one specification in your repository gives Finance one comparable dataset without asking a provider to change its export.
+  wrong:
+    a: A provider does not rename columns for one customer. Normalization happens in your repository, which is why the framework describes it as work the practice owns.
+    b: A shared dashboard changes presentation, not definitions. Two incompatible schemas behind one screen still produce two numbers.
+    d: Isolating the acquisition preserves the problem and adds a year of manual comparison to it.
+sources:
+- url: https://www.finops.org/framework/capabilities/data-ingestion/
+  title: Data Ingestion (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - normalizing cost metrics between sources to provide consistent repository
+  - each provider has traditionally used proprietary schemas and data structures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

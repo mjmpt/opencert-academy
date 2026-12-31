@@ -1,0 +1,43 @@
+id: focp-q-0042
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new budget owner reviews her approved funding for the coming year and finds a holdback amount attached to it. She asks what the holdback is for and who can use it."
+question: "Which description matches the FinOps Foundation's explanation of holdback?"
+options:
+- id: a
+  text: "Money not allocated to a specific purpose, available to a budget owner for changes and overages in the period"
+- id: b
+  text: "A reserve that finance keeps centrally and releases only at the annual budget review or after a formal request"
+- id: c
+  text: "The portion of the budget that must be spent on commitment purchases before the year ends"
+- id: d
+  text: "A charge applied when a team exceeds its variance threshold"
+answer:
+- a
+explanation:
+  correct: "The framework describes holdback as money that is not allocated to a specific purpose but is available to a budget owner to account for changes, overages, forecasting errors and other small corrections required during a budget period."
+  wrong:
+    b: "Central management by finance is the crawl maturity practice, and even there the holdback is designated for the budget owner. At higher maturity it is managed by a small number or a larger number of budget owners across the organization."
+    c: "Nothing in the capability ties holdback to commitment purchases. It exists for changes, overages and forecasting errors."
+    d: "Holdback is a funding source a budget owner can draw on, not a penalty. The variance threshold is a separate concept used to trigger notifications and actions."
+sources:
+- url: https://www.finops.org/framework/capabilities/budgeting/
+  title: "Budgeting (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "money that is not allocated to a specific purpose but is available to a budget owner"
+  - "changes, overages, forecasting errors and other small corrections"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

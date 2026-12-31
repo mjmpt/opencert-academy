@@ -1,0 +1,137 @@
+[
+  [
+    "Untagged accounts in the unallocated line",
+    "Three Northwind accounts created during a migration carry no owner tag and land in the unallocated line every month. Change the allocation control so the cause is fixed before provisioning, not after the invoice arrives.",
+    [
+      [
+        "focp-q-0025",
+        "Allocation control for new accounts",
+        "Tag untagged accounts after the invoice arrives",
+        "Require ownership metadata before provisioning with an escalation path",
+        "Raise the unallocated cost exception threshold",
+        "Fix the cause at provisioning time, not the monthly symptom.",
+        "The framework describes the run stage of allocation as ownership and metadata fields enforced as a precondition for provisioning, with an escalation path for exceptions."
+      ]
+    ]
+  ],
+  [
+    "Service spike hidden inside an account total",
+    "A shared account tripled spend for one service over six days and raised no alert because the account total stayed in range. Change the detection design so the spike is visible.",
+    [
+      [
+        "focp-q-0033",
+        "Anomaly detection segmentation",
+        "Account total only",
+        "Service and resource segments using allocation metadata",
+        "One account per service before detection starts",
+        "Detect inside subcategories, not only at the aggregate.",
+        "Detection tools should examine usage within subcategories, and effective allocation metadata are critical to effective anomaly detection."
+      ]
+    ]
+  ],
+  [
+    "Forecast that landed inside two percent for the wrong reasons",
+    "The quarterly forecast landed within two percent of actuals, yet the model assumed twice the GPU hours used and under-forecast storage. Pick the measure that would have exposed the planning error.",
+    [
+      [
+        "focp-q-0040",
+        "Forecast accuracy measure",
+        "Forecast accuracy rate (spend) only",
+        "Forecast accuracy rate (usage) by service or SKU",
+        "Forecast drift rate against the previous model",
+        "Spend accuracy nets price and mix; usage accuracy shows the planning error.",
+        "The framework describes a forecast accuracy rate for usage at service, service category, service subcategory or SKU level, which exposes wrong usage assumptions hidden by a matching total."
+      ]
+    ]
+  ],
+  [
+    "Commitment review for the compute estate",
+    "A team has 1,000 units of eligible compute usage this month, a commitment covering 700 units, and 600 committed units consumed. It also proposes moving a five-hour nightly build to interruptible capacity. Correct the utilization figure and the placement advice before the review.",
+    [
+      [
+        "focp-q-0055",
+        "Commitment utilization",
+        "60 percent",
+        "About 86 percent",
+        "About 95 percent",
+        "Consumed units divided by committed units.",
+        "600 of 700 committed units consumed is about 86 percent utilization; the remaining 100 units are vacancy paid for and not used."
+      ],
+      [
+        "focp-q-0056",
+        "Nightly build placement",
+        "Interruptible instances with progress written at the end",
+        "Interruptible instances only with checkpointed progress",
+        "On-demand instances because interruptible capacity is not offered for batch work",
+        "Ask what happens when the provider recalls the instance.",
+        "The provider may recall interruptible capacity, so a workload must be able to resume from checkpointed progress."
+      ]
+    ]
+  ],
+  [
+    "Chargeback timing across the accounting close",
+    "The close lands on the fourth working day and the provider invoice arrives on day nine. For July, the cloud management tool shows 200,000 for cost center CC-4210 and the ledger holds a 180,000 journal. Fix the close approach and the recharge rate.",
+    [
+      [
+        "focp-q-0084",
+        "Close timing approach",
+        "Delay the close until the provider invoice arrives",
+        "Book an agreed estimate and post a true-up when data is complete",
+        "Charge last month amount and never adjust",
+        "Usage data arrives continuously; the invoice arrives days after month end.",
+        "Invoices arrive three to twelve days after month end while usage data is continuous, so the capability describes booking an estimate and truing up."
+      ],
+      [
+        "focp-q-0085",
+        "General ledger recharge rate per cost center",
+        "111 percent",
+        "90 percent",
+        "10 percent",
+        "Ledger journal divided by cloud management tool spend for the same cost center.",
+        "180,000 recorded in the ledger against 200,000 of spend is 90 percent, which shows a 20,000 gap between recorded spend and the journal."
+      ]
+    ]
+  ],
+  [
+    "Quarterly cloud cost review",
+    "Northwind reviews cloud cost with finance and the platform leads. The dashboard shows one number and a trend line, the order service needs a fully loaded cost per order, pre-production runs around the clock, and three multi-year commitments were signed by different teams. Repair the report, the unit cost, the environment schedule and the commitment portfolio.",
+    [
+      [
+        "focp-q-0029",
+        "Report header",
+        "One number and a trend line",
+        "Data boundary, currency, cost basis and last refresh stated, estimates marked",
+        "A footnote saying the figures come from the billing export",
+        "A reviewer needs the boundary, basis and freshness to trust a number.",
+        "Reports state their data boundary, currency, cost basis and last successful refresh, and distinguish actual, estimated and forecast data."
+      ],
+      [
+        "focp-q-0049",
+        "Fully loaded cost per order",
+        "$0.028",
+        "$0.04",
+        "$0.09",
+        "Add the allocated platform share to direct cost before dividing by orders.",
+        "21,000 direct plus 9,000 allocated platform share is 30,000, divided by 750,000 orders is 0.04 per order."
+      ],
+      [
+        "focp-q-0059",
+        "Pre-production environment schedule",
+        "Run 24 hours a day because a developer might need one",
+        "Scheduled start and stop matched to observed usage hours",
+        "Cover the environments with a commitment so the rate is lower",
+        "Pre-production resources are named as the biggest targets for scheduling.",
+        "The framework says pre-production resources are the biggest targets and should require scheduled start and stop at launch when feasible."
+      ],
+      [
+        "focp-q-0091",
+        "Commitment portfolio review",
+        "Each category signs its own multi-year commitment",
+        "Forecast and govern commitments as one converged portfolio",
+        "Report cost per token for every AI workload",
+        "Three commitments signed in isolation left no room for the data center refresh.",
+        "The multi-year investment strategy guidance says to manage long-term commitments across a converged technology portfolio rather than deciding in isolation."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,43 @@
+id: focp-q-0087
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A FinOps team proposes a bring your own license model for a publisher whose subscription renews in eight months. The proposal would reduce consumption charges but changes how existing licenses are used.
+question: Which allied team should the FinOps team include before the proposal goes to finance?
+options:
+- id: a
+  text: The enterprise architecture team
+- id: b
+  text: The software asset management team
+- id: c
+  text: The security team
+- id: d
+  text: The portfolio management team
+answer:
+- b
+explanation:
+  correct: 'The framework uses this exact case at the walk level: allied personas are consulted regularly for decision making, and the FinOps team includes the software asset management team when suggesting bring your own license models because of the well understood impact on existing contractual commitments with software publishers.'
+  wrong:
+    a: Enterprise architecture sets standards and technology strategy. It may review the design, but the contractual commitments affected by a licensing change sit with asset management.
+    c: Security manages the security posture. It has no ownership of publisher entitlements or license contracts.
+    d: Portfolio management groups applications for investment decisions. It does not hold the entitlement and contract records a licensing change depends on.
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - software asset management (sam) teams when suggesting bring your own license
+  - allied personas are consulted regularly for decision making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

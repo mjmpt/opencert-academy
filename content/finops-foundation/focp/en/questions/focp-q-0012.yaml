@@ -1,0 +1,43 @@
+id: focp-q-0012
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has a ranked list of optimization options with owners and expected impact. The next step is to make the changes and record what happened.
+question: Which phase implements the changes identified in the previous phase?
+options:
+- id: a
+  text: Operate
+- id: b
+  text: Inform
+- id: c
+  text: Optimize
+- id: d
+  text: Assess
+answer:
+- a
+explanation:
+  correct: The operate phase implements the changes identified in the optimize phase to improve the state of the technology estate, and it loops back to inform so the result can be measured.
+  wrong:
+    b: Inform gathers and allocates data and builds the view. It comes before the option list, not after it.
+    c: Optimize identifies and documents the options. Implementation is the next phase.
+    d: Assess is not one of the three phases. The framework names inform, optimize, and operate.
+sources:
+- url: https://www.finops.org/framework/phases/
+  title: FinOps Phases (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - implementing changes identified in the optimize phase to improve the state of the technology estate
+  - finops practitioners cycle through the inform, optimize, and operate phases rapidly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

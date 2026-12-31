@@ -1,0 +1,43 @@
+id: focp-q-0053
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization has a documented trade-off model that weighs cost, value, sovereignty, resilience, and sustainability. Build teams are required to reference it whenever they change a resource type during implementation."
+question: "Which practice does this describe?"
+options:
+- id: a
+  text: "Crawl maturity in rate optimization, where purchases default to the on-demand price and no comparison step exists before buying."
+- id: b
+  text: "A commitment coverage policy owned by the central FinOps team, which sets how much of the estate should be covered by purchased discounts each quarter."
+- id: c
+  text: "A waste reduction process that removes resources nobody owns."
+- id: d
+  text: "Shifting left in architecting and workload placement, where the design-time trade-off model stays in force through build."
+answer:
+- d
+explanation:
+  correct: "The framework defines shifting left in this capability as the trade-off model used at design time following the workload into build, instead of being discarded once the design is approved. The walk maturity level introduces a documented trade-off model covering cost, value, sovereignty, resilience, and sustainability that is referenced again during build controls."
+  wrong:
+    a: "Crawl maturity is the opposite state: placement follows default patterns and rules of thumb, without a documented trade-off model, and rate decisions default to on-demand."
+    b: "Commitment coverage policy belongs to rate optimization and concerns how much usage is covered by purchased discounts. It says nothing about build-time controls."
+    c: "Waste reduction is a usage optimization lever for removing resources and usage that are no longer needed. It is an outcome, not a design-time model."
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "the trade-off model used at design time follows the workload into build"
+  - "placement follows default patterns and rules of thumb"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

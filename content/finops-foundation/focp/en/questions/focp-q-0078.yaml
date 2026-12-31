@@ -1,0 +1,44 @@
+id: focp-q-0078
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A new FinOps lead inherits two dashboards, three spreadsheets, a scheduler script nobody documents, and a consultancy retainer. Three vendors have already emailed asking for a meeting about a platform."
+question: "What should the lead do before evaluating any vendor offering?"
+options:
+- id: a
+  text: "Run a proof of concept with the vendor whose platform covers the most capabilities."
+- id: b
+  text: "Issue a request for proposals to the three vendors with a deadline."
+- id: c
+  text: "Ask procurement to consolidate the three vendors into one framework agreement."
+- id: d
+  text: "Inventory what is in use, set priority outcomes, then map to capabilities."
+answer:
+- d
+explanation:
+  correct: "The framework's functional activities start with an inventory and assessment of current automation practices, FinOps tools and professional services engagements in use, then identify the outcomes of highest priority from organizational objectives, then map those activities to FinOps framework capabilities to find gaps and opportunities. Selection criteria and build, buy or automate use cases come after that mapping."
+  wrong:
+    a: "A proof of concept evaluates a candidate solution before requirements exist, which is the crawl failure mode of no requirements gathering and no build, buy or automate analysis."
+    b: "A proposal request without requirements or criteria invites vendors to define the requirements, and the framework asks for selection criteria aligned to capabilities and priorities first."
+    c: "Consolidating contracts is a procurement outcome, not a substitute for knowing which capabilities the organization needs and where the current gaps are."
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "inventory and assess current automation practices, finops software tools, and finops professional services engagements in use"
+  - "define a collection of use cases"
+  - "interoperability and open standards as key criteria"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

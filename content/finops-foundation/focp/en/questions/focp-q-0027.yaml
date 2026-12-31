@@ -1,0 +1,42 @@
+id: focp-q-0027
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Northwind allocates 72,000 of shared platform cost proportionally by direct spend. Retail spends 180,000, Logistics spends 300,000 and Wholesale spends 420,000, for a total of 900,000.
+question: What is Wholesale's allocated share of the 72,000?
+options:
+- id: a
+  text: 33,600
+- id: b
+  text: 24,000
+- id: c
+  text: 14,400
+- id: d
+  text: 36,000
+answer:
+- a
+explanation:
+  correct: Wholesale's share of the driver is 420,000 divided by 900,000, or 46.7 percent. Multiply that by the shared cost of 72,000 to get 33,600. Retail takes 14,400 and Logistics 24,000, and the three shares sum to the 72,000, which is the validation check the framework's apportionment measure describes.
+  wrong:
+    b: 24,000 is Logistics, whose driver share is 300,000 divided by 900,000. It is a valid share, but for the wrong business unit.
+    c: 14,400 is Retail, whose driver share is 180,000 divided by 900,000.
+    d: 36,000 is half the shared cost, which would be the answer for a two way even split, not a proportional split across three units.
+sources:
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - total apportionment of shared costs / total shared costs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

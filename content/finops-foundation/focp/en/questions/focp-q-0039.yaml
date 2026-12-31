@@ -1,0 +1,43 @@
+id: focp-q-0039
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In April the finance analyst published a forecast of $210,000 per month for the data platform. In May, after a rightsizing exercise and a priority change, the same analyst publishes $185,000 for the same scope and period. The finance director wants a measure of how far the organization's view of the future moved."
+question: "Which KPI describes this movement?"
+options:
+- id: a
+  text: "Forecast accuracy rate (spend)"
+- id: b
+  text: "Forecast accuracy rate (usage)"
+- id: c
+  text: "CSP cloud budget burn rate"
+- id: d
+  text: "Forecast drift rate"
+answer:
+- d
+explanation:
+  correct: "The forecast drift rate evaluates how cloud infrastructure forecasts change over time due to factors such as priority shifts, workload variations, rightsizing and commitment impacts. It compares a new forecast with the previous forecast for the same scope, which is exactly the movement described."
+  wrong:
+    a: "Spend accuracy compares a forecast with actual spend. No actuals are involved in this comparison of two forecasts."
+    b: "Usage accuracy compares forecasted and actual resource utilization for a service or SKU. The stem gives two forecasts, not a forecast and an actual."
+    c: "The burn rate measures how quickly the allocated budget is being consumed. It says nothing about how a forecast was revised between periods."
+sources:
+- url: https://www.finops.org/framework/capabilities/forecasting/
+  title: "Forecasting (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "forecast drift rate"
+  - "evaluates how cloud infrastructure forecasts change over time"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

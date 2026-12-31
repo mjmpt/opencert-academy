@@ -1,0 +1,42 @@
+id: focp-q-0073
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS vendor raises prices twice in one quarter. The FinOps team's forecast is off by enough that the capacity plan and a product investment decision are no longer reliable, and the board asks which category of risk to record."
+question: "Which risk category named in the framework best fits this situation?"
+options:
+- id: a
+  text: "Forecasting and planning risk, because variance is undermining planning."
+- id: b
+  text: "Financial risk, because the vendor raised prices and increased spend."
+- id: c
+  text: "Contractual and vendor risk, because a third-party contract changed terms."
+- id: d
+  text: "Decision transparency risk, because leadership lacked visibility into commitments."
+answer:
+- a
+explanation:
+  correct: "The framework names forecasting and planning risk as forecast variance high enough to undermine reliable budgeting, capacity planning, or product investment decisions. The described consequence is exactly that: the capacity plan and an investment decision became unreliable because the forecast moved."
+  wrong:
+    b: "Financial risk in the framework is spend that exceeds budgeted authority or creates material financial exposure. The scenario's damage is to planning reliability rather than an overspend."
+    c: "Contractual and vendor risk covers inability to meet contract obligations and exposure from poorly negotiated or unmonitored commitments, not a price rise that breaks a forecast."
+    d: "Decision transparency risk is a lack of visibility into plans, spend or commitments. The board here has the variance in front of it, so visibility is not the problem."
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "forecast variance high enough to undermine reliable budgeting, capacity planning, or product investment decisions"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

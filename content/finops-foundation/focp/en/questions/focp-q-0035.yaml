@@ -1,0 +1,43 @@
+id: focp-q-0035
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team must produce a first monthly cost figure for a new customer-portal service before any code exists. The organization already runs three portal services with the same architecture and similar traffic patterns."
+question: "Which estimating technique does the FinOps Foundation describe for this situation?"
+options:
+- id: a
+  text: "A cost calculator, pricing each planned resource at list rates for the month"
+- id: b
+  text: "Extrapolation from past cost, isolating one service change in the live estate"
+- id: c
+  text: "Similar applications, comparing the new system with systems that share the pattern"
+- id: d
+  text: "Trial-run estimation, creating the environment and running it for one to three days"
+answer:
+- c
+explanation:
+  correct: "The framework lists similar applications as a technique for organizations with consistent architectures or applications, where new systems may follow similar patterns. It gives engineers a way to compare cost and performance and at least start the estimate."
+  wrong:
+    a: "Cost calculators work well for simple service substitutions, but the framework notes they work less well for whole applications or environments that do not currently exist in the organization."
+    b: "Extrapolation from past cost works when isolating an individual service change in an existing large system. This is a new service with no cost history to extrapolate."
+    d: "A trial run is a legitimate technique, but it requires building, running and removing an environment and commits real spend. The stem describes a first figure from an established pattern, which is the similar applications case."
+sources:
+- url: https://www.finops.org/framework/capabilities/planning-estimating/
+  title: "Planning & Estimating (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "similar applications"
+  - "new systems may follow similar patterns"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

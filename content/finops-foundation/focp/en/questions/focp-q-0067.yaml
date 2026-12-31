@@ -1,0 +1,43 @@
+id: focp-q-0067
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring SaaS contract renews in 120 days. The procurement lead asks what the FinOps team should bring to the negotiation."
+question: "Which package matches the framework's guidance for a mature practice?"
+options:
+- id: a
+  text: "The vendor's forecast and a request to extend the term, since a longer commitment usually carries a better rate for both parties."
+- id: b
+  text: "A list of every assigned seat and the renewal date."
+- id: c
+  text: "Validated demand from usage data plus a pre-signature checklist comparing pricing, commitment, marketplace, and BYOL options."
+- id: d
+  text: "A commitment sized to the peak seat count so the rate is fixed."
+answer:
+- c
+explanation:
+  correct: "The framework's walk maturity level describes a pre-signature checklist that compares pricing, commitment, marketplace, and BYOL options against validated demand. It also places FinOps consultation during the licensing and SaaS renewal process to provide data that helps make decisions."
+  wrong:
+    a: "A vendor forecast is not validated demand. The framework asks for the organization's own consumption data, and a longer term reduces flexibility on a contract that cannot be changed quickly."
+    b: "Assigned seats overstate use, because assignments persist after someone stops using the product. The framework's activity is comparing assignments and entitlements with actual consumption."
+    d: "Sizing to a peak builds in shelfware for every month below the peak, and the framework warns against under-deployment as waste."
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "a pre-signature checklist compares pricing, commitment, marketplace, and byol options"
+  - "license and saas terms are reviewed at renewal"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: focp-q-0071
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team is writing rules for a new provisioning workflow. One proposal is a design checklist that recommends a cheaper storage tier for test environments. Another is a template that only exposes approved instance families."
+question: "Which of the two proposals is a guardrail, and why?"
+options:
+- id: a
+  text: "The checklist, because it gives engineers a documented standard to follow."
+- id: b
+  text: "The template, because it removes non-compliant options from consideration."
+- id: c
+  text: "The checklist, because recommendations are enforced through the approval workflow."
+- id: d
+  text: "The template, because templates are automation and automation is always stronger than policy."
+answer:
+- b
+explanation:
+  correct: "The framework defines guardrails as formal processes, architectural controls and structural constraints that define mandatory pathways for policy-compliant action, and says they reduce the need for human judgment on lower-value decisions by removing non-compliant options from consideration. A template that only exposes approved instance families does exactly that. The checklist is a guideline, which the framework describes as advisory rather than mandatory."
+  wrong:
+    a: "A checklist of recommended approaches is the framework's example of a guideline, which is advisory rather than mandatory."
+    c: "The checklist is not enforced; the framework places advisory recommendations in the guideline category regardless of where they are published."
+    d: "A template is a structural constraint, so it is a guardrail, but the framework does not rank automation above policy in general. It describes guidelines, guardrails and automation as three mechanisms that bring policy to life."
+sources:
+- url: https://www.finops.org/framework/capabilities/governance-policy-risk/
+  title: "Governance, Policy & Risk (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "guardrails are formal processes, architectural controls, and structural constraints"
+  - "guardrails reduce the need for human judgment on lower-value decisions"
+  - "they are advisory rather than mandatory"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

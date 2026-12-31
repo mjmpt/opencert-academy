@@ -1,0 +1,43 @@
+id: focp-q-0019
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A university owns its library data center, depreciates the servers over five years, and allocates host cost to the faculties that use them. Most of the capacity decision is made at refresh time.
+question: Which technology category does this describe, and what kind of FinOps work does it need?
+options:
+- id: a
+  text: Data center, where capabilities support planning, allocation, and optimization decisions that align capacity, consumption, and business demand.
+- id: b
+  text: Public cloud, where rightsizing and commitment coverage reduce consumption cost.
+- id: c
+  text: SaaS, where seat utilization and renewals drive the work.
+- id: d
+  text: AI, where spend unpredictability requires forecasting and governance.
+answer:
+- a
+explanation:
+  correct: The framework describes FinOps for data center as improving visibility and decision-making for on-premises infrastructure investments, with capabilities applied to data center usage and costs to support planning, allocation, and optimization decisions.
+  wrong:
+    b: Public cloud work centers on consumption, rightsizing, and commitments. Owned hardware that is depreciated is not metered consumption.
+    c: SaaS work centers on managed software, seats, and renewals. The scenario describes owned infrastructure.
+    d: AI work addresses cost complexity and unpredictable spend. Nothing in the scenario involves inference or model spend.
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - improving visibility and decision-making for on-premises infrastructure investments
+  - finops capabilities are applied to data center usage and costs to support planning, allocation, and optimization decisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

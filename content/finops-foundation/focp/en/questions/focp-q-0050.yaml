@@ -1,0 +1,43 @@
+id: focp-q-0050
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team reports a cost performance indicator of 0.82 for a quarterly AI initiative. The budgeted cost for the period was met exactly."
+question: "How should the practitioner read this result?"
+options:
+- id: a
+  text: "Outcomes are higher than planned for the budgeted cloud cost"
+- id: b
+  text: "The team spent 18 percent less than the budgeted cloud cost"
+- id: c
+  text: "Outcomes are lower than planned for the budgeted cloud cost"
+- id: d
+  text: "The initiative qualifies as cost avoidance rather than cost savings"
+answer:
+- c
+explanation:
+  correct: "The framework interprets the cost performance indicator as follows: above 1 means outcomes are higher than planned for the budgeted cloud cost, exactly 1 means outcomes match the plan, and below 1 means outcomes are lower than planned. A value of 0.82 falls in the last band."
+  wrong:
+    a: "That is the reading for a value above 1. At 0.82 the initiative delivered less than planned for the budget it was given."
+    b: "The indicator compares outcomes delivered with cost spent, using earned value over effective cost. It is not a spend variance, and the stem states the budgeted cost was met."
+    d: "Avoidance and savings are different concepts, and the indicator does not classify either. It requires planned and actual unit economic metrics, which is why the framework notes those metrics are required to compute it."
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: "Unit Economics (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "outcomes are lower than planned for the budgeted cloud cost"
+  - "unit economic metrics are required to compute this kpi"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

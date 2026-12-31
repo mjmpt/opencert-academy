@@ -1,0 +1,49 @@
+id: focp-q-0002
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The chief financial officer of a logistics firm asks for a 20 percent reduction in cloud spend by the end of the quarter. The payments team runs the largest workload, and its cost per order has risen 5 percent while order volume is flat and margins are under pressure.
+question: Which next step is most consistent with the FinOps approach?
+options:
+- id: a
+  text: Send every team a 20 percent reduction target and report the results at the end of the quarter.
+- id: b
+  text: Work with the payments team to compare cost per order with the margin the service generates, then agree which changes to make.
+- id: c
+  text: Move all workloads to the lowest priced region available and report the saving.
+- id: d
+  text: Wait for the next invoice to see whether the increase was a one month event.
+answer:
+- b
+explanation:
+  correct: The definition ties the practice to business value and to collaboration between engineering, finance, and business teams. Cost per order is a unit metric that connects the spend to an outcome, and the team that owns the workload is the only group that can change it. A decision made with that team can trade cost, quality, and speed consciously.
+  wrong:
+    a: A blanket target moves the decision away from the people who can change the resource and gives finance a number to police. That is a cost reduction programme, not a practice built on ownership.
+    c: Relocating workloads changes latency, data residency, and reliability as well as price. The framework asks for conscious trade-offs among cost, quality, and speed, not the lowest unit rate.
+    d: Waiting for the invoice removes the practice from the decision. The framework asks for cost data to be shared as soon as it is available and for engineers to own cost from design through operations.
+sources:
+- url: https://www.finops.org/introduction/what-is-finops/
+  title: What is FinOps? (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops is about getting the most value out of technology to drive efficient growth
+  - identify, communicate, and optimize the value behind technology decisions
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - make conscious trade-off decisions among cost, quality, and speed
+  - accountability of usage and cost is pushed to the edge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

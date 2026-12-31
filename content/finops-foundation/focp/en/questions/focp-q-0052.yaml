@@ -1,0 +1,43 @@
+id: focp-q-0052
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team proposes moving an application from a data centre to public cloud virtual machines, keeping the same four-server design. The proposal prices three options but lists no constraints."
+question: "According to the framework, what should happen before the viable option set is validated?"
+options:
+- id: a
+  text: "Buy a three-year commitment for the current design so the rate is fixed before the move."
+- id: b
+  text: "Confirm constraints and non-functional requirements such as security, reliability, regulatory, performance, compliance, and sustainability."
+- id: c
+  text: "Schedule a rightsizing review for the migrated instances so the size is right after cutover."
+- id: d
+  text: "Ask procurement to open a private discount negotiation with the provider."
+answer:
+- b
+explanation:
+  correct: "The framework places constraint confirmation before the viable candidate set is validated, and lists security, reliability, regulatory, performance, compliance, and sustainability. An option that fails a constraint is not a cheaper option, it is not an option."
+  wrong:
+    a: "A commitment purchase is a rate decision taken against a design that is about to change. Buying coverage before the placement decision is the trap the framework describes when it says commitment discounts are not resources."
+    c: "Rightsizing is a usage optimization action on resources that exist. It cannot replace the design decision, and it comes after the workload is placed."
+    d: "A negotiated discount changes the rate for whatever you buy. It does not establish whether the design meets the non-functional requirements."
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "confirm constraints and non-functional requirements"
+  - "placement follows default patterns and rules of thumb"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

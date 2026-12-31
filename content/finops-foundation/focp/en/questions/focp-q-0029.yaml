@@ -1,0 +1,43 @@
+id: focp-q-0029
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer opens the platform cost dashboard and asks which accounts are included, whether the figure is amortized, and how old the data is. The dashboard shows one number and a trend line.
+question: Which reporting practice answers the reviewer's question?
+options:
+- id: a
+  text: Add a footnote to the dashboard explaining that the figures come from the provider billing export.
+- id: b
+  text: State the data boundary, currency, cost basis and last refresh on the report, and mark estimates.
+- id: c
+  text: Send the reviewer the query behind the dashboard so the logic can be checked.
+- id: d
+  text: Increase the refresh frequency so the number is always current.
+answer:
+- b
+explanation:
+  correct: The framework's measures of success for reporting say that reports state their data boundary, currency, cost basis, and last successful refresh, and that they distinguish actual, estimated, and forecast values. Those six facts on the page answer the reviewer without a conversation.
+  wrong:
+    a: A source footnote names the origin but not the scope, the basis or the age. The reviewer's three questions all remain open.
+    c: A query is evidence of method, not of scope or freshness, and it puts the explanation on one person instead of on the report.
+    d: A fresher number with no stated basis still cannot be compared with another report that uses a different basis.
+sources:
+- url: https://www.finops.org/framework/capabilities/reporting-analytics/
+  title: Reporting and Analytics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - reports state their data boundary, currency, cost basis, and last successful refresh
+  - distinguish actual, estimated, and forecast values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

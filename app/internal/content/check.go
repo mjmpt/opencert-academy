@@ -86,6 +86,8 @@ var AllowedSourceDomains = []string{
 	"haproxy.com", "networkmanager.dev", "openssh.org",
 	// Upstream reference documentation for the CKS course.
 	"docs.sigstore.dev", "falco.org", "kubernetes-sigs.github.io", "trivy.dev", "netfilter.org", "slsa.dev", "spdx.dev",
+	// FinOps Foundation framework, exam and FOCUS specification pages used by the FOCP track.
+	"finops.org",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course

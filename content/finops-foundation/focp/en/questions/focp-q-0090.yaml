@@ -1,0 +1,43 @@
+id: focp-q-0090
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After two cost overruns the CFO proposes that the FinOps team approve every spend change above a small threshold. Product owners respond that they already carry the cost of their services in their objectives and do not want a second approval layer.
+question: Which accountability model does the framework describe for executive strategy alignment?
+options:
+- id: a
+  text: 'A federated model: engineering and product owners are accountable, and FinOps enables rather than polices.'
+- id: b
+  text: 'A central model: FinOps approves every spend change above an agreed threshold, with quarterly exception reviews.'
+- id: c
+  text: 'A finance model: the controller owns cost decisions for each product team.'
+- id: d
+  text: 'A vendor model: the provider''s cost tools enforce the budget guardrails.'
+answer:
+- a
+explanation:
+  correct: The framework describes institutionalizing spend accountability through a federated model, where accountability lives with engineering and product owners and FinOps enables rather than polices. Its example is incorporating cost efficiency expectations into performance reviews or product team OKRs, which is what the product owners in the scenario are asking to keep.
+  wrong:
+    b: An approval queue for every change is the policing model the framework contrasts with federated accountability. Decision rights and guardrails still need definition, but accountability stays with owners.
+    c: Finance owns the budget and the ledger. The framework places accountability for technology consumption with engineering and product owners instead.
+    d: Provider tooling supplies data and alerts. It cannot hold organizational accountability or set the guardrails the practice agrees with leadership.
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops enables rather than polices
+  - embed cost and value decisions into existing performance and governance structures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

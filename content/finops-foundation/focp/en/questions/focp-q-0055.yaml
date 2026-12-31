@@ -1,0 +1,47 @@
+id: focp-q-0055
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team has 1,000 units of eligible compute usage this month. Its commitment covers 700 units, and 600 of those committed units were consumed."
+question: "What is the utilization of the commitment?"
+options:
+- id: a
+  text: "60 percent"
+- id: b
+  text: "70 percent"
+- id: c
+  text: "About 86 percent"
+- id: d
+  text: "About 95 percent"
+answer:
+- c
+explanation:
+  correct: "Utilization divides consumed units by committed units, so 600 divided by 700 is about 86 percent. The remaining 100 units are vacancy: paid for and not used."
+  wrong:
+    a: "60 percent is consumed units divided by eligible units. That mixes the two measures and is neither coverage nor utilization."
+    b: "70 percent is committed units divided by eligible units, which is coverage. The question asks about utilization."
+    d: "95 percent does not follow from these numbers. It would imply almost every committed unit was consumed, which is not what 600 of 700 shows."
+sources:
+- url: https://focus.finops.org/focus-specification/
+  title: "FOCUS Specification (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "calculate commitment discount coverage rate with eligibility-adjusted denominator"
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "analyze recommendations and report coverage and vacancy"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

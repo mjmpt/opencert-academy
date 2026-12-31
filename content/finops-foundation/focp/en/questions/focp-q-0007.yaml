@@ -1,0 +1,44 @@
+id: focp-q-0007
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A FinOps practitioner maps the stakeholders who touch technology cost at a regional hospital. The list includes engineering, finance, procurement, product, leadership, and the sustainability team, which reports energy and emissions data to the board.
+question: Which of these groups is an allied persona rather than a core persona?
+options:
+- id: a
+  text: Engineering
+- id: b
+  text: Finance
+- id: c
+  text: Procurement
+- id: d
+  text: Sustainability
+answer:
+- d
+explanation:
+  correct: The framework lists engineering, finance, product, procurement, leadership, and the FinOps practitioner as core personas. Sustainability is named among the allied personas, which work within traditional or emerging disciplines and coordinate with FinOps practitioners.
+  wrong:
+    a: Engineering is a core persona, responsible for designing, building, managing, and optimizing technology infrastructure.
+    b: Finance is a core persona, providing financial expertise and working closely with practitioners on forecasts, budgets, and chargeback.
+    c: Procurement is a core persona, responsible for procuring technology and managing vendor relationships and contracts.
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - there are personas who will always be involved in the practice of finops
+  - these allied personas work within traditional or emerging disciplines
+  - sustainability teams, when they exist, collaborate with finops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

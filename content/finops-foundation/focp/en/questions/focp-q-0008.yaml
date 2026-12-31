@@ -1,0 +1,48 @@
+id: focp-q-0008
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An IT asset management team asks the FinOps practitioner for licence data so it can reconcile two software contracts before renewal. The practitioner is unsure whether this is a distraction from the cost review.
+question: How does the FinOps framework describe this relationship?
+options:
+- id: a
+  text: IT asset management is an allied persona that coordinates with FinOps through the intersecting disciplines capability.
+- id: b
+  text: IT asset management is a core persona because licence cost falls inside technology spend.
+- id: c
+  text: IT asset management replaces the FinOps practitioner for all software and SaaS decisions.
+- id: d
+  text: IT asset management sits outside the framework and should not receive FinOps data.
+answer:
+- a
+explanation:
+  correct: The persona page places IT asset management among the allied personas, which work within traditional or emerging disciplines, and says their roles align with the intersecting disciplines capability. That capability exists to help FinOps teams coordinate, cooperate, and collaborate with those disciplines.
+  wrong:
+    b: Core personas are the six groups always involved in the practice. IT asset management is described as an allied persona, even though licence cost falls inside technology spend.
+    c: Allied personas coordinate with the practice; they do not replace the practitioner. The capability page states that the intent is to coordinate, not to absorb the other discipline.
+    d: The framework names IT asset management as one of the allied disciplines that collaborates with FinOps, finance, and procurement on asset discovery, licence management, and cost analysis.
+sources:
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - it asset management teams, when they exist, collaborate with finops, finance, and procurement
+  - their roles align with the "intersecting disciplines" framework capability
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - coordinate, cooperate, and collaborate with other technology and it management disciplines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

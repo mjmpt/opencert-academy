@@ -1,0 +1,43 @@
+id: focp-q-0085
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: For July, the cloud management tool shows 200,000 of provider spend for cost center CC-4210. The finance application records 180,000 of cloud spend as a journal in the general ledger for that cost center.
+question: What does the general ledger recharge rate per cost center show, and what does it indicate?
+options:
+- id: a
+  text: 111 percent, showing that the ledger over-charged the cost center relative to spend.
+- id: b
+  text: 100 percent, showing that the chargeback file reconciles to the provider invoice.
+- id: c
+  text: 10 percent, showing that only a tenth of the cost center's spend was allocated.
+- id: d
+  text: 90 percent, showing a 20,000 gap between recorded spend and the journal.
+answer:
+- d
+explanation:
+  correct: The framework defines the general ledger recharge rate per cost center as the total cloud spend per cost center recorded as a journal in the general ledger divided by the total cloud spend per cost center for the month. Here that is 180,000 divided by 200,000, or 90 percent, which names the 20,000 difference that accounting and the FinOps team need to explain.
+  wrong:
+    a: 111 percent inverts the formula. The recharge rate divides the journaled amount by the spend in the cloud management tool, not the reverse.
+    b: A 100 percent rate would mean the journaled amount equals the recorded spend. That is the whole-month example the framework gives, not this cost center.
+    c: 10 percent is the size of the gap relative to spend, not the recharge rate. The rate compares the journaled amount with the spend.
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing & Chargeback (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - general ledger recharge rate per cost center
+  - total cloud spend in the cloud management tool per cost center
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

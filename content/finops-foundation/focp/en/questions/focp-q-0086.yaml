@@ -1,0 +1,43 @@
+id: focp-q-0086
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail company has no separate software asset management team. The CIO tells the FinOps lead that the practice now owns software licensing and asks for a plan to take over the vendor portal and entitlement records.
+question: Which response matches the intersecting disciplines capability?
+options:
+- id: a
+  text: Coordinate with existing disciplines; FinOps may itself perform SAM functions.
+- id: b
+  text: Adopt software asset management as a formal FinOps capability first.
+- id: c
+  text: Wait until a SAM team is hired before engaging with contract renewals.
+- id: d
+  text: Take over the vendor portal and entitlement records to close the gap.
+answer:
+- a
+explanation:
+  correct: The framework states that the intention of this capability is not to define how FinOps teams should perform these other disciplines, but to provide a common set of activities to coordinate and collaborate when they are in place. It also notes that in some organizations the FinOps team may perform software asset management functions, so absorbing the work is possible; what the capability requires is coordination with the allied disciplines that do exist, such as procurement, finance and ITSM.
+  wrong:
+    b: The framework is explicit that the point of the capability is not to encourage organizations to adopt these other disciplines. Creating a new SAM capability is a different decision.
+    c: Waiting for a hire leaves renewals unmanaged in the meantime. The capability asks for coordination with the disciplines already in place, which here include procurement and finance.
+    d: Taking over the records without agreed ownership, terminology and data flows is the duplication the capability warns against. Coordination comes first.
+sources:
+- url: https://www.finops.org/framework/capabilities/intersecting-disciplines/
+  title: Intersecting Disciplines (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - coordinating finops activities with other interconnected disciplines
+  - the intention of this capability is not to define how finops teams should perform these other disciplines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

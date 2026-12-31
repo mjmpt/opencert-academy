@@ -1,0 +1,48 @@
+id: focp-q-0028
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Northwind's leadership wants official chargeback next quarter. Allocation coverage is 78 percent, the shared platform cost has no documented split method, and the normalized total still differs from the provider invoice by about 2 percent. The CFO asks for a plan.
+question: Which plan fits the invoicing and chargeback capability?
+options:
+- id: a
+  text: Post the chargeback next quarter and true up any differences in the following period after close.
+- id: b
+  text: Charge back the allocated 78 percent now and leave the rest in a central budget.
+- id: c
+  text: Publish showback now, then move to chargeback once coverage, methods and reconciliation hold.
+- id: d
+  text: Skip showback entirely, since chargeback is the more mature form of reporting.
+answer:
+- c
+explanation:
+  correct: Showback is always required and chargeback depends on organizational accounting policy, so the practice can publish shares immediately without posting them. The framework ties chargeback to allocation decisions, including the granularity of ownership and whether a cost center can be designated, and it treats reconciliation to the invoice as part of the invoicing process. Fixing those three gaps first is the plan.
+  wrong:
+    a: Trueing up later moves money between cost centers after their books close. Provider invoices arrive days after month end and usage data can arrive later, so unreconciled postings create exactly those corrections.
+    b: Posting a partial chargeback leaves the shared cost with no method and no owner, which is the gap the shared cost strategy exists to close.
+    d: The framework states that neither type of reporting should be considered more mature than the other, and that chargeback is not always required.
+sources:
+- url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
+  title: Invoicing and Chargeback (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - showback is always required in any finops practice, but chargeback is dependent on organizational accounting policies
+  - neither type of reporting should be considered more mature than the other
+- url: https://www.finops.org/framework/capabilities/allocation/
+  title: Allocation (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - define mechanisms to share costs for each shared cost item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: focp-q-0021
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A manufacturer wants one optimization playbook for its public cloud, SaaS, data center, and AI spending. The sponsor argues that because the FinOps Framework capabilities are the same everywhere, the same tactics should apply.
+question: Which statement is the most accurate response?
+options:
+- id: a
+  text: 'The sponsor is right: the capabilities are identical, so one set of tactics applies to every category.'
+- id: b
+  text: The capabilities keep the same goal, but their inputs, KPIs, maturity, and measures of success vary by scope and category, so the tactics differ.
+- id: c
+  text: Only public cloud spending can be optimized, so the other categories should be reported only.
+- id: d
+  text: Categories affect reporting formats only; optimization decisions are the same across them.
+answer:
+- b
+explanation:
+  correct: The framework states that while the goal of a capability remains consistent, its inputs, KPIs, maturity, and measures of success may vary by scope, and that each technology category has its own procurement models, pricing constructs, cost visibility characteristics, and operational dynamics. The same capability therefore produces different work in each category.
+  wrong:
+    a: A common capability set is not a common tactic. Resizing an instance has no equivalent for a SaaS seat or a depreciating server.
+    c: The framework publishes guidance for public cloud, SaaS, data center, data cloud platforms, and AI, and applies capabilities in each.
+    d: Procurement and pricing differ by category, which changes the decisions themselves, not only the reporting format.
+sources:
+- url: https://www.finops.org/framework/technology-categories/
+  title: Technology Categories (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - each with its own procurement models, pricing constructs, cost visibility characteristics, and operational dynamics
+  - technology categories represent types of technology through which organizations consume and spend
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - while the goal of the capability remains consistent, its inputs, kpis, maturity, and measures of success may vary by scope
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

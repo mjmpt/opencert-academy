@@ -1,0 +1,43 @@
+id: focp-q-0080
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A newly appointed FinOps lead at a regional hospital is asked to draft the first training plan for the practice. The organization has engineering, finance, procurement and product staff who all touch technology cost, and the lead wants the plan to follow the FinOps Framework rather than a generic course catalog.
+question: Which approach matches the functional activities of the FinOps education and enablement capability?
+options:
+- id: a
+  text: Deliver one introductory course to all employees and track attendance.
+- id: b
+  text: Hand the curriculum to HR and stop delivering FinOps training internally.
+- id: c
+  text: Document training needs by persona and team before choosing programs.
+- id: d
+  text: Purchase certification vouchers for every engineering job role.
+answer:
+- c
+explanation:
+  correct: 'The capability''s functional activities begin with organizational alignment: define and document training or enablement needs by persona, then by team, coordinate with organizational training and development programs, and coordinate on job definitions, skills and role descriptions. Choosing programs comes after that step.'
+  wrong:
+    a: A single course for everyone skips the persona step. The framework treats training, skill development and practical activities as targeted at personas, not at a general audience.
+    b: The FinOps team coordinates with HR and internal training organizations on job descriptions and onboarding, but the capability remains a FinOps practice capability. Handing it over removes the alignment work the framework describes.
+    d: Certifications are named as one way to provide a baseline understanding of FinOps. Buying vouchers for one job family is not how the framework describes defining needs, and certification is not required for every persona.
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-education-enablement/
+  title: FinOps Education & Enablement (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - define and document training or enablement needs by persona
+  - training, skill development, and practical activities that enable teams
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0049
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The order service costs $21,000 a month in direct cost and processes 750,000 orders. A shared platform bill of $18,000 is allocated to it at 50 percent of the bill, based on a measured usage driver. The product owner wants a fully loaded cost per order."
+question: "What is the fully loaded cost per order?"
+options:
+- id: a
+  text: "$0.04"
+- id: b
+  text: "$0.028"
+- id: c
+  text: "$0.052"
+- id: d
+  text: "$0.09"
+answer:
+- a
+explanation:
+  correct: "The allocated share is 50 percent of $18,000, which is $9,000. Add the direct cost of $21,000 to get $30,000, then divide by 750,000 orders. The result is $0.04 per order."
+  wrong:
+    b: "This is the direct cost alone, $21,000 divided by 750,000 orders. It leaves out the allocated share of the platform, so it is not a fully loaded figure."
+    c: "This charges the whole $18,000 platform bill to the order service, giving $39,000 divided by 750,000 orders. Only the 50 percent share belongs to this product."
+    d: "This is the correct figure for a different cost base and volume, and it does not follow from the numbers in the stem."
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: "Unit Economics (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "unit metrics incorporate fully loaded costs"
+  - "define allocation rules and cost structures supporting fully loaded business unit metrics"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0059
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform lead says pre-production environments must run 24 hours a day because a developer might need one at any time. Monitoring shows no traffic outside 08:00 to 19:00 on weekdays."
+question: "What does the framework recommend for this case?"
+options:
+- id: a
+  text: "Pre-production resources are the biggest targets and should require scheduled start and stop at launch when feasible."
+- id: b
+  text: "Pre-production environments should be excluded from optimization because of development needs, since a developer can require an environment at any hour."
+- id: c
+  text: "Pre-production environments should be covered by a commitment so the rate is lower."
+- id: d
+  text: "Pre-production environments should be rightsized only, since scheduling breaks test runs."
+answer:
+- a
+explanation:
+  correct: "The framework is explicit that pre-production resources are the biggest targets and should always require scheduled start and stop at launch when feasible, and that scheduling the time when an environment or resource runs saves both cost and environmental impact."
+  wrong:
+    b: "The framework names pre-production as the first target, not an exception. A stated development need is handled with a named exception window, not by leaving the estate running."
+    c: "A commitment lowers the rate but leaves the idle hours billing, and it removes the incentive to schedule the environments at all."
+    d: "Scheduling is the lever the framework recommends first for this pattern. Rightsizing changes size, not hours, and still requires a disruption to apply."
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "pre-production resources are the biggest targets"
+  - "scheduling the time when an environment or resource runs saves both cost and environmental impact"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

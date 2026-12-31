@@ -1,0 +1,43 @@
+id: focp-q-0015
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A practice documents three awkward shared-cost cases, estimates the effort to resolve each one, and decides to leave them unresolved for the coming year while it works on forecasting. The shared cost is documented and visible in every report.
+question: Which maturity level and reasoning fits this decision?
+options:
+- id: a
+  text: Walk, because identifying difficult edge cases and adopting informed ignoring is a walk characteristic.
+- id: b
+  text: Crawl, because unresolved edge cases show that only basic processes exist.
+- id: c
+  text: Run, because automation is the preferred approach and the cases are documented.
+- id: d
+  text: The model does not cover decisions to leave a known issue unresolved.
+answer:
+- a
+explanation:
+  correct: The walk characteristics include difficult edge cases being identified with a decision not to address them, described in the framework as informed ignoring, along with an estimate of the effort to resolve the ones that threaten the organization. Documenting the cases and choosing to defer them is that behavior.
+  wrong:
+    b: Crawl describes basic processes with plans to address low hanging fruit. It is not defined by unresolved edge cases.
+    c: Run requires difficult edge cases to be addressed, so a deliberate decision to leave three unresolved cannot be run.
+    d: The framework names informed ignoring explicitly in the walk characteristics, so the model does cover the decision.
+sources:
+- url: https://www.finops.org/framework/maturity-model/
+  title: FinOps Maturity Model (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
+  - capability is understood and followed within the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

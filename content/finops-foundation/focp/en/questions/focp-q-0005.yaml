@@ -1,0 +1,43 @@
+id: focp-q-0005
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Four product teams at a media company each negotiated their own discount with the same cloud provider. The discounts differ, two contracts overlap, and the finance lead proposes that one central team handle all commitment and discount negotiations.
+question: Which principle best supports the finance lead's proposal?
+options:
+- id: a
+  text: Everyone takes ownership for their technology usage.
+- id: b
+  text: Business value drives technology decisions.
+- id: c
+  text: FinOps should be enabled centrally.
+- id: d
+  text: Teams need to collaborate.
+answer:
+- c
+explanation:
+  correct: The framework states that a centralized FinOps function encourages, evangelizes, and enables best practices, and that rate, commitment, and discount optimization are best centralized to take advantage of economies of scale and to let engineers stay focused on optimizing usage. That is precisely the finance lead's proposal.
+  wrong:
+    a: Ownership at the edge concerns the decision to use a resource. It does not argue for separate negotiations with the same vendor, and the principle explicitly supports central rate work.
+    b: Business value drives technology decisions is the principle behind unit metrics and trade-offs. It does not address who negotiates a discount.
+    d: Collaboration is required in any arrangement, but it does not by itself justify centralizing negotiations. The specific support for centralized rate work comes from the enablement principle.
+sources:
+- url: https://www.finops.org/framework/principles/
+  title: FinOps Principles (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops should be enabled centrally
+  - rate, commitment, and discount optimization are best centralized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

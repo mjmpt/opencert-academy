@@ -1,0 +1,43 @@
+id: focp-q-0089
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A consultancy is setting up executive strategy alignment for a client whose technology spend now spans cloud, SaaS, AI, licensing and data center. The sponsor asks which audience the capability is written for.
+question: Which audience does the framework name for executive strategy alignment?
+options:
+- id: a
+  text: C-level executives who approve the annual technology budget and sign off each quarterly reforecast.
+- id: b
+  text: Engineering managers who own the largest cloud accounts.
+- id: c
+  text: Procurement leads who negotiate vendor contracts.
+- id: d
+  text: Executive leaders typically one level below C-level, and FinOps teams partnering with them.
+answer:
+- d
+explanation:
+  correct: The framework states that the guidance is intended for executive leaders, typically one level below C-level (VP, SVP or EVP), who shape and sponsor the FinOps practice, and also for FinOps teams partnering with those leaders to support alignment through decision support, shared accountability and business-relevant measures.
+  wrong:
+    a: The framework places the audience one level below C-level, at VP, SVP or EVP, rather than at the C-suite itself. The distinction is stated directly in the definition.
+    b: Engineering managers own accounts and act on usage, but this capability is about connecting spend to business strategy at the executive level.
+    c: Procurement is an allied persona for licensing and contracts. It is not the audience named for executive strategy alignment.
+sources:
+- url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
+  title: Executive Strategy Alignment (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - typically one level below c-level
+  - executive strategy alignment connects technology-related spend, usage and adoption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

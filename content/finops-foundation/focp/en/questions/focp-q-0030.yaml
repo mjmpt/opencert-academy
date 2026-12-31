@@ -1,0 +1,43 @@
+id: focp-q-0030
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Northwind's engineering teams never open the FinOps dashboard. Cost questions arrive at the central team by chat, and the analyst spends two days a week answering the same five questions about the same three services.
+question: Which change matches the reporting maturity the framework describes?
+options:
+- id: a
+  text: Require engineering leads to attend the monthly cost review and take the questions offline.
+- id: b
+  text: Restrict dashboard access to Finance and route all engineering requests through Finance.
+- id: c
+  text: Push the cost metrics into the dashboards and work queues engineering already uses, on a curated dataset.
+- id: d
+  text: Add more filters to the central dashboard so the analyst can answer the five questions faster each week.
+answer:
+- c
+explanation:
+  correct: The framework describes mature reporting as analytics results pushed into dashboards and work queues used by engineering teams, and it measures success by self-service and reduced investigative time. Putting the number where the work happens is the shift, and a curated dataset is what makes self-service safe.
+  wrong:
+    a: A meeting moves the questions, it does not move the data. The analyst still answers them, and now does it in a room.
+    b: Routing engineering requests through Finance adds a step to the current bottleneck and delays the answers further.
+    d: Faster answers to the same five questions leave the analyst as the delivery mechanism, which is the crawl pattern.
+sources:
+- url: https://www.finops.org/framework/capabilities/reporting-analytics/
+  title: Reporting and Analytics (FinOps Foundation)
+  checked: 2026-12-31
+  expect:
+  - analytics results are pushed into dashboards and work queues used by engineering teams
+  - most (if not all) teams find value in self-service reporting and analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

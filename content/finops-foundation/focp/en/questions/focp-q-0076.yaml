@@ -1,0 +1,43 @@
+id: focp-q-0076
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A chief financial officer wants each business unit's FinOps assessment score included in the unit's annual performance rating. The FinOps lead is asked to add a scoring column for that purpose and to share unit level results with all managers."
+question: "What is the strongest reason, grounded in the framework, to resist this use of the results?"
+options:
+- id: a
+  text: "Assessment results are not comparable between business units, so the scores would be misleading."
+- id: b
+  text: "The framework requires assessment results to stay confidential to the core FinOps team."
+- id: c
+  text: "The assessment depends on honest dialogue, which a performance rating would undermine."
+- id: d
+  text: "Assessment scores measure tooling maturity only, so they say nothing about a business unit's performance."
+answer:
+- c
+explanation:
+  correct: "The framework describes a secondary goal of the assessment: fostering collaboration and understanding across personas and organizational hierarchies, promoting good behavior and common terminology. It asks product, finance, procurement and engineering personas to bring open and honest dialogue and to speak freely about their knowledge of a capability. A performance rating turns that honesty into a risk, and the assessment loses the evidence it is built on."
+  wrong:
+    a: "Comparability depends on format. The framework asks for a consistent format so results can be compared between target groups and over time, so this claim is not the reason."
+    b: "The framework does not require confidentiality. At run it asks for results of business unit assessments to be shared back to the central team and with partner teams."
+    d: "Assessment covers all FinOps capabilities, not tooling alone, so this understates what the scores describe."
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-assessment/
+  title: "FinOps Assessment (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "foster collaboration and understanding across personas and organizational hierarchies"
+  - "i will bring open and honest dialogue to the assessments and speak freely with my knowledge on a specific capability"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

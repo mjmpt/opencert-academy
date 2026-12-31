@@ -1,0 +1,44 @@
+id: focp-q-0014
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer allocates 88 percent of spend to known owners and forecasts within 6 percent of actuals. Anomaly detection has alerts but no review cadence. Leadership wants every capability at run maturity within a year.
+question: Which advice is consistent with the FinOps maturity model?
+options:
+- id: a
+  text: Move every capability to run within the year, because run is the target state for a mature practice.
+- id: b
+  text: Pause all other work until allocation reaches 90 percent, then start anomaly detection.
+- id: c
+  text: Prioritize the capabilities that provide the highest business value, and accept that a capability meeting its measure of success needs no further investment.
+- id: d
+  text: Report every capability below 90 percent allocation as crawl regardless of its other evidence.
+answer:
+- c
+explanation:
+  correct: The framework states that an organization's goal should never be simply to achieve run maturity in every capability, and asks practitioners to prioritize the capabilities that provide the highest business value. The retailer's forecast already meets a strong measure of success, while anomaly detection has no review cadence and is the more valuable next move.
+  wrong:
+    a: The model explicitly rejects run everywhere as a goal. Effort spent maturing a capability that already meets its measure of success can provide no benefit.
+    b: Nothing in the framework makes one capability's threshold a gate for another. Allocation at 88 percent already sits in the walk sample range, and anomaly detection can proceed in parallel.
+    d: The level comes from the evidence for each capability. Allocation at 88 percent matches the walk sample goal, and other evidence matters as well.
+sources:
+- url: https://www.finops.org/framework/maturity-model/
+  title: FinOps Maturity Model (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - prioritize maturing the capabilities that provide your organization the highest business value
+  - every capability and functional activity can be at a different level of maturity
+  - able to allocate at least 85% of cost to known owner commitments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

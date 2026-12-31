@@ -1,0 +1,49 @@
+id: focp-q-0016
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new practitioner is asked to explain how the team defines its FinOps scopes. A colleague suggests that a scope is simply the company's main cloud subscription.
+question: Which statement best describes a FinOps scope?
+options:
+- id: a
+  text: A scope is the main cloud subscription, since that is where most technology spend sits.
+- id: b
+  text: Scopes must not overlap, so each cost center belongs to exactly one scope.
+- id: c
+  text: A new scope should be created for every question leadership raises about spend.
+- id: d
+  text: A scope is a defined segment of spending aligned to business constructs such as a product, cost center, or environment.
+answer:
+- d
+explanation:
+  correct: The framework defines a FinOps scope as a defined segment of spending across technology categories, aligned to business constructs such as product, cost center, or environment, that guides the application of FinOps. It establishes the decision context and a shared reference for stakeholders.
+  wrong:
+    a: A subscription is an infrastructure boundary. The framework states that scopes reflect decision context, not infrastructure boundaries.
+    b: Scopes are not always mutually exclusive. Technology usage may sit in more than one scope when different business outcomes apply.
+    c: New scopes should be introduced only when a distinct business outcome, constraint, or decision context requires them, and maintaining many scopes introduces overhead.
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops scopes establish the decision context and a shared reference
+  - scopes reflect decision context, not infrastructure boundaries
+  - finops scopes are not always mutually exclusive
+- url: https://www.finops.org/framework/
+  title: FinOps Framework (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - a finops scope is a defined segment of spending across technology categories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

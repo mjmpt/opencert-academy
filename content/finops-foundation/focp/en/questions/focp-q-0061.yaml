@@ -1,0 +1,43 @@
+id: focp-q-0061
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A storage review ranks four datasets by latent inefficiency before proposing lifecycle rules to the platform team."
+question: "Which dataset has relatively high latent inefficiency according to the framework?"
+options:
+- id: a
+  text: "Encrypted data stored in the tier its access pattern requires."
+- id: b
+  text: "Recently written data held in the performance tier that reads it daily."
+- id: c
+  text: "Deduplicated and compressed data sitting in an archive tier."
+- id: d
+  text: "Infrequently accessed data stored in a high cost, high performance tier."
+answer:
+- d
+explanation:
+  correct: "The framework gives this exact case: data that is infrequently accessed but stored in a high cost, high performance storage tier has relatively high latent inefficiency, because the tier is priced for an access pattern the data does not have."
+  wrong:
+    a: "The framework states that encrypted data has relatively low or no latent inefficiency, since there is nothing left to reclaim."
+    b: "Data in the tier its access pattern requires is well matched. The framework's high-inefficiency examples are about a mismatch between storage and use."
+    c: "Compression and deduplication have already removed the easy savings. The framework's high-inefficiency example on compression is highly compressible but uncompressed data."
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "highly compressible but uncompressed data has relatively high latent inefficiency"
+  - "for some resource types, such as storage, it may be necessary to estimate latent inefficiency"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

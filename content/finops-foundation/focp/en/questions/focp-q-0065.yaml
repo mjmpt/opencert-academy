@@ -1,0 +1,43 @@
+id: focp-q-0065
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A software vendor asks for a licence review. The team finds 52 processor cores in use against an entitlement of 48."
+question: "How does the framework describe this position?"
+options:
+- id: a
+  text: "Under-deployment, which is shelfware and waste."
+- id: b
+  text: "A billing error, because licences are charged by the seat only."
+- id: c
+  text: "A normal position, since licences allow true ups at no additional cost."
+- id: d
+  text: "Over-deployment, which is a compliance risk."
+answer:
+- d
+explanation:
+  correct: "The framework defines this capability around minimizing over-deployment, which it labels a compliance risk, and under-deployment, which it labels shelfware and waste. Using more than the entitlement is over-deployment, and the framework notes that audits and compliance can be called for when more licences are used than are allowed."
+  wrong:
+    a: "Under-deployment is the opposite case: licences paid for and not used. Here more is in use than the contract allows."
+    b: "The framework lists several variable cost elements, including charging by the seat, by the user, by the core, and by the amount of storage. This is a licence position, not a billing error."
+    c: "True ups let an organization increase the number of licences it pays for. They do not make excess usage free, and penalties can attach if more licences are used than are allowed."
+sources:
+- url: https://www.finops.org/framework/capabilities/licensing-saas/
+  title: "Licensing & SaaS (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "minimize over-deployment (a compliance risk) or under-deployment (shelfware/waste)"
+  - "audits and compliance can be called for"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

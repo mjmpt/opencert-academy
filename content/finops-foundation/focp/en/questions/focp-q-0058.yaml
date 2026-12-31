@@ -1,0 +1,43 @@
+id: focp-q-0058
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An analyst is sorting optimization opportunities into the categories the framework lists for usage optimization."
+question: "Which opportunity is an example of waste reduction?"
+options:
+- id: a
+  text: "Scheduling a test environment to stop outside working hours."
+- id: b
+  text: "Removing storage volumes that were provisioned but are no longer attached or used."
+- id: c
+  text: "Reducing the size of a database that cannot scale and runs at low utilization."
+- id: d
+  text: "Running a batch job at night, when compute is cheaper."
+answer:
+- b
+explanation:
+  correct: "Waste reduction removes resources and usage that were created or provisioned but are no longer needed or being used. The framework's examples include stranded storage volumes, excessive backups or snapshots, unused sandbox resources, redundant licences, and inactive SaaS user entitlements."
+  wrong:
+    a: "That is workload management, which makes resources run only when the workload requires them."
+    c: "That is rightsizing, which reduces the size, scale, or service tier of a resource that cannot scale."
+    d: "That is temporal shifting, which moves processes not bound to a specific time to a cheaper or lower-carbon window."
+sources:
+- url: https://www.finops.org/framework/capabilities/usage-optimization/
+  title: "Usage Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "stranded storage volumes, excessive backups or snapshots"
+  - "removing resources and usage that were created or provisioned but are no longer needed"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

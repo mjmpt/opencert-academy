@@ -1,0 +1,88 @@
+# FinOps Certified Practitioner (FOCP). Facts read on the FinOps Foundation framework pages,
+# the learn.finops.org self-paced and exam-only pages, and the training FAQ on 2026-12-31.
+# The FinOps Foundation publishes no weighted exam blueprint: the exam is aligned to the
+# FinOps Framework, so the four framework domains and their 22 capabilities are the
+# objectives, plus the framework foundation pages (principles, personas, phases, maturity,
+# scopes, technology categories). Capability and foundation names are the vendor's own.
+checked: 2026-12-31
+
+exams:
+  - id: focp
+    vendor: FinOps Foundation
+    name: "FinOps Certified Practitioner (FOCP)"
+    code: FOCP
+    archetype: gov-mgmt
+    version: "FinOps Framework 2026"
+    target_for_content: true
+    version_notes: "The FinOps Foundation publishes no numbered exam blueprint. The exam is aligned to the FinOps Framework, whose current edition is the 2026 framework (framework poster dated March 2026). Objectives follow the four published domains and 22 capabilities plus the framework foundation pages."
+    exam_languages: [en]
+    language_notes: "Checked 2026-12-31. The training FAQ states that all courses and certifications are offered in English and that the FinOps Certified Practitioner certification course and exam are also offered in Japanese. Only the English edition is published so far; the vendor language list stays at English until a Japanese edition exists. Browser translation is offered by the vendor as a study aid, not as an exam language."
+    question_count: "50"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "to confirm (75% on the self-paced course page, 80% on the standalone exam page)"
+    aliases: ["FOCP", "FinOps Certified Practitioner", "FinOps Practitioner", "FinOps Foundation FOCP", "FinOps certification"]
+    practice: { questions: 50, minutes: 60, percent: true, pass: 80, note: "Matches the published 50-question, one-hour, unproctored format. The two vendor pages disagree on the pass mark (75% with the self-paced course, 80% exam only), so practice uses the stricter 80%." }
+    price_usd: "325 (exam only); 500 (self-paced course and exam)"
+    retirement: not stated
+    renewal: "Recertification exam; the credential is valid for 24 months"
+    level: fundamentals
+    notes: "Three attempts within 12 months of purchase. Self-paced course access runs for 12 months. The exam is not proctored."
+    sources:
+      - https://www.finops.org/framework/
+      - https://www.finops.org/framework/domains/
+      - https://www.finops.org/framework/capabilities/
+      - https://www.finops.org/framework/principles/
+      - https://www.finops.org/framework/personas/
+      - https://www.finops.org/framework/phases/
+      - https://www.finops.org/framework/maturity-model/
+      - https://www.finops.org/framework/scopes/
+      - https://www.finops.org/framework/technology-categories/
+      - https://learn.finops.org/path/finops-certified-practitioner-self-paced
+      - https://learn.finops.org/finops-certified-practitioner-certification-exam
+      - https://learn.finops.org/training-certification/training-faqs/
+    domains:
+      - id: focp-1
+        name: FinOps foundations
+        objectives:
+          - { id: focp-1.1, name: "What FinOps is and the problem it solves" }
+          - { id: focp-1.2, name: "FinOps Principles" }
+          - { id: focp-1.3, name: "FinOps Personas" }
+          - { id: focp-1.4, name: "FinOps Phases" }
+          - { id: focp-1.5, name: "FinOps Maturity Model" }
+          - { id: focp-1.6, name: "FinOps Scopes" }
+          - { id: focp-1.7, name: "Technology Categories" }
+      - id: focp-2
+        name: Understand Usage & Cost
+        objectives:
+          - { id: focp-2.1, name: "Data Ingestion" }
+          - { id: focp-2.2, name: "Allocation" }
+          - { id: focp-2.3, name: "Reporting & Analytics" }
+          - { id: focp-2.4, name: "Anomaly Management" }
+      - id: focp-3
+        name: Quantify Business Value
+        objectives:
+          - { id: focp-3.1, name: "Planning & Estimating" }
+          - { id: focp-3.2, name: "Forecasting" }
+          - { id: focp-3.3, name: "Budgeting" }
+          - { id: focp-3.4, name: "KPIs & Benchmarking" }
+          - { id: focp-3.5, name: "Unit Economics" }
+      - id: focp-4
+        name: Optimize Usage & Cost
+        objectives:
+          - { id: focp-4.1, name: "Architecting & Workload Placement" }
+          - { id: focp-4.2, name: "Rate Optimization" }
+          - { id: focp-4.3, name: "Usage Optimization" }
+          - { id: focp-4.4, name: "Sustainability" }
+          - { id: focp-4.5, name: "Licensing & SaaS" }
+      - id: focp-5
+        name: Manage the FinOps Practice
+        objectives:
+          - { id: focp-5.1, name: "FinOps Practice Operations" }
+          - { id: focp-5.2, name: "Governance, Policy & Risk" }
+          - { id: focp-5.3, name: "FinOps Assessment" }
+          - { id: focp-5.4, name: "Automation, Tools & Services" }
+          - { id: focp-5.5, name: "FinOps Education & Enablement" }
+          - { id: focp-5.6, name: "Invoicing & Chargeback" }
+          - { id: focp-5.7, name: "Intersecting Disciplines" }
+          - { id: focp-5.8, name: "Executive Strategy Alignment" }

@@ -1,0 +1,43 @@
+id: focp-q-0047
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team is building its unit economics dashboard and has four candidate metrics: cost per gigabyte stored, cost per token, cost per case resolved and cost to serve."
+question: "Which pair are business unit metrics?"
+options:
+- id: a
+  text: "Cost per gigabyte stored and cost per token"
+- id: b
+  text: "Cost per gigabyte stored and cost per case resolved"
+- id: c
+  text: "Cost per token and cost to serve"
+- id: d
+  text: "Cost per case resolved and cost to serve"
+answer:
+- d
+explanation:
+  correct: "The framework sorts unit metrics into two broad categories. Business unit metrics include cost per tenant, cost per transaction, cost to serve and cost per case resolved. Resource efficiency metrics include cost per gigabyte stored, cost per gigabyte transferred, cost per virtual CPU, cost per seat used and cost per token."
+  wrong:
+    a: "Both of these are resource efficiency metrics that engineering can control directly inside its domain."
+    b: "Cost per gigabyte stored is a resource efficiency metric. Only the case resolved measure belongs to the business unit family."
+    c: "Cost per token is a resource efficiency metric. Cost to serve is the business unit metric in this pair."
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: "Unit Economics (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "resource efficiency unit metrics"
+  - "cost per tenant, cost per transaction, cost to serve, cost per case resolved"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

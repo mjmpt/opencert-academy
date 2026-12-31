@@ -1,0 +1,43 @@
+id: focp-q-0040
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team's quarterly spend forecast lands within two percent of actuals. The FinOps analyst then finds that the model assumed twice as many GPU hours as were used, while storage was under-forecast by a similar amount in cost terms. The total variance looked healthy."
+question: "Which measure would have exposed the planning error, and why?"
+options:
+- id: a
+  text: "Forecast drift rate, because it compares the current model with the previous version for the same scope"
+- id: b
+  text: "Forecast accuracy rate (usage) by service or SKU, because spend accuracy nets price and mix"
+- id: c
+  text: "Forecast accuracy rate (spend), because it is the only measure built on actual billing data"
+- id: d
+  text: "CSP cloud budget burn rate, because it shows how fast the budget is being consumed"
+answer:
+- b
+explanation:
+  correct: "The framework describes a forecast accuracy rate for usage that compares forecasted and actual cloud usage for a specific service name, service category, service subcategory or SKU. Measuring at that level keeps an over-forecast in one service from being cancelled out by an under-forecast in another, which is what happened here."
+  wrong:
+    a: "Drift compares a forecast with an earlier forecast. It would show that the model changed, not that the quantity assumed for one service was wrong."
+    c: "Spend accuracy is the measure that looked healthy. It nets price, mix and volume into a single number, which is why two large errors in opposite directions hid each other."
+    d: "The burn rate tracks consumption of an allocated budget over time. It is a budgeting measure and does not compare forecast quantities with actual quantities."
+sources:
+- url: https://www.finops.org/framework/capabilities/forecasting/
+  title: "Forecasting (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "forecast accuracy rate (usage)"
+  - "compares forecasted vs. actual cloud usage"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: focp-q-0017
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The chief executive asks the FinOps practitioner what the company spends on AI. Two AI features are billed inside a SaaS contract and one runs on a data cloud platform.
+question: What should the practitioner do first?
+options:
+- id: a
+  text: Create an AI scope covering every resource with an AI tag in the cloud account.
+- id: b
+  text: Ask why the information is requested and what outcome the business is trying to achieve, using a technique such as the five whys.
+- id: c
+  text: Add an AI section to the monthly cost report and review it next quarter.
+- id: d
+  text: Ask engineering to re-tag all resources so that AI spend is identifiable.
+answer:
+- b
+explanation:
+  correct: The scopes page states that FinOps scopes are not created because a topic is interesting, and that the practitioner's role is to understand why the information is requested and what outcome the business is trying to achieve. Techniques such as the five whys draw out that context before a scope is defined.
+  wrong:
+    a: A tag query would miss the two features billed inside a SaaS contract and the work on the data cloud platform, and it would define the scope by technology rather than by decision.
+    c: Adding a section to a monthly report answers a question with a view, without establishing the decision the scope would support.
+    d: Re-tagging is a data task that follows a decision about what the scope is for. It also cannot tag spend inside a SaaS contract that carries no resource tags.
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - finops scopes are not created because a topic is interesting
+  - techniques such as the five whys can be used to draw out this context
+  - only create a new scope when it enables better decisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: focp-q-0044
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team cancels a planned expansion of 30 virtual machines that had been approved but never purchased. The platform lead wants to report the money as a saving on the current run rate."
+question: "How should the claim be classified?"
+options:
+- id: a
+  text: "Cost savings, because the invoice will be lower than it would have been"
+- id: b
+  text: "Cost avoidance, because the spend was planned and never entered the run rate"
+- id: c
+  text: "Cost reduction, because the estate is smaller than it was last quarter"
+- id: d
+  text: "An anomaly-detected cost avoidance, because the expansion was never bought or provisioned"
+answer:
+- b
+explanation:
+  correct: "The framework defines cost avoidance as future expenditure prevented, not a reduction from the existing run rate, which is cost savings. The machines were approved but never bought, so the counterfactual is spend that never appeared, and the claim needs a documented baseline rather than an invoice comparison."
+  wrong:
+    a: "Savings compare the new run rate with the previous one for the same usage. The run rate never included these machines, so there is nothing to reduce."
+    c: "Cost reduction describes a lower run rate than before. The estate is unchanged by cancelling a purchase that never happened."
+    d: "Anomaly-detected cost avoidance is a specific measure for spend that was identified and corrected as an anomaly. A cancelled expansion is a planned avoidance case, not an anomaly."
+sources:
+- url: https://www.finops.org/framework/capabilities/kpis-benchmarking/
+  title: "KPIs & Benchmarking (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "cost avoidance is future expenditure prevented"
+  - "not a reduction from the existing run rate"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

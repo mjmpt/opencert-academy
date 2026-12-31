@@ -1,0 +1,43 @@
+id: focp-q-0048
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A subscription billing platform wants a unit metric for a conversation with the product owner about packaging and pricing. The engineering team already reports cost per virtual CPU and cost per gigabyte stored."
+question: "Which metric fits the product owner's conversation best, and why?"
+options:
+- id: a
+  text: "Cost per virtual CPU, because it is already measured and engineering can act on it in design reviews"
+- id: b
+  text: "Cost per transaction, because a business unit metric gives context for tradeoffs across cost, speed and risk"
+- id: c
+  text: "Cost per gigabyte transferred, because network and storage are usually the largest cost lines"
+- id: d
+  text: "Cost per service request, because a technical measure scales directly with the traffic the platform handles"
+answer:
+- b
+explanation:
+  correct: "The framework states that implementing business unit metrics provides broader organizational context, enabling leadership and product owners to make explicit tradeoffs across cost, speed, quality and risk, and that this is often an indicator of higher maturity. Cost per transaction is one of the business unit metrics the framework names."
+  wrong:
+    a: "Cost per virtual CPU is a resource efficiency metric. It is controllable by engineering but does not express the value or cost of a unit of business activity that a packaging decision needs."
+    c: "Cost per gigabyte transferred is another resource efficiency metric, and the stem gives no evidence about which cost lines are largest."
+    d: "Cost per service request is a technical measure. It supports engineering design decisions rather than packaging and pricing tradeoffs."
+sources:
+- url: https://www.finops.org/framework/capabilities/unit-economics/
+  title: "Unit Economics (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "implementing business unit metrics provides broader organizational context"
+  - "make explicit tradeoffs across cost, speed, quality, and risk"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

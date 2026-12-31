@@ -1,0 +1,43 @@
+id: focp-q-0051
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Northwind Logistics is designing a new route-planning service and has not chosen a compute platform yet. A junior analyst asks which capability covers the choice between a container platform, a managed queue, and virtual machines at this stage."
+question: "Which FinOps capability covers this decision?"
+options:
+- id: a
+  text: "Rate optimization, because the choice determines which discount instruments are available later."
+- id: b
+  text: "Usage optimization, because the chosen resources will need rightsizing after launch."
+- id: c
+  text: "Architecting and workload placement, because the design and placement of the workload is being decided."
+- id: d
+  text: "Licensing and SaaS, because a managed service may carry licence terms that must be reconciled at renewal and may sit outside the platform agreement."
+answer:
+- c
+explanation:
+  correct: "The framework describes this capability as evaluating and directing workload placement within and across technology categories, and it applies to new workload demand. Value and cost efficiency is best achieved by architecting it into a system's design, so a platform choice made before build belongs here."
+  wrong:
+    a: "Rate optimization manages the rates paid for resources that have already been selected. No rate or commitment is being compared in this scenario."
+    b: "Usage optimization adjusts resources that exist, through sizing, scheduling, or configuration. Nothing is running yet, so there is no utilization to optimize."
+    d: "Licensing and SaaS applies where software licences or subscriptions are bought or consumed. The decision here is which compute platform to build on."
+sources:
+- url: https://www.finops.org/framework/capabilities/architecting-workload-placement/
+  title: "Architecting & Workload Placement (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "evaluating and directing workload placement within and across technology categories"
+  - "value and cost efficiency is best achieved by architecting it into a system"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

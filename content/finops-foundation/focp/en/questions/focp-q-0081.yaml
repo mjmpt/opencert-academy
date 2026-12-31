@@ -1,0 +1,43 @@
+id: focp-q-0081
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics firm runs cost-awareness sessions inside individual teams, chosen by each team based on its own needs. Team leaders assign responsibilities that develop FinOps skills, the content covers account organization, cost allocation and ownership, and a few terms are defined but most are not shared across teams. Attendance is voluntary.
+question: Which maturity level does this description match for the FinOps education and enablement capability?
+options:
+- id: a
+  text: Crawl
+- id: b
+  text: Walk
+- id: c
+  text: Run
+- id: d
+  text: Walk for engineering and crawl for finance
+answer:
+- a
+explanation:
+  correct: The crawl description places enablement within specific teams or functions, based on the specific needs of each team, covering basic processes such as metadata and account organization, cost allocation, ownership and accountability, with team leaders assigning responsibilities and only some common terms defined. Every detail in the scenario comes from that description.
+  wrong:
+    b: Walk requires initiatives that extend across teams to promote mutual understanding and collaboration, a broader range of processes such as forecasting and managing shared costs, and a common repository of terminology available to all personas. None of those is present.
+    c: Run requires enterprise-wide enablement driven by executives, training required for all personas, and awareness built into job requirements and onboarding. The scenario is far below that.
+    d: The maturity model is applied to the practice, and the described practice has no cross-team activity to justify a walk rating anywhere. Splitting the rating by persona is not a distinction the model makes.
+sources:
+- url: https://www.finops.org/framework/capabilities/finops-education-enablement/
+  title: FinOps Education & Enablement (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - enablement occurs within specific teams/functions themselves
+  - some common terms are defined, but many terms are not well understood
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

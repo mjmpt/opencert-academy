@@ -1,0 +1,43 @@
+id: focp-q-0057
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An architect asks why the framework treats spot capacity as both a rate lever and a usage optimization."
+question: "Which explanation fits the framework's reasoning?"
+options:
+- id: a
+  text: "Spot is priced like a commitment and therefore carries coverage obligations."
+- id: b
+  text: "Spot is a negotiated discount, so procurement manages it through the contract."
+- id: c
+  text: "Spot changes the rate only, and the workload stays exactly as it is."
+- id: d
+  text: "Spot changes the rate and requires the workload to change so that it can tolerate a recall."
+answer:
+- d
+explanation:
+  correct: "The framework states that spot can also be considered usage optimization because it does involve changing the workload to support and use the offering. The discount is real, and so is the engineering change needed to survive a recall."
+  wrong:
+    a: "Spot is not a commitment and carries no coverage obligation. The framework describes commitments as covering resources or spend over a term, which is a different instrument."
+    b: "Negotiated discounts are organization-specific terms managed by procurement. Spot capacity is offered by the provider to any buyer and purchased per instance."
+    c: "That is the opposite of the framework's point. The reason spot appears in both capabilities is that the workload has to change."
+sources:
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "spot can also be considered usage optimization"
+  - "assist with understanding where it will provide value in excess of the risk and architectural work required"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

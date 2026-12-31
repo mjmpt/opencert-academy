@@ -1,0 +1,43 @@
+id: focp-q-0010
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics firm is building its first weekly cost cycle. The analyst has a billing export, a tagging standard, and a question from the operations director about cost per shipment on the busiest lanes.
+question: Which activity belongs in the inform phase?
+options:
+- id: a
+  text: Stopping fourteen idle development clusters identified in last month's review.
+- id: b
+  text: Joining the billing export to team tags and publishing cost per shipment by owner for the three busiest lanes.
+- id: c
+  text: Signing a one year commitment for the compute used by the busiest lane.
+- id: d
+  text: Removing unused licences from the two SaaS contracts.
+answer:
+- b
+explanation:
+  correct: In the inform phase you examine technology cost, usage, and efficiency data. The framework names data ingestion, allocation, reporting and analytics, forecasting, and unit economics as the activities there, and accurate allocation enables accurate reporting.
+  wrong:
+    a: Stopping idle clusters implements a change identified earlier, which is operate work.
+    c: Signing a commitment is a rate decision that follows an option list, so it belongs to the optimize phase and then to operate.
+    d: Removing unused licences is an optimization action. The framework lists it among the optimize options for SaaS and licences.
+sources:
+- url: https://www.finops.org/framework/phases/
+  title: FinOps Phases (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - in the inform phase, examine technology cost, usage and efficiency data
+  - accurate allocation of spend and usage across any technology category enables accurate reporting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

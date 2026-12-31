@@ -1,0 +1,44 @@
+id: focp-q-0077
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logistics firm hires an outside firm to run its monthly showback pack and to train its analysts on chargeback. A colleague calls this arrangement a FinOps tool purchase."
+question: "How does the framework classify this arrangement?"
+options:
+- id: a
+  text: "A FinOps professional service, because a third party delivers FinOps outcomes."
+- id: b
+  text: "A FinOps automation solution, because the monthly pack is produced by a workflow."
+- id: c
+  text: "A FinOps tool, because the output is a recurring report."
+- id: d
+  text: "A technology category, because the engagement spans more than one FinOps scope."
+answer:
+- a
+explanation:
+  correct: "The framework defines a FinOps professional service as a third-party engagement to deliver outcomes related to FinOps capabilities, including training, consultancy, managed services, or the outsourcing of specific parts of the practice. A contracted showback pack and analyst training fits that definition."
+  wrong:
+    b: "An automation solution is scripting, workflows, APIs or other programmatic approaches used by the organization. The defining feature here is the third-party engagement, not the workflow."
+    c: "A FinOps tool is software with features or functionality that enables one or more FinOps capabilities. A report produced by a consultancy is not software."
+    d: "Technology categories describe the types of technology in use, such as cloud, SaaS or AI/ML. They are not a classification for an engagement."
+sources:
+- url: https://www.finops.org/framework/capabilities/automation-tools-services/
+  title: "Automation, Tools & Services (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "a finops professional service refers to a third-party engagement"
+  - "a finops tool refers to software with features or functionality"
+  - "a finops automation solution refers to the use of scripting, workflows, apis"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

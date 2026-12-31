@@ -1,0 +1,43 @@
+id: focp-q-0041
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A product owner submits a forecast for the payments platform next year. Finance replies with an approved amount and the name of the budget owner. The product owner asks the FinOps analyst how the two documents differ."
+question: "How does the FinOps Foundation describe the difference?"
+options:
+- id: a
+  text: "The forecast is the organization's commitment to fund, and the budget is the team's promise to deliver value"
+- id: b
+  text: "The two documents are the same commitment, and the budget is only the forecast rounded to a reporting unit"
+- id: c
+  text: "The forecast is the team's promise to deliver value for spending, and the budget is the funding commitment"
+- id: d
+  text: "The budget is an exploratory scenario with competing options, and the forecast is the ceiling that a team may not exceed"
+answer:
+- c
+explanation:
+  correct: "The framework states that forecasting is a promise by the engineering and product owners to deliver some amount of value for some amount of spending, while budgeting is the organization's commitment to those owners to fund them at a certain level. The forecast is the owner's promise; the budget is the funding answer."
+  wrong:
+    a: "This swaps the two. The funding commitment is the budget, and the promise about spending and value is the forecast."
+    b: "The framework treats them as separate capabilities with different owners and different purposes, not as two versions of the same number."
+    d: "An exploratory scenario belongs to planning and estimating. A budget sets limits and funds work; it is not an exploration."
+sources:
+- url: https://www.finops.org/framework/capabilities/budgeting/
+  title: "Budgeting (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "while forecasting is a promise by the engineering and product owners to deliver some amount of value"
+  - "commitment to those engineering or product owners to fund them at a certain level"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

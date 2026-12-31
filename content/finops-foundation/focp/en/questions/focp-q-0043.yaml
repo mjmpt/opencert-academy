@@ -1,0 +1,43 @@
+id: focp-q-0043
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A logistics team finishes the year 40 percent under its cloud budget because it delayed a migration and never used the holdback allocated to it. The team asks to carry the unused amount into next year's budget."
+question: "What does the FinOps Foundation say about a position this favorable?"
+options:
+- id: a
+  text: "It is the ideal outcome and the unused amount should be carried forward in full to the next year"
+- id: b
+  text: "It shows the team managed its budget well and needs no further discussion"
+- id: c
+  text: "It should be reported as cost avoidance because the spend never occurred and the budget was never consumed"
+- id: d
+  text: "Being strongly favorable to budget is also not ideal, so finance and the budget owner should reclaim the surplus"
+answer:
+- d
+explanation:
+  correct: "The framework states that being strongly favorable to budget is also not ideal, since large amounts of unused holdback funding could have been used to invest in other areas. Once risks and uncertainties are understood, budget owners and finance should collaborate on reclaiming holdback that is no longer required and putting it to work."
+  wrong:
+    a: "The framework explicitly treats a large underspend as a planning question rather than a success, and recommends reclaiming holdback instead of carrying it forward."
+    b: "The variance is favorable to the team's delivery but unfavorable to the organization, which funded capacity that was never used. The framework asks for a collaborative review, not a close."
+    c: "Avoidance is future expenditure prevented against a documented counterfactual. An underspend on an existing budget is not an avoidance claim, and the framework expects holdback to be reclaimed rather than booked as a benefit."
+sources:
+- url: https://www.finops.org/framework/capabilities/budgeting/
+  title: "Budgeting (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "being strongly favorable to budget is also not ideal"
+  - "large amounts of unused holdback funding could have been used to invest in other areas"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

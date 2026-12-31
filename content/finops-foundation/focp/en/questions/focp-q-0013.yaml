@@ -1,0 +1,43 @@
+id: focp-q-0013
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An assessment finds that a capability is understood and followed within the organization, and that difficult edge cases have been identified with a deliberate decision not to address them for now.
+question: Which maturity level does this describe?
+options:
+- id: a
+  text: Crawl
+- id: b
+  text: Walk
+- id: c
+  text: Run
+- id: d
+  text: There is not enough evidence to assign a level.
+answer:
+- b
+explanation:
+  correct: 'Both characteristics appear in the walk column: the capability is understood and followed within the organization, and difficult edge cases are identified but a decision not to address them, described as informed ignoring, is adopted.'
+  wrong:
+    a: Crawl describes a capability understood but not followed by all the major teams, with basic processes and plans to address low hanging fruit.
+    c: At run the capability is followed by all teams and difficult edge cases are being addressed, not set aside.
+    d: The described evidence matches the walk characteristics closely enough to assign a level.
+sources:
+- url: https://www.finops.org/framework/maturity-model/
+  title: FinOps Maturity Model (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - capability is understood and followed within the organization
+  - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

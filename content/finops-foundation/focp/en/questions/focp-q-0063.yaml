@@ -1,0 +1,47 @@
+id: focp-q-0063
+exam: focp
+exam_version: "FinOps Framework 2026"
+objective_ids:
+- focp-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team plans to buy a three-year reservation for a compute fleet that the sustainability review says should be consolidated and scaled down next year."
+question: "Which conflict does the framework describe for this situation?"
+options:
+- id: a
+  text: "Reservations cannot be applied to workloads that carry carbon reporting obligations."
+- id: b
+  text: "Sustainability reporting requires measured data, so the purchase must wait for a vendor emissions report covering the region before any commitment is signed."
+- id: c
+  text: "Reserved discounts on certain resources might discourage optimizing them or scaling them down, so coverage should match the resources actually required."
+- id: d
+  text: "Carbon impact applies only to on-premises equipment, so the cloud fleet is out of scope."
+answer:
+- c
+explanation:
+  correct: "The framework states that sustainability efforts can run counter to cost savings in rate optimization efforts, where reserved discounts on certain resources might discourage optimizing them or scaling them down. Its conclusion is that an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time."
+  wrong:
+    a: "Nothing in the framework excludes workloads with reporting obligations from commitments. The conflict is behavioural and financial, not a prohibition."
+    b: "Data quality does not block the decision. The framework says the primary goal is to use whatever data is available, even when it is incomplete."
+    d: "The framework applies sustainability across all technology categories, including cloud, data centres, data platforms, and AI."
+sources:
+- url: https://www.finops.org/framework/capabilities/sustainability/
+  title: "Sustainability (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "reserved discounts on certain resources might discourage optimizing them"
+- url: https://www.finops.org/framework/capabilities/rate-optimization/
+  title: "Rate Optimization (FinOps Foundation)"
+  checked: 2026-12-31
+  expect:
+  - "an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: focp-q-0018
+exam: focp
+exam_version: FinOps Framework 2026
+objective_ids:
+- focp-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product portfolio runs on two public clouds and one SaaS platform. The practice defines a single scope for the portfolio because the investment decision spans all three.
+question: Which idea does this scope illustrate?
+options:
+- id: a
+  text: Scopes follow infrastructure boundaries, so each platform should have its own scope.
+- id: b
+  text: Scopes apply only to public cloud spending.
+- id: c
+  text: Scopes reflect decision context, not infrastructure boundaries.
+- id: d
+  text: Scopes must be mutually exclusive to avoid double counting.
+answer:
+- c
+explanation:
+  correct: The framework states that scopes reflect decision context, not infrastructure boundaries, and that a scope may span multiple products, cost centers, or environments when decisions and outcomes cut across technologies.
+  wrong:
+    a: Drawing the scope along platform boundaries would split an investment decision across three scopes. The framework says the opposite.
+    b: The framework applies scopes across technology categories, and its pages describe scopes that span cloud, SaaS, and data platforms.
+    d: Scopes are not always mutually exclusive. Where they overlap, practitioners manage the interaction explicitly.
+sources:
+- url: https://www.finops.org/framework/scopes/
+  title: FinOps Scopes (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - scopes reflect decision context, not infrastructure boundaries
+  - a scope may span multiple products, cost centers, or environments
+  - multiple scopes may exist within a single area of spend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
