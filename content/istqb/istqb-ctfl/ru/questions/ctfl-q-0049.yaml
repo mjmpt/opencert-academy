@@ -1,0 +1,52 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: 'Перед выпуском обновления платежного интерфейса старший тестировщик сверяется со списком атак на ошибки, составленным
+  по прошлым сбоям в эксплуатации: срок действия карты месяц 12/26, счет с нулевой суммой, эмодзи Unicode в адресе и двойное
+  нажатие Pay.'
+question: Какая техника на основе опыта использует ожидаемые ошибки разработчиков и шаблоны прошлых сбоев для создания целевых
+  тестов?
+options:
+- id: a
+  text: Предугадывание ошибок
+- id: b
+  text: Тестирование переходов состояний
+- id: c
+  text: Анализ покрытия ветвей
+- id: d
+  text: Разработка через приемочные тесты (ATDD)
+answer:
+- a
+explanation:
+  correct: Предугадывание ошибок систематически прогнозирует типичные ошибки, дефекты и сбои на основе опыта с похожими приложениями
+    и исторических данных о дефектах. Для этого часто используют списки атак на ошибки.
+  wrong:
+    b: Тестирование переходов состояний выводит последовательности из диаграммы или таблицы состояний.
+    c: Покрытие ветвей это метрика кода для «белого ящика».
+    d: ATDD это подход на основе сотрудничества, где согласованные приемочные тесты превращаются в исполняемые спецификации
+      до написания кода.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

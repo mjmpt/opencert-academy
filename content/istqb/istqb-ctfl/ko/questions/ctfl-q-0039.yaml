@@ -1,0 +1,49 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 스마트 온도 조절기 펌웨어는 섭씨 16도부터 30도까지의 정수 목표 온도를 받습니다. 16도 미만 또는 30도 초과 값은 거부됩니다.
+question: 3값 경계값 분석(BVA) 커버리지 100%를 달성하는 테스트 값 집합은 무엇입니까?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: 3값 BVA에서는 각 경계값과 양쪽의 바로 이웃 값을 테스트합니다. 경계 16에서는 {15, 16, 17}, 경계 30에서는 {29, 30, 31}이므로 총 6개 값은 15, 16, 17, 29, 30,
+    31입니다.
+  wrong:
+    a: 경계값과 바깥쪽 인접 값 하나씩을 사용하는 2값 BVA 집합입니다. 안쪽 이웃 17과 29가 빠졌습니다.
+    c: 14와 32는 유효 범위에서 두 단계 떨어져 있습니다. 안쪽 유효 이웃 17과 29가 빠졌습니다.
+    d: 경계값 자체인 16과 30이 빠졌습니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

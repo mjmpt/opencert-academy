@@ -1,0 +1,48 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 비행 제어 경보 로직의 공식 인스펙션 중 한 참가자가 회의를 일정에 맞추고, 두 선임 엔지니어의 의견 충돌을 중재하며, 주니어 검토자도 안전하게 자유롭게 발언하도록 돕는다.
+question: 이 참가자는 어떤 공식 검토 역할을 수행하는가?
+options:
+- id: a
+  text: 모더레이터 (진행자)
+- id: b
+  text: 작성자
+- id: c
+  text: 기록자
+- id: d
+  text: 관리자
+answer:
+- a
+explanation:
+  correct: 모더레이터(진행자)는 시간 관리와 의견 충돌 중재를 포함해 검토 회의를 효과적으로 운영하고 모든 검토자가 자유롭게 참여할 수 있는 안전한 환경을 유지한다.
+  wrong:
+    b: 작성자는 검토 대상 작업 산출물을 만들고 나중에 수락된 결함을 수정한다.
+    c: 기록자는 이상 항목을 모으고 검토 결정 및 새로 발견된 문제를 기록한다.
+    d: 관리자는 검토 수행을 결정하고 자원, 예산, 시간을 배정하며 회의를 진행하지 않는다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

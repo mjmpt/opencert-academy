@@ -1,0 +1,54 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un outil de couverture indique 100 % de couverture des branches dans les tests unitaires d’un service d’acheminement
+  de flotte. Une semaine après le lancement, un défaut majeur apparaît : une règle obligatoire de tarification de pointe n’a
+  jamais été codée.'
+question: Quelle limite essentielle de la couverture boîte blanche cet incident met-il en évidence ?
+options:
+- id: a
+  text: Les outils de couverture des branches ne mesurent pas les instructions `if` dans les langages compilés.
+- id: b
+  text: Une couverture des branches de 100 % ralentit nécessairement l’exécution des tests en CI.
+- id: c
+  text: La couverture des branches ne détecte que les défauts du code implémenté et ne révèle pas les fonctionnalités manquantes
+    ou les exigences omises.
+- id: d
+  text: Le test boîte blanche exige de désactiver tous les tests d’acceptation boîte noire.
+answer:
+- c
+explanation:
+  correct: Les techniques boîte blanche analysent uniquement le code qui existe réellement. Elles ne détectent pas les défauts
+    d’omission, comme une exigence jamais implémentée. Des tests boîte noire fondés sur la spécification sont nécessaires
+    pour détecter la logique manquante.
+  wrong:
+    a: Les outils de couverture traitent les branches conditionnelles dans les langages interprétés et compilés.
+    b: La mesure de couverture n’explique pas l’omission d’une règle métier.
+    d: Les approches boîte blanche et boîte noire se complètent et doivent être combinées.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

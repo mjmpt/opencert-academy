@@ -1,0 +1,53 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un tester rileva un arresto anomalo durante il checkout su Android 14 e apre un ticket di difetto con il solo titolo
+  'Checkout non funziona' e il commento di una riga 'Correggere subito.' Gli sviluppatori rimandano il ticket chiedendo maggiori
+  dettagli.
+question: Quale combinazione di dettagli è più importante aggiungere affinché gli sviluppatori possano diagnosticare e correggere
+  il difetto in modo efficiente?
+options:
+- id: a
+  text: Passaggi esatti per riprodurre il difetto, risultati effettivi e attesi, dettagli dell'ambiente e della versione,
+    e log o screenshot pertinenti.
+- id: b
+  text: L'indirizzo di casa dello sviluppatore, la velocità dello sprint e il budget per il pranzo del team.
+- id: c
+  text: Solo una valutazione di gravità Critica, senza dettagli per riprodurre il difetto.
+- id: d
+  text: La richiesta di riscrivere da zero l'intero servizio di checkout.
+answer:
+- a
+explanation:
+  correct: Un rapporto di difetto utile include passaggi chiari per riprodurlo, risultati attesi ed effettivi, metadati dell'ambiente
+    e della build (dispositivo, sistema operativo, versione dell'app), prove come log o screenshot e una classificazione oggettiva
+    di gravità e priorità.
+  wrong:
+    b: I dati personali o amministrativi non pertinenti non aiutano a riprodurre un arresto anomalo tecnico.
+    c: Una sola etichetta di gravità non fornisce agli sviluppatori informazioni per isolare o correggere il problema.
+    d: Imporre una riscrittura completa è prematuro e poco professionale prima dell'analisi della causa principale.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

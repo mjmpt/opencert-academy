@@ -1,0 +1,59 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine Power-BI-Matrix zeigt eine Hierarchie `Region > Store`. Ein benutzerdefiniertes Measure berechnet den Anteil
+  jeder Filiale an ihrer übergeordneten Region. Führungskräfte bemängeln jedoch, dass die Zwischensummenzeilen für Regionen
+  und die Gesamtsummenzeile irreführende, wiederholte Prozentwerte anzeigen. Außerdem soll ein Measure für Beschriftungen
+  eines Datenschnitts vereinfacht werden, das derzeit `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")`
+  verwendet.
+question: Welches Paar von DAX-Funktionen löst sowohl die Prüfung der Hierarchieebene als auch die Vereinfachung der Beschriftung
+  des Datenschnitts sauber?
+options:
+- id: a
+  text: '`ISINSCOPE` zur Prüfung der Gruppierungsebene in der Matrix und `SELECTEDVALUE` für die Beschriftung bei einer einzelnen
+    Auswahl im Datenschnitt.'
+- id: b
+  text: '`ISCROSSFILTERED` für die Hierarchieebene und `CONTAINSROW` für die Rückgabe des Textes des Datenschnitts.'
+- id: c
+  text: '`ISBLANK` zur Erkennung der Matrixzwischensumme und `REMOVEFILTERS` zur Rückgabe der Beschriftung des Datenschnitts.'
+- id: d
+  text: '`ISERROR` zum Ausblenden von Zwischensummenzeilen und `SUMX` zum Verketten des ausgewählten Regionsnamens.'
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''''Store''''[StoreName])` gibt nur dann `TRUE` zurück, wenn diese Spalte auf der aktuellen Matrixzeilenebene
+    aktiv gruppiert ist. So kann das Measure in Zwischensummenzeilen einen leeren Wert oder den Anteil an der Region zurückgeben.
+    `SELECTEDVALUE(''''Store''''[Region], "Multiple")` ersetzt prägnant und idiomatisch `IF(HASONEVALUE(...), VALUES(...),
+    "Multiple")`.'
+  wrong:
+    b: '`ISCROSSFILTERED` prüft, ob Crossfiltering eine Spalte beeinflusst, nicht ob sie eine Hierarchieebene bildet. `CONTAINSROW`
+      gibt einen booleschen Wert statt des ausgewählten Textwerts zurück.'
+    c: '`ISBLANK` prüft, ob ein Ausdruck leer ist, nicht den Hierarchiekontext. `REMOVEFILTERS` entfernt Filter nur innerhalb
+      von `CALCULATE`.'
+    d: '`ISERROR` fängt Auswertungsfehler ab, statt den Kontext einer Zwischensumme zu erkennen. `SUMX` aggregiert numerische
+      Ausdrücke, statt eine ausgewählte Textbeschriftung zurückzugeben.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

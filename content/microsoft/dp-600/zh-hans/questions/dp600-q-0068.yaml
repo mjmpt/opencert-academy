@@ -1,0 +1,51 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 在 Fabric Python 笔记本中工作的数据科学家需要从现有 Power BI 语义模型（`SalesModel`）中提取经过认证的月度收入指标，以便预测脚本使用与高管报表完全相同的 DAX 度量值。另一位工程师还需要检查
+  Power BI Desktop 中某个运行缓慢的卡片视觉对象发出的确切 DAX 查询。
+question: 哪一组功能可以同时满足这两项任务？
+options:
+- id: a
+  text: 在 Fabric 笔记本中使用语义链接（Semantic Link）`evaluate_dax`，并在 Power BI Desktop 中使用性能分析器（Performance Analyzer）的复制查询（Copy query）。
+- id: b
+  text: 在 Fabric 笔记本中使用可视化查询编辑器，并在 Power BI Desktop 中将卡片视觉对象导出为 PDF。
+- id: c
+  text: 通过 KQL 查询集查询语义模型，并在 Power BI Desktop 中启用自动日期/时间。
+- id: d
+  text: 在 Fabric 笔记本中使用 `FOR TIMESTAMP AS OF`，并将卡片视觉对象切换到 DirectQuery 模式。
+answer:
+- a
+explanation:
+  correct: 使用 Fabric 笔记本中的语义链接（Semantic Link）`evaluate_dax`，并在 Power BI Desktop 中使用性能分析器（Performance Analyzer）的复制查询（Copy query）。语义链接可让
+    Fabric 笔记本直接对受治理的语义模型执行 DAX 查询；性能分析器会记录报表视觉对象的耗时，并提供复制查询功能，以获取该视觉对象发送的确切 `EVALUATE` DAX 查询。
+  wrong:
+    b: 可视化查询编辑器针对数据仓库和 SQL 终结点运行查询，而不是针对 Power BI 语义模型；导出为 PDF 也不会显示 DAX 查询文本。
+    c: KQL 查询集针对 Eventhouse 或 KQL 数据库以及 Azure Monitor，而不是 Power BI 语义模型度量值；自动日期/时间会添加隐藏日期表并增大模型。
+    d: '`FOR TIMESTAMP AS OF` 是 Warehouse 或 SQL 终结点的时间旅行语法，不能用于读取 DAX 度量值。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

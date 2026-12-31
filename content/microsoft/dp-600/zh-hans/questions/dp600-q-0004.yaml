@@ -1,0 +1,48 @@
+id: dp600-q-0004
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某组织使用 OneLake 安全角色保护 Fabric lakehouse，以限制对特定文件夹和 Delta 表的访问。安全审查人员正在审核工作区角色成员身份与这些数据平面角色的交互方式。
+question: 以下哪两项准确描述了 OneLake 安全角色的实施方式？（选择两项。）
+options:
+- id: a
+  text: OneLake 安全角色主要限制 Viewer 角色用户或获得项级 Read 权限的用户。
+- id: b
+  text: OneLake 安全角色会覆盖工作区 Admin 和 Member 角色，并阻止他们读取受限表。
+- id: c
+  text: 工作区 Admin 和 Member 可以定义范围限定到文件夹、表、行和列的精细 OneLake 安全角色。
+- id: d
+  text: 同时属于 Viewer 组和 Contributor 组的用户会降级为 Viewer 角色，以满足最小特权原则。
+answer:
+- a
+- c
+explanation:
+  correct: OneLake 安全在数据平面生效，用于管理 Viewer 和拥有显式 Read 权限的用户；工作区 Admin 和 Member 可以定义范围限定到文件夹、表、行和列的角色。
+  wrong:
+    b: Admin、Member 和 Contributor 已拥有工作区范围的数据访问权，不会受 OneLake 安全角色限制。
+    d: 工作区角色评估会授予用户所属所有组中最高的权限，因此该用户会作为 Contributor 操作，而不是 Viewer。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - mainly viewers or users with read permission
+  - scoped to folders, tables, rows, and columns
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake security lets members of the workspace admin and workspace member roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

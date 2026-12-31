@@ -1,0 +1,51 @@
+---
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: "某医疗研究团队需要在一个 Fabric 项目中存储扫描的 PDF 实验室报告、原始嵌套 JSON 设备导出数据，以及供 Python 机器学习笔记本使用的整理后 Delta 表。"
+question: "哪种 Fabric 数据存储最适合此工作负载？"
+options:
+- id: a
+  text: "Fabric Data Warehouse"
+- id: b
+  text: "Fabric Lakehouse"
+- id: c
+  text: "Power BI Import 语义模型"
+- id: d
+  text: "没有 lakehouse 的 SQL analytics endpoint"
+answer:
+- b
+explanation:
+  correct: "Fabric Lakehouse 同时提供用于非结构化/半结构化格式（PDF、JSON、图像）的 Files 区域，以及用于 Delta 表并完整支持 Spark/Python 的 Tables 区域。"
+  wrong:
+    a: "Fabric Data Warehouse 仅存储结构化关系表，没有用于原始 PDF 或任意二进制转储的 Files 区域。"
+    c: "语义模型会将整理后的分析表存储在 VertiPaq 中供 BI 报表使用，不存储原始 PDF 或 ML 训练文件。"
+    d: "SQL analytics endpoint 会随其他存储自动预配，无法独立存储非结构化 PDF。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

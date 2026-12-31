@@ -1,0 +1,58 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Fabric-Analytics-Engineer richtet ein Direct Lake-Semantikmodell über einer Delta-Tabelle im Lakehouse mit 500
+  Millionen Zeilen ein. Die Geschäftsleitung fragt, wie sich die Aktualisierung des Direct Lake-Modells von einer geplanten
+  Importaktualisierung unterscheidet und wann Spaltendaten tatsächlich in den Arbeitsspeicher geladen werden.
+question: Welche Aussage beschreibt Framing und Transcoding in Direct Lake korrekt?
+options:
+- id: a
+  text: Eine Direct-Lake-Aktualisierung (Framing) aktualisiert in Sekunden nur Metadatenverweise auf Delta-Tabellenversionen.
+    Spalten werden bei Bedarf durch Transcoding in den VertiPaq-Arbeitsspeicher geladen, wenn sie abgefragt werden.
+- id: b
+  text: Beim Framing werden während des geplanten Aktualisierungszeitraums alle Zeilen aus OneLake in einen dauerhaften Importcache
+    kopiert, damit nachher keine Abfragen mehr auf Parquet-Dateien zugreifen.
+- id: c
+  text: Beim Transcoding wird jedes DAX-Measure in T-SQL umgewandelt und das Abfrageergebnis im Warehouse des SQL-Analyseendpunkts
+    gespeichert.
+- id: d
+  text: Direct Lake erfordert nächtliche vollständige `ProcessFull`-Neuladungen aller Zeilen, weil Spalten nicht automatisch
+    entfernt oder erneut aus OneLake geladen werden können.
+answer:
+- a
+explanation:
+  correct: In Direct Lake ist Framing ein schneller Metadatenvorgang mit geringen Kosten. Er verweist das semantische Modell
+    auf die neueste Version des Delta-Lake-Transaktionsprotokolls, ohne Tabellenzeilen zu kopieren. Beim Transcoding werden
+    nur die Spalten, die von Abfragen benötigt werden, bei Bedarf aus Delta-Parquet-Dateien in den VertiPaq-Arbeitsspeicher
+    geladen. Bei Speicherdruck können ungenutzte Spalten entfernt und später erneut geladen werden.
+  wrong:
+    b: Das Kopieren jeder Zeile während einer Aktualisierung beschreibt den Importmodus, nicht das Framing in Direct Lake.
+    c: Beim Transcoding werden Delta-Parquet-Spalten direkt in die speicherinternen Strukturen von VertiPaq eingelesen. DAX
+      wird dabei nicht in T-SQL übersetzt.
+    d: Direct Lake unterstützt automatisches oder programmgesteuertes Framing der Metadaten sowie das automatische Entfernen
+      und erneute Laden von Spalten. Nächtliche vollständige Zeilenaktualisierungen sind nicht erforderlich.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

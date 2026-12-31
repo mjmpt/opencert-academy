@@ -1,0 +1,49 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某金融科技小组采用验收测试驱动开发（ATDD），在开始实现新的即时退款故事前召开规格说明研讨会。
+question: ATDD 通常按什么顺序开展活动？
+options:
+- id: a
+  text: 部署到生产环境，等待支持工单，编写验收测试，然后修补代码。
+- id: b
+  text: 编写整个后端，冻结 API，下个季度再交给 QA，并删除单元测试。
+- id: c
+  text: 跳过用户故事讨论，只根据静态代码指标生成测试。
+- id: d
+  text: 协作讨论示例，在编码前定义并自动化验收测试，然后实现软件，直到这些测试通过。
+answer:
+- d
+explanation:
+  correct: ATDD 是一种协作式测试优先方法：团队先讨论示例，再将示例转化为共同认可的验收测试（通常会自动化），然后编写足以让这些测试顺利通过的生产代码。
+  wrong:
+    a: 等到生产环境收到支持工单才编写验收测试，颠倒了 ATDD 预防缺陷的意图。
+    b: 延迟交接并由团队各自工作，以及删除单元测试，都与协作式测试优先实践相悖。
+    c: 静态指标无法定义业务验收行为。
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Engineer, der T-SQL in `FinanceWH` schreibt, muss Bestellungen aus `SalesLakehouse.dbo.raw_orders` mit Großhandelskosten
+  aus `FinanceWH.dbo.dim_product_cost` ergänzen. Neue SKUs erscheinen gelegentlich in Bestellungen, bevor Finance den Kostendatensatz
+  anlegt. Diese Bestellungen dürfen in den Umsatzsummen NICHT fehlen.
+question: Welches Abfragemuster sollte der Engineer verwenden?
+options:
+- id: a
+  text: Ein `LEFT JOIN`, der `SalesLakehouse.dbo.raw_orders` mit Drei-Teile-Namensgebung referenziert, sodass nicht zugeordnete
+    SKUs mit Kostenwert `NULL` erhalten bleiben.
+- id: b
+  text: Ein `INNER JOIN`, nachdem `raw_orders` manuell in CSV-Dateien kopiert wurde.
+- id: c
+  text: Ein `CROSS JOIN` mit Filter auf `sku IS NULL`.
+- id: d
+  text: Ein `UNION`, das Bestell-IDs und Kostenbeträge vertikal kombiniert.
+answer:
+- a
+explanation:
+  correct: Die Drei-Teile-Namensgebung fragt das Lakehouse direkt in OneLake ab, ohne eine Duplikatkopie anzulegen. `LEFT
+    JOIN` erhält jede Bestellzeile, auch wenn noch keine passenden Großhandelskosten eingetragen sind.
+  wrong:
+    b: '`INNER JOIN` lässt Bestellungen für neue SKUs ohne Eintrag in `dim_product_cost` unbemerkt weg und unterschätzt dadurch
+      den Umsatz.'
+    c: '`CROSS JOIN` erzeugt ein kartesisches Produkt und ordnet Bestellungen keinen Kosten zu.'
+    d: '`UNION` reiht Bestell-IDs und Kostenbeträge untereinander ein, statt Bestellspalten horizontal um Kosteninformationen
+      zu ergänzen.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

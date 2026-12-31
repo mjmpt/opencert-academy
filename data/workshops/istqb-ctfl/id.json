@@ -1,0 +1,137 @@
+[
+  [
+    "Memperjelas serah terima triase checkout",
+    "Rapat standup sprint terhenti karena para engineer mencampuradukkan penemuan kegagalan dengan perbaikan akar penyebab dalam catatan status. Bedakan pengujian dari debugging agar tanggung jawab tetap jelas.",
+    [
+      [
+        "ctfl-q-0001",
+        "Batas aktivitas",
+        "Menyebut pencarian dan perbaikan kode yang bermasalah sebagai pengujian",
+        "Tempatkan deteksi kegagalan dalam pengujian dan perbaikan akar penyebab dalam debugging",
+        "Gabungkan pengujian dan debugging menjadi satu langkah sign-off",
+        "Perhatikan aktivitas yang mengamati kegagalan dan aktivitas yang memperbaiki kode sumber.",
+        "Pengujian mengidentifikasi kegagalan dan menilai kualitas, sedangkan debugging menemukan, menganalisis, dan memperbaiki cacat yang mendasarinya."
+      ]
+    ]
+  ],
+  [
+    "Memperbarui rangkaian regresi yang usang",
+    "Rangkaian smoke test yang tidak berubah berhasil selama enam rilis, sementara bug produksi baru terus sampai ke pelanggan. Diagnosis alasan pengujian berulang tidak lagi menemukan cacat.",
+    [
+      [
+        "ctfl-q-0007",
+        "Rangkaian pengujian yang usang",
+        "Jalankan pengujian yang persis sama dua kali lebih sering setiap sprint",
+        "Perbarui dan ganti pengujian karena rangkaian yang tidak berubah kehilangan efektivitas",
+        "Hapus pengujian regresi sepenuhnya dari pemeriksaan rilis",
+        "Ingat prinsip pengujian yang menjelaskan mengapa pengujian identik berhenti menemukan cacat baru.",
+        "Prinsip pengujian mengalami keausan menyatakan bahwa mengulang pengujian yang sama berhenti menemukan cacat baru kecuali kasus pengujian berkembang bersama perangkat lunak."
+      ]
+    ]
+  ],
+  [
+    "Membedakan pengujian ulang dari pengujian regresi",
+    "Setelah hotfix diterapkan untuk cacat pembulatan pajak, release lead harus memverifikasi perbaikan dan melindungi alur kerja faktur di sekitarnya sebelum promosi.",
+    [
+      [
+        "ctfl-q-0021",
+        "Verifikasi setelah perbaikan",
+        "Hanya jalankan pengujian eksploratif pada layar admin yang tidak terkait",
+        "Gabungkan pengujian konfirmasi pada perbaikan dengan pengujian regresi di area sekitar",
+        "Sebelum rilis, ulangi hanya benchmark kinerja penuh",
+        "Pasangkan satu jenis pengujian dengan cacat yang diperbaiki dan jenis lain dengan area yang tidak berubah.",
+        "Pengujian konfirmasi memverifikasi bahwa cacat awal telah diselesaikan, sedangkan pengujian regresi memeriksa bahwa perubahan tidak merusak perilaku yang sudah ada."
+      ]
+    ]
+  ],
+  [
+    "Menstandarkan siklus tinjauan sejawat",
+    "Tim penagihan menerapkan tinjauan spesifikasi terstruktur setelah merilis aturan diskon yang saling bertentangan. Sesuaikan jenis tinjauan dengan tujuan tim dan pertahankan urutan proses.",
+    [
+      [
+        "ctfl-q-0030",
+        "Pemilihan tinjauan",
+        "Lewati persiapan dan gunakan utas obrolan tanpa moderator",
+        "Pilih jenis tinjauan formal yang sesuai dengan risiko dan tujuan dokumen",
+        "Jalankan uji beban dinamis alih-alih membaca draf spesifikasi",
+        "Pilih pendekatan tinjauan statis terstruktur sebelum kode tersedia.",
+        "Menyesuaikan tingkat formalitas tinjauan, dari tinjauan informal hingga inspeksi, menyelaraskan upaya deteksi cacat dengan risiko spesifikasi."
+      ],
+      [
+        "ctfl-q-0033",
+        "Urutan proses",
+        "Langsung beralih dari perencanaan ke perbaikan cacat",
+        "Setelah perencanaan dan inisiasi, lakukan tinjauan individual sebelum analisis kelompok",
+        "Publikasikan metrik penyelesaian sebelum peninjau membaca work product",
+        "Setiap peninjau sebaiknya memeriksa work product sendiri sebelum rapat kelompok.",
+        "Dalam proses tinjauan CTFL v4.0, tinjauan individual mendahului komunikasi dan analisis agar peninjau mengidentifikasi anomali secara mandiri."
+      ]
+    ]
+  ],
+  [
+    "Memperkuat desain black-box dan white-box",
+    "Modul pembatas laju melewatkan bug off-by-one dan membiarkan jalur kesalahan tanpa pengujian. Perkuat pemeriksaan batas dan ukur cakupan branch dengan akurat.",
+    [
+      [
+        "ctfl-q-0039",
+        "Desain batas",
+        "Uji hanya satu nilai tengah di dalam rentang yang diizinkan",
+        "Terapkan BVA 3 nilai dengan batas dan kedua nilai tetangga langsungnya",
+        "Pilih tiga nilai sembarang jauh di dalam rentang valid",
+        "Analisis nilai batas 3 nilai mengevaluasi lebih dari sekadar nilai tepat pada tepi.",
+        "BVA 3 nilai menguji setiap nilai batas bersama nilai berdekatan tepat di bawah dan di atasnya untuk menemukan cacat off-by-one dan operator relasional."
+      ],
+      [
+        "ctfl-q-0045",
+        "Metrik cakupan",
+        "Anggap cakupan statement 100% membuktikan setiap hasil branch telah dijalankan",
+        "Ukur cakupan branch pada setiap hasil keputusan true dan false",
+        "Hitung hanya kasus pengujian jalur normal untuk total cakupan branch",
+        "Setiap keputusan kondisional menghasilkan keluaran berbeda yang masing-masing harus dijalankan.",
+        "Cakupan branch melacak persentase hasil keputusan yang dijalankan, dan mencapai cakupan branch 100% menjamin cakupan statement 100%."
+      ]
+    ]
+  ],
+  [
+    "Menyiapkan persetujuan kesiapan rilis",
+    "Koordinasikan kesiapan akhir untuk rilis penagihan SaaS lintas tim, mencakup ketertelusuran, prioritas risiko, triase cacat, dan pemeliharaan otomatisasi pengujian.",
+    [
+      [
+        "ctfl-q-0011",
+        "Tautan ketertelusuran",
+        "Simpan kasus pengujian tanpa referensi ke persyaratan atau risiko",
+        "Pertahankan ketertelusuran dua arah antara test basis dan testware",
+        "Hapus hasil pengujian historis setelah setiap sprint ditutup",
+        "Pikirkan analisis dampak saat persyaratan berubah menjelang akhir pekan rilis.",
+        "Ketertelusuran dua arah menghubungkan persyaratan, pengujian, cacat, dan risiko agar tim dapat mengevaluasi cakupan serta dampak perubahan secara akurat."
+      ],
+      [
+        "ctfl-q-0058",
+        "Klasifikasi risiko",
+        "Perlakukan keterlambatan jadwal dan kerusakan basis data sebagai risiko yang sama",
+        "Pisahkan risiko proyek dari risiko kualitas produk sebelum membuat rencana",
+        "Lacak hanya risiko teknis dan abaikan kekurangan staf",
+        "Bedakan ancaman terhadap kemampuan delivery dari ancaman terhadap kualitas perangkat lunak.",
+        "Risiko proyek memengaruhi jadwal, anggaran, atau sumber daya, sedangkan risiko produk secara langsung mengancam kualitas atau perilaku sistem yang diserahkan."
+      ],
+      [
+        "ctfl-q-0068",
+        "Kualitas laporan cacat",
+        "Buat tiket satu baris yang menyebut checkout tampak bermasalah",
+        "Sertakan langkah reproduksi, hasil yang diharapkan dan aktual, serta data lingkungan",
+        "Lampirkan hanya tangkapan layar tanpa versi build atau log",
+        "Pikirkan informasi yang diperlukan pengembang untuk segera mereproduksi dan mengisolasi kegagalan.",
+        "Laporan cacat yang dapat ditindaklanjuti mencatat langkah reproduksi, hasil yang diharapkan dan aktual, versi build, detail lingkungan, serta bukti pendukung."
+      ],
+      [
+        "ctfl-q-0076",
+        "Keberlanjutan otomatisasi",
+        "Bekukan pengujian otomatis selamanya setelah pertama kali dibuat",
+        "Anggarkan pemeliharaan berkelanjutan saat persyaratan dan antarmuka berubah",
+        "Nonaktifkan pemeriksaan otomatis yang gagal setiap kali sprint terlambat",
+        "Ingat risiko jangka panjang jika testware otomatis dianggap sebagai pekerjaan sekali jadi.",
+        "Mengalokasikan kapasitas pemeliharaan mencegah rangkaian pengujian menjadi usang dan munculnya false positive saat sistem yang diuji berkembang."
+      ]
+    ]
+  ]
+]

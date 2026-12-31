@@ -1,0 +1,56 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Dans un espace de travail Fabric, `dw_sales` est un entrepôt de données qui contient `dbo.fact_sales`, et `lh_crm`
+  est un Lakehouse dont le point de terminaison d’analyse SQL expose `dbo.dim_customer`. Un analyste veut exécuter une requête
+  T-SQL unique qui renvoie les segments de clientèle associés aux totaux des ventes, sans copier `dim_customer` dans `dw_sales`.
+question: Comment l’analyste doit-il référencer les deux tables dans une requête T-SQL exécutée dans `dw_sales` ?
+options:
+- id: a
+  text: Créer dans `dw_sales` un synonyme SQL Server qui pointe vers `lh_crm.dbo.dim_customer`.
+- id: b
+  text: Utiliser la nomenclature en trois parties (`lh_crm.dbo.dim_customer`) dans une jointure entre bases de données, en
+    vérifiant que l’appelant dispose d’un accès en lecture aux deux éléments.
+- id: c
+  text: Activer un serveur lié entre `dw_sales` et `lh_crm` à l’aide de `sp_addlinkedserver`.
+- id: d
+  text: Utiliser `OPENROWSET` avec l’URL HTTPS OneLake du dossier Delta du Lakehouse depuis `dw_sales`.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse et les points de terminaison d’analyse SQL du même espace de travail prennent en charge les
+    requêtes T-SQL entre bases de données avec la nomenclature standard en trois parties (`database.schema.table`), à condition
+    que l’appelant dispose d’autorisations de lecture sur les deux éléments.
+  wrong:
+    a: Les synonymes ne sont pas pris en charge dans Fabric Data Warehouse.
+    c: Les serveurs liés (`sp_addlinkedserver`) sont des constructions SQL Server qui ne sont ni nécessaires ni prises en
+      charge pour les requêtes Fabric entre bases de données dans le même espace de travail.
+    d: '`OPENROWSET` cible des fichiers externes dans certains scénarios, mais l’interrogation directe entre éléments du même
+      espace de travail utilise la nomenclature en trois parties sur le point de terminaison d’analyse SQL.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

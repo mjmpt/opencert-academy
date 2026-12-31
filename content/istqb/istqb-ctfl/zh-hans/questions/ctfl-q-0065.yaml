@@ -1,0 +1,49 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某 CI 构建意外失败，尽管没有测试脚本发生变化。调查发现，一名队友在没有版本控制的情况下，悄悄更新了共享暂存环境中的税率 JSON 文件，导致回归运行无法复现。
+question: 哪项实践专门用于防止未受管理的更改，并保持测试件和环境的版本完整性？
+options:
+- id: a
+  text: 错误猜测
+- id: b
+  text: 配置管理
+- id: c
+  text: 基于检查清单的测试
+- id: d
+  text: Alpha 测试
+answer:
+- b
+explanation:
+  correct: 配置管理通过唯一标识、版本化、控制变更并建立配置项（代码、测试脚本、测试数据、配置文件、环境）的基线，使测试结果保持可复现和可追溯。
+  wrong:
+    a: 错误猜测根据经验预测可能的缺陷，不负责对共享文件进行版本控制。
+    c: 基于检查清单的测试用于提醒测试覆盖事项，不跟踪文件修订。
+    d: Alpha 测试由内部用户验证发布前功能。
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

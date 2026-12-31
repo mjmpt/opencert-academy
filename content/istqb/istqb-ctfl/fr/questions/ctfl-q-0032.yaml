@@ -1,0 +1,54 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Les revues de code et de conception d’une équipe fintech dépassent souvent leur durée prévue, deviennent tendues
+  et manquent des défauts évidents de limites dans les formules de règlement.
+question: Quelles DEUX pratiques sont reconnues par CTFL v4.0 comme facteurs de réussite des revues ? Sélectionnez-en DEUX.
+options:
+- id: a
+  text: Définir des objectifs de revue clairs et des critères de sortie mesurables avant de commencer.
+- id: b
+  text: Diviser les grands produits d’activité en petites parties et prévoir assez de temps de préparation avec des listes
+    de contrôle.
+- id: c
+  text: Regrouper des spécifications de 800 pages en une seule séance d’après-midi pour éviter d’autres réunions.
+- id: d
+  text: Demander à la direction d’utiliser le nombre d’anomalies pour classer les salaires individuels des développeurs.
+answer:
+- a
+- b
+explanation:
+  correct: Les revues efficaces définissent des objectifs clairs et des critères de sortie, divisent les produits d’activité
+    en parties gérables, laissent suffisamment de temps pour la préparation individuelle et utilisent des listes de contrôle
+    ciblant les types de défauts pertinents.
+  wrong:
+    c: Surcharger les réviseurs avec de très longs documents en une seule séance les fatigue et réduit fortement l’efficacité
+      de détection des défauts.
+    d: Utiliser les décomptes de défauts de revue à des fins punitives détruit la confiance et décourage les signalements
+      honnêtes et rigoureux.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

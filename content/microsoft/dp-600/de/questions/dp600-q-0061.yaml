@@ -1,0 +1,56 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: In einem Fabric-Arbeitsbereich enthält `dw_sales` als Data Warehouse die Tabelle `dbo.fact_sales`. `lh_crm` ist
+  ein Lakehouse, dessen SQL-Analyseendpunkt `dbo.dim_customer` verfügbar macht. Ein Analyst möchte mit einer T-SQL-Abfrage
+  Kundensegmente mit Umsatzsummen verknüpfen, ohne `dim_customer` nach `dw_sales` zu kopieren.
+question: Wie sollte der Analyst in einer T-SQL-Abfrage, die in `dw_sales` ausgeführt wird, auf beide Tabellen verweisen?
+options:
+- id: a
+  text: In `dw_sales` ein SQL-Server-Synonym erstellen, das auf `lh_crm.dbo.dim_customer` verweist.
+- id: b
+  text: In einem datenbankübergreifenden `JOIN` eine dreiteilige Benennung (`lh_crm.dbo.dim_customer`) verwenden und sicherstellen,
+    dass der Aufrufer Leseberechtigung für beide Elemente hat.
+- id: c
+  text: Mit `sp_addlinkedserver` einen Verbindungsserver zwischen `dw_sales` und `lh_crm` aktivieren.
+- id: d
+  text: In `dw_sales` `OPENROWSET` mit der OneLake-HTTPS-URL des Delta-Ordners im Lakehouse verwenden.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse und SQL-Analyseendpunkte im selben Arbeitsbereich unterstützen datenbankübergreifende T-SQL-Abfragen
+    mit der üblichen dreiteiligen Benennung (`database.schema.table`), sofern der Aufrufer Leseberechtigungen für beide Elemente
+    besitzt.
+  wrong:
+    a: Synonyme werden in Fabric Data Warehouse nicht unterstützt.
+    c: Verbindungsserver (`sp_addlinkedserver`) sind SQL-Server-Konstrukte. Sie werden für datenbankübergreifende Abfragen
+      zwischen Fabric-Elementen im selben Arbeitsbereich weder benötigt noch unterstützt.
+    d: '`OPENROWSET` richtet sich in bestimmten Szenarien an externe Dateien. Für direkte datenbankübergreifende Abfragen
+      zwischen Elementen desselben Arbeitsbereichs wird die dreiteilige Benennung für den SQL-Analyseendpunkt verwendet.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

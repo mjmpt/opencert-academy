@@ -1,0 +1,51 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un team di ingegneria QA cerca un'unica piattaforma per collegare i requisiti ai casi di test, monitorare lo stato
+  dell'esecuzione, registrare i difetti ed esportare rapporti di tracciabilità per i revisori esterni.
+question: Quale categoria di strumenti di test risponde meglio a queste esigenze?
+options:
+- id: a
+  text: Strumento non funzionale per la generazione del carico
+- id: b
+  text: Analizzatore statico del codice
+- id: c
+  text: Analizzatore di pacchetti di rete
+- id: d
+  text: Strumento di gestione dei test
+answer:
+- d
+explanation:
+  correct: Gli strumenti di gestione dei test organizzano requisiti, casi di test, pianificazioni, risultati di esecuzione,
+    difetti e rapporti di tracciabilità lungo il ciclo di vita del testing.
+  wrong:
+    a: Gli strumenti di generazione del carico simulano traffico concorrente per i test di prestazioni non funzionali.
+    b: Gli analizzatori statici esaminano direttamente il codice sorgente senza gestire i flussi di lavoro dei test.
+    c: Gli analizzatori di pacchetti acquisiscono il traffico di rete invece di monitorare la tracciabilità dei test o il
+      ciclo di vita dei difetti.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

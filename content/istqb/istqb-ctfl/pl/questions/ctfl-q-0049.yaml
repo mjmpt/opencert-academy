@@ -1,0 +1,52 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Przed wdrożeniem aktualizacji płatności tester prowadzący sprawdza listę ataków na błędy przygotowaną na podstawie
+  wcześniejszych awarii produkcyjnych: karta z wygasłym miesiącem 12/26, faktura na zerową kwotę, emoji Unicode w adresie
+  ulicy i dwukrotne kliknięcie przycisku Pay.'
+question: Która technika oparta na doświadczeniu wykorzystuje przewidywane pomyłki programistów i wzorce wcześniejszych awarii
+  do tworzenia ukierunkowanych testów?
+options:
+- id: a
+  text: Zgadywanie błędów
+- id: b
+  text: Testowanie przejść między stanami
+- id: c
+  text: Analiza pokrycia gałęzi
+- id: d
+  text: "Testowanie akceptacyjne sterowane testami (Acceptance Test-Driven Development, ATDD)"
+answer:
+- a
+explanation:
+  correct: Zgadywanie błędów systematycznie przewiduje typowe pomyłki, defekty i awarie na podstawie doświadczeń z podobnymi
+    aplikacjami oraz historycznych danych o defektach. Często porządkuje się je za pomocą list ataków na błędy.
+  wrong:
+    b: Testowanie przejść między stanami wyprowadza sekwencje z diagramu lub tabeli stanów.
+    c: Pokrycie gałęzi jest miarą kodu w testowaniu białoskrzynkowym.
+    d: ATDD to podejście oparte na współpracy, które przed kodowaniem przekształca uzgodnione testy akceptacyjne w wykonywalne
+      specyfikacje.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

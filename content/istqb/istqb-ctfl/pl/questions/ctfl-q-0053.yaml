@@ -1,0 +1,53 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Zespół fintech wdrażający Acceptance Test-Driven Development (ATDD) organizuje warsztat specyfikacyjny przed rozpoczęciem
+  implementacji nowej historyjki dotyczącej natychmiastowych zwrotów.
+question: W jakiej kolejności zwykle przebiegają działania w ATDD?
+options:
+- id: a
+  text: Wdrożyć na produkcję, poczekać na zgłoszenia do pomocy technicznej, napisać testy akceptacyjne i poprawić kod.
+- id: b
+  text: Napisać cały backend, zamrozić API, przekazać pracę QA w następnym kwartale i usunąć testy jednostkowe.
+- id: c
+  text: Pominąć omówienie historyjki i generować testy wyłącznie na podstawie statycznych metryk kodu.
+- id: d
+  text: Wspólnie omówić przykłady, zdefiniować i zautomatyzować testy akceptacyjne przed programowaniem, a następnie implementować
+    oprogramowanie, aż testy przejdą.
+answer:
+- d
+explanation:
+  correct: 'ATDD to wspólne podejście test-first: zespół omawia przykłady, uzgadnia testy akceptacyjne, często automatyczne,
+    przed programowaniem, a następnie tworzy kod produkcyjny potrzebny do ich pomyślnego przejścia.'
+  wrong:
+    a: Oczekiwanie na zgłoszenia z produkcji odwraca cel ATDD, którym jest zapobieganie defektom.
+    b: Późne przekazanie pracy między odizolowanymi zespołami i usunięcie testów jednostkowych przeczy współpracy i podejściu
+      test-first.
+    c: Metryki statyczne nie definiują biznesowego zachowania wymaganego do akceptacji.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

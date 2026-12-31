@@ -1,0 +1,57 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Dua microservice dalam platform pengiriman paket bertukar peristiwa pengiriman melalui message broker. Skema payload
+  cocok dengan mock pengujian unit, tetapi integrasi langsung gagal karena satu layanan membuat serial stempel waktu dalam
+  milidetik sejak epoch, sedangkan layanan lain mengharapkan string ISO 8601.
+question: Level pengujian mana yang secara khusus dirancang untuk menemukan cacat dalam interaksi dan antarmuka antara kedua
+  microservice ini?
+options:
+- id: a
+  text: Pengujian komponen
+- id: b
+  text: Pengujian penerimaan pengguna
+- id: c
+  text: Pengujian integrasi komponen
+- id: d
+  text: Pengujian alfa
+answer:
+- c
+explanation:
+  correct: Pengujian integrasi komponen berfokus pada antarmuka, format data, protokol, dan interaksi antar-komponen perangkat
+    lunak atau microservice yang terintegrasi. Pengujian ini menemukan ketidakcocokan yang luput dari pengujian unit terisolasi
+    dengan mock.
+  wrong:
+    a: Pengujian komponen (unit) mengisolasi satu komponen dengan stub atau mock, sehingga ketidakcocokan kontrak nyata dapat
+      luput.
+    b: Pengujian penerimaan pengguna memvalidasi kesesuaian proses bisnis menyeluruh dari sudut pandang pengguna akhir, bukan
+      kontrak serialisasi internal microservice.
+    d: Pengujian alfa adalah pengujian penerimaan oleh calon pengguna atau staf internal di lokasi vendor sebelum rilis yang
+      lebih luas.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

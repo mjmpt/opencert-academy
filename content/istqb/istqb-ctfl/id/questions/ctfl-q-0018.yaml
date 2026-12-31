@@ -1,0 +1,51 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebuah vendor penagihan medis memutuskan menerapkan strategi shift left setelah kegagalan integrasi tahap akhir
+  berulang kali menunda tiga rilis berturut-turut.
+question: Praktik MANA yang benar-benar mencerminkan pengujian shift left? Pilih DUA.
+options:
+- id: a
+  text: Meninjau cerita pengguna dan spesifikasi API dari sisi kemudahan pengujian sebelum pengembangan dimulai.
+- id: b
+  text: Menunggu hingga pengujian penerimaan pengguna untuk mulai menulis kasus pengujian dari awal.
+- id: c
+  text: Menghapus pengujian unit pengembang agar QA independen memiliki lebih banyak waktu saat pembekuan rilis.
+- id: d
+  text: Menulis pengujian komponen dan API otomatis bersamaan dengan perubahan kode selama implementasi.
+answer:
+- a
+- d
+explanation:
+  correct: Shift left berarti melakukan aktivitas pengujian lebih awal dalam SDLC, misalnya meninjau spesifikasi sebelum pengodean
+    dan mengotomatisasi pengujian unit, komponen, atau API bersamaan dengan implementasi.
+  wrong:
+    b: Menunda perancangan pengujian hingga UAT berarti menggeser pengujian ke tahap akhir, memperlambat umpan balik dan meningkatkan
+      biaya pengerjaan ulang.
+    c: Menghapus pengujian unit menghilangkan deteksi cacat dini yang cepat dan bertentangan dengan prinsip shift left.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

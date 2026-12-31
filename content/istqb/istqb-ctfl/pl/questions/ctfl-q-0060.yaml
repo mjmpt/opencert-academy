@@ -1,0 +1,50 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Projekt portalu ubezpieczeniowego dowiaduje się, że zewnętrzny dostawca podpisów PDF dostarczy SDK z trzytygodniowym
+  opóźnieniem. Aby dotrzymać terminu wydania, kierownik projektu zmienia zakres sprintu i przygotowuje prototyp zastępczej
+  biblioteki open source.
+question: Jakiego rodzaju ryzyko jest kontrolowane i jaki jest główny cel tego działania?
+options:
+- id: a
+  text: Ryzyko projektu kontrolowane przez dostosowanie harmonogramu i alternatywny plan techniczny.
+- id: b
+  text: Ryzyko produktu ograniczane przez dodanie większej liczby eksploracyjnych testów użyteczności.
+- id: c
+  text: Błąd linii bazowej konfiguracji naprawiony za pomocą analizy statycznej kodu.
+- id: d
+  text: Błąd gałęzi w testowaniu białoskrzynkowym rozwiązany przez refaktoryzację logiki pętli.
+answer:
+- a
+explanation:
+  correct: Opóźnienie dostawy od dostawcy to ryzyko projektu (dostawcy), które zagraża harmonogramowi i celom. Zmiana kolejności
+    zakresu oraz przygotowanie alternatywnej biblioteki ogranicza ryzyko realizacji projektu.
+  wrong:
+    b: Opóźnienie harmonogramu dostawcy jest ryzykiem projektu, a nie cechą użyteczności oprogramowania.
+    c: Nie opisano rozbieżności względem linii bazowej konfiguracji ani problemu kodu wykrywanego analizą statyczną.
+    d: Opis dotyczy opóźnienia dostawy od dostawcy, a nie błędu pętli w kodzie źródłowym.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

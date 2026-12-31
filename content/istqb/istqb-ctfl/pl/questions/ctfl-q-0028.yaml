@@ -1,0 +1,52 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Lider QA chce wprowadzić testowanie statyczne na platformie logistycznej, gdzie obecnie testy zaczynają się dopiero
+  po utworzeniu kompilacji na środowisku testowym.
+question: Którego produktu pracy NIE MOŻNA bezpośrednio ocenić za pomocą testowania statycznego?
+options:
+- id: a
+  text: Specyfikacji wymagań opisującej zasady dotyczące niebezpiecznych ładunków.
+- id: b
+  text: Skryptu migracji bazy danych i diagramu architektury.
+- id: c
+  text: Zaszyfrowanego oprogramowania firmowego innego dostawcy, dostępnego wyłącznie jako nieprzejrzyste urządzenie działające
+    na żywo, bez czytelnej specyfikacji ani kodu.
+- id: d
+  text: Zautomatyzowanego zestawu testów napisanego w Pythonie.
+answer:
+- c
+explanation:
+  correct: 'Testowaniu statycznemu można poddać niemal każdy czytelny dla człowieka produkt pracy: wymagania, diagramy, kod,
+    skrypty testowe i umowy. Zamknięty, nieczytelny plik binarny lub urządzenie bez możliwych do inspekcji artefaktów można
+    sprawdzać jedynie dynamicznie.'
+  wrong:
+    a: Specyfikacje wymagań dobrze nadają się do wczesnych przeglądów i statycznej analizy niejednoznaczności.
+    b: Skrypty migracji SQL i diagramy architektury można przeglądać oraz analizować statycznie.
+    d: Skrypty testowe są artefaktami kodu i tekstu, które można poddawać przeglądom współpracowników oraz statycznemu lintowaniu.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

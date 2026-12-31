@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: 'Un portale fedeltà accetta riscatti di punti interi con queste partizioni: meno di 100 (rifiutato), da 100 a 499
+  (buono sconto del 5%), da 500 a 999 (buono sconto del 10%), da 1000 a 5000 (buono sconto del 15%) e oltre 5000 (rifiutato).
+  I test esistenti eseguono i valori 50, 250, 750 e 1200.'
+question: Quale input di test va aggiunto per portare al 100% la copertura del partizionamento di equivalenza?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: I test esistenti coprono <100 (con 50), 100..499 (con 250), 500..999 (con 750) e 1000..5000 (con 1200). Resta scoperta
+    solo la partizione non valida superiore (>5000), quindi aggiungere 5001 porta la copertura EP a 5/5 (100%).
+  wrong:
+    a: 100 rientra nella partizione 100..499, già coperta.
+    c: 600 rientra nella partizione 500..999, già coperta.
+    d: 999 rientra nella partizione 500..999, già coperta.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

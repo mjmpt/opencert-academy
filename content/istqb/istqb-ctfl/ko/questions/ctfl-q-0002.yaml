@@ -1,0 +1,49 @@
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 규제가 적용되는 의료 포털이 전자 처방 갱신 기능을 추가하는 주요 릴리스를 준비하고 있습니다. 이해관계자들은 테스트 리드에게 테스트가 사용자 인터페이스를 클릭하며 충돌을 찾는 것 이상으로 진행되는 이유를
+  묻습니다.
+question: CTFL v4.0에 따른 유효한 테스트 목적은 다음 중 어느 두 가지입니까? 두 개를 선택하십시오.
+options:
+- id: a
+  text: 적용되는 의료 규정 및 계약 의무를 준수하는지 확인한다.
+- id: b
+  text: 처방 갱신 모듈에 남은 결함이 전혀 없음을 수학적으로 증명한다.
+- id: c
+  text: 이해관계자에게 릴리스 품질 정보를 제공하여 충분한 정보를 바탕으로 결정하게 한다.
+- id: d
+  text: 향후 임상 워크플로 변경에 유지보수 노력이 전혀 들지 않도록 보장한다.
+answer:
+- a
+- c
+explanation:
+  correct: CTFL v4.0의 일반적인 테스트 목적에는 법률, 규제 및 계약 요건 준수 여부를 확인하는 것과 이해관계자에게 정보에 근거한 릴리스 결정을 내릴 수 있도록 충분한 품질 정보를 제공하는 것이 포함됩니다.
+  wrong:
+    b: 테스트는 결함이 있음을 보여 줄 수 있지만, 실제 소프트웨어에 남은 결함이 전혀 없음을 증명할 수는 없습니다.
+    d: 향후 요구사항이 바뀌면 유지보수 테스트가 필요합니다. 현재 테스트로 미래의 유지보수 필요를 없앨 수는 없습니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

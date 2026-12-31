@@ -1,0 +1,53 @@
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Industrieunternehmen erfasst 180.000 JSON-Telemetrieereignisse pro Sekunde von Fabrikrobotern. Es benötigt interaktive
+  Filterung in unter einer Sekunde, Anomaliebenachrichtigungen und Volltextsuche in Protokollen für aktuelle Betriebszeiträume.
+question: Welcher Fabric-Datenspeicher sollte das primäre Ziel für diese Ereignisse sein?
+options:
+- id: a
+  text: Eventhouse (KQL-Datenbank)
+- id: b
+  text: Fabric Data Warehouse mit stündlichem COPY INTO
+- id: c
+  text: Power BI Import-Semantikmodell mit deaktiviertem DirectQuery
+- id: d
+  text: Stagingtabelle in Dataflow Gen2
+answer:
+- a
+explanation:
+  correct: Ein Eventhouse mit KQL-Datenbanken ist für hochvolumige Streamingtelemetrie, verschachteltes JSON, Volltextindizierung
+    und interaktive Zeitreihenanalysen in unter einer Sekunde ausgelegt.
+  wrong:
+    b: Stündliche Batchladungen in ein Warehouse verursachen zu hohe Latenz und bieten weder KQL-Streamingaufnahme noch entsprechende
+      Indizierung.
+    c: Ein Import-Semantikmodell wird nach Zeitplan aktualisiert und kann keine 180.000 JSON-Ereignisse pro Sekunde in Echtzeit
+      aufnehmen.
+    d: Dataflow Gen2 ist für Batchtransformationen mit Power Query vorgesehen, nicht für Ereignisaufnahme mit hohem Durchsatz.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

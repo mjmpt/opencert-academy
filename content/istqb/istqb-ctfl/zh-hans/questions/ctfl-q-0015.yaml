@@ -1,0 +1,48 @@
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某金融科技公司聘请外部审计公司，在监管批准前确认新建的贷款审批引擎，而不是只依赖功能开发人员编写的测试。
+question: 如果管理不当，较高测试独立性可能造成的主要缺点是什么？
+options:
+- id: a
+  text: 测试人员可能与开发团队隔离，造成沟通延迟和“我们对他们”的文化。
+- id: b
+  text: 独立测试人员无法发现与开发人员不同类型的失效。
+- id: c
+  text: 独立测试人员从不验证需求规范中作出的假设。
+- id: d
+  text: 独立测试会保证开发人员无法使用单元测试框架。
+answer:
+- a
+explanation:
+  correct: 较高独立性会带来新视角并揭示隐含假设，但也可能使测试人员与开发团队隔离、延迟反馈、滋生对立态度，或让开发人员推卸质量责任。
+  wrong:
+    b: 由于认知偏误不同而发现不同类型的失效，实际上是独立性的一项关键好处。
+    c: 质疑规范中的隐含假设是独立测试的主要优势。
+    d: 无论有没有独立验收或审计测试，开发人员仍然有全部责任并能使用单元测试工具。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

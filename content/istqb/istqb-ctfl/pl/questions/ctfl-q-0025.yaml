@@ -1,0 +1,54 @@
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Przed aktualizacją współdzielonej biblioteki konwersji walut w działającym zapleczu e-commerce lider testów ocenia,
+  które dalsze moduły zakupów, zwrotów i raportowania mogą zostać objęte zmianą, aby określić zakres testowania regresji.
+question: Ocenę tego, które części systemu mogą zostać objęte planowaną zmianą w celu określenia zakresu testowania konserwacyjnego,
+  nazywa się analizą ____ (wpisz termin po angielsku).
+options:
+- id: a
+  text: mutation
+- id: b
+  text: syntax
+- id: c
+  text: burnout
+- id: d
+  text: impact
+answer:
+- d
+explanation:
+  correct: Analiza wpływu wskazuje obszary systemu, integracje i artefakty testowe, na które zmiana może oddziaływać. Pomaga
+    skutecznie ukierunkować testy regresji i zdecydować, czy warto wprowadzić zmianę.
+  wrong:
+    a: Analiza mutacji wprowadza sztuczne błędy, aby zmierzyć siłę zestawu testów jednostkowych.
+    b: Analiza składni parsuje gramatykę kodu podczas kompilacji lub lintowania statycznego.
+    c: Wypalenie nie jest techniką analizy testowania konserwacyjnego.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- impact
+fold_case: true

@@ -1,0 +1,52 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Vor der Freigabe einer aktualisierten Zahlungsabwicklung konsultiert ein erfahrener Tester eine Liste von Fehlerangriffen
+  aus früheren Produktionsausfällen: abgelaufenes Kartenmonat 12/26, Rechnung über null Betrag, Unicode-Emoji in der Straßenadresse
+  und Doppelklick auf Pay.'
+question: Welches erfahrungsbasierte Verfahren nutzt erwartete Entwicklerfehler und frühere Fehlermuster, um gezielte Tests
+  zu erstellen?
+options:
+- id: a
+  text: Fehlervorhersage
+- id: b
+  text: Zustandsübergangstests
+- id: c
+  text: Zweigüberdeckungsanalyse
+- id: d
+  text: Abnahmetestgesteuerte Entwicklung (ATDD)
+answer:
+- a
+explanation:
+  correct: Bei der Fehlervorhersage werden häufige Fehler, Defekte und Ausfälle systematisch anhand von Erfahrungen mit ähnlichen
+    Anwendungen und früheren Fehlerdaten vorausgesehen. Häufig wird dies mit Listen von Fehlerangriffen strukturiert.
+  wrong:
+    b: Zustandsübergangstests leiten Folgen aus einem Zustandsdiagramm oder einer Zustandstabelle ab.
+    c: Die Zweigüberdeckung ist eine White-Box-Kennzahl für Code.
+    d: ATDD ist ein kollaborativer Ansatz, bei dem vereinbarte Abnahmetests vor der Programmierung in ausführbare Spezifikationen
+      überführt werden.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

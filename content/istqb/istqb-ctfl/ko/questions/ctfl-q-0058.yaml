@@ -1,0 +1,49 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 화물 추적 프로젝트에서 두 가지 우려 사항이 확인되었습니다. (1) 배송 경로 알고리즘이 국경 간 화물의 관세를 잘못 계산할 수 있습니다. (2) 유일한 데이터베이스 설계자가 성수기 마이그레이션 2주
+  전에 퇴사할 예정입니다.
+question: 이 두 위험은 어떻게 분류해야 합니까?
+options:
+- id: a
+  text: 둘 다 제품 위험이다.
+- id: b
+  text: (1)은 프로젝트 위험이고 (2)는 제품 위험이다.
+- id: c
+  text: 둘 다 프로젝트 위험이다.
+- id: d
+  text: (1)은 제품 위험이고 (2)는 프로젝트 위험이다.
+answer:
+- d
+explanation:
+  correct: 제품 위험은 소프트웨어 품질 특성과 관련됩니다. 관세를 잘못 계산하면 제품의 기능 정확성이 저하됩니다. 프로젝트 위험은 일정, 인력, 예산 또는 납품 역량에 영향을 줍니다. 유일한 데이터베이스 설계자의
+    퇴사가 이에 해당합니다.
+  wrong:
+    a: 핵심 인력의 퇴사는 소프트웨어 품질 결함이 아니라 프로젝트 납품과 일정에 위협이 되므로 프로젝트 위험입니다.
+    b: 두 정의를 서로 뒤바꿨습니다.
+    c: 관세를 잘못 계산하는 것은 제품 품질에 직접 관련된 위험입니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

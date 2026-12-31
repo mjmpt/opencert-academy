@@ -1,0 +1,54 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein SQL-Server-Architekt entwirft Tabellen-DDL für ein neues Fabric Data Warehouse, das mit Tabellen aus dem SQL
+  analytics endpoint eines Lakehouse kreuzverknüpft wird.
+question: Welche ZWEI Regeln zu Fabric-Data-Warehouse-Datentypen muss der Architekt berücksichtigen? (Wähle zwei aus.)
+options:
+- id: a
+  text: '`uniqueidentifier`-Spalten können am SQL analytics endpoint nicht gelesen werden und verhindern Cross-Joins (stattdessen
+    `VARCHAR(36)` oder ganzzahlige Schlüssel verwenden).'
+- id: b
+  text: Die Genauigkeit von `datetime2` und `time` ist auf 6 Nachkommastellen (Mikrosekunden) begrenzt.
+- id: c
+  text: '`varchar(max)` unterstützt unbegrenzte Zeichenfolgen mit 2 GB in Warehouse-Tabellen.'
+- id: d
+  text: '`nvarchar` und `money` sind die empfohlenen persistenten Warehouse-Spaltentypen.'
+answer:
+- a
+- b
+explanation:
+  correct: In Fabric Data Warehouse wird `uniqueidentifier` binär in Delta Parquet gespeichert und kann nicht über den SQL
+    analytics endpoint gelesen werden. `datetime2` und `time` unterstützen bis zu sechs Nachkommastellen.
+  wrong:
+    c: Persistente `varchar(max)`- und `varbinary(max)`-Speicherung in Fabric Data Warehouse ist auf 16 MB begrenzt.
+    d: '`nvarchar` und `money` werden als Tabellendatentypen in Fabric Data Warehouse nicht unterstützt. Verwende stattdessen
+      `varchar` und `decimal`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

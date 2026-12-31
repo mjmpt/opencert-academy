@@ -1,0 +1,52 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Tinjauan kode dan desain tim fintech sering melewati waktu, berubah menjadi tegang, dan melewatkan cacat batas yang
+  jelas dalam rumus penyelesaian.
+question: Praktik MANA yang diakui CTFL v4.0 sebagai faktor keberhasilan untuk membuat tinjauan efektif? Pilih DUA.
+options:
+- id: a
+  text: Menetapkan tujuan tinjauan yang jelas dan kriteria keluar terukur sebelum mulai.
+- id: b
+  text: Membagi produk kerja besar menjadi bagian kecil dan menyediakan waktu persiapan yang memadai dengan daftar periksa.
+- id: c
+  text: Menggabungkan spesifikasi 800 halaman dalam satu sesi sore agar tidak perlu rapat tambahan.
+- id: d
+  text: Membuat manajemen memakai jumlah anomali untuk mengurutkan gaji tiap pengembang.
+answer:
+- a
+- b
+explanation:
+  correct: Tinjauan efektif menetapkan tujuan yang jelas dan kriteria keluar, membagi produk kerja menjadi bagian yang mudah
+    dikelola, menyediakan waktu persiapan individu yang memadai, dan menerapkan daftar periksa yang berfokus pada jenis cacat
+    relevan.
+  wrong:
+    c: Membebani peninjau dengan dokumen sangat besar dalam satu sesi menyebabkan kelelahan dan menurunkan efektivitas deteksi
+      cacat secara tajam.
+    d: Menggunakan jumlah anomali untuk memberi hukuman merusak kepercayaan dan menghambat pelaporan yang jujur serta menyeluruh.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

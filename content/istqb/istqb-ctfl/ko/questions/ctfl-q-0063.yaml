@@ -1,0 +1,48 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 모니터링 결과 불안정한 결제 샌드박스 때문에 시스템 테스트가 꼬박 3일 지연된 것으로 나타났습니다. 테스트 관리자는 고위험 청구 테스트를 우선하도록 순서를 바꾸고 모의 샌드박스 대체 환경을 가동하며 QA
+  엔지니어 한 명의 주말 근무를 승인해 달라고 요청합니다.
+question: 이러한 시정 조정은 어떤 테스트 관리 활동에 해당합니까?
+options:
+- id: a
+  text: 테스트 분석
+- id: b
+  text: 정적 검토 계획
+- id: c
+  text: 위험 이전
+- id: d
+  text: 테스트 제어
+answer:
+- d
+explanation:
+  correct: 테스트 제어는 모니터링 데이터에 따라 구체적인 시정 조치나 지시를 수행해 테스트가 목표에 맞게 진행되도록 합니다. 예를 들어 테스트 우선순위 변경, 환경 전환, 인력이나 일정 재배치가 있습니다.
+  wrong:
+    a: 테스트 분석은 테스트 베이시스에서 테스트 조건을 식별합니다.
+    b: 정적 검토 계획은 문서나 코드 검토 일정을 잡는 활동이며, 진행 중인 실행 지연에 대응하는 활동이 아닙니다.
+    c: 테스트 우선순위를 바꾸고 대체 환경을 추가하는 것은 위험 완화이며 외부로 위험을 이전하는 것이 아닙니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

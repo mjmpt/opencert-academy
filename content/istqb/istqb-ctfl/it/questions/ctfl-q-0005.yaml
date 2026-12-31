@@ -1,0 +1,56 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Il motore di prenotazione di una compagnia aerea addebita due volte i clienti che premono il pulsante Indietro del
+  browser durante il checkout. L'analisi post-incidente del team ripercorre la catena da un errore umano durante la progettazione
+  al guasto osservabile nel checkout.
+question: Nella catena causale CTFL, un errore umano introduce un ____ (termine in inglese) in un prodotto di lavoro, che
+  può causare un guasto quando viene eseguito.
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: Gli errori umani producono difetti (chiamati anche fault o bug) nei prodotti di lavoro, come codice o specifiche.
+    Quando un artefatto difettoso viene eseguito nelle condizioni che lo attivano, può produrre un guasto.
+  wrong:
+    b: Una metrica è una misura usata per monitorare l'avanzamento o la qualità, non un'imperfezione in un prodotto di lavoro.
+    c: Una baseline è una versione di riferimento approvata sotto controllo di configurazione.
+    d: Una retrospettiva è una riunione del team volta a individuare miglioramenti di processo.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

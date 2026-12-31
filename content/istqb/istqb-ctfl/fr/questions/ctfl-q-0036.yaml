@@ -1,0 +1,53 @@
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe agile reprend un ancien calculateur de frais de livraison sans document d’exigences à jour et dispose
+  de peu de temps avant les ventes des fêtes. Des testeurs expérimentés combinent rapidement une recherche structurée de bogues
+  et une liste de contrôle de leurs erreurs fiscales passées pendant les fêtes.
+question: Quelle catégorie de techniques de test l’équipe utilise-t-elle principalement ?
+options:
+- id: a
+  text: Techniques de test fondées sur l’expérience
+- id: b
+  text: Test des branches boîte blanche
+- id: c
+  text: Partition d’équivalence fondée sur des spécifications formelles
+- id: d
+  text: Test statique fondé sur l’inspection
+answer:
+- a
+explanation:
+  correct: Les techniques fondées sur l’expérience (comme le test exploratoire, la prédiction des erreurs et le test par liste
+    de contrôle) mobilisent les connaissances métier et l’intuition des testeurs. Elles sont particulièrement utiles lorsque
+    les spécifications sont incomplètes ou le temps limité.
+  wrong:
+    b: Le scénario décrit une exploration accompagnée de listes de contrôle fondées sur des défauts passés, pas des tests
+      dérivés des branches internes du code.
+    c: La partition d’équivalence fondée sur une spécification formelle exige des spécifications fiables, absentes ici.
+    d: Les inspections statiques examinent des documents ou du code sans exécuter le calculateur de frais de livraison.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

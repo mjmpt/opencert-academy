@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Ein Einzelhandels-Treueportal akzeptiert ganzzahlige Punkteeinlösungen mit folgenden Klassen: unter 100 (abgewiesen),
+  100 bis 499 (5%-Gutschein), 500 bis 999 (10%-Gutschein), 1000 bis 5000 (15%-Gutschein) und über 5000 (abgewiesen). Vorhandene
+  Tests führen die Werte 50, 250, 750 und 1200 aus.'
+question: Welche Testeingabe muss ergänzt werden, um die Äquivalenzklassenüberdeckung auf 100% zu erhöhen?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: Die bisherigen Tests decken <100 (mit 50), 100..499 (mit 250), 500..999 (mit 750) und 1000..5000 (mit 1200) ab.
+    Nur die ungültige obere Klasse (>5000) fehlt. Mit 5001 wird eine ÄK-Überdeckung von 5/5, also 100%, erreicht.
+  wrong:
+    a: 100 liegt in der bereits abgedeckten Klasse 100..499.
+    c: 600 liegt in der bereits abgedeckten Klasse 500..999.
+    d: 999 liegt in der bereits abgedeckten Klasse 500..999.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

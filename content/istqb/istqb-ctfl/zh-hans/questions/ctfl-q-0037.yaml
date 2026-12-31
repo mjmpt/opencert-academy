@@ -1,0 +1,48 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 包裹柜 API 接受整数千克重量，并按以下规则处理：低于 1 kg 时拒绝；1 至 5 kg 使用小件费率；6 至 15 kg 使用中件费率；16 至 30 kg 使用大件费率；高于 30 kg 时拒绝。
+question: 要以最少测试次数实现 100% 等价类覆盖（包括有效类和无效类），应选择哪组输入？
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 共有 5 个等价类：低值无效类（<1）、小件（1..5）、中件（6..15）、大件（16..30）和高值无效类（>30）。每类选一个值，即 {0, 3, 10, 22, 31}，用 5 个测试实现 100% 等价类覆盖。
+  wrong:
+    a: 遗漏两个无效类（<1 和 >30），只达到 3/5（60%）等价类覆盖。
+    c: 测试了 8 个边界附近的值，超过等价类覆盖所需的最少 5 个。
+    d: 遗漏低值无效类（<1），只达到 4/5（80%）等价类覆盖。
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

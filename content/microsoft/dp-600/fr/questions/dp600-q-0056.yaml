@@ -1,0 +1,59 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une analyste financière termine une exploration en plusieurs étapes, avec fusion et regroupement, dans l’éditeur
+  de requêtes visuelles Fabric qui utilise l’expérience de vue diagramme Power Query. Un ingénieur analytique doit maintenant
+  ajouter une fonction de fenêtre cumulative `SUM(...) OVER (...)` à cette même logique de requête.
+question: Comment l’équipe peut-elle passer du prototype de requête visuelle à la requête avec fonction de fenêtre en réduisant
+  au minimum les reprises ?
+options:
+- id: a
+  text: Exporter la grille d’aperçu vers Excel, puis la réimporter dans un notebook Lakehouse.
+- id: b
+  text: Sélectionner Afficher le SQL (`View SQL`), puis choisir Modifier le script SQL (`Edit SQL script`) pour ouvrir le
+    T-SQL traduit dans l’éditeur de requêtes SQL.
+- id: c
+  text: Passer le mode de l’entrepôt à DirectQuery afin que le canevas de diagramme accepte directement les fonctions de fenêtre.
+- id: d
+  text: Créer une deuxième requête visuelle et utiliser Ajouter des requêtes comme nouvelle (`Append queries as new`) pour
+    calculer des totaux cumulés.
+answer:
+- b
+explanation:
+  correct: Choisir Modifier le script SQL dans l’expérience Afficher le SQL transfère directement le T-SQL traduit vers l’éditeur
+    de requêtes SQL. L’ingénieur peut alors ajouter des fonctions de fenêtre telles que `SUM(...) OVER (...)` et simplifier
+    les alias.
+  wrong:
+    a: L’exportation des résultats d’aperçu vers Excel perd les lignes qui dépassent les limites de l’aperçu et rompt la filiation
+      directe avec la logique de requête active de l’entrepôt.
+    c: Fabric Data Warehouse ne propose pas de commutateur de mode DirectQuery qui ajoute la création de fonctions de fenêtre
+      au canevas de diagramme visuel.
+    d: Ajouter des requêtes comme nouvelle effectue une union verticale de tables et ne peut pas calculer des totaux de fenêtre
+      cumulés entre les lignes.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

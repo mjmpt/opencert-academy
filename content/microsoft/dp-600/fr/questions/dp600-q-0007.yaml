@@ -1,0 +1,47 @@
+id: dp600-q-0007
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe BI crée un modèle sémantique Direct Lake au-dessus d’un Fabric Data Warehouse où la sécurité au niveau colonne (CLS) limite l’accès à `TaxId` et `BaseSalary` via des instructions `GRANT SELECT`. Après le déploiement, les utilisateurs constatent que les requêtes Power BI sont nettement plus lentes que prévu.
+question: Que se passe-t-il lorsque les requêtes Direct Lake atteignent la table du Warehouse protégée par CLS ?
+options:
+- id: a
+  text: Direct Lake bascule silencieusement et définitivement tout le mode de stockage du modèle sémantique vers Import.
+- id: b
+  text: Direct Lake bloque toutes les requêtes vers le Warehouse et renvoie des visuels vides à chaque utilisateur.
+- id: c
+  text: Les requêtes Direct Lake basculent en mode DirectQuery afin que le Warehouse applique la sécurité au niveau colonne.
+- id: d
+  text: Direct Lake supprime la protection CLS et lit directement les colonnes Parquet avec le compte propriétaire.
+answer:
+- c
+explanation:
+  correct: Pour respecter la sécurité au niveau colonne définie dans un Fabric Warehouse ou un point de terminaison d’analyse SQL, les requêtes Power BI en mode Direct Lake basculent automatiquement en mode DirectQuery. Elles échangent ainsi les performances entièrement en mémoire contre l’application des règles de sécurité SQL.
+  wrong:
+    a: Direct Lake ne convertit pas définitivement le modèle sémantique en modèle Import.
+    b: Les colonnes autorisées restent interrogeables ; Direct Lake bascule en DirectQuery au lieu de vider tous les visuels.
+    d: Avec SSO, Direct Lake ne contourne pas la CLS SQL en usurpant l’identité du propriétaire du modèle.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake mode will fall back to direct query mode to abide by column-level security
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake uses sso (microsoft entra id) and uses the identity of the current user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

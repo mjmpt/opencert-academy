@@ -1,0 +1,56 @@
+id: dp600-q-0046
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique écrit une requête Fabric Data Warehouse qui classe les commandes par client avec `ROW_NUMBER()
+  OVER (PARTITION BY customer_id ORDER BY order_date DESC)` et veut conserver uniquement le rang `1` sans envelopper la requête
+  dans une CTE ou une sous-requête.
+question: Quelle clause T-SQL remplace le blanc dans `____ ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date
+  DESC) = 1;` ?
+options:
+- id: a
+  text: HAVING
+- id: b
+  text: WHERE
+- id: c
+  text: QUALIFY
+- id: d
+  text: OPTION
+answer:
+- c
+explanation:
+  correct: Fabric Data Warehouse et le point de terminaison SQL analytics prennent en charge la clause `QUALIFY` pour filtrer
+    directement les résultats des fonctions de fenêtrage sans sous-requête ni CTE supplémentaire.
+  wrong:
+    a: '`HAVING` filtre les valeurs agrégées par groupe, pas les résultats des fonctions de fenêtrage.'
+    b: '`WHERE` s’exécute avant l’évaluation des fonctions de fenêtrage et ne peut pas filtrer `ROW_NUMBER()`.'
+    d: '`OPTION` définit des indications de requête au lieu de filtrer les lignes.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- QUALIFY
+fold_case: true

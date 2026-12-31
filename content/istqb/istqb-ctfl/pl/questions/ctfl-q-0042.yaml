@@ -1,0 +1,54 @@
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Tabela decyzyjna dla przelewów w bankowości mobilnej stosuje priorytetowe reguły: jeśli konto nie jest zweryfikowane,
+  zablokuj przelew i poproś o weryfikację KYC, bez względu na limit i kraj. Jeśli konto jest zweryfikowane, ale kraj nie jest
+  zatwierdzony, zablokuj przelew z powodu ograniczeń jurysdykcji, bez względu na limit. Jeśli konto i kraj są zatwierdzone,
+  ale dzienny limit jest niewystarczający, skieruj przelew do ręcznej weryfikacji limitu. W pozostałych przypadkach wykonaj
+  go od razu.'
+question: Jaki wynik powinien wystąpić, gdy zweryfikowany klient wysyła środki do zatwierdzonego kraju, a przelew przekracza
+  dzienny limit?
+options:
+- id: a
+  text: Zablokuj i poproś o weryfikację KYC
+- id: b
+  text: Zablokuj z powodu ograniczeń jurysdykcji
+- id: c
+  text: Wykonaj od razu
+- id: d
+  text: Skieruj do ręcznej weryfikacji limitu
+answer:
+- d
+explanation:
+  correct: 'Ocena warunków daje: Konto zweryfikowane = True, Kraj zatwierdzony = True, Dzienny limit wystarczający = False.
+    Odpowiada to regule skierowania przelewu do ręcznej weryfikacji limitu.'
+  wrong:
+    a: Prośba o weryfikację KYC ma zastosowanie tylko wtedy, gdy konto nie jest zweryfikowane.
+    b: Blokada z powodu ograniczeń jurysdykcji ma zastosowanie tylko wtedy, gdy kraj nie jest zatwierdzony.
+    c: Natychmiastowe wykonanie wymaga, aby wszystkie trzy warunki miały wartość True.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

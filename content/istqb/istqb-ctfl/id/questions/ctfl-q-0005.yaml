@@ -1,0 +1,56 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Mesin pemesanan maskapai menagih pelanggan dua kali ketika mereka menekan tombol Kembali di browser selama checkout.
+  Tinjauan pascainsiden oleh tim rekayasa menelusuri rangkaian dari kesalahan manusia saat desain hingga kegagalan checkout
+  yang terlihat.
+question: Dalam rantai sebab-akibat CTFL, kesalahan manusia memasukkan ____ (istilah dalam bahasa Inggris) ke dalam produk
+  kerja, yang dapat menyebabkan kegagalan saat dijalankan.
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: Kesalahan manusia menghasilkan cacat (disebut juga fault atau bug) pada produk kerja seperti kode atau spesifikasi.
+    Ketika artefak yang cacat dijalankan dalam kondisi pemicu, artefak itu dapat menyebabkan kegagalan.
+  wrong:
+    b: Metrik adalah pengukuran untuk memantau kemajuan atau kualitas, bukan ketidaksempurnaan dalam produk kerja.
+    c: Baseline adalah versi referensi yang disetujui di bawah kendali konfigurasi.
+    d: Retrospektif adalah rapat tim untuk mengidentifikasi perbaikan proses.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

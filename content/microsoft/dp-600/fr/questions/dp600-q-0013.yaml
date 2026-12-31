@@ -1,0 +1,56 @@
+id: dp600-q-0013
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe d’analytique organise des lakehouses, des notebooks et des modèles sémantiques dans des dossiers imbriqués
+  d’un espace de travail Microsoft Fabric, puis connecte cet espace de travail à un dépôt Git.
+question: Comment l’intégration Git de Microsoft Fabric gère-t-elle la portée de l’espace de travail et la structure des sous-dossiers
+  dans le dépôt ?
+options:
+- id: a
+  text: L’intégration Git fonctionne au niveau de l’espace de travail et conserve les sous-dossiers de l’espace de travail
+    dans le dépôt Git.
+- id: b
+  text: L’intégration Git se lie séparément à chaque notebook et aplatit tous les sous-dossiers à la racine du dépôt.
+- id: c
+  text: L’intégration Git suit les lignes de données des tables Delta, mais ignore les définitions des notebooks.
+- id: d
+  text: L’intégration Git permet d’exporter les changements vers Git, mais ne peut pas mettre à jour un espace de travail
+    depuis une branche Git.
+answer:
+- a
+explanation:
+  correct: L’intégration Git de Fabric fonctionne au niveau de l’espace de travail. Les développeurs peuvent ainsi versionner
+    ensemble les éléments pris en charge dans un même processus, tout en conservant les sous-dossiers de l’espace de travail
+    dans le dépôt Git connecté.
+  wrong:
+    b: L’intégration est définie pour l’espace de travail, et non pour chaque notebook, et conserve la hiérarchie des sous-dossiers.
+    c: Git versionne les définitions et les métadonnées des éléments, pas les lignes des tables stockées dans les tables Delta
+      de OneLake.
+    d: La synchronisation Git permet à la fois de valider les changements de l’espace de travail dans Git et de mettre à jour
+      un espace de travail depuis Git.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+  - preserved in the git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - git sync supports both committing workspace changes to git and updating a workspace from git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

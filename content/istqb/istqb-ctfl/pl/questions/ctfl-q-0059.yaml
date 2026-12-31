@@ -1,0 +1,56 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Podczas analizy ryzyka dla wydania aplikacji bankowości mobilnej zespół ocenia ryzyko według prawdopodobieństwa
+  (1 do 5) i wpływu (1 do 5). Ryzyko X (kerning czcionki interfejsu na starszych tabletach) ma prawdopodobieństwo 4 i wpływ
+  1 (wynik 4). Ryzyko Y (podwójne obciążenie po zerwaniu połączenia) ma prawdopodobieństwo 2 i wpływ 5 (wynik 10).
+question: Które DWA stwierdzenia dotyczące analizy i kontroli ryzyka są prawidłowe? Wybierz DWA.
+options:
+- id: a
+  text: Poziom ryzyka wyznacza się przez połączenie prawdopodobieństwa i wpływu, dlatego Ryzyko Y niesie większą ekspozycję
+    niż Ryzyko X.
+- id: b
+  text: Ograniczanie ryzyka za pomocą ukierunkowanych testów eliminuje każdą możliwość wystąpienia skutków, jeśli defekt przejdzie
+    dalej.
+- id: c
+  text: Ryzyka o małym prawdopodobieństwie i katastrofalnym wpływie finansowym należy zawsze pomijać podczas planowania testów.
+- id: d
+  text: Zespoły mogą stosować działania kontroli ryzyka, takie jak ograniczanie, akceptacja, transfer lub planowanie awaryjne,
+    proporcjonalnie do poziomu ryzyka.
+answer:
+- a
+- d
+explanation:
+  correct: Poziom ryzyka łączy prawdopodobieństwo i wpływ (tutaj Ryzyko Y=10, a Ryzyko X=4). Kontrola ryzyka stosuje odpowiednie
+    działania, takie jak ograniczanie przez testowanie, akceptacja, transfer (np. ubezpieczenie) lub plany awaryjne, dobrane
+    do poziomu ryzyka.
+  wrong:
+    b: Testowanie zwykle zmniejsza prawdopodobieństwo przedostania się defektu na produkcję. Nie zmienia bezpośrednio wpływu
+      biznesowego, jeśli awaria wystąpi.
+    c: Ryzyka o katastrofalnym wpływie wymagają silnych działań ograniczających i monitorowania, nawet jeśli ich prawdopodobieństwo
+      wydaje się małe.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

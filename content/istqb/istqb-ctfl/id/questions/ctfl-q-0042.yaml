@@ -1,0 +1,53 @@
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Tabel keputusan transfer perbankan seluler menerapkan aturan berprioritas: jika Account Verified False, blokir
+  dan minta KYC (abaikan limit dan negara). Jika Account Verified True dan Country Approved False, blokir sebagai yurisdiksi
+  terbatas (abaikan limit). Jika Account Verified True, Country Approved True, dan Daily Limit Sufficient False, antrekan
+  untuk peninjauan limit manual. Jika tidak, segera jalankan transfer.'
+question: Hasil apa yang seharusnya terjadi ketika pelanggan terverifikasi mengirim dana ke negara yang disetujui, tetapi
+  transfer melampaui limit harian?
+options:
+- id: a
+  text: Blokir dan minta KYC
+- id: b
+  text: Blokir sebagai yurisdiksi terbatas
+- id: c
+  text: Segera jalankan
+- id: d
+  text: Antrekan untuk peninjauan limit manual
+answer:
+- d
+explanation:
+  correct: 'Evaluasi kondisinya: Account Verified = True, Country Approved = True, Daily Limit Sufficient = False. Ini cocok
+    dengan aturan yang mengharuskan transfer masuk antrean peninjauan limit manual.'
+  wrong:
+    a: Permintaan KYC hanya berlaku jika Account Verified bernilai False.
+    b: Pemblokiran yurisdiksi terbatas hanya berlaku jika Country Approved bernilai False.
+    c: Eksekusi langsung memerlukan ketiga kondisi bernilai True.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

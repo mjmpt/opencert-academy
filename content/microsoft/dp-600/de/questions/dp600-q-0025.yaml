@@ -1,0 +1,55 @@
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Retail-Analytics-Team muss nächtliche Verkaufstabellen aus einer SQL Server-Instanz in einem Unternehmensrechenzentrum
+  abrufen. Die Instanz liegt hinter einer Firewall, die nur ausgehende Verbindungen zulässt. Die Quelle hat keine öffentliche
+  IP-Adresse und keine Azure-ExpressRoute- oder VNet-Integration.
+question: Welche Fabric-Verbindungsoption sollte der Entwickler konfigurieren, damit Pipelines und Dataflow Gen2 die SQL Server-Instanz
+  erreichen können?
+options:
+- id: a
+  text: Eine Cloudverbindung mit anonymer Authentifizierung
+- id: b
+  text: Eine Verbindung über ein On-premises data gateway (OPDG)
+- id: c
+  text: Eine OneLake-Verknüpfung direkt zum SQL Server-Port
+- id: d
+  text: Eine Workspace-Domänenbindung
+answer:
+- b
+explanation:
+  correct: Ein On-premises data gateway (OPDG) leitet Anforderungen sicher über ausgehendes HTTPS von einem Host innerhalb
+    des Unternehmensnetzwerks weiter, ohne SQL Server öffentlich zugänglich zu machen.
+  wrong:
+    a: Cloudverbindungen erreichen keine privaten Unternehmensnetzwerke ohne öffentliche oder vertrauenswürdige Weiterleitung.
+      Außerdem erfordert SQL Server authentifizierten Zugriff.
+    c: OneLake-Verknüpfungen verweisen auf Datei- und Tabellenspeicherdienste wie ADLS Gen2, S3 oder OneLake, nicht auf private
+      SQL Server-TDS-Endpunkte.
+    d: Domänen ordnen Governance-Verantwortung über Workspaces hinweg. Sie stellen keine Netzwerkverbindung bereit.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

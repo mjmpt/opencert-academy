@@ -1,0 +1,51 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Setelah pemantauan menunjukkan sandbox pembayaran yang tidak stabil menunda pengujian sistem selama tiga hari penuh,
+  manajer pengujian memprioritaskan lebih dahulu pengujian penagihan berisiko tinggi, menyiapkan sandbox tiruan sebagai cadangan,
+  dan meminta persetujuan kerja akhir pekan untuk seorang engineer QA.
+question: Aktivitas manajemen pengujian apa yang diwakili penyesuaian korektif ini?
+options:
+- id: a
+  text: Analisis pengujian
+- id: b
+  text: Perencanaan tinjauan statis
+- id: c
+  text: Transfer risiko
+- id: d
+  text: Pengendalian pengujian
+answer:
+- d
+explanation:
+  correct: Pengendalian pengujian mengambil tindakan korektif atau direktif yang konkret (mengurutkan ulang pengujian, mengganti
+    lingkungan, mengalokasikan ulang staf atau jadwal) berdasarkan data pemantauan agar pengujian tetap selaras dengan tujuan.
+  wrong:
+    a: Analisis pengujian mengidentifikasi kondisi pengujian dari basis pengujian.
+    b: Perencanaan tinjauan statis menjadwalkan tinjauan dokumen atau kode, bukan menanggapi keterlambatan eksekusi yang sedang
+      berlangsung.
+    c: Mengurutkan ulang pengujian dan menambahkan lingkungan cadangan memitigasi risiko, bukan mentransfernya ke pihak luar.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 라이브 전자상거래 백엔드의 공유 통화 변환 라이브러리를 업데이트하기 전에 테스트 책임자는 어떤 하위 결제, 환불, 보고 모듈이 영향을 받을 수 있는지 평가해 회귀 테스트 범위를 정한다.
+question: 계획된 변경으로 영향을 받을 수 있는 시스템 부분을 평가해 유지보수 테스트 범위를 정하는 것을 ____ 분석이라고 한다. 빈칸에는 영어 용어를 입력하시오.
+options:
+- id: a
+  text: mutation
+- id: b
+  text: syntax
+- id: c
+  text: burnout
+- id: d
+  text: impact
+answer:
+- d
+explanation:
+  correct: 영향 분석은 변경의 영향을 받을 가능성이 있는 시스템 영역, 통합, 테스트웨어를 식별한다. 이를 통해 팀은 회귀 테스트를 효율적으로 대상화하고 변경의 타당성을 판단할 수 있다.
+  wrong:
+    a: 변이 분석은 단위 테스트 묶음의 강도를 측정하기 위해 인위적인 결함을 주입한다.
+    b: 구문 분석은 컴파일이나 정적 린트 중 소스 코드 문법을 분석한다.
+    c: 번아웃은 유지보수 테스트 분석 기법이 아니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- impact
+fold_case: true

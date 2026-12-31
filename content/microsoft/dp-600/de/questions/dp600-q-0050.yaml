@@ -1,0 +1,54 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine Aggregattabelle speichert `avg_order_value` je Geschäft eines Einzelhändlers. Kleine Kioske verarbeiten durchschnittlich
+  20 Bestellungen am Tag, große Filialen 8.000. Eine Regionalleitung mittelt `avg_order_value` über alle Geschäfte und erhält
+  einen falschen Regionalwert.
+question: Wie sollte der Analytics Engineer die Aggregattabelle neu entwerfen?
+options:
+- id: a
+  text: Additive Komponenten (`total_order_revenue` und `order_count`) speichern und zur Abfragezeit `SUM(total_order_revenue)
+    / SUM(order_count)` berechnen.
+- id: b
+  text: '`avg_order_value` durch `AVG(avg_order_value)` in einer standardmäßigen Sicht ersetzen.'
+- id: c
+  text: '`avg_order_value` vor dem Speichern auf die nächste Ganzzahl runden.'
+- id: d
+  text: Vor der Mittelwertberechnung `DISTINCT` auf `avg_order_value` anwenden.
+answer:
+- a
+explanation:
+  correct: Durchschnittswerte sind über Gruppen unterschiedlicher Größe nicht additiv. Werden additive Zähler und Nenner (`total_order_revenue`,
+    `order_count`) gespeichert, lassen sich auf jeder Aggregationsebene korrekte gewichtete Quotienten berechnen.
+  wrong:
+    b: Der Mittelwert bereits berechneter Geschäftsdurchschnitte gewichtet kleine Kioske und große Filialen gleich und behält
+      den mathematischen Fehler bei.
+    c: Runden erzeugt zusätzliche Verzerrung, ohne das Gewichtungsproblem zu lösen.
+    d: '`DISTINCT` entfernt gültige Geschäfte, deren Durchschnitt zufällig mit dem eines anderen Geschäfts übereinstimmt.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: dp600-q-0070
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一位分析架构师设计 Microsoft Fabric 语义模型，需要组合来自两个独立 Fabric Lakehouse 的 Delta 表，以及一个来自外部 SQL Server 的小型 Import 表，同时确保查询不会通过
+  SQL analytics endpoint 回退到 DirectQuery。
+question: 哪种 Direct Lake 选项能满足全部三个要求？
+options:
+- id: a
+  text: 基于 SQL analytics endpoint 的 Direct Lake 模式
+- id: b
+  text: 基于 OneLake 的 Direct Lake 模式
+- id: c
+  text: 启用 Assume referential integrity 的 DirectQuery
+- id: d
+  text: 禁用 framing 的纯 Import 模式
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake 支持组合来自一个或多个 Fabric 数据源的 Delta 表，允许加入来自其他数据源的配套 Import 表，并且不会通过 SQL analytics endpoint 回退到
+    DirectQuery。
+  wrong:
+    a: Direct Lake on SQL 绑定到单个 SQL analytics endpoint，无法在同一模型中直接添加来自无关数据源的 Import 表，并且支持回退到 DirectQuery。
+    c: DirectQuery 无法满足这样的要求：以 Direct Lake 模式直接读取 OneLake Delta 表，而不通过 SQL analytics endpoint 下推查询。
+    d: 纯 Import 会将所有数据复制到 VertiPaq，而不是使用 Direct Lake；framing 适用于 Direct Lake，不适用于 Import。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake
+  - direct lake on sql
+  - fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

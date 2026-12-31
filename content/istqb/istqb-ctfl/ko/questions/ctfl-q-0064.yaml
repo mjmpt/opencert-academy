@@ -1,0 +1,49 @@
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 테스트 관리자가 내용과 형식을 조정하지 않은 동일한 원본 JUnit 실패 400행 스프레드시트를 CFO, 개발팀, 규제 준수 담당자에게 모두 보냅니다.
+question: 이러한 전달 방식이 CTFL v4.0 테스트 보고 지침에 맞지 않는 이유는 무엇입니까?
+options:
+- id: a
+  text: 테스트 상태 보고서는 대상별 정보 요구, 세부 수준, 의사 결정 맥락에 맞춰야 한다.
+- id: b
+  text: 규제 산업에서는 JUnit 보고서가 금지된다.
+- id: c
+  text: 테스트 관리자는 테스트 지표를 재무 부문 경영진과 공유하면 안 된다.
+- id: d
+  text: 상태 보고서는 소프트웨어 폐기 후에만 배포해야 한다.
+answer:
+- a
+explanation:
+  correct: 효과적인 테스트 보고는 메시지, 지표, 세부 수준을 대상에 맞춥니다. 경영진에게는 업무 위험과 출시 준비 상태 요약이 필요하고, 개발자에게는 조치할 수 있는 결함 세부 정보가 필요하며, 규제 준수 담당자에게는
+    추적성과 종료 기준 증거가 필요합니다.
+  wrong:
+    b: 자동화된 단위 테스트 보고서는 맥락을 적절히 설명하면 근거 자료로 널리 활용됩니다.
+    c: 경영진은 출시와 예산 결정을 위해 간결한 품질 및 위험 요약을 필요로 합니다.
+    d: 진행 상황 보고는 소프트웨어 폐기 후에만 필요한 것이 아니라 테스트가 진행되는 동안 계속 필요합니다.
+sources:
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

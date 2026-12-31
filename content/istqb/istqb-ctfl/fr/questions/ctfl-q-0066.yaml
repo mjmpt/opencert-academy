@@ -1,0 +1,52 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe de dispositifs médicaux réglementés prépare la version v2.4. Pour réussir un audit ISO, elle doit prouver
+  exactement quelles versions des exigences, du binaire de micrologiciel, du script de test automatisé et du jeu de données
+  ont produit les résultats positifs enregistrés.
+question: Quel concept de gestion de configuration regroupe cet instantané approuvé exact pour la livraison et l’audit ?
+options:
+- id: a
+  text: Une charte de test
+- id: b
+  text: Une partition d’équivalence
+- id: c
+  text: Une référence
+- id: d
+  text: Une action de rétrospective
+answer:
+- c
+explanation:
+  correct: Une référence est un instantané formellement examiné et accepté d’éléments de configuration à un jalon. Elle sert
+    de base stable aux tests, aux audits, à la reproduction des résultats et aux changements ultérieurs contrôlés.
+  wrong:
+    a: Une charte de test guide une session de test exploratoire plutôt que de figer les versions des artefacts.
+    b: Une partition d’équivalence regroupe des valeurs d’entrée équivalentes dans la conception boîte noire.
+    d: Les actions de rétrospective consignent des améliorations de processus, pas un instantané verrouillé des artefacts.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

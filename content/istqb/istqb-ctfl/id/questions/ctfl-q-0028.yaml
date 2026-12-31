@@ -1,0 +1,52 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Pimpinan QA ingin memperkenalkan pengujian statis di platform logistik yang saat ini menunggu build staging sebelum
+  menguji apa pun.
+question: Produk kerja mana yang TIDAK dapat dievaluasi langsung menggunakan pengujian statis?
+options:
+- id: a
+  text: Spesifikasi persyaratan yang menjelaskan aturan kargo berbahaya.
+- id: b
+  text: Skrip migrasi basis data dan diagram arsitektur.
+- id: c
+  text: Firmware pihak ketiga terenkripsi yang hanya tersedia sebagai perangkat aktif buram tanpa spesifikasi atau kode yang
+    dapat dibaca.
+- id: d
+  text: Rangkaian pengujian otomatis yang ditulis dalam Python.
+answer:
+- c
+explanation:
+  correct: Hampir semua produk kerja yang dapat dibaca manusia dapat diuji secara statis, termasuk persyaratan, diagram, kode,
+    skrip pengujian, dan kontrak. Namun, biner tertutup yang tidak dapat dibaca atau perangkat langsung tanpa artefak yang
+    dapat diperiksa hanya dapat diuji secara dinamis.
+  wrong:
+    a: Spesifikasi persyaratan merupakan sasaran awal yang baik untuk tinjauan dan analisis statis terhadap ambiguitas.
+    b: Skrip migrasi SQL dan diagram arsitektur dapat ditinjau serta diperiksa secara statis.
+    d: Skrip pengujian adalah artefak kode/teks yang cocok untuk tinjauan sejawat dan lint statis.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某移动银行发布进行风险分析时，团队按可能性（1 到 5）和影响（1 到 5）给风险评分。风险 X（旧平板上的 UI 字体字偶间距）可能性为 4、影响为 1（得分 4）。风险 Y（网络中断时重复扣款）可能性为 2、影响为 5（得分
+  10）。
+question: 关于风险分析和控制，哪两项陈述正确？请选择两项。
+options:
+- id: a
+  text: 风险级别由风险可能性和影响共同确定，因此风险 Y 的风险暴露高于风险 X。
+- id: b
+  text: 通过针对性测试缓解风险后，即便缺陷漏过测试，也会消除所有影响发生的可能性。
+- id: c
+  text: 规划测试时应始终忽略可能性低但财务影响灾难性的风险。
+- id: d
+  text: 团队可以根据风险级别采取缓解（测试）、接受、转移或应急计划等风险控制措施。
+answer:
+- a
+- d
+explanation:
+  correct: 风险级别由风险可能性和影响共同确定，因此风险 Y 的风险暴露高于风险 X。风险控制可按风险级别采取缓解（测试）、接受、转移或应急计划等措施。
+  wrong:
+    b: 测试通常会降低缺陷流入生产环境的可能性；若故障发生，并不会直接改变其业务影响。
+    c: 即使可能性看起来较低，影响灾难性的风险仍需要有力的缓解和监控。
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

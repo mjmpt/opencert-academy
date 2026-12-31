@@ -1,0 +1,57 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Система бронирования авиабилетов дважды списывает деньги с клиентов, которые нажимают кнопку «Назад» в браузере
+  во время оформления заказа. В ходе разбора инцидента команда прослеживает причинную цепочку от человеческой ошибки при проектировании
+  до наблюдаемого сбоя оформления заказа.
+question: В причинной цепочке CTFL человеческая ошибка вносит ____ в рабочий продукт, который при выполнении может вызвать
+  сбой. Введите английский термин.
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: Человеческие ошибки приводят к появлению дефектов (также называемых неисправностями или ошибками в коде) в рабочих
+    продуктах, например в коде или спецификациях. При выполнении дефектного артефакта в условиях, активирующих дефект, может
+    произойти сбой.
+  wrong:
+    b: Метрика является измерением для контроля прогресса или качества, а не несовершенством рабочего продукта.
+    c: Базовая версия является утвержденной эталонной версией под управлением конфигурацией.
+    d: Ретроспектива является командной встречей для определения улучшений процесса.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

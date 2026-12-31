@@ -1,0 +1,51 @@
+id: dp600-q-0052
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一位分析人员运行 `SELECT COUNT(*) FROM silver.customers WHERE country_code <> 'CA';`，希望统计所有非加拿大客户，其中包括 1,200 条新导入的潜在客户记录，这些记录的
+  `country_code` 为 `NULL`。查询结果恰好少了 1,200 行。
+question: 为什么这 1,200 行被排除？筛选条件应如何编写？
+options:
+- id: a
+  text: 在 SQL 三值逻辑中，`NULL <> 'CA'` 的结果是 UNKNOWN。应使用 `WHERE country_code <> 'CA' OR country_code IS NULL`（或 `COALESCE(country_code,
+    '') <> 'CA'`）。
+- id: b
+  text: Fabric SQL 忽略字符串列上的 `<>`；请将其替换为 `HAVING`。
+- id: c
+  text: Delta Lake 会在执行 `COUNT(*)` 时自动删除含 NULL 值的行。
+- id: d
+  text: 使用 `WHERE country_code = NULL` 以包含缺失值。
+answer:
+- a
+explanation:
+  correct: 在 SQL 三值逻辑中，与 NULL 的比较结果是 UNKNOWN，而不是 TRUE。因此 `<> 'CA'` 会排除 NULL，除非显式用 `IS NULL` 或 `COALESCE` 处理。
+  wrong:
+    b: Fabric SQL 对字符串列正常支持 `<>`；`HAVING` 用于聚合后筛选分组。
+    c: Delta Lake 会正常保留包含 NULL 值的行。
+    d: '`country_code = NULL` 始终计算为 UNKNOWN，并返回零行；应使用 `IS NULL`。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

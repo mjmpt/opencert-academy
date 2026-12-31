@@ -1,0 +1,51 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Po tym, jak przegląd bezpieczeństwa wykrył krytyczną podatność w API płatniczym, zespół QA projektuje negatywne
+  testy autoryzacji, zleca niezależny test penetracyjny i co noc uruchamia automatyczne skanowanie DAST w środowisku staging.
+question: Jaką strategię kontroli ryzyka ilustruje uruchamianie tych ukierunkowanych testów?
+options:
+- id: a
+  text: Akceptacja ryzyka bez dalszych działań
+- id: b
+  text: Ograniczanie ryzyka przez zmniejszenie prawdopodobieństwa przedostania się defektów bezpieczeństwa na produkcję
+- id: c
+  text: Transfer ryzyka na dostawcę hostingu
+- id: d
+  text: Usunięcie ryzyka przez wykreślenie go z rejestru
+answer:
+- b
+explanation:
+  correct: Ukierunkowane testowanie (negatywne testy autoryzacji, testy penetracyjne, DAST) ogranicza ryzyko przez wykrywanie
+    i naprawę defektów przed wydaniem, zmniejszając prawdopodobieństwo awarii bezpieczeństwa na produkcji.
+  wrong:
+    a: Akceptacja oznacza brak dalszych działań naprawczych lub testowych, ponieważ ryzyko uznano za tolerowane.
+    c: Transfer przenosi odpowiedzialność finansową lub prawną na stronę trzecią, na przykład przez ubezpieczenie cybernetyczne.
+    d: Usunięcie ryzyka z rejestru ignoruje aktywną podatność, zamiast nią zarządzać.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

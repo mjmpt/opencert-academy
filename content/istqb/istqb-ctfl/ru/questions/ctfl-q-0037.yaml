@@ -1,0 +1,51 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: 'API постамата принимает вес в целых килограммах и применяет правила: менее 1 кг отклоняется; от 1 до 5 кг применяется
+  тариф Small; от 6 до 15 кг тариф Medium; от 16 до 30 кг тариф Large; более 30 кг отклоняется.'
+question: Какой набор входных значений обеспечивает 100% покрытия разбиения на классы эквивалентности (включая допустимые
+  и недопустимые классы) при минимальном числе тестов?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 'Есть 5 классов эквивалентности: недопустимый малый (<1), Small (1..5), Medium (6..15), Large (16..30) и недопустимый
+    большой (>30). По одному значению на класс дают {0, 3, 10, 22, 31}: 100% покрытия EP ровно пятью тестами.'
+  wrong:
+    a: Пропущены оба недопустимых класса (<1 и >30), покрытие EP составляет только 3/5 (60%).
+    c: Проверяются 8 значений на границах, это больше минимальных 5 для покрытия EP.
+    d: Не проверен недопустимый нижний класс (<1), поэтому покрыты лишь 4/5 (80%) классов EP.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

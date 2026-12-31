@@ -1,0 +1,56 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Deux développeurs de modèles sémantiques modifient simultanément des tables différentes dans un projet `.pbip` stocké
+  dans Git. Ils veulent des fichiers texte modulaires par table afin que les demandes de fusion affichent des différences
+  claires sans conflits dans un unique grand fichier JSON.
+question: Dans quel format de sérialisation et quelle structure de dossiers l’équipe doit-elle enregistrer le modèle sémantique
+  de son projet `.pbip` ?
+options:
+- id: a
+  text: Format TMDL avec le dossier `definition\`
+- id: b
+  text: Format TMSL avec un seul fichier `model.bim`
+- id: c
+  text: Format binaire `.pbix` stocké dans `.pbi\cache.abf`
+- id: d
+  text: Un fichier de connexion `.pbids` contenant plusieurs définitions de tables
+answer:
+- a
+explanation:
+  correct: L’enregistrement d’un modèle sémantique `.pbip` au format TMDL crée le dossier `definition\`, qui contient des
+    fichiers `.tmdl` modulaires et lisibles par objet, ce qui facilite considérablement la revue du code et le travail en
+    parallèle.
+  wrong:
+    b: TMSL écrit la définition entière du modèle sémantique dans un seul fichier JSON `model.bim`, ce qui augmente les risques
+      de conflits lorsque plusieurs développeurs modifient le modèle simultanément.
+    c: '`.pbi\cache.abf` est une sauvegarde binaire locale des données qui doit être ignorée dans Git. Ce n’est pas un format
+      de modèle pour le contrôle de code source.'
+    d: '`.pbids` stocke un pointeur vers une seule connexion de source de données et ne peut pas contenir de tables ni de
+      définitions de modèle sémantique.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

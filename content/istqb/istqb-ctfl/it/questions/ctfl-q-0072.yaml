@@ -1,0 +1,54 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un team che sviluppa un'API Python integra `pytest`, `coverage.py` e GitHub Actions affinché ogni pull request esegua
+  automaticamente i test unitari e indichi quali righe e diramazioni sono state esercitate.
+question: A quale categoria di strumenti di test appartengono `pytest` e `coverage.py`, e quale categoria descrive GitHub
+  Actions?
+options:
+- id: a
+  text: Strumenti di esecuzione e copertura dei test; strumento DevOps per pipeline CI/CD.
+- id: b
+  text: Strumenti di collaborazione; strumenti per la revisione statica dei requisiti.
+- id: c
+  text: Strumenti di generazione dei dati di test; scanner per test di penetrazione.
+- id: d
+  text: Strumenti di gestione dei difetti; editor di fogli di calcolo.
+answer:
+- a
+explanation:
+  correct: '`pytest` esegue test automatizzati e `coverage.py` misura la copertura di istruzioni e diramazioni (strumenti
+    di esecuzione e copertura dei test). GitHub Actions orchestra build, test e passaggi automatici del flusso di lavoro (strumento
+    DevOps CI/CD).'
+  wrong:
+    b: Nessuno di questi strumenti serve per la revisione statica dei requisiti.
+    c: Né `pytest` né `coverage.py` è uno scanner di penetrazione o un generatore di dati sintetici.
+    d: I sistemi di gestione dei difetti gestiscono i flussi di lavoro dei bug, mentre questi strumenti eseguono test, misurano
+      la copertura e automatizzano le pipeline.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

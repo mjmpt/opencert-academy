@@ -1,0 +1,51 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Una piattaforma sanitaria vuole verificare di poter gestire 5,000 accessi simultanei alle videochiamate di telemedicina
+  con tempi di risposta p95 inferiori a 400 ms, un carico che i tester manuali non possono riprodurre in modo pratico.
+question: Quale categoria di strumenti di test supporta direttamente questo obiettivo?
+options:
+- id: a
+  text: Strumenti di linting statico del codice
+- id: b
+  text: Strumenti di test non funzionali (test di prestazioni e di carico)
+- id: c
+  text: Wiki per la raccolta dei requisiti
+- id: d
+  text: Librerie di mocking per test unitari
+answer:
+- b
+explanation:
+  correct: Gli strumenti per i test non funzionali, come generatori di carico e di stress, consentono ai team di misurare
+    prestazioni, scalabilità e affidabilità sotto un'elevata concorrenza, difficilmente riproducibile con test manuali.
+  wrong:
+    a: Gli strumenti di analisi statica esaminano modelli di qualità del codice senza generare carico utente durante l'esecuzione.
+    c: I wiki supportano la collaborazione e la documentazione, non la simulazione di carico concorrente.
+    d: Le librerie di mocking isolano singoli componenti nei test unitari invece di esercitare la concorrenza sull'intero
+      sistema.
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 제품 아키텍트가 개발자, 테스터, 지원 엔지니어와 새 API 속도 제한 명세를 검토하는 구조화된 회의를 연다. 주된 목표는 참석자에게 내용을 설명하고 시나리오 피드백을 모으며 접근법에 합의하는 것이다.
+question: 이 시나리오에 가장 맞는 검토 유형은 무엇인가?
+options:
+- id: a
+  text: 비공식 검토
+- id: b
+  text: 인스펙션
+- id: c
+  text: 침투 테스트
+- id: d
+  text: 워크스루
+answer:
+- d
+explanation:
+  correct: 워크스루는 보통 작업 산출물 작성자가 이끌며 내용을 설명하고, 공유 이해를 높이고, 품질을 평가하며, 시나리오와 논의를 통해 개선 아이디어를 모은다.
+  wrong:
+    a: 비공식 검토에는 빠른 동료 확인처럼 정해진 구조적 절차나 회의 형식이 없다.
+    b: 인스펙션은 진입/종료 기준, 체크리스트, 지표 수집을 갖춘 가장 공식적인 검토 유형이며 작성자가 아닌 별도 훈련된 진행자가 이끈다.
+    c: 침투 테스트는 동적 보안 테스트 활동이지 정적 검토 유형이 아니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein BI-Engineeringteam stellt mit Fabric-Bereitstellungspipelines ein Warehouse, ein semantisches Modell und vier
+  Berichte in Entwicklungs-, Test- und Produktionsarbeitsbereichen bereit. Für die Veröffentlichung ist eine bestimmte Reihenfolge
+  erforderlich, außerdem soll direkt danach eine Validierungsaktion ausgeführt werden.
+question: Welche Funktion sollte das Team an die Fabric-Bereitstellungspipeline anfügen, um die Elementreihenfolge und Aktionen
+  vor oder nach der Bereitstellung festzulegen?
+options:
+- id: a
+  text: Ein Bereitstellungsplan
+- id: b
+  text: Eine `.pbit`-Berichtsvorlage
+- id: c
+  text: Eine Richtlinie für Vertraulichkeitsbezeichnungen
+- id: d
+  text: Eine Empfehlungsregel im OneLake-Katalog
+answer:
+- a
+explanation:
+  correct: Ein optionaler Bereitstellungsplan ergänzt Fabric-Bereitstellungspipelines und unterstützte Git-Vorgänge um eine
+    festgelegte Reihenfolge für die Bereitstellung einzelner Elemente sowie um Aktionen vor und nach der Bereitstellung. Die
+    ausgewählten Elemente bleiben dabei der Umfang der Bereitstellung.
+  wrong:
+    b: '`.pbit`-Vorlagen verteilen Startlayouts für Berichte ohne Datenzeilen. Sie steuern nicht die Bereitstellungsreihenfolge.'
+    c: Vertraulichkeitsbezeichnungen klassifizieren und schützen Inhaltsexporte, statt CI/CD-Ausführungsfolgen zu steuern.
+    d: Empfehlungskennzeichen markieren die Vertrauenswürdigkeit von Elementen in Katalogen, orchestrieren aber keine Pipelinebereitstellungen.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

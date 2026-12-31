@@ -1,0 +1,53 @@
+id: dp600-q-0014
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique initialise un dépôt Git pour un projet Power BI Desktop (`.pbip`) et configure `.gitignore`
+  avant le premier commit dans le dossier du modèle sémantique.
+question: Quels sont les deux fichiers du sous-dossier `.pbi\` à exclure du contrôle de code source Git ? (Choisissez-en deux.)
+options:
+- id: a
+  text: '`.pbi\localSettings.json`'
+- id: b
+  text: '`.pbi\editorSettings.json`'
+- id: c
+  text: '`.pbi\cache.abf`'
+- id: d
+  text: '`definition.pbism`'
+answer:
+- a
+- c
+explanation:
+  correct: Les paramètres propres à l’utilisateur et à la machine sont stockés dans `.pbi\localSettings.json`, et `.pbi\cache.abf`
+    contient une sauvegarde binaire locale d’Analysis Services avec les données mises en cache. Ces deux fichiers doivent
+    figurer dans `.gitignore`.
+  wrong:
+    b: '`.pbi\editorSettings.json` stocke les paramètres partagés de l’éditeur du modèle sémantique, destinés à être partagés
+      entre les utilisateurs et les environnements dans Git.'
+    d: '`definition.pbism` est un fichier de métadonnées requis à la racine du dossier du modèle sémantique et doit être validé
+      dans Git.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - localsettings.json
+  - cache.abf
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report and semantic model item definitions are saved as individual plain text files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

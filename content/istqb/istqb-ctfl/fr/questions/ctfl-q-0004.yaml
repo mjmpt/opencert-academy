@@ -1,0 +1,53 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un service d'acheminement d'entrepôt étiquette à tort des palettes réfrigérées comme des marchandises à température
+  ambiante. L'enquête montre qu'un ingénieur, épuisé après un double service, a inversé deux constantes d'énumération pendant
+  le codage. Le système a ensuite envoyé des produits surgelés dans un camion non réfrigéré.
+question: Comment faut-il classer les constantes d'énumération inversées dans le code source ?
+options:
+- id: a
+  text: Une défaillance
+- id: b
+  text: Une erreur (méprise)
+- id: c
+  text: Une cause racine
+- id: d
+  text: Un défaut (bogue)
+answer:
+- d
+explanation:
+  correct: Les constantes d'énumération inversées dans le code constituent un défaut (imperfection ou bogue). La méprise de
+    l'ingénieur est l'erreur, la fatigue est la cause racine et l'envoi des produits dans un camion non réfrigéré en production
+    est la défaillance.
+  wrong:
+    a: La défaillance est le comportement incorrect observable à l'exécution, ici l'envoi de la palette dans un camion non
+      réfrigéré.
+    b: L'erreur est la méprise humaine de l'ingénieur qui a inversé accidentellement les constantes.
+    c: La cause racine est la raison sous-jacente qui a contribué à l'erreur, par exemple la fatigue excessive après un double
+      service.
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: 'Un sistema di gestione dei sinistri assicurativi contiene 18 microservizi. I dati storici degli incidenti in produzione
+  mostrano che il 78% dei difetti ad alta gravità dell''ultimo anno ha avuto origine in soli due servizi: tariffazione delle
+  polizze e rinnovo delle franchigie.'
+question: Come dovrebbe applicare il test manager il principio secondo cui i difetti si concentrano nella pianificazione della
+  prossima release?
+options:
+- id: a
+  text: Saltare completamente i test degli altri 16 microservizi perché raramente hanno failure.
+- id: b
+  text: Distribuire equamente le stesse ore fisse di test fra tutti i 18 microservizi per ragioni di equità.
+- id: c
+  text: Aumentare l'attenzione e la copertura basata sul rischio per tariffazione e rinnovo delle franchigie, mantenendo i
+    controlli di base altrove.
+- id: d
+  text: Congelare la suite di regressione per quei due servizi così i test esistenti restano invariati.
+answer:
+- c
+explanation:
+  correct: Poiché i difetti tendono a concentrarsi in un piccolo numero di moduli complessi o modificati spesso, l'impegno
+    di testing va concentrato in proporzione sui servizi a rischio più elevato, mantenendo comunque una copertura di base
+    adeguata nel resto del sistema.
+  wrong:
+    a: Ignorare gli altri 16 servizi lascia rischi senza monitoraggio. La concentrazione guida le priorità, non l'omissione
+      totale.
+    b: Un impegno uguale ignora la concentrazione nota dei difetti e verifica troppo poco le aree a rischio maggiore.
+    d: Congelare la suite viola il principio secondo cui i test si usurano e non permette di sondare i difetti in evoluzione
+      nelle aree critiche.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

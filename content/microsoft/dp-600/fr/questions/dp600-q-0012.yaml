@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un propriétaire de plateforme Fabric souhaite disposer d’un emplacement centralisé pour examiner la couverture des approbations, appliquer les recommandations de gouvernance et gérer les domaines Fabric pour tous les éléments qu’il possède dans plusieurs espaces de travail.
+question: Quelle expérience du catalogue OneLake le propriétaire de plateforme doit-il ouvrir ?
+options:
+- id: a
+  text: Onglet Explore
+- id: b
+  text: Onglet Govern
+- id: c
+  text: Onglet Secure
+- id: d
+  text: Barre d’outils de la vue de lignage
+answer:
+- b
+explanation:
+  correct: L’onglet Govern du catalogue OneLake est l’expérience centralisée qui permet de comprendre l’état de gouvernance, d’appliquer les recommandations et de gérer les domaines, la couverture des approbations et les paramètres de gouvernance des données détenues.
+  wrong:
+    a: Explore sert à découvrir et rechercher des éléments Fabric à réutiliser.
+    c: Secure sert à gérer la posture de sécurité et les contrôles d’accès, pas les recommandations de gouvernance et les paramètres de domaine.
+    d: La vue de lignage visualise les liens entre éléments d’un seul espace de travail, plutôt que l’état centralisé de la gouvernance du catalogue.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

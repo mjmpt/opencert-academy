@@ -1,0 +1,55 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Uno sviluppatore integra una pull request che modifica i limiti di frequenza dell'API in un repository di microservizi,
+  mentre i corrispondenti test di contratto Playwright sono in una cartella condivisa separata senza controllo delle versioni.
+  Due giorni dopo, le build del ramo main falliscono con asserzioni contraddittorie.
+question: Quale pratica allinea meglio la gestione della configurazione con l'integrazione continua?
+options:
+- id: a
+  text: Conservare gli script di test sul portatile locale di un solo tester per evitare modifiche accidentali.
+- id: b
+  text: Disabilitare i controlli automatizzati dei contratti ogni volta che cambiano i parametri API.
+- id: c
+  text: Inviare manualmente via email i file di test aggiornati alla fine di ogni trimestre.
+- id: d
+  text: Conservare script di test, configurazione e dati di test sotto controllo delle versioni insieme al codice dell'applicazione,
+    così le modifiche restano sincronizzate e tracciabili.
+answer:
+- d
+explanation:
+  correct: Conservare testware, configurazione dell’ambiente e codice dell’applicazione sotto controllo delle versioni consente
+    aggiornamenti atomici, una cronologia completa delle revisioni, tracciabilità ed esecuzioni CI riproducibili per tutto
+    il team.
+  wrong:
+    a: Conservare i file solo in locale crea un punto singolo di guasto e impedisce alla CI di riprodurre in modo affidabile
+      l’esecuzione.
+    b: Disabilitare i controlli nasconde le vere incompatibilità dei contratti API invece di mantenere sincronizzato il testware.
+    c: Le email trimestrali non possono tenere il passo con le modifiche frequenti integrate in un processo CI.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

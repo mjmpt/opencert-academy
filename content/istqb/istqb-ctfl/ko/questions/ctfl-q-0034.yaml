@@ -1,0 +1,48 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 테스터는 전자상거래 사이트의 공개 사용자 문서와 결제 UI에만 접근할 수 있으며, 소스 코드나 내부 아키텍처는 볼 수 없습니다. 입력과 관찰 가능한 예상 출력만을 바탕으로 테스트 케이스를 설계합니다.
+question: 이 테스터가 적용하는 테스트 기법 범주는 무엇입니까?
+options:
+- id: a
+  text: 화이트박스(구조 기반) 테스트 기법
+- id: b
+  text: 정적 코드 분석 기법
+- id: c
+  text: 블랙박스(명세 기반) 테스트 기법
+- id: d
+  text: 브랜치 커버리지 계측 기법
+answer:
+- c
+explanation:
+  correct: 블랙박스(명세 기반) 테스트 기법은 내부 구조나 소스 코드를 살펴보지 않고 외부 명세, 요구사항 또는 문서화된 동작에서 테스트 조건과 테스트 케이스를 도출합니다.
+  wrong:
+    a: 화이트박스 기법은 내부 코드, 아키텍처 또는 제어 흐름 구조에 의존합니다.
+    b: 정적 코드 분석은 시스템을 실행하지 않고 소스 코드를 직접 검사합니다.
+    d: 브랜치 커버리지 계측은 화이트박스 실행 측정 방법입니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

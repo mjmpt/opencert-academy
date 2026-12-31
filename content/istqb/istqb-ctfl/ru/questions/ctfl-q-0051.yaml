@@ -1,0 +1,52 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: 'Владелец продукта добавляет в бэклог задачу: «Как диспетчер автопарка, я хочу фильтровать задержанные отправления,
+  чтобы заранее перенаправлять водителей». На уточнении команда проверяет, соответствует ли история критериям Independent,
+  Negotiable, Valuable, Estimable, Small и Testable.'
+question: Для чего в совместных подходах к тестированию используют мнемонику INVEST?
+options:
+- id: a
+  text: Проверяет, проходит ли исходный код статические проверки безопасности.
+- id: b
+  text: Оценивает качество истории пользователя, чтобы команда подтвердила ее ясность и проверяемость до написания кода.
+- id: c
+  text: Рассчитывает проценты покрытия ветвей по отчетам JUnit.
+- id: d
+  text: Заменяет критерии приемки автоматизированными нагрузочными сценариями.
+answer:
+- b
+explanation:
+  correct: Критерии INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) помогают командам создавать совместно
+    проработанные истории пользователя с понятной ценностью, которые можно конкретно проверить в спринте.
+  wrong:
+    a: INVEST оценивает истории пользователя в бэклоге, а не статические проверки безопасности кода.
+    c: Отчеты JUnit в XML содержат результаты автоматизированных модульных тестов, а не характеристики историй INVEST.
+    d: Хорошие истории пользователя дополняются явными критериями приемки, а не заменяют их нагрузочными сценариями.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

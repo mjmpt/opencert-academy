@@ -1,0 +1,57 @@
+---
+id: dp600-q-0030
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某财务工程团队正在从 SQL Server 迁移 250 个 T-SQL 存储过程。每晚结账时必须通过 T-SQL 原子方式更新分类账标题表、插入明细行并更新水位线控制表。"
+question: "以下哪两项要求足以支持选择 Fabric Data Warehouse，而不是 Lakehouse SQL analytics endpoint？（选择两项。）"
+options:
+- id: a
+  text: "完整支持 T-SQL DML，包括 INSERT、UPDATE、DELETE 和 MERGE"
+- id: b
+  text: "支持多表、跨查询 ACID 事务"
+- id: c
+  text: "在 Files 文件夹中存储原始非结构化 PDF 收据"
+- id: d
+  text: "原生 Kusto Query Language (KQL) 时间序列摄取"
+answer:
+- a
+- b
+explanation:
+  correct: "Fabric Data Warehouse 提供完整读写 T-SQL DDL/DML 和多表 ACID 事务，而 Lakehouse SQL analytics endpoint 对基础 Delta 表为只读。"
+  wrong:
+    c: "只有 Lakehouse 提供用于存储 PDF 等原始非结构化文件的 Files 文件夹。"
+    d: "原生 KQL 流式摄取属于 Eventhouse KQL database，而不是 Warehouse。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - fabric data warehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,51 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 물류 회사가 창고 스캐너 앱에 오픈 소스 자동화 테스트 프레임워크를 도입합니다. 취약한 일괄 도입을 피하려고 QA 책임자는 작은 개념 증명을 만들고, 엔지니어 두 명에게 불안정한 테스트를 안정화할 전담
+  시간을 배정합니다.
+question: 유지보수 전담 시간을 배정하면 주로 어떤 지속적인 위험에 대응할 수 있습니까?
+options:
+- id: a
+  text: 정적 코드 분석기가 요구사항 문서를 해석하지 못할 위험
+- id: b
+  text: 수동 테스터가 결함 보고서 ID를 모두 소진할 위험
+- id: c
+  text: Git 버전 관리가 30일 후 커밋 기록을 삭제할 위험
+- id: d
+  text: 자동화 테스트 스크립트가 변경되는 앱과 동기화되지 않아 오경보를 일으키고 팀의 신뢰를 떨어뜨릴 위험
+answer:
+- d
+explanation:
+  correct: 자동화 테스트 모음은 유지보수하지 않으면 빠르게 품질이 저하됩니다. 앱 변경으로 거짓 양성이나 불안정한 실패가 생기면 팀은 파이프라인 결과를 무시하고 테스트 모음을 포기할 수 있습니다. 전담 유지보수는
+    테스트의 신뢰성과 가치를 지켜 줍니다.
+  wrong:
+    a: 정적 분석기는 소스 코드를 대상으로 합니다. 자동화된 GUI 하네스가 요구사항을 해석하는 문제와는 관계가 없습니다.
+    b: 테스트 유지보수 방식 때문에 이슈 추적 도구의 결함 ID가 고갈되지는 않습니다.
+    c: 버전 관리 시스템은 커밋 기록을 계속 보존합니다. 이는 불안정한 자동 테스트 유지보수와 무관합니다.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

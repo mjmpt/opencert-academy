@@ -1,0 +1,55 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein CI-Build schlägt unerwartet fehl, obwohl kein Testskript geändert wurde. Die Untersuchung ergibt, dass jemand
+  ohne Versionsverwaltung eine gemeinsam genutzte JSON-Datei mit Steuersätzen in der Staging-Umgebung still geändert und damit
+  die Reproduzierbarkeit des Regressionstests beeinträchtigt hat.
+question: Welche Disziplin soll nicht verwaltete Änderungen verhindern und die Versionsintegrität von Testware und Umgebungen
+  bewahren?
+options:
+- id: a
+  text: Error Guessing
+- id: b
+  text: Konfigurationsmanagement
+- id: c
+  text: Checklistenbasiertes Testen
+- id: d
+  text: Alpha-Test
+answer:
+- b
+explanation:
+  correct: Das Konfigurationsmanagement identifiziert Konfigurationselemente eindeutig, versioniert sie, steuert ihre Änderungen
+    und erstellt Baselines. Dazu gehören Code, Testskripte, Testdaten, Konfigurationsdateien und Umgebungen. So bleiben Testergebnisse
+    reproduzierbar und rückverfolgbar.
+  wrong:
+    a: Error Guessing sagt auf Grundlage von Erfahrung wahrscheinliche Defekte voraus. Es versioniert keine gemeinsam genutzten
+      Dateien.
+    c: Checklisten helfen, Testabdeckung nicht zu übersehen, verfolgen aber keine Dateiversionen.
+    d: Alpha-Tests prüfen Funktionen vor der Freigabe intern mit Benutzern.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某产品架构师安排了一场结构化会议，向开发人员、测试人员和支持工程师讲解新的 API 速率限制规格。她的主要目标是向与会者说明内容、收集场景反馈并就方案达成一致。
+question: 哪种评审类型最符合此情境？
+options:
+- id: a
+  text: 非正式评审
+- id: b
+  text: 检查
+- id: c
+  text: 渗透测试
+- id: d
+  text: 走查
+answer:
+- d
+explanation:
+  correct: 走查通常由工作产品的作者主持，重点是解释内容、建立共同理解、评估质量，并通过场景和讨论收集改进建议。
+  wrong:
+    a: 非正式评审没有明确的结构化流程和会议形式，例如快速的同伴检查。
+    b: 检查是最正式的评审类型，包含明确的准入/退出标准、检查清单、度量收集和独立受训主持人，而不是由作者主持。
+    c: 渗透测试是动态安全测试活动，不是静态评审类型。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

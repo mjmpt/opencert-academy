@@ -1,0 +1,55 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein semantisches Modell zählt alle Auftragspositionen in einer Import-Faktentabelle, wobei jede Zeile genau eine
+  Auftragsposition darstellt und keine auszuschließenden Leerwerte enthält. Das Measure lautet derzeit `COUNT('Sales'[OrderLineID])`.
+  Sie möchten der DAX-Best Practice von Microsoft folgen und die nicht benötigte Spalte `OrderLineID` entfernen.
+question: Welcher DAX-Funktionsname sollte in `____('Sales')` eingesetzt werden, um Tabellenzeilen effizient zu zählen?
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''''Sales'''')` zählt direkt die Zeilen einer Tabelle, ohne eine bestimmte Spalte auf Leerwerte zu
+    prüfen. Das entspricht der DAX-Best Practice von Microsoft und ermöglicht es, Spalten mit IDs hoher Kardinalität zu entfernen,
+    die nur zum Zählen beibehalten wurden.'
+  wrong:
+    a: '`COUNT` erwartet einen Spaltenverweis, prüft jede Zeile auf Leerwerte und akzeptiert nicht direkt einen Tabellennamen.'
+    c: '`COUNTA` zählt nicht leere Werte in einer Spalte statt Tabellenzeilen.'
+    d: '`DISTINCTCOUNT` zählt eindeutige, nicht leere Werte in einer einzelnen Spalte mithilfe einer Hash-Deduplizierung.
+      Das ist aufwendiger als das Zählen von Zeilen.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

@@ -1,0 +1,53 @@
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein agiles Team übernimmt einen alten Versandkostenrechner ohne aktuelle Anforderungsdokumentation. Vor dem saisonalen
+  Weihnachtsgeschäft bleibt nur wenig Zeit. Erfahrene Testende kombinieren gezielte Fehlersuche mit einer kuratierten Checkliste
+  früherer Steuerfehler im Weihnachtsgeschäft.
+question: Welche Kategorie von Testtechniken verwendet das Team hauptsächlich?
+options:
+- id: a
+  text: Erfahrungsbasierte Testtechniken
+- id: b
+  text: White-Box-Zweigtests
+- id: c
+  text: Äquivalenzklassenbildung auf Basis formaler Spezifikationen
+- id: d
+  text: Inspektionsbasierte statische Tests
+answer:
+- a
+explanation:
+  correct: Erfahrungsbasierte Techniken wie exploratives Testen, Fehlervorhersage und checklistenbasiertes Testen nutzen Fachwissen
+    und Intuition der Testenden. Sie sind besonders nützlich, wenn Spezifikationen unvollständig sind oder die Zeit knapp
+    ist.
+  wrong:
+    b: Das Szenario beschreibt die Untersuchung und Nutzung einer Checkliste früherer Fehler, nicht das Ableiten von Tests
+      aus internen Codezweigen.
+    c: Die spezifikationsbasierte Äquivalenzklassenbildung setzt verlässliche Spezifikationen voraus, die hier fehlen.
+    d: Bei statischen Inspektionen werden Dokumente oder Code geprüft, ohne den Versandkostenrechner auszuführen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

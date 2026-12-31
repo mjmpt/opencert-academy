@@ -1,0 +1,53 @@
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Une table de décision de virement bancaire mobile applique ces règles prioritaires : si le compte n’est pas vérifié,
+  bloquer et demander une vérification KYC, sans tenir compte de la limite ni du pays. Si le compte est vérifié et le pays
+  non approuvé, bloquer pour juridiction restreinte, sans tenir compte de la limite. Si le compte et le pays sont approuvés
+  mais que la limite journalière est insuffisante, mettre en file pour examen manuel de la limite. Sinon, exécuter immédiatement.'
+question: Quel résultat doit se produire pour un client vérifié envoyant des fonds vers un pays approuvé, lorsque le virement
+  dépasse la limite journalière ?
+options:
+- id: a
+  text: Bloquer et demander une vérification KYC
+- id: b
+  text: Bloquer pour juridiction restreinte
+- id: c
+  text: Exécuter immédiatement
+- id: d
+  text: Mettre en file pour examen manuel de la limite
+answer:
+- d
+explanation:
+  correct: 'Les conditions sont : compte vérifié = True, pays approuvé = True, limite journalière suffisante = False. La règle
+    correspondante met le virement en file pour un examen manuel de la limite.'
+  wrong:
+    a: La demande KYC s’applique uniquement si le compte n’est pas vérifié.
+    b: Le blocage pour juridiction restreinte s’applique uniquement si le pays n’est pas approuvé.
+    c: L’exécution immédiate exige que les trois conditions soient True.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

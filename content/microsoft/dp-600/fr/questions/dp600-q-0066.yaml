@@ -1,0 +1,58 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique ouvre la vue de requête DAX dans Power BI Desktop et veut exécuter l’expression de table
+  `SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` comme requête autonome.
+question: Quel mot-clé obligatoire doit remplacer le blanc dans `____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales",
+  [Net Sales])` pour renvoyer la table de résultats ?
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: Toute requête DAX valide nécessite une instruction `EVALUATE` suivie d’une expression de table qui précise les
+    données renvoyées par la requête.
+  wrong:
+    a: '`DEFINE` est facultatif. Il déclare des mesures, variables, tables ou colonnes dont la portée se limite à la requête,
+      avant `EVALUATE`.'
+    c: '`ORDER BY` est facultatif et trie la sortie d’une instruction `EVALUATE` précédente.'
+    d: '`RETURN` s’associe à `VAR` dans une expression DAX au lieu d’initialiser une table de résultats de requête de premier
+      niveau.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

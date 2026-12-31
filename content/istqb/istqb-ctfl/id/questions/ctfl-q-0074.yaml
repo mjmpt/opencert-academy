@@ -1,0 +1,51 @@
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Seorang VP rekayasa meminta satu manfaat bisnis nyata dari otomatisasi pemeriksaan smoke dan regresi berulang untuk
+  layanan penagihan SaaS yang dirilis dua kali sehari.
+question: Pernyataan mana yang menggambarkan manfaat nyata otomatisasi pengujian?
+options:
+- id: a
+  text: Menghapus selamanya semua pengujian eksploratif dan kegunaan.
+- id: b
+  text: Menjamin tidak ada upaya pemeliharaan meskipun tata letak UI berubah setiap minggu.
+- id: c
+  text: Menghemat waktu untuk pelaksanaan manual yang berulang dan memberikan umpan balik regresi yang lebih cepat serta konsisten.
+- id: d
+  text: Mencegah pengembang menulis cacat lagi.
+answer:
+- c
+explanation:
+  correct: Otomatisasi pengujian unggul dalam menjalankan pemeriksaan regresi berulang secara konsisten dan cepat di dalam
+    pipeline, sehingga tester dapat mengerjakan analisis risiko, pengujian eksploratif, dan kegunaan yang bernilai lebih tinggi.
+  wrong:
+    a: Pengujian eksploratif dan pengujian kegunaan yang memerlukan penilaian manusia tetap penting bersama otomatisasi.
+    b: Rangkaian pengujian UI otomatis sering membutuhkan pemeliharaan berkelanjutan yang cukup besar saat antarmuka berubah.
+    d: Otomatisasi mendeteksi regresi dengan cepat setelah cacat muncul; otomatisasi tidak serta-merta mencegah manusia membuat
+      kesalahan.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

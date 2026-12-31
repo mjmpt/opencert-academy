@@ -1,0 +1,53 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Durante la pianificazione dello sprint di una piattaforma SaaS di fatturazione, un product owner chiede all'ingegnere
+  QA di svolgere una revisione esplorativa del progetto di calcolo delle imposte prima che venga scritto anche solo una riga
+  di codice.
+question: Quale obiettivo di testing sta perseguendo principalmente l'ingegnere QA?
+options:
+- id: a
+  text: Convalidare che l'infrastruttura di produzione distribuita si adatti al carico di picco.
+- id: b
+  text: Provocare failure in fase di esecuzione nel gateway di pagamento di staging.
+- id: c
+  text: Prevenire i difetti in una fase iniziale valutando un prodotto di lavoro prima dell'implementazione.
+- id: d
+  text: Misurare la copertura dei rami ottenuta dalla suite di test unitari della fatturazione.
+answer:
+- c
+explanation:
+  correct: Valutare i requisiti o i documenti di progetto prima che inizi la codifica previene l'introduzione di difetti nel
+    software. Questo è un obiettivo fondamentale del testing, insieme alla ricerca di difetti durante l'esecuzione dinamica.
+  wrong:
+    a: La convalida della scalabilità in produzione richiede software eseguibile e strumenti di prestazioni, non una revisione
+      del progetto prima della codifica.
+    b: Non è possibile provocare failure di runtime prima che il codice esista e venga eseguito.
+    d: La copertura dei rami riguarda il codice eseguito durante il testing white-box, non gli artefatti di progetto non ancora
+      implementati.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

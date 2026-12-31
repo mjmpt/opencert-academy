@@ -1,0 +1,48 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 测试人员拿到 SaaS 日历应用的新构建版本，设定了一个 90 分钟的测试章程，重点检查夏令时期间的重复邀请。她一边了解功能、设计探测方法、执行测试，一边记录发现。
+question: 她正在使用哪种测试技术？
+options:
+- id: a
+  text: 决策表测试
+- id: b
+  text: 正式检查
+- id: c
+  text: 语句覆盖率测试
+- id: d
+  text: 探索式测试
+answer:
+- d
+explanation:
+  correct: 基于会话的探索式测试会在限时测试章程的引导下，同时开展测试设计、执行和学习。测试章程会说明测试任务和关注范围。
+  wrong:
+    a: 决策表测试会预先系统地把业务规则组合映射到表中。
+    b: 正式检查是一种结构化静态评审，不涉及交互式执行。
+    c: 语句覆盖率是在白盒测试中度量已执行的代码行。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

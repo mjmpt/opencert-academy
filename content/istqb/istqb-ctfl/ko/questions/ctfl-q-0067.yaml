@@ -1,0 +1,50 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 개발자가 마이크로서비스 저장소에서 API 속도 제한을 수정하는 풀 리퀘스트를 병합합니다. 이에 대응하는 Playwright 계약 테스트는 버전 관리되지 않은 별도의 공유 폴더에 있습니다. 이틀 뒤 main
+  브랜치 빌드가 서로 모순되는 단언으로 실패합니다.
+question: 구성 관리를 지속적 통합과 가장 잘 연계하는 방법은 무엇입니까?
+options:
+- id: a
+  text: 실수로 편집되는 것을 막기 위해 테스트 스크립트를 한 테스터의 로컬 노트북에만 보관한다.
+- id: b
+  text: API 매개변수가 바뀔 때마다 자동 계약 검사를 비활성화한다.
+- id: c
+  text: 업데이트된 테스트 파일을 분기 말에 수동으로 이메일로 보낸다.
+- id: d
+  text: 테스트 스크립트, 구성, 테스트 데이터를 애플리케이션 코드와 함께 버전 관리에 저장해 변경 사항을 동기화하고 추적할 수 있게 한다.
+answer:
+- d
+explanation:
+  correct: 테스트웨어, 환경 구성, 애플리케이션 코드를 버전 관리에 함께 저장하면 변경을 하나의 단위로 적용하고 전체 수정 이력과 추적성을 확보하며 팀 전반에서 CI 실행을 재현할 수 있습니다.
+  wrong:
+    a: 개인 로컬 장치에만 저장하면 단일 장애 지점이 생기고 CI 재현성이 깨집니다.
+    b: 검사를 끄면 테스트웨어 동기화 문제를 해결하지 못한 채 실제 계약 위반을 숨기게 됩니다.
+    c: 분기마다 수동으로 이메일을 보내는 방식은 지속적 통합의 커밋 속도를 따라갈 수 없습니다.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

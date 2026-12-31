@@ -1,0 +1,56 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Logistikunternehmen führt ein Open-Source-Framework für automatisierte Tests seiner Lager-Scanner-App ein. Um
+  einen riskanten Big-Bang-Rollout zu vermeiden, erstellt die QA-Leitung einen kleinen Machbarkeitsnachweis und reserviert
+  zwei Ingenieuren feste Zeit, um instabile Tests zuverlässig zu halten.
+question: Welches laufende Risiko wird durch die reservierte Wartungszeit hauptsächlich adressiert?
+options:
+- id: a
+  text: Das Risiko, dass statische Codeanalysatoren Anforderungsdokumente nicht verarbeiten können.
+- id: b
+  text: Das Risiko, dass manuellen Testern die Fehlerbericht-IDs ausgehen.
+- id: c
+  text: Das Risiko, dass Git die Commit-Historie nach 30 Tagen entfernt.
+- id: d
+  text: Das Risiko, dass automatisierte Testskripte nicht mehr mit der sich entwickelnden App übereinstimmen, Fehlalarme auslösen
+    und das Vertrauen des Teams schädigen.
+answer:
+- d
+explanation:
+  correct: 'Ungewartete automatisierte Testsuiten verschlechtern sich schnell: Änderungen an der App verursachen Fehlalarme
+    und instabile Fehlschläge. Teams ignorieren dann Pipeline-Ergebnisse und geben die Testsuite auf. Gezielte Wartung hält
+    die Tests vertrauenswürdig und nützlich.'
+  wrong:
+    a: Statische Analysewerkzeuge analysieren Quellcode. Das hat nichts mit dem Einlesen von Anforderungen durch ein automatisiertes
+      GUI-Testwerkzeug zu tun.
+    b: Fehlerverfolgungssysteme gehen nicht wegen der Wartung automatisierter Tests die Fehlerkennungen aus.
+    c: Versionsverwaltung bewahrt die Commit-Historie dauerhaft auf. Das hängt nicht mit der Wartung instabiler automatisierter
+      Tests zusammen.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

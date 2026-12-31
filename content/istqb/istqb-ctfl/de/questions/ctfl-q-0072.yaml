@@ -1,0 +1,53 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Python-API-Team bindet `pytest`, `coverage.py` und GitHub Actions ein, damit bei jedem Pull Request automatisch
+  Unit-Tests ausgeführt werden und angezeigt wird, welche Zeilen und Zweige durchlaufen wurden.
+question: Zu welcher Kategorie von Testwerkzeugen gehören `pytest` und `coverage.py`, und welche Kategorie beschreibt GitHub
+  Actions?
+options:
+- id: a
+  text: Werkzeuge für Testausführung und Abdeckung; DevOps-Werkzeug für CI/CD-Pipelines.
+- id: b
+  text: Kollaborationswerkzeuge; statische Werkzeuge zur Anforderungsprüfung.
+- id: c
+  text: Werkzeuge zur Testdatengenerierung; Scanner für Penetrationstests.
+- id: d
+  text: Werkzeuge zur Fehlerverwaltung; Tabellenkalkulationsprogramme.
+answer:
+- a
+explanation:
+  correct: '`pytest` führt automatisierte Tests aus und `coverage.py` misst die Anweisungs- und Zweigabdeckung (Werkzeuge
+    für Testausführung und Abdeckung). GitHub Actions koordiniert automatisierte Build-, Test- und Workflow-Schritte (DevOps-CI/CD-Werkzeug).'
+  wrong:
+    b: Keines dieser Werkzeuge dient der statischen Prüfung von Anforderungen.
+    c: Weder `pytest` noch `coverage.py` ist ein Penetrationstest-Scanner oder ein Generator synthetischer Daten.
+    d: Fehlerverfolgungswerkzeuge verwalten Fehlerabläufe. Diese Werkzeuge führen Tests aus, messen die Abdeckung und automatisieren
+      Pipelines.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

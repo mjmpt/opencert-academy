@@ -1,0 +1,61 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un modèle sémantique bancaire contient `dim_customer` (avec `CustomerKey` unique), `dim_account` (avec `AccountKey`
+  unique) et `fact_balances` (qui référence `AccountKey`). Comme les clients partagent des comptes joints, un client peut
+  posséder plusieurs comptes et un compte peut appartenir à plusieurs clients.
+question: Quel modèle de schéma résout proprement ce scénario de dimensions plusieurs-à-plusieurs tout en dédupliquant les
+  totaux généraux par compte ?
+options:
+- id: a
+  text: Insérer une table de pont (table de faits sans mesures) qui stocke les paires uniques `(CustomerKey, AccountKey)`
+    entre `dim_customer` et `dim_account`, et autoriser la propagation des filtres vers `dim_account` par un filtrage bidirectionnel
+    sur le segment pont-compte (ou avec DAX `CROSSFILTER`).
+- id: b
+  text: Ajouter dix colonnes nullables (`Owner1Key` à `Owner10Key`) dans `fact_balances` et ne pas les relier à `dim_customer`.
+- id: c
+  text: Fusionner directement `dim_customer` dans `fact_balances` sous forme de table plate afin que chaque solde de compte
+    joint soit répété une fois par propriétaire dans `fact_balances`.
+- id: d
+  text: Activer Assume referential integrity sur une relation Import `*:*` directe entre `dim_customer` et `fact_balances`.
+answer:
+- a
+explanation:
+  correct: Une table de pont (table de faits sans mesures) stocke chaque association valide `(CustomerKey, AccountKey)`, préserve
+    les clés uniques des deux dimensions et maintient `fact_balances` à une ligne par événement de solde de compte. Les totaux
+    généraux sont ainsi correctement dédupliqués entre les comptes distincts.
+  wrong:
+    b: Des colonnes de propriétaire codées en dur ne s’adaptent pas correctement, échouent lorsque les comptes ont plus de
+      dix propriétaires et perdent le filtrage relationnel depuis `dim_customer`.
+    c: Répéter les lignes de solde dans `fact_balances` pour chaque propriétaire entraîne un double comptage des comptes joints
+      dans les totaux généraux, sauf si une déduplication minutieuse est appliquée partout.
+    d: Assume referential integrity est pris en charge uniquement sur les relations DirectQuery `1:*` et `1:1`, et non sur
+      les liens Import ou `*:*`.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,59 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Power-BI-Modellierer überarbeitet vor dem Laden in ein Import-Semantikmodell eine breite flache Tabelle und
+  erstellt dafür ein Sternschema in einem Fabric Data Warehouse.
+question: Welche ZWEI Merkmale beschreiben ein gut entworfenes Sternschema für Power BI und Fabric? (Wählen Sie zwei aus.)
+options:
+- id: a
+  text: Faktentabellen bleiben lang und schmal. Sie enthalten numerische Kennzahlen und ganzzahlige Fremdschlüssel mit einem
+    einheitlich festgelegten Granularitätsniveau.
+- id: b
+  text: Dimensionstabellen enthalten beschreibende Filterattribute und abgeflachte Hierarchien, die über Beziehungen mit jeweils
+    einem Zwischenschritt direkt mit Fakten verknüpft sind.
+- id: c
+  text: Faktentabellen duplizieren vollständige Kunden-E-Mail-Adressen und Straßenadressen in jeder Zeile, um Beziehungen
+    zu vermeiden.
+- id: d
+  text: Tägliche Filialziele und einzelne Kassenbonzeilen werden in derselben Faktentabelle kombiniert, um SUM-Berechnungen
+    zu vereinfachen.
+answer:
+- a
+- b
+explanation:
+  correct: Sternschemata kombinieren lange, schmale Faktentabellen mit einem einzigen festgelegten Granularitätsniveau, Fremdschlüsseln
+    und Kennzahlen mit breiten, denormalisierten Dimensionstabellen. Diese sind über Beziehungen mit jeweils einem Zwischenschritt
+    verknüpft. Das verbessert die VertiPaq-Komprimierung und vereinfacht DAX.
+  wrong:
+    c: Wenn beschreibender Text in jeder Faktzeile dupliziert wird, entsteht eine aufgeblähte flache Tabelle statt eines Sternschemas.
+      Das verschlechtert die Speichereffizienz.
+    d: Werden mehrere Granularitätsstufen in einer Faktentabelle vermischt, kommt es zu Doppelzählungen, wenn Benutzer Zielwerte
+      mit höherer Granularität über detailliertere Kassenbonzeilen aggregieren.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

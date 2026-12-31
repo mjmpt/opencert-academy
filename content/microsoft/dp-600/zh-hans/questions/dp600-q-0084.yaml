@@ -1,0 +1,48 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: '你在 Power BI Desktop 中对一个包含 26 个视觉对象的缓慢报表页运行 Performance Analyzer（性能分析器）。其中一个表格视觉对象报告 `DAX query: 180 ms`、`Visual
+  display: 120 ms` 和 `Other: 4,900 ms`。'
+question: 较长的 `Other` 时长说明什么？最有效的首要补救措施是什么？
+options:
+- id: a
+  text: 该视觉对象的 DAX 查询缺少 `REMOVEFILTERS` 调用；立即重写其度量值。
+- id: b
+  text: 该视觉对象在队列中等待页面上的其他视觉对象执行，这些视觉对象正在争用执行线程；减少或合并页面上的视觉对象数量。
+- id: c
+  text: 浏览器未能缓存视觉对象 JSON 主题文件；禁用自定义报表主题。
+- id: d
+  text: 语义模型超出了 10 GB 标准存储格式限制；将报表移至分页报表（`Paginated Report`）。
+answer:
+- b
+explanation:
+  correct: 在 Performance Analyzer 中，`Other` 类别记录视觉对象等待其他视觉对象执行查询或占用线程的时间，也包括后台准备时间。一个包含 26 个视觉对象的页面上出现 4.9 秒的 `Other`，强烈表明页面级视觉对象存在资源争用。合并卡片、删减不必要的视觉对象，并将次要详情移至钻取页面，是最有效的处理方式。
+  wrong:
+    a: DAX 查询本身只用了 180 ms，因此仅重写度量值无法消除 4.9 秒的排队等待。
+    c: 报表主题 JSON 的加载耗时很短，不会造成每个视觉对象数秒的 `Other` 等待时间。
+    d: Performance Analyzer 的计时类别用于诊断视觉对象执行争用，不用于判断是否违反 10 GB 存储格式限制。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某航空公司的预订引擎会在顾客结账时按下浏览器“后退”按钮后重复扣款。工程事故复盘从设计阶段的人为错误追溯到可观察到的结账失效。
+question: 在 CTFL 因果链中，人为错误会在工作产品中引入一个 ____（请填写英文术语），该项在执行时可能导致失效。
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: 人为错误会在代码或规范等工作产品中造成缺陷，也称为故障或 Bug。有缺陷的产物在触发条件下执行时，可能导致失效。
+  wrong:
+    b: 度量指标是用于监控进度或质量的测量值，不是工作产品中的不完善之处。
+    c: 基线是在配置控制下获批的参考版本。
+    d: 回顾会议是团队为识别过程改进机会而举行的会议。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

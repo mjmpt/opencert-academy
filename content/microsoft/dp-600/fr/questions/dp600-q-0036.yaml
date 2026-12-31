@@ -1,0 +1,53 @@
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe Finance veut exposer dans OneLake les tables organisées d’un modèle sémantique Power BI Import existant
+  sous forme de tables Delta, afin que les scientifiques des données puissent les lire depuis un notebook PySpark.
+question: Quelles DEUX conditions doivent être satisfaites pour que OneLake integration exporte ces tables Delta ? (Choisissez
+  deux réponses.)
+options:
+- id: a
+  text: L’espace de travail doit utiliser une SKU de capacité Power BI Premium (P) ou Microsoft Fabric (F).
+- id: b
+  text: Au moins une actualisation manuelle ou planifiée du modèle sémantique doit s’exécuter après l’activation de OneLake
+    integration.
+- id: c
+  text: Toutes les tables du modèle sémantique doivent utiliser le mode de stockage DirectQuery.
+- id: d
+  text: L’espace de travail doit être associé à une licence Premium Per User (PPU).
+answer:
+- a
+- b
+explanation:
+  correct: OneLake integration pour les modèles sémantiques exige une capacité Power BI Premium P ou Fabric F (pas Pro, PPU
+    ou A/EM). Les tables Import sont exportées en fichiers Delta lors d’une actualisation manuelle ou planifiée.
+  wrong:
+    c: OneLake integration exporte les tables Import chargées en mémoire, et non les tables exclusivement en mode DirectQuery.
+    d: Premium Per User (PPU) ne prend pas en charge OneLake integration pour les modèles sémantiques.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

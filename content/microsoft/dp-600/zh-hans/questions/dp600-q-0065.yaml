@@ -1,0 +1,50 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师在 Fabric 工作区中工作，需要监控存储在 Eventhouse KQL 数据库中的应用遥测数据，以及存储在 Azure Monitor Log Analytics 工作区中的错误日志。
+question: 哪种 Fabric 实时智能项可以让工程师执行跨服务 KQL 查询，同时查询 Eventhouse 和 Azure Monitor Log Analytics 工作区？
+options:
+- id: a
+  text: 可视化查询编辑器
+- id: b
+  text: KQL 查询集
+- id: c
+  text: 语义模型 XMLA 终结点
+- id: d
+  text: DAX 查询视图
+answer:
+- b
+explanation:
+  correct: Fabric 实时智能中的 KQL 查询集可以对 Eventhouse 或 KQL 数据库运行 KQL 查询，并直接支持跨服务查询 Azure Monitor Log Analytics 工作区和 Application
+    Insights 资源。
+  wrong:
+    a: 可视化查询编辑器通过 Power Query 图表视图连接到 Fabric Data Warehouse、SQL 分析终结点和镜像数据库，但不连接 Azure Monitor Log Analytics。
+    c: XMLA 终结点用于 Power BI 语义模型查询和元数据管理，不用于 KQL 跨服务查询。
+    d: DAX 查询视图对 Power BI 语义模型执行 DAX 查询，不查询 Azure Monitor Log Analytics。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

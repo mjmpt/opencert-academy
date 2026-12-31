@@ -1,0 +1,53 @@
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Kierownik testów wysyła dokładnie ten sam surowy arkusz z 400 wierszami błędów JUnit do dyrektora finansowego, zespołu
+  programistycznego i inspektora zgodności regulacyjnej, nie dostosowując treści ani formatu.
+question: Dlaczego takie podejście do komunikacji nie spełnia zaleceń CTFL v4.0 dotyczących raportowania testów?
+options:
+- id: a
+  text: Raporty stanu testów należy dostosować do potrzeb informacyjnych, poziomu szczegółowości i kontekstu decyzyjnego każdego
+    odbiorcy.
+- id: b
+  text: Raporty JUnit są zabronione w branżach regulowanych.
+- id: c
+  text: Kierownicy testów nigdy nie powinni udostępniać metryk testowych dyrektorom finansowym.
+- id: d
+  text: Raporty stanu należy rozpowszechniać dopiero po wycofaniu oprogramowania.
+answer:
+- a
+explanation:
+  correct: 'Skuteczne raportowanie testów dostosowuje komunikat, metryki i szczegółowość do odbiorcy: kierownictwo potrzebuje
+    podsumowania ryzyka biznesowego i gotowości, programiści szczegółów umożliwiających działanie, a inspektorzy zgodności
+    dowodów identyfikowalności i spełnienia kryteriów wyjścia.'
+  wrong:
+    b: Raporty zautomatyzowanych testów jednostkowych są powszechnie akceptowanym materiałem dowodowym, jeśli przedstawiono
+      je we właściwym kontekście.
+    c: Kierownictwo potrzebuje zwięzłych podsumowań jakości i ryzyka, aby podejmować decyzje o wydaniu i budżecie.
+    d: Raporty postępu są potrzebne przez cały okres aktywnego testowania, a nie dopiero po wycofaniu oprogramowania.
+sources:
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

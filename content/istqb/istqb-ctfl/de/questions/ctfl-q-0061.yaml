@@ -1,0 +1,53 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Nach einem Sicherheitstest wird eine kritische Schwachstelle in einer Zahlungs-API gemeldet. Das QA-Team entwirft
+  negative Autorisierungstests, fordert einen unabhängigen Penetrationstest an und führt jede Nacht automatisierte DAST-Scans
+  in der Staging-Umgebung aus.
+question: Welche Risikosteuerungsstrategie veranschaulichen diese gezielten Tests?
+options:
+- id: a
+  text: Risikoakzeptanz ohne weitere Maßnahmen
+- id: b
+  text: Risikominderung durch Verringerung der Wahrscheinlichkeit, dass Sicherheitsdefekte in Produktion gelangen
+- id: c
+  text: Risikoübertragung auf den Hosting-Anbieter
+- id: d
+  text: Risikobeseitigung durch Löschen des Risikos aus dem Register
+answer:
+- b
+explanation:
+  correct: Gezielte Tests (negative Autorisierungstests, Penetrationstests, DAST) sind Maßnahmen zur Risikominderung. Sie
+    sollen Defekte vor der Freigabe aufdecken und beheben, damit die Wahrscheinlichkeit eines Sicherheitsfehlers in Produktion
+    sinkt.
+  wrong:
+    a: Bei der Akzeptanz werden keine korrigierenden oder testenden Maßnahmen ergriffen, weil das Risiko als tragbar gilt.
+    c: Eine Übertragung verlagert finanzielle oder rechtliche Haftung auf Dritte, beispielsweise durch eine Cyberversicherung.
+    d: Ein aktives Risiko aus dem Register zu entfernen, ignoriert eine bestehende Schwachstelle, statt sie zu steuern.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

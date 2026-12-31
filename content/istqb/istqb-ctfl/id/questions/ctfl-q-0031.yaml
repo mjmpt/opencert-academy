@@ -1,0 +1,51 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Dalam inspeksi formal atas logika peringatan kontrol penerbangan, seorang peserta menjaga rapat tetap sesuai jadwal,
+  menengahi perbedaan pendapat antara dua engineer senior, dan memastikan peninjau junior merasa aman menyampaikan pendapat.
+question: Peran tinjauan formal apa yang dijalankan peserta ini?
+options:
+- id: a
+  text: Moderator (fasilitator)
+- id: b
+  text: Penulis
+- id: c
+  text: Pencatat
+- id: d
+  text: Manajer
+answer:
+- a
+explanation:
+  correct: Moderator (fasilitator) menjalankan rapat tinjauan secara efektif, mengelola waktu, menengahi konflik, dan menjaga
+    lingkungan yang aman agar setiap peninjau dapat berkontribusi dengan bebas.
+  wrong:
+    b: Penulis membuat produk kerja yang ditinjau dan kemudian memperbaikinya.
+    c: Pencatat menghimpun anomali dan mencatat keputusan tinjauan serta masalah baru yang teridentifikasi.
+    d: Manajer memutuskan pelaksanaan tinjauan dan mengalokasikan sumber daya, anggaran, serta waktu, bukan memfasilitasi
+      rapat.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

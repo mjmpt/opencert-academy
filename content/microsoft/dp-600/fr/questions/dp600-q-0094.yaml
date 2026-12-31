@@ -1,0 +1,57 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Vous configurez l’actualisation incrémentielle d’une table de faits Import `FactSales` dans Power BI Desktop. Lorsque
+  vous ouvrez la boîte de dialogue d’actualisation incrémentielle, Power BI indique que des paramètres doivent être configurés
+  avant que vous puissiez définir la stratégie.
+question: Quels noms de paramètres, type de données et logique de limites de filtre devez-vous créer dans l’Éditeur Power
+  Query ?
+options:
+- id: a
+  text: '`StartDate` et `EndDate` de type `Date`, avec le filtre `>= StartDate and <= EndDate`.'
+- id: b
+  text: '`RangeStart` et `RangeEnd` (sensibles à la casse) de type `Date/Time`, avec une limite inclusive et une limite exclusive
+    (par exemple `>= RangeStart and < RangeEnd`).'
+- id: c
+  text: '`rangestart` et `rangeend` (tout en minuscules) de type `Text`, avec le filtre `<> rangestart`.'
+- id: d
+  text: '`PartitionStart` et `PartitionEnd` de type `Whole Number`, avec un filtre utilisant un entier d’année.'
+answer:
+- b
+explanation:
+  correct: L’actualisation incrémentielle Power BI exige deux paramètres Power Query portant exactement les noms sensibles
+    à la casse `RangeStart` et `RangeEnd`, de type de données `Date/Time`. Pour éviter de compter deux fois ou d’omettre les
+    horodatages de minuit aux limites de partitions adjacentes, utilisez une limite inclusive et une limite exclusive dans
+    le filtre, par exemple `>= RangeStart and < RangeEnd`.
+  wrong:
+    a: '`StartDate` et `EndDate` ne sont pas des noms de paramètres reconnus, et l’emploi simultané de `>=` et `<=` duplique
+      les lignes à minuit aux limites de partitions adjacentes.'
+    c: Les noms de paramètres sont strictement sensibles à la casse (`RangeStart` et `RangeEnd`) et doivent être de type `Date/Time`,
+      pas `Text`.
+    d: Les paramètres entiers `PartitionStart` et `PartitionEnd` ne sont pas reconnus par l’actualisation incrémentielle Power
+      BI.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

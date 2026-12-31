@@ -1,0 +1,55 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Dopo che una revisione di sicurezza segnala una vulnerabilità critica nell'API dei pagamenti, il team QA progetta
+  test negativi di autorizzazione, richiede un test di penetrazione indipendente ed esegue ogni notte scansioni DAST automatizzate
+  in staging.
+question: Quale strategia di controllo del rischio esemplifica l'esecuzione di questi test mirati?
+options:
+- id: a
+  text: Accettazione del rischio senza ulteriori azioni
+- id: b
+  text: Mitigazione del rischio riducendo la probabilità che difetti di sicurezza arrivino in produzione
+- id: c
+  text: Trasferimento del rischio al provider di hosting
+- id: d
+  text: Eliminazione del rischio rimuovendolo dal registro
+answer:
+- b
+explanation:
+  correct: I test mirati, inclusi test negativi di autorizzazione, test di penetrazione e scansioni DAST, sono una misura
+    di mitigazione del rischio. Servono a individuare e correggere i difetti prima del rilascio, riducendo la probabilità
+    di un incidente di sicurezza in produzione.
+  wrong:
+    a: L’accettazione significa non intraprendere ulteriori azioni perché il rischio è considerato tollerabile. Qui il team
+      sta invece eseguendo test correttivi.
+    c: Il trasferimento sposta responsabilità finanziarie o legali a una terza parte, per esempio tramite un’assicurazione
+      informatica.
+    d: Rimuovere dal registro una vulnerabilità ancora attiva significa ignorarla, non controllarla.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

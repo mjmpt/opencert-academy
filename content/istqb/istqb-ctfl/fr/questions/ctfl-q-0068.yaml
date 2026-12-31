@@ -1,0 +1,55 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une testeuse découvre un plantage lors du paiement sur Android 14 et ouvre un ticket d'anomalie qui ne contient
+  que le titre « Paiement défectueux » et un commentaire d'une ligne, « À corriger immédiatement. » Les développeurs renvoient
+  le ticket en demandant des précisions.
+question: Quels renseignements faut-il surtout ajouter pour que les développeurs puissent diagnostiquer et corriger efficacement
+  l'anomalie ?
+options:
+- id: a
+  text: Des étapes précises pour reproduire le problème, les résultats observés et attendus, les détails de l'environnement
+    et de la version, ainsi que les journaux ou captures d'écran pertinents.
+- id: b
+  text: L'adresse personnelle du développeur, la vélocité du sprint et le budget des déjeuners de l'équipe.
+- id: c
+  text: Uniquement une sévérité Critique, sans détails permettant de reproduire le problème.
+- id: d
+  text: Exiger la réécriture complète du service de paiement depuis zéro.
+answer:
+- a
+explanation:
+  correct: Un rapport d'anomalie exploitable comprend des étapes claires pour reproduire le problème, les résultats attendus
+    et observés, les métadonnées de l'environnement et de la version (appareil, système d'exploitation, version de l'application),
+    des éléments de preuve comme des journaux ou des captures d'écran, ainsi qu'une classification objective de la sévérité
+    et de la priorité.
+  wrong:
+    b: Les renseignements personnels ou administratifs sans rapport n'aident personne à reproduire un plantage technique.
+    c: Une étiquette de sévérité, à elle seule, ne fournit aux développeurs aucune information pour isoler ou corriger la
+      défaillance.
+    d: Exiger une réécriture complète est prématuré et peu professionnel avant l'analyse de la cause racine.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: 'System obsługi roszczeń ubezpieczeniowych składa się z 18 mikrousług. Historyczne dane o incydentach produkcyjnych
+  pokazują, że 78% defektów o wysokiej wadze w ostatnim roku pochodziło tylko z dwóch usług: wyceny polis i przenoszenia udziału
+  własnego.'
+question: Jak kierownik testów powinien zastosować zasadę „defekty grupują się” przy planowaniu kolejnego wydania?
+options:
+- id: a
+  text: Całkowicie pominąć testowanie pozostałych 16 mikrousług, bo rzadko zawodzą.
+- id: b
+  text: Przydzielić po równo stałą liczbę godzin testów wszystkim 18 mikrousługom dla zachowania sprawiedliwości.
+- id: c
+  text: Zwiększyć zakres testów i pokrycie oparte na ryzyku dla wyceny i przenoszenia udziału własnego, zachowując podstawowe
+    kontrole w pozostałych usługach.
+- id: d
+  text: Zamrozić zestaw regresji dla tych dwóch usług, aby istniejące testy pozostały niezmienione.
+answer:
+- c
+explanation:
+  correct: Defekty często grupują się w niewielkiej liczbie złożonych lub często zmienianych modułów. Nakład testów należy
+    więc proporcjonalnie skoncentrować na usługach wyższego ryzyka, zachowując odpowiednie podstawowe pokrycie reszty systemu.
+  wrong:
+    a: Pominięcie pozostałych 16 usług pozostawia ryzyko bez kontroli. Grupowanie defektów pomaga ustalać priorytety, a nie
+      całkowicie pomijać obszary.
+    b: Równy nakład pracy ignoruje znaną koncentrację defektów i oznacza zbyt mało testów w obszarach najwyższego ryzyka.
+    d: Zamrożenie zestawu narusza zasadę zużywania się testów i nie pozwala badać nowych defektów w zmieniających się obszarach
+      problemowych.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

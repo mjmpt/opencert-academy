@@ -1,0 +1,55 @@
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Pendant la préparation des tests d'une mise à niveau de compensation des paiements, une équipe relie chaque critère
+  d'acceptation aux conditions de test, cas de test, scripts automatisés et rapports de défauts ouverts correspondants dans
+  sa plateforme de suivi.
+question: Quel est le principal avantage de maintenir cette traçabilité bidirectionnelle ?
+options:
+- id: a
+  text: Elle facilite l'analyse d'impact en cas de changement des exigences et rend la couverture des exigences vérifiable.
+- id: b
+  text: Elle supprime le besoin de gestion de configuration des scripts de test.
+- id: c
+  text: Elle remplace les techniques de conception de test par l'analyse automatisée des exigences.
+- id: d
+  text: Elle garantit que les tests unitaires s'exécutent plus vite dans le pipeline CI.
+answer:
+- a
+explanation:
+  correct: La traçabilité bidirectionnelle relie les éléments de la base de test aux produits de test et aux défauts. Elle
+    permet d'évaluer la couverture des exigences, d'analyser rapidement l'impact des changements et de répondre aux besoins
+    d'audit.
+  wrong:
+    b: La gestion de configuration reste nécessaire pour versionner et établir les références des produits de test, du code
+      et des exigences.
+    c: La traçabilité relie les artefacts, mais ne remplace pas les techniques systématiques de conception des tests.
+    d: La vitesse d'exécution CI dépend de l'architecture des tests et de l'efficacité de l'environnement, pas des liens de
+      traçabilité.
+sources:
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Поставщик медицинских биллинговых услуг решил применить стратегию «сдвига влево» после повторных поздних сбоев интеграции,
+  задержавших три выпуска подряд.
+question: Какие ДВЕ практики действительно показывают сдвиг тестирования влево? Выберите ДВА варианта.
+options:
+- id: a
+  text: Проверять тестируемость пользовательских историй и спецификаций API до начала разработки.
+- id: b
+  text: Ждать приемочного тестирования пользователей, чтобы начать создавать тестовые случаи с нуля.
+- id: c
+  text: Отказаться от модульных тестов разработчиков, чтобы независимая QA-команда успела больше перед заморозкой выпуска.
+- id: d
+  text: Создавать автоматизированные компонентные тесты и тесты API одновременно с изменениями кода.
+answer:
+- a
+- d
+explanation:
+  correct: Сдвиг влево означает перенос тестовых работ на более ранние этапы SDLC, например проверку спецификаций до кодирования
+    и автоматизацию модульных, компонентных или API-тестов параллельно с реализацией.
+  wrong:
+    b: Откладывание проектирования тестов до UAT сдвигает тестирование вправо, задерживает обратную связь и увеличивает цену
+      переделок.
+    c: Отказ от модульных тестов устраняет быстрое раннее обнаружение дефектов и противоречит сдвигу влево.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

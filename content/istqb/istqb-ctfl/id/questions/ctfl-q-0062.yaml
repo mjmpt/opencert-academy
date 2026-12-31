@@ -1,0 +1,51 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Dua minggu setelah fase uji sistem selama empat minggu dimulai, manajer pengujian mengumpulkan metrik yang menunjukkan
+  35% pengujian terencana telah dijalankan dibandingkan 55% yang dijadwalkan, masih ada 12 cacat prioritas tinggi terbuka,
+  dan rata-rata perbaikan cacat memerlukan empat hari.
+question: Aktivitas apa yang membandingkan progres pengujian aktual dengan rencana pengujian untuk menemukan penyimpangan?
+options:
+- id: a
+  text: Implementasi pengujian
+- id: b
+  text: Desain pengujian
+- id: c
+  text: Pemantauan pengujian
+- id: d
+  text: Audit konfigurasi
+answer:
+- c
+explanation:
+  correct: Pemantauan pengujian terus mengumpulkan dan memeriksa informasi aktivitas pengujian, lalu membandingkan progres
+    aktual dan metrik mutu dengan sasaran yang direncanakan.
+  wrong:
+    a: Implementasi pengujian menyiapkan skrip, data, dan jadwal eksekusi.
+    b: Desain pengujian menurunkan kasus uji dan item cakupan dari kondisi pengujian.
+    d: Audit konfigurasi memeriksa kelengkapan dan konsistensi item konfigurasi berversi.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

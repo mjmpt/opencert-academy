@@ -1,0 +1,53 @@
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique rejoint un grand locataire Fabric et veut trouver un lakehouse client existant certifié,
+  puis inspecter côte à côte des éléments de trois espaces de travail avant de créer un travail d’ingestion.
+question: Où l’ingénieur doit-il effectuer cette découverte dans le catalogue OneLake ?
+options:
+- id: a
+  text: L’onglet Explore avec les filtres de recherche et object explorer
+- id: b
+  text: L’onglet Secure avec un filtre par SKU de capacité
+- id: c
+  text: La liste Microsoft sources de Real-Time hub
+- id: d
+  text: La page Manage connections and gateways
+answer:
+- a
+explanation:
+  correct: L’onglet Explore est l’expérience par défaut du catalogue OneLake pour rechercher, filtrer selon l’endorsement,
+    examiner les détails des éléments et parcourir plusieurs espaces de travail côte à côte dans object explorer.
+  wrong:
+    b: L’onglet Secure concerne la gestion des accès et la protection des données, pas la découverte d’éléments entre espaces
+      de travail.
+    c: Real-Time hub répertorie les données de flux et les flux d’événements plutôt que les lakehouses par lots.
+    d: Manage connections and gateways répertorie les informations d’identification de connectivité aux sources, pas les lakehouses
+      Fabric organisés.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一位分析工程师正在优化一个速度缓慢的 DirectQuery 语义模型。模型的 `dim_product` 表通过 `1:*` 关系连接到 Azure SQL 数据库中的 `fact_sales`，该数据库强制实施外键约束，保证不存在孤立的
+  `ProductKey` 行。与此同时，另一位模型设计人员报告说，在两个事实表之间启用 `Both` 交叉筛选后，Power BI 将一个关系标记为非活动。
+question: 哪项陈述正确解释了这两种情况？
+options:
+- id: a
+  text: 在 DirectQuery `1:*` 关系上启用 Assume referential integrity 会将 SQL 联接切换为更快的 `INNER JOIN`；Power BI 将第二个关系标记为非活动，是因为双向筛选创建了相互冲突且有歧义的筛选路径。
+- id: b
+  text: 启用 Assume referential integrity 只会加快 Import 模型；Power BI 将该关系标记为非活动，是因为 DirectQuery 每个模型只允许一张表。
+- id: c
+  text: 启用 Assume referential integrity 会自动为孤立键添加虚拟 `(Blank)` 行；Power BI 将该关系标记为非活动，是因为星型架构不能使用 `Single` 方向。
+- id: d
+  text: 启用 Assume referential integrity 会将 `1:*` 关系转换为 `*:*`；Power BI 将该关系标记为非活动，是因为 `dim_product` 缺少代理键。
+answer:
+- a
+explanation:
+  correct: 对于源端强制保证数据完整性的 DirectQuery `1:*` 或 `1:1` 关系，Assume referential integrity 允许引擎发出 `INNER JOIN`，而不是 `LEFT OUTER JOIN`。Power
+    BI 要求筛选传播具有确定性；双向关系在表之间产生相互冲突且有歧义的路径时，Power BI 会将关系标记为非活动。
+  wrong:
+    b: Assume referential integrity 是 DirectQuery 专用设置，不适用于 Import；而且 DirectQuery 支持包含多张表的星型架构。
+    c: Assume referential integrity 实际上会通过使用 `INNER JOIN` 减少对空白行的容忍（如果存在不匹配键就会丢弃它们）；星型架构通常建议使用 `Single` 交叉筛选方向。
+    d: Assume referential integrity 不会将关系基数更改为 `*:*`；关系变为非活动通常是由多条或有歧义的路径触发，而不是因为缺少代理键。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

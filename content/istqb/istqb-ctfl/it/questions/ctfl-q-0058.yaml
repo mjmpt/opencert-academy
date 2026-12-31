@@ -1,0 +1,54 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: 'Un progetto di tracciamento merci individua due problemi: (1) l''algoritmo di instradamento delle spedizioni potrebbe
+  calcolare in modo errato i dazi doganali per il carico transfrontaliero e (2) l''unico architetto del database se ne andrà
+  due settimane prima della migrazione di punta.'
+question: Come andrebbero classificati questi due rischi?
+options:
+- id: a
+  text: Entrambi sono rischi di prodotto.
+- id: b
+  text: (1) è un rischio di progetto; (2) è un rischio di prodotto.
+- id: c
+  text: Entrambi sono rischi di progetto.
+- id: d
+  text: (1) è un rischio di prodotto; (2) è un rischio di progetto.
+answer:
+- d
+explanation:
+  correct: 'Un rischio di prodotto riguarda le caratteristiche di qualità del software: un calcolo errato dei dazi danneggia
+    la correttezza funzionale del prodotto. Un rischio di progetto incide su tempi, personale, budget o capacità di consegna:
+    perdere l''unico architetto del database mette a rischio la pianificazione e la realizzazione del progetto.'
+  wrong:
+    a: La partenza di una figura chiave minaccia la consegna e la pianificazione del progetto; è quindi un rischio di progetto,
+      non un difetto di qualità del software.
+    b: 'La classificazione è invertita: il calcolo errato dei dazi riguarda la qualità del prodotto, mentre la perdita dell’architetto
+      minaccia la consegna del progetto.'
+    c: Il calcolo errato dei dazi compromette direttamente la qualità del prodotto, quindi il primo rischio è un rischio di
+      prodotto.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

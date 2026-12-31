@@ -1,0 +1,57 @@
+---
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: "某运营团队以每秒 50,000 条事件的速度将数据流式传输到 Eventhouse KQL database。数据科学家只想在 OneLake 中使用聚合后的 `HourlyAlerts` 表作为 Delta 表来进行 PySpark 训练，而不公开高容量原始调试日志。"
+question: "工程师应如何配置 OneLake availability？团队应预期怎样的延迟表现？"
+options:
+- id: a
+  text: "仅在 `HourlyAlerts` 上以表级别启用 OneLake availability；预计相较实时 KQL 查询会有轻微自适应批处理延迟。"
+- id: b
+  text: "在整个租户范围启用 OneLake availability，并预期与实时 KQL extent 完全没有延迟差异。"
+- id: c
+  text: "每天将 KQL queryset 导出为 CSV，写入 Eventhouse Files 文件夹。"
+- id: d
+  text: "禁用 KQL 保留策略，让 OneLake 永久保留 Delta 数据且不产生费用。"
+answer:
+- a
+explanation:
+  correct: "可以在数据库级别或表级别启用 OneLake availability。自适应批处理会将流数据归并到优化的 Parquet/Delta 文件中，因此 OneLake 读取会比亚秒级 KQL 查询稍有延迟。"
+  wrong:
+    b: "OneLake availability 按 KQL database 或表配置（不是租户级别），并采用自适应批处理，而非同步零延迟写入。"
+    c: "手动或脚本化 CSV 导出会造成重复存储管理，并绕开 OneLake 原生 Delta 集成。"
+    d: "OneLake availability 会自动遵循 KQL database 保留策略；禁用保留会造成不必要的运营存储膨胀。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

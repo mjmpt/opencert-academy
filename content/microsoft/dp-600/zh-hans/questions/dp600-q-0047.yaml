@@ -1,0 +1,50 @@
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位工程师需要在 `FinanceWH` 中编写 T-SQL，将存储于 `SalesLakehouse.dbo.raw_orders` 的订单与 `FinanceWH.dbo.dim_product_cost` 中的批发成本进行丰富。订单中偶尔会先出现新
+  SKU，而财务部门尚未添加其成本记录，这些订单不得从收入总额中消失。
+question: 工程师应使用哪种查询模式？
+options:
+- id: a
+  text: 使用三段式命名引用 `SalesLakehouse.dbo.raw_orders` 的 `LEFT JOIN`，使未匹配的 SKU 仍保留，并将成本显示为 `NULL`。
+- id: b
+  text: 在手动将 `raw_orders` 复制到 CSV 文件后使用 `INNER JOIN`。
+- id: c
+  text: 使用 `CROSS JOIN`，并筛选 `sku IS NULL`。
+- id: d
+  text: 使用 `UNION` 垂直合并订单 ID 和成本金额。
+answer:
+- a
+explanation:
+  correct: 三段式名称可直接查询 OneLake 中的 Lakehouse 数据，无需复制一份数据；LEFT JOIN 则会保留每条订单，即使尚未填入匹配的批发成本。
+  wrong:
+    b: '`INNER JOIN` 会悄悄丢弃缺少 `dim_product_cost` 记录的新 SKU 订单，从而低估收入。'
+    c: '`CROSS JOIN` 会生成笛卡尔积，无法将订单与成本匹配。'
+    d: '`UNION` 会垂直堆叠行，而不是通过成本查找横向丰富订单列。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个企业物流团队计划在 F64 Fabric 容量上部署 13 GB 的语义模型。该模型组合了一个来自 Azure SQL 的 Import 历史货运表、一个来自同一 Azure SQL 数据库的 DirectQuery 实时码头状态表，以及共享的
+  `DimDate` 表。团队还通过 XMLA 写入端点自动部署分区。
+question: 为了获得最佳性能并执行 XMLA 写入操作，需要或建议采用哪两项设计选择？（选择两项。）
+options:
+- id: a
+  text: 在 F64 工作区的语义模型设置中启用大型语义模型存储格式。
+- id: b
+  text: 将 `DimDate` 存储模式设为 `Dual`，这样与 `FactLiveDock` 的联接可保持为常规原生 SQL 关系，而与历史 Import 数据的联接使用 VertiPaq。
+- id: c
+  text: 让 `DimDate` 保持 `Import` 模式，以避免 Power BI 在 DirectQuery 源组内部创建任何关系。
+- id: d
+  text: 将模型部署到 Power BI Pro 共享工作区，以避开 Fabric 容量内存限制。
+answer:
+- a
+- b
+explanation:
+  correct: 对于超过 10 GB 的语义模型，必须启用大型语义模型存储格式；执行 XMLA 写入操作时也建议启用该格式。将符合要求的 `DimDate` 维度（与 DirectQuery 事实表来自同一 Azure SQL 数据源）设为
+    `Dual`，可将跨组受限关系转换为 DirectQuery 使用的常规关系，同时保留 Import 查询的 VertiPaq 内存速度。
+  wrong:
+    c: 让 `DimDate` 保持 Import 模式会导致它与 `FactLiveDock` 之间形成跨源受限关系，降低 SQL 查询速度，并省略不匹配键的空白行行为。
+    d: Power BI Pro 共享工作区不支持超过 1 GB 或标准限制的模型，也不支持 XMLA 写入操作，因此无法托管大型语义模型。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

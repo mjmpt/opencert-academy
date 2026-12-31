@@ -1,0 +1,48 @@
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 핀테크 회사가 규제 승인을 받기 전 새로 구축한 대출 심사 엔진을 검증하기 위해 외부 감사 회사를 고용합니다. 기능 개발자가 작성한 테스트에만 의존하지 않습니다.
+question: 테스트 독립성이 높을 때 관리가 부실하면 생길 수 있는 주된 단점은 무엇입니까?
+options:
+- id: a
+  text: 테스터가 개발팀에서 고립되어 소통이 늦어지고 '우리 대 그들' 문화가 생길 수 있습니다.
+- id: b
+  text: 독립 테스터는 개발자와 다른 종류의 장애를 식별할 수 없습니다.
+- id: c
+  text: 독립 테스터는 요구사항 사양에서 세운 가정을 절대 검증하지 않습니다.
+- id: d
+  text: 독립 테스트를 하면 개발자가 단위 테스트 프레임워크에 접근할 수 없게 됩니다.
+answer:
+- a
+explanation:
+  correct: 독립성이 높으면 새로운 관점으로 숨은 가정을 찾을 수 있지만, 테스터가 개발팀에서 고립되어 소통이 늦고 '우리 대 그들' 문화가 생기거나 개발자가 품질 책임을 내려놓을 수 있습니다.
+  wrong:
+    b: 서로 다른 인지 편향 때문에 다른 유형의 장애를 찾는 것은 독립성의 핵심 장점입니다.
+    c: 암묵적인 사양 가정에 이의를 제기하는 것은 독립 테스트의 주요 강점입니다.
+    d: 독립적인 인수 또는 감사 테스트와 상관없이 개발자는 단위 테스트 도구에 계속 접근하고 전적인 책임을 집니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: dp600-q-0009
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 一名分析工程师正在查看 Fabric 工作区角色的功能，需要确定哪个权限允许通过 OneLake API、Apache Spark 和 Lakehouse explorer 读取 lakehouse 与 warehouse
+  数据。
+question: 哪个 Fabric 权限名称可以补全这句话：“`____` 授予通过 OneLake API 和 Spark 读取 lakehouse 与 warehouse 数据的权限”？
+options:
+- id: a
+  text: ReadData
+- id: b
+  text: ReadAll
+- id: c
+  text: Build
+- id: d
+  text: Reshare
+answer:
+- b
+explanation:
+  correct: '`ReadAll` 允许通过 OneLake API、Apache Spark 和 Lakehouse explorer 读取 lakehouse 与 warehouse 中的文件和表。Viewer 不会自动获得 `ReadAll`。'
+  wrong:
+    a: '`ReadData` 授予通过 TDS 终结点使用 T-SQL 读取数据的权限，不适用于 OneLake API 或 Spark。'
+    c: '`Build` 允许报表创建者基于 Power BI 语义模型构建新内容。'
+    d: '`Reshare` 允许用户向其他接收者授予相同级别的项访问权限。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake enforces security on two planes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- ReadAll
+- readall
+fold_case: true

@@ -1,0 +1,52 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: La surveillance indique qu’un environnement de paiement instable a retardé de trois jours entiers les tests système.
+  La responsable des tests fait passer en premier les tests de facturation à haut risque, lance une solution de repli simulée
+  pour l’environnement et demande l’autorisation d’affecter une ingénieure QA pendant le week-end.
+question: À quelle activité de gestion des tests correspondent ces ajustements correctifs ?
+options:
+- id: a
+  text: Analyse des tests
+- id: b
+  text: Planification des revues statiques
+- id: c
+  text: Transfert des risques
+- id: d
+  text: Contrôle des tests
+answer:
+- d
+explanation:
+  correct: Le contrôle des tests prend des mesures correctives ou directives concrètes à partir des données de surveillance
+    (priorisation des tests, changement d’environnement, réaffectation du personnel ou du calendrier) afin de garder les tests
+    alignés sur leurs objectifs.
+  wrong:
+    a: L’analyse des tests identifie les conditions de test à partir de la base de test.
+    b: La planification des revues statiques programme les revues de documents ou de code, plutôt que de répondre aux retards
+      d’exécution en cours.
+    c: Réordonner les tests et ajouter un environnement de repli atténue le risque au lieu de le transférer à l’extérieur.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Firma logistyczna wdraża platformę open source do automatyzacji testów aplikacji skanera magazynowego. Aby uniknąć
+  kruchego wdrożenia typu big bang, lider QA przygotowuje mały prototyp i przydziela dwóm inżynierom dedykowany czas na utrzymywanie
+  stabilności testów niestabilnych.
+question: Jakie bieżące ryzyko przede wszystkim ogranicza przydzielenie dedykowanego czasu na utrzymanie?
+options:
+- id: a
+  text: Ryzyko, że analizatory statyczne nie potrafią analizować dokumentów wymagań.
+- id: b
+  text: Ryzyko, że ręcznym testerom zabraknie identyfikatorów raportów o błędach.
+- id: c
+  text: Ryzyko, że kontrola wersji Git usunie historię commitów po 30 dniach.
+- id: d
+  text: Ryzyko, że zautomatyzowane skrypty testowe przestaną odpowiadać rozwijającej się aplikacji, wywołując fałszywe alarmy
+    i osłabiając zaufanie zespołu.
+answer:
+- d
+explanation:
+  correct: Zautomatyzowane zestawy testów szybko tracą jakość, gdy nie są utrzymywane. Zmiany w aplikacji powodują fałszywe
+    alarmy i niestabilne niepowodzenia, przez co zespoły ignorują wyniki potoku i porzucają zestaw. Dedykowane utrzymanie
+    pomaga zachować wiarygodność i użyteczność testów.
+  wrong:
+    a: Analizatory statyczne sprawdzają kod źródłowy, a nie przetwarzanie wymagań przez zautomatyzowany mechanizm GUI.
+    b: Systemom śledzenia zgłoszeń nie zabraknie identyfikatorów defektów z powodu praktyk utrzymania testów.
+    c: System kontroli wersji trwale zachowuje historię commitów; nie ma to związku z utrzymaniem niestabilnych testów automatycznych.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

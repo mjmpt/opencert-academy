@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine Fabric-Plattformverantwortliche möchte zentral den Abdeckungsgrad der Endorsements prüfen, Governance-Empfehlungen bearbeiten und Fabric-Domänen für alle eigenen Elemente in mehreren Arbeitsbereichen verwalten.
+question: Welche Ansicht im OneLake-Katalog sollte sie öffnen?
+options:
+- id: a
+  text: Registerkarte Explore
+- id: b
+  text: Registerkarte Govern
+- id: c
+  text: Registerkarte Secure
+- id: d
+  text: Symbolleiste der Herkunftsansicht
+answer:
+- b
+explanation:
+  correct: Die Registerkarte Govern im OneLake-Katalog ist die zentrale Ansicht, um den Governance-Status zu verstehen, Empfehlungen umzusetzen und Domänen, Endorsement-Abdeckung sowie Governance-Einstellungen für eigene Daten zu verwalten.
+  wrong:
+    a: Explore dient dazu, Fabric-Elemente zu entdecken und zu suchen, um sie wiederzuverwenden.
+    c: Secure dient der Verwaltung der Sicherheitslage und der Zugriffskontrollen, nicht der Governance-Empfehlungen und Domäneneinstellungen.
+    d: Die Herkunftsansicht visualisiert Verbindungen zwischen Elementen innerhalb eines Arbeitsbereichs. Sie bietet keine zentralisierte Governance-Übersicht des Katalogs.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

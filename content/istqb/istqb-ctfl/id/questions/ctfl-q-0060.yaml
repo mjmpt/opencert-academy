@@ -1,0 +1,50 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Proyek portal asuransi mengetahui vendor penandatanganan PDF pihak ketiga akan mengirimkan SDK terlambat tiga minggu.
+  Agar rilis tetap sesuai jadwal, manajer proyek mengatur ulang cakupan sprint dan menyiapkan prototipe pustaka open-source
+  cadangan.
+question: Jenis risiko apa yang sedang dikendalikan, dan apa tujuan utama tindakan ini?
+options:
+- id: a
+  text: Risiko proyek yang dikendalikan melalui penyesuaian jadwal dan rencana teknis alternatif.
+- id: b
+  text: Risiko produk yang dimitigasi dengan menambahkan uji kegunaan eksploratori.
+- id: c
+  text: Kesalahan baseline konfigurasi yang diperbaiki melalui analisis kode statis.
+- id: d
+  text: Cacat cabang white-box yang diatasi dengan refactoring logika loop.
+answer:
+- a
+explanation:
+  correct: Keterlambatan vendor adalah risiko proyek (pemasok) yang mengancam jadwal dan tujuan. Mengurutkan ulang cakupan
+    dan menyiapkan pustaka alternatif mengurangi risiko terhadap penyampaian proyek.
+  wrong:
+    b: Keterlambatan jadwal pemasok adalah risiko proyek, bukan karakteristik kegunaan perangkat lunak.
+    c: Tidak ada ketidakcocokan baseline konfigurasi atau masalah kode statis yang dijelaskan.
+    d: Ini keterlambatan pengiriman vendor, bukan cacat cabang white-box dalam logika loop.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

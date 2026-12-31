@@ -1,0 +1,58 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un modèle sémantique Import atteint 9 Go, car une table de faits contient une colonne `EventTimestamp` à haute cardinalité
+  et à la milliseconde ainsi que six colonnes de hachage d’audit ETL inutilisées.
+question: QUELLES DEUX actions réduisent réellement la consommation de mémoire VertiPaq dans le modèle sémantique ? (Sélectionnez
+  deux réponses.)
+options:
+- id: a
+  text: Supprimer les six colonnes de hachage d’audit ETL inutilisées dans la vue source ou Power Query avant le chargement.
+- id: b
+  text: Masquer les six colonnes de hachage d’audit ETL inutilisées dans la vue Rapport de Power BI Desktop.
+- id: c
+  text: Séparer `EventTimestamp` en colonnes `Date` et `Time` arrondie, ou supprimer la précision horaire si elle n’est pas
+    nécessaire.
+- id: d
+  text: Activer Auto Date/Time afin que Power BI compresse automatiquement `EventTimestamp` dans des tables de dates locales
+    masquées.
+answer:
+- a
+- c
+explanation:
+  correct: La suppression complète des colonnes inutilisées les retire des dictionnaires VertiPaq et de la RAM. La séparation
+    des colonnes `DateTime` à haute cardinalité en colonnes `Date` et `Time` à faible cardinalité réduit fortement le coût
+    de stockage des valeurs distinctes.
+  wrong:
+    b: Masquer des colonnes dans la vue Rapport ne fait que nettoyer la liste des champs de l’interface. Les colonnes masquées
+      consomment toujours de la mémoire et du temps d’actualisation.
+    d: Auto Date/Time augmente en réalité la mémoire du modèle en générant des tables de dates masquées supplémentaires pour
+      chaque colonne date/heure du modèle.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,62 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: 'Server Timings für eine langsame Matrix, die 2,500 SKUs auf 400 Filialen aufschlüsselt, zeigen zwei Probleme in
+  einem Measure: `SUMX(''Sales'', IF(''Sales''[Channel] = "Online", ''Sales''[Amount] * 0.95, ''Sales''[Amount])) + 0`. Im
+  Abfrageplan der Storage Engine erscheinen mehrere `CallbackDataID`-Anmerkungen, und während der Darstellung des Visuals
+  steigt der Speicherbedarf stark an.'
+question: Welche kombinierte Überarbeitung beseitigt sowohl die `CallbackDataID`-Rückrufe als auch die unnötige Vervielfachung
+  der Matrixzellen?
+options:
+- id: a
+  text: "Ersetzen Sie `IF` innerhalb von `SUMX` durch `SWITCH` und `+ 0` durch `COALESCE(..., 0)`."
+- id: b
+  text: Teilen Sie das Measure in zwei reine Storage-Engine-Variablen mit `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))`
+    auf, die nach der Aggregation kombiniert werden, und entfernen Sie `+ 0`, damit leere Kombinationen `BLANK()` bleiben.
+- id: c
+  text: Schließen Sie den gesamten `SUMX`-Ausdruck in `FILTER('Sales', ...)` ein und behalten Sie `+ 0` bei, um die Zeilenanzahl
+    zu stabilisieren.
+- id: d
+  text: Wandeln Sie `'Sales'[Amount]` in eine berechnete Spalte um und fügen Sie dem äußeren Rückgabeausdruck `DISTINCTCOUNT('Sales'[Channel])`
+    hinzu.
+answer:
+- b
+explanation:
+  correct: Wenn Sie die bedingte Verzweigung aus dem zeilenweisen `SUMX` in zwei separate Variablen mit `CALCULATE(SUM(...),
+    KEEPFILTERS(...))` verschieben, kann die parallel arbeitende Storage Engine jedes Segment nativ berechnen, ohne einthreadige
+    Rückrufe der Formula Engine (`CallbackDataID`) auszulösen. Durch das Entfernen von `+ 0` wird die Optimierung für nicht
+    leere Werte in VertiPaq wiederhergestellt. Leere Kombinationen aus `(SKU, Store)` werden übersprungen, statt 1,000,000
+    Zellen zu materialisieren.
+  wrong:
+    a: '`SWITCH` innerhalb von `SUMX` löst weiterhin zeilenweise Rückrufe der Formula Engine aus. `COALESCE(..., 0)` verursacht
+      dasselbe Problem mit der Vervielfachung nicht leerer Werte wie `+ 0`.'
+    c: Das Umschließen mit `FILTER('Sales', ...)` verursacht zusätzlichen Aufwand durch die Materialisierung der erweiterten
+      Tabelle, während `+ 0` weiterhin die Erzeugung leerer Zellen erzwingt.
+    d: Die Berechnung in eine berechnete Spalte zu verschieben, verbraucht unnötig Arbeitsspeicher und behebt die durch `+
+      0` verursachte Vervielfachung der dünn besetzten Matrix nicht. `DISTINCTCOUNT` fügt außerdem eine nicht zugehörige Deduplizierung
+      hinzu.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: dp600-q-0021
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: BI 负责人想分发标准化 Power BI 报表起始模板，其中包含报表页、视觉主题、DAX 度量值和 Power Query 参数，但不含任何已加载的数据行，以保持文件较小。
+question: 导出 Power BI Desktop 报表模板时，替代 `.pbix` 的文件扩展名是什么（可带或不带前导点）：`____`？
+options:
+- id: a
+  text: .pbids
+- id: b
+  text: .pbit
+- id: c
+  text: .pbip
+- id: d
+  text: .tmdl
+answer:
+- b
+explanation:
+  correct: Power BI Desktop 报表模板使用 `.pbit` 扩展名。模板包含报表页、视觉对象、模型定义、度量值以及 Power Query 查询/参数，但不含已加载的数据行。
+  wrong:
+    a: '`.pbids` 文件只包含一个数据源连接地址，不包含视觉对象、度量值或查询。'
+    c: '`.pbip` 是指向纯文本文件夹的 Power BI Desktop 项目文件，专为 Git 源代码管理设计。'
+    d: '`.tmdl` 文件在 `.pbip` 项目文件夹内保存单个表格模型元数据定义。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+  - smaller than a power bi desktop report because templates don't contain any data
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- .pbit
+- pbit
+fold_case: true

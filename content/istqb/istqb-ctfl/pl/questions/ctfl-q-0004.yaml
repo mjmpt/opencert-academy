@@ -1,0 +1,50 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Usługa wyznaczania tras w magazynie błędnie oznacza palety chłodnicze jako ładunek w temperaturze otoczenia. Dochodzenie
+  wykazuje, że zmęczony po podwójnej zmianie inżynier zamienił podczas kodowania dwie stałe enum, a system później skierował
+  mrożone produkty do niechłodzonej ciężarówki.
+question: Jak należy sklasyfikować zamienione stałe enum w kodzie źródłowym?
+options:
+- id: a
+  text: Awaria
+- id: b
+  text: Błąd człowieka (pomyłka)
+- id: c
+  text: Przyczyna źródłowa
+- id: d
+  text: Defekt (usterka)
+answer:
+- d
+explanation:
+  correct: Zamienione stałe enum zapisane w kodzie stanowią defekt (usterkę). Pomyłka zmęczonego inżyniera to błąd człowieka,
+    zmęczenie jest przyczyną źródłową, a skierowanie produktów do niechłodzonej ciężarówki w środowisku produkcyjnym to awaria.
+  wrong:
+    a: Awaria to obserwowalne nieprawidłowe zachowanie podczas wykonania, czyli skierowanie palety do niechłodzonej ciężarówki.
+    b: Błąd człowieka to pomyłka inżyniera, który przypadkowo zamienił stałe.
+    c: Przyczyną źródłową jest czynnik, który przyczynił się do pomyłki, na przykład nadmierne zmęczenie po podwójnej zmianie.
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

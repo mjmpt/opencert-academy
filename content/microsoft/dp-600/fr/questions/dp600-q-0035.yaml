@@ -1,0 +1,53 @@
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe analytique a besoin d’une réplique Delta Parquet d’Azure SQL Database opérationnelle, synchronisée en
+  continu et en quasi temps réel dans OneLake, pour les rapports Power BI Direct Lake et les jointures Spark, sans créer de
+  colonnes de seuil ni de pipelines ETL planifiés.
+question: Quelle fonctionnalité Fabric réduit les tâches de maintenance tout en assurant une réplication continue ?
+options:
+- id: a
+  text: Mirroring dans Fabric
+- id: b
+  text: Un Dataflow Gen2 quotidien qui remplace toutes les données
+- id: c
+  text: Un raccourci OneLake pointant directement vers l’adresse IP d’Azure SQL Database
+- id: d
+  text: L’export manuel de fichiers CSV depuis SSMS chaque matin
+answer:
+- a
+explanation:
+  correct: La mise en miroir dans Fabric réplique en continu les bases opérationnelles prises en charge (dont Azure SQL Database)
+    dans des tables Delta Parquet en lecture seule de OneLake, avec peu d’ETL manuel.
+  wrong:
+    b: Les travaux Dataflow Gen2 quotidiens avec remplacement complet ajoutent beaucoup de latence, sollicitent fortement
+      la source et nécessitent une maintenance manuelle.
+    c: Les raccourcis OneLake ciblent des comptes de stockage et des formats de table, pas les moteurs transactionnels Azure
+      SQL Database.
+    d: Les exports CSV manuels ne répondent pas aux exigences d’automatisation et de quasi-temps réel.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

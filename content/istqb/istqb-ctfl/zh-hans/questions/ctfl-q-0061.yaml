@@ -1,0 +1,49 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 安全评审指出支付 API 存在严重漏洞后，QA 团队设计负向授权测试、申请独立渗透测试，并在暂存环境中每晚运行自动化 DAST 扫描。
+question: 执行这些针对性测试体现了哪种风险控制策略？
+options:
+- id: a
+  text: 不采取进一步行动而接受风险
+- id: b
+  text: 通过降低安全缺陷流入生产环境的可能性来缓解风险
+- id: c
+  text: 将风险转移给托管服务商
+- id: d
+  text: 从登记册中删除风险以消除风险
+answer:
+- b
+explanation:
+  correct: 针对性测试（负向授权测试、渗透测试、DAST）属于风险缓解控制，目标是在发布前发现并修复缺陷，降低生产环境发生安全故障的可能性。
+  wrong:
+    a: 风险接受是指认为风险可容忍，因此不采取进一步纠正或测试行动。
+    c: 风险转移是把财务或法律责任转给第三方，例如网络保险。
+    d: 从登记册中删除风险只是忽略了当前漏洞，并没有控制风险。
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

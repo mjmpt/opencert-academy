@@ -1,0 +1,58 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Analytics-Team berichtet Umsätze anhand eines benutzerdefinierten Einzelhandels-Fiskalkalenders im 4-4-5-Muster.
+  Die Tabelle `FiscalDate` enthält `FiscalPeriod` und die ganzzahlige Sortierspalte `FiscalPeriodSeq`. Einige Filialen schließen
+  vorübergehend für ganze Fiskalperioden, sodass Lücken in der Umsatzhistorie entstehen. Das Team benötigt pro Filiale einen
+  gleitenden Durchschnitt über die letzten drei aktiven Perioden.
+question: Welcher DAX-Ansatz berechnet anhand der Reihenfolge von `FiscalPeriodSeq` korrekt den gleitenden Durchschnitt über
+  die letzten drei Perioden?
+options:
+- id: a
+  text: 'Verwenden Sie `DATESINPERIOD(''FiscalDate''[FiscalPeriod], MAX(''FiscalDate''[FiscalPeriod]), -3, MONTH)`. '
+- id: b
+  text: Verwenden Sie `SAMEPERIODLASTYEAR('FiscalDate'[FiscalPeriodSeq])` innerhalb von `AVERAGEX`.
+- id: c
+  text: Verwenden Sie `WINDOW(-2, REL, 0, REL, ALLSELECTED('FiscalDate'[FiscalPeriod], 'FiscalDate'[FiscalPeriodSeq]), ORDERBY('FiscalDate'[FiscalPeriodSeq],
+    ASC))` innerhalb von `AVERAGEX`.
+- id: d
+  text: Verwenden Sie `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))`, um
+    alle drei vorherigen Zeilen zurückzugeben.
+answer:
+- c
+explanation:
+  correct: '`WINDOW` gibt mehrere Zeilen innerhalb eines relativen oder absoluten Intervalls einer beliebig geordneten Relation
+    zurück. Die Funktion eignet sich daher für nicht kalenderbasierte Fiskalfolgen, für die keine lückenlosen gregorianischen
+    Datumswerte erforderlich sind. Mit `-2, REL` bis `0, REL`, sortiert nach `FiscalPeriodSeq`, werden die aktuelle und die
+    beiden vorherigen Perioden korrekt ausgewählt.'
+  wrong:
+    a: '`DATESINPERIOD` erfordert eine Datumsspalte mit lückenlosen Kalenderdaten statt eines benutzerdefinierten Fiskalperiodenschlüssels.'
+    b: '`SAMEPERIODLASTYEAR` verschiebt eine gregorianische Datumsspalte um ein Jahr zurück. Die Funktion akzeptiert weder
+      eine ganzzahlige Sequenz noch berechnet sie ein gleitendes Fenster über drei Perioden.'
+    d: '`OFFSET` gibt eine einzelne verschobene Zeile oder Zeilen mit identischem Sortierwert zurück, kein Intervall aus drei
+      Zeilen. Eine alphabetische Sortierung des Textes `FiscalPeriod` zerstört außerdem die chronologische Reihenfolge.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

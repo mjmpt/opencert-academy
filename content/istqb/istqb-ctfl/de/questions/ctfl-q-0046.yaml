@@ -1,0 +1,56 @@
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine Entwicklerin berichtet, dass Unit-Tests für einen Zahlungsgebührenrechner 100% Anweisungsüberdeckung erreicht
+  haben. Sie argumentiert, die Prüfung bedingter Ausgänge sei damit unnötig.
+question: 'Tragen Sie den englischen Begriff ein: Beim White-Box-Testen nach CTFL v4.0 garantiert eine Überdeckung von 100%
+  ____ eine Anweisungsüberdeckung von 100%. Eine Anweisungsüberdeckung von 100% garantiert die Umkehrung nicht.'
+options:
+- id: a
+  text: smoke
+- id: b
+  text: branch
+- id: c
+  text: checklist
+- id: d
+  text: boundary
+answer:
+- b
+explanation:
+  correct: 'Die Zweigüberdeckung ist stärker als die Anweisungsüberdeckung und schließt sie ein: Werden alle bedingten Zweigausgänge
+    ausgeführt, läuft jede erreichbare Anweisung. Umgekehrt können alle Anweisungen ausgeführt werden, ohne leere oder implizite
+    False-Zweige zu prüfen.'
+  wrong:
+    a: Smoke-Tests prüfen die grundlegende Funktionsfähigkeit eines Builds und schließen Anweisungsüberdeckung nicht ein.
+    c: Checklistenbasiertes Testen ist ein erfahrungsbasiertes Verfahren und kein Maß für Codeüberdeckung.
+    d: Grenzwertanalyse ist ein Black-Box-Verfahren für Eingabebereiche und keine Code-Anweisungen.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- branch
+fold_case: true

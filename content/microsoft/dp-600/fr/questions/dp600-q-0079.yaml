@@ -1,0 +1,58 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une matrice Power BI affiche une hiérarchie `Region > Store`. Une mesure personnalisée calcule la part de chaque
+  magasin dans le total de sa région, mais les dirigeants signalent que les sous-totaux Région et la ligne Total général affichent
+  des pourcentages répétés trompeurs. Vous souhaitez aussi simplifier une mesure d’étiquette de segment qui utilise actuellement
+  `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")`.
+question: Quelle paire de fonctions DAX résout proprement à la fois la vérification du niveau hiérarchique et la simplification
+  de l’étiquette de segment ?
+options:
+- id: a
+  text: '`ISINSCOPE` pour vérifier le niveau de regroupement de la matrice, et `SELECTEDVALUE` pour l’étiquette de sélection
+    unique du segment.'
+- id: b
+  text: '`ISCROSSFILTERED` pour vérifier le niveau hiérarchique, et `CONTAINSROW` pour renvoyer le texte du segment.'
+- id: c
+  text: '`ISBLANK` pour détecter le sous-total de la matrice, et `REMOVEFILTERS` pour renvoyer l’étiquette du segment.'
+- id: d
+  text: '`ISERROR` pour masquer les lignes de sous-total, et `SUMX` pour concaténer le nom de la région sélectionnée.'
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''Store''[StoreName])` renvoie `TRUE` uniquement lorsque cette colonne est activement regroupée au
+    niveau de ligne actuel de la matrice. Vous pouvez alors renvoyer une valeur vide ou la part régionale sur les lignes de
+    sous-total. `SELECTEDVALUE(''Store''[Region], "Multiple")` remplace de manière concise et idiomatique `IF(HASONEVALUE(...),
+    VALUES(...), "Multiple")`.'
+  wrong:
+    b: '`ISCROSSFILTERED` vérifie si une colonne est affectée par un filtrage croisé, et non si elle constitue un niveau d’axe
+      hiérarchique. `CONTAINSROW` renvoie une valeur booléenne plutôt que le texte sélectionné.'
+    c: '`ISBLANK` teste si une expression renvoie une valeur vide, et non le niveau hiérarchique. `REMOVEFILTERS` efface uniquement
+      des filtres dans `CALCULATE`.'
+    d: '`ISERROR` intercepte des erreurs d’évaluation plutôt qu’un contexte de sous-total, et `SUMX` agrège des expressions
+      numériques au lieu de renvoyer une étiquette textuelle sélectionnée.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

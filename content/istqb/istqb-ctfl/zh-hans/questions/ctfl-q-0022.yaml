@@ -1,0 +1,49 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在批准新版手机银行应用前，安全团队测试攻击者能否使用有效的低权限会话令牌读取其他客户的账户历史，性能团队则测量 10,000 个并发登录时的响应时间。
+question: 根据 CTFL v4.0 的测试类型，这两项测试如何分类？
+options:
+- id: a
+  text: 非功能测试
+- id: b
+  text: 白盒单元测试
+- id: c
+  text: 功能测试
+- id: d
+  text: 确认测试
+answer:
+- a
+explanation:
+  correct: 安全性（防止未经授权的访问）和性能效率（负载下的响应时间）评估系统表现如何，而不只是系统提供什么业务功能，因此两者都属于非功能测试。
+  wrong:
+    b: 两项测试评估的都是系统级行为，而不是孤立代码模块。
+    c: 功能测试检查系统做什么（例如转账），安全和负载效率则是非功能测试评估的质量属性。
+    d: 确认测试用于验证特定缺陷修复，并非评估整体安全性或负载质量特征。
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ru
+scenario: 'Медицинский портал оценивает три двоичных условия для повторного получения рецепта онлайн: C1 (личность пациента
+  подтверждена), C2 (остались повторные выдачи > 0) и C3 (препарат не контролируемый). Если C1 равно False, запрос всегда
+  отклоняется независимо от C2 и C3. Если C1 равно True, а C2 равно False, запрос отклоняется независимо от C3. Если C1 и
+  C2 равны True, при C3=True запрос одобряется автоматически, а при C3=False направляется врачу на проверку.'
+question: Сколько столбцов (правил) будет в сокращенной таблице решений по сравнению с полной?
+options:
+- id: a
+  text: 3 сокращенных правила по сравнению с 6 полными
+- id: b
+  text: 4 сокращенных правила по сравнению с 8 полными
+- id: c
+  text: 5 сокращенных правил по сравнению с 8 полными
+- id: d
+  text: 6 сокращенных правил по сравнению с 12 полными
+answer:
+- b
+explanation:
+  correct: 'Для трех двоичных условий полная таблица содержит 2^3 = 8 правил. Объединение комбинаций «неважно» дает 4 правила:
+    (F,-,-) отказ (4 комбинации), (T,F,-) отказ (2 комбинации), (T,T,T) автоматическое одобрение (1), (T,T,F) проверка врачом
+    (1). Итого 4+2+1+1 = 8.'
+  wrong:
+    a: Три двоичных условия дают 8 полных сочетаний, а после объединения остается четыре разных правила результата, не шесть
+      и не три.
+    c: C1=F объединяет четыре строки в одно правило, а (T,F,-) объединяет две в одно. Всего остается 4 правила, а не 5.
+    d: Три двоичных условия не могут дать 12 сочетаний.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

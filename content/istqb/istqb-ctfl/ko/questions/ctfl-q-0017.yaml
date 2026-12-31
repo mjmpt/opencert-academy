@@ -1,0 +1,50 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 클라우드 SaaS 팀이 트렁크 기반 개발과 지속적 통합을 사용하는 DevOps를 도입했다. 모든 커밋에서 자동 단위 테스트, 컴포넌트 통합 테스트, API 계약 테스트가 8분 이내에 실행된 뒤 스테이징
+  환경에 배포된다.
+question: DevOps 접근 방식은 테스트 활동을 주로 어떻게 바꾸는가?
+options:
+- id: a
+  text: 모든 테스트를 분기별 릴리스 직전의 단일 수동 단계로 옮긴다.
+- id: b
+  text: 운영 환경의 모니터링과 관측 가능성을 문서화된 테스트 명세로 대체한다.
+- id: c
+  text: 보안 및 성능 검사 같은 비기능 테스트의 필요성을 없앤다.
+- id: d
+  text: CI/CD 파이프라인에서 자동 테스트로 빠르고 지속적인 피드백을 받고 품질에 대한 공동 책임을 장려한다.
+answer:
+- d
+explanation:
+  correct: DevOps는 CI/CD 파이프라인에서 자동 테스트를 실행해 빠르고 지속적인 피드백을 제공하며, 품질에 대한 공동 책임을 장려한다.
+  wrong:
+    a: 테스트를 분기별 릴리스 직전의 단일 수동 단계로 모두 옮기면 지속적 전달 원칙에 어긋난다.
+    b: DevOps는 파이프라인 테스트를 운영 환경의 모니터링과 관측 가능성으로 대체하지 않는다. 서로 보완한다.
+    c: 성숙한 DevOps 파이프라인에는 보안 검사와 성능 기준 측정 같은 비기능 검사도 포함된다.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

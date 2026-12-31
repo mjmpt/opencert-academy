@@ -1,0 +1,52 @@
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Автоматизированный тест API выявляет неожиданное расхождение при округлении валюты. Тестировщик составляет спокойный
+  фактический отчет о дефекте с точными входными данными, десятичными значениями и ожидаемыми правилами учета, не обвиняя
+  разработчика обработчика.
+question: Какой важный навык тестирования демонстрирует тестировщик?
+options:
+- id: a
+  text: Слепое следование правилам статического анализа без изучения контекста.
+- id: b
+  text: Устранение общения между QA и разработчиками путем передачи задач только через тикеты.
+- id: c
+  text: Вежливое конструктивное общение и профессиональная дипломатичность при сообщении о дефектах.
+- id: d
+  text: Перенос всех проблем округления на время после развертывания в рабочей среде.
+answer:
+- c
+explanation:
+  correct: Эффективные тестировщики сочетают аналитическую строгость с конструктивным общением. Они объективно описывают факты,
+    не нападая на людей, чтобы результаты принимались и исправлялись без задержек.
+  wrong:
+    a: В этой ситуации тестировщик вдумчиво оценивает поведение во время выполнения, а не слепо доверяет сигналу инструмента.
+    b: Хорошие тестировщики поддерживают открытое сотрудничество, а не прячут разработчиков за тикетами.
+    d: Откладывать известные дефекты округления денежных сумм до выпуска в рабочую среду означало бы создавать серьезный риск
+      для клиентов и соблюдения требований.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

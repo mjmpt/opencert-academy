@@ -10,8 +10,8 @@ exams:
     version: "CTFL Syllabus v4.0.1 (2024-09-15)"
     version_notes: "CTFL v4.0 syllabus v4.0.1 is effective with Exam Structures and Rules v1.2 (2025-05-02) and Exam Structures & Rules Tables v1.21 (2026-11-09)."
     target_for_content: true
-    exam_languages: [en, pt-BR, es, ja]
-    language_notes: "English, Brazilian Portuguese, Spanish, and Japanese are the course languages for this release. ISTQB delivers localized CTFL exams through regional Member Boards; verified HTTP 200 board portals on 2026-12-30 include BSTQB (bstqb.org.br), SSTQB (sstqb.com), GTB (gtb.de), JSTQB (jstqb.jp), and CFTL (cftl.fr)."
+    exam_languages: [en, pt-BR, es, ja, de, fr, id, pl, ru, zh-hans, it, ko]
+    language_notes: "Checked 2026-12-31. GASQ lists German, French, Indonesian, Polish and Russian for the current CTFL v4.0 exam via its provider booking channels. GASQ also lists Dutch, Thai and Turkish, which have no supported site locale. CSTQB lists CTFL v4.0 in Chinese for mainland China, including online and Shanghai sittings. Pearson VUE confirms Chinese exam availability for Brightest in its mainland China listing. ITA-STQB offers the Italian exam through its live remote-proctored booking for Italy. KSTQB and STEN offer CTFL v4.0 in Korean through South Korean scheduled exam sittings."
     question_count: "40"
     question_types: [multiple choice]
     duration_minutes: 60
@@ -29,6 +29,13 @@ exams:
     checked: 2026-12-30
     notes: "No formal prerequisites. Exam comprises 40 single-point multiple-choice questions (K1: 8, K2: 24, K3: 8) totaling 40 points. Prerequisite for Core Advanced Levels, Agile, and Specialist tracks where Foundation Level is required."
     sources:
+      - https://www.gasq.org/en/exam-modules/istqb/istqb-certified-tester-foundation-level-v40
+      - https://test.cstqb.cn/get-certified/exam-booking
+      - https://www.pearsonvue.com/cn/zh/brightest.html
+      - https://istqb.ita-stqb.org/index.php/it/ita-stqb-istqb/esami
+      - https://ecomm.ita-stqb.org/index.php/it/
+      - https://www.kstqb.org/sw/sw3.asp
+      - https://www.sten.or.kr/home/kor/M999732580/examination/list/view.do?idx=cb00d1a0008a85e71a41b8741facbffe17a05489088cc0728dff398593770b7f
       - https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
       - https://istqb.org/exam-providers/
       - https://istqb.org/member-boards/

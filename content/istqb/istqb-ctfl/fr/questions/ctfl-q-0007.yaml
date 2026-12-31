@@ -1,0 +1,55 @@
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Au cours des quatre dernières versions d'une plateforme de commerce électronique, le même lot de régression nocturne
+  s'exécute sans changement. Aucun nouveau défaut n'a été trouvé depuis six semaines, mais les clients signalent toujours
+  des problèmes de paiement dans les nouveaux parcours de coupons.
+question: Quel principe de test explique le mieux pourquoi la suite de régression existante ne détecte plus de nouveaux défauts
+  ?
+options:
+- id: a
+  text: Le test exhaustif est impossible.
+- id: b
+  text: Le sophisme de l'absence de défauts.
+- id: c
+  text: Les défauts se regroupent.
+- id: d
+  text: Les tests s'usent.
+answer:
+- d
+explanation:
+  correct: Le principe « les tests s'usent » (anciennement appelé paradoxe du pesticide) indique que la répétition des mêmes
+    tests sans modification finit par ne plus révéler de nouveaux défauts. Il faut revoir, mettre à jour et étendre les tests
+    pour couvrir le code modifié et les nouveaux risques.
+  wrong:
+    a: Le test exhaustif porte sur l'impossibilité de vérifier toutes les combinaisons d'entrées, pas sur la perte d'efficacité
+      d'une suite inchangée au fil du temps.
+    b: Le sophisme de l'absence de défauts rappelle qu'un logiciel sans bogues reste inutile s'il ne répond pas aux besoins
+      des utilisateurs.
+    c: Le regroupement des défauts signifie que la plupart des défauts se trouvent dans un petit nombre de modules.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

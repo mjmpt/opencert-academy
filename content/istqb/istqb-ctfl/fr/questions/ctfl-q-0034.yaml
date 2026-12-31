@@ -1,0 +1,51 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une testeuse a uniquement accès à la documentation publique et à l’interface de paiement d’un site de commerce électronique,
+  sans visibilité sur le code source ni l’architecture interne. Elle conçoit ses cas de test à partir des entrées et des résultats
+  observables attendus.
+question: Quelle catégorie de techniques de test applique-t-elle ?
+options:
+- id: a
+  text: Techniques de test boîte blanche (fondées sur la structure)
+- id: b
+  text: Techniques d’analyse statique du code
+- id: c
+  text: Techniques de test boîte noire (fondées sur la spécification)
+- id: d
+  text: Techniques instrumentées de couverture des branches
+answer:
+- c
+explanation:
+  correct: Les techniques de test boîte noire dérivent les conditions et les cas de test des spécifications externes, des
+    exigences ou du comportement documenté, sans examiner la structure interne ni le code source.
+  wrong:
+    a: Les techniques boîte blanche s’appuient sur le code interne, l’architecture ou la structure du flux de contrôle.
+    b: L’analyse statique du code examine directement le code source sans exécuter le système.
+    d: La mesure instrumentée de la couverture des branches est une mesure d’exécution boîte blanche.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

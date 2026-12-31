@@ -1,0 +1,55 @@
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Fabric-Administrator deaktiviert im Rahmen einer Governance-Prüfung die Mandanteneinstellung `Users can create
+  Fabric items` für eine bestimmte F64-Kapazität. Kurz darauf stellt ein Lakehouse-Team fest, dass eine Verknüpfung zu einem
+  exportierten Finance-Import-Semantikmodell keine aktualisierten Zeilen mehr erhält, obwohl geplante Aktualisierungen erfolgreich
+  sind.
+question: Warum wurden die Delta-Exporte nicht mehr aktualisiert?
+options:
+- id: a
+  text: Wenn `Users can create Fabric items` deaktiviert wird, können neue und bereits konfigurierte Semantikmodelle keine
+    Importtabellen mehr nach OneLake exportieren.
+- id: b
+  text: OneLake-Verknüpfungen laufen nach 24 Stunden automatisch ab, wenn sie mit Semantikmodellen verknüpft sind.
+- id: c
+  text: Finance muss die Kapazität von F64 auf Power BI Pro umstellen, damit Exporte fortgesetzt werden.
+- id: d
+  text: Geplante Aktualisierungen aktualisieren OneLake-Exporte nie. Nur XMLA-Skriptausführungen lösen sie aus.
+answer:
+- a
+explanation:
+  correct: Die Einstellung `Users can create Fabric items` steuert Fabric-Funktionen in der Produktion, einschließlich der
+    OneLake-Integration, auf Organisations- oder Kapazitätsebene. Wird sie deaktiviert, stoppt der Export auch bei bereits
+    konfigurierten Modellen.
+  wrong:
+    b: OneLake-Verknüpfungen laufen nicht nach 24 Stunden automatisch ab.
+    c: Power BI Pro unterstützt die OneLake-Integration für Semantikmodelle nicht.
+    d: Sowohl manuelle als auch geplante Aktualisierungen von Semantikmodellen lösen OneLake-Delta-Exporte aus.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

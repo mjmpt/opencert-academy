@@ -1,0 +1,49 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 인수 테스트 주도 개발(ATDD)을 도입하는 핀테크 팀이 새로운 즉시 환불 스토리의 구현을 시작하기 전에 명세 워크숍을 엽니다.
+question: ATDD에서는 일반적으로 활동이 어떤 순서로 진행됩니까?
+options:
+- id: a
+  text: 운영에 배포하고 지원 티켓을 기다린 뒤 인수 테스트를 작성하고 코드를 수정한다.
+- id: b
+  text: 백엔드 전체를 작성하고 API를 동결한 다음 다음 분기에 QA에 넘기고 단위 테스트를 삭제한다.
+- id: c
+  text: 사용자 스토리 논의를 생략하고 정적 코드 지표만으로 테스트를 생성한다.
+- id: d
+  text: 예제를 함께 논의하고 코딩 전에 인수 테스트를 정의하고 자동화한 다음, 테스트가 통과할 때까지 소프트웨어를 구현한다.
+answer:
+- d
+explanation:
+  correct: ATDD는 테스트 우선의 협업 접근법입니다. 팀은 예제를 함께 논의해 개발 전에 합의된 인수 테스트(흔히 자동화됨)로 만들고, 그 테스트가 제대로 통과할 때까지 필요한 만큼의 운영 코드를 작성합니다.
+  wrong:
+    a: 운영 환경에서 지원 티켓이 생길 때까지 기다리는 것은 ATDD의 결함 예방 취지를 거스릅니다.
+    b: 늦은 시점의 분리된 인계와 단위 테스트 삭제는 협업형 테스트 우선 관행에 어긋납니다.
+    c: 정적 지표만으로는 업무상 인수 동작을 정의할 수 없습니다.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

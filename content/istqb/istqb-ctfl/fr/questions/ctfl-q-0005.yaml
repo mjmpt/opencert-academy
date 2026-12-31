@@ -1,0 +1,56 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un moteur de réservation aérienne facture deux fois les clients qui appuient sur le bouton Retour du navigateur
+  pendant le paiement. L'analyse rétrospective de l'incident retrace la chaîne depuis une erreur humaine de conception jusqu'à
+  la défaillance observable du paiement.
+question: "Dans la chaîne causale CTFL, une erreur humaine introduit un ____ (terme en anglais) dans un produit d'activité, qui peut provoquer une défaillance lors de l'exécution."
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: Les erreurs humaines produisent des défauts (également appelés fautes ou bogues) dans des produits d'activité comme
+    le code ou les spécifications. Lorsqu'un élément défectueux s'exécute dans des conditions déclenchantes, il peut entraîner
+    une défaillance.
+  wrong:
+    b: Une métrique est une mesure servant à suivre l'avancement ou la qualité, pas une imperfection d'un produit d'activité.
+    c: Une référence est une version approuvée placée sous contrôle de configuration.
+    d: Une rétrospective est une réunion d'équipe destinée à identifier des améliorations de processus.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

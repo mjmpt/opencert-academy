@@ -1,0 +1,53 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Una startup acquista una costosa suite di automazione GUI end-to-end dopo che una demo del fornitore ha promesso
+  'zero QA manuale in 30 giorni'. Sei mesi dopo, i test si interrompono a ogni modifica CSS e nessuno capisce il linguaggio
+  di scripting personalizzato.
+question: Quali DUE rischi noti dell'automazione dei test, trattati nel materiale CTFL v4.0, si sono concretizzati in questa
+  startup? Seleziona DUE risposte.
+options:
+- id: a
+  text: Riscontri di regressione più rapidi e ripetibili nella CI.
+- id: b
+  text: Aspettative irrealistiche sui risultati ottenibili con lo strumento di automazione.
+- id: c
+  text: Sottovalutazione del tempo, dei costi e delle competenze necessari per mantenere gli artefatti di test automatizzati.
+- id: d
+  text: Maggiore coerenza nei confronti automatizzati dei dati.
+answer:
+- b
+- c
+explanation:
+  correct: Tra i rischi dell'automazione dei test noti nel CTFL v4.0 figurano aspettative irrealistiche (come aspettarsi zero
+    QA manuale) e la sottovalutazione dello sforzo continuativo, dei costi di manutenzione e delle competenze tecniche necessari
+    per mantenere affidabili i test.
+  wrong:
+    a: Riscontri più rapidi e ripetibili sono un vantaggio di un'automazione ben realizzata, non un rischio.
+    d: La coerenza nel confronto dei dati è un vantaggio dell'automazione, non una modalità di guasto.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

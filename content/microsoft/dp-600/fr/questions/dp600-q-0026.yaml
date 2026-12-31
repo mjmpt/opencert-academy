@@ -1,0 +1,52 @@
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe de plateforme gère dans Fabric une connexion partagée à Azure SQL Database. Les développeurs juniors
+  de pipelines doivent pouvoir sélectionner cette connexion dans leurs pipelines Data Factory, mais ne doivent pas consulter
+  les informations d’identification stockées, renouveler les mots de passe ni accorder l’accès à d’autres collègues.
+question: Quel rôle d’autorisation de connexion l’équipe de plateforme doit-elle attribuer aux développeurs juniors ?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: User with resharing
+- id: c
+  text: User
+- id: d
+  text: Workspace Viewer
+answer:
+- c
+explanation:
+  correct: Le rôle User permet aux développeurs d’associer la connexion dans des éléments autorisés (pipelines, Dataflow Gen2,
+    Copy jobs) sans voir les informations d’identification, modifier les points de terminaison ni repartager la connexion.
+  wrong:
+    a: Owner permet de modifier les paramètres du point de terminaison, renouveler les secrets, repartager et supprimer la
+      connexion.
+    b: User with resharing permet d’accorder l’accès à la connexion à d’autres collègues, ce qui enfreint la restriction.
+    d: Les rôles de l’espace de travail ne donnent pas automatiquement accès aux connexions de données Fabric gouvernées séparément.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

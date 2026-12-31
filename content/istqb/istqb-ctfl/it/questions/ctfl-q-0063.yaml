@@ -1,0 +1,53 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Dopo che il monitoraggio rivela che un ambiente sandbox instabile per i pagamenti ha ritardato di tre giorni interi
+  i test di sistema, il test manager assegna prima i test di fatturazione ad alto rischio, attiva un ambiente sandbox simulato
+  di riserva e chiede l'approvazione per il fine settimana di un ingegnere QA.
+question: Quale attività di gestione dei test rappresentano queste correzioni?
+options:
+- id: a
+  text: Analisi dei test
+- id: b
+  text: Pianificazione delle revisioni statiche
+- id: c
+  text: Trasferimento del rischio
+- id: d
+  text: Controllo dei test
+answer:
+- d
+explanation:
+  correct: Il controllo dei test usa i dati del monitoraggio per adottare azioni correttive o direttive concrete, come riordinare
+    i test, cambiare ambiente o riallocare personale e tempi. In questo modo l’attività resta allineata agli obiettivi.
+  wrong:
+    a: L’analisi dei test individua le condizioni di test a partire dalla base di test; non dirige le correzioni in risposta
+      ai ritardi osservati.
+    b: La pianificazione di una revisione statica organizza revisioni di documenti o codice, ma non risponde ai ritardi emersi
+      durante l’esecuzione.
+    c: Riorganizzare i test e predisporre un ambiente di riserva mitigano il rischio; non trasferiscono a terzi la responsabilità
+      del rischio.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0043
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某零售 BI 团队目前将 `FactSales` 与 `DimProduct` 联接，而 `DimProduct` 又依次关联 `DimSubcategory`、`DimCategory` 和 `DimDepartment`。报表运行缓慢，业务用户也难以在四张产品表之间找到所需数据。
+question: 哪项维度建模更改最符合 Fabric 和 Power BI 的星型架构最佳实践？
+options:
+- id: a
+  text: 将子类别、类别和部门属性非规范化到一个扁平的 `DimProduct` 维度表中。
+- id: b
+  text: 进一步拆分 `DimProduct`，为颜色、尺寸和品牌分别创建独立表。
+- id: c
+  text: 将所有客户地址和产品说明直接合并到一个包含 50 亿行的 `FactSales` 表中。
+- id: d
+  text: 将 `FactSales` 中的每一列都转换为 `VARCHAR(MAX)`，以减少联接复杂度。
+answer:
+- a
+explanation:
+  correct: 把雪花层级展平到一张反规范化的 `DimProduct` 表中，可以减少联接、改善列式压缩和使用体验，同时保留星型架构的清晰结构。
+  wrong:
+    b: 增加更多雪花层级会使查询变慢，也会降低报表编写的易用性。
+    c: 将宽泛的描述性文本直接塞进大型事实表会增加扫描负担，并妨碍多个事实表复用一致维度。
+    d: 将数值度量和键存储为 VARCHAR(MAX) 会显著降低存储和查询性能。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

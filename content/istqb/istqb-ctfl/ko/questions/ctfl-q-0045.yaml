@@ -1,0 +1,51 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 청구서 할인 함수에는 순차적인 if 문 두 개가 있습니다(브랜치 결과 총 4개). `if (is_vip) { discount += 10; } if (amount > 500) { discount += 5;
+  } apply(discount);`. 기존 테스트는 `(is_vip=true, amount=600)` 및 `(is_vip=true, amount=200)`을 실행합니다.
+question: 기존 테스트 두 개가 달성하는 브랜치 커버리지는 얼마입니까?
+options:
+- id: a
+  text: 50%(브랜치 결과 4개 중 2개)
+- id: b
+  text: 75%(브랜치 결과 4개 중 3개)
+- id: c
+  text: 100%(브랜치 결과 4개 중 4개)
+- id: d
+  text: 25%(브랜치 결과 4개 중 1개)
+answer:
+- b
+explanation:
+  correct: 첫 테스트는 D1-True와 D2-True를 실행합니다. 두 번째 테스트는 D1-True와 D2-False를 실행합니다. 합치면 결과 4개 중 3개(75%)가 커버됩니다. D1-False(`is_vip=false`)는
+    실행되지 않았습니다.
+  wrong:
+    a: 두 번째 if의 두 결과가 D1-True와 함께 실행되므로 두 개가 아니라 세 개의 결과를 다룹니다.
+    c: 두 입력 모두 `is_vip=true`이므로 D1-False는 실행되지 않습니다.
+    d: 두 입력에서 브랜치 결과 세 개가 실행되므로 한 개보다 많습니다.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

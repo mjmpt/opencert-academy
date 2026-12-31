@@ -1,0 +1,51 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Po chaotycznym sprincie, w którym trzy poprawki awaryjne trafiły na produkcję, zespół Scrum zbiera się na Sprint
+  Retrospective. Testerzy przedstawiają dane pokazujące, że niestabilne środowiska testowe pochłonęły 40% czasu weryfikacji.
+question: Jaki jest główny cel omawiania problemów testowych podczas retrospektywy?
+options:
+- id: a
+  text: Ustalenie przyczyn źródłowych nieefektywności procesu i uzgodnienie konkretnych usprawnień na przyszłe sprinty.
+- id: b
+  text: Przypisanie winy poszczególnym inżynierom, którzy spowodowali poprawki awaryjne.
+- id: c
+  text: Zastąpienie Definition of Done doraźnymi ustnymi akceptacjami.
+- id: d
+  text: Przeprowadzanie na żywo eksploracyjnych testów regresji podczas spotkania retrospektywnego.
+answer:
+- a
+explanation:
+  correct: Retrospektywy pozwalają zespołowi omówić, co działało, a co nie, zdiagnozować przyczyny źródłowe powtarzających
+    się problemów, takich jak niestabilne środowiska, oraz uzgodnić wykonalne usprawnienia procesu.
+  wrong:
+    b: Obwinianie osób osłabia bezpieczeństwo psychologiczne i utrudnia szczere uczenie się na podstawie przyczyn źródłowych.
+    c: Retrospektywy wzmacniają wspólne standardy, takie jak Definition of Done, zamiast je odrzucać.
+    d: Retrospektywa służy inspekcji i adaptacji, a nie wykonywaniu testów.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: 'Deux semaines après le début d’une phase de test système de quatre semaines, la responsable des tests recueille
+  ces métriques : 35 % des tests prévus ont été exécutés contre 55 % planifiés, 12 défauts prioritaires restent ouverts et
+  le délai moyen de correction est de quatre jours.'
+question: Quelle activité compare l’avancement réel des tests au plan afin de détecter les écarts ?
+options:
+- id: a
+  text: Implémentation des tests
+- id: b
+  text: Conception des tests
+- id: c
+  text: Surveillance des tests
+- id: d
+  text: Audit de configuration
+answer:
+- c
+explanation:
+  correct: La surveillance des tests recueille et vérifie continuellement les informations sur les activités de test, puis
+    compare les progrès et métriques de qualité réels aux objectifs planifiés.
+  wrong:
+    a: L’implémentation des tests prépare les scripts, les données et le calendrier d’exécution.
+    b: La conception des tests dérive des cas de test et éléments de couverture à partir des conditions de test.
+    d: L’audit de configuration vérifie l’exhaustivité et la cohérence des éléments de configuration versionnés.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Die Firmware eines intelligenten Thermostats akzeptiert ganzzahlige Zieltemperaturen von einschließlich 16 bis 30
+  Grad Celsius. Werte unter 16 oder über 30 werden abgewiesen.
+question: Welche Testwertemenge erreicht 100% Überdeckung mit der 3-Wert-Grenzwertanalyse (GWA)?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: Bei der 3-Wert-GWA wird jeder Grenzwert zusammen mit seinen beiden direkten Nachbarn getestet. Für die Grenze 16
+    ergibt sich {15, 16, 17}, für die Grenze 30 {29, 30, 31}. Insgesamt sind es die 6 Werte 15, 16, 17, 29, 30 und 31.
+  wrong:
+    a: Dies ist die Menge der 2-Wert-GWA (Grenze plus ein angrenzender äußerer Wert). Die inneren Nachbarn 17 und 29 fehlen.
+    c: 14 und 32 liegen zwei Schritte außerhalb des gültigen Bereichs. Die inneren gültigen Nachbarn 17 und 29 fehlen.
+    d: Die eigentlichen Grenzwerte 16 und 30 fehlen.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

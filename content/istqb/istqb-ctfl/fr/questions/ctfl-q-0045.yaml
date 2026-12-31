@@ -1,0 +1,52 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Une fonction de remise sur facture contient deux instructions `if` successives (4 résultats de branche au total)
+  : `if (is_vip) { discount += 10; } if (amount > 500) { discount += 5; } apply(discount);`. Les tests existants exécutent
+  `(is_vip=true, amount=600)` et `(is_vip=true, amount=200)`.'
+question: Quelle couverture des branches les deux tests existants atteignent-ils ?
+options:
+- id: a
+  text: 50 % (2 résultats de branche sur 4)
+- id: b
+  text: 75 % (3 résultats de branche sur 4)
+- id: c
+  text: 100 % (4 résultats de branche sur 4)
+- id: d
+  text: 25 % (1 résultat de branche sur 4)
+answer:
+- b
+explanation:
+  correct: Le premier test couvre D1-True et D2-True. Le second couvre D1-True et D2-False. Ensemble, ils couvrent 3 résultats
+    sur 4 (75 %) ; D1-False (`is_vip=false`) n’a pas été exécuté.
+  wrong:
+    a: Les deux résultats du second `if` sont exécutés avec D1-True, soit 3 résultats et non 2.
+    c: D1-False n’est jamais exercé, car les deux entrées ont `is_vip=true`.
+    d: Trois résultats de branche s’exécutent avec les deux entrées, bien plus qu’un.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

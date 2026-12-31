@@ -1,0 +1,53 @@
+id: dp600-q-0042
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Architekt prüft eine vorgeschlagene T-SQL-Skriptbibliothek, bevor sie in einem Fabric Data Warehouse bereitgestellt
+  wird.
+question: Welche ZWEI T-SQL-Funktionen werden in Fabric Data Warehouse unterstützt? (Wähle zwei aus.)
+options:
+- id: a
+  text: '`SELECT ... QUALIFY`, um Ergebnisse von Fensterfunktionen direkt zu filtern'
+- id: b
+  text: '`GROUP BY ALL`, ohne jede Liste nicht aggregierter Spalten zu wiederholen'
+- id: c
+  text: Datenbanktrigger, die automatisch `AFTER INSERT` ausgelöst werden
+- id: d
+  text: Synonyme, die auf datenbankübergreifende Sichten verweisen
+answer:
+- a
+- b
+explanation:
+  correct: Fabric Data Warehouse unterstützt sowohl `SELECT ... QUALIFY` als auch `GROUP BY ALL`. Unterstützt werden außerdem
+    `ORDER BY ALL` und `MERGE`.
+  wrong:
+    c: Trigger werden in Fabric Data Warehouse ausdrücklich nicht unterstützt.
+    d: Synonyme werden in Fabric Data Warehouse ausdrücklich nicht unterstützt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - group by all
+  - triggers
+  - synonyms
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

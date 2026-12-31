@@ -1,0 +1,51 @@
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Saat menyiapkan pengujian untuk peningkatan kliring pembayaran, tim menghubungkan setiap kriteria penerimaan dengan
+  kondisi pengujian turunannya, kasus pengujian, skrip otomatis, dan laporan cacat terbuka di platform pelacakan.
+question: Apa manfaat utama mempertahankan keterlacakan dua arah ini?
+options:
+- id: a
+  text: Mendukung analisis dampak saat persyaratan berubah dan membuat cakupan persyaratan dapat diaudit.
+- id: b
+  text: Menghilangkan kebutuhan manajemen konfigurasi pada skrip pengujian.
+- id: c
+  text: Menggantikan teknik desain pengujian dengan penguraian persyaratan otomatis.
+- id: d
+  text: Menjamin pengujian unit berjalan lebih cepat di pipeline CI.
+answer:
+- a
+explanation:
+  correct: Keterlacakan dua arah menghubungkan item basis pengujian dengan testware dan cacat sehingga tim dapat menilai cakupan
+    persyaratan, menganalisis dampak perubahan dengan cepat, dan memenuhi kebutuhan audit.
+  wrong:
+    b: Manajemen konfigurasi tetap diperlukan untuk memberi versi dan baseline pada testware bersama kode dan persyaratan.
+    c: Keterlacakan menghubungkan artefak, tetapi tidak menggantikan teknik desain pengujian yang sistematis.
+    d: Kecepatan eksekusi CI bergantung pada arsitektur pengujian dan efisiensi lingkungan, bukan tautan keterlacakan.
+sources:
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

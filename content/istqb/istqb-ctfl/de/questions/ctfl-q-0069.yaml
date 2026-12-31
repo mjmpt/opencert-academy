@@ -1,0 +1,58 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Auf der öffentlichen Preisseite des Unternehmens ist der Nachname des CEO in der Fußzeile falsch geschrieben. Gleichzeitig
+  bringt ein seltener Datenbank-Deadlock die nächtliche Abrechnung für 2 % der Geschäftskonten zum Absturz, lässt sich aber
+  durch einen manuellen Neustart beheben.
+question: Wie sollten die Fehlerpriorität (geschäftliche Dringlichkeit) und der Schweregrad (technische Auswirkung) hier üblicherweise
+  unterschieden werden?
+options:
+- id: a
+  text: Der Tippfehler in der Fußzeile hat einen hohen Schweregrad und niedrige Priorität; der Deadlock hat einen niedrigen
+    Schweregrad und hohe Priorität.
+- id: b
+  text: Der Tippfehler kann aus Gründen des Markenauftritts einen niedrigen Schweregrad, aber hohe Priorität haben; beim schwerwiegenden
+    Deadlock muss die Priorität anhand des Betriebsrisikos bewertet werden.
+- id: c
+  text: Schweregrad und Priorität sind immer identische Zahlen, die der CI-Server zuweist.
+- id: d
+  text: Nur Tester dürfen die geschäftliche Priorität festlegen, und nur Führungskräfte dürfen den technischen Schweregrad
+    eines Absturzes messen.
+answer:
+- b
+explanation:
+  correct: Der Schweregrad misst die technische Auswirkung auf das System. Ein Tippfehler ist geringfügig, ein Absturz der
+    Abrechnung schwerwiegend. Die Priorität beschreibt die geschäftliche Dringlichkeit der Behebung. Ein Tippfehler im Namen
+    einer Führungskraft auf einer öffentlichen Seite kann trotz geringer technischer Schwere bevorzugt behoben werden. Beim
+    Deadlock hängt die Priorität von der Kundenauswirkung und den Kosten der Behelfslösung ab.
+  wrong:
+    a: Ein Tippfehler in der Fußzeile verursacht keinen schwerwiegenden technischen Systemfehler, während ein Absturz der
+      Abrechnung technisch schwerwiegend ist.
+    c: Schweregrad und Priorität sind voneinander unabhängige Dimensionen und unterscheiden sich häufig.
+    d: Tester schätzen üblicherweise den technischen Schweregrad ein. Geschäftliche Beteiligte und Product Owner bestimmen
+      die Priorität gemeinsam.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

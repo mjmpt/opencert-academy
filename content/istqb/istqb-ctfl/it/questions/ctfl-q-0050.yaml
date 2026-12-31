@@ -1,0 +1,53 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Una comunità QA mobile mantiene una checklist concisa dei controlli di rilascio per gli aggiornamenti iOS e Android
+  (contrasto della modalità scura, ripristino offline, autorizzazioni delle notifiche, fallback biometrico).
+question: Quali DUE affermazioni descrivono correttamente il test basato su checklist? Selezionane DUE.
+options:
+- id: a
+  text: Ogni voce della checklist deve specificare clic e pressioni dei tasti di basso livello, identici a procedure di test
+    rigide e scriptate.
+- id: b
+  text: Le checklist garantiscono in modo permanente il 100% di copertura dei rami del codice backend.
+- id: c
+  text: Le checklist vanno aggiornate periodicamente sulla base dell'analisi dei difetti recenti, rimuovendo i controlli obsoleti.
+- id: d
+  text: Il test basato su checklist può offrire rapidamente una copertura più ampia, anche se la ripetibilità dei risultati
+    può essere inferiore rispetto a script dettagliati.
+answer:
+- c
+- d
+explanation:
+  correct: Le checklist efficaci evolvono nel tempo quando emergono nuovi difetti e quelli vecchi scompaiono. Offrono indicazioni
+    rapide e flessibili sulle aree di rischio note, con una ripetibilità leggermente inferiore rispetto a passaggi molto scriptati.
+  wrong:
+    a: Le checklist restano volutamente concise e di alto livello, spesso formulate come domande, invece di codificare script
+      rigidi clic per clic.
+    b: Le checklist sono promemoria black-box basati sull'esperienza e non misurano la copertura dei rami del codice.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

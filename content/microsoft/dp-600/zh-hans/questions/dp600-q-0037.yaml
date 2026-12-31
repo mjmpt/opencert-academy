@@ -1,0 +1,51 @@
+---
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: "Fabric 管理员在治理审计期间，为特定 F64 容量禁用了租户设置 `Users can create Fabric items`。不久之后，某 Lakehouse shortcut 无法再从导出的 Finance Import 语义模型收到更新行，尽管计划刷新成功。"
+question: "Delta 导出为何停止更新？"
+options:
+- id: a
+  text: "禁用 `Users can create Fabric items` 会使新配置和当前已配置的语义模型都停止将 Import 表导出到 OneLake。"
+- id: b
+  text: "关联语义模型后，OneLake shortcuts 会在 24 小时后自动过期。"
+- id: c
+  text: "Finance 必须将容量从 F64 切换到 Power BI Pro 才能恢复导出。"
+- id: d
+  text: "计划刷新不会更新 OneLake 导出；只有 XMLA 脚本运行才会触发导出。"
+answer:
+- a
+explanation:
+  correct: "`Users can create Fabric items` 设置会在组织或容量范围内控制包括 OneLake 集成在内的生产 Fabric 功能。禁用它会使已配置的模型停止导出。"
+  wrong:
+    b: "OneLake shortcuts 不会在关联语义模型后 24 小时自动过期。"
+    c: "Power BI Pro 不支持语义模型 OneLake 集成。"
+    d: "手动和计划的语义模型刷新都会触发 OneLake Delta 导出。"
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

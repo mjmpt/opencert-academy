@@ -1,0 +1,50 @@
+id: dp600-q-0039
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师希望在 Fabric Data Warehouse 中创建可复用的 T-SQL 对象。该对象接受 `@StartDate` 和 `@RegionCode` 参数，并可在调用方的 `FROM` 子句或 `CROSS
+  APPLY` 中直接联接。
+question: 工程师应创建哪种 SQL 对象？
+options:
+- id: a
+  text: 标准视图
+- id: b
+  text: 内联表值函数 (iTVF)
+- id: c
+  text: 存储过程
+- id: d
+  text: 同义词
+answer:
+- b
+explanation:
+  correct: 内联表值函数接受参数并返回表表达式，调用方可在 FROM、JOIN 或 CROSS APPLY 子句中直接引用该表达式。
+  wrong:
+    a: 标准 SQL 视图不能接受运行时参数。
+    c: 存储过程通过 EXEC 调用，不能直接在 FROM 子句中联接。
+    d: Fabric Data Warehouse 不支持同义词。
+sources:
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql?view=fabric
+  title: CREATE FUNCTION (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create function
+  - table-valued
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=fabric
+  title: CREATE VIEW (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create view
+  - virtual table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

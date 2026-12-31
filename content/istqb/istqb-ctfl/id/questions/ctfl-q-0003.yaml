@@ -1,0 +1,53 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Saat perencanaan sprint untuk platform penagihan SaaS, pemilik produk meminta teknisi QA melakukan tinjauan eksploratif
+  terhadap desain perhitungan pajak sebelum satu baris kode pun ditulis.
+question: Tujuan pengujian apa yang terutama ingin dicapai teknisi QA?
+options:
+- id: a
+  text: Memvalidasi bahwa infrastruktur produksi yang telah diterapkan mampu diskalakan saat beban puncak.
+- id: b
+  text: Memicu kegagalan runtime di dalam gateway pembayaran staging.
+- id: c
+  text: Mencegah cacat sejak dini dengan mengevaluasi produk kerja sebelum implementasi.
+- id: d
+  text: Mengukur cakupan cabang yang dicapai oleh rangkaian pengujian unit penagihan.
+answer:
+- c
+explanation:
+  correct: Mengevaluasi dokumen persyaratan atau desain sebelum pengodean dimulai mencegah cacat masuk ke dalam perangkat
+    lunak. Hal ini merupakan tujuan inti pengujian, selain menemukan cacat saat eksekusi dinamis.
+  wrong:
+    a: Memvalidasi kemampuan penskalaan produksi memerlukan perangkat lunak yang dapat dijalankan dan alat pengujian
+      kinerja. Tinjauan desain sebelum kode tersedia tidak dapat menguji perilaku tersebut.
+    b: Kegagalan saat runtime hanya dapat dipicu ketika kode sudah ada dan dijalankan. Tinjauan desain dilakukan sebelum
+      tahap tersebut.
+    d: Cakupan cabang mengukur kode yang dieksekusi dalam pengujian kotak putih. Metrik ini tidak berlaku untuk artefak
+      desain yang belum diimplementasikan.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

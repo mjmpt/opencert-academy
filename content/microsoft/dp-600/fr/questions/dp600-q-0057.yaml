@@ -1,0 +1,57 @@
+id: dp600-q-0057
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique se connecte avec SSMS au point de terminaison d’analyse SQL d’un Lakehouse et tente d’exécuter
+  une instruction `DELETE` pour supprimer 14 lignes de test d’une table Delta créée par un notebook Spark. La commande échoue.
+question: Pourquoi l’instruction `DELETE` a-t-elle échoué, et comment l’ingénieur doit-il supprimer ces lignes ?
+options:
+- id: a
+  text: Le point de terminaison d’analyse SQL est en lecture seule pour les données des tables Delta. Supprimer les lignes
+    à l’aide de Spark, Dataflow Gen2 ou d’un pipeline visant le Lakehouse.
+- id: b
+  text: SSMS ne peut pas exécuter de DML sur les éléments Fabric. Réexécuter l’instruction `DELETE` dans l’éditeur de requêtes
+    SQL du portail Fabric.
+- id: c
+  text: L’optimisation V-Order manque dans le Lakehouse. Exécuter `OPTIMIZE` dans SSMS avant de supprimer des lignes.
+- id: d
+  text: Seul l’éditeur de requêtes visuelles permet de supprimer des lignes individuelles des tables Delta Lakehouse.
+answer:
+- a
+explanation:
+  correct: Le point de terminaison d’analyse SQL expose les tables Delta du Lakehouse uniquement en lecture pour les requêtes
+    T-SQL, les vues, les fonctions et les procédures analytiques. Les modifications de lignes doivent être effectuées avec
+    des moteurs Lakehouse tels que les notebooks Spark, Dataflow Gen2 ou les pipelines.
+  wrong:
+    b: La restriction s’applique au point de terminaison d’analyse SQL lui-même, quel que soit l’outil client. L’éditeur de
+      requêtes SQL du portail bloque donc aussi les écritures DML dans les tables Delta.
+    c: V-Order influe sur la compression et les performances de lecture de Parquet, pas sur les autorisations d’écriture DML
+      du point de terminaison d’analyse SQL.
+    d: L’éditeur de requêtes visuelles est un concepteur sans code de requêtes en lecture et ne peut pas supprimer des lignes
+      Delta.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - read-only
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

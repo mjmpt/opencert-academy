@@ -1,0 +1,48 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: SaaS 청구 플랫폼의 스프린트 계획 중 제품 책임자가 QA 엔지니어에게 코드 한 줄도 작성하기 전에 세금 계산 설계를 탐색적으로 검토해 달라고 요청합니다.
+question: QA 엔지니어가 주로 추구하는 테스트 목적은 무엇입니까?
+options:
+- id: a
+  text: 배포된 프로덕션 인프라가 최대 부하에서도 확장되는지 확인한다.
+- id: b
+  text: 스테이징 결제 게이트웨이 내부에서 런타임 장애를 유발한다.
+- id: c
+  text: 구현 전에 작업 산출물을 평가하여 결함을 조기에 예방한다.
+- id: d
+  text: 청구 단위 테스트 모음이 달성한 분기 커버리지를 측정한다.
+answer:
+- c
+explanation:
+  correct: 요구사항이나 설계 문서를 코딩 전에 평가하면 결함이 소프트웨어에 들어오는 것을 막을 수 있습니다. 이는 동적 실행 중 결함을 찾는 것과 함께 핵심 테스트 목적입니다.
+  wrong:
+    a: 프로덕션 확장성 검증에는 실행 가능한 소프트웨어와 성능 도구가 필요하며, 코드 작성 전 설계 검토로 수행할 수 없습니다.
+    b: 코드가 존재하고 실행되기 전에는 런타임 장애를 유발할 수 없습니다.
+    d: 분기 커버리지는 구현되지 않은 설계 산출물이 아니라 화이트박스 테스트 중 실행한 코드에 적용됩니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

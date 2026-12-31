@@ -1,0 +1,48 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 기업용 ERP 공급업체가 오래된 급여 모듈의 수명 종료를 공지한다. 고객은 암호화된 급여 명세서 7년 치를 별도의 규정 준수 저장소에 보관하고 모듈 폐기 후에도 과거 보고서를 읽을 수 있는지 확인해야
+  한다.
+question: 이 시나리오에 해당하는 유지보수 테스트 트리거는 무엇인가?
+options:
+- id: a
+  text: 긴급 핫픽스 수정
+- id: b
+  text: 그린필드 개발
+- id: c
+  text: 폐기
+- id: d
+  text: 알파 인수 테스트
+answer:
+- c
+explanation:
+  correct: 시스템이나 모듈의 폐기는 데이터 마이그레이션, 장기 보관, 복원 확인, 유지하는 인터페이스나 과거 보고서의 작동 여부에 초점을 둔 유지보수 테스트를 유발한다.
+  wrong:
+    a: 이는 계획되지 않은 긴급 코드 수정이 아니라 계획된 모듈 폐기다.
+    b: 그린필드 개발은 기존 시스템 유지보수가 아니라 새 시스템을 처음부터 구축한다.
+    d: 알파 테스트는 출시 전 제품을 내부에서 평가하며 폐기 모듈의 보관과 종료를 다루지 않는다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

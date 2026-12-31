@@ -1,0 +1,52 @@
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: 'Un''API SaaS di fatturazione accetta il numero intero di postazioni: meno di 5 viene rifiutato; da 5 a 19 si applica
+  il livello Standard; da 20 a 100 il livello Priority; oltre 100 viene rifiutato. I test automatizzati eseguono già 4, 5,
+  20 e 101.'
+question: Quali valori di test aggiuntivi servono per raggiungere il 100% della copertura BVA a 2 valori?
+options:
+- id: a
+  text: 6 e 99
+- id: b
+  text: 18, 19, 99 e 100
+- id: c
+  text: 19 e 100
+- id: d
+  text: Non servono altri valori perché la copertura è già del 100%.
+answer:
+- c
+explanation:
+  correct: Con la BVA a 2 valori, le coppie ai confini sono (4, 5) tra rifiutato e Standard, (19, 20) tra Standard e Priority
+    e (100, 101) tra Priority e rifiutato. Poiché {4, 5, 20, 101} è già stato eseguito, mancano 19 e 100 (copertura attuale
+    4/6 = 66,7%).
+  wrong:
+    a: 6 e 99 sono vicini interni usati nella BVA a 3 valori, non i valori limite mancanti per la BVA a 2 valori.
+    b: 18 e 99 sono valori aggiuntivi non richiesti dalla BVA a 2 valori, anche se servono 19 e 100.
+    d: Mancano sia il limite superiore di Standard (19) sia quello superiore di Priority (100).
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

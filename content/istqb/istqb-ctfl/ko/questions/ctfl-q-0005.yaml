@@ -1,0 +1,52 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 항공사 예약 엔진에서 고객이 체크아웃 중 브라우저 뒤로 가기 버튼을 누르면 이중 결제가 발생합니다. 엔지니어링 사후 검토에서 인간의 설계 실수부터 관찰된 체크아웃 장애까지의 연쇄를 추적합니다.
+question: CTFL 인과 관계에서 인간의 에러는 작업 산출물에 ____ (영어 용어)를 만들고, 이것은 실행될 때 장애를 일으킬 수 있습니다.
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: 인간의 에러는 코드나 사양 같은 작업 산출물에 결함(결함 또는 버그라고도 함)을 만듭니다. 결함이 있는 산출물이 유발 조건에서 실행되면 장애가 발생할 수 있습니다.
+  wrong:
+    b: 메트릭은 진행 상황이나 품질을 관찰하는 데 쓰는 측정값이며 작업 산출물의 불완전성이 아닙니다.
+    c: 베이스라인은 형상 관리 아래 승인된 기준 버전입니다.
+    d: 회고는 프로세스 개선점을 찾기 위해 팀이 여는 회의입니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

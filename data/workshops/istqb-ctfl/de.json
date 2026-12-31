@@ -1,0 +1,137 @@
+[
+  [
+    "Eine Übergabe bei der Checkout-Triage klären",
+    "Das Sprint-Stand-up kommt ins Stocken, weil die Entwickler in ihren Statusnotizen das Aufdecken von Fehlerwirkungen mit der Analyse und Behebung des zugrunde liegenden Fehlerzustands vermischen. Grenzen Sie Testen vom Debugging ab, damit die Zuständigkeiten klar bleiben.",
+    [
+      [
+        "ctfl-q-0001",
+        "Abgrenzung der Aktivitäten",
+        "Das Auffinden und Beheben des fehlerhaften Codes als Testen bezeichnen",
+        "Das Aufdecken von Fehlerwirkungen dem Testen und die Analyse sowie Behebung des Fehlerzustands dem Debugging zuordnen",
+        "Testen und Debugging zu einem gemeinsamen Freigabeschritt zusammenfassen",
+        "Achten Sie darauf, welche Aktivität Fehlerwirkungen aufdeckt und welche den Fehlerzustand analysiert und den zugrunde liegenden Defekt behebt.",
+        "Testen deckt Fehlerwirkungen auf und bewertet die Qualität. Beim Debugging wird der Fehlerzustand analysiert, der zugrunde liegende Defekt lokalisiert und behoben."
+      ]
+    ]
+  ],
+  [
+    "Eine veraltete Regressionstestsuite erneuern",
+    "Eine unveränderte Smoke-Testsuite war bei sechs Releases fehlerfrei, während weiterhin neue Produktionsfehler bei Kunden auftreten. Ermitteln Sie, warum wiederholte Tests keine Defekte mehr aufdecken.",
+    [
+      [
+        "ctfl-q-0007",
+        "Veraltete Testsuite",
+        "In jedem Sprint exakt dieselben Tests doppelt so oft ausführen",
+        "Tests aktualisieren und wechseln, da unveränderte Suiten an Wirksamkeit verlieren",
+        "Regressionstests vollständig aus den Releaseprüfungen entfernen",
+        "Rufen Sie sich das Testprinzip ins Gedächtnis, das erklärt, warum identische Tests keine neuen Defekte mehr finden.",
+        "Das Prinzip, dass Tests sich abnutzen, besagt: Wiederholte Ausführung derselben Tests findet keine neuen Defekte, wenn sich die Testfälle nicht gemeinsam mit der Software weiterentwickeln."
+      ]
+    ]
+  ],
+  [
+    "Nachtest und Regressionstest unterscheiden",
+    "Nachdem ein Hotfix einen Rundungsfehler bei Steuern behebt, muss die Releaseleitung vor der Freigabe den Fix überprüfen und benachbarte Rechnungsabläufe absichern.",
+    [
+      [
+        "ctfl-q-0021",
+        "Überprüfung nach der Fehlerbehebung",
+        "Nur explorative Tests auf nicht verwandten Administrationsseiten ausführen",
+        "Bestätigungstests für den Fix mit Regressionstests in benachbarten Bereichen kombinieren",
+        "Vor der Auslieferung nur den vollständigen Performance-Benchmark wiederholen",
+        "Ordnen Sie dem behobenen Defekt eine Testart und den unveränderten Bereichen eine andere zu.",
+        "Bestätigungstests prüfen, ob der ursprüngliche Defekt behoben wurde. Regressionstests prüfen, ob die Änderung bestehendes Verhalten beeinträchtigt hat."
+      ]
+    ]
+  ],
+  [
+    "Den Ablauf für Peer-Reviews standardisieren",
+    "Ein Abrechnungsteam führt strukturierte Reviews von Spezifikationen ein, nachdem widersprüchliche Rabattregeln ausgeliefert wurden. Stimmen Sie die Reviewart auf das Teamziel ab und halten Sie die Prozessreihenfolge ein.",
+    [
+      [
+        "ctfl-q-0030",
+        "Review auswählen",
+        "Die Vorbereitung auslassen und einen unmoderierten Chatverlauf führen",
+        "Eine formelle Reviewart passend zu Risiko und Zweck des Dokuments auswählen",
+        "Dynamische Lasttests durchführen, statt den Spezifikationsentwurf zu lesen",
+        "Wählen Sie einen strukturierten statischen Reviewansatz, bevor Code vorliegt.",
+        "Wenn die Formalität des Reviews von einem informellen Review bis zur Inspektion zum Spezifikationsrisiko passt, entspricht der Aufwand zur Fehlererkennung dem Risiko."
+      ],
+      [
+        "ctfl-q-0033",
+        "Prozessreihenfolge",
+        "Direkt von der Planung zur Fehlerbehebung springen",
+        "Auf Planung und Einleitung ein individuelles Review vor der Gruppenanalyse folgen lassen",
+        "Abschlussmetriken veröffentlichen, bevor die Reviewer das Arbeitsergebnis gelesen haben",
+        "Jeder Reviewer sollte das Arbeitsergebnis vor dem Gruppentreffen einzeln prüfen.",
+        "Im Reviewprozess des CTFL v4.0 geht das individuelle Review der Kommunikation und Analyse voraus. So erkennen Reviewer Auffälligkeiten unabhängig voneinander."
+      ]
+    ]
+  ],
+  [
+    "Blackbox- und Whitebox-Testentwurf stärken",
+    "Ein Modul zur Ratenbegrenzung übersah einen Fehler um eins und ließ einen Fehlerpfad ungeprüft. Verbessern Sie die Grenzwertprüfungen und messen Sie die Zweigüberdeckung korrekt.",
+    [
+      [
+        "ctfl-q-0039",
+        "Grenzwertentwurf",
+        "Nur einen mittleren Wert innerhalb des zulässigen Bereichs testen",
+        "Eine 3-Wert-BVA mit dem Grenzwert und beiden direkten Nachbarwerten anwenden",
+        "Drei beliebige Werte weit innerhalb des gültigen Bereichs auswählen",
+        "Die Grenzwertanalyse mit 3 Werten prüft mehr als nur den exakten Randwert.",
+        "Bei der 3-Wert-BVA wird jeder Grenzwert zusammen mit den direkt darunter und darüber liegenden Nachbarwerten getestet. So lassen sich Fehler um eins und Fehler bei relationalen Operatoren erkennen."
+      ],
+      [
+        "ctfl-q-0045",
+        "Überdeckungsmetrik",
+        "Annehmen, dass 100 % Anweisungsüberdeckung die Ausführung jedes Zweigergebnisses belegt",
+        "Die Zweigüberdeckung für alle wahren und falschen Entscheidungsausgänge messen",
+        "Für die gesamte Zweigüberdeckung nur Testfälle des Erfolgspfads zählen",
+        "Jede bedingte Entscheidung erzeugt verschiedene Ausgänge, die jeweils ausgeführt werden müssen.",
+        "Die Zweigüberdeckung gibt den Anteil ausgeführter Entscheidungsausgänge an. Eine Zweigüberdeckung von 100 % gewährleistet auch 100 % Anweisungsüberdeckung."
+      ]
+    ]
+  ],
+  [
+    "Die Freigabe eines Releases vorbereiten",
+    "Koordinieren Sie die abschließende Freigabebereitschaft für ein teamübergreifendes SaaS-Abrechnungsrelease. Berücksichtigen Sie Rückverfolgbarkeit, Risikopriorisierung, Fehlertriage und die Pflege der Testautomatisierung.",
+    [
+      [
+        "ctfl-q-0011",
+        "Rückverfolgbarkeitsverknüpfung",
+        "Testfälle ohne Bezug zu Anforderungen oder Risiken speichern",
+        "Eine bidirektionale Rückverfolgbarkeit zwischen Testbasis und Testware pflegen",
+        "Historische Testergebnisse nach jedem Sprint löschen",
+        "Denken Sie an die Auswirkungsanalyse, wenn sich eine Anforderung kurz vor dem Release ändert.",
+        "Bidirektionale Rückverfolgbarkeit verknüpft Anforderungen, Tests, Defekte und Risiken. So können Teams die Abdeckung und die Auswirkungen von Änderungen zuverlässig bewerten."
+      ],
+      [
+        "ctfl-q-0058",
+        "Risikoklassifizierung",
+        "Terminverzögerungen und Datenbankbeschädigungen als identische Risiken behandeln",
+        "Projektrisiken vor der Planung von Produktrisiken für die Qualität trennen",
+        "Nur technische Risiken erfassen und Personalengpässe ignorieren",
+        "Unterscheiden Sie Gefahren für die Lieferfähigkeit von Gefahren für die Softwarequalität.",
+        "Projektrisiken betreffen Zeitplan, Budget oder Ressourcen. Produktrisiken gefährden unmittelbar die Qualität oder das Verhalten des ausgelieferten Systems."
+      ],
+      [
+        "ctfl-q-0068",
+        "Qualität eines Fehlerberichts",
+        "Ein einzeiliges Ticket mit dem Hinweis erstellen, dass der Checkout fehlerhaft wirkt",
+        "Reproduktionsschritte, erwartetes und tatsächliches Ergebnis sowie Umgebungsdaten angeben",
+        "Nur einen Screenshot ohne Buildversion oder Protokolle anhängen",
+        "Überlegen Sie, welche Informationen ein Entwickler braucht, um den Fehler sofort zu reproduzieren und einzugrenzen.",
+        "Ein brauchbarer Fehlerbericht enthält Reproduktionsschritte, erwartete und tatsächliche Ergebnisse, Buildversion, Umgebungsdetails und unterstützende Nachweise."
+      ],
+      [
+        "ctfl-q-0076",
+        "Nachhaltigkeit der Automatisierung",
+        "Automatisierte Tests nach ihrer Erstellung dauerhaft einfrieren",
+        "Laufende Wartung einplanen, wenn sich Anforderungen und Schnittstellen ändern",
+        "Fehlgeschlagene automatisierte Prüfungen deaktivieren, sobald ein Sprint in Verzug gerät",
+        "Behalten Sie das langfristige Risiko im Blick, Testware zur Automatisierung als einmalige Arbeit zu behandeln.",
+        "Eingeplante Wartungskapazität verhindert, dass die Testsuite veraltet und Fehlalarme erzeugt, während sich das Testobjekt weiterentwickelt."
+      ]
+    ]
+  ]
+]

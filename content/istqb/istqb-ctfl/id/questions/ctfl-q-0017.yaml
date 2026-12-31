@@ -1,0 +1,54 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Sebuah tim SaaS cloud menerapkan DevOps dengan pengembangan berbasis trunk dan integrasi berkelanjutan. Setiap commit
+  memicu pengujian unit, integrasi komponen, dan kontrak API otomatis dalam delapan menit sebelum deploy ke staging.
+question: Bagaimana pendekatan DevOps terutama mengubah aktivitas pengujian?
+options:
+- id: a
+  text: DevOps memindahkan semua pengujian ke satu tahap manual tepat sebelum rilis triwulanan.
+- id: b
+  text: DevOps mengganti pemantauan dan observabilitas produksi dengan spesifikasi pengujian tertulis.
+- id: c
+  text: DevOps menghilangkan kebutuhan akan pengujian nonfungsional seperti pemeriksaan keamanan dan kinerja.
+- id: d
+  text: DevOps mengandalkan pengujian otomatis di dalam pipeline CI/CD untuk umpan balik cepat dan berkelanjutan serta mendorong
+    tanggung jawab kualitas bersama.
+answer:
+- d
+explanation:
+  correct: DevOps menyertakan pengujian otomatis yang cepat di dalam pipeline CI/CD untuk memberi umpan balik berkelanjutan
+    dan mendorong kepemilikan kualitas bersama.
+  wrong:
+    a: Menunda pengujian hingga satu gerbang manual pada tahap akhir bertentangan dengan prinsip pengiriman berkelanjutan
+      DevOps.
+    b: DevOps melengkapi pengujian pipeline dengan pemantauan dan observabilitas produksi, bukan menggantikannya.
+    c: Pemeriksaan nonfungsional seperti pemindaian keamanan dan tolok ukur kinerja justru diintegrasikan secara aktif ke
+      pipeline DevOps yang matang.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Un ente municipale delle imposte acquista un pacchetto software commerciale. Prima di pagare l'ultima tranche, i
+  revisori dell'ente verificano che l'applicazione emetta firme digitali conformi alle norme statali, mentre il personale
+  operativo IT controlla le procedure di ripristino dei backup e di failover.
+question: Quali due forme di test di accettazione sono rappresentate?
+options:
+- id: a
+  text: Test beta dei cittadini e test dei componenti del fornitore.
+- id: b
+  text: Test di accettazione normativi dei revisori e test di accettazione operativa del personale IT.
+- id: c
+  text: Test unitari contrattuali e test di integrazione del sistema.
+- id: d
+  text: Test alpha e test di regressione di manutenzione.
+answer:
+- b
+explanation:
+  correct: I revisori che verificano la conformità normativa svolgono test di accettazione normativi. Il personale operativo
+    che controlla backup, ripristino e failover svolge test di accettazione operativa (OAT).
+  wrong:
+    a: Né i revisori interni né il personale IT che svolgono controlli normativi e di failover rappresentano test beta dei
+      cittadini o test unitari del fornitore.
+    c: I test unitari e di integrazione del sistema si svolgono prima nel ciclo di vita e non si concentrano sull'approvazione
+      normativa o sulla preparazione operativa.
+    d: Il test alpha è una prova presso la sede del fornitore; i test di manutenzione si svolgono dopo la distribuzione in
+      caso di modifiche, migrazioni o dismissioni.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

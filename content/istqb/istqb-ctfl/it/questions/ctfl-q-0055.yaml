@@ -1,0 +1,55 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Tre ingegneri QA senior applicano la stima a tre punti (PERT) per stimare i test di regressione di un aggiornamento
+  SSO sanitario. Concordano una stima ottimistica `a = 6` giorni-persona, una più probabile `m = 10` giorni-persona e una
+  pessimistica `b = 20` giorni-persona.
+question: Usando la formula `E = (a + 4*m + b) / 6`, la stima finale attesa `E` è ____ giorni-persona.
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: Sostituendo i valori nella formula PERT si ottiene `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` giorni-persona.
+    L'incertezza della misura `SD = (b-a)/6` è `(20-6)/6 = 2.33` giorni-persona.
+  wrong:
+    a: 10 è soltanto la stima più probabile `m` e ignora l'inclinazione pessimistica verso 20.
+    c: 12 è la media aritmetica semplice non ponderata `(6+10+20)/3 = 12`, non la media PERT ponderata.
+    d: 14 attribuisce alla stima pessimistica un peso superiore a quello previsto dalla formula PERT.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

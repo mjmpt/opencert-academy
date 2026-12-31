@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 治理团队希望将包含权威产品代码和客户名单的 lakehouse 指定为组织的唯一可信数据源，让分析师能在 OneLake catalog 中立即识别它。
+question: 管理员授权的审核人员应为该 lakehouse 应用哪个认证徽章？
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: Master data 认证徽章仅适用于包含数据的项（例如 lakehouse 和语义模型），用于标识产品代码或客户名单等组织核心的唯一可信数据源。只有 Fabric 管理员指定的用户才能应用此徽章。
+  wrong:
+    a: Promoted 表示创建者认为某项已可供共享和重复使用，不代表经管理员审核的核心主数据源。
+    c: Confidential 是用于信息保护的 Microsoft Purview 敏感度标签，不是认证徽章。
+    d: Verified dashboard 不是 Fabric 认证徽章，而且 Power BI 仪表板不能标记为 Promoted 或 Certified。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

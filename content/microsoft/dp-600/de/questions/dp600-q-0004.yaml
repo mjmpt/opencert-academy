@@ -1,0 +1,48 @@
+id: dp600-q-0004
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Eine Organisation schützt ein Fabric-Lakehouse mit OneLake-Sicherheitsrollen, die den Zugriff auf bestimmte Ordner und Delta-Tabellen einschränken. Eine Sicherheitsprüfung untersucht, wie die Mitgliedschaft in Arbeitsbereichsrollen mit diesen Datenebenenrollen zusammenwirkt.
+question: Welche zwei Aussagen beschreiben die Durchsetzung von OneLake-Sicherheitsrollen richtig? (Zwei auswählen.)
+options:
+- id: a
+  text: OneLake-Sicherheitsrollen schränken hauptsächlich Benutzer mit der Rolle Viewer oder Benutzer mit expliziter Read-Berechtigung auf Elementebene ein.
+- id: b
+  text: OneLake-Sicherheitsrollen setzen die Rollen Admin und Member des Arbeitsbereichs außer Kraft und hindern diese am Lesen eingeschränkter Tabellen.
+- id: c
+  text: Admins und Members des Arbeitsbereichs können granulare OneLake-Sicherheitsrollen für Ordner, Tabellen, Zeilen und Spalten definieren.
+- id: d
+  text: Benutzer, die gleichzeitig einer Viewer- und einer Contributor-Gruppe angehören, werden aus Gründen der geringsten Rechte auf die Rolle Viewer herabgestuft.
+answer:
+- a
+- c
+explanation:
+  correct: OneLake-Sicherheit wirkt auf der Datenebene und steuert den Zugriff von Viewern und Benutzern mit expliziten Read-Berechtigungen. Admins und Members des Arbeitsbereichs definieren diese Rollen mit Einschränkungen auf Ordner, Tabellen, Zeilen und Spalten.
+  wrong:
+    b: Admins, Members und Contributors verfügen bereits über Datenzugriff im gesamten Arbeitsbereich und werden nicht durch OneLake-Sicherheitsrollen eingeschränkt.
+    d: Bei der Auswertung der Arbeitsbereichsrollen gilt die höchste Berechtigungsstufe aller Gruppen, denen ein Benutzer angehört. Der Benutzer handelt daher als Contributor und nicht als Viewer.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - mainly viewers or users with read permission
+  - scoped to folders, tables, rows, and columns
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake security lets members of the workspace admin and workspace member roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

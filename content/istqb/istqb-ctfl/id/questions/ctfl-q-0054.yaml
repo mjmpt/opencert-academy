@@ -1,0 +1,52 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Tim penggajian cloud menyiapkan rencana uji sistem. Manajer pengujian mendokumentasikan bahwa pengujian hanya boleh
+  dimulai setelah semua uji smoke otomatis lulus, basis data staging diisi, dan user story memiliki kriteria penerimaan yang
+  disetujui.
+question: Bagaimana prasyarat ini diklasifikasikan dalam perencanaan pengujian CTFL v4.0?
+options:
+- id: a
+  text: Kriteria masuk
+- id: b
+  text: Kriteria keluar
+- id: c
+  text: Prioritas cacat
+- id: d
+  text: Pelajaran yang dipetik
+answer:
+- a
+explanation:
+  correct: Kriteria masuk menetapkan prasyarat yang diperlukan untuk memulai aktivitas pengujian tertentu, seperti uji smoke
+    lulus, lingkungan siap, data tersedia, dan kebutuhan dapat diuji. Dalam Agile, konsep ini mirip Definition of Ready.
+  wrong:
+    b: Kriteria keluar menetapkan hal yang harus tercapai agar aktivitas pengujian dinyatakan selesai, mirip Definition of
+      Done.
+    c: Prioritas cacat menentukan urgensi bisnis untuk memperbaiki cacat yang sudah dilaporkan.
+    d: Pelajaran yang dipetik dicatat saat pengujian selesai, bukan sebagai prasyarat untuk memulai pengujian.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

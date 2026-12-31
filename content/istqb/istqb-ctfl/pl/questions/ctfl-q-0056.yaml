@@ -1,0 +1,50 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Do zamknięcia okna wdrożenia poprawki w sklepie internetowym pozostały tylko cztery godziny. Lider testów ustala
+  kolejność kontroli automatycznych i ręcznych tak, aby najpierw sprawdzić obliczanie podatku w kasie i autoryzację karty,
+  a na końcu wyrównanie banera newslettera.
+question: Jaką strategię priorytetyzacji przypadków testowych stosuje lider?
+options:
+- id: a
+  text: Priorytetyzacja oparta na pokryciu
+- id: b
+  text: Priorytetyzacja oparta na ryzyku
+- id: c
+  text: Priorytetyzacja alfabetyczna
+- id: d
+  text: Priorytetyzacja przez losowe tasowanie
+answer:
+- b
+explanation:
+  correct: Priorytetyzacja oparta na ryzyku najpierw uruchamia testy obejmujące funkcje biznesowe o najwyższym ryzyku, takie
+    jak podatek i autoryzacja płatności, aby przy ograniczonym czasie jak najwcześniej wykryć poważne defekty.
+  wrong:
+    a: Priorytetyzacja oparta na pokryciu porządkuje testy według pokrycia kodu lub wymagań, a nie ekspozycji na ryzyko biznesowe.
+    c: Kolejność alfabetyczna całkowicie pomija prawdopodobieństwo defektu i jego wpływ biznesowy.
+    d: Losowa kolejność nie chroni przed późnym wykryciem krytycznych błędów finansowych.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler hat ein Measure über einer Import-Tabelle `Sales` mit 70 Millionen Zeilen als `CALCULATE([Total Sales],
+  FILTER('Sales', 'Sales'[DiscountPct] > 0.2))` geschrieben. Das Measure wird langsam ausgeführt und setzt unerwartet einen
+  aktiven Slicer für `Product[Color]` außer Kraft.
+question: Welche Überarbeitung maximiert die Effizienz der Storage Engine und erhält zugleich vorhandene Slicer für dieselbe
+  Spalte und verknüpfte Tabellen?
+options:
+- id: a
+  text: '`CALCULATE([Total Sales], FILTER(ALL(''Sales''), ''Sales''[DiscountPct] > 0.2))`'
+- id: b
+  text: '`CALCULATE([Total Sales], KEEPFILTERS(''Sales''[DiscountPct] > 0.2))`'
+- id: c
+  text: '`SUMX(FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2), [Total Sales])`'
+- id: d
+  text: '`CALCULATE([Total Sales], ''Sales''[DiscountPct] > 0.2, REMOVEFILTERS(''Product''))`'
+answer:
+- b
+explanation:
+  correct: Wenn Sie ein vollständiges `FILTER('Sales')`-Argument durch einen direkten booleschen Spaltenfilter ersetzen und
+    diesen mit `KEEPFILTERS('Sales'[DiscountPct] > 0.2)` umschließen, wird die gesamte erweiterte Faktentabelle nicht aufgespannt.
+    Stattdessen wird in der Storage Engine nur ein komprimiertes Spaltenwörterbuch gescannt, und der Filter wird mit vorhandenen
+    Slicern geschnitten.
+  wrong:
+    a: Auch `FILTER(ALL('Sales'), ...)` durchläuft die gesamte erweiterte Faktentabelle und entfernt alle vorhandenen Filter
+      für `'Sales'` und verknüpfte Dimensionen.
+    c: Wenn Sie `[Total Sales]` in `SUMX(FILTER('Sales', ...))` einschließen, erzwingt das einen zeilenweisen Kontextübergang
+      über Millionen Zeilen und verschlechtert die Leistung stark.
+    d: '`REMOVEFILTERS(''Product'')` entfernt ausdrücklich den Slicer des Benutzers für `Product[Color]`, anstatt ihn beizubehalten.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

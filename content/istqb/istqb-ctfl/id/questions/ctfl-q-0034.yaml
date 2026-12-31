@@ -1,0 +1,50 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Seorang tester hanya memiliki dokumentasi pengguna publik dan UI checkout situs e-commerce, tanpa akses ke kode
+  sumber atau arsitektur internal. Ia merancang kasus uji semata-mata dari masukan dan keluaran teramati yang diharapkan.
+question: Kategori teknik pengujian mana yang ia terapkan?
+options:
+- id: a
+  text: Teknik pengujian kotak putih (berbasis struktur)
+- id: b
+  text: Teknik analisis kode statis
+- id: c
+  text: Teknik pengujian kotak hitam (berbasis spesifikasi)
+- id: d
+  text: Teknik instrumentasi cakupan cabang
+answer:
+- c
+explanation:
+  correct: Teknik pengujian kotak hitam menurunkan kondisi dan kasus uji dari spesifikasi eksternal, persyaratan, atau perilaku
+    terdokumentasi tanpa memeriksa struktur internal atau kode sumber.
+  wrong:
+    a: Teknik kotak putih mengandalkan kode internal, arsitektur, atau struktur alur kontrol.
+    b: Analisis kode statis memeriksa kode sumber secara langsung tanpa menjalankan sistem.
+    d: Instrumentasi cakupan cabang adalah pengukuran eksekusi kotak putih.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

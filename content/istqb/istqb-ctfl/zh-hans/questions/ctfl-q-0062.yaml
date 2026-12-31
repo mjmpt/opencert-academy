@@ -1,0 +1,48 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 为期四周的系统测试阶段进行两周后，测试经理收集到以下度量：已执行计划测试的 35%，而计划进度应为 55%；仍有 12 个高优先级缺陷未解决；缺陷修复平均需要四天。
+question: 哪项活动会将实际测试进度与测试计划进行比较，以发现偏差？
+options:
+- id: a
+  text: 测试实现
+- id: b
+  text: 测试设计
+- id: c
+  text: 测试监控
+- id: d
+  text: 配置审计
+answer:
+- c
+explanation:
+  correct: 测试监控会持续收集并检查测试活动信息，将实际进展和质量度量与计划目标进行比较。
+  wrong:
+    a: 测试实现会构建脚本、数据和执行计划。
+    b: 测试分析会根据测试依据推导测试条件。
+    d: 配置审计会核实版本化配置项的完整性和一致性。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

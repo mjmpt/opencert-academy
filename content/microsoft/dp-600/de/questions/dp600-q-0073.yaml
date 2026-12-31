@@ -1,0 +1,58 @@
+id: dp600-q-0073
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Semantikmodell erfasst `fact_orders` mit den Spalten `OrderDateKey` und `ShipDateKey`. Geschäftsanwender möchten
+  in einer einzelnen Power-BI-Matrix gleichzeitig `Order Year` in den Zeilen, `Ship Year` in den Spalten und `Order Count`
+  als Wert anzeigen.
+question: Welcher Modellierungsentwurf unterstützt das unabhängige Filtern nach beiden Datumsangaben in derselben Visualisierung?
+options:
+- id: a
+  text: Erstellen Sie eine `dim_date`-Tabelle mit einer aktiven Beziehung zu `OrderDateKey` und einer inaktiven Beziehung
+    zu `ShipDateKey`. Ziehen Sie `dim_date[Year]` in die Zeilen und Spalten.
+- id: b
+  text: Stellen Sie Dimensionstabellen mit Datumsrollen (`Order Date` und `Ship Date`) bereit. Verknüpfen Sie sie separat
+    über aktive `1:*`-Beziehungen mit `OrderDateKey` und `ShipDateKey`.
+- id: c
+  text: Aktivieren Sie Auto Date/Time und entfernen Sie alle expliziten Datumstabellen aus dem Modell.
+- id: d
+  text: Fassen Sie `OrderDateKey` und `ShipDateKey` in einer einzelnen verketteten Textspalte zusammen und verknüpfen Sie
+    diese mit `dim_date`.
+answer:
+- b
+explanation:
+  correct: Separate Dimensionstabellen mit mehreren Rollen (`Order Date` und `Ship Date`) ermöglichen in einer Visualisierung
+    gleichzeitig unabhängige Filterkontexte in Zeilen und Spalten.
+  wrong:
+    a: Eine einzelne physische `dim_date`-Tabelle kann in derselben Matrix nicht gleichzeitig zwei getrennte Filterkontexte
+      für Zeilen und Spalten bereitstellen, selbst wenn ein Measure `USERELATIONSHIP()` verwendet.
+    c: Auto Date/Time erstellt verborgene Datumshierarchien pro Spalte. Diese eignen sich nicht für gemeinsam genutzte Unternehmensmodelle,
+      Fiskalkalender oder sauberes Crossfiltering.
+    d: Durch das Verketten zweier Datumsschlüssel gehen standardmäßige Verknüpfungen mit ganzzahligen Schlüsseln verloren.
+      Außerdem werden Datumshierarchien und Zeitintelligenzfunktionen beeinträchtigt.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - role-playing dimensions
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - active
+  - one-to-many
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

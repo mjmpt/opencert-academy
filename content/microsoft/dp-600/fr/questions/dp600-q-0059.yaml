@@ -1,0 +1,54 @@
+id: dp600-q-0059
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une tâche ETL s’est exécutée à 09:00 UTC et a accidentellement écrasé des valeurs dans `dbo.dimension_customer`
+  d’un entrepôt de données Fabric. Le service financier veut examiner la table dans l’état exact où elle se trouvait à 08:30
+  UTC, sans restaurer une sauvegarde distincte de la base de données.
+question: Quelle requête T-SQL récupère l’état historique de `dbo.dimension_customer` à 08:30 UTC le 31 mars 2026 ?
+options:
+- id: a
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (FOR TIMESTAMP AS OF '2026-03-31T08:30:00.000');`"
+- id: b
+  text: "`SELECT * FROM dbo.dimension_customer WHERE UpdatedAt <= '2026-03-31T08:30:00.000' WITH NOLOCK;`"
+- id: c
+  text: "`SELECT * FROM dbo.dimension_customer FOR SYSTEM_TIME ALL;`"
+- id: d
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (SNAPSHOT_RESTORE = '2026-03-31T08:30:00');`"
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse prend en charge le voyage dans le temps au niveau de l’instruction grâce à l’indication de
+    requête `OPTION (FOR TIMESTAMP AS OF 'YYYY-MM-DDTHH:MM:SS[.fff]')`, interprétée en UTC.
+  wrong:
+    b: Un filtre `WHERE UpdatedAt <= ...` lit toujours la dernière version validée, dans laquelle les lignes écrasées contiennent
+      déjà les valeurs erronées.
+    c: '`FOR SYSTEM_TIME ALL` est une syntaxe de table temporelle SQL Server, et non la syntaxe de voyage dans le temps Delta
+      de Fabric Data Warehouse.'
+    d: '`SNAPSHOT_RESTORE` n’est pas une indication de requête T-SQL valide dans Fabric Data Warehouse.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel
+  title: Time travel in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for timestamp as of
+  - utc
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - t-sql surface area
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

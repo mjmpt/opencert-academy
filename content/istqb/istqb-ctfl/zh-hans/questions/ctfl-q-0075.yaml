@@ -1,0 +1,48 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一家初创公司在供应商演示后购买了昂贵的端到端 GUI 自动化套件，演示承诺“30 天内无需人工 QA”。六个月后，每次调整 CSS 都会导致测试失败，而且没人理解这套自定义脚本语言。
+question: CTFL v4.0 材料中提到的哪些测试自动化风险在这家初创公司中已经出现？选择两项。
+options:
+- id: a
+  text: 在 CI 中更快地获得可重复的回归反馈。
+- id: b
+  text: 对自动化工具能够实现什么抱有不切实际的期望。
+- id: c
+  text: 低估维护自动化测试制品所需的时间、成本和技能。
+- id: d
+  text: 提高自动化数据比较的一致性。
+answer:
+- b
+- c
+explanation:
+  correct: CTFL v4.0 中常见的自动化风险包括期望不切实际（例如期待完全不需要人工 QA），以及低估维持测试制品可靠运行所需的持续投入、维护成本和技术技能。
+  wrong:
+    a: 在 CI 中更快地获得可重复的回归反馈，是有效实施自动化的收益，不是风险。
+    d: 一致地比较数据是自动化的收益，不是失效情形。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

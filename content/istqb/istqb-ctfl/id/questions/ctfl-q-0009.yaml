@@ -1,0 +1,53 @@
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: 'Sistem klaim asuransi memiliki 18 layanan mikro. Data insiden produksi historis menunjukkan bahwa 78% dari semua
+  cacat berdampak tinggi selama setahun terakhir berasal dari hanya dua layanan: penetapan harga polis dan peralihan deductible.'
+question: Bagaimana manajer pengujian sebaiknya menerapkan prinsip 'cacat cenderung mengelompok' saat merencanakan rilis berikutnya?
+options:
+- id: a
+  text: Lewati seluruh pengujian pada 16 layanan mikro lainnya karena layanan itu jarang gagal.
+- id: b
+  text: Bagikan jumlah jam pengujian tetap secara merata ke seluruh 18 layanan mikro demi keadilan.
+- id: c
+  text: Meningkatkan fokus pengujian dan cakupan berbasis risiko pada penetapan harga dan peralihan deductible sambil mempertahankan
+    pemeriksaan dasar di area lain.
+- id: d
+  text: Bekukan rangkaian regresi untuk kedua layanan itu agar pengujian yang ada tetap tidak berubah.
+answer:
+- c
+explanation:
+  correct: Karena cacat cenderung mengelompok pada sejumlah kecil modul yang kompleks atau sering berubah, upaya pengujian
+    perlu difokuskan secara proporsional pada layanan berisiko lebih tinggi tersebut sambil tetap mempertahankan cakupan dasar
+    yang sesuai di bagian sistem lainnya.
+  wrong:
+    a: Mengabaikan 16 layanan lain membuat risikonya tidak dipantau; pengelompokan membantu menentukan prioritas, bukan menghilangkan
+      pengujian sepenuhnya.
+    b: Upaya yang sama rata mengabaikan konsentrasi cacat yang diketahui dan membuat area berisiko tertinggi kurang diuji.
+    d: Membekukan rangkaian melanggar prinsip 'pengujian menjadi usang' dan gagal menyelidiki cacat yang berkembang di layanan
+      bermasalah.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

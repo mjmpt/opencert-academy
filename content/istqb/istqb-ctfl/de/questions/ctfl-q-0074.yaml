@@ -1,0 +1,52 @@
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Engineering-Vorstand fragt nach einem konkreten geschäftlichen Vorteil, wenn die wiederholten Smoke- und Regressionstests
+  eines SaaS-Abrechnungsdienstes automatisiert werden, der zweimal täglich veröffentlicht wird.
+question: Welche Aussage beschreibt einen tatsächlichen Vorteil der Testautomatisierung?
+options:
+- id: a
+  text: Alle explorativen Tests und Gebrauchstauglichkeitstests dauerhaft abschaffen.
+- id: b
+  text: Keinen Wartungsaufwand garantieren, auch wenn sich das UI-Layout wöchentlich ändert.
+- id: c
+  text: Zeit für wiederholte manuelle Ausführung sparen und schneller konsistente Rückmeldung zu Regressionen liefern.
+- id: d
+  text: Entwickler daran hindern, weitere Fehler zu schreiben.
+answer:
+- c
+explanation:
+  correct: Testautomatisierung eignet sich besonders für schnelle und konsistente wiederholte Regressionstests in Pipelines.
+    Dadurch bleibt Testern mehr Zeit für anspruchsvollere explorative Tests, Risikoanalysen und Gebrauchstauglichkeitstests.
+  wrong:
+    a: Explorative Tests und Gebrauchstauglichkeitstests mit menschlichem Urteilsvermögen bleiben neben der Automatisierung
+      wichtig.
+    b: Automatisierte UI-Tests erfordern oft erhebliche laufende Wartung, wenn sich Oberflächen weiterentwickeln.
+    d: Automatisierung erkennt Regressionen schnell, nachdem Fehler aufgetreten sind. Sie verhindert nicht automatisch, dass
+      Menschen Fehler machen.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

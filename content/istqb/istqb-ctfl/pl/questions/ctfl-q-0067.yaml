@@ -1,0 +1,53 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Programista scala pull request zmieniający limity przepustowości API w repozytorium mikrousług, podczas gdy odpowiadające
+  mu testy kontraktowe Playwright znajdują się w osobnym, niewersjonowanym folderze współdzielonym. Dwa dni później kompilacje
+  gałęzi głównej kończą się błędami z powodu sprzecznych asercji.
+question: Która praktyka najlepiej łączy zarządzanie konfiguracją z ciągłą integracją?
+options:
+- id: a
+  text: Przechowywać skrypty testowe na laptopie jednego testera, aby zapobiec przypadkowym edycjom.
+- id: b
+  text: Wyłączać automatyczne kontrole kontraktu przy każdej zmianie parametrów API.
+- id: c
+  text: Wysyłać zaktualizowane pliki testowe ręcznie pocztą elektroniczną na koniec każdego kwartału.
+- id: d
+  text: Przechowywać skrypty testowe, konfigurację i dane testowe w kontroli wersji obok kodu aplikacji, aby zmiany pozostawały
+    zsynchronizowane i identyfikowalne.
+answer:
+- d
+explanation:
+  correct: Przechowywanie testware, konfiguracji środowiska i kodu aplikacji w kontroli wersji umożliwia atomowe aktualizacje,
+    pełną historię zmian, identyfikowalność i odtwarzalne wykonanie CI w całym zespole.
+  wrong:
+    a: Przechowywanie plików tylko lokalnie tworzy pojedyncze punkty awarii i uniemożliwia odtwarzalność CI.
+    b: Wyłączenie kontroli ukrywa rzeczywiste naruszenia kontraktu zamiast synchronizować testware.
+    c: Ręczne kwartalne wiadomości e-mail nie nadążają za ciągłymi zmianami wprowadzanymi commitami.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

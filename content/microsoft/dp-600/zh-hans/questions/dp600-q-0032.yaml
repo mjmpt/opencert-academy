@@ -1,0 +1,51 @@
+---
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某工业制造商每秒从工厂机器人收集 180,000 条传感器遥测 JSON 事件，并需要对近期运营时间窗口进行亚秒级交互筛选、异常警报和自由文本日志搜索。"
+question: "哪种 Fabric 数据存储应作为这些事件的主要目标？"
+options:
+- id: a
+  text: "Eventhouse (KQL database)"
+- id: b
+  text: "每小时使用 COPY INTO 的 Fabric Data Warehouse"
+- id: c
+  text: "禁用了 DirectQuery 的 Power BI Import 语义模型"
+- id: d
+  text: "Dataflow Gen2 暂存表"
+answer:
+- a
+explanation:
+  correct: "带有 KQL database 的 Eventhouse 专为高速流式遥测、嵌套 JSON、自由文本索引和亚秒级交互式时间序列分析而设计。"
+  wrong:
+    b: "每小时批量加载到 Warehouse 会带来过高延迟，也缺少 KQL 流式摄取和索引功能。"
+    c: "Import 语义模型按计划刷新，无法实时摄取每秒 180,000 条 JSON 事件。"
+    d: "Dataflow Gen2 面向批处理 Power Query 转换，而不是高吞吐量事件摄取。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

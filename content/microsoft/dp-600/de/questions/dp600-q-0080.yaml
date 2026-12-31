@@ -1,0 +1,59 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Finanzteam verwaltet 25 Basis-KPIs und plant eine Berechnungsgruppe namens `Time Intelligence` mit den Berechnungselementen
+  `Current`, `YTD`, `PY` und `YoY %`. Mehrere ältere Power-BI-Berichte basieren auf demselben Semantikmodell und enthalten
+  derzeit Visuals, die durch Ziehen unverarbeiteter numerischer Spalten in Diagrammbereiche ohne explizite Measures erstellt
+  wurden.
+question: Welche Modelländerung erfolgt automatisch, wenn die erste Berechnungsgruppe hinzugefügt wird, und welche DAX-Funktion
+  dient als Platzhalter in jedem Berechnungselement?
+options:
+- id: a
+  text: Der DirectQuery-Rückfall wird deaktiviert, und `SELECTEDVALUE()` dient als Measure-Platzhalter.
+- id: b
+  text: Implizite Measures werden nicht mehr empfohlen (`discourageImplicitMeasures = true`), und `SELECTEDMEASURE()` dient
+    als Measure-Platzhalter.
+- id: c
+  text: Auto Date/Time wird automatisch deaktiviert, und `SELECTEDMEASURENAME()` gibt den numerischen Measure-Wert zurück.
+- id: d
+  text: Row-Level Security wird für Berechnungselemente umgangen, und `CALCULATE()` ersetzt das Basis-Measure automatisch
+    ohne Platzhalter.
+answer:
+- b
+explanation:
+  correct: Beim Hinzufügen der ersten Berechnungsgruppe wird im Semantikmodell automatisch `discourageImplicitMeasures = true`
+    gesetzt. Benutzer müssen dadurch explizite Measures statt direkt gezogener numerischer Spalten verwenden. Das kann ältere
+    Visuals beeinträchtigen, die implizite Summen verwenden. In jedem Berechnungselement dient `SELECTEDMEASURE()` als Platzhalter
+    für das Measure, das im jeweiligen Kontext ausgewertet wird.
+  wrong:
+    a: Berechnungsgruppen steuern keinen Rückfall von DirectQuery. `SELECTEDVALUE()` gibt einen Spaltenwert zurück, statt
+      ein Measure abzufangen.
+    c: Das Hinzufügen einer Berechnungsgruppe ändert die Einstellungen für Auto Date/Time nicht. `SELECTEDMEASURENAME()` gibt
+      den Textnamen des Measures statt seines Werts zurück.
+    d: Berechnungsgruppen beachten RLS-Regeln. Berechnungselemente benötigen `SELECTEDMEASURE()`, um dynamisch auf das aktive
+      Measure zu verweisen.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

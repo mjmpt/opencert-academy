@@ -1,0 +1,56 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un architecte SQL Server conçoit le DDL des tables d’un nouveau Fabric Data Warehouse qui sera joint à des tables
+  exposées par un point de terminaison SQL analytics de Lakehouse.
+question: Quelles DEUX règles de type de données Fabric Data Warehouse l’architecte doit-il prendre en compte ? (Choisissez-en
+  deux.)
+options:
+- id: a
+  text: Les colonnes `uniqueidentifier` ne peuvent pas être lues par le point de terminaison SQL analytics et font échouer
+    les jointures (utiliser plutôt `VARCHAR(36)` ou des clés entières).
+- id: b
+  text: La précision de `datetime2` et `time` est limitée à 6 chiffres fractionnaires (microsecondes).
+- id: c
+  text: '`varchar(max)` prend en charge des chaînes illimitées de 2 Go dans les tables Warehouse.'
+- id: d
+  text: '`nvarchar` et `money` sont les types de colonnes persistés recommandés dans Warehouse.'
+answer:
+- a
+- b
+explanation:
+  correct: Dans Fabric Data Warehouse, `uniqueidentifier` est stocké comme binaire dans Delta Parquet et ne peut pas être
+    lu via le point de terminaison SQL analytics. `datetime2` et `time` prennent en charge jusqu’à 6 chiffres de fractions
+    de seconde.
+  wrong:
+    c: Le stockage persistant de `varchar(max)` et `varbinary(max)` est limité à 16 Mo dans Fabric Data Warehouse.
+    d: '`nvarchar` et `money` ne sont pas des types de table pris en charge dans Fabric Data Warehouse. Utiliser plutôt `varchar`
+      et `decimal`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

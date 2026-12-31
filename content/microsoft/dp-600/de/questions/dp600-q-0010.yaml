@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine Organisation konfiguriert Vertraulichkeitsbezeichnungen von Microsoft Purview Information Protection in Microsoft Fabric. Datenverantwortliche möchten, dass Fabric-Elemente automatisch Vertraulichkeitsbezeichnungen erhalten, wenn sie Daten aus einer bereits gekennzeichneten externen Datenquelle aufnehmen.
+question: Welcher Fabric-Elementtyp unterstützt derzeit die automatische Übernahme einer Vertraulichkeitsbezeichnung direkt aus externen Datenquellen?
+options:
+- id: a
+  text: Nur Lakehouses
+- id: b
+  text: Nur Power-BI-Semantikmodelle
+- id: c
+  text: Nur Fabric-Data-Factory-Pipelines
+- id: d
+  text: Nur KQL-Datenbanken
+answer:
+- b
+explanation:
+  correct: Die nachgelagerte Vererbung überträgt Bezeichnungen in Fabric von gekennzeichneten Elementen auf abhängige untergeordnete Elemente. Die automatische Übernahme direkt aus gekennzeichneten externen Datenquellen wird derzeit jedoch nur für Power-BI-Semantikmodelle unterstützt. Diese übertragen die Bezeichnung anschließend an ihre untergeordneten Elemente.
+  wrong:
+    a: Lakehouses nehmen an der nachgelagerten Vererbung innerhalb von Fabric teil, übernehmen Bezeichnungen aber nicht direkt aus externen Datenquellen.
+    c: Data-Factory-Pipelines unterstützen derzeit keine automatische Übernahme von Vertraulichkeitsbezeichnungen aus externen Quellen.
+    d: KQL-Datenbanken sind derzeit nicht als Elementtyp aufgeführt, der Bezeichnungen direkt aus externen gekennzeichneten Datenquellen übernehmen kann.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

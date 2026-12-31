@@ -1,0 +1,47 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在发布支付结账更新前，一位资深测试人员查阅了根据过去生产故障整理的故障攻击清单：过期卡片月份 12/26、金额为零的发票、街道地址中的 Unicode 表情符号，以及双击 Pay。
+question: 哪种基于经验的技术会利用预期的开发错误和以往故障模式来创建有针对性的测试？
+options:
+- id: a
+  text: 错误猜测
+- id: b
+  text: 状态转换测试
+- id: c
+  text: 分支覆盖率分析
+- id: d
+  text: 验收测试驱动开发（ATDD）
+answer:
+- a
+explanation:
+  correct: 错误猜测会基于对类似应用的经验和历史缺陷数据，系统地预判常见错误、缺陷和故障，通常会借助故障攻击清单来组织。
+  wrong:
+    b: 状态转换测试根据状态图或状态表导出事件序列。
+    c: 分支覆盖率是白盒代码度量。
+    d: ATDD 是一种基于协作的方法，会在编码之前把商定的验收测试转化为可执行规格说明。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

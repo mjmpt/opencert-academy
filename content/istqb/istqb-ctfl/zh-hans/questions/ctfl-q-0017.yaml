@@ -1,0 +1,49 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某云 SaaS 团队采用 DevOps、主干开发和持续集成。每次提交都会触发自动化单元测试、组件集成测试和 API 契约测试，八分钟内完成后再部署到暂存环境。
+question: DevOps 方法主要会如何改变测试活动？
+options:
+- id: a
+  text: 它把所有测试集中到每季度发布前的一个手工阶段。
+- id: b
+  text: 它用书面测试规范取代生产环境中的监控和可观测性。
+- id: c
+  text: 它不再需要安全和性能等非功能测试。
+- id: d
+  text: 它依靠 CI/CD 流水线中的自动化测试提供快速、持续的反馈，并促进团队共同承担质量责任。
+answer:
+- d
+explanation:
+  correct: DevOps 将快速的自动化测试直接纳入 CI/CD 流水线，使团队能及时了解代码变更的影响，并推动开发、QA 和运维共同承担质量责任。
+  wrong:
+    a: 把测试推迟到季度发布前的单一手工关卡，会延迟反馈，也不符合 DevOps 所强调的持续交付。
+    b: 流水线测试无法替代生产环境监控和可观测性。DevOps 会让两者互相补充，以便团队发现部署后的问题。
+    c: 安全和性能属于非功能质量特性，仍需检查。成熟的 DevOps 流程会将相关扫描和性能基线检查纳入流水线。
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

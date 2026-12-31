@@ -1,0 +1,51 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Przeglądy kodu i projektu zespołu fintech przeciągają się, stają się napięte i pomijają oczywiste defekty wartości
+  brzegowych w formułach rozliczeniowych.
+question: Które DWIE praktyki są uznanymi przez CTFL v4.0 czynnikami sukcesu skutecznych przeglądów? Wybierz DWIE.
+options:
+- id: a
+  text: Zdefiniowanie jasnych celów przeglądu i mierzalnych kryteriów wyjścia przed rozpoczęciem.
+- id: b
+  text: Podzielenie dużych produktów pracy na małe części oraz zapewnienie czasu na przygotowanie i list kontrolnych.
+- id: c
+  text: Zebranie specyfikacji liczącej 800 stron na jednym popołudniowym spotkaniu, aby uniknąć dodatkowych narad.
+- id: d
+  text: Wykorzystanie przez kierownictwo liczby anomalii do ustalania wynagrodzeń poszczególnych programistów.
+answer:
+- a
+- b
+explanation:
+  correct: Skuteczne przeglądy mają jasne cele i kryteria wyjścia, dzielą produkty pracy na łatwe do opanowania części, zapewniają
+    odpowiedni czas na indywidualne przygotowanie i stosują listy kontrolne skupione na odpowiednich rodzajach defektów.
+  wrong:
+    c: Przeciążenie recenzentów ogromnymi dokumentami podczas jednego spotkania powoduje zmęczenie i wyraźnie ogranicza skuteczność
+      wykrywania defektów.
+    d: Karanie na podstawie liczby defektów niszczy zaufanie i zniechęca do szczerego, dokładnego raportowania.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

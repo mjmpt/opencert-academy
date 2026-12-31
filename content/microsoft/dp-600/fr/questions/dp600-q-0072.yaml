@@ -1,0 +1,60 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un modeleur Power BI remanie une table plate large en schéma en étoile dans un Fabric Data Warehouse avant de charger
+  un modèle sémantique Import.
+question: QUELLES DEUX caractéristiques décrivent correctement un schéma en étoile bien conçu pour Power BI et Fabric ? (Sélectionnez
+  deux réponses.)
+options:
+- id: a
+  text: Les tables de faits restent longues et étroites, et stockent des mesures numériques et des clés étrangères entières
+    à une granularité unique déclarée.
+- id: b
+  text: Les tables de dimensions contiennent des attributs descriptifs de filtrage et des hiérarchies aplaties, liées directement
+    aux faits par des relations à un seul saut.
+- id: c
+  text: Les tables de faits dupliquent les adresses e-mail et les adresses postales complètes des clients sur chaque ligne
+    afin d’éviter les relations.
+- id: d
+  text: Mélanger des objectifs quotidiens par magasin et des lignes de reçus individuelles dans la même table de faits simplifie
+    les calculs SUM.
+answer:
+- a
+- b
+explanation:
+  correct: Les schémas en étoile associent des tables de faits longues, étroites et à granularité unique (clés étrangères
+    et mesures) à des tables de dimensions larges et dénormalisées, reliées par des relations à un seul saut. Cette organisation
+    maximise la compression VertiPaq et simplifie DAX.
+  wrong:
+    c: Dupliquer du texte descriptif sur chaque ligne de fait correspond à une table plate volumineuse, et non à un schéma
+      en étoile, et réduit l’efficacité mémoire.
+    d: Mélanger plusieurs granularités dans une table de faits entraîne un double comptage lorsque les utilisateurs agrègent
+      des valeurs cibles de granularité supérieure sur des lignes de reçus plus détaillées.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

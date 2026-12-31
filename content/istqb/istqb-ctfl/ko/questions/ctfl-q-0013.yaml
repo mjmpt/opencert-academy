@@ -1,0 +1,48 @@
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 핵심 뱅킹 마이그레이션 종료 시 QA 팀은 재사용 가능한 합성 계정 데이터 세트를 보관하고, 미해결 경미한 결함을 알려진 문제로 기록하며, 교훈을 정리하고 경영진에게 공식 요약을 전달합니다.
+question: 테스트 종료 활동에서 특별히 만들어지는 테스트웨어 묶음은 무엇입니까?
+options:
+- id: a
+  text: 테스트 차터, 테스트 조건 목록, 초기 테스트 계획.
+- id: b
+  text: 단위 테스트 실행 중에만 만든 추적성 매트릭스.
+- id: c
+  text: 테스트 완료 보고서, 교훈, 개선 조치 항목, 변경 요청.
+- id: d
+  text: 통합을 위한 테스트 데이터 생성기, 테스트 모음, 스텁 설정.
+answer:
+- c
+explanation:
+  correct: 테스트 종료는 완료된 테스트 활동에서 정보를 모아 테스트 완료 보고서, 문서화된 교훈, 개선 조치 항목, 미해결 작업을 위한 변경 요청 또는 제품 백로그 항목을 만듭니다.
+  wrong:
+    a: 테스트 조건은 테스트 분석에 속하고 테스트 차터는 테스트 설계 또는 탐색 작업에 속하며 초기 계획은 테스트 계획에서 만듭니다.
+    b: 추적성은 분석 이후 여러 활동에 걸쳐 유지되며 테스트 종료에서만 만들어지는 것이 아닙니다.
+    d: 테스트 모음, 생성기, 스텁은 테스트 구현 작업 산출물입니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

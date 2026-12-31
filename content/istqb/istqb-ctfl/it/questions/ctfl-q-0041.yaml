@@ -1,0 +1,53 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: 'Un portale sanitario valuta 3 condizioni binarie per il rinnovo online delle prescrizioni: C1 (identità del paziente
+  verificata), C2 (rinnovi disponibili > 0) e C3 (farmaco non controllato). Se C1 è False, la richiesta viene sempre rifiutata,
+  indipendentemente da C2 e C3. Se C1 è True e C2 è False, viene negata indipendentemente da C3. Se C1 e C2 sono True, C3=True
+  comporta l''approvazione automatica mentre C3=False inoltra la richiesta al medico.'
+question: Quante colonne (regole) ci sono nella tabella decisionale ridotta rispetto alla tabella completa?
+options:
+- id: a
+  text: 3 regole ridotte rispetto a 6 regole complete
+- id: b
+  text: 4 regole ridotte rispetto a 8 regole complete
+- id: c
+  text: 5 regole ridotte rispetto a 8 regole complete
+- id: d
+  text: 6 regole ridotte rispetto a 12 regole complete
+answer:
+- b
+explanation:
+  correct: 'Con 3 condizioni binarie la tabella completa ha 2^3 = 8 regole. Riducendo le combinazioni indifferenti restano
+    4 regole: (F,-,-) rifiuta (4 combinazioni), (T,F,-) nega (2 combinazioni), (T,T,T) approva automaticamente (1 combinazione)
+    e (T,T,F) inoltra al medico (1 combinazione). La somma è 4+2+1+1 = 8.'
+  wrong:
+    a: Tre condizioni binarie producono 8 combinazioni complete, non 6, e dopo la riduzione ci sono quattro esiti distinti.
+    c: 'C1=F riduce quattro righe a una regola e (T,F,-) ne riduce due a una: restano esattamente 4 regole, non 5.'
+    d: Tre condizioni binarie non possono produrre 12 combinazioni.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

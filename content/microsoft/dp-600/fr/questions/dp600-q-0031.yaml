@@ -1,0 +1,54 @@
+id: dp600-q-0031
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un analyste se connecte avec SQL Server Management Studio (SSMS) au point de terminaison SQL analytics d’un Fabric
+  Lakehouse et exécute `UPDATE dbo.DimCustomer SET Segment = 'Enterprise' WHERE CustomerId = 4021;`. L’instruction échoue.
+question: Quelle est la cause première de l’échec et comment l’équipe doit-elle le résoudre ?
+options:
+- id: a
+  text: Le point de terminaison SQL analytics est en lecture seule pour les données des tables Delta de base. Effectuez les
+    écritures avec Spark, Dataflow Gen2 ou un pipeline, ou déplacez la table vers un Warehouse.
+- id: b
+  text: SSMS ne peut se connecter à aucun point de terminaison SQL Fabric ; seul l’éditeur web autorise les instructions UPDATE
+    sur les lakehouses.
+- id: c
+  text: Les tables Delta Lake ne permettent la mise à jour des lignes existantes dans aucun moteur de calcul Fabric.
+- id: d
+  text: L’analyste doit créer une deuxième instance OneLake pour les tables accessibles en écriture.
+answer:
+- a
+explanation:
+  correct: Le point de terminaison SQL analytics d’un Lakehouse expose une surface T-SQL en lecture seule sur les tables Delta.
+    Les modifications doivent être effectuées dans Spark, les pipelines, Dataflow Gen2 ou un Fabric Data Warehouse.
+  wrong:
+    b: L’éditeur de requêtes web applique la même restriction de lecture seule au point de terminaison SQL analytics d’un
+      Lakehouse.
+    c: Delta Lake prend en charge les mises à jour ACID avec Spark, et Fabric Warehouse prend en charge UPDATE/MERGE T-SQL.
+    d: Chaque locataire Fabric possède exactement une instance OneLake ; vous ne pouvez pas en créer une deuxième.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

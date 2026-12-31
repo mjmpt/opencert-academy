@@ -1,0 +1,137 @@
+[
+  [
+    "Usprawnij przekazanie zgłoszenia o błędzie płatności",
+    "Codzienne spotkanie zespołu sprintowego przeciąga się, ponieważ inżynierowie w raportach o stanie prac mylą wykrycie awarii z naprawą jej przyczyny. Rozdziel testowanie i debugowanie, aby jasno określić odpowiedzialność.",
+    [
+      [
+        "ctfl-q-0001",
+        "Granica między działaniami",
+        "Określenie wyszukania i naprawienia wadliwego kodu jako testowania",
+        "Wykrywanie awarii zaliczać do testowania, a naprawę przyczyny do debugowania",
+        "Połączenie testowania i debugowania w jeden etap akceptacji",
+        "Skup się na tym, które działanie wykrywa awarie, a które naprawia kod źródłowy.",
+        "Testowanie wykrywa awarie i ocenia jakość, natomiast debugowanie polega na lokalizowaniu, analizowaniu i naprawianiu leżącego u ich podstaw defektu."
+      ]
+    ]
+  ],
+  [
+    "Odśwież przestarzały zestaw testów regresji",
+    "Niezmieniony zestaw testów dymnych przechodzi pomyślnie od sześciu wydań, a nowe błędy produkcyjne nadal trafiają do klientów. Ustal, dlaczego powtarzanie tych samych testów przestaje wykrywać defekty.",
+    [
+      [
+        "ctfl-q-0007",
+        "Starzenie się zestawu testów",
+        "Uruchamianie dokładnie tych samych testów dwa razy częściej w każdym sprincie",
+        "Aktualizowanie i wymienianie testów, ponieważ niezmienione zestawy tracą skuteczność",
+        "Całkowite usunięcie testów regresji z kontroli wydania",
+        "Przypomnij sobie zasadę testowania, która wyjaśnia, dlaczego identyczne testy przestają wykrywać nowe defekty.",
+        "Zasada zużywania się testów mówi, że powtarzanie tych samych testów przestaje wykrywać nowe defekty, jeśli przypadki testowe nie ewoluują wraz z oprogramowaniem."
+      ]
+    ]
+  ],
+  [
+    "Oddziel testowanie potwierdzające od regresji",
+    "Po wdrożeniu poprawki błędu zaokrąglania podatku lider wydania musi sprawdzić poprawkę i zabezpieczyć sąsiednie procesy fakturowania przed wdrożeniem na produkcję.",
+    [
+      [
+        "ctfl-q-0021",
+        "Weryfikacja po poprawce",
+        "Uruchomienie wyłącznie testów eksploracyjnych na niezwiązanych ekranach administracyjnych",
+        "Połączenie testowania potwierdzającego poprawkę z testami regresji w sąsiednich obszarach",
+        "Powtórzenie wyłącznie pełnego testu wydajności przed wydaniem",
+        "Dopasuj jeden typ testów do naprawionego defektu, a drugi do niezmienionych obszarów.",
+        "Testowanie potwierdzające sprawdza, czy pierwotny defekt został usunięty, natomiast testowanie regresji sprawdza, czy zmiana nie zepsuła istniejącego działania."
+      ]
+    ]
+  ],
+  [
+    "Ustandaryzuj cykl przeglądu koleżeńskiego",
+    "Zespół rozliczeń wdraża ustrukturyzowane przeglądy specyfikacji po wydaniu sprzecznych reguł rabatowych. Dobierz typ przeglądu do celu zespołu i zachowaj prawidłową kolejność procesu.",
+    [
+      [
+        "ctfl-q-0030",
+        "Dobór przeglądu",
+        "Pominięcie przygotowania i przeprowadzenie niemoderowanej dyskusji na czacie",
+        "Dobranie formalnego typu przeglądu do ryzyka i celu dokumentu",
+        "Uruchomienie dynamicznych testów obciążeniowych zamiast przeczytania projektu specyfikacji",
+        "Wybierz ustrukturyzowane podejście do testowania statycznego, zanim powstanie kod.",
+        "Dopasowanie formalności przeglądu, od nieformalnego przeglądu po inspekcję, pozwala dostosować nakład pracy związany z wykrywaniem defektów do ryzyka specyfikacji."
+      ],
+      [
+        "ctfl-q-0033",
+        "Kolejność procesu",
+        "Przejście bezpośrednio od planowania do naprawiania defektów",
+        "Po planowaniu i rozpoczęciu przeprowadzenie indywidualnego przeglądu przed analizą grupową",
+        "Opublikowanie miar ukończenia, zanim osoby przeglądające przeczytają produkt pracy",
+        "Każda osoba przeglądająca powinna samodzielnie sprawdzić produkt pracy przed spotkaniem grupowym.",
+        "W procesie przeglądu CTFL v4.0 indywidualny przegląd poprzedza komunikację i analizę, aby osoby przeglądające niezależnie identyfikowały anomalie."
+      ]
+    ]
+  ],
+  [
+    "Udoskonal projektowanie czarnoskrzynkowe i białoskrzynkowe",
+    "Moduł ograniczający częstotliwość żądań przepuścił błąd o jeden, a ścieżka błędu pozostała nieprzetestowana. Udoskonal sprawdzanie wartości brzegowych i dokładnie mierz pokrycie gałęzi.",
+    [
+      [
+        "ctfl-q-0039",
+        "Projektowanie testów brzegowych",
+        "Przetestowanie tylko jednej wartości środkowej z dozwolonego zakresu",
+        "Zastosowanie 3-wartościowej analizy wartości brzegowych (BVA) z granicą i oboma bezpośrednimi sąsiadami",
+        "Wybranie trzech dowolnych wartości z wnętrza prawidłowego zakresu",
+        "3-wartościowa analiza wartości brzegowych ocenia więcej niż samą wartość dokładnie na granicy.",
+        "3-wartościowa BVA sprawdza każdą wartość graniczną oraz sąsiednie wartości bezpośrednio poniżej i powyżej niej. Pomaga wykrywać błędy o jeden oraz defekty operatorów relacyjnych."
+      ],
+      [
+        "ctfl-q-0045",
+        "Miara pokrycia",
+        "Założenie, że 100% pokrycia instrukcji dowodzi wykonania każdego wyniku gałęzi",
+        "Pomiar pokrycia gałęzi dla każdego prawdziwego i fałszywego wyniku decyzji",
+        "Wliczanie wyłącznie przypadków testowych dla ścieżki poprawnej do całkowitego pokrycia gałęzi",
+        "Każda decyzja warunkowa tworzy odrębne wyniki, które trzeba wykonać.",
+        "Pokrycie gałęzi mierzy odsetek wykonanych wyników decyzji. Osiągnięcie 100% pokrycia gałęzi gwarantuje 100% pokrycia instrukcji."
+      ]
+    ]
+  ],
+  [
+    "Przygotuj zatwierdzenie gotowości do wydania",
+    "Skoordynuj końcowe przygotowania do wydania systemu rozliczeniowego SaaS rozwijanego przez wiele zespołów. Uwzględnij śledzenie powiązań, priorytety ryzyka, analizę defektów i utrzymanie automatyzacji testów.",
+    [
+      [
+        "ctfl-q-0011",
+        "Powiązanie śledzenia",
+        "Przechowywanie przypadków testowych bez odwołań do wymagań lub ryzyk",
+        "Utrzymywanie dwukierunkowego śledzenia powiązań między podstawą testów a elementami pracy testowej",
+        "Usuwanie historycznych wyników testów po zakończeniu każdego sprintu",
+        "Pomyśl o analizie wpływu, gdy wymaganie zmienia się pod koniec tygodnia wydania.",
+        "Dwukierunkowe śledzenie powiązań łączy wymagania, testy, defekty i ryzyka, aby zespoły mogły dokładnie oceniać pokrycie i wpływ zmian."
+      ],
+      [
+        "ctfl-q-0058",
+        "Klasyfikacja ryzyka",
+        "Traktowanie opóźnień harmonogramu i uszkodzenia bazy danych jako identycznych ryzyk",
+        "Oddzielenie ryzyk projektu od ryzyk jakości produktu przed planowaniem",
+        "Śledzenie wyłącznie ryzyk technicznych i pomijanie braków kadrowych",
+        "Odróżnij zagrożenia dla zdolności dostarczenia od zagrożeń dla jakości oprogramowania.",
+        "Ryzyka projektu wpływają na harmonogram, budżet lub zasoby, natomiast ryzyka produktu bezpośrednio zagrażają jakości lub działaniu dostarczonego systemu."
+      ],
+      [
+        "ctfl-q-0068",
+        "Jakość raportu o defekcie",
+        "Utworzenie jednostronicowego zgłoszenia z informacją, że płatność chyba nie działa",
+        "Podanie kroków odtworzenia, oczekiwanych i rzeczywistych wyników oraz danych o środowisku",
+        "Dołączenie wyłącznie zrzutu ekranu bez wersji kompilacji ani dzienników",
+        "Zastanów się, jakich informacji programista potrzebuje, aby od razu odtworzyć i odizolować awarię.",
+        "Przydatne raporty o defektach zawierają kroki odtworzenia, oczekiwane i rzeczywiste wyniki, wersję kompilacji, szczegóły środowiska oraz dowody pomocnicze."
+      ],
+      [
+        "ctfl-q-0076",
+        "Trwałość automatyzacji",
+        "Zamrożenie testów automatycznych na zawsze po ich pierwszym utworzeniu",
+        "Zaplanowanie bieżących prac utrzymaniowych w miarę zmian wymagań i interfejsów",
+        "Wyłączanie niezaliczonych kontroli automatycznych za każdym razem, gdy sprint się opóźnia",
+        "Przypomnij sobie długoterminowe ryzyko traktowania zautomatyzowanych elementów pracy testowej jako jednorazowego zadania.",
+        "Przeznaczenie zasobów na utrzymanie zapobiega degradacji zestawu testów i wynikom fałszywie dodatnim w miarę rozwoju testowanego systemu."
+      ]
+    ]
+  ]
+]

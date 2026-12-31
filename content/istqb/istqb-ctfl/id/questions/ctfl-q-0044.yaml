@@ -1,0 +1,55 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: 'Perhatikan cuplikan pemesanan ulang gudang dengan dua keputusan: `read stock; if (stock < 10) { send_alert(''low'');
+  if (stock == 0) { block_orders(); } } log_check();`. Anggap setiap `if` memiliki dua hasil cabang (True dan False), sehingga
+  total ada 4 hasil cabang.'
+question: Berapa jumlah minimum kasus uji yang diperlukan untuk mencapai cakupan pernyataan 100% dan cakupan cabang 100%,
+  secara berurutan?
+options:
+- id: a
+  text: 1 untuk cakupan pernyataan; 2 untuk cakupan cabang.
+- id: b
+  text: 1 untuk cakupan pernyataan; 3 untuk cakupan cabang.
+- id: c
+  text: 2 untuk cakupan pernyataan; 3 untuk cakupan cabang.
+- id: d
+  text: 3 untuk cakupan pernyataan; 4 untuk cakupan cabang.
+answer:
+- b
+explanation:
+  correct: Satu pengujian (`stock=0`) menjalankan setiap pernyataan (cakupan pernyataan 100%) karena kedua isi `if` dijalankan.
+    Namun, `stock=0` hanya mencakup D1-True dan D2-True (2/4 = 50% cakupan cabang). Tambahkan `stock=5` (D1-True, D2-False)
+    dan `stock=15` (D1-False) untuk mencakup keempat hasil cabang. Jadi diperlukan 3 pengujian untuk cakupan cabang 100%.
+  wrong:
+    a: Tidak ada pasangan pengujian yang dapat mencakup ketiga jalur yang saling eksklusif (D1-False, D1-True/D2-False, dan
+      D1-True/D2-True).
+    c: Hanya 1 pengujian (`stock=0`) yang diperlukan untuk cakupan pernyataan 100%, bukan 2.
+    d: Cakupan pernyataan maupun cabang tidak memerlukan masing-masing 3 atau 4 pengujian; jumlah minimumnya 1 dan 3.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

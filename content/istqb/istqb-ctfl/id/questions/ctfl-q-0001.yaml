@@ -1,0 +1,56 @@
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Tim mobile banking menemukan transfer duplikat yang muncul sesekali selama pengujian batch malam. Seorang pengembang
+  membuka layanan transfer, memeriksa loop percobaan ulang, mengubah pemeriksaan idempotensi, lalu meminta tester menjalankan
+  kembali skenario yang gagal.
+question: Pernyataan mana yang dengan tepat membedakan pengujian dari debugging dalam skenario ini?
+options:
+- id: a
+  text: Mendeteksi transfer duplikat dan memeriksa perbaikannya adalah pengujian; mendiagnosis dan memperbaiki loop percobaan
+    ulang adalah debugging.
+- id: b
+  text: Memeriksa loop percobaan ulang dan mengubah pemeriksaan idempotensi merupakan aktivitas pengujian dinamis.
+- id: c
+  text: Debugging selesai segera setelah tester mencatat kegagalan transfer duplikat di pelacak.
+- id: d
+  text: Pengujian dan debugging adalah tugas yang sama, dilakukan dengan jabatan kerja yang berbeda.
+answer:
+- a
+explanation:
+  correct: Pengujian mengungkap kegagalan yang disebabkan oleh cacat dan memverifikasi bahwa perbaikannya berfungsi melalui
+    pengujian konfirmasi. Debugging adalah aktivitas pengembangan yang mencakup mereproduksi kegagalan, menemukan akar
+    penyebabnya dalam kode, memperbaiki cacat, dan melakukan pemeriksaan awal sebelum menyerahkannya kembali untuk pengujian
+    konfirmasi.
+  wrong:
+    b: Memeriksa kode dan mengubah logika idempotensi untuk menghilangkan cacat merupakan pekerjaan debugging. Pengujian
+      dinamis menjalankan perangkat lunak untuk mengamati perilakunya.
+    c: Mencatat kegagalan hanya melaporkan gejala yang ditemukan. Debugging masih perlu menyelidiki akar penyebab dalam kode
+      dan memperbaiki cacat tersebut.
+    d: Pengujian bertujuan mengungkap kegagalan dan menilai kualitas, sedangkan debugging menemukan serta memperbaiki
+      penyebab kegagalan. Keduanya tetap merupakan aktivitas berbeda meskipun dilakukan oleh orang yang sama.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

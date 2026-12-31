@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: "Ein System zur Bearbeitung von Versicherungsfällen umfasst 18 Microservices. Historische Daten zu Produktionsvorfällen zeigen, dass 78 % der schwerwiegenden Defekte des letzten Jahres aus nur zwei Services stammten: Tarifberechnung und Übertrag des Selbstbehalts."
+question: "Wie sollte die Testleitung das Prinzip „Defekte häufen sich an bestimmten Stellen“ bei der Planung des nächsten Releases anwenden?"
+options:
+  - { id: a, text: "Die anderen 16 Microservices vollständig vom Test auslassen, weil sie selten ausfallen." }
+  - { id: b, text: "Die festen Teststunden aus Gründen der Fairness gleichmäßig auf alle 18 Microservices verteilen." }
+  - { id: c, text: "Mehr Testaufwand und risikobasierte Abdeckung auf Tarifberechnung und Selbstbehalt konzentrieren und andernorts Basistests beibehalten." }
+  - { id: d, text: "Die Regressionstestsuite dieser zwei Services einfrieren, damit vorhandene Tests unverändert bleiben." }
+answer: [c]
+explanation:
+  correct: "Da sich Defekte tendenziell in wenigen komplexen oder häufig geänderten Modulen häufen, sollte der Testaufwand anteilig auf Services mit höherem Risiko konzentriert werden. Eine angemessene Basisabdeckung des übrigen Systems bleibt trotzdem erforderlich."
+  wrong:
+    a: "Die übrigen 16 Services zu ignorieren lässt Risiken unbeobachtet. Die Defekthäufung steuert die Priorisierung, nicht den vollständigen Verzicht."
+    b: "Gleicher Aufwand ignoriert die bekannte Defektkonzentration und testet die Bereiche mit dem höchsten Risiko zu wenig."
+    d: "Eine eingefrorene Testsuite missachtet das Prinzip „Tests nutzen sich ab“ und untersucht sich entwickelnde Defekte in den betroffenen Services nicht."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,56 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Una build CI fallisce inaspettatamente anche se nessuno script di test è cambiato. L'indagine rivela che un collega
+  ha aggiornato senza tracciamento delle versioni un file JSON condiviso con le aliquote fiscali di staging, compromettendo
+  la riproducibilità della regressione.
+question: Quale disciplina serve specificamente a prevenire modifiche non gestite e preservare l'integrità delle versioni
+  tra testware e ambienti?
+options:
+- id: a
+  text: Previsione degli errori
+- id: b
+  text: Gestione della configurazione
+- id: c
+  text: Testing basato su checklist
+- id: d
+  text: Alpha testing
+answer:
+- b
+explanation:
+  correct: La gestione della configurazione identifica in modo univoco gli elementi di configurazione, ne controlla versioni
+    e modifiche e ne stabilisce le baseline. Gli elementi possono includere codice, script e dati di test, file di configurazione
+    e ambienti. Questo mantiene i risultati dei test riproducibili e tracciabili.
+  wrong:
+    a: La previsione degli errori usa l’esperienza per anticipare i difetti probabili, ma non tiene sotto controllo le versioni
+      dei file condivisi.
+    c: Le checklist aiutano a ricordare gli aspetti da coprire nei test, ma non tracciano le revisioni dei file.
+    d: L’alpha testing verifica internamente le funzionalità prima del rilascio con il coinvolgimento degli utenti; non gestisce
+      le versioni degli elementi.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Pendant l’inspection formelle de la logique d’alerte d’un système de commande de vol, une personne maintient la
+  réunion dans les délais, arbitre les désaccords entre deux ingénieurs expérimentés et veille à ce que les réviseurs juniors
+  puissent s’exprimer librement.
+question: Quel rôle de revue formelle cette personne joue-t-elle ?
+options:
+- id: a
+  text: Modérateur ou facilitateur
+- id: b
+  text: Auteur
+- id: c
+  text: Secrétaire ou rapporteur
+- id: d
+  text: Responsable
+answer:
+- a
+explanation:
+  correct: Le modérateur ou facilitateur conduit efficacement la réunion de revue, gère le temps, arbitre les conflits et
+    maintient un environnement sûr où chaque réviseur peut contribuer librement.
+  wrong:
+    b: L’auteur crée le produit d’activité examiné, puis le corrige.
+    c: Le secrétaire ou rapporteur rassemble les anomalies et consigne les décisions de revue ainsi que les nouveaux problèmes
+      identifiés.
+    d: Le responsable décide de l’exécution de la revue et alloue les ressources, le budget et le temps, au lieu de faciliter
+      la réunion.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某测试人员审查货运跟踪端点的 API 契约，在设计具体输入值之前，先识别可测试的具体条件，例如过期的跟踪号码和时区偏移。
+question: 测试人员正在执行哪项测试活动？
+options:
+- id: a
+  text: 测试实施
+- id: b
+  text: 测试执行
+- id: c
+  text: 测试完成
+- id: d
+  text: 测试分析
+answer:
+- d
+explanation:
+  correct: 测试分析会检查测试依据（例如 API 契约），识别可测试功能并定义优先级明确的测试条件，也就是“测试什么”。
+  wrong:
+    a: 测试实施会在设计之后构建测试数据、测试脚本和测试执行日程等测试工作产品。
+    b: 测试执行会对测试对象运行准备好的测试用例，并比较实际结果和预期结果。
+    c: 测试完成会在测试结束后归档测试工作产品、总结经验并生成测试完成报告。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

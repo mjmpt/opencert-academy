@@ -1,0 +1,56 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Dans un espace de travail Fabric, un ingénieur analytique surveille la télémétrie d’une application stockée dans
+  une base de données KQL Eventhouse, ainsi que les journaux d’erreurs conservés dans un espace de travail Azure Monitor Log
+  Analytics.
+question: Quel élément Fabric Real-Time Intelligence permet à l’ingénieur d’exécuter des requêtes KQL entre services sur Eventhouse
+  et l’espace de travail Azure Monitor Log Analytics ?
+options:
+- id: a
+  text: Éditeur de requêtes visuelles
+- id: b
+  text: KQL queryset
+- id: c
+  text: Point de terminaison XMLA de modèle sémantique
+- id: d
+  text: Vue de requête DAX
+answer:
+- b
+explanation:
+  correct: Un KQL queryset dans Fabric Real-Time Intelligence exécute des requêtes KQL sur Eventhouse et les bases de données
+    KQL. Il prend aussi directement en charge les requêtes entre services vers les espaces de travail Azure Monitor Log Analytics
+    et les ressources Application Insights.
+  wrong:
+    a: L’éditeur de requêtes visuelles se connecte aux entrepôts Fabric, aux points de terminaison d’analyse SQL et aux bases
+      de données mises en miroir via la vue diagramme Power Query, pas à Azure Monitor Log Analytics.
+    c: Le point de terminaison XMLA sert aux requêtes sur les modèles sémantiques Power BI et à la gestion de leurs métadonnées,
+      pas aux requêtes KQL entre services.
+    d: La vue de requête DAX exécute des requêtes DAX sur un modèle sémantique Power BI, pas sur Azure Monitor Log Analytics.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

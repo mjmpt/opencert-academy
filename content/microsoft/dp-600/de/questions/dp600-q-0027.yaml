@@ -1,0 +1,52 @@
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Analytics Engineer tritt einem großen Fabric-Mandanten bei. Er möchte einen vorhandenen, zertifizierten Kunden-Lakehouse
+  finden und Elemente aus drei Workspaces nebeneinander untersuchen, bevor er neue Ingestionsaufträge erstellt.
+question: Wo im OneLake-Katalog sollte der Entwickler diese Suche durchführen?
+options:
+- id: a
+  text: Auf der Registerkarte Explore mit Suchfiltern und dem object explorer
+- id: b
+  text: Auf der Registerkarte Secure mit einem Filter für die Kapazitäts-SKU
+- id: c
+  text: In der Liste Microsoft sources im Real-Time hub
+- id: d
+  text: Auf der Seite Manage connections and gateways
+answer:
+- a
+explanation:
+  correct: Die Registerkarte Explore ist die standardmäßige Suchoberfläche des OneLake-Katalogs. Dort kann man nach Bestätigungsstatus
+    filtern, Details zu Elementen prüfen und im object explorer mehrere Workspaces nebeneinander durchsuchen.
+  wrong:
+    b: Die Registerkarte Secure konzentriert sich auf Zugriffsverwaltung und Datenschutz, nicht auf die Suche nach Elementen
+      über mehrere Workspaces hinweg.
+    c: Der Real-Time hub katalogisiert Streamingdaten und Ereignisfeeds, keine Batch-Lakehouses.
+    d: Manage connections and gateways listet Verbindungsinformationen für Quelldaten auf, keine kuratierten Fabric-Lakehouses.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

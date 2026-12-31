@@ -1,0 +1,48 @@
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 자동 API 테스트에서 예상하지 못한 통화 반올림 차이가 발견됩니다. 테스터는 핸들러를 작성한 개발자를 탓하지 않고 정확한 입력, 소수점, 기대 원장 규칙을 담은 차분하고 사실적인 결함 보고서를 작성합니다.
+question: 테스터가 보여 주는 필수 테스트 기술은 무엇입니까?
+options:
+- id: a
+  text: 맥락을 조사하지 않고 정적 분석 규칙을 맹목적으로 따르기.
+- id: b
+  text: 티켓만 인계해 QA와 개발자 간 소통 없애기.
+- id: c
+  text: 결함 보고 시 정중하고 건설적으로 소통하며 전문가다운 외교력 발휘하기.
+- id: d
+  text: 모든 반올림 문제를 프로덕션 배포 후까지 미루기.
+answer:
+- c
+explanation:
+  correct: 효과적인 테스터는 분석적 엄밀성과 건설적인 소통을 함께 발휘합니다. 개인을 공격하지 않고 사실을 객관적으로 보고해 발견 사항이 수용되고 빠르게 수정되도록 합니다.
+  wrong:
+    a: 테스터는 도구 경보를 맹신하는 것이 아니라 런타임 동작을 신중히 평가하고 있습니다.
+    b: 좋은 테스터는 개발자를 티켓 뒤에 가두지 않고 열린 협업을 촉진합니다.
+    d: 알려진 금융 반올림 결함을 프로덕션 배포 뒤로 미루면 고객과 규제에 심각한 위험이 생깁니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un fabricant industriel collecte 180,000 événements JSON de télémétrie de capteurs par seconde depuis des robots
+  d’usine. Il a besoin d’un filtrage interactif en moins d’une seconde, d’alertes d’anomalie et d’une recherche en texte libre
+  dans les journaux des périodes opérationnelles récentes.
+question: Quel stockage de données Fabric doit être la destination principale de ces événements ?
+options:
+- id: a
+  text: Eventhouse (base de données KQL)
+- id: b
+  text: Fabric Data Warehouse avec COPY INTO toutes les heures
+- id: c
+  text: Modèle sémantique Power BI Import avec DirectQuery désactivé
+- id: d
+  text: Table de préparation Dataflow Gen2
+answer:
+- a
+explanation:
+  correct: Un Eventhouse avec bases de données KQL est conçu pour la télémétrie de flux à haut débit, le JSON imbriqué, l’indexation
+    du texte libre et l’analytique interactive des séries temporelles en moins d’une seconde.
+  wrong:
+    b: Des chargements Warehouse par lots toutes les heures ajoutent trop de latence et ne fournissent ni l’ingestion de flux
+      KQL ni l’indexation.
+    c: Un modèle sémantique Import s’actualise selon une planification et ne peut pas ingérer en temps réel 180,000 événements
+      JSON par seconde.
+    d: Dataflow Gen2 est conçu pour les transformations Power Query par lots, pas pour l’ingestion d’événements à haut débit.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

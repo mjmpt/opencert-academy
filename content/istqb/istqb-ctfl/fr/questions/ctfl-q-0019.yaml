@@ -1,0 +1,54 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Après un sprint chaotique où trois correctifs urgents ont atteint la production, une équipe Scrum se réunit pour
+  sa rétrospective de sprint. Les testeurs indiquent que des environnements de test instables ont consommé 40 % du temps de
+  vérification.
+question: Quel est l’objectif principal de la discussion des problèmes de test pendant une rétrospective ?
+options:
+- id: a
+  text: Repérer les causes profondes des inefficacités du processus et convenir d’améliorations concrètes pour les prochains
+    sprints.
+- id: b
+  text: Attribuer individuellement la faute aux ingénieurs à l’origine des correctifs urgents.
+- id: c
+  text: Remplacer la définition de terminé par des approbations verbales ponctuelles.
+- id: d
+  text: Exécuter des tests de régression exploratoires en direct pendant la réunion de rétrospective.
+answer:
+- a
+explanation:
+  correct: Les rétrospectives permettent à l’équipe d’examiner ce qui a bien ou mal fonctionné, de diagnostiquer les causes
+    profondes des problèmes récurrents, comme les environnements instables, et de s’engager sur des améliorations concrètes
+    du processus.
+  wrong:
+    b: Blâmer des personnes nuit à la sécurité psychologique et empêche l’apprentissage honnête sur les causes profondes.
+    c: Les rétrospectives renforcent les normes partagées, comme la définition de terminé, au lieu de les abandonner.
+    d: Une rétrospective est une discussion d’inspection et d’adaptation, pas une séance d’exécution des tests.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

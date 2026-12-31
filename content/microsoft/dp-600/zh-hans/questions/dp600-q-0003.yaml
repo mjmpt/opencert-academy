@@ -1,0 +1,48 @@
+id: dp600-q-0003
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 工作区 Admin 通过 Share 对话框共享 Fabric Warehouse 给外部审计组，并且未选中任何额外权限复选框。审计人员可以连接 SQL analytics endpoint，但查询任何表或视图时都会收到权限错误。
+question: 应采取哪项操作，仅授予审计人员读取 `dbo.vw_AuditSummary` 的权限，而不公开 warehouse 中的其他表？
+options:
+- id: a
+  text: 编辑 Share 对话框并为 warehouse 启用 ReadAll。
+- id: b
+  text: 保留 warehouse 的默认 Read 权限，并在 warehouse 的 T-SQL 中为审计组执行 `GRANT SELECT ON dbo.vw_AuditSummary`。
+- id: c
+  text: 将审计组作为 Contributor 添加到工作区，以便他们运行 SQL 查询。
+- id: d
+  text: 编辑 Share 对话框并为 warehouse 启用 ReadData，这样所有视图都可查询。
+answer:
+- b
+explanation:
+  correct: 共享 warehouse 且不选择额外选项时，会授予默认 Read 权限（相当于 SQL CONNECT），只允许连接。通过 T-SQL 对 dbo.vw_AuditSummary 授予 SELECT，可按最小特权原则仅开放获准的视图。
+  wrong:
+    a: ReadAll 会通过 OneLake API 和 Spark 暴露原始 Delta 文件及数据，无法将访问限制在单个 SQL 视图。
+    c: Contributor 会授予整个工作区中所有项的完整创作和读取权限。
+    d: ReadData 会授予通过 T-SQL 读取 warehouse 中所有表和视图的权限，暴露范围超过 dbo.vw_AuditSummary。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the equivalent of connect permissions in sql server
+  - grant access
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - manage object-level security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

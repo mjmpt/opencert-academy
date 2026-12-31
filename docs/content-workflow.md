@@ -2,6 +2,11 @@
 
 Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
 
+## Before starting a translation
+- Confirm that candidates can sit the current exam code or version in the proposed language. Use the vendor's or certification body's exam page, or an official listing from an authorized exam provider or regional member board. The listing must identify the exam language, not just the language of the booking page.
+- Record the source URL, date checked and any provider or country limits in the exam registry before starting. A translated syllabus, training course or site interface is not evidence that the exam is offered in that language. If availability is unconfirmed, do not translate.
+- If a language is withdrawn, do not create or expand an active edition for it. For published material, follow the archive policy described in `README.md`.
+
 ## Where things go
 - Exam facts: `data/exam-registry.yaml` (original 7 exams) or **one file per exam in `data/exams/<exam-id>.yaml`** with the same shape:
   ```yaml
@@ -27,7 +32,7 @@ Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.
             - id: az104-1.1
               name: "<vendor wording>"
   ```
-  Copy every value from the vendor's own page (fetch it). Unknown stays `not stated` or `to confirm`. Look at the existing entries in `data/exam-registry.yaml` for real examples. CompTIA and ISC2 forbid reproducing their objective bullets: use domain and objective titles only.
+  Verify values on the vendor's own page (fetch it). For `exam_languages`, use the sources listed under Before starting a translation. Unknown stays `not stated` or `to confirm`. Look at the existing entries in `data/exam-registry.yaml` for real examples. CompTIA and ISC2 forbid reproducing their objective bullets: use domain and objective titles only.
 - Lessons: `content/<vendor>/<exam>/<lang>/lessons/<prefix>-l-<d>.<o>.md`. Questions: `content/<vendor>/<exam>/<lang>/questions/<prefix>-q-0001.yaml`.
   Examples to copy the shape from: `content/comptia/secplus-v8/en/` (English), `content/aws/clf-c02/pt-br/` (translation files).
 - Course introduction: `content/<vendor>/<exam>/<lang>/intro.md`, front matter `exam`, `lang`, `level`, `summary` (one or two sentences, shown on catalog tiles and search), `audience`, `goal`, `topics` (list of 4 to 6), `origin`, `status`, `sources` (the vendor's exam or training page), then a short "what to expect" body. Our own words; the English file needs at least one source. Translated intros include a `domain_names` map keyed by registry domain ID. These headings appear in course outlines, lessons and practice results. Keep the summary, audience, goal, topics and body in the study language.

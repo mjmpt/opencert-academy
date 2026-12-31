@@ -1,0 +1,54 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe QA qui audite le contrôleur d’un thermostat IoT intégré doit tester un code complexe de régulation thermique.
+  Les exigences sont générales, mais la certification réglementaire exige de démontrer que les branches internes ont été exercées.
+question: Quelle catégorie de techniques de test utilise précisément la structure interne du code pour dériver des tests et
+  mesurer la couverture ?
+options:
+- id: a
+  text: Techniques de test fondées sur l’expérience
+- id: b
+  text: Approches de test fondées sur la collaboration
+- id: c
+  text: Test de transition d’état
+- id: d
+  text: Techniques de test boîte blanche
+answer:
+- d
+explanation:
+  correct: Les techniques boîte blanche (fondées sur la structure) examinent la structure interne du code, l’architecture
+    ou les flux de données pour dériver les tests et mesurer la couverture, par exemple celle des instructions et des branches.
+  wrong:
+    a: Les techniques fondées sur l’expérience s’appuient sur l’intuition, les listes de contrôle et les défauts passés plutôt
+      que sur la structure du code.
+    b: Les approches fondées sur la collaboration alignent les équipes autour des récits utilisateur et des critères d’acceptation
+      communs avant ou pendant le codage.
+    c: Le test de transition d’état est une technique boîte noire qui modélise les états, les événements et les transitions.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

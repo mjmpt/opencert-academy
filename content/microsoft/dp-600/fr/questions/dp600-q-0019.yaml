@@ -1,0 +1,55 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une analyste financière ayant le rôle Viewer ouvre la vue de traçabilité dans un espace de travail Fabric afin d’auditer
+  les serveurs SQL externes en amont qui alimentent le modèle sémantique des rapports mensuels. Les rapports et le modèle
+  sémantique sont visibles, mais les sources de données externes manquent.
+question: Pourquoi les sources de données externes sont-elles masquées pour cette analyste dans la vue de traçabilité ?
+options:
+- id: a
+  text: La vue de traçabilité n’affiche jamais les sources de données, quel que soit le rôle attribué dans Fabric.
+- id: b
+  text: Les utilisateurs ayant le rôle Viewer ne peuvent pas voir les sources de données dans la vue de traçabilité.
+- id: c
+  text: Les sources de données n’apparaissent qu’après la connexion de l’espace de travail à un dépôt Git.
+- id: d
+  text: Les sources de données externes apparaissent uniquement si le modèle sémantique porte un badge de certification Master
+    data.
+answer:
+- b
+explanation:
+  correct: Tout utilisateur ayant un rôle dans l’espace de travail peut ouvrir la vue de traçabilité pour examiner les éléments
+    de cet espace. Toutefois, Fabric masque volontairement les sources de données externes aux utilisateurs ayant le rôle
+    Viewer.
+  wrong:
+    a: Les rôles supérieurs, Contributor, Member et Admin, voient les sources de données en amont situées un niveau en dehors
+      de l’espace de travail dans la vue de traçabilité.
+    c: Chaque espace de travail Fabric dispose automatiquement d’une vue de traçabilité, que l’intégration Git soit activée
+      ou non.
+    d: Les badges de certification ne contrôlent pas la visibilité des sources de données externes dans la vue de traçabilité.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

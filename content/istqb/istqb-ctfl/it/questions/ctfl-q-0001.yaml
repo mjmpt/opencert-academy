@@ -1,0 +1,55 @@
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un team di mobile banking rileva trasferimenti duplicati intermittenti durante i test batch notturni. Uno sviluppatore
+  apre il servizio di trasferimento, esamina il ciclo di retry, modifica il controllo di idempotenza e chiede al tester di
+  ripetere gli scenari non riusciti.
+question: Quale affermazione distingue correttamente il testing dal debugging in questo scenario?
+options:
+- id: a
+  text: Rilevare trasferimenti duplicati e verificare la correzione sono attività di testing; diagnosticare e correggere il
+    ciclo di retry sono attività di debugging.
+- id: b
+  text: Esaminare il ciclo di retry e modificare il controllo di idempotenza sono attività di testing dinamico.
+- id: c
+  text: Il debugging termina non appena il tester registra nel tracker il guasto del trasferimento duplicato.
+- id: d
+  text: Testing e debugging sono attività identiche svolte con titoli professionali diversi.
+answer:
+- a
+explanation:
+  correct: Il testing rileva guasti causati da difetti e verifica che le correzioni funzionino (testing confermativo). Il
+    debugging è l'attività di sviluppo che riproduce un guasto, individua la causa radice nel codice, corregge il difetto
+    ed esegue controlli iniziali prima di restituirlo al testing confermativo.
+  wrong:
+    b: Diagnosticare e modificare il codice di produzione per rimuovere un difetto sono attività di debugging, non di testing
+      dinamico.
+    c: La registrazione di un guasto avviene prima ancora che inizi il debugging. Il debugging analizza e corregge il difetto
+      sottostante.
+    d: CTFL distingue il testing dal debugging come attività separate con obiettivi diversi, anche quando le svolge la stessa
+      persona.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

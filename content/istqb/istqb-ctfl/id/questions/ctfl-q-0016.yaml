@@ -1,0 +1,52 @@
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Pengujian API otomatis menandai ketidaksesuaian pembulatan mata uang yang tidak terduga. Tester menulis laporan
+  cacat yang tenang dan faktual dengan mencantumkan masukan persis, angka desimal, serta aturan buku besar yang diharapkan,
+  tanpa menyalahkan pengembang yang menulis handler.
+question: Keterampilan pengujian penting apa yang ditunjukkan tester?
+options:
+- id: a
+  text: Mengikuti aturan analisis statis secara membuta tanpa menyelidiki konteks.
+- id: b
+  text: Menghilangkan komunikasi QA dengan pengembang melalui serah terima yang hanya memakai tiket.
+- id: c
+  text: Komunikasi yang sopan dan membangun serta diplomasi profesional saat melaporkan cacat.
+- id: d
+  text: Menunda semua masalah pembulatan hingga setelah penerapan produksi.
+answer:
+- c
+explanation:
+  correct: Tester yang efektif memadukan ketelitian analitis dengan komunikasi yang membangun. Mereka melaporkan fakta secara
+    objektif tanpa menyerang individu agar temuan diterima dan segera diperbaiki.
+  wrong:
+    a: Dalam kasus ini tester mengevaluasi perilaku runtime dengan cermat, bukan mempercayai peringatan alat secara membuta.
+    b: Tester yang baik mendorong kolaborasi terbuka, bukan membatasi pengembang di balik tiket.
+    d: Menunda cacat pembulatan finansial yang sudah diketahui hingga produksi akan menimbulkan risiko besar bagi pelanggan
+      dan kepatuhan.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

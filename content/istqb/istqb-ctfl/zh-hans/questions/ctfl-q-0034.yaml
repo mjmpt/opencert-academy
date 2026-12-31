@@ -1,0 +1,48 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 一名测试人员只能查看某电商网站面向公众的用户文档和结账界面，完全无法访问源代码或内部架构。她仅根据输入和预期可观察输出设计测试用例。
+question: 她使用的是哪类测试技术？
+options:
+- id: a
+  text: 白盒（基于结构）测试技术
+- id: b
+  text: 静态代码分析技术
+- id: c
+  text: 黑盒（基于规格说明）测试技术
+- id: d
+  text: 分支覆盖率插桩技术
+answer:
+- c
+explanation:
+  correct: 黑盒（基于规格说明）测试技术根据外部规格说明、需求或已记录的行为导出测试条件和测试用例，无需检查内部结构或源代码。
+  wrong:
+    a: 白盒技术依赖内部代码、架构或控制流结构。
+    b: 静态代码分析直接检查源代码，但不运行系统。
+    d: 分支覆盖率插桩是一种白盒执行度量。
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

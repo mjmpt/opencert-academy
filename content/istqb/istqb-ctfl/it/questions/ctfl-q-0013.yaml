@@ -1,0 +1,53 @@
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Al termine della migrazione di un sistema bancario centrale, il team QA archivia dataset sintetici di account riutilizzabili,
+  registra i difetti minori irrisolti come problemi noti, documenta le lezioni apprese e consegna alla dirigenza un riepilogo
+  formale.
+question: Quale insieme di testware viene prodotto specificamente dall'attività di completamento del test?
+options:
+- id: a
+  text: Charter di test, elenchi di condizioni di test e piani di test iniziali.
+- id: b
+  text: Matrici di tracciabilità create esclusivamente durante l'esecuzione dei test unitari.
+- id: c
+  text: Rapporto di completamento del test, lezioni apprese, azioni di miglioramento e richieste di modifica.
+- id: d
+  text: Generatori di dati di test, suite di test e configurazioni di stub per l'integrazione.
+answer:
+- c
+explanation:
+  correct: Il completamento del test raccoglie i dati delle attività concluse e produce il rapporto di completamento, le lezioni
+    apprese documentate, le azioni di miglioramento e le richieste di modifica o voci del backlog per il lavoro irrisolto.
+  wrong:
+    a: Le condizioni di test appartengono all'analisi del test, i charter alla progettazione o al lavoro esplorativo e i piani
+      iniziali alla pianificazione del test.
+    b: La tracciabilità copre più attività a partire dall'analisi e non viene creata esclusivamente durante il completamento
+      del test.
+    d: Suite, generatori e stub sono prodotti di lavoro dell'implementazione del test.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

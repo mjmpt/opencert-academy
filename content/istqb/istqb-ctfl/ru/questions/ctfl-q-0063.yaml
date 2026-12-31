@@ -1,0 +1,50 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Мониторинг показал, что нестабильная песочница платежей задержала системное тестирование на три полных дня. Руководитель
+  тестирования ставит вперед тесты биллинга с высоким риском, запускает резервную песочницу с заглушками и запрашивает разрешение
+  привлечь одного инженера QA на выходные.
+question: Какую активность управления тестированием представляют эти корректирующие действия?
+options:
+- id: a
+  text: Анализ тестирования
+- id: b
+  text: Планирование статической проверки
+- id: c
+  text: Передача риска
+- id: d
+  text: Контроль тестирования
+answer:
+- d
+explanation:
+  correct: Контроль тестирования принимает конкретные корректирующие или управляющие меры на основании данных мониторинга,
+    например, меняет приоритет тестов, среду, распределение персонала или график, чтобы тестирование не отклонялось от целей.
+  wrong:
+    a: Анализ тестирования выявляет тестовые условия на основе тестовой основы.
+    b: Планирование статической проверки назначает проверки документов или кода, а не реагирует на текущие задержки выполнения.
+    c: Смена приоритетов тестов и добавление резервной среды снижают риск, а не передают его внешней стороне.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

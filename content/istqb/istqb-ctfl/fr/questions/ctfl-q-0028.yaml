@@ -1,0 +1,53 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une responsable QA veut introduire les tests statiques dans une plateforme logistique qui attend actuellement les
+  builds de préproduction avant de tester quoi que ce soit.
+question: Quel produit d’activité NE PEUT PAS être évalué directement par un test statique ?
+options:
+- id: a
+  text: Une spécification d’exigences décrivant les règles applicables aux cargaisons dangereuses.
+- id: b
+  text: Un script de migration de base de données et un diagramme d’architecture.
+- id: c
+  text: Un micrologiciel chiffré d’un tiers, disponible uniquement comme équipement opérationnel opaque, sans spécifications
+    ni code lisibles.
+- id: d
+  text: Une suite de tests automatisés écrite en Python.
+answer:
+- c
+explanation:
+  correct: 'Presque tout produit d’activité lisible par une personne peut faire l’objet de tests statiques : exigences, diagrammes,
+    code, scripts de test et contrats. Un binaire fermé illisible ou un équipement opaque sans artefacts inspectables ne peut
+    être évalué que par des tests dynamiques.'
+  wrong:
+    a: Les spécifications d’exigences se prêtent bien aux revues précoces et à l’analyse statique des ambiguïtés.
+    b: Les scripts de migration SQL et les diagrammes d’architecture peuvent tous deux être examinés et analysés statiquement.
+    d: Les scripts de test sont eux-mêmes des artefacts de code ou de texte adaptés aux revues par les pairs et à l’analyse
+      statique.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

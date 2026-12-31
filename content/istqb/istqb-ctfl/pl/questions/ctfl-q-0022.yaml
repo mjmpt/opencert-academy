@@ -1,0 +1,54 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Przed zatwierdzeniem nowej wersji aplikacji bankowej na urządzenia mobilne zespół bezpieczeństwa sprawdza, czy napastnik
+  z prawidłowym tokenem sesji o niskich uprawnieniach może odczytać historię konta innego klienta. Zespół wydajności mierzy
+  czasy odpowiedzi przy 10 000 równoczesnych logowań.
+question: Jak klasyfikować oba testy według rodzajów testów CTFL v4.0?
+options:
+- id: a
+  text: Testy niefunkcjonalne
+- id: b
+  text: Testy jednostkowe białoskrzynkowe
+- id: c
+  text: Testy funkcjonalne
+- id: d
+  text: Testy potwierdzające
+answer:
+- a
+explanation:
+  correct: Bezpieczeństwo, czyli blokowanie nieuprawnionego dostępu, oraz efektywność wydajnościowa, czyli czasy odpowiedzi
+    pod obciążeniem, oceniają jakość działania systemu, a nie tylko to, jaką funkcję biznesową zapewnia. Oba są testami niefunkcjonalnymi.
+  wrong:
+    b: Oba testy oceniają zachowanie systemu, a nie izolowane moduły kodu.
+    c: Testy funkcjonalne sprawdzają, co system robi, na przykład czy przelewa środki. Bezpieczeństwo i wydajność pod obciążeniem
+      to cechy jakościowe oceniane testami niefunkcjonalnymi.
+    d: Testowanie potwierdzające sprawdza konkretne poprawki defektów, a nie ogólne cechy bezpieczeństwa lub jakości działania
+      pod obciążeniem.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

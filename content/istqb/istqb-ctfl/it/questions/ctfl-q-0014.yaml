@@ -1,0 +1,55 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un team interfunzionale che sviluppa un'app fedeltà per una compagnia aerea adotta l'approccio whole-team. Sviluppatori,
+  tester e analista aziendale perfezionano insieme le user story, lavorano in coppia sull'automazione dei test e condividono
+  la responsabilità della qualità.
+question: Quale affermazione descrive correttamente l'approccio whole-team?
+options:
+- id: a
+  text: Elimina la necessità di competenze specialistiche di testing nel team.
+- id: b
+  text: Solo i tester dedicati possono scrivere controlli automatizzati o segnalare difetti.
+- id: c
+  text: Vieta il coinvolgimento di specialisti esterni della sicurezza prima della release.
+- id: d
+  text: Ogni membro del team con le competenze necessarie può svolgere qualsiasi attività e tutti condividono la responsabilità
+    della qualità.
+answer:
+- d
+explanation:
+  correct: Nell'approccio whole-team, la qualità è responsabilità collettiva dell'intero team e i membri collaborano tra ruoli,
+    così chiunque abbia le competenze richieste può contribuire a qualsiasi attività.
+  wrong:
+    a: Le competenze specialistiche di testing restano preziose per guidare la strategia basata sul rischio, le tecniche di
+      test e il supporto sulla qualità.
+    b: Riservare le attività di test esclusivamente ai tester dedicati crea silos e contraddice l'approccio whole-team.
+    c: È comunque possibile coinvolgere specialisti indipendenti, come penetration tester, quando un'elevata indipendenza
+      aggiunge valore.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

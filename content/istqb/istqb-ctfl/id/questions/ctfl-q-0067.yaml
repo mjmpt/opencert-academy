@@ -1,0 +1,53 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Seorang pengembang menggabungkan pull request yang mengubah batas laju API di repositori microservices, sementara
+  uji kontrak Playwright terkait berada di folder bersama terpisah tanpa versi. Dua hari kemudian, build cabang utama gagal
+  dengan pernyataan yang saling bertentangan.
+question: Praktik mana yang paling sesuai untuk menyelaraskan manajemen konfigurasi dengan integrasi berkelanjutan?
+options:
+- id: a
+  text: Simpan skrip pengujian di laptop lokal satu penguji untuk mencegah pengeditan tak sengaja.
+- id: b
+  text: Nonaktifkan pemeriksaan kontrak otomatis setiap kali parameter API berubah.
+- id: c
+  text: Kirim berkas pengujian yang diperbarui melalui email secara manual pada akhir setiap kuartal.
+- id: d
+  text: Simpan skrip pengujian, konfigurasi, dan data uji dalam kontrol versi bersama kode aplikasi agar perubahan tetap tersinkron
+    dan dapat ditelusuri.
+answer:
+- d
+explanation:
+  correct: Menyimpan testware, konfigurasi lingkungan, dan kode aplikasi dalam kontrol versi memungkinkan pembaruan atomik,
+    riwayat revisi lengkap, keterlacakan, dan eksekusi CI yang dapat direproduksi di seluruh tim.
+  wrong:
+    a: Penyimpanan lokal saja menciptakan titik kegagalan tunggal dan merusak reproduktibilitas CI.
+    b: Menonaktifkan pemeriksaan menyembunyikan kerusakan kontrak nyata, bukan menyinkronkan testware.
+    c: Email manual tiap kuartal tidak mampu mengikuti commit integrasi berkelanjutan.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

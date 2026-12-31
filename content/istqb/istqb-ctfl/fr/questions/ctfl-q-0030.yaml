@@ -1,0 +1,54 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une architecte produit planifie une réunion structurée pour parcourir une nouvelle spécification de limitation du
+  débit d’API avec les développeurs, les testeurs et les ingénieurs de support. Son principal objectif est d’informer les
+  participants, de recueillir leurs commentaires sur les scénarios et de convenir de l’approche.
+question: Quel type de revue correspond le mieux à ce scénario ?
+options:
+- id: a
+  text: Revue informelle
+- id: b
+  text: Inspection
+- id: c
+  text: Test d’intrusion
+- id: d
+  text: Revue de type walkthrough
+answer:
+- d
+explanation:
+  correct: Une revue de type walkthrough est généralement menée par l’auteur du produit d’activité. Elle vise à expliquer
+    le contenu, parvenir à une compréhension commune, évaluer la qualité et recueillir des idées d’amélioration grâce à des
+    scénarios et à la discussion.
+  wrong:
+    a: Une revue informelle ne suit pas de processus structuré ni de format de réunion défini, comme lors d’une vérification
+      rapide par un collègue.
+    b: L’inspection est le type de revue le plus formel, avec des critères d’entrée et de sortie définis, des listes de contrôle
+      et des mesures. Elle est menée par un modérateur distinct et non par l’auteur.
+    c: Un test d’intrusion est une activité de test dynamique de sécurité, pas un type de revue statique.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur crée `gold.FactSales` dans Fabric Data Warehouse avec `PRIMARY KEY NOT ENFORCED (sales_line_id)`. Un
+  défaut de pipeline exécute ensuite deux fois le même lot quotidien `INSERT INTO gold.FactSales SELECT ...`.
+question: Que se passe-t-il lors de la deuxième exécution identique ?
+options:
+- id: a
+  text: Fabric Data Warehouse annule la deuxième insertion avec une erreur de violation de clé primaire.
+- id: b
+  text: Les lignes en double sont insérées sans avertissement, car les contraintes `PRIMARY KEY` sont uniquement des métadonnées
+    `NOT ENFORCED`.
+- id: c
+  text: Warehouse convertit automatiquement `INSERT` en mise à jour `MERGE`.
+- id: d
+  text: La table passe automatiquement en lecture seule jusqu’à la suppression des doublons.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse accepte les contraintes PRIMARY KEY, UNIQUE et FOREIGN KEY uniquement avec `NOT ENFORCED`.
+    L’unicité n’est pas bloquée à l’écriture et doit être garantie par l’ETL, par exemple avec MERGE ou une suppression suivie
+    d’une insertion transactionnelle.
+  wrong:
+    a: Puisque les contraintes sont NOT ENFORCED, le moteur ne déclenche pas d’erreur de violation de clé primaire.
+    c: INSERT ne se convertit pas implicitement en MERGE.
+    d: Fabric ne verrouille pas les tables et ne les met pas en lecture seule en cas d’insertion de doublons.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

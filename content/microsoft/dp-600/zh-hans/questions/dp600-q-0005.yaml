@@ -1,0 +1,48 @@
+id: dp600-q-0005
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 数据库工程师将 SQL Server 权限脚本迁移到 Fabric Data Warehouse。脚本在 `CREATE USER [analyst@contoso.com] FROM EXTERNAL PROVIDER;` 这一行失败。
+question: 工程师应如何在 Fabric Data Warehouse 中配置 Microsoft Entra 用户的精细 SQL 权限？
+options:
+- id: a
+  text: 删除 `CREATE USER` 并直接运行 `GRANT` 或 `DENY`，系统会自动创建数据库用户；还要确保用户拥有工作区或项级 Read 访问权限，以便连接。
+- id: b
+  text: 切换到 master 系统数据库，运行 `CREATE LOGIN`，然后再执行 `CREATE USER`。
+- id: c
+  text: 在附加到 warehouse 的 PySpark 笔记本中执行 `CREATE USER`，而不是在 SQL 查询编辑器中执行。
+- id: d
+  text: 运行 `ALTER DATABASE` 以启用旧版 SQL 身份验证模式，从而允许 `CREATE USER`。
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse 和 SQL analytics endpoint 不支持显式执行 CREATE USER。执行 GRANT 或 DENY 时会自动创建数据库用户，但该主体仍需要工作区角色或项级 Read 权限才能连接。
+  wrong:
+    b: Fabric Data Warehouse 不会使用 SQL Server 的 master 中 CREATE LOGIN 方式为 Entra 用户配置权限。
+    c: Spark 笔记本不能绕过 warehouse 数据库用户的 T-SQL 功能限制。
+    d: Fabric Data Warehouse 不支持通过启用旧版 SQL 身份验证来使用 CREATE USER。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you can't explicitly run create user in a fabric warehouse or sql analytics endpoint
+  - fabric creates the database user automatically
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you must be an admin or member in your workspace to share an item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

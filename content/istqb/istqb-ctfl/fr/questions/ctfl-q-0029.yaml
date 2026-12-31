@@ -1,0 +1,53 @@
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Pendant un audit de processus, un directeur de livraison demande des raisons concrètes de financer des outils de
+  test statique et des revues par les pairs au lieu de s’appuyer exclusivement sur des tests dynamiques de bout en bout.
+question: Quels DEUX avantages caractérisent les tests statiques par rapport aux tests dynamiques ? Sélectionnez-en DEUX.
+options:
+- id: a
+  text: Mesurer la latence exacte du système avec 20 000 requêtes de production simultanées.
+- id: b
+  text: Détecter directement des défauts dans les exigences ou le code avant même que l’exécution dynamique soit possible.
+- id: c
+  text: Déceler des anomalies telles que du code mort, des pratiques de sécurité risquées ou des contradictions dans les exigences
+    que les tests dynamiques peuvent facilement manquer.
+- id: d
+  text: Éliminer automatiquement tous les faux positifs sans triage humain.
+answer:
+- b
+- c
+explanation:
+  correct: Les tests statiques détectent les défauts plus tôt, même avant l’existence d’un logiciel exécutable. Ils trouvent
+    directement des problèmes tels que le code inaccessible, les violations de normes de codage et les spécifications ambiguës,
+    sans attendre une défaillance à l’exécution.
+  wrong:
+    a: Mesurer la latence réelle en charge exige des tests dynamiques de performance sur un logiciel en cours d’exécution.
+    d: Les outils d’analyse statique génèrent régulièrement des faux positifs qui doivent être examinés par les développeurs
+      ou les testeurs.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

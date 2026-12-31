@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: Fabric 平台所有者希望集中查看其在多个工作区中拥有的所有项的认证覆盖情况、处理治理建议并管理 Fabric 域。
+question: 平台所有者应打开 OneLake catalog 中的哪个体验？
+options:
+- id: a
+  text: Explore 选项卡
+- id: b
+  text: Govern 选项卡
+- id: c
+  text: Secure 选项卡
+- id: d
+  text: Lineage view 工具栏
+answer:
+- b
+explanation:
+  correct: OneLake catalog 中的 Govern 选项卡是集中式体验，可用于了解治理状态、处理建议，以及管理所拥有数据的域、认证覆盖情况和治理设置。
+  wrong:
+    a: Explore 侧重于发现和搜索可重复使用的 Fabric 项。
+    c: Secure 侧重于管理安全状况和访问控制，而不是治理建议和域设置。
+    d: Lineage view 用于显示单个工作区中的项间连接，而不是集中管理 catalog 治理状态。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

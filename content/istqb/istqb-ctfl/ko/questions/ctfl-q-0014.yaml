@@ -1,0 +1,49 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 항공사 로열티 앱을 만드는 다기능 팀은 전체 팀 접근법을 사용합니다. 개발자, 테스터, 비즈니스 분석가는 함께 사용자 스토리를 구체화하고 테스트 자동화를 짝을 지어 수행하며 품질 책임을 공유합니다.
+question: 전체 팀 접근법을 정확히 반영하는 설명은 무엇입니까?
+options:
+- id: a
+  text: 팀에 전문 테스트 지식이 필요하지 않게 합니다.
+- id: b
+  text: 전담 테스터만 자동 점검을 작성하거나 결함을 보고할 수 있습니다.
+- id: c
+  text: 릴리스 준비 과정에 외부 보안 전문가를 참여시키지 못하게 합니다.
+- id: d
+  text: 필요한 기술을 갖춘 팀원은 누구나 어떤 작업이든 수행할 수 있고 모두가 품질 책임을 공유합니다.
+answer:
+- d
+explanation:
+  correct: 전체 팀 접근법에서는 팀 전체가 품질을 공동으로 책임지며 구성원이 역할을 넘어 협력합니다. 필요한 기술을 갖춘 누구나 어떤 작업에도 기여할 수 있습니다.
+  wrong:
+    a: 위험 기반 전략, 테스트 기법, 품질 코칭을 안내하는 전문 테스트 지식은 여전히 가치가 있습니다.
+    b: 테스트 작업을 전담 테스터에게만 제한하면 사일로가 생기며 전체 팀 접근법에 어긋납니다.
+    c: 독립성이 도움이 되는 경우 침투 테스트 담당자 같은 독립 전문가를 참여시킬 수 있습니다.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

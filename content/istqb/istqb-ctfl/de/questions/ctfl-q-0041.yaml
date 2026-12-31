@@ -1,0 +1,54 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: 'Ein Gesundheitsportal bewertet für Online-Rezeptnachbestellungen drei binäre Bedingungen: C1 (Patientenidentität
+  bestätigt), C2 (verbleibende Nachbestellungen > 0) und C3 (Medikament ist kein kontrollierter Wirkstoff). Ist C1 False,
+  wird die Anfrage unabhängig von C2 und C3 immer abgewiesen. Ist C1 True und C2 False, wird sie unabhängig von C3 abgelehnt.
+  Sind C1 und C2 True, wird bei C3=True automatisch genehmigt und bei C3=False zur ärztlichen Prüfung weitergeleitet.'
+question: Wie viele Regeln enthält die minimierte (zusammengefasste) Entscheidungstabelle im Vergleich zur vollständigen Tabelle?
+options:
+- id: a
+  text: 3 zusammengefasste Regeln im Vergleich zu 6 vollständigen Regeln
+- id: b
+  text: 4 zusammengefasste Regeln im Vergleich zu 8 vollständigen Regeln
+- id: c
+  text: 5 zusammengefasste Regeln im Vergleich zu 8 vollständigen Regeln
+- id: d
+  text: 6 zusammengefasste Regeln im Vergleich zu 12 vollständigen Regeln
+answer:
+- b
+explanation:
+  correct: 'Bei 3 binären Bedingungen hat die vollständige Tabelle 2^3 = 8 Regeln. Werden Nichtbeachtungs-Kombinationen zusammengefasst,
+    bleiben 4 Regeln: (F,-,-) Ablehnung (4 Kombinationen), (T,F,-) Abweisung (2 Kombinationen), (T,T,T) automatische Genehmigung
+    (1 Kombination) und (T,T,F) ärztliche Prüfung (1 Kombination). Insgesamt 4+2+1+1 = 8.'
+  wrong:
+    a: Drei binäre Bedingungen ergeben 8 vollständige Kombinationen, nicht 6. Nach dem Zusammenfassen gibt es vier unterschiedliche
+      Regeln.
+    c: C1=F fasst vier Zeilen zu einer Regel zusammen, und (T,F,-) fasst zwei zusammen. Es bleiben genau 4 Regeln, nicht 5.
+    d: Drei binäre Bedingungen können keine 12 Kombinationen ergeben.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

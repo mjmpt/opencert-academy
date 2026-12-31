@@ -1,0 +1,56 @@
+id: dp600-q-0043
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe BI de vente au détail joint actuellement `FactSales` à `DimProduct`, qui est liée à `DimSubcategory`,
+  `DimCategory` et `DimDepartment`. Les rapports sont lents et les utilisateurs ont du mal à naviguer entre les quatre tables
+  de produits.
+question: Quelle modification du modèle dimensionnel suit le mieux les bonnes pratiques de schéma en étoile pour Fabric et
+  Power BI ?
+options:
+- id: a
+  text: Dénormaliser les attributs de sous-catégorie, catégorie et département dans une seule dimension `DimProduct` à structure
+    plate.
+- id: b
+  text: Scinder davantage `DimProduct` en tables distinctes pour la couleur, la taille et la marque.
+- id: c
+  text: Fusionner toutes les adresses clients et descriptions de produits directement dans une table `FactSales` de 5 milliards
+    de lignes.
+- id: d
+  text: Convertir chaque colonne de `FactSales` en `VARCHAR(MAX)` pour réduire la complexité des jointures.
+answer:
+- a
+explanation:
+  correct: Aplatir les hiérarchies en flocon dans une table `DimProduct` dénormalisée réduit les jointures, améliore la compression
+    en colonnes et la facilité d’utilisation, tout en préservant la clarté du schéma en étoile.
+  wrong:
+    b: Ajouter des niveaux de flocon ralentit les requêtes et rend la création de rapports moins pratique.
+    c: Placer des chaînes descriptives larges directement dans des tables de faits massives alourdit les analyses et empêche
+      la réutilisation de dimensions conformes.
+    d: Stocker des mesures et des clés numériques en VARCHAR(MAX) dégrade fortement le stockage et les performances de requête.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

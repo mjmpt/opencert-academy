@@ -1,0 +1,53 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Après qu’une revue de sécurité a signalé une vulnérabilité critique dans l’API de paiement, l’équipe QA conçoit
+  des tests négatifs d’autorisation, demande un test d’intrusion indépendant et exécute chaque nuit des analyses DAST automatisées
+  en préproduction.
+question: Quelle stratégie de contrôle des risques ces tests ciblés illustrent-ils ?
+options:
+- id: a
+  text: Acceptation du risque sans autre action
+- id: b
+  text: Atténuation du risque en réduisant la probabilité que des défauts de sécurité arrivent en production
+- id: c
+  text: Transfert du risque au fournisseur d’hébergement
+- id: d
+  text: Suppression du risque en le retirant du registre
+answer:
+- b
+explanation:
+  correct: 'Les tests ciblés (tests négatifs d’autorisation, tests d’intrusion et DAST) atténuent le risque : ils visent à
+    découvrir et corriger les défauts avant la livraison et diminuent ainsi la probabilité d’une défaillance de sécurité en
+    production.'
+  wrong:
+    a: L’acceptation consiste à ne prendre aucune mesure de correction ou de test parce que le risque est jugé tolérable.
+    c: Le transfert déplace la responsabilité financière ou juridique vers une tierce partie, par exemple une assurance cyber.
+    d: Supprimer un risque du registre ignore une vulnérabilité active au lieu de la contrôler.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

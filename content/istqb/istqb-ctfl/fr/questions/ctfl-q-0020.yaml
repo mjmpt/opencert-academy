@@ -1,0 +1,57 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: 'Deux microservices d’une plateforme de livraison de colis échangent des événements d’expédition via un broker de
+  messages. Le schéma de charge utile correspond aux simulations des tests unitaires, mais l’intégration réelle échoue : un
+  service sérialise les horodatages en millisecondes depuis l’époque Unix, tandis que l’autre attend des chaînes ISO 8601.'
+question: Quel niveau de test est spécialement conçu pour détecter les défauts d’interaction et d’interface entre ces deux
+  microservices ?
+options:
+- id: a
+  text: Test de composants
+- id: b
+  text: Test d’acceptation utilisateur
+- id: c
+  text: Test d’intégration de composants
+- id: d
+  text: Test alpha
+answer:
+- c
+explanation:
+  correct: Le test d’intégration de composants se concentre sur les interfaces, formats de données, protocoles et interactions
+    entre composants logiciels ou microservices intégrés. Il détecte les incompatibilités que des tests unitaires isolés avec
+    simulations peuvent manquer.
+  wrong:
+    a: Le test de composants, ou test unitaire, isole un seul composant à l’aide de stubs ou de mocks. De vrais contrats incompatibles
+      peuvent donc lui échapper.
+    b: Le test d’acceptation utilisateur vérifie l’adéquation métier de bout en bout du point de vue de l’utilisateur, et
+      non les contrats de sérialisation internes des microservices.
+    d: Le test alpha est un test d’acceptation effectué par des utilisateurs potentiels ou du personnel interne sur le site
+      du fournisseur avant une diffusion plus large.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

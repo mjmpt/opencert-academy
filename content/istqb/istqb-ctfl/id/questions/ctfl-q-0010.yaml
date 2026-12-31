@@ -1,0 +1,52 @@
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Seorang tester meninjau kontrak API untuk endpoint pelacakan kargo dan mengidentifikasi kondisi yang dapat diuji,
+  seperti nomor pelacakan kedaluwarsa dan offset zona waktu, sebelum merancang nilai masukan konkret.
+question: Aktivitas pengujian apa yang sedang dilakukan tester?
+options:
+- id: a
+  text: Implementasi pengujian
+- id: b
+  text: Eksekusi pengujian
+- id: c
+  text: Penyelesaian pengujian
+- id: d
+  text: Analisis pengujian
+answer:
+- d
+explanation:
+  correct: Analisis pengujian memeriksa basis pengujian, seperti kontrak API, untuk mengidentifikasi fitur yang dapat diuji
+    dan menentukan kondisi pengujian yang diprioritaskan, yaitu 'apa yang diuji'.
+  wrong:
+    a: Implementasi pengujian menyusun testware seperti data pengujian, skrip pengujian, dan jadwal eksekusi setelah desain.
+    b: Eksekusi pengujian menjalankan kasus pengujian yang telah disiapkan terhadap objek pengujian dan membandingkan hasil
+      aktual dengan hasil yang diharapkan.
+    c: Penyelesaian pengujian mengarsipkan testware, mencatat pelajaran, dan menghasilkan laporan penyelesaian setelah pengujian
+      berakhir.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

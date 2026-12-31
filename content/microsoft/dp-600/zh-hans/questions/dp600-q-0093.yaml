@@ -1,0 +1,50 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一名安全工程师将读取 Fabric Warehouse 的语义模型迁移到 **Direct Lake on OneLake**。此前，各地区经理依靠在 Warehouse 的 SQL 分析终结点上配置的 T-SQL 行级安全性（RLS）来限制行。迁移后，使用
+  SSO 的经理看到了未授权的行，或遇到权限错误。
+question: 为什么 T-SQL RLS 不再生效？团队应如何管理 Direct Lake on OneLake 的行访问权限？
+options:
+- id: a
+  text: Direct Lake on OneLake 忽略自动框架化更新；改为安排每晚执行完整 Import 刷新。
+- id: b
+  text: Direct Lake on OneLake 会绕过 SQL 分析终结点，不会评估 SQL 终结点 RLS；配置语义模型 RLS（强烈建议配合固定身份云连接），或改用 Direct Lake on SQL analytics endpoint。
+- id: c
+  text: Direct Lake on OneLake 仅支持在没有 Fabric 容量 SKU 的 Power BI Pro 共享工作区中使用 RLS。
+- id: d
+  text: 对于 Direct Lake on OneLake 模型，T-SQL RLS 要求将 `directLakeBehavior` 设为 `DirectQueryOnly`。
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake 会直接从 OneLake 存储读取 Delta Parquet 文件，不会调用 SQL 分析终结点，因此不会强制执行 SQL 终结点上的 RLS、CLS 和 OLS。要正确管理行级访问权限，应实施语义模型
+    RLS（建议搭配固定身份云连接），或者在必须直接通过 DirectQuery 回退遵循 SQL RLS 时，改用 Direct Lake on SQL analytics endpoint。
+  wrong:
+    a: 框架化计划控制元数据快照的新旧程度，不控制 SQL RLS 的强制执行。
+    c: Direct Lake 需要 Fabric 容量订阅（F SKU），不能用于 Power BI Pro 共享工作区。
+    d: Direct Lake on OneLake 不会通过 SQL 分析终结点回退到 DirectQuery，因此 `DirectQueryOnly` 无法让它通过 T-SQL RLS 进行路由。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一位工程师在 Fabric Data Warehouse 中创建了 `gold.FactSales`，并添加 `PRIMARY KEY NOT ENFORCED (sales_line_id)`。之后，管道故障导致同一个每日
+  `INSERT INTO gold.FactSales SELECT ...` 批次被执行两次。
+question: 第二个相同批次执行时会发生什么？
+options:
+- id: a
+  text: Fabric Data Warehouse 回滚第二次插入，并报告主键冲突错误。
+- id: b
+  text: 由于 `PRIMARY KEY` 约束只是 `NOT ENFORCED` 的元数据，重复行会被直接插入而不会报错。
+- id: c
+  text: Warehouse 会自动将 `INSERT` 转换为 `MERGE` upsert。
+- id: d
+  text: 表会自动切换为只读模式，直到完成去重。
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse 仅接受带 `NOT ENFORCED` 的 PRIMARY KEY、UNIQUE 和 FOREIGN KEY 约束。写入时不会阻止重复值，因此必须由 ETL 逻辑保证唯一性，例如使用
+    MERGE，或在事务中先删除再插入。
+  wrong:
+    a: 由于约束为 NOT ENFORCED，引擎不会抛出主键冲突错误。
+    c: INSERT 不会隐式转换为 MERGE。
+    d: Fabric 不会因重复插入而锁定表或将其切换为只读模式。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

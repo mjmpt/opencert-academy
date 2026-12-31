@@ -1,0 +1,56 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une plateforme SaaS migre sa base de données client principale d’une région cloud et d’une version de moteur vers
+  une autre. Aucune fonctionnalité métier n’a été modifiée dans le code de l’application, mais le pilote de base de données
+  et le format de stockage ont changé.
+question: Quel devrait être l’objectif principal des tests de maintenance pour cette migration ?
+options:
+- id: a
+  text: Tester l’intégrité de conversion des données, la connectivité dans le nouvel environnement et la régression des processus
+    critiques.
+- id: b
+  text: Ignorer complètement les tests puisque le code des fonctionnalités applicatives n’a pas changé.
+- id: c
+  text: Exécuter uniquement de nouveaux tests unitaires visant des classes utilitaires inutilisées.
+- id: d
+  text: Effectuer uniquement une revue de code des modèles du site marketing.
+answer:
+- a
+explanation:
+  correct: Une migration de plateforme ou de base de données déclenche des tests de maintenance qui vérifient la compatibilité
+    opérationnelle dans le nouvel environnement et la conversion et l’intégrité des données migrées, ainsi que la régression
+    des processus métier clés.
+  wrong:
+    b: Les changements d’environnement et de stockage révèlent souvent des défauts de compatibilité, de latence ou de troncature
+      des données, même si la logique applicative n’a pas été modifiée.
+    c: Tester des classes utilitaires inutilisées ignore les véritables risques de migration liés à l’intégrité des données
+      et à la connectivité à l’exécution.
+    d: Les modèles marketing n’ont aucun rapport avec la base de données client migrée et les changements de pilote.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

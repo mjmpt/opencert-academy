@@ -1,0 +1,49 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 4주간의 시스템 테스트 단계에서 2주가 지난 시점에 테스트 관리자가 지표를 수집합니다. 계획한 테스트 중 실제 실행된 비율은 35%이고 일정상 목표는 55%입니다. 높은 우선순위의 미해결 결함은 12건이며
+  결함 수정에 평균 4일이 걸립니다.
+question: 실제 테스트 진행 상황을 테스트 계획과 비교하여 차이를 찾아내는 활동은 무엇입니까?
+options:
+- id: a
+  text: 테스트 구현
+- id: b
+  text: 테스트 설계
+- id: c
+  text: 테스트 모니터링
+- id: d
+  text: 구성 감사
+answer:
+- c
+explanation:
+  correct: 테스트 모니터링은 테스트 활동에 관한 정보를 지속적으로 수집하고 확인하며, 실제 진행 상황과 품질 지표를 계획된 목표와 비교합니다.
+  wrong:
+    a: 테스트 구현은 스크립트, 데이터, 실행 일정을 준비합니다.
+    b: 테스트 설계는 테스트 조건에서 테스트 케이스와 커버리지 항목을 도출합니다.
+    d: 구성 감사는 버전 관리되는 구성 항목의 완전성과 일관성을 확인합니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

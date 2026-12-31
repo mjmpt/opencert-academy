@@ -1,0 +1,53 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Avant de lancer une mise à jour du paiement, un testeur senior consulte une liste d’attaques fondée sur des incidents
+  de production passés : mois d’expiration de carte 12/26, facture de montant nul, emoji Unicode dans l’adresse et double-clic
+  sur Payer.'
+question: Quelle technique fondée sur l’expérience utilise les erreurs probables des développeurs et les modes de défaillance
+  passés pour créer des tests ciblés ?
+options:
+- id: a
+  text: Prédiction des erreurs
+- id: b
+  text: Test de transition d’état
+- id: c
+  text: Analyse de couverture des branches
+- id: d
+  text: Développement piloté par les tests d’acceptation (ATDD)
+answer:
+- a
+explanation:
+  correct: La prédiction des erreurs anticipe systématiquement les erreurs, défauts et défaillances courants en s’appuyant
+    sur l’expérience d’applications similaires et l’historique des défauts. Des listes d’attaques peuvent structurer cette
+    démarche.
+  wrong:
+    b: Le test de transition d’état dérive des séquences d’un diagramme ou d’une table d’état.
+    c: La couverture des branches est une mesure de code boîte blanche.
+    d: ATDD est une approche collaborative qui transforme les tests d’acceptation convenus en spécifications exécutables avant
+      le codage.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

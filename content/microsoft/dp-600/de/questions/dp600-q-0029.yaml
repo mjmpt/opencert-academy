@@ -1,0 +1,53 @@
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein medizinisches Forschungsteam muss gescannte PDF-Laborberichte, rohe verschachtelte JSON-Exporte von Geräten
+  und kuratierte Delta-Tabellen für Python-Notebooks zum maschinellen Lernen in einem einzigen Fabric-Element speichern.
+question: Welcher Fabric-Datenspeicher passt am besten zu dieser Arbeitslast?
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Power BI Import-Semantikmodell
+- id: d
+  text: SQL-Analyseendpunkt ohne Lakehouse
+answer:
+- b
+explanation:
+  correct: Ein Fabric Lakehouse bietet einen Files-Bereich für unstrukturierte und semistrukturierte Formate wie PDFs, JSON
+    und Bilder sowie einen Tables-Bereich für Delta-Tabellen mit umfassender Spark- und Python-Unterstützung.
+  wrong:
+    a: Fabric Data Warehouse speichert ausschließlich strukturierte relationale Tabellen und hat keinen Files-Bereich für
+      rohe PDFs oder beliebige Binärdateien.
+    c: Ein Semantikmodell speichert kuratierte Analysetabellen in VertiPaq für BI-Berichte, keine rohen PDFs oder ML-Trainingsdateien.
+    d: Ein SQL-Analyseendpunkt wird zusammen mit einem anderen Datenspeicher bereitgestellt und kann unstrukturierte PDFs
+      nicht eigenständig speichern.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

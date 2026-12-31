@@ -1,0 +1,54 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Komunitas QA seluler memelihara daftar periksa ringkas untuk pemeriksaan rilis iOS dan Android (kontras mode gelap,
+  pemulihan offline, izin notifikasi, fallback biometrik).
+question: Dua pernyataan mana yang secara akurat menjelaskan pengujian berbasis daftar periksa? Pilih DUA.
+options:
+- id: a
+  text: Setiap butir daftar periksa harus menentukan klik tombol tingkat rendah yang sama persis seperti prosedur uji skrip
+    yang kaku.
+- id: b
+  text: Daftar periksa secara permanen menjamin cakupan cabang 100% pada kode backend.
+- id: c
+  text: Daftar periksa sebaiknya diperbarui berkala berdasarkan analisis cacat terkini sambil menghapus pemeriksaan usang.
+- id: d
+  text: Pengujian berbasis daftar periksa dapat memberi cakupan lebih luas dengan cepat, meskipun keterulangannya dapat lebih
+    bervariasi daripada skrip terperinci.
+answer:
+- c
+- d
+explanation:
+  correct: Daftar periksa yang efektif berkembang seiring munculnya cacat baru dan hilangnya cacat lama. Daftar ini memberikan
+    panduan cepat dan fleksibel yang mendorong cakupan berbagai area risiko yang diketahui, dengan konsekuensi keterulangan
+    sedikit lebih rendah daripada langkah skrip yang sangat rinci.
+  wrong:
+    a: Daftar periksa sengaja ringkas dan tingkat tinggi (sering dirumuskan sebagai pertanyaan), bukan rangkaian klik kaku
+      langkah demi langkah.
+    b: Daftar periksa adalah pengingat kotak hitam berbasis pengalaman dan tidak mengukur cakupan cabang kode.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

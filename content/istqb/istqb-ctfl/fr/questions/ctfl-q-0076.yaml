@@ -1,0 +1,56 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une entreprise de logistique adopte un framework de test automatisé open source pour l'application de ses scanners
+  d'entrepôt. Pour éviter un déploiement global fragile, la responsable QA réalise une petite preuve de concept et réserve
+  à deux ingénieurs du temps consacré à stabiliser les tests intermittents.
+question: Quel risque continu le fait de réserver du temps à la maintenance permet-il principalement de traiter ?
+options:
+- id: a
+  text: Le risque que les analyseurs statiques de code ne puissent pas analyser les documents d'exigences.
+- id: b
+  text: Le risque que les testeurs manuels épuisent les identifiants de rapports d'anomalie.
+- id: c
+  text: Le risque que le contrôle de version Git supprime l'historique des commits après 30 jours.
+- id: d
+  text: Le risque que les scripts de test automatisés ne suivent plus l'évolution de l'application, déclenchent de fausses
+    alertes et érodent la confiance de l'équipe.
+answer:
+- d
+explanation:
+  correct: 'Une suite automatisée se dégrade rapidement si elle n''est pas entretenue : les changements de l''application
+    provoquent de faux positifs et des échecs intermittents, ce qui conduit les équipes à ignorer les résultats du pipeline
+    et à abandonner la suite. Un temps de maintenance dédié permet de conserver des tests fiables et utiles.'
+  wrong:
+    a: Les analyseurs statiques ciblent le code source, pas l'analyse des exigences par un outil automatisé de test graphique.
+    b: Les systèmes de suivi des anomalies ne manquent pas d'identifiants de défauts à cause des pratiques de maintenance
+      des tests.
+    c: Le contrôle de version conserve l'historique des commits ; cela n'a pas de lien avec la maintenance des tests automatisés
+      intermittents.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

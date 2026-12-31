@@ -1,0 +1,51 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Seorang pengembang menandai cacat #902 sebagai ''Diperbaiki'' setelah mengirim patch untuk bug pembulatan pada
+  penagihan SaaS. Sebelum mengubah status cacat menjadi ''Ditutup'', engineer QA harus memverifikasi perilakunya.'
+question: 'Langkah apa yang harus berhasil dalam alur kerja cacat standar sebelum cacat #902 ditutup?'
+options:
+- id: a
+  text: Menghapus laporan cacat asli agar metrik terlihat lebih rapi.
+- id: b
+  text: Menunggu audit keuangan tahunan berikutnya.
+- id: c
+  text: Lulus pengujian konfirmasi pada build yang memuat perbaikan.
+- id: d
+  text: Mengembalikan tiket kepada pemilik produk untuk menulis ulang cerita pengguna.
+answer:
+- c
+explanation:
+  correct: Setelah pengembang memperbaiki cacat, pengujian konfirmasi (menjalankan ulang skenario yang sebelumnya gagal pada
+    build baru) harus memverifikasi bahwa perbaikan benar-benar mengatasi kegagalan sebelum laporan dipindahkan ke status
+    Ditutup.
+  wrong:
+    a: Menghapus laporan cacat merusak riwayat audit dan menghilangkan data analisis tren.
+    b: Cacat ditutup dalam siklus rilis setelah diuji ulang, bukan setahun kemudian.
+    d: Penulisan ulang cerita hanya relevan jika persyaratannya sendiri keliru, bukan untuk konfirmasi perbaikan pembulatan
+      biasa.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

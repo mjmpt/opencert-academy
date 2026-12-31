@@ -1,0 +1,48 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 数据工程师计划停用 Microsoft Fabric 中作为数据源使用的外部 SQL Server 数据库。直接在该数据源上打开影响分析时，窗格显示两个数据流，但没有显示下游语义模型或 Power BI 报表。
+question: 工程师应如何识别停用该数据源会影响的所有下游语义模型和报表？
+options:
+- id: a
+  text: 对每个直接子数据流运行影响分析，并检查所有下游项目。
+- id: b
+  text: 启用 XMLA 终结点 Read Write 模式，让影响分析递归展开数据源。
+- id: c
+  text: 请 Viewer 用户打开工作区沿袭视图，查看完整的跨工作区关系图。
+- id: d
+  text: 为数据源应用 Certified 认可标记，以启用递归影响扫描。
+answer:
+- a
+explanation:
+  correct: 检查外部数据源时，影响分析只显示直接子项（下游一级）。在每个直接子项目（例如这些数据流）上打开影响分析，即可查看所有下游语义模型、报表和工作区。
+  wrong:
+    b: XMLA 终结点模式控制表格模型连接，不会改变数据源影响分析的深度。
+    c: Viewer 看不到沿袭视图中的外部数据源，而且沿袭视图只涵盖一个工作区，无法显示整个租户的下游影响。
+    d: 认可标记用于说明项目质量，不会改变影响分析的遍历方式。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

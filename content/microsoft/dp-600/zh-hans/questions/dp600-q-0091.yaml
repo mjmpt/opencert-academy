@@ -1,0 +1,49 @@
+id: dp600-q-0091
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个 Lakehouse 每小时将 Spark 流式微批次写入支撑 Direct Lake 语义模型的 Delta 表。几周后，查询延迟大幅增加，而且该表超出了 Fabric 容量对 Parquet 文件和行组的限制。
+question: 哪项维护操作能直接解决小文件问题，并为 Delta 表的快速 Direct Lake 列转码做好准备？
+options:
+- id: a
+  text: 定期运行带 V-Order 的 `OPTIMIZE`（`OPTIMIZE table_name VORDER`），以合并小型 Parquet 文件并优化行组编码，从而加快 VertiPaq 读取。
+- id: b
+  text: 按小时级别的 `EventTimestamp` 对 Delta 表分区，使每个微批次都创建自己的文件夹。
+- id: c
+  text: 写入时禁用 V-Order，以缩小 Parquet 文件并强制每个表使用更多行组。
+- id: d
+  text: 在 Direct Lake 表上配置 Power BI 增量刷新，并使用 `RangeStart` 和 `RangeEnd`。
+answer:
+- a
+explanation:
+  correct: 运行 Spark `OPTIMIZE` 可将数千个很小的 Parquet 文件合并为数量更少、大小合适的文件，使其符合 SKU 的文件数和行组限制；同时应用 V-Order 可优化排序和压缩，专门加快转码到 VertiPaq
+    的速度。
+  wrong:
+    b: 按小时对 Delta 表进行细粒度分区会增加小型 Parquet 文件的数量，使超出限制的问题恶化。
+    c: 禁用 V-Order 会降低 Direct Lake 转码速度和压缩效果；增加行组数量会使该表进一步超出限制。
+    d: Direct Lake 不支持 Power BI 模型表分区，也不支持使用 `RangeStart`/`RangeEnd` 的增量刷新；优化应在 Delta 表级别进行。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - v-order optimization
+  - run spark optimize regularly
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order
+  title: Optimize Delta Lake tables with V-order (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimize delta lake tables with v-order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

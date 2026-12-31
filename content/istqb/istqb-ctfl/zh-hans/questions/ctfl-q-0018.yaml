@@ -1,0 +1,48 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一家医疗计费供应商在连续三次发布都因后期集成失败而延期后，决定采用“尽早测试”策略。
+question: 以下哪两项做法确实体现了尽早测试？请选择两项。
+options:
+- id: a
+  text: 在开发开始前审查用户故事和 API 规格的可测试性。
+- id: b
+  text: 等到用户验收测试时才从头开始编写测试用例。
+- id: c
+  text: 取消开发人员的单元测试，让独立 QA 在发布冻结时有更多时间。
+- id: d
+  text: 在实现过程中随代码变更编写自动化组件测试和 API 测试。
+answer:
+- a
+- d
+explanation:
+  correct: 尽早测试是指在 SDLC 中更早开展测试活动，例如在编码前审查规格，并在实现期间同步自动化单元测试、组件测试或 API 测试。
+  wrong:
+    b: 把测试用例设计推迟到用户验收测试阶段，会使测试更晚开始，延后反馈并增加返工成本。
+    c: 删除单元测试会失去快速、早期发现缺陷的机会，也违背尽早测试的原则。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

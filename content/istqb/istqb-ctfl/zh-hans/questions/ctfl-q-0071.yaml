@@ -1,0 +1,48 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某 QA 工程团队希望使用一个统一平台，将需求关联到测试用例、跟踪执行状态、记录缺陷，并导出可供外部审计人员查看的可追溯性报告。
+question: 哪一类测试工具最适合满足这些需求？
+options:
+- id: a
+  text: 非功能性负载生成工具
+- id: b
+  text: 静态代码分析器
+- id: c
+  text: 数据包嗅探器
+- id: d
+  text: 测试管理工具
+answer:
+- d
+explanation:
+  correct: 测试管理工具可在整个测试生命周期中组织需求、测试用例、计划、执行结果和缺陷，并提供可追溯性报告。
+  wrong:
+    a: 负载生成工具会模拟并发流量，用于非功能性性能测试。
+    b: 静态分析器直接检查源代码，不负责运行测试管理工作流。
+    c: 数据包嗅探器会捕获网络流量，不会跟踪测试可追溯性或缺陷生命周期。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

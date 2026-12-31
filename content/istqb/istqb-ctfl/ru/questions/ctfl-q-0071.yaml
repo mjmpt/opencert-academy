@@ -1,0 +1,52 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Команда QA хочет использовать одну платформу, чтобы связывать требования с тестовыми сценариями, отслеживать статус
+  выполнения, регистрировать дефекты и экспортировать отчеты о прослеживаемости для внешних аудиторов.
+question: Какая категория тестовых инструментов лучше всего отвечает этим потребностям?
+options:
+- id: a
+  text: Инструмент генерации нагрузки для нефункционального тестирования
+- id: b
+  text: Статический анализатор кода
+- id: c
+  text: Анализатор сетевых пакетов
+- id: d
+  text: Инструмент управления тестированием
+answer:
+- d
+explanation:
+  correct: Инструменты управления тестированием объединяют работу с требованиями и тестовыми сценариями, расписанием и результатами
+    выполнения, дефектами и отчетами о прослеживаемости на протяжении всего жизненного цикла тестирования.
+  wrong:
+    a: Генератор нагрузки создает одновременный трафик для нефункциональной проверки производительности. Он не ведет требования,
+      статусы тестов и отчеты о прослеживаемости.
+    b: Статический анализатор проверяет исходный код без запуска тестов и не управляет их жизненным циклом или дефектами.
+    c: Анализатор пакетов захватывает сетевой трафик. Он не связывает требования с тестами и не отслеживает результаты или
+      дефекты.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

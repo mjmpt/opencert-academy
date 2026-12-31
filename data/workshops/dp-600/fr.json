@@ -1,0 +1,137 @@
+[
+  [
+    "Corriger le calcul DAX de part figé",
+    "Une matrice de rentabilité par produit affiche 100 % sur chaque ligne après qu’un ingénieur a stocké [Total Revenue] dans une variable DAX avant de la transmettre à CALCULATE(..., REMOVEFILTERS('Product')). Rétablissez la véritable part du chiffre d’affaires total.",
+    [
+      [
+        "dp600-q-0077",
+        "Expression DAX de part du total",
+        "CALCULATE(ProductRev, REMOVEFILTERS('Product'))",
+        "CALCULATE([Total Revenue], REMOVEFILTERS('Product'))",
+        "DIVIDE(ProductRev, ALLEXCEPT('Sales', 'Product'))",
+        "Une variable DAX fige la valeur calculée avant que CALCULATE ne modifie le contexte de filtre.",
+        "Appeler directement la mesure dans CALCULATE permet à REMOVEFILTERS('Product') de l’évaluer dans le contexte dont les filtres ont été supprimés."
+      ]
+    ]
+  ],
+  [
+    "Éliminer le basculement Direct Lake silencieux",
+    "Les tableaux de bord de direction connectés à un Fabric Warehouse ralentissent fortement, car les requêtes sur des colonnes protégées par CLS basculent silencieusement de Direct Lake vers DirectQuery. Rendez le basculement visible pendant les tests et traitez le ralentissement des requêtes.",
+    [
+      [
+        "dp600-q-0090",
+        "Propriété DirectLakeBehavior",
+        "Automatic",
+        "DirectLakeOnly",
+        "DirectQueryOnly",
+        "Choisissez le paramètre qui déclenche des erreurs explicites au lieu de masquer le basculement vers DirectQuery.",
+        "DirectLakeOnly révèle immédiatement pendant la validation les fonctionnalités non prises en charge ou les causes de basculement liées à la sécurité SQL."
+      ]
+    ]
+  ],
+  [
+    "Réparer l’actualisation incrémentielle ralentie",
+    "Après l’activation d’une archive de trois ans et d’une stratégie d’actualisation glissante de 10 jours sur une table Import de SQL Server, les actualisations planifiées sont plus lentes qu’avant. Rétablissez l’élimination des partitions et détectez les lignes modifiées de façon sûre.",
+    [
+      [
+        "dp600-q-0095",
+        "Colonne de détection des modifications",
+        "Réutiliser la colonne de partition OrderDate",
+        "Utiliser une colonne d’audit distincte LastModifiedDateTime",
+        "Utiliser la clé primaire entière OrderID",
+        "Choisissez une colonne date/heure distincte de RangeStart et RangeEnd pour détecter les mises à jour dans les partitions existantes.",
+        "Une colonne d’horodatage de modification distincte détecte les changements de lignes tout en préservant le repliement des requêtes RangeStart/RangeEnd."
+      ]
+    ]
+  ],
+  [
+    "Automatiser en toute sécurité le cycle de vie du modèle sémantique",
+    "Une équipe BI gère des modèles sémantiques avec des projets Power BI Desktop (.pbip) dans Git et doit promouvoir les changements dans Dev, Test et Prod sans casser les rapports de direction en aval.",
+    [
+      [
+        "dp600-q-0013",
+        "Portée de l’intégration Git",
+        "Synchroniser un seul rapport par dépôt Git",
+        "Lier l’espace de travail à une branche et à un dossier du dépôt contenant des définitions d’éléments prises en charge",
+        "Stocker directement dans Git les lignes de données Parquet de OneLake",
+        "Git suit les métadonnées et les définitions des éléments, pas les lignes des tables brutes.",
+        "L’intégration Git de l’espace de travail associe une branche et un sous-dossier aux définitions prises en charge des éléments Fabric."
+      ],
+      [
+        "dp600-q-0016",
+        "Validation du déploiement",
+        "Ignorer Test et remplacer directement Production",
+        "Configurer des règles de déploiement pour les sources de données propres à chaque étape et examiner l’impact en aval",
+        "Modifier à la main les chaînes de connexion de Production après chaque version",
+        "Maintenez l’isolation des étapes et vérifiez les dépendances avant la promotion.",
+        "Les règles de déploiement réassocient les connexions selon l’étape, tandis que l’analyse d’impact signale les rapports en aval."
+      ]
+    ]
+  ],
+  [
+    "Optimiser une page lente et l’empreinte VertiPaq",
+    "Un rapport financier de 26 visuels accuse cinq secondes de latence à chaque interaction, et son modèle Import de 60 millions de lignes consomme 8,5 Go de RAM à cause de GUID inutilisés, d’horodatages à la milliseconde et de la surcharge Auto date/time. Optimisez les deux couches.",
+    [
+      [
+        "dp600-q-0084",
+        "Durée Other dans Performance Analyzer",
+        "Réécrire d’abord toutes les mesures DAX",
+        "Regrouper les visuels de la page pour réduire la contention des threads",
+        "Désactiver les thèmes personnalisés du rapport",
+        "Other mesure le temps passé en file d’attente derrière les visuels concurrents de la même page.",
+        "La suppression des visuels redondants désengorge la file d’exécution et réduit immédiatement le temps d’attente des visuels."
+      ],
+      [
+        "dp600-q-0085",
+        "Actions de réduction VertiPaq",
+        "Convertir les nombres en texte et laisser Auto date/time activé",
+        "Supprimer le GUID inutilisé, séparer Date et Hour et utiliser une seule table Date marquée",
+        "Ajouter des colonnes calculées de chaînes formatées pour chaque horodatage",
+        "Réduisez les colonnes à forte cardinalité et les tables de calendrier masquées créées pour chaque colonne.",
+        "La suppression des GUID, la réduction de précision des horodatages et la désactivation d’Auto date/time diminuent fortement la RAM des dictionnaires et des segments."
+      ]
+    ]
+  ],
+  [
+    "Déployer une plateforme analytique Direct Lake d’entreprise",
+    "Vous déployez une solution analytique Fabric couvrant plusieurs domaines : les analystes ont besoin d’un accès Spark et Lakehouse avec privilèges minimaux, les données brutes du warehouse doivent être nettoyées en toute sécurité, la télémétrie KQL doit rester rapide et le modèle de diffusion doit combiner des tables Delta de plusieurs sources sans basculement vers le SQL endpoint.",
+    [
+      [
+        "dp600-q-0001",
+        "Rôle d’espace de travail minimal",
+        "Viewer",
+        "Contributor",
+        "Admin",
+        "Choisissez le rôle le moins élevé qui permet de créer et d’exécuter des notebooks et des éléments Lakehouse sans gérer les autorisations de l’espace de travail.",
+        "Contributor autorise la création et l’exécution d’éléments sans donner accès à la gestion des autorisations réservée à Admin."
+      ],
+      [
+        "dp600-q-0062",
+        "Filtrage de séries temporelles KQL",
+        "Rechercher dans toutes les colonnes avant de filtrer les horodatages",
+        "Appliquer des filtres where stricts sur la plage temporelle et les colonnes indexées avant summarize",
+        "Projeter d’abord toutes les colonnes brutes dans une seule chaîne",
+        "Placez les filtres sélectifs le plus tôt possible dans le pipeline KQL.",
+        "Filtrer d’abord les colonnes d’horodatage et de clé réduit l’ensemble des extents analysés avant l’agrégation."
+      ],
+      [
+        "dp600-q-0086",
+        "Prédicat DAX du Storage Engine",
+        "CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))",
+        "CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))",
+        "SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])",
+        "Évitez de parcourir toute la table de faits étendue et préservez les segments actifs.",
+        "KEEPFILTERS appliqué à un prédicat direct sur une colonne parcourt un dictionnaire et intersecte le résultat avec les segments utilisateur."
+      ],
+      [
+        "dp600-q-0092",
+        "Mode Direct Lake multisource",
+        "Direct Lake on SQL analytics endpoint",
+        "Direct Lake on OneLake",
+        "Import with Auto date/time",
+        "Choisissez le mode Direct Lake qui couvre plusieurs éléments Fabric et évite le basculement DirectQuery du SQL endpoint.",
+        "Direct Lake on OneLake lit directement les tables Delta de plusieurs éléments Fabric sans basculement vers le SQL endpoint."
+      ]
+    ]
+  ]
+]

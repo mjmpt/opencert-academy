@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe de gouvernance veut désigner un lakehouse contenant les codes produit et listes de clients faisant autorité comme source de référence unique de l’organisation, afin que les analystes le reconnaissent immédiatement dans le catalogue OneLake.
+question: Quel badge d’approbation le réviseur autorisé par l’administrateur doit-il appliquer à ce lakehouse ?
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: Le badge d’approbation Master data s’applique uniquement aux éléments qui contiennent des données, comme les lakehouses et modèles sémantiques, et désigne les entités essentielles de l’organisation qui constituent une source de référence unique, telles que les codes produit ou listes de clients. Seuls les utilisateurs désignés par un administrateur Fabric peuvent l’appliquer.
+  wrong:
+    a: Promoted indique que le créateur considère un élément prêt à être partagé et réutilisé. Il ne désigne pas une source de données de référence principale examinée par un administrateur.
+    c: Confidential est une étiquette de sensibilité Microsoft Purview pour protéger les informations, pas un badge d’approbation.
+    d: Verified dashboard n’est pas un badge d’approbation Fabric, et les tableaux de bord Power BI ne peuvent pas recevoir les badges Promoted ou Certified.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

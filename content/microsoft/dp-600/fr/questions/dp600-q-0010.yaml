@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une organisation configure les étiquettes de sensibilité Microsoft Purview Information Protection dans Microsoft Fabric. Les propriétaires de données souhaitent appliquer automatiquement ces étiquettes aux éléments Fabric lorsqu’ils ingèrent des données depuis une source de données externe déjà étiquetée.
+question: Quel type d’élément Fabric prend actuellement en charge l’héritage automatique d’étiquettes de sensibilité directement depuis des sources de données externes ?
+options:
+- id: a
+  text: Lakehouses uniquement
+- id: b
+  text: Modèles sémantiques Power BI uniquement
+- id: c
+  text: Pipelines Fabric Data Factory uniquement
+- id: d
+  text: Bases de données KQL uniquement
+answer:
+- b
+explanation:
+  correct: L’héritage en aval propage les étiquettes des éléments Fabric étiquetés vers leurs éléments dépendants dans Fabric. En revanche, l’héritage automatique direct depuis des sources de données externes étiquetées est actuellement pris en charge uniquement pour les modèles sémantiques Power BI, qui propagent ensuite les étiquettes à leurs éléments enfants en aval.
+  wrong:
+    a: Les lakehouses participent à l’héritage en aval dans Fabric, mais pas à l’héritage direct depuis des sources de données externes.
+    c: Les pipelines Data Factory ne prennent actuellement pas en charge l’héritage automatique des étiquettes de sensibilité depuis des sources externes.
+    d: Les bases de données KQL ne sont pas actuellement répertoriées comme prenant en charge l’héritage direct depuis des sources externes étiquetées.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

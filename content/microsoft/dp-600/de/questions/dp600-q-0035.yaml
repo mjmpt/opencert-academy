@@ -1,0 +1,52 @@
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Analytics-Team benötigt ein kontinuierlich synchronisiertes Delta-Parquet-Replikat einer operativen Azure SQL
+  Database in OneLake. Es soll nahezu in Echtzeit für Power BI Direct Lake-Berichte und Spark-Verknüpfungen bereitstehen,
+  ohne Watermark-Spalten oder geplante ETL-Pipelines zu erstellen.
+question: Welche Fabric-Funktion reduziert den Wartungsaufwand und ermöglicht kontinuierliche Replikation?
+options:
+- id: a
+  text: Mirroring in Fabric
+- id: b
+  text: Ein täglicher Dataflow Gen2 mit vollständigem Überschreiben
+- id: c
+  text: Eine OneLake-Verknüpfung direkt zur IP-Adresse der Azure SQL Database
+- id: d
+  text: Jeden Morgen manuell CSV-Dateien aus SSMS exportieren
+answer:
+- a
+explanation:
+  correct: Mirroring in Fabric repliziert unterstützte operative Datenbanken, einschließlich Azure SQL Database, mit wenig
+    manueller ETL-Arbeit kontinuierlich in schreibgeschützte Delta-Parquet-Tabellen in OneLake.
+  wrong:
+    b: Tägliche Dataflow-Gen2-Aufträge mit vollständigem Überschreiben verursachen hohe Latenz und starke Quellenlast und
+      erfordern manuelle Wartung.
+    c: OneLake-Verknüpfungen zeigen auf Speicherkonten und Tabellenformate, nicht auf relationale Azure-SQL-Database-Engines.
+    d: Manuelle CSV-Exporte erfüllen weder die Anforderungen an Automatisierung noch an nahezu Echtzeit.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

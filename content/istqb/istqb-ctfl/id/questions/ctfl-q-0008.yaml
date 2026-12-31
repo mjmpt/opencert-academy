@@ -1,0 +1,53 @@
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Dasbor analitik telemetri lulus semua pengujian persyaratan fungsional tanpa cacat kritis terbuka. Setelah diluncurkan,
+  teknisi lapangan meninggalkan alat itu karena tata letak peringatan memerlukan lima klik untuk mengakui gangguan mendesak.
+question: Prinsip pengujian mana yang paling langsung ditunjukkan oleh hasil ini?
+options:
+- id: a
+  text: Kekeliruan menganggap tidak adanya cacat.
+- id: b
+  text: Pengujian dini menghemat waktu dan biaya.
+- id: c
+  text: Pengujian menunjukkan adanya cacat, bukan ketiadaannya.
+- id: d
+  text: Pengujian bergantung pada konteks.
+answer:
+- a
+explanation:
+  correct: Kekeliruan menganggap tidak adanya cacat menyatakan bahwa menemukan dan memperbaiki cacat tidak menjamin keberhasilan
+    jika sistem yang diserahkan sulit digunakan atau gagal memenuhi kebutuhan pemangku kepentingan dan pengguna.
+  wrong:
+    b: Pengujian dini membahas biaya cacat di sepanjang tahapan siklus hidup, bukan penolakan karena kegunaan setelah pemeriksaan
+      fungsional lulus.
+    c: Walaupun pengujian tidak dapat membuktikan bahwa tidak ada cacat, persoalan utamanya di sini adalah kebutuhan praktis
+      pengguna tidak terpenuhi meskipun pengujian lulus.
+    d: Ketergantungan pada konteks menjelaskan mengapa pendekatan pengujian berbeda antara ranah seperti gim dan perangkat
+      medis, bukan mengapa produk yang secara teknis bersih ditinggalkan.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

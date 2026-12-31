@@ -1,0 +1,53 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Platform SaaS memigrasikan basis data pelanggan utamanya dari satu wilayah cloud dan versi engine ke wilayah serta
+  versi lain. Tidak ada fitur bisnis yang diubah dalam kode aplikasi, tetapi driver basis data dan format penyimpanan berubah.
+question: Apa fokus utama pengujian pemeliharaan untuk migrasi ini?
+options:
+- id: a
+  text: Uji integritas konversi data, konektivitas di lingkungan baru, dan regresi alur kerja penting.
+- id: b
+  text: Lewati seluruh pengujian karena kode fitur aplikasi tidak berubah.
+- id: c
+  text: Jalankan hanya pengujian unit baru untuk kelas helper yang tidak digunakan.
+- id: d
+  text: Lakukan hanya walkthrough kode pada templat situs pemasaran.
+answer:
+- a
+explanation:
+  correct: Migrasi platform atau basis data memicu pengujian pemeliharaan yang memeriksa kompatibilitas operasional di lingkungan
+    baru dan konversi/integritas data yang dimigrasikan, ditambah pengujian regresi alur kerja bisnis utama.
+  wrong:
+    b: Perubahan lingkungan dan lapisan penyimpanan sering menimbulkan cacat kompatibilitas, latensi, atau pemotongan data
+      meskipun logika aplikasi tidak diedit.
+    c: Menguji kelas helper yang tidak digunakan mengabaikan risiko migrasi nyata terkait integritas data dan konektivitas
+      runtime.
+    d: Templat pemasaran tidak terkait dengan perubahan basis data pelanggan dan driver yang dimigrasikan.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

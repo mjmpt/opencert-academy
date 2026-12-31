@@ -1,0 +1,48 @@
+id: dp600-q-0014
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师为 Power BI Desktop 项目（`.pbip`）初始化 Git 存储库，并在首次提交语义模型文件夹之前配置 `.gitignore`。
+question: '`.pbi\` 子文件夹中的哪两个文件应从 Git 源代码管理中排除？（选择两项。）'
+options:
+- id: a
+  text: '`.pbi\localSettings.json`'
+- id: b
+  text: '`.pbi\editorSettings.json`'
+- id: c
+  text: '`.pbi\cache.abf`'
+- id: d
+  text: '`definition.pbism`'
+answer:
+- a
+- c
+explanation:
+  correct: '`.pbi\localSettings.json` 保存用户和计算机专用设置，`.pbi\cache.abf` 保存缓存数据的本地二进制 Analysis Services 备份副本。这两个文件都应放入 `.gitignore`。'
+  wrong:
+    b: '`.pbi\editorSettings.json` 保存供不同用户共享的语义模型编辑器设置，适合纳入 Git。'
+    d: '`definition.pbism` 是语义模型文件夹根目录中的必需元数据文件，必须提交到 Git。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - localsettings.json
+  - cache.abf
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report and semantic model item definitions are saved as individual plain text files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

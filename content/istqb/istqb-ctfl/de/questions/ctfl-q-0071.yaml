@@ -1,0 +1,50 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein QA-Engineeringteam möchte eine zentrale Plattform, um Anforderungen mit Testfällen zu verknüpfen, den Ausführungsstatus
+  zu verfolgen, Fehler zu protokollieren und Rückverfolgbarkeitsberichte für externe Auditoren zu exportieren.
+question: Welche Kategorie von Testwerkzeugen erfüllt diese Anforderungen am besten?
+options:
+- id: a
+  text: Nicht funktionales Lastgenerierungswerkzeug
+- id: b
+  text: Statischer Codeanalysator
+- id: c
+  text: Netzwerk-Paketsniffer
+- id: d
+  text: Testmanagementwerkzeug
+answer:
+- d
+explanation:
+  correct: Testmanagementwerkzeuge organisieren Anforderungen, Testfälle, Zeitpläne, Ausführungsergebnisse, Fehler und Rückverfolgbarkeitsberichte
+    über den gesamten Testlebenszyklus hinweg.
+  wrong:
+    a: Lastgeneratoren simulieren gleichzeitigen Datenverkehr für nicht funktionale Leistungstests.
+    b: Statische Analysewerkzeuge prüfen den Quellcode direkt, ohne Testmanagementabläufe auszuführen.
+    c: Paketanalysatoren erfassen Netzwerkverkehr, statt die Rückverfolgbarkeit von Tests oder Fehlerlebenszyklen zu verfolgen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

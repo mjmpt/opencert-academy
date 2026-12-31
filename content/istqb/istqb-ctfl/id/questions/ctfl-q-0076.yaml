@@ -1,0 +1,55 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Sebuah perusahaan logistik mengadopsi kerangka kerja pengujian otomatis sumber terbuka untuk aplikasi pemindai gudangnya.
+  Untuk menghindari peluncuran besar sekaligus yang rapuh, pemimpin QA membuat proof-of-concept kecil dan menyediakan waktu
+  khusus bagi dua engineer untuk menjaga pengujian yang tidak stabil tetap berhasil.
+question: Risiko berkelanjutan apa yang terutama diatasi dengan menyediakan waktu khusus untuk pemeliharaan?
+options:
+- id: a
+  text: Risiko bahwa penganalisis kode statis tidak dapat mengurai dokumen persyaratan.
+- id: b
+  text: Risiko tester manual kehabisan ID laporan bug.
+- id: c
+  text: Risiko git menghapus riwayat commit setelah 30 hari.
+- id: d
+  text: Risiko skrip pengujian otomatis tidak lagi sesuai dengan aplikasi yang terus berkembang, sehingga memicu alarm palsu
+    dan mengikis kepercayaan tim.
+answer:
+- d
+explanation:
+  correct: 'Rangkaian otomatis memburuk dengan cepat jika tidak dipelihara: perubahan aplikasi menyebabkan hasil positif palsu
+    dan kegagalan yang tidak stabil, sehingga tim mengabaikan hasil pipeline dan meninggalkan rangkaian tersebut. Pemeliharaan
+    khusus menjaga agar pengujian tetap tepercaya dan bermanfaat.'
+  wrong:
+    a: Penganalisis statis menargetkan kode sumber, bukan penguraian persyaratan oleh harness GUI otomatis.
+    b: Pelacak masalah tidak kehabisan ID cacat akibat praktik pemeliharaan pengujian.
+    c: Kontrol versi menyimpan riwayat commit secara berkelanjutan; hal ini tidak terkait dengan pemeliharaan pengujian otomatis
+      yang tidak stabil.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

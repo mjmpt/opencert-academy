@@ -1,0 +1,66 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Après avoir activé l’actualisation incrémentielle (`Archive: 3 Years`, `Refresh: 10 Days`) sur une table Import
+  provenant de SQL Server, un ingénieur constate que les actualisations planifiées durent en réalité *plus longtemps* qu’auparavant.
+  L’équipe souhaite aussi activer **Detect data changes** afin d’ignorer les partitions de la fenêtre de 10 jours lorsque
+  les lignes sources n’ont pas été modifiées.'
+question: Quelle est la cause la plus probable du ralentissement de l’actualisation, et quelle colonne faut-il sélectionner
+  pour **Detect data changes** ?
+options:
+- id: a
+  text: Le repli de requête a été interrompu avant l’étape de filtre `RangeStart`/`RangeEnd`, ce qui entraîne le téléchargement
+    de toute la table pour chaque partition ; configurez **Detect data changes** avec une colonne d’horodatage de modification
+    distincte (par exemple `LastModifiedDateTime`).
+- id: b
+  text: Le format de stockage de modèle sémantique volumineux a été activé ; configurez **Detect data changes** avec la même
+    colonne `OrderDate` liée à `RangeStart`/`RangeEnd`.
+- id: c
+  text: La fenêtre glissante d’actualisation est trop courte (10 jours) ; configurez **Detect data changes** sur une clé primaire
+    entière `OrderID`.
+- id: d
+  text: Le repli de requête n’est pas pris en charge sur SQL Server ; désactivez le filtre `RangeEnd` dans Power Query afin
+    que Power BI le traite uniquement dans VertiPaq.
+answer:
+- a
+explanation:
+  correct: Si une étape Power Query qui ne peut pas être repliée interrompt le repli de requête avant le filtre `RangeStart`/`RangeEnd`,
+    Power BI récupère toute la table de trois ans depuis SQL Server pour *chaque* partition et applique le filtre localement.
+    L’actualisation devient alors beaucoup plus lente qu’une actualisation complète. Pour **Detect data changes**, sélectionnez
+    une colonne d’audit date/heure distincte de la clé de partition, telle que `LastModifiedDateTime`, afin que Power BI détecte
+    les modifications avec `MAX(LastModifiedDateTime)`.
+  wrong:
+    b: Le format de stockage de modèle sémantique volumineux améliore les performances de l’actualisation incrémentielle au
+      lieu de les ralentir. Réutiliser la colonne de partitionnement `OrderDate` ne permet pas de détecter les modifications
+      de lignes existantes dans une partition.
+    c: Une fenêtre d’actualisation de 10 jours est efficace, et **Detect data changes** exige une colonne date/heure, pas
+      une clé primaire entière.
+    d: SQL Server prend entièrement en charge le repli de requête, et supprimer le filtre `RangeEnd` casse le partitionnement
+      de l’actualisation incrémentielle.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

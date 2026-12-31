@@ -1,0 +1,59 @@
+id: dp600-q-0040
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler, der von einem anderen Cloud-Warehouse migriert, versucht in Fabric Data Warehouse eine materialisierte
+  Sicht zu erstellen, um tägliche Umsatzaggregate vorab zu berechnen und automatisch physisch zwischenzuspeichern.
+question: Wie sollte der Entwickler in Fabric Data Warehouse vorgehen?
+options:
+- id: a
+  text: Die vorab berechneten Aggregate in einer physischen Tabelle speichern und sie mit einer gespeicherten Prozedur über
+    CTAS oder DELETE/INSERT innerhalb einer Pipeline aktualisieren.
+- id: b
+  text: Einer standardmäßigen Sicht `WITH SCHEMABINDING` hinzufügen und darauf einen gruppierten Index erstellen.
+- id: c
+  text: Auf der Faktentabelle einen Trigger aktivieren, der die Sicht bei jedem eingefügten Datensatz neu berechnet.
+- id: d
+  text: Eine rekursive CTE-Sicht erstellen, um die Ergebnisse dauerhaft zwischenzuspeichern.
+answer:
+- a
+explanation:
+  correct: Materialisierte Sichten und Trigger werden in Fabric Data Warehouse nicht unterstützt. Speichere vorab berechnete
+    Aggregate in einer physischen Tabelle und aktualisiere sie mit einer gespeicherten Prozedur oder einem Spark-Notebook.
+  wrong:
+    b: Indizierte beziehungsweise materialisierte Sichten werden in Fabric Data Warehouse nicht unterstützt.
+    c: Datenbanktrigger werden in Fabric Data Warehouse als nicht unterstützt aufgeführt.
+    d: Rekursive Abfragen werden in Fabric Data Warehouse nicht unterstützt. Außerdem speichern CTEs keine zwischengespeicherten
+      Ergebnisse dauerhaft.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - materialized views
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql?view=fabric
+  title: CREATE PROCEDURE (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create procedure
+  - stored procedure
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/stored-procedure-activity
+  title: Use the stored procedure activity (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - stored procedure activity
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

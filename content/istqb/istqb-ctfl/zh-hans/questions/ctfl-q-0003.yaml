@@ -1,0 +1,48 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某 SaaS 计费平台进行迭代计划时，产品负责人请 QA 工程师在编写任何代码之前，探索性审查税费计算设计。
+question: QA 工程师主要追求哪项测试目标？
+options:
+- id: a
+  text: 确认已部署的生产基础设施能否在峰值负载下扩展。
+- id: b
+  text: 在预发布环境的支付网关中触发运行时失效。
+- id: c
+  text: 在实现之前评估工作产品，以便尽早预防缺陷。
+- id: d
+  text: 测量计费单元测试套件达到的分支覆盖率。
+answer:
+- c
+explanation:
+  correct: 在开始编码前评估需求或设计文档，可以防止缺陷被引入软件。这是测试的核心目标之一，另一个核心目标是在动态执行期间发现缺陷。
+  wrong:
+    a: 生产环境扩展能力验证需要可执行的软件和性能工具，不能通过编码前的设计审查完成。
+    b: 代码尚不存在并且没有执行时，无法触发运行时失效。
+    d: 分支覆盖率针对白盒测试中已执行的代码，不适用于尚未实现的设计制品。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

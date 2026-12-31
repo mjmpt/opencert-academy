@@ -1,0 +1,60 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un modèle de ventes multinational affiche `[Total Revenue]` avec une chaîne de format dynamique qui sélectionne
+  les symboles monétaires (`$`, `€`, `¥`) selon un segment de devise. Le modèle comprend également un groupe de calcul `Time
+  Intelligence` avec un élément de calcul `YoY %` qui définit sa propre expression de chaîne de format.
+question: Quelles deux affirmations décrivent correctement le comportement des chaînes de format dynamiques dans ce modèle
+  sémantique ? (Choisissez deux réponses.)
+options:
+- id: a
+  text: L’expression DAX de la chaîne de format dynamique doit renvoyer une chaîne de modèle de format, telle que `"$#,0.0"`,
+    afin que la valeur sous-jacente de la mesure reste numérique pour le tri et les calculs.
+- id: b
+  text: Encadrer l’expression renvoyée par `FORMAT(SELECTEDMEASURE(), "$#,0")` convertit la mesure en texte tout en préservant
+    le tri numérique de l’axe du graphique.
+- id: c
+  text: Lorsqu’une mesure et un élément de calcul actif définissent tous deux une chaîne de format dynamique, la chaîne de
+    format de l’élément de calcul remplace celle de la mesure, sauf si elle intègre explicitement `SELECTEDMEASUREFORMATSTRING()`.
+- id: d
+  text: Les chaînes de format dynamiques modifient les données physiques stockées dans les dictionnaires VertiPaq pendant
+    l’actualisation planifiée.
+answer:
+- a
+- c
+explanation:
+  correct: Les chaînes de format dynamiques évaluent une expression DAX qui renvoie le texte d’un modèle de format, et non
+    une valeur déjà mise en forme. La valeur sous-jacente de la mesure reste numérique pour les graphiques, le tri et les
+    calculs en aval. De plus, le `formatStringDefinition` d’un élément de calcul actif remplace la chaîne de format d’une
+    mesure, sauf si l’élément renvoie ou référence `SELECTEDMEASUREFORMATSTRING()`.
+  wrong:
+    b: L’utilisation de `FORMAT()` dans une mesure renvoie une chaîne de texte au lieu d’une valeur numérique, ce qui casse
+      l’échelle et le tri numériques des axes. Les chaînes de format dynamiques doivent renvoyer un modèle, et non le résultat
+      de `FORMAT()`.
+    d: Les chaînes de format dynamiques s’appliquent uniquement au moment de l’affichage de la requête et ne réécrivent jamais
+      les dictionnaires VertiPaq ni les données stockées.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

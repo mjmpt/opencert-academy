@@ -1,0 +1,49 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个包含 6000 万行销售数据的 Import 语义模型在 VertiPaq 中占用 8.5 GB 内存。检查发现三个问题：12 个日期列都启用了 Auto date/time，事实表导入了未使用且长度为 38 个字符的
+  `TransactionGUID` 列，而 `OrderDateTime` 存储毫秒精度，尽管报表只分析日期和小时。
+question: 采取哪组数据缩减措施，能在不影响所需报表的前提下最大幅度降低模型内存占用？
+options:
+- id: a
+  text: 将所有数值列转换为文本，使 VertiPaq 统一使用哈希编码，并按表启用 Auto date/time。
+- id: b
+  text: 删除 `TransactionGUID`，将 `OrderDateTime` 拆分为单独的 `Date` 和取整后的 `Hour` 列，并关闭 Auto date/time，改用一个已标记的 `Date` 表。
+- id: c
+  text: 添加将 `OrderDateTime` 复制为格式化字符串的计算列，并将计划刷新频率提高到每天四次。
+- id: d
+  text: 用 12 个分别关联到各事实日期列的本地日期表替换单个 `Date` 维度。
+answer:
+- b
+explanation:
+  correct: VertiPaq 的内存占用很大程度上取决于列的基数和表的数量。删除未使用的高基数 GUID 列，将高精度 `DateTime` 值拆分为低基数的 `Date` 和 `Hour` 列，并关闭 Auto date/time（移除
+    12 个隐藏日历表），可大幅节省字典和数据段的压缩后空间，同时不影响分析需求。
+  wrong:
+    a: 将数字转换为文本会增大字典，并妨碍数值计算；Auto date/time 还会增加隐藏表的开销。
+    c: 计算所得的字符串列会占用额外内存，通常也比源数据导入的整数或日期列更难压缩；提高刷新频率不会缩小模型。
+    d: 创建 12 个单独的日期表会重复 Auto date/time 带来的表数量开销，而这正是应当消除的问题。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

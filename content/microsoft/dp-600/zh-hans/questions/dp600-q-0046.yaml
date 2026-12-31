@@ -1,0 +1,53 @@
+id: dp600-q-0046
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位分析工程师编写 Fabric Data Warehouse 查询，使用 `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC)` 为每位客户的订单排名，并希望保留排名为
+  `1` 的行，同时不使用 CTE 或子查询包装查询。
+question: 在 `____ ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1;` 中，哪个 T-SQL 子句应填入空白处？
+options:
+- id: a
+  text: HAVING
+- id: b
+  text: WHERE
+- id: c
+  text: QUALIFY
+- id: d
+  text: OPTION
+answer:
+- c
+explanation:
+  correct: Fabric Data Warehouse 和 SQL 分析终结点支持 `QUALIFY` 子句，可直接筛选窗口函数结果，无需额外子查询或 CTE。
+  wrong:
+    a: '`HAVING` 用于筛选分组聚合值，而不是窗口函数输出。'
+    b: '`WHERE` 在计算窗口函数之前执行，不能筛选 `ROW_NUMBER()`。'
+    d: '`OPTION` 用于指定查询提示，而不是筛选行。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- QUALIFY
+fold_case: true

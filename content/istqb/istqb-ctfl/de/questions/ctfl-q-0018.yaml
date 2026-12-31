@@ -1,0 +1,51 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Anbieter für medizinische Abrechnung beschließt nach wiederholten Integrationsfehlern in späten Projektphasen,
+  die drei Releases hintereinander verzögert haben, eine Shift-Left-Strategie einzuführen.
+question: Welche ZWEI Praktiken sind echte Beispiele für Shift-Left-Testen? Wählen Sie ZWEI aus.
+options:
+- id: a
+  text: User Stories und API-Spezifikationen vor Entwicklungsbeginn auf Testbarkeit prüfen.
+- id: b
+  text: Bis zum Abnahmetest warten und erst dann Testfälle von Grund auf neu erstellen.
+- id: c
+  text: Unit-Tests der Entwickler streichen, damit QA vor dem Release-Freeze mehr Zeit hat.
+- id: d
+  text: Automatisierte Komponenten- und API-Tests zusammen mit Codeänderungen während der Implementierung schreiben.
+answer:
+- a
+- d
+explanation:
+  correct: Shift Left bedeutet, Testaktivitäten früher im SDLC durchzuführen. Dazu gehören die Prüfung von Spezifikationen
+    vor dem Programmieren und automatisierte Unit-, Komponenten- oder API-Tests parallel zur Implementierung.
+  wrong:
+    b: Testentwurf bis zum Abnahmetest aufzuschieben, verlagert das Testen nach hinten. Feedback kommt später und Nacharbeit
+      wird teurer.
+    c: Das Entfernen von Unit-Tests beseitigt die frühe, schnelle Fehlererkennung und widerspricht Shift-Left-Prinzipien.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

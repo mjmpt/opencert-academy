@@ -1,0 +1,50 @@
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位工程师打开 Fabric Lakehouse 的 SQL 分析终结点，需要在经过整理的 Delta 表上封装可复用的 T-SQL 业务逻辑。
+question: 以下哪项准确描述了工程师可以在 Lakehouse SQL 分析终结点上创建的内容？
+options:
+- id: a
+  text: 可以创建视图、函数和存储过程来对 Delta 表执行只读查询，但不能对基表执行 DML (`INSERT`、`UPDATE`、`DELETE`) 或 `CREATE TABLE`。
+- id: b
+  text: 可以通过完整的 DML 存储过程直接向 Delta Lake 表插入和删除行。
+- id: c
+  text: 只能创建标准视图，函数和存储过程均不可用。
+- id: d
+  text: 可以创建物化视图和数据库触发器。
+answer:
+- a
+explanation:
+  correct: SQL analytics endpoint 支持在 Delta 表上创建 T-SQL 视图、函数和存储过程，用于只读分析；CREATE/ALTER/DROP TABLE 以及 INSERT/UPDATE/DELETE 等写操作则限于
+    Fabric Data Warehouse。
+  wrong:
+    b: 只有 Fabric Data Warehouse 支持对基表执行 DML 写入，Lakehouse SQL 分析终结点不支持。
+    c: 除了视图，SQL 分析终结点还支持内联函数和只读存储过程。
+    d: 物化视图和触发器在 SQL 分析终结点和 Warehouse 中均不受支持。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

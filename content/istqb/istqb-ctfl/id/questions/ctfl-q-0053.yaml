@@ -1,0 +1,56 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebuah tim fintech yang menerapkan Acceptance Test-Driven Development (ATDD) mengadakan lokakarya spesifikasi sebelum
+  memulai implementasi story pengembalian dana instan yang baru.
+question: Dalam urutan apa kegiatan biasanya dilakukan pada ATDD?
+options:
+- id: a
+  text: Men-deploy ke produksi, menunggu tiket dukungan, menulis uji penerimaan, lalu menambal kode.
+- id: b
+  text: Menulis seluruh backend, membekukan API, menyerahkan pekerjaan ke QA kuartal berikutnya, lalu menghapus uji unit.
+- id: c
+  text: Melewatkan pembahasan user story dan membuat pengujian hanya dari metrik kode statis.
+- id: d
+  text: Mendiskusikan contoh secara kolaboratif, menetapkan dan mengotomatiskan uji penerimaan sebelum pengodean, lalu mengimplementasikan
+    perangkat lunak sampai pengujian lulus.
+answer:
+- d
+explanation:
+  correct: ATDD adalah pendekatan kolaboratif yang mengutamakan pengujian. Tim membahas contoh, mengubahnya menjadi uji penerimaan
+    yang disepakati, sering kali otomatis, sebelum pengembangan dimulai. Setelah itu, tim menulis kode produksi secukupnya
+    agar pengujian tersebut lulus dengan baik.
+  wrong:
+    a: Urutan ini baru menulis uji penerimaan setelah masalah muncul di produksi. ATDD membahas kebutuhan dan menetapkan pengujian
+      sebelum implementasi untuk mencegah cacat lebih awal.
+    b: ATDD mengandalkan kolaborasi dan pengujian sebelum pengembangan, bukan penyerahan pekerjaan secara terpisah di waktu
+      mendatang. Menghapus uji unit juga bukan bagian dari pendekatan ini.
+    c: ATDD membahas contoh bersama untuk menyepakati perilaku bisnis yang dapat diterima. Metrik kode statis saja tidak menetapkan
+      perilaku penerimaan tersebut.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

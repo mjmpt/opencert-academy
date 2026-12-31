@@ -1,0 +1,52 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Zespół regulowanego wyrobu medycznego przygotowuje wydanie 2.4. Aby przejść audyt ISO, musi wykazać dokładne wersje
+  każdego wymagania, pliku binarnego oprogramowania sprzętowego, automatycznego skryptu testowego i zbioru danych testowych,
+  które dały zapisane wyniki pozytywne.
+question: Które pojęcie zarządzania konfiguracją łączy tę dokładną, zatwierdzoną migawkę dla wydania i audytu?
+options:
+- id: a
+  text: Karta testów
+- id: b
+  text: Partycja równoważności
+- id: c
+  text: Linia bazowa
+- id: d
+  text: Działanie do wykonania po retrospektywie
+answer:
+- c
+explanation:
+  correct: Linia bazowa to formalnie sprawdzona i uzgodniona migawka elementów konfiguracji w określonym kamieniu milowym.
+    Stanowi stabilną podstawę testowania, audytu, odtwarzania wyników i kontrolowanych przyszłych zmian.
+  wrong:
+    a: Karta testów kieruje eksploracyjną sesją testową, a nie zamraża wersji artefaktów.
+    b: Partycja równoważności grupuje równoważne wartości wejściowe w projektowaniu testów czarnoskrzynkowych.
+    d: Działania do wykonania po retrospektywie dotyczą usprawnień procesu, a nie zablokowanych migawek artefaktów.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

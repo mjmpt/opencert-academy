@@ -1,0 +1,54 @@
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Eine Entscheidungstabelle für mobile Banküberweisungen verwendet priorisierte Regeln: Ist „Konto verifiziert“ False,
+  wird die Überweisung blockiert und eine KYC-Prüfung angefordert, unabhängig von Limit und Land. Ist „Konto verifiziert“
+  True und „Land zugelassen“ False, wird sie wegen einer eingeschränkten Gerichtsbarkeit blockiert, unabhängig vom Limit.
+  Sind Konto und Land zugelassen, aber „Tageslimit ausreichend“ False, wird sie zur manuellen Limitprüfung vorgemerkt. Andernfalls
+  wird sie sofort ausgeführt.'
+question: Welches Ergebnis ist zu erwarten, wenn ein verifizierter Kunde Geld in ein zugelassenes Land sendet und die Überweisung
+  das Tageslimit überschreitet?
+options:
+- id: a
+  text: Blockieren und KYC-Prüfung anfordern
+- id: b
+  text: Wegen eingeschränkter Gerichtsbarkeit blockieren
+- id: c
+  text: Sofort ausführen
+- id: d
+  text: Zur manuellen Limitprüfung vormerken
+answer:
+- d
+explanation:
+  correct: 'Die Bedingungen lauten: Konto verifiziert = True, Land zugelassen = True, Tageslimit ausreichend = False. Damit
+    gilt die Regel, die Überweisung zur manuellen Limitprüfung vorzumerken.'
+  wrong:
+    a: Die KYC-Prüfung wird nur angefordert, wenn Konto verifiziert False ist.
+    b: Die Sperre wegen einer eingeschränkten Gerichtsbarkeit gilt nur, wenn Land zugelassen False ist.
+    c: Eine sofortige Ausführung setzt voraus, dass alle drei Bedingungen True sind.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

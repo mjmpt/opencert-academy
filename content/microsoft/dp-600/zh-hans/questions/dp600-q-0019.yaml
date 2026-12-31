@@ -1,0 +1,48 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位拥有 Viewer 角色的财务分析师打开 Fabric 工作区中的沿袭视图，想审计哪些上游外部 SQL Server 为月度报表语义模型提供数据。报表和语义模型都显示了，但看不到外部数据源。
+question: 为什么该分析师在沿袭视图中看不到外部数据源？
+options:
+- id: a
+  text: Fabric 中任何工作区角色都无法在沿袭视图中查看数据源。
+- id: b
+  text: 分配了 Viewer 角色的用户无法在沿袭视图中查看数据源。
+- id: c
+  text: 只有工作区连接到 Git 存储库后，数据源才会显示。
+- id: d
+  text: 只有语义模型具有 Master data 认可标记时，外部数据源才会显示。
+answer:
+- b
+explanation:
+  correct: 任何拥有工作区角色的用户都可以打开沿袭视图，检查工作区内的项目；但 Fabric 会有意向 Viewer 角色用户隐藏外部数据源。
+  wrong:
+    a: 较高角色（Contributor、Member 和 Admin）可以在沿袭视图中看到工作区外一级的上游数据源。
+    c: 每个 Fabric 工作区都会自动包含沿袭视图，与是否集成 Git 无关。
+    d: 认可标记不会控制沿袭视图中外部数据源的可见性。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

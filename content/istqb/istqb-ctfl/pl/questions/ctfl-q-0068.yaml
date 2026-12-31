@@ -1,0 +1,51 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Tester wykrywa awarię podczas finalizowania zakupu na Android 14 i zgłasza defekt, podając tylko tytuł „Nie działa
+  zakup” oraz komentarz „Naprawić pilnie”. Programiści odsyłają zgłoszenie z prośbą o szczegóły.
+question: Jakie informacje należy przede wszystkim dodać, aby programiści mogli sprawnie zdiagnozować i naprawić defekt?
+options:
+- id: a
+  text: Dokładne kroki odtworzenia, rzeczywiste i oczekiwane wyniki, informacje o środowisku i wersji oraz odpowiednie logi
+    lub zrzuty ekranu.
+- id: b
+  text: Adres domowy programisty, wydajność sprintu i budżet zespołu na obiady.
+- id: c
+  text: Wyłącznie ocena ważności „Krytyczny”, bez informacji o odtworzeniu.
+- id: d
+  text: Żądanie przepisania całej usługi finalizowania zakupu od podstaw.
+answer:
+- a
+explanation:
+  correct: Przydatny raport defektu zawiera jasne kroki odtworzenia, oczekiwane i rzeczywiste wyniki, metadane środowiska
+    i kompilacji (urządzenie, system operacyjny, wersja aplikacji), dowody, takie jak logi lub zrzuty ekranu, oraz obiektywną
+    klasyfikację ważności i priorytetu.
+  wrong:
+    b: Dane osobiste lub niezwiązane informacje administracyjne nie pomagają nikomu odtworzyć awarii technicznej.
+    c: Sama etykieta ważności nie daje programistom żadnych informacji potrzebnych do odizolowania ani naprawienia awarii.
+    d: Żądanie całkowitego przepisania usługi jest przedwczesne i nieprofesjonalne przed analizą przyczyny źródłowej.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

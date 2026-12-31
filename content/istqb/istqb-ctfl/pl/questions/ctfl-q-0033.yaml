@@ -1,0 +1,55 @@
+id: ctfl-q-0033
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Recenzenci kończą indywidualne przygotowanie do przeglądu technicznego specyfikacji webhooka płatności i zapisują
+  14 potencjalnych anomalii. Zespół omawia je, uzgadnia wymagane poprawki, a autor aktualizuje specyfikację. Przed formalnym
+  zamknięciem przeglądu pozostaje jeszcze jeden krytyczny krok.
+question: Według procesu przeglądu CTFL v4.0 jaka czynność następuje bezpośrednio po naprawianiu i raportowaniu, aby potwierdzić
+  rozwiązanie problemów i zebrać metryki?
+options:
+- id: a
+  text: Ponowne rozpoczęcie od zera przeglądu niezwiązanych modułów.
+- id: b
+  text: Potwierdzenie prawidłowego rozwiązania anomalii, sprawdzenie spełnienia kryteriów wyjścia i aktualizacja statusu produktu
+    pracy w ramach naprawiania i raportowania.
+- id: c
+  text: Oczekiwanie na skargi klientów, które pokażą, czy poprawki działają.
+- id: d
+  text: Pominięcie potwierdzenia i natychmiastowe scalenie, ponieważ autor zapisał już zmiany.
+answer:
+- b
+explanation:
+  correct: W końcowej fazie formalnego procesu przeglądu (planowanie, rozpoczęcie, indywidualny przegląd, komunikacja i analiza,
+    naprawianie i raportowanie) potwierdza się obsłużenie każdej anomalii, sprawdza kryteria wyjścia, aktualizuje status defektu
+    i produktu pracy oraz zbiera metryki przeglądu.
+  wrong:
+    a: Ponowny przegląd niezwiązanych modułów marnuje wysiłek poza ustalonym zakresem.
+    c: Czekanie na skargi klientów przeczy zapobiegawczemu celowi testowania statycznego.
+    d: Zamknięcie przeglądu bez potwierdzenia poprawek i kryteriów wyjścia pozwala przeoczyć niezweryfikowane lub niekompletne
+      zmiany.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Durante l'analisi dei rischi per una release di mobile banking, un team assegna punteggi da 1 a 5 alla probabilità
+  e all'impatto. Il rischio X (spaziatura dei caratteri dell'interfaccia su tablet vecchi) ha probabilità 4 e impatto 1 (punteggio
+  4). Il rischio Y (doppio addebito in caso di interruzione di rete) ha probabilità 2 e impatto 5 (punteggio 10).
+question: Quali DUE affermazioni sull'analisi e sul controllo dei rischi sono corrette? Seleziona DUE.
+options:
+- id: a
+  text: Il livello di rischio si determina combinando probabilità e impatto, quindi il rischio Y comporta un'esposizione superiore
+    al rischio X.
+- id: b
+  text: La mitigazione del rischio tramite test mirati elimina ogni possibilità di impatto se il difetto sfugge ai controlli.
+- id: c
+  text: I rischi poco probabili con un impatto finanziario catastrofico andrebbero sempre ignorati nella pianificazione dei
+    test.
+- id: d
+  text: I team possono applicare azioni di controllo come mitigazione (test), accettazione, trasferimento o pianificazione
+    di contingenza in proporzione al livello di rischio.
+answer:
+- a
+- d
+explanation:
+  correct: Il livello di rischio si determina combinando probabilità e impatto, quindi il rischio Y comporta un'esposizione
+    superiore al rischio X. I team possono applicare azioni di controllo come mitigazione (test), accettazione, trasferimento
+    o pianificazione di contingenza in proporzione al livello di rischio.
+  wrong:
+    b: I test possono ridurre la probabilità che un difetto raggiunga la produzione, ma non eliminano ogni possibile impatto
+      qualora il difetto sfugga ai controlli.
+    c: Un impatto finanziario catastrofico richiede mitigazione e monitoraggio anche quando la probabilità stimata è bassa.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

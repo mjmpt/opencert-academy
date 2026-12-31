@@ -1,0 +1,49 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一家物流公司为其仓库扫描器应用采用了一个开源自动化测试框架。为避免一次性全面上线带来的脆弱性，QA 负责人先搭建了一个小型概念验证，并安排两名工程师专门投入时间，确保不稳定测试能够持续通过。
+question: 安排专门的维护时间，主要是在应对哪种持续存在的风险？
+options:
+- id: a
+  text: 静态代码分析器无法解析需求文档的风险。
+- id: b
+  text: 手动测试人员用完缺陷报告编号的风险。
+- id: c
+  text: Git 版本控制在 30 天后删除提交历史的风险。
+- id: d
+  text: 自动化测试脚本与持续演进的应用不同步，产生误报并削弱团队信任的风险。
+answer:
+- d
+explanation:
+  correct: 如果不维护，应用变化会使自动化测试套件迅速退化，造成误报和不稳定的失败，进而让团队忽视流水线结果并放弃测试套件。专门维护能让测试保持可信和有用。
+  wrong:
+    a: 静态分析器处理的是源代码，与自动化 GUI 测试工具解析需求文档无关。
+    b: 缺陷跟踪工具不会因为测试维护实践而耗尽缺陷编号。
+    c: 版本控制会持续保留提交历史，这与维护不稳定的自动化测试无关。
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

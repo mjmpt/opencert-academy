@@ -1,0 +1,52 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: 'Właściciel produktu zapisuje element backlogu: „Jako dyspozytor floty chcę filtrować opóźnione przesyłki, aby wcześniej
+  zmieniać trasy kierowców”. Podczas doprecyzowania zespół sprawdza, czy historyjka jest Independent, Negotiable, Valuable,
+  Estimable, Small i Testable.'
+question: Jakiemu celowi służy mnemonik INVEST w podejściach do testowania opartych na współpracy?
+options:
+- id: a
+  text: Weryfikuje, czy kod źródłowy przechodzi statyczne skanowanie zabezpieczeń.
+- id: b
+  text: Ocenia jakość historyjki użytkownika, aby zespół potwierdził przed programowaniem, że jest jasna i testowalna.
+- id: c
+  text: Oblicza procent pokrycia gałęzi na podstawie raportów JUnit.
+- id: d
+  text: Zastępuje kryteria akceptacji automatycznymi skryptami obciążeniowymi.
+answer:
+- b
+explanation:
+  correct: Kryteria INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) pomagają zespołom pisać wspólnie
+    uzgodnione historyjki użytkownika, które dostarczają wyraźną wartość i można konkretnie zweryfikować w sprincie.
+  wrong:
+    a: INVEST służy do oceny historyjek w backlogu, a nie do statycznego skanowania zabezpieczeń kodu.
+    c: Raporty JUnit XML śledzą wyniki automatycznych testów jednostkowych, a nie atrybuty historyjek INVEST.
+    d: Dobra historyjka użytkownika ma jawne kryteria akceptacji. Nie zastępuje się ich skryptami obciążeniowymi.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

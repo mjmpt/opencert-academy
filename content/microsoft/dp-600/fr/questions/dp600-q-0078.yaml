@@ -1,0 +1,58 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe analytique compare le chiffre d’affaires à l’aide d’un calendrier fiscal personnalisé 4-4-5 stocké dans
+  une table `FiscalDate` contenant `FiscalPeriod` et une colonne de tri entière `FiscalPeriodSeq`. Certains magasins ferment
+  temporairement pendant des périodes fiscales complètes, ce qui crée des lacunes dans l’historique des ventes. L’équipe a
+  besoin d’une moyenne mobile des trois dernières périodes actives pour chaque magasin.
+question: Quelle approche DAX renvoie correctement la moyenne mobile des trois dernières périodes selon l’ordre `FiscalPeriodSeq`
+  ?
+options:
+- id: a
+  text: 'Utiliser `DATESINPERIOD(''FiscalDate''[FiscalPeriod], MAX(''FiscalDate''[FiscalPeriod]), -3, MONTH)`. '
+- id: b
+  text: 'Utiliser `SAMEPERIODLASTYEAR(''FiscalDate''[FiscalPeriodSeq])` dans `AVERAGEX`. '
+- id: c
+  text: 'Utiliser `WINDOW(-2, REL, 0, REL, ALLSELECTED(''FiscalDate''[FiscalPeriod], ''FiscalDate''[FiscalPeriodSeq]), ORDERBY(''FiscalDate''[FiscalPeriodSeq],
+    ASC))` dans `AVERAGEX`. '
+- id: d
+  text: Utiliser `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))` pour renvoyer
+    les trois lignes précédentes.
+answer:
+- c
+explanation:
+  correct: '`WINDOW` renvoie plusieurs lignes couvrant un intervalle relatif ou absolu dans une relation ordonnée quelconque.
+    Cette fonction convient aux séquences fiscales non calendaires sans dates grégoriennes contiguës. Les valeurs `-2, REL`
+    à `0, REL`, ordonnées par `FiscalPeriodSeq`, sélectionnent correctement la période actuelle et les deux périodes précédentes.'
+  wrong:
+    a: '`DATESINPERIOD` exige une colonne de dates contenant des dates calendaires contiguës, et non une clé de période fiscale
+      personnalisée.'
+    b: '`SAMEPERIODLASTYEAR` décale une colonne de dates grégoriennes d’un an. La fonction n’accepte pas une séquence entière
+      et ne calcule pas une fenêtre mobile de trois périodes.'
+    d: '`OFFSET` renvoie une seule ligne décalée (ou des lignes à égalité), et non un intervalle de trois lignes. Un tri alphabétique
+      sur le texte `FiscalPeriod` rompt l’ordre chronologique.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

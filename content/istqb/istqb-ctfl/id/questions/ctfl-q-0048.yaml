@@ -1,0 +1,51 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Seorang tester menggunakan build baru aplikasi kalender SaaS, menetapkan charter 90 menit yang berfokus pada undangan
+  berulang saat peralihan daylight-saving, lalu secara bersamaan mempelajari fitur, merancang pemeriksaan, menjalankannya,
+  dan mencatat temuan.
+question: Teknik pengujian apa yang sedang ia praktikkan?
+options:
+- id: a
+  text: Pengujian tabel keputusan
+- id: b
+  text: Inspeksi formal
+- id: c
+  text: Pengujian cakupan pernyataan
+- id: d
+  text: Pengujian eksploratif
+answer:
+- d
+explanation:
+  correct: Pengujian eksploratif berbasis sesi menggabungkan desain pengujian, eksekusi, dan pembelajaran secara bersamaan,
+    dipandu charter berbatas waktu yang menyatakan misi dan area fokus.
+  wrong:
+    a: Pengujian tabel keputusan memetakan kombinasi aturan bisnis secara sistematis ke tabel sebelumnya.
+    b: Inspeksi formal adalah tinjauan statis terstruktur, bukan eksekusi interaktif.
+    c: Cakupan pernyataan mengukur baris kode yang dijalankan dalam pengujian kotak putih.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

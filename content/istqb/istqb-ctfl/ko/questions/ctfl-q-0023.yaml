@@ -1,0 +1,49 @@
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 지방자치단체 세무 기관이 상용 소프트웨어 패키지를 구매한다. 최종 마일스톤 대금을 지급하기 전에 기관 감사자는 애플리케이션이 주 법률 규칙에 맞는 전자 서명을 생성하는지 확인하고, IT 운영 담당자는
+  백업 복원 및 장애 조치 절차를 확인한다.
+question: 여기서 나타나는 인수 테스트 유형 두 가지는 무엇인가?
+options:
+- id: a
+  text: 시민의 베타 테스트와 공급업체의 컴포넌트 테스트
+- id: b
+  text: 감사자의 규제 인수 테스트와 IT 운영의 운영 인수 테스트
+- id: c
+  text: 계약 단위 테스트와 시스템 통합 테스트
+- id: d
+  text: 알파 테스트와 유지보수 회귀 테스트
+answer:
+- b
+explanation:
+  correct: 감사자가 법적 규정 준수 여부를 확인하는 것은 규제 인수 테스트다. 운영 담당자가 백업, 복구, 장애 조치 준비 상태를 확인하는 것은 운영 인수 테스트(OAT)다.
+  wrong:
+    a: 내부 감사자나 IT 운영 담당자의 법규 및 장애 조치 검사는 시민 베타 테스트나 공급업체 단위 테스트에 해당하지 않는다.
+    c: 단위 테스트와 시스템 통합 테스트는 수명주기 앞 단계에서 수행되며 법적 승인이나 운영 준비 상태에 초점을 맞추지 않는다.
+    d: 알파 테스트는 공급업체 현장에서의 시험 사용이고 유지보수 테스트는 배포 후 변경, 마이그레이션, 폐기 작업을 위해 수행한다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

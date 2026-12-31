@@ -1,0 +1,54 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un développeur fusionne une demande de modification des limites de débit API dans un dépôt de microservices, tandis
+  que les tests de contrat Playwright correspondants se trouvent dans un dossier partagé distinct non versionné. Deux jours
+  plus tard, les compilations de la branche principale échouent avec des assertions contradictoires.
+question: Quelle pratique associe au mieux la gestion de configuration à l’intégration continue ?
+options:
+- id: a
+  text: Conserver les scripts de test sur l’ordinateur portable d’un seul testeur pour éviter les modifications accidentelles.
+- id: b
+  text: Désactiver les contrôles de contrat automatisés à chaque changement de paramètres API.
+- id: c
+  text: Envoyer manuellement les fichiers de test mis à jour par courriel à la fin de chaque trimestre.
+- id: d
+  text: Versionner les scripts de test, la configuration et les données de test avec le code de l’application afin que les
+    changements restent synchronisés et traçables.
+answer:
+- d
+explanation:
+  correct: Versionner les scripts de test, la configuration et les données de test avec le code de l’application afin que
+    les changements restent synchronisés et traçables. Cela permet des mises à jour atomiques, un historique complet et des
+    exécutions CI reproductibles pour l’équipe.
+  wrong:
+    a: Un stockage uniquement local crée un point de défaillance unique et empêche de reproduire la CI.
+    b: Désactiver les vérifications masque les ruptures de contrat réelles au lieu de synchroniser les éléments de test.
+    c: Des courriels manuels trimestriels ne peuvent suivre le rythme des commits d’intégration continue.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

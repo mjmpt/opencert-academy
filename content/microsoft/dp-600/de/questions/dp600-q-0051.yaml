@@ -1,0 +1,53 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Webhook-Wiederholungen haben mehrere Versionen derselben `order_id` in eine Bronze-Lakehouse-Tabelle geliefert,
+  jede mit einem neueren Zeitstempel `updated_at`. Ein PySpark-Notebook muss strikt die jeweils neueste Zeile pro `order_id`
+  behalten.
+question: Welche PySpark-Transformation gewährleistet eine deterministische Deduplizierung?
+options:
+- id: a
+  text: '`raw_df.dropDuplicates([''order_id''])` ohne Sortierung aufrufen.'
+- id: b
+  text: Ein `Window` nach `order_id` partitionieren, nach `F.col('updated_at').desc_nulls_last()` sortieren, `F.row_number()`
+    zuweisen und auf `== 1` filtern.
+- id: c
+  text: '`raw_df.distinct()` über alle Spalten aufrufen.'
+- id: d
+  text: Vor dem Schreiben nach Delta `raw_df.na.drop()` aufrufen.
+answer:
+- b
+explanation:
+  correct: '`Window.partitionBy(''order_id'').orderBy(F.col(''updated_at'').desc_nulls_last())` mit `row_number() == 1` wählt
+    deterministisch die neueste maßgebliche Version jeder Bestellung aus.'
+  wrong:
+    a: '`dropDuplicates([''order_id''])` ohne Sortierung behält eine beliebige Zeile.'
+    c: '`distinct()` entfernt nur identische vollständige Zeilen und behält ältere Versionen derselben `order_id`.'
+    d: '`na.drop()` entfernt Zeilen mit Nullwerten, löst aber keine doppelten Schlüssel auf.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

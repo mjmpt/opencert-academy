@@ -1,0 +1,58 @@
+id: dp600-q-0023
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe BI centrale gère un modèle sémantique `GlobalSales` standardisé dans un espace de travail Core BI. Elle
+  souhaite que les auteurs de rapports des espaces Finance, Marketing et Opérations créent leurs propres rapports à partir
+  de ce modèle, qui doit rester la source de référence unique.
+question: Quels sont les deux contrôles qui aident à gouverner et à permettre la réutilisation sécurisée de ce modèle sémantique
+  partagé entre espaces de travail ? (Choisissez-en deux.)
+options:
+- id: a
+  text: Accorder l’autorisation `Build` sur `GlobalSales` aux auteurs de rapports autorisés afin qu’ils puissent créer de
+    nouveaux rapports à partir du modèle.
+- id: b
+  text: Certifier ou promouvoir `GlobalSales` afin que les auteurs puissent le découvrir comme modèle fiable faisant autorité.
+- id: c
+  text: Copier le fichier `.pbix` du modèle sémantique dans l’espace de travail de chaque service et planifier des actualisations
+    indépendantes.
+- id: d
+  text: Intégrer les identifiants d’administration partagés dans un fichier `.pbids` et l’envoyer par e-mail à tous les analystes
+    des services.
+answer:
+- a
+- b
+explanation:
+  correct: Les modèles sémantiques partagés s’appuient sur l’autorisation `Build` pour contrôler qui peut créer de nouveaux
+    rapports sur le modèle. Ils s’appuient aussi sur une certification ou une promotion pour aider les auteurs à repérer les
+    modèles fiables et faisant autorité entre espaces de travail.
+  wrong:
+    c: La duplication des modèles `.pbix` dans les espaces de chaque service entraîne des divergences, des définitions de
+      KPI en double et une charge d’actualisation inutile.
+    d: Les fichiers `.pbids` ne peuvent pas stocker d’identifiants et ne donnent pas accès aux modèles sémantiques d’entreprise
+      centralisés entre espaces de travail.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces
+  title: Introduction to semantic models across workspaces (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model creators can control who has access to their data by using the build permission
+  - certify or promote semantic models so others can discover them
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

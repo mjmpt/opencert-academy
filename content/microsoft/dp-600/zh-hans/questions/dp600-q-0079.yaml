@@ -1,0 +1,49 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个 Power BI 矩阵显示 `Region > Store` 层次结构。自定义度量值会计算每家门店占其所属区域的比例，但高管反映区域小计行和总计行显示的百分比重复且容易造成误解。你还希望简化一个切片器标签度量值，它目前写为
+  `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")`。
+question: 哪一对 DAX 函数可以清晰地解决层次结构级别检查和切片器标签简化这两个问题？
+options:
+- id: a
+  text: 使用 `ISINSCOPE` 检查矩阵分组级别，并使用 `SELECTEDVALUE` 返回单选切片器标签。
+- id: b
+  text: 使用 `ISCROSSFILTERED` 检查层次结构级别，并使用 `CONTAINSROW` 返回切片器文本。
+- id: c
+  text: 使用 `ISBLANK` 检测矩阵小计，并使用 `REMOVEFILTERS` 返回切片器标签。
+- id: d
+  text: 使用 `ISERROR` 隐藏小计行，并使用 `SUMX` 拼接所选区域名称。
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''''Store''''[StoreName])` 仅当该列在当前矩阵行级别中处于活动分组状态时返回 `TRUE`，因此可以在小计行返回空白或区域占比。`SELECTEDVALUE(''''Store''''[Region],
+    "Multiple")` 是替代 `IF(HASONEVALUE(...), VALUES(...), "Multiple")` 的简洁惯用写法。'
+  wrong:
+    b: '`ISCROSSFILTERED` 检查列是否受到交叉筛选的影响，而不是检查它是否为层次结构轴级别；`CONTAINSROW` 返回布尔值，而不是所选文本值。'
+    c: '`ISBLANK` 用于测试表达式是否计算为空白，而不是检查层次结构范围；`REMOVEFILTERS` 只会在 `CALCULATE` 中清除筛选。'
+    d: '`ISERROR` 用于捕获计算错误，而不是检查小计上下文；`SUMX` 用于汇总数值表达式，而不是返回选中的字符串标签。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

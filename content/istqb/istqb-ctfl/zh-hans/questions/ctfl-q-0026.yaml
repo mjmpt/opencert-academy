@@ -1,0 +1,49 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某 SaaS 平台将主客户数据库从一个云区域和引擎版本迁移到另一个区域和版本。应用代码中的业务功能没有修改，但数据库驱动程序和存储格式发生了变化。
+question: 这次迁移的维护测试应主要关注什么？
+options:
+- id: a
+  text: 测试数据转换完整性、新环境中的连接情况，以及关键工作流的回归。
+- id: b
+  text: 由于应用功能代码未变，完全跳过测试。
+- id: c
+  text: 只执行新编写的、针对未使用辅助类的单元测试。
+- id: d
+  text: 只对营销网站模板进行代码走查。
+answer:
+- a
+explanation:
+  correct: 平台或数据库迁移会触发维护测试，检查新环境中的运行兼容性和已迁移数据的转换/完整性，并回归关键业务工作流。
+  wrong:
+    b: 即使没有修改应用逻辑，环境和存储层变更也常会暴露兼容性、延迟或数据截断缺陷。
+    c: 测试未使用的辅助类会忽略数据完整性和运行时连接等真实迁移风险。
+    d: 营销模板与迁移的客户数据库和驱动程序变更无关。
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

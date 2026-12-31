@@ -1,0 +1,55 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe fintech qui adopte le développement piloté par les tests d’acceptation (ATDD) tient un atelier de spécification
+  avant de commencer l’implémentation d’une nouvelle story de remboursement instantané.
+question: Dans quel ordre les activités se déroulent-elles généralement avec l’ATDD ?
+options:
+- id: a
+  text: Déployer en production, attendre les tickets de support, rédiger des tests d’acceptation, puis corriger le code.
+- id: b
+  text: Écrire tout le backend, figer les API, transférer le travail à l’équipe QA au trimestre suivant et supprimer les tests
+    unitaires.
+- id: c
+  text: Éviter la discussion de la story utilisateur et générer des tests uniquement à partir de métriques statiques du code.
+- id: d
+  text: Discuter les exemples en collaboration, définir et automatiser les tests d’acceptation avant le codage, puis implémenter
+    le logiciel jusqu’à ce que ces tests réussissent.
+answer:
+- d
+explanation:
+  correct: L’ATDD est une approche collaborative où les tests précèdent le développement. L’équipe discute d’exemples, les
+    transforme en tests d’acceptation convenus, souvent automatisés, avant le développement, puis écrit juste assez de code
+    de production pour que ces tests réussissent correctement.
+  wrong:
+    a: Attendre les tickets de support en production inverse l’intention de prévention des défauts de l’ATDD.
+    b: Les transferts tardifs entre équipes et la suppression des tests unitaires vont à l’encontre des pratiques collaboratives
+      de test avant codage.
+    c: Les métriques statiques ne définissent pas le comportement métier attendu pour l’acceptation.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

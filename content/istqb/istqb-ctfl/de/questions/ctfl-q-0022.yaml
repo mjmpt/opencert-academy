@@ -1,0 +1,53 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Vor der Freigabe einer neuen Version einer mobilen Banking-App prüft das Sicherheitsteam, ob ein Angreifer mit einer
+  gültigen Sitzung mit geringen Berechtigungen den Kontoverlauf eines anderen Kunden lesen kann. Das Leistungsteam misst Antwortzeiten
+  bei 10.000 gleichzeitigen Anmeldungen.
+question: Wie werden beide Tests nach den Testarten von CTFL v4.0 klassifiziert?
+options:
+- id: a
+  text: Nichtfunktionale Tests
+- id: b
+  text: White-Box-Tests auf Ebene einzelner Module
+- id: c
+  text: Funktionale Tests
+- id: d
+  text: Fehlernachtests
+answer:
+- a
+explanation:
+  correct: Sicherheit gegen unbefugten Zugriff und Leistungseffizienz bei hoher Last bewerten, wie gut sich das System verhält,
+    und nicht nur, welche Geschäftsaufgabe es erfüllt. Beide gehören deshalb zum nichtfunktionalen Testen.
+  wrong:
+    b: Beide Tests bewerten das Verhalten des Systems und nicht isolierte Codemodule.
+    c: Funktionale Tests prüfen, was das System tut, etwa Geld zu überweisen. Sicherheit und Effizienz unter Last sind Qualitätsmerkmale
+      des nichtfunktionalen Testens.
+    d: Fehlernachtests prüfen die Behebung konkreter Fehler. Sie bewerten keine allgemeinen Sicherheits- oder Lastqualitätsmerkmale.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

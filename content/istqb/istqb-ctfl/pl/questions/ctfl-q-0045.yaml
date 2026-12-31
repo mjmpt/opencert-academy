@@ -1,0 +1,52 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Funkcja naliczająca rabat na fakturze zawiera dwie sekwencyjne instrukcje `if` (łącznie 4 wyniki gałęzi): `if (is_vip)
+  { discount += 10; } if (amount > 500) { discount += 5; } apply(discount);`. Istniejące testy wykonują `(is_vip=true, amount=600)`
+  oraz `(is_vip=true, amount=200)`.'
+question: Jakie pokrycie gałęzi osiągają dwa istniejące testy?
+options:
+- id: a
+  text: 50% (2 z 4 wyników gałęzi)
+- id: b
+  text: 75% (3 z 4 wyników gałęzi)
+- id: c
+  text: 100% (4 z 4 wyników gałęzi)
+- id: d
+  text: 25% (1 z 4 wyników gałęzi)
+answer:
+- b
+explanation:
+  correct: Pierwszy test obejmuje D1-True i D2-True. Drugi obejmuje D1-True i D2-False. Łącznie pokryte są 3 z 4 wyników (75%).
+    Nie wykonano D1-False (`is_vip=false`).
+  wrong:
+    a: Wykonano oba wyniki drugiej instrukcji `if` wraz z D1-True, co daje 3 wyniki, a nie 2.
+    c: D1-False nigdy nie jest wykonywane, ponieważ w obu danych testowych `is_vip=true`.
+    d: Dla tych dwóch danych wykonano trzy wyniki gałęzi, znacznie więcej niż jeden.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Bei der Risikoanalyse für eine Mobile-Banking-Version bewertet ein Team Risiken nach Eintrittswahrscheinlichkeit
+  (1 bis 5) und Auswirkung (1 bis 5). Risiko X (Schrift-Kerning auf alten Tablets) hat Wahrscheinlichkeit 4 und Auswirkung
+  1 (Wert 4). Risiko Y (doppelte Abbuchung bei Netzausfall) hat Wahrscheinlichkeit 2 und Auswirkung 5 (Wert 10).
+question: Welche ZWEI Aussagen zur Risikoanalyse und -steuerung sind richtig? Wählen Sie ZWEI aus.
+options:
+- id: a
+  text: Der Risikograd ergibt sich aus der Kombination von Eintrittswahrscheinlichkeit und Auswirkung. Daher ist das Risiko
+    von Y höher als das von X.
+- id: b
+  text: Risikominderung durch gezielte Tests beseitigt jede Auswirkung, falls der Defekt dennoch durchrutscht.
+- id: c
+  text: Risiken mit geringer Wahrscheinlichkeit und katastrophaler finanzieller Auswirkung sollten bei der Testplanung immer
+    ignoriert werden.
+- id: d
+  text: Teams können je nach Risikograd Maßnahmen wie Minderung (Tests), Akzeptanz, Übertragung oder Notfallplanung einsetzen.
+answer:
+- a
+- d
+explanation:
+  correct: Der Risikograd kombiniert Eintrittswahrscheinlichkeit und Auswirkung (hier Risiko Y=10 gegenüber Risiko X=4). Zur
+    Risikosteuerung gehören angemessene Maßnahmen wie Minderung durch Tests, Akzeptanz, Übertragung (zum Beispiel Versicherung)
+    oder Notfallplanung, abgestimmt auf den Risikograd.
+  wrong:
+    b: Tests verringern typischerweise die Wahrscheinlichkeit, dass ein Defekt die Produktion erreicht. Sie ändern nicht direkt
+      die geschäftliche Auswirkung, falls ein Fehler auftritt.
+    c: Risiken mit katastrophaler Auswirkung verdienen auch bei scheinbar geringer Wahrscheinlichkeit starke Minderungs- und
+      Überwachungsmaßnahmen.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

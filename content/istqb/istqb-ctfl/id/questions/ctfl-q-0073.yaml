@@ -1,0 +1,50 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebuah platform layanan kesehatan ingin memverifikasi bahwa platform itu mampu menangani 5,000 login video telemedisin
+  secara serentak dengan waktu respons p95 di bawah 400 ms, sesuatu yang tidak praktis untuk ditiru oleh tester manual.
+question: Kategori alat uji apa yang secara langsung mendukung tujuan ini?
+options:
+- id: a
+  text: Alat lint kode statis
+- id: b
+  text: Alat pengujian nonfungsional (pengujian kinerja/beban)
+- id: c
+  text: Alat wiki penggalian persyaratan
+- id: d
+  text: Pustaka mocking pengujian unit
+answer:
+- b
+explanation:
+  correct: Alat pengujian nonfungsional (seperti pembangkit beban dan stres) memungkinkan tim mengukur kinerja, skalabilitas,
+    dan keandalan di bawah beban serentak tinggi yang tidak praktis dilakukan secara manual.
+  wrong:
+    a: Linter statis memeriksa pola kualitas kode tanpa menghasilkan beban pengguna saat sistem berjalan.
+    c: Wiki penggalian persyaratan mendukung kolaborasi dan dokumentasi, bukan simulasi beban serentak.
+    d: Pustaka mocking mengisolasi komponen tunggal dalam pengujian unit, bukan menguji konkurensi di seluruh sistem.
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

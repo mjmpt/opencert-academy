@@ -1,0 +1,48 @@
+id: dp600-q-0006
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: Fabric Data Warehouse 中有一个包含多个区域数据的 `dbo.Orders` 表。你必须确保区域销售经理查询 `dbo.Orders` 时只能检索自己区域的行，并在没有匹配行时静默返回空结果集。
+question: 哪种 T-SQL 机制可在 `dbo.Orders` 上实现行级安全性（RLS）？
+options:
+- id: a
+  text: 使用列列表仅引用 `Region` 列的 `GRANT SELECT` 语句。
+- id: b
+  text: 使用 `CREATE SECURITY POLICY` 语句，将内联表值函数作为 `dbo.Orders` 上的筛选谓词。
+- id: c
+  text: 对自定义数据库角色应用 `DENY SELECT` 语句，拒绝访问未授权的行。
+- id: d
+  text: 使用 TMSL 脚本，将 `Orders` 表的 `metadataPermission` 设置为 `none`。
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse 通过定义内联表值函数并使用 CREATE SECURITY POLICY 和筛选谓词将其绑定到表，来实现基于谓词的 RLS。这样在 SELECT、UPDATE 和 DELETE 操作中会静默筛选行。
+  wrong:
+    a: 带列列表的 GRANT SELECT 实现的是列级安全性（CLS），而不是行筛选。
+    c: DENY SELECT 会阻止对整个表或指定列的访问，而不会动态筛选单独的行。
+    d: 将 metadataPermission 设置为 none 配置的是语义模型对象级安全性（OLS），不是 warehouse RLS。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security
+  title: Row-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement rls by using the create security policy transact-sql statement
+  - filter predicates silently filter the rows available to read operations
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement column-level security with the grant t-sql statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

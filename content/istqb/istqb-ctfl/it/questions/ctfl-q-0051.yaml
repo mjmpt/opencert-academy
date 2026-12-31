@@ -1,0 +1,52 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: 'Un product owner scrive un elemento del backlog: ''Come responsabile della flotta, voglio filtrare le spedizioni
+  in ritardo per poter reindirizzare i conducenti in anticipo.'' Durante il refinement, il team verifica se la storia è Independent,
+  Negotiable, Valuable, Estimable, Small e Testable.'
+question: A cosa serve il mnemonico INVEST negli approcci di test basati sulla collaborazione?
+options:
+- id: a
+  text: Verifica se il codice sorgente supera le scansioni statiche di sicurezza.
+- id: b
+  text: Valuta la qualità di una user story, affinché il team confermi che sia chiara e verificabile prima della programmazione.
+- id: c
+  text: Calcola le percentuali di copertura dei rami dai report JUnit.
+- id: d
+  text: Sostituisce i criteri di accettazione con script automatizzati di carico.
+answer:
+- b
+explanation:
+  correct: I criteri INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) aiutano il team a formulare user
+    story collaborative che esprimono un valore chiaro e possono essere verificate concretamente durante lo sprint.
+  wrong:
+    a: INVEST valuta le user story del backlog, non esegue scansioni statiche di sicurezza sul codice.
+    c: I report JUnit registrano i risultati dei test unitari automatizzati, ma non misurano gli attributi INVEST di una storia.
+    d: Una buona user story è accompagnata da criteri di accettazione espliciti; INVEST non li sostituisce con script di carico.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

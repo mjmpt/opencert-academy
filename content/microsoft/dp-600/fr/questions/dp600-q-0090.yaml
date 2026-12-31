@@ -1,0 +1,63 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe déploie un modèle sémantique Direct Lake sur un point de terminaison d’analytique SQL dans un espace
+  de travail Fabric F64. Pendant les tests d’acceptation, les requêtes semblent plus lentes que prévu et Server Timings affiche
+  des requêtes `SQL` au lieu de `VertiScan`. L’équipe veut vérifier immédiatement si une table ou un paramètre de sécurité
+  déclenche discrètement le basculement vers DirectQuery.
+question: Quel changement de configuration fait apparaître les déclencheurs de basculement masqués sous forme d’erreurs explicites
+  pendant les tests, et quel type d’objet provoque toujours le basculement pour Direct Lake sur un point de terminaison d’analytique
+  SQL ?
+options:
+- id: a
+  text: Définissez `Direct Lake behavior` sur `DirectQueryOnly` ; OLS du modèle sémantique provoque toujours le basculement.
+- id: b
+  text: Définissez `Direct Lake behavior` sur `DirectLakeOnly` ; les vues SQL (ou la RLS basée sur SQL sur le point de terminaison
+    d’analytique SQL) provoquent le basculement.
+- id: c
+  text: Désactivez l’actualisation automatique du cadrage ; les mesures calculées provoquent toujours le basculement vers
+    DirectQuery.
+- id: d
+  text: Activez le format de stockage de modèle sémantique volumineux ; les tables Delta avec V-Order provoquent le basculement
+    vers SQL.
+answer:
+- b
+explanation:
+  correct: Définir la propriété `Direct Lake behavior` (`directLakeBehavior`) du modèle sémantique sur `DirectLakeOnly` désactive
+    le basculement silencieux vers DirectQuery. Toute condition de basculement génère alors une erreur explicite pendant les
+    tests. Avec Direct Lake sur un point de terminaison d’analytique SQL, les tables qui référencent des vues SQL et celles
+    protégées par la sécurité au niveau des lignes (RLS) basée sur SQL sur ce point de terminaison basculent toujours vers
+    DirectQuery.
+  wrong:
+    a: '`DirectQueryOnly` force chaque requête à utiliser DirectQuery au lieu d’échouer en cas de basculement, et OLS au niveau
+      du modèle sémantique fonctionne dans Direct Lake sans provoquer de basculement.'
+    c: Désactiver l’actualisation automatique du cadrage détermine à quel moment les instantanés de métadonnées sont mis à
+      jour. Les mesures DAX sont évaluées dans VertiPaq sans forcer le basculement.
+    d: V-Order accélère le transcodage Direct Lake au lieu de provoquer un basculement, et le format de stockage de modèle
+      sémantique volumineux est destiné aux modèles Import dépassant 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

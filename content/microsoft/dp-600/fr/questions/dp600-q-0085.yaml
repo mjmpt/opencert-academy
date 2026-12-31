@@ -1,0 +1,60 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un modèle sémantique Import couvrant 60 millions de lignes de ventes utilise 8,5 GB de mémoire dans VertiPaq. L’examen
+  révèle trois problèmes : Auto date/time est activé pour 12 colonnes de date, une colonne `TransactionGUID` inutilisée de
+  38 caractères est importée dans la table de faits, et `OrderDateTime` conserve les millisecondes alors que les rapports
+  analysent uniquement les dates et les heures.'
+question: Quel ensemble de mesures de réduction des données diminuera le plus l’empreinte mémoire du modèle sans effet sur
+  les rapports requis ?
+options:
+- id: a
+  text: Convertissez toutes les colonnes numériques en texte pour que VertiPaq utilise uniformément l’encodage par hachage,
+    puis activez Auto date/time pour chaque table.
+- id: b
+  text: Supprimez `TransactionGUID`, séparez `OrderDateTime` en colonnes `Date` et `Hour` arrondie, puis désactivez Auto date/time
+    au profit d’une seule table `Date` marquée.
+- id: c
+  text: Ajoutez des colonnes calculées qui dupliquent `OrderDateTime` sous forme de chaînes formatées, puis augmentez la fréquence
+    d’actualisation planifiée à quatre fois par jour.
+- id: d
+  text: Remplacez la dimension `Date` unique par douze tables de dates locales distinctes reliées à chaque colonne de date
+    de la table de faits.
+answer:
+- b
+explanation:
+  correct: La mémoire utilisée par VertiPaq dépend fortement de la cardinalité des colonnes et du nombre de tables. Supprimer
+    la colonne GUID à forte cardinalité qui n’est pas utilisée, remplacer les valeurs `DateTime` très précises par des colonnes
+    `Date` et `Hour` à faible cardinalité, puis désactiver Auto date/time pour utiliser une seule table `Date` marquée permet
+    d’importantes économies de dictionnaire et de segments sans compromettre l’analyse requise.
+  wrong:
+    a: Convertir les nombres en texte augmente la taille du dictionnaire et empêche les calculs numériques. Auto date/time
+      accroît aussi le volume des tables masquées.
+    c: Les colonnes calculées de chaînes formatées consomment de la mémoire supplémentaire et se compressent généralement
+      moins bien que des colonnes source de type entier ou date. La fréquence d’actualisation ne réduit pas la taille du modèle.
+    d: Créer douze tables de dates distinctes reproduit exactement le gonflement dû à Auto date/time qu’il faut supprimer.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

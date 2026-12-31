@@ -1,0 +1,56 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Datentechniker plant, eine externe SQL Server-Datenbank außer Betrieb zu nehmen, die in Microsoft Fabric als
+  Datenquelle verwendet wird. Die Auswirkungsanalyse für diese Datenquelle zeigt zwei Dataflows, aber nicht die nachgelagerten
+  semantischen Modelle oder Power BI-Berichte.
+question: Wie kann der Techniker alle nachgelagerten semantischen Modelle und Berichte ermitteln, die von der Außerbetriebnahme
+  betroffen sind?
+options:
+- id: a
+  text: Die Auswirkungsanalyse für jeden direkten untergeordneten Dataflow öffnen und alle nachgelagerten Elemente untersuchen.
+- id: b
+  text: Den XMLA-Endpunktmodus Read Write aktivieren, damit die Auswirkungsanalyse Datenquellen rekursiv erweitert.
+- id: c
+  text: Einen Viewer bitten, die Herkunftsansicht im Arbeitsbereich zu öffnen, um den vollständigen mandantenübergreifenden
+    Graphen zu sehen.
+- id: d
+  text: Der Datenquelle das Empfehlungskennzeichen Certified zuweisen, um eine rekursive Auswirkungsanalyse zu aktivieren.
+answer:
+- a
+explanation:
+  correct: Bei einer externen Datenquelle zeigt die Auswirkungsanalyse nur direkte untergeordnete Elemente, also eine Ebene
+    nachgelagert. Öffnen Sie die Auswirkungsanalyse für jedes direkte untergeordnete Element, zum Beispiel die Dataflows.
+    Dort werden die nachgelagerten semantischen Modelle, Berichte und Arbeitsbereiche angezeigt.
+  wrong:
+    b: Der XMLA-Endpunktmodus steuert die Verbindung mit tabellarischen Modellen, nicht die Tiefe der Auswirkungsanalyse für
+      Datenquellen.
+    c: Viewer können externe Datenquellen in der Herkunftsansicht nicht sehen. Außerdem umfasst diese einen Arbeitsbereich
+      statt aller nachgelagerten Auswirkungen im Mandanten.
+    d: Empfehlungskennzeichen markieren die Qualität eines Elements und ändern nicht das Durchlaufen der Auswirkungsanalyse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

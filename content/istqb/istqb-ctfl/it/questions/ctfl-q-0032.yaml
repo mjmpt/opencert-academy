@@ -1,0 +1,54 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Le revisioni del codice e del progetto di un team fintech durano troppo, diventano tese e non rilevano difetti evidenti
+  nei casi limite delle formule di regolamento.
+question: Quali DUE pratiche sono riconosciute dal CTFL v4.0 come fattori di successo per revisioni efficaci? Seleziona DUE.
+options:
+- id: a
+  text: Definire obiettivi di revisione chiari e criteri di uscita misurabili prima di iniziare.
+- id: b
+  text: Suddividere i prodotti di lavoro grandi in parti piccole e assegnare tempo adeguato alla preparazione con liste di
+    controllo.
+- id: c
+  text: Riunire specifiche di 800 pagine in una singola sessione pomeridiana per evitare altre riunioni.
+- id: d
+  text: Usare il numero di anomalie per classificare gli stipendi dei singoli sviluppatori.
+answer:
+- a
+- b
+explanation:
+  correct: Le revisioni efficaci stabiliscono obiettivi chiari e criteri di uscita, suddividono i prodotti di lavoro in parti
+    gestibili, concedono tempo sufficiente per la preparazione individuale e usano liste di controllo mirate ai tipi di difetto
+    pertinenti.
+  wrong:
+    c: Sovraccaricare i revisori con documenti enormi in un'unica sessione causa affaticamento e riduce nettamente l'efficacia
+      nel rilevamento dei difetti.
+    d: Usare punitivamente il numero di anomalie per valutare le persone distrugge la fiducia e scoraggia segnalazioni oneste
+      e accurate.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

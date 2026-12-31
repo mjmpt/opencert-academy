@@ -1,0 +1,57 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur de données prévoit de retirer une base de données SQL Server externe utilisée comme source de données
+  dans Microsoft Fabric. Lorsqu’il ouvre l’analyse d’impact directement sur cette source, le volet affiche deux flux de données,
+  mais pas les modèles sémantiques ni les rapports Power BI en aval.
+question: Comment l’ingénieur peut-il identifier tous les modèles sémantiques et rapports en aval affectés par le retrait
+  de cette source de données ?
+options:
+- id: a
+  text: Ouvrir l’analyse d’impact sur chaque flux de données enfant direct et examiner tous les éléments en aval.
+- id: b
+  text: Activer le mode Read Write du point de terminaison XMLA pour étendre récursivement l’analyse d’impact des sources
+    de données.
+- id: c
+  text: Demander à un utilisateur Viewer d’ouvrir la vue de traçabilité de l’espace de travail pour voir le graphe complet
+    entre espaces de travail.
+- id: d
+  text: Appliquer un badge de certification à la source de données pour activer l’analyse d’impact récursive.
+answer:
+- a
+explanation:
+  correct: Lorsqu’on examine une source de données externe, l’analyse d’impact n’affiche que ses enfants directs, c’est-à-dire
+    un niveau en aval. En ouvrant l’analyse d’impact sur chaque élément enfant direct, comme les flux de données, on peut
+    afficher tous les modèles sémantiques, rapports et espaces de travail en aval.
+  wrong:
+    b: Le mode Read Write du point de terminaison XMLA contrôle la connectivité aux modèles tabulaires, pas la profondeur
+      de l’analyse d’impact des sources de données.
+    c: Les utilisateurs ayant le rôle Viewer ne voient pas les sources de données externes dans la vue de traçabilité, et
+      cette vue concerne un espace de travail plutôt que l’impact en aval dans tout le locataire.
+    d: Les badges de certification indiquent la qualité d’un élément et ne modifient pas le parcours de l’analyse d’impact.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Analytics Engineer arbeitet in einem Fabric-Arbeitsbereich und überwacht Anwendungstelemetrie, die in einer
+  Eventhouse-KQL-Datenbank gespeichert ist, sowie Fehlerprotokolle in einem Azure Monitor Log Analytics-Arbeitsbereich.
+question: Mit welchem Fabric-Real-Time-Intelligence-Element kann der Engineer dienstübergreifende KQL-Abfragen für Eventhouse
+  und den Azure Monitor Log Analytics-Arbeitsbereich ausführen?
+options:
+- id: a
+  text: Visueller Abfrage-Editor
+- id: b
+  text: KQL-Abfrageset
+- id: c
+  text: XMLA-Endpunkt des semantischen Modells
+- id: d
+  text: DAX-Abfrageansicht
+answer:
+- b
+explanation:
+  correct: Ein KQL-Abfrageset in Fabric Real-Time Intelligence führt KQL-Abfragen für Eventhouse- und KQL-Datenbanken aus
+    und unterstützt direkt dienstübergreifende Abfragen für Azure Monitor Log Analytics-Arbeitsbereiche und Application Insights-Ressourcen.
+  wrong:
+    a: Der visuelle Abfrage-Editor verbindet sich über die Power Query-Diagrammansicht mit Fabric Warehouses, SQL-Analyseendpunkten
+      und gespiegelten Datenbanken, nicht mit Azure Monitor Log Analytics.
+    c: Der XMLA-Endpunkt dient Abfragen von Power BI-Semantikmodellen und der Metadatenverwaltung, nicht dienstübergreifenden
+      KQL-Abfragen.
+    d: Die DAX-Abfrageansicht führt DAX-Abfragen für ein Power BI-Semantikmodell aus, nicht für Azure Monitor Log Analytics.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

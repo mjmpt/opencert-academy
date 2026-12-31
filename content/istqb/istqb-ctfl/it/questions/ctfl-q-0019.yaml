@@ -1,0 +1,53 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Dopo uno sprint caotico in cui tre hotfix sono arrivati in produzione, uno Scrum Team si riunisce per la Sprint
+  Retrospective. I tester condividono metriche che mostrano come gli ambienti di test instabili abbiano consumato il 40% del
+  tempo di verifica.
+question: Qual è l'obiettivo principale di discutere i problemi di test durante una retrospettiva?
+options:
+- id: a
+  text: Individuare le cause radice delle inefficienze di processo e concordare miglioramenti concreti per gli sprint futuri.
+- id: b
+  text: Attribuire la colpa agli ingegneri che hanno causato gli hotfix.
+- id: c
+  text: Sostituire la Definition of Done con approvazioni verbali improvvisate.
+- id: d
+  text: Eseguire test esplorativi di regressione durante la riunione di retrospettiva.
+answer:
+- a
+explanation:
+  correct: Le retrospettive permettono al team di riflettere su ciò che ha funzionato e ciò che non ha funzionato, diagnosticare
+    le cause radice dei problemi ricorrenti e concordare miglioramenti di processo attuabili.
+  wrong:
+    b: Attribuire colpe individuali compromette la sicurezza psicologica e impedisce di apprendere onestamente dalle cause
+      radice.
+    c: Le retrospettive rafforzano gli standard condivisi, come la Definition of Done, invece di abbandonarli.
+    d: Una retrospettiva è una discussione di ispezione e adattamento, non una sessione di esecuzione dei test.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

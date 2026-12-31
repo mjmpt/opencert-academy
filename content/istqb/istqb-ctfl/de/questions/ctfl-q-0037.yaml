@@ -1,0 +1,51 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Eine Paketfach-API akzeptiert Gewichte in ganzen Kilogramm und wendet folgende Regeln an: Unter 1 kg wird abgewiesen;
+  1 bis 5 kg nutzt den Tarif Small; 6 bis 15 kg den Tarif Medium; 16 bis 30 kg den Tarif Large; über 30 kg wird abgewiesen.'
+question: Welche Menge von Testeingaben erreicht mit der kleinstmöglichen Anzahl an Tests 100% Äquivalenzklassenüberdeckung,
+  einschließlich gültiger und ungültiger Klassen?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 'Es gibt 5 Äquivalenzklassen: ungültig niedrig (<1), Small (1..5), Medium (6..15), Large (16..30) und ungültig
+    hoch (>30). Ein Wert je Klasse ergibt {0, 3, 10, 22, 31} und damit 100% ÄK-Überdeckung mit genau 5 Tests.'
+  wrong:
+    a: Beide ungültigen Klassen (<1 und >30) fehlen. Damit werden nur 3/5 Klassen und 60% ÄK-Überdeckung erreicht.
+    c: Die 8 Werte prüfen Grenzbereiche. Für ÄK-Überdeckung genügen mindestens 5 Tests.
+    d: Die ungültige untere Klasse (<1) fehlt. Damit werden nur 4/5 Klassen und 80% ÄK-Überdeckung erreicht.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

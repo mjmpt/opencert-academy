@@ -1,0 +1,50 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 소매 로열티 포털은 포인트 정수 사용량을 다음과 같이 분할합니다. 100 미만은 거부, 100~499는 5% 바우처, 500~999는 10% 바우처, 1000~5000은 15% 바우처, 5000 초과는
+  거부입니다. 기존 테스트는 50, 250, 750, 1200을 실행합니다.
+question: 동등 분할 커버리지를 100%로 높이려면 어떤 테스트 입력을 추가해야 합니까?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: 기존 테스트는 50으로 <100, 250으로 100~499, 750으로 500~999, 1200으로 1000~5000 분할을 다룹니다. 무효 상한 분할(>5000)만 빠졌으므로 5001을 추가하면 5/5,
+    즉 EP 커버리지 100%가 됩니다.
+  wrong:
+    a: 100은 이미 테스트한 100~499 분할에 속합니다.
+    c: 600은 이미 테스트한 500~999 분할에 속합니다.
+    d: 999는 이미 테스트한 500~999 분할에 속합니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

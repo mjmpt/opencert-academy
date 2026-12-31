@@ -1,0 +1,49 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某 QA 团队审查嵌入式 IoT 恒温器控制器，必须测试复杂的温度控制代码。需求只有高层描述，但法规认证要求证明内部各分支都已执行。
+question: 哪类测试技术会专门利用内部代码结构来导出测试并度量覆盖率？
+options:
+- id: a
+  text: 基于经验的测试技术
+- id: b
+  text: 基于协作的测试方法
+- id: c
+  text: 状态转换测试
+- id: d
+  text: 白盒测试技术
+answer:
+- d
+explanation:
+  correct: 白盒（基于结构）测试技术会检查代码、架构或数据流的内部结构，以导出测试并度量语句覆盖率、分支覆盖率等指标。
+  wrong:
+    a: 基于经验的技术依靠测试人员的直觉、检查表和以往缺陷经验，而不是代码结构。
+    b: 基于协作的方法会围绕用户故事和共同的验收标准协调团队，这通常发生在编码之前或编码期间。
+    c: 状态转换测试是黑盒技术，用状态、事件和转换来建模。
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

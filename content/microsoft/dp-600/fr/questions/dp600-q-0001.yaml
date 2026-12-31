@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un analyste de données doit parcourir les fichiers Parquet bruts dans l’explorateur Lakehouse et interroger directement des tables Delta avec des notebooks Apache Spark dans un espace de travail Microsoft Fabric. Il n’a pas besoin de supprimer l’espace de travail ni de gérer les connexions Git.
+question: Quel rôle minimal de l’espace de travail faut-il attribuer à cet analyste pour lui donner un accès en lecture Spark et à l’explorateur Lakehouse ?
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: Le rôle Contributor de l’espace de travail accorde les autorisations ReadAll pour les API OneLake, Apache Spark et l’explorateur Lakehouse, ainsi que des fonctions de création pour les notebooks et les pipelines, sans accorder les actions de gestion Member ou Admin.
+  wrong:
+    a: Viewer permet uniquement la lecture T-SQL via le point de terminaison TDS (ReadData) ; il n’accorde pas ReadAll pour parcourir les fichiers de l’explorateur Lakehouse ou lire avec Spark.
+    c: Member comprend des droits supplémentaires de partage et d’attribution de rôles qui dépassent le rôle minimal nécessaire ici.
+    d: Admin accorde des droits complets, notamment la suppression de l’espace de travail, la connexion Git et la gestion des Admin, bien au-delà du moindre privilège.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

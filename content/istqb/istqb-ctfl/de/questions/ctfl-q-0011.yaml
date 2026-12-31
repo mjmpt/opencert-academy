@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: "Bei der Testvorbereitung für eine Erweiterung der Zahlungsabwicklung verknüpft ein Team in der Trackingplattform jedes Akzeptanzkriterium mit den daraus abgeleiteten Testbedingungen, Testfällen, automatisierten Skripten und offenen Defektmeldungen."
+question: "Was ist der wichtigste Nutzen dieser bidirektionalen Nachverfolgbarkeit?"
+options:
+  - { id: a, text: "Sie unterstützt Folgenabschätzungen bei Anforderungsänderungen und macht die Anforderungsabdeckung prüfbar." }
+  - { id: b, text: "Sie macht Konfigurationsmanagement für Testskripte überflüssig." }
+  - { id: c, text: "Sie ersetzt Testentwurfsverfahren durch automatisches Parsen von Anforderungen." }
+  - { id: d, text: "Sie garantiert schnellere Unit-Tests in der CI-Pipeline." }
+answer: [a]
+explanation:
+  correct: "Bidirektionale Nachverfolgbarkeit verknüpft Elemente der Testbasis mit Testware und Defekten. Damit können Teams die Abdeckung anhand der Anforderungen bewerten, Änderungen schnell auf ihre Auswirkungen prüfen und Audit-Anforderungen erfüllen."
+  wrong:
+    b: "Konfigurationsmanagement wird weiterhin benötigt, um Testware zusammen mit Code und Anforderungen zu versionieren und Baselines zu verwalten."
+    c: "Nachverfolgbarkeit verknüpft Artefakte. Sie ersetzt keine systematischen Testentwurfsverfahren."
+    d: "Die Ausführungsgeschwindigkeit in CI hängt von Testarchitektur und Effizienz der Umgebung ab, nicht von Nachverfolgbarkeitsverknüpfungen."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: 'Eine Product Ownerin formuliert einen Backlog-Eintrag: ''Als Disponent möchte ich verspätete Lieferungen filtern,
+  damit ich Fahrer frühzeitig umleiten kann.'' Bei der Verfeinerung prüft das Team, ob die Story Independent, Negotiable,
+  Valuable, Estimable, Small und Testable ist.'
+question: Welchem Zweck dient die INVEST-Mnemonik bei kollaborativen Testansätzen?
+options:
+- id: a
+  text: Es prüft, ob der Quellcode statische Sicherheitsscans besteht.
+- id: b
+  text: Es bewertet die Qualität einer User Story, damit das Team vor dem Programmieren ihre Klarheit und Testbarkeit bestätigt.
+- id: c
+  text: Es berechnet den Branch-Coverage-Prozentsatz aus JUnit-Berichten.
+- id: d
+  text: Es ersetzt Akzeptanzkriterien durch automatisierte Lastskripte.
+answer:
+- b
+explanation:
+  correct: Die INVEST-Kriterien (Independent, Negotiable, Valuable, Estimable, Small, Testable) helfen Teams, kollaborative
+    User Stories zu verfassen, die klaren Nutzen liefern und sich im Sprint konkret überprüfen lassen.
+  wrong:
+    a: INVEST bewertet Backlog-User-Stories, keine statischen Sicherheitsprüfungen des Codes.
+    c: JUnit-XML-Berichte erfassen automatisierte Unit-Testergebnisse, keine INVEST-Merkmale von Stories.
+    d: Gute User Stories werden durch explizite Akzeptanzkriterien ergänzt. Diese werden nicht durch Lastskripte ersetzt.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Drei erfahrene QA-Ingenieure wenden die Drei-Punkt-Schätzung (PERT) an, um Regressionstests für ein SSO-Upgrade
+  im Gesundheitswesen zu schätzen. Sie vereinbaren optimistisch `a = 6` Personentage, am wahrscheinlichsten `m = 10` Personentage
+  und pessimistisch `b = 20` Personentage.
+question: Mit der Formel `E = (a + 4*m + b) / 6` beträgt die endgültige erwartete Schätzung `E` ____ Personentage.
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: Durch Einsetzen in die PERT-Formel ergibt sich `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` Personentage.
+    Die Unsicherheit `SD = (b-a)/6` beträgt `(20-6)/6 = 2.33` Personentage.
+  wrong:
+    a: 10 ist nur der wahrscheinlichste Schätzwert `m` und ignoriert die pessimistische Verschiebung in Richtung 20.
+    c: 12 ist der einfache, ungewichtete Durchschnitt `(6+10+20)/3 = 12`, nicht der gewichtete PERT-Mittelwert.
+    d: 14 gewichtet den pessimistischen Schätzwert stärker, als es die PERT-Formel vorsieht.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

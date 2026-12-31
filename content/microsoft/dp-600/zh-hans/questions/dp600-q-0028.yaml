@@ -1,0 +1,51 @@
+---
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某供应链团队希望每当外部供应商将新的 Parquet 文件上传到 OneLake Files 文件夹时，Fabric pipeline 就立即执行，而不是每 10 分钟按轮询计划运行。"
+question: "Fabric 中哪项功能可在不编写自定义轮询代码的情况下提供原生文件创建事件流？"
+options:
+- id: a
+  text: "Real-Time hub 的 Microsoft sources 中列出的 OneLake events"
+- id: b
+  text: "OneLake catalog Govern 选项卡中的背书徽章"
+- id: c
+  text: "每分钟计划运行的 Dataflow Gen2"
+- id: d
+  text: "Warehouse 存储过程中的跨数据库 T-SQL 轮询"
+answer:
+- a
+explanation:
+  correct: "Real-Time hub 会自动显示包括 OneLake events 在内的 Microsoft 第一方源（例如文件创建、重命名或删除），从而支持事件驱动的管道触发器。"
+  wrong:
+    b: "背书徽章用于治理中标记可信项目，不会发出文件到达事件。"
+    c: "每分钟计划运行的 dataflow 仍会进行不必要的轮询，并浪费容量单位。"
+    d: "计划运行或循环轮询存储的存储过程不提供原生事件驱动激活。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

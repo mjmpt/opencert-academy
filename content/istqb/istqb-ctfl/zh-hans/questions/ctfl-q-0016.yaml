@@ -1,0 +1,48 @@
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 自动化 API 测试标记出意外的货币舍入差异。测试人员撰写冷静、客观的缺陷报告，列出准确输入、小数位和预期账本规则，并避免责怪编写处理程序的开发人员。
+question: 测试人员体现了哪项重要测试技能？
+options:
+- id: a
+  text: 不考虑情境，盲目遵循静态分析规则。
+- id: b
+  text: 只通过工单交接，消除 QA 与开发人员之间的沟通。
+- id: c
+  text: 报告缺陷时礼貌、建设性地沟通并保持专业圆融。
+- id: d
+  text: 所有舍入问题都推迟到生产部署之后处理。
+answer:
+- c
+explanation:
+  correct: 高效测试人员会把分析严谨性与建设性沟通结合起来，客观报告事实而不攻击个人，使团队愿意接受发现并尽快修复。
+  wrong:
+    a: 这里的测试人员是在审慎评估运行时行为，并非不经调查就相信工具告警。
+    b: 优秀测试人员促进开放协作，而不是用工单把开发人员隔离在外。
+    d: 等到生产发布后再处理已知金融舍入缺陷，会带来严重客户和合规风险。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

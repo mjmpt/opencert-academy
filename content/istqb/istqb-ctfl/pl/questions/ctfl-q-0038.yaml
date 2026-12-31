@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Portal lojalnościowy sklepu przyjmuje całkowitą liczbę punktów do wymiany. Partycje są następujące: poniżej 100
+  (odrzucenie), od 100 do 499 (bon 5%), od 500 do 999 (bon 10%), od 1000 do 5000 (bon 15%) i powyżej 5000 (odrzucenie). Istniejące
+  testy wykonują wartości: 50, 250, 750 i 1200.'
+question: Jaką wartość testową należy dodać, aby zwiększyć pokrycie partycjonowania równoważności do 100%?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: Istniejące testy pokrywają <100 (wartością 50), 100..499 (250), 500..999 (750) oraz 1000..5000 (1200). Pozostaje
+    niepokryta tylko niepoprawna wysoka partycja (>5000), więc dodanie 5001 zapewnia pokrycie EP 5/5 (100%).
+  wrong:
+    a: 100 należy do już pokrytej partycji 100..499.
+    c: 600 należy do już pokrytej partycji 500..999.
+    d: 999 należy do już pokrytej partycji 500..999.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

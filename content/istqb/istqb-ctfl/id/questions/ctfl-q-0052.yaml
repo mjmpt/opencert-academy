@@ -1,0 +1,50 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Dalam sesi ''three amigos'', seorang pengembang, penguji, dan analis bisnis menulis skenario berikut: ''Given pelanggan
+  memiliki kartu tahunan aktif, When mereka memesan tambahan bagasi domestik, Then biayanya dihitung sebesar $0.'''
+question: Gaya kriteria penerimaan apa yang ditunjukkan contoh ini?
+options:
+- id: a
+  text: Format daftar periksa berbasis aturan
+- id: b
+  text: Graf alur kontrol white-box
+- id: c
+  text: Format berbasis skenario (Given/When/Then)
+- id: d
+  text: Estimasi PERT tiga titik
+answer:
+- c
+explanation:
+  correct: Sintaks Given/When/Then (prasyarat, tindakan, hasil yang diharapkan) adalah format berbasis skenario yang digunakan
+    dalam kriteria penerimaan Behavior-Driven Development (BDD) dan ATDD.
+  wrong:
+    a: Format berbasis aturan berupa butir aturan atau batasan bisnis tanpa frasa skenario Given/When/Then.
+    b: Graf alur kontrol memodelkan jalur kode dalam pengujian white-box.
+    d: Estimasi PERT tiga titik adalah teknik untuk memperkirakan upaya pengujian.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -8,10 +8,11 @@ These rules are not negotiable. A pull request that breaks one is closed.
 
 1. **No exam dumps.** Content comes from public vendor documentation only. Never from exam recall, dump sites or forum leaks. Do not describe questions you saw in a real exam.
 2. **Every lesson and every question** links to at least one exam objective ID and at least one official documentation URL. Anything without both stays unpublished.
-3. **No unconfirmed vendor facts.** Exam codes, languages, question counts, time limits and passing scores go into `data/exam-registry.yaml` (or `data/exams/*.yaml`) only after they have been checked on the vendor's own page. Record the URL and the date checked. Unknown values stay empty or say `to confirm`.
+3. **No unconfirmed vendor facts.** Exam codes, question counts, time limits and passing scores go into `data/exam-registry.yaml` (or `data/exams/*.yaml`) only after they have been checked on the vendor's own page. Verify exam languages as described below. Record the URL and the date checked. Unknown values stay empty or say `to confirm`.
 4. **Copyright.** Microsoft Learn text (CC BY 4.0) may be quoted briefly, with attribution. Other vendors' documentation is linked and explained in our own words.
 5. **Trademarks.** No vendor logos. Vendor names only say what a course covers.
 6. **No secrets** in any file.
+7. **Translate only into confirmed exam languages.** Candidates must be able to sit the current exam in the language. Verify this with the vendor, certification body, authorized exam provider or regional member board. Record the source URL, date checked and any provider or country limits in the exam registry before starting. A translated syllabus, training course or site interface does not qualify.
 
 ## Reviewing content
 

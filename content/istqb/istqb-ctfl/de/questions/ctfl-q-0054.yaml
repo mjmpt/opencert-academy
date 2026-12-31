@@ -1,0 +1,53 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Cloud-Payroll-Team erstellt den Testplan für sein System. Der Testmanager hält fest, dass die Tests erst beginnen
+  dürfen, wenn alle automatisierten Smoke-Tests bestanden sind, die Staging-Datenbanken befüllt sind und die User Stories
+  genehmigte Akzeptanzkriterien haben.
+question: Wie werden diese Vorbedingungen in der Testplanung nach CTFL v4.0 eingeordnet?
+options:
+- id: a
+  text: Eingangskriterien
+- id: b
+  text: Ausgangskriterien
+- id: c
+  text: Defektprioritäten
+- id: d
+  text: Lessons Learned
+answer:
+- a
+explanation:
+  correct: Eingangskriterien legen die Voraussetzungen fest, die für den Beginn einer Testaktivität erfüllt sein müssen, zum
+    Beispiel bestandene Smoke-Tests, bereite Umgebungen, Testdaten und testbare Anforderungen. In agilen Teams ähneln sie
+    der Definition of Ready.
+  wrong:
+    b: Ausgangskriterien legen fest, was erreicht sein muss, damit eine Testaktivität als abgeschlossen gilt. Sie ähneln der
+      Definition of Done.
+    c: Die Defektpriorität bezeichnet die geschäftliche Dringlichkeit, einen bereits gemeldeten Defekt zu beheben.
+    d: Lessons Learned werden beim Testabschluss erfasst und sind keine Startvoraussetzungen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

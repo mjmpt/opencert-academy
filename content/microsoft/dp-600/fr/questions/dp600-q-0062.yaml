@@ -1,0 +1,56 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur des opérations recherche dans une table Eventhouse `AppLogs` conservée pendant 90 jours les entrées
+  dont la colonne `Message` contient le mot entier "timeout" (sans tenir compte des majuscules et minuscules) au cours des
+  2 dernières heures.
+question: Quelle requête KQL renvoie les lignes correspondantes avec les meilleures performances ?
+options:
+- id: a
+  text: '`AppLogs | where Message contains "timeout" | where Timestamp >= ago(2h)`'
+- id: b
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message has "timeout"`'
+- id: c
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message == "timeout"`'
+- id: d
+  text: '`AppLogs | where Message has_cs "Timeout" | where Timestamp >= ago(2h)`'
+answer:
+- b
+explanation:
+  correct: L’application de `Timestamp >= ago(2h)` en premier écarte immédiatement les étendues de données historiques couvrant
+    près de 90 jours. L’opérateur `has` utilise l’index inversé des termes pour rechercher le mot entier "timeout" sans tenir
+    compte de la casse.
+  wrong:
+    a: Exécuter `contains` sur les 90 jours avant de filtrer la période effectue une analyse de sous-chaîne coûteuse, sans
+      index, sur des lignes inutiles.
+    c: '`==` effectue une comparaison exacte et sensible à la casse sur toute la chaîne `Message`. Il ne trouve donc pas les
+      messages où "timeout" apparaît comme mot dans une phrase.'
+    d: '`has_cs` tient compte de la casse et ne trouve donc pas "timeout" en minuscules. Filtrer le texte avant la période
+      analyse aussi trop de données historiques.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

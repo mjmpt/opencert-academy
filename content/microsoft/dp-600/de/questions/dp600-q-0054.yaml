@@ -1,0 +1,55 @@
+id: dp600-q-0054
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein nächtlicher Silver-Ladevorgang verarbeitet Zeichenfolgenpreise wie `'$1,249.50'` und ISO-Datumsangaben aus einer
+  CSV-Datei des Anbieters. Gelegentlich enthält eine fehlerhafte Zeile `'N/A'` in der Preisspalte oder `'2026-13-40'` in der
+  Datumsspalte. Gestern brach deshalb der `CAST`-Job ab.
+question: Welcher Ansatz verhindert den Abbruch der Pipeline und macht fehlerhafte Quelldatensätze weiterhin sichtbar?
+options:
+- id: a
+  text: '`$` und `,` entfernen, mit `TRY_CAST`/`TRY_CONVERT` (in SQL) oder sicherer Spark-Konvertierung umwandeln und daraus
+    entstehende `NULL`-Fehler mit Ablehnungsgrund in eine Quarantänetabelle leiten.'
+- id: b
+  text: Einfaches `CAST` mit `IGNORE ERRORS` in der CSV-Kopfzeile verwenden.
+- id: c
+  text: Jedes fehlerhafte Datum stillschweigend durch `1900-01-01` ersetzen und keine Auditprotokolle speichern.
+- id: d
+  text: Alle Preise und Datumswerte dauerhaft als `VARCHAR(MAX)` speichern.
+answer:
+- a
+explanation:
+  correct: Bereinige zunächst Formatierungszeichen und verwende dann `TRY_CAST`/`TRY_CONVERT` (in SQL) oder sichere Spark-Konvertierungen.
+    Leite resultierende Konvertierungsfehler als `NULL` mit einem Ablehnungsgrund in eine Quarantänetabelle um.
+  wrong:
+    b: Ein gewöhnlicher `CAST` schlägt bei ungültigen Zeichenfolgen fehl, wenn sie in typisierte Zahlen oder Datumswerte konvertiert
+      werden.
+    c: Ein ungültiges Datum stillschweigend durch `1900-01-01` zu ersetzen, verschleiert Quelldatenfehler und verfälscht Zeitreihenanalysen.
+    d: Wenn Kennzahlen und Datumswerte dauerhaft als `VARCHAR(MAX)` gespeichert werden, sind Aggregation, Sortierung und Zeitintelligenz
+      nicht ordnungsgemäß möglich.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - subset of t-sql data types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

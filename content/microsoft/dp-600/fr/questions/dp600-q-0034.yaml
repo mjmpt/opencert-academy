@@ -1,0 +1,55 @@
+id: dp600-q-0034
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur ajoute un raccourci OneLake pointant vers des journaux parquet dans une base de données KQL Eventhouse.
+  Le raccourci apparaît dans le dossier Shortcuts de la base de données.
+question: Quelle fonction Kusto Query Language (KQL) remplace le blanc dans `____('sensor_archive')` pour interroger ce raccourci
+  de base de données KQL comme table externe ?
+options:
+- id: a
+  text: datatable
+- id: b
+  text: external_table
+- id: c
+  text: lookup
+- id: d
+  text: materialize
+answer:
+- b
+explanation:
+  correct: 'Une base de données KQL traite les raccourcis comme des tables externes. Dans KQL, vous les interrogez avec la
+    fonction `external_table()`. '
+  wrong:
+    a: '`datatable` définit des lignes statiques intégrées dans une requête KQL au lieu de référencer un raccourci externe.'
+    c: '`lookup` joint deux tables existantes et n’ouvre pas un raccourci de base de données.'
+    d: '`materialize` met en cache le résultat d’une sous-requête pendant l’exécution d’une seule requête KQL.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - external_table
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- external_table
+fold_case: true

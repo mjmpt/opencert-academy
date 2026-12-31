@@ -1,0 +1,49 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: '开发人员修复了缺陷 #418，该缺陷会导致 B2B 发票忽略 VAT 免税标志。在批准候选发布版本前，QA 工程师重新运行之前失败的确切发票场景，还运行了一个覆盖开票、分类账过账和 PDF 收据生成的针对性测试套件。'
+question: QA 工程师执行的是哪一对测试类型？
+options:
+- id: a
+  text: '针对缺陷 #418 进行回归测试，并对 PDF 收据进行静态测试。'
+- id: b
+  text: '针对缺陷 #418 进行性能测试，并对分类账过账进行可移植性测试。'
+- id: c
+  text: '针对缺陷 #418 进行冒烟测试，并对开票进行 Alpha 测试。'
+- id: d
+  text: '针对缺陷 #418 进行确认测试，并对开票、分类账过账和 PDF 收据进行回归测试。'
+answer:
+- d
+explanation:
+  correct: '重新运行之前失败的测试，以确认缺陷 #418 已正确修复，这属于确认测试。运行相邻的开票、分类账和收据功能测试，则是在检查变更是否破坏未修改功能，这属于回归测试。'
+  wrong:
+    a: 此选项颠倒了确认测试的定义，并把动态 PDF 检查误称为静态测试。
+    b: 这两项活动都没有测量负载/吞吐量，也没有验证跨平台可移植性。
+    c: 冒烟测试检查基本启动情况，Alpha 测试则由潜在用户验证业务就绪情况。
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

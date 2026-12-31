@@ -1,0 +1,52 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'API loker paket menerima berat dalam kilogram bulat dan menerapkan aturan berikut: kurang dari 1 kg ditolak; 1
+  sampai 5 kg memakai tarif Small; 6 sampai 15 kg memakai tarif Medium; 16 sampai 30 kg memakai tarif Large; lebih dari 30
+  kg ditolak.'
+question: Kumpulan masukan pengujian mana yang mencapai cakupan partisi ekuivalensi 100% (mencakup partisi valid dan tidak
+  valid) dengan jumlah pengujian minimum?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 'Ada 5 partisi ekuivalensi: tidak valid rendah (<1), Small (1..5), Medium (6..15), Large (16..30), dan tidak valid
+    tinggi (>30). Memilih satu nilai per partisi menghasilkan {0, 3, 10, 22, 31} untuk cakupan EP 100% dengan tepat 5 pengujian.'
+  wrong:
+    a: Mengabaikan kedua partisi tidak valid (<1 dan >30), sehingga hanya mencapai cakupan EP 3/5 (60%).
+    c: Menguji 8 nilai di sekitar batas, lebih banyak daripada minimum 5 untuk cakupan EP.
+    d: Melewatkan partisi tidak valid rendah (<1), sehingga hanya mencapai cakupan EP 4/5 (80%).
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

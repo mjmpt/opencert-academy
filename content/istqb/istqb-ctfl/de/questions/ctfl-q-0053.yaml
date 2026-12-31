@@ -1,0 +1,53 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Fintech-Team, das Acceptance Test-Driven Development (ATDD) einführt, hält vor Beginn der Implementierung einer
+  Story für sofortige Rückerstattungen einen Spezifikationsworkshop ab.
+question: In welcher Reihenfolge laufen die Aktivitäten bei ATDD typischerweise ab?
+options:
+- id: a
+  text: In Produktion bereitstellen, Support-Tickets abwarten, Akzeptanztests schreiben und den Code korrigieren.
+- id: b
+  text: Das gesamte Backend schreiben, APIs einfrieren, QA im nächsten Quartal einbeziehen und Unit-Tests löschen.
+- id: c
+  text: Die Diskussion der User Story überspringen und Tests ausschließlich aus statischen Code-Metriken generieren.
+- id: d
+  text: Beispiele gemeinsam besprechen, Akzeptanztests vor dem Programmieren definieren und automatisieren, dann die Software
+    implementieren, bis diese Tests bestehen.
+answer:
+- d
+explanation:
+  correct: 'ATDD ist ein kollaborativer Test-First-Ansatz: Das Team bespricht Beispiele, macht daraus gemeinsam vereinbarte
+    Akzeptanztests, oft automatisiert, bevor die Entwicklung beginnt, und schreibt dann gerade so viel Produktivcode, dass
+    diese Tests erfolgreich bestehen.'
+  wrong:
+    a: Erst nach Tickets aus der Produktion zu handeln, kehrt die auf Fehlervermeidung ausgerichtete Absicht von ATDD um.
+    b: Späte Übergaben zwischen getrennten Teams und das Löschen von Unit-Tests widersprechen kollaborativen Test-First-Praktiken.
+    c: Statische Metriken definieren kein fachliches Akzeptanzverhalten.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

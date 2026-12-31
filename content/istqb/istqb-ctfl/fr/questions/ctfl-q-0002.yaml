@@ -1,0 +1,53 @@
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un portail de santé réglementé prépare une version majeure qui ajoute le renouvellement des ordonnances électroniques.
+  Les parties prenantes demandent à la responsable des tests pourquoi le test ne consiste pas seulement à parcourir l'interface
+  pour détecter les plantages.
+question: Lesquels des éléments suivants sont DEUX objectifs valides du test selon CTFL v4.0 ? Choisissez-en DEUX.
+options:
+- id: a
+  text: Vérifier la conformité aux réglementations de santé et obligations contractuelles applicables.
+- id: b
+  text: Prouver mathématiquement que le module de renouvellement d'ordonnance ne contient plus aucun défaut.
+- id: c
+  text: Fournir aux parties prenantes des informations sur la qualité de la version pour éclairer leurs décisions.
+- id: d
+  text: Garantir que les futurs changements de parcours clinique ne nécessiteront aucun effort de maintenance.
+answer:
+- a
+- c
+explanation:
+  correct: Les objectifs habituels de test CTFL v4.0 comprennent la vérification de la conformité aux exigences légales, réglementaires
+    et contractuelles, ainsi que la communication aux parties prenantes d'informations suffisantes sur la qualité pour prendre
+    des décisions éclairées concernant la version.
+  wrong:
+    b: Le test peut montrer la présence de défauts, mais ne peut jamais prouver leur absence complète dans un logiciel réel.
+    d: Les changements futurs d'exigences entraînent toujours des tests de maintenance ; les tests actuels ne peuvent pas
+      supprimer les besoins de maintenance futurs.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

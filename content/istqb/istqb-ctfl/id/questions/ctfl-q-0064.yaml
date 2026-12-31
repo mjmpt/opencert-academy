@@ -1,0 +1,52 @@
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Seorang manajer pengujian mengirimkan lembar kerja mentah kegagalan JUnit dengan 400 baris yang sama persis kepada
+  CFO, tim pengembangan, dan petugas kepatuhan regulasi tanpa menyesuaikan isi atau formatnya.
+question: Mengapa pendekatan komunikasi ini tidak memenuhi panduan pelaporan pengujian CTFL v4.0?
+options:
+- id: a
+  text: Laporan status pengujian harus disesuaikan dengan kebutuhan informasi, tingkat detail, dan konteks keputusan setiap
+    audiens.
+- id: b
+  text: Laporan JUnit dilarang di industri yang teregulasi.
+- id: c
+  text: Manajer pengujian tidak boleh membagikan metrik pengujian kepada eksekutif keuangan.
+- id: d
+  text: Laporan status hanya boleh dibagikan setelah perangkat lunak dipensiunkan.
+answer:
+- a
+explanation:
+  correct: 'Pelaporan pengujian yang efektif menyesuaikan pesan, metrik, dan detail untuk audiens sasaran: eksekutif memerlukan
+    ringkasan risiko bisnis dan kesiapan, pengembang memerlukan detail cacat yang dapat ditindaklanjuti, dan petugas kepatuhan
+    memerlukan bukti keterlacakan serta kriteria keluar.'
+  wrong:
+    b: Laporan uji unit otomatis diterima luas sebagai bukti pendukung jika diberi konteks yang tepat.
+    c: Eksekutif memerlukan ringkasan mutu dan risiko yang ringkas untuk keputusan rilis dan anggaran.
+    d: Laporan progres berkelanjutan diperlukan selama pengujian aktif, bukan hanya setelah perangkat lunak dipensiunkan.
+sources:
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

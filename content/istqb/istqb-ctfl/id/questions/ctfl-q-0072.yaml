@@ -1,0 +1,52 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Tim API Python mengintegrasikan `pytest`, `coverage.py`, dan GitHub Actions agar setiap pull request menjalankan
+  pengujian unit secara otomatis dan melaporkan baris serta cabang mana yang telah dijalankan.
+question: Termasuk kategori alat uji apa `pytest` dan `coverage.py`, dan kategori apa yang menjelaskan GitHub Actions?
+options:
+- id: a
+  text: Alat pelaksanaan pengujian dan cakupan; alat pipeline CI/CD DevOps.
+- id: b
+  text: Alat kolaborasi; alat peninjauan persyaratan statis.
+- id: c
+  text: Alat pembangkit data uji; pemindai pengujian penetrasi.
+- id: d
+  text: Alat manajemen cacat; editor spreadsheet.
+answer:
+- a
+explanation:
+  correct: '`pytest` menjalankan pengujian otomatis dan `coverage.py` mengukur cakupan pernyataan/cabang (alat pelaksanaan
+    pengujian dan cakupan). GitHub Actions mengatur langkah build, pengujian, dan alur kerja otomatis (alat DevOps CI/CD).'
+  wrong:
+    b: Tidak satu pun dari alat ini merupakan sarana peninjauan persyaratan statis.
+    c: '`pytest` maupun `coverage.py` bukan pemindai penetrasi atau pembangkit data sintetis.'
+    d: Pelacak cacat mengelola alur kerja bug, sedangkan alat-alat ini menjalankan pengujian, mengukur cakupan, dan mengotomatiskan
+      pipeline.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

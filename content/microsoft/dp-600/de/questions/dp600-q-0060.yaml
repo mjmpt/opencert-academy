@@ -1,0 +1,56 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Analytics Engineer fragt eine Fabric Data Warehouse-Tabelle `dbo.fact_orders` mit 3,5 Milliarden Zeilen ab.
+  Einige `OrderId`-Einträge wurden mit unterschiedlichen Zeitstempeln in `LoadedAtUtc` doppelt erfasst. Nachgelagerte Umsatzsummen
+  dürfen nur die neueste Version jeder Bestellung berücksichtigen.
+question: Welches T-SQL-Muster entfernt zuverlässig Duplikate aus `fact_orders`, bevor `NetAmount` summiert wird, und vermeidet
+  dabei einen Ganzzahlüberlauf bei der Zeilenanzahl?
+options:
+- id: a
+  text: '`SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` verwenden und die Anzahl mit `COUNT(*)` ermitteln.'
+- id: b
+  text: In einer CTE `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` berechnen, mit `WHERE rn =
+    1` filtern und `COUNT_BIG(*)` verwenden.
+- id: c
+  text: Vor der Abfrage von `dbo.fact_orders`, gruppiert nach `OrderId`, `SET ROWCOUNT 1` anwenden.
+- id: d
+  text: Einen `AFTER INSERT`-Trigger hinzufügen, der bei jeder neuen Bestellung doppelte Zeilen löscht.
+answer:
+- b
+explanation:
+  correct: Durch Partitionierung nach `OrderId` und Sortierung nach `LoadedAtUtc DESC` weist `ROW_NUMBER()` ausschließlich
+    der neuesten Zeile jeder Bestellung `rn = 1` zu. Der Filter `WHERE rn = 1` entfernt Duplikate vor der Summierung. `COUNT_BIG(*)`
+    verhindert einen 32-Bit-Überlauf bei mehr als 2,14 Milliarden Zeilen.
+  wrong:
+    a: '`SELECT DISTINCT` über `LoadedAtUtc` behält mehrere Zeilen, wenn sich die Zeitstempel unterscheiden. Außerdem gibt
+      `COUNT(*)` den Typ `INT` zurück, der bei 3,5 Milliarden Zeilen überläuft.'
+    c: '`SET ROWCOUNT` wird in Fabric Data Warehouse nicht unterstützt und würde Duplikate ohnehin nicht pro `OrderId` entfernen.'
+    d: Trigger werden in Fabric Data Warehouse nicht unterstützt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

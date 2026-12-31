@@ -1,0 +1,137 @@
+[
+  [
+    "修复冻结的 DAX 占比计算",
+    "某产品盈利能力矩阵在每一行都显示 100%。此前，工程师在将 [Total Revenue] 传入 CALCULATE(..., REMOVEFILTERS('Product')) 之前，先把它存入了 DAX 变量。请恢复按总收入计算的真实占比。",
+    [
+      [
+        "dp600-q-0077",
+        "占总额比例的 DAX 表达式",
+        "CALCULATE(ProductRev, REMOVEFILTERS('Product'))",
+        "CALCULATE([Total Revenue], REMOVEFILTERS('Product'))",
+        "DIVIDE(ProductRev, ALLEXCEPT('Sales', 'Product'))",
+        "DAX 变量会在 CALCULATE 修改筛选上下文之前固定其已计算的值。",
+        "在 CALCULATE 中直接调用度量值，可让 REMOVEFILTERS('Product') 在已清除筛选的上下文中生效。"
+      ]
+    ]
+  ],
+  [
+    "消除 Direct Lake 的静默回退",
+    "连接到 Fabric Warehouse 的高管仪表板明显变慢，因为针对 CLS 保护列的查询会从 Direct Lake 静默回退到 DirectQuery。请让测试期间的回退行为显式可见，并处理查询变慢的问题。",
+    [
+      [
+        "dp600-q-0090",
+        "DirectLakeBehavior 属性",
+        "Automatic",
+        "DirectLakeOnly",
+        "DirectQueryOnly",
+        "选择能够显式报错、而不是隐藏回退到 DirectQuery 的设置。",
+        "DirectLakeOnly 会在验证期间立即暴露不受支持的功能或 SQL 安全性回退触发条件。"
+      ]
+    ]
+  ],
+  [
+    "修复变慢的增量刷新",
+    "在 SQL Server Import 表上启用 3 年存档和 10 天滚动刷新策略后，计划刷新比以前更慢。请恢复分区裁剪，并安全地检测已编辑的行。",
+    [
+      [
+        "dp600-q-0095",
+        "检测数据更改列",
+        "重用 OrderDate 分区列",
+        "使用单独的 LastModifiedDateTime 审计列",
+        "使用整数 OrderID 主键",
+        "选择一个不同于 RangeStart 和 RangeEnd 的日期时间列，以检测现有分区内的更新。",
+        "单独的修改时间戳列可以检测行更改，同时保留 RangeStart 和 RangeEnd 的查询折叠。"
+      ]
+    ]
+  ],
+  [
+    "安全地自动化语义模型生命周期",
+    "BI 团队使用 Git 中的 Power BI Desktop 项目 (.pbip) 管理语义模型，必须依次将更改从 Dev 推广到 Test 和 Prod，同时避免影响下游高管报表。",
+    [
+      [
+        "dp600-q-0013",
+        "Git 集成范围",
+        "每个 Git 存储库只同步一个报表",
+        "将工作区绑定到包含受支持项目定义的存储库分支和文件夹",
+        "将 OneLake Parquet 数据行直接存入 Git",
+        "Git 跟踪项目元数据和定义，不跟踪原始表行。",
+        "工作区 Git 集成会将一个分支和子文件夹映射到受支持的 Fabric 项目定义。"
+      ],
+      [
+        "dp600-q-0016",
+        "部署验证",
+        "跳过 Test 并直接覆盖 Production",
+        "为各阶段的数据源配置部署规则，并检查下游影响",
+        "每次发布后手动编辑 Production 连接字符串",
+        "保持各阶段相互隔离，并在推广前检查依赖项。",
+        "部署规则会按阶段重新绑定连接，而影响分析会标记下游报表。"
+      ]
+    ]
+  ],
+  [
+    "优化缓慢的报表页和 VertiPaq 占用",
+    "一个包含 26 个视觉对象的财务报表每次交互都要等待 5 秒。其包含 6000 万行的 Import 模型因未使用的 GUID、毫秒级时间戳和 Auto date/time 开销而占用 8.5 GB RAM。请优化这两个层面。",
+    [
+      [
+        "dp600-q-0084",
+        "Performance Analyzer 的 Other 时长",
+        "先重写所有 DAX 度量值",
+        "合并页面上的视觉对象以减少线程争用",
+        "禁用自定义报表主题",
+        "Other 表示在同一页面上等待其他竞争视觉对象的排队时间。",
+        "删减多余视觉对象可清空执行队列，并立即缩短视觉对象的等待时间。"
+      ],
+      [
+        "dp600-q-0085",
+        "VertiPaq 精简措施",
+        "将数字转换为文本，并保持 Auto date/time 启用",
+        "删除未使用的 GUID，拆分 Date 和 Hour，并使用一个已标记的 Date 表",
+        "为每个时间戳添加格式化字符串计算列",
+        "减少高基数列以及每列隐藏的日历表。",
+        "删除 GUID、降低时间戳精度并禁用 Auto date/time，可大幅减少字典和段的 RAM 占用。"
+      ]
+    ]
+  ],
+  [
+    "交付企业级 Direct Lake 分析平台",
+    "你正在部署跨领域的 Fabric 分析解决方案：分析人员需要遵循最低权限原则访问 Spark 和 Lakehouse，原始 Warehouse 数据必须安全清理，KQL 遥测查询必须保持快速，服务模型需要组合多个来源的 Delta 表且不能回退到 SQL 终结点。",
+    [
+      [
+        "dp600-q-0001",
+        "最低工作区角色",
+        "Viewer",
+        "Contributor",
+        "Admin",
+        "选择允许创建和运行 notebook 及 Lakehouse 项目、但无需管理工作区权限的最低角色。",
+        "Contributor 可创建和运行项目，但不会开放 Admin 的权限管理能力。"
+      ],
+      [
+        "dp600-q-0062",
+        "KQL 时间序列筛选",
+        "先搜索所有列，再筛选时间戳",
+        "在 summarize 前，先对时间范围和已索引列应用严格的 where 筛选",
+        "先将所有原始列投影到单个字符串中",
+        "尽可能在 KQL 管道的前面应用选择性筛选。",
+        "先筛选时间戳和键列，可在聚合前缩小扫描的 extent 集合。"
+      ],
+      [
+        "dp600-q-0086",
+        "Storage Engine 的 DAX 谓词",
+        "CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))",
+        "CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))",
+        "SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])",
+        "避免迭代整个扩展事实表，并保留当前生效的切片器筛选。",
+        "对直接列谓词使用 KEEPFILTERS 只扫描一个字典，并与用户切片器筛选取交集。"
+      ],
+      [
+        "dp600-q-0092",
+        "多源 Direct Lake 模式",
+        "Direct Lake on SQL analytics endpoint",
+        "Direct Lake on OneLake",
+        "Import with Auto date/time",
+        "选择可跨多个 Fabric 项目并避免 SQL 终结点 DirectQuery 回退的 Direct Lake 模式。",
+        "Direct Lake on OneLake 可跨 Fabric 项目直接读取 Delta 表，无需回退到 SQL 终结点。"
+      ]
+    ]
+  ]
+]

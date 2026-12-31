@@ -1,0 +1,54 @@
+id: dp600-q-0063
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une base de données KQL de télémétrie de flotte reçoit des événements en continu avec les colonnes `DeviceId`, `EventTime`,
+  `TempC` et `BatteryPct`. Un répartiteur veut une ligne par `DeviceId` et par intervalle de 5 minutes, avec les valeurs exactes
+  de `TempC` et `BatteryPct` issues de l’événement le plus récent de cet intervalle.
+question: Quelle clause KQL `summarize` produit ce résultat ?
+options:
+- id: a
+  text: '`| summarize max(EventTime), max(TempC), max(BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: b
+  text: '`| summarize arg_max(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: c
+  text: '`| summarize count(), dcount(TempC) by DeviceId, bin(EventTime, 5m)`'
+- id: d
+  text: '`| summarize arg_min(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+answer:
+- b
+explanation:
+  correct: '`arg_max(EventTime, TempC, BatteryPct)` recherche l’`EventTime` maximal dans chaque groupe `(DeviceId, intervalle
+    de 5m)` et renvoie les valeurs associées de `TempC` et `BatteryPct` provenant de cette même ligne la plus récente.'
+  wrong:
+    a: Des appels indépendants à `max()` peuvent combiner une valeur `TempC` d’un horodatage avec une valeur `BatteryPct`
+      d’un horodatage complètement différent dans le même intervalle de 5 minutes.
+    c: '`count()` et `dcount()` renvoient le nombre d’événements et de températures distinctes, pas les dernières valeurs
+      des capteurs.'
+    d: '`arg_min()` renvoie l’événement le plus ancien de chaque intervalle de 5 minutes au lieu du plus récent.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/summarize-operator
+  title: summarize operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - arg_max
+  - bin(
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

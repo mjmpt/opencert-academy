@@ -1,0 +1,48 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 平台工程团队计划将 Fabric 语义模型的 XMLA 终结点直接开放给公共多用户 Web 门户后端，让数千名最终用户通过同一个共享服务主体帐户运行临时查询。
+question: Microsoft 的 XMLA 终结点使用条款如何界定受支持的 XMLA 客户端应用程序？
+options:
+- id: a
+  text: XMLA 终结点面向单用户应用程序，例如开发人员工具、管理脚本和自动化 CI/CD 流程。
+- id: b
+  text: XMLA 终结点仅供未经身份验证的公共 Web 门户使用，并让并发最终用户共享一个帐户。
+- id: c
+  text: 自动化流程访问 XMLA 终结点时会自动禁用加密。
+- id: d
+  text: XMLA 终结点取代 Power BI Apps，成为向外部使用者分发内容的推荐渠道。
+answer:
+- a
+explanation:
+  correct: Microsoft 的 XMLA 使用条款将连接范围限定为单用户应用程序（开发人员工具、管理脚本和自动化流程，用于更改元数据或执行备份/还原操作）；通过 XMLA 传输的所有数据都经过完全加密。
+  wrong:
+    b: 让未经身份验证的多用户门户共享一个帐户，违反 XMLA 的单用户设计和安全边界。
+    c: 无论连接者是用户还是自动化脚本，XMLA 流量始终完全加密。
+    d: Power BI Apps 和嵌入式报表仍是面向大量多用户使用者的推荐渠道，而不是原始 XMLA 终结点。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un groupe QA mobile tient une liste de contrôle concise pour les mises à jour iOS et Android : contraste du mode
+  sombre, reprise hors ligne, autorisations de notification et solution de repli biométrique.'
+question: Quelles DEUX affirmations décrivent correctement le test fondé sur une liste de contrôle ? Sélectionnez-en DEUX.
+options:
+- id: a
+  text: Chaque élément doit détailler des clics de clavier identiques à une procédure de test scriptée rigide.
+- id: b
+  text: Les listes garantissent durablement une couverture des branches du code serveur de 100 %.
+- id: c
+  text: Les listes doivent être actualisées régulièrement à partir de l’analyse des défauts récents et les vérifications obsolètes
+    doivent être retirées.
+- id: d
+  text: Le test par liste de contrôle peut couvrir rapidement un domaine plus large, mais sa répétabilité peut être inférieure
+    à celle de scripts détaillés.
+answer:
+- c
+- d
+explanation:
+  correct: Les listes de contrôle efficaces évoluent avec l’analyse des défauts récents et la suppression des contrôles obsolètes.
+    Elles donnent des repères rapides et souples pour couvrir les risques connus, avec une répétabilité parfois moindre que
+    celle de scripts très détaillés.
+  wrong:
+    a: Les listes de contrôle restent volontairement concises et générales, souvent sous forme de questions, au lieu de décrire
+      des clics rigides étape par étape.
+    b: Les listes de contrôle sont des rappels boîte noire fondés sur l’expérience ; elles ne mesurent pas la couverture des
+      branches du code.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

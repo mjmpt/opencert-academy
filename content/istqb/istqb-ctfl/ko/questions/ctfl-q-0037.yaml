@@ -1,0 +1,50 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 택배 보관함 API는 킬로그램 단위의 정수 중량을 받고 다음 규칙을 적용합니다. 1kg 미만은 거부하고, 1~5kg에는 Small 요금을 적용하며, 6~15kg에는 Medium 요금을 적용합니다. 16~30kg에는
+  Large 요금을 적용하고, 30kg 초과는 거부합니다.
+question: 유효 및 무효 분할을 모두 포함해 최소 테스트 수로 동등 분할 커버리지 100%를 달성하는 입력 집합은 무엇입니까?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 동등 분할은 5개입니다. 1kg 미만의 무효 분할, Small 요금(1~5kg), Medium 요금(6~15kg), Large 요금(16~30kg), 30kg 초과의 무효 분할입니다. 각 분할에서 하나씩
+    고른 {0, 3, 10, 22, 31}은 정확히 5개 테스트로 EP 커버리지 100%를 달성합니다.
+  wrong:
+    a: 1kg 미만과 30kg 초과의 무효 분할을 모두 생략하므로 EP 커버리지는 3/5(60%)입니다.
+    c: 경계 주변의 값 8개를 실행하므로 EP 커버리지에 필요한 최소 5개보다 많습니다.
+    d: 1kg 미만의 무효 분할을 놓쳐 EP 커버리지는 4/5(80%)입니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

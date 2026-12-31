@@ -1,0 +1,52 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Layanan perutean gudang salah memberi label palet berpendingin sebagai kargo suhu ruang. Penyelidikan menunjukkan
+  seorang insinyur yang kelelahan setelah giliran kerja ganda menukar dua konstanta enum saat menulis kode, lalu sistem mengirim
+  produk beku dengan truk tanpa pendingin.
+question: Bagaimana konstanta enum yang tertukar dalam kode sumber harus diklasifikasikan?
+options:
+- id: a
+  text: Kegagalan
+- id: b
+  text: Kesalahan (kekeliruan)
+- id: c
+  text: Akar penyebab
+- id: d
+  text: Cacat (bug)
+answer:
+- d
+explanation:
+  correct: Konstanta enum yang tertukar di dalam kode merupakan cacat (kekeliruan/bug). Kekeliruan insinyur yang kelelahan
+    adalah kesalahan, kelelahan merupakan akar penyebab, dan pengiriman produk yang salah ke truk tanpa pendingin di produksi
+    adalah kegagalan.
+  wrong:
+    a: Kegagalan adalah perilaku salah yang dapat diamati saat eksekusi, yaitu palet dikirim ke truk tanpa pendingin.
+    b: Kesalahan adalah kekeliruan manusia yang dilakukan insinyur ketika tidak sengaja menukar konstanta.
+    c: Akar penyebab adalah alasan mendasar yang berkontribusi pada kesalahan, misalnya kelelahan berat akibat giliran kerja
+      ganda.
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

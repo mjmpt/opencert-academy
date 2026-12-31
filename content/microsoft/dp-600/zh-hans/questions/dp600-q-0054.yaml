@@ -1,0 +1,50 @@
+id: dp600-q-0054
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某夜间 silver 加载过程需要解析供应商 CSV 文件中的字符串价格（例如 `'$1,249.50'`）和 ISO 日期。偶尔会有损坏行在价格列中包含 `'N/A'`，或在日期列中包含 `'2026-13-40'`，导致昨天的
+  `CAST` 作业中止。
+question: 哪种方法可以避免管道中止，同时保留对损坏源行的可见性？
+options:
+- id: a
+  text: 先删除 `$` 和 `,`，然后在 SQL 中使用 `TRY_CAST`/`TRY_CONVERT` 或安全的 Spark 类型转换，并将转换后为 `NULL` 的失败记录连同拒绝原因写入隔离表。
+- id: b
+  text: 对 CSV 标头使用普通 `CAST` 和 `IGNORE ERRORS`。
+- id: c
+  text: 将每个格式错误的日期静默替换为 `1900-01-01`，并删除所有审计日志。
+- id: d
+  text: 将所有价格和日期永久存储为 `VARCHAR(MAX)`。
+answer:
+- a
+explanation:
+  correct: 先清除格式字符，再使用 `TRY_CAST`/`TRY_CONVERT`（或在 Spark 中调用 `.cast()` 并检查 null），可避免管道因坏值中止，同时将无效记录隔离起来，供上游修复。
+  wrong:
+    b: 将字符串转换为类型化数值或日期列时，普通 CAST 会因无效字符串而失败。
+    c: 将损坏日期静默替换为 `1900-01-01` 且不保留审计日志，会掩盖上游数据损坏并扭曲时间序列分析。
+    d: 将度量和日期永久保留为 VARCHAR(MAX)，会妨碍正确聚合、排序和时间智能分析。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - subset of t-sql data types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un fournisseur de progiciel de gestion intégré annonce la fin de vie d’un ancien module de paie. Les clients doivent
+  archiver sept ans de fiches de paie chiffrées dans un coffre de conformité distinct et vérifier que les rapports historiques
+  restent lisibles après la mise hors service du module.
+question: Quel déclencheur de test de maintenance s’applique à ce scénario ?
+options:
+- id: a
+  text: Modification par correctif urgent
+- id: b
+  text: Développement d’un nouveau système
+- id: c
+  text: Retrait
+- id: d
+  text: Test d’acceptation alpha
+answer:
+- c
+explanation:
+  correct: Le retrait d’un système ou d’un module déclenche des tests de maintenance portant sur la migration des données,
+    l’archivage à long terme, la vérification de la restauration et le fonctionnement continu des interfaces conservées ou
+    des rapports historiques.
+  wrong:
+    a: Il s’agit de la mise hors service planifiée d’un module, et non d’une correction urgente imprévue.
+    b: Le développement d’un nouveau système part de zéro, au lieu de maintenir un système existant.
+    d: Un test alpha évalue un produit avant sa mise en production, et non l’archivage et l’arrêt d’un module retiré.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

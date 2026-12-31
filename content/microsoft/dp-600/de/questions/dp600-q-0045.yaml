@@ -1,0 +1,53 @@
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Engineer erstellt `gold.FactSales` in Fabric Data Warehouse mit `PRIMARY KEY NOT ENFORCED (sales_line_id)`.
+  Später führt ein Pipelinefehler denselben täglichen Batch `INSERT INTO gold.FactSales SELECT ...` zweimal aus.
+question: Was geschieht bei der zweiten Ausführung des identischen Batches?
+options:
+- id: a
+  text: Fabric Data Warehouse führt für das zweite Einfügen ein Rollback aus und meldet eine Primärschlüsselverletzung.
+- id: b
+  text: Die doppelten Zeilen werden stillschweigend eingefügt, da `PRIMARY KEY`-Einschränkungen nur Metadaten mit `NOT ENFORCED`
+    sind.
+- id: c
+  text: Das Warehouse wandelt `INSERT` automatisch in ein Upsert mit `MERGE` um.
+- id: d
+  text: Die Tabelle wechselt automatisch in den schreibgeschützten Modus, bis die Duplikate bereinigt sind.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse akzeptiert `PRIMARY KEY`-, `UNIQUE`- und `FOREIGN KEY`-Einschränkungen nur mit `NOT ENFORCED`.
+    Die Eindeutigkeit wird beim Schreiben nicht erzwungen und muss durch ETL-Logik wie `MERGE` oder transaktionales Löschen
+    und Einfügen sichergestellt werden.
+  wrong:
+    a: Da die Einschränkungen `NOT ENFORCED` sind, löst die Engine keinen Fehler wegen einer Primärschlüsselverletzung aus.
+    c: '`INSERT` wird nicht automatisch in `MERGE` umgewandelt.'
+    d: Fabric sperrt Tabellen bei doppelten Einfügungen nicht und schaltet sie auch nicht auf schreibgeschützt um.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

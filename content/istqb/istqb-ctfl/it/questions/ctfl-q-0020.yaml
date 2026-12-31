@@ -1,0 +1,56 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Due microservizi di una piattaforma di consegna pacchi si scambiano eventi di spedizione tramite un broker di messaggi.
+  Lo schema del payload corrisponde ai mock dei test unitari, ma l'integrazione reale fallisce perché un servizio serializza
+  le date in millisecondi dall'epoch mentre l'altro si aspetta stringhe ISO 8601.
+question: Quale livello di test è progettato specificamente per rilevare difetti nell'interazione e nell'interfaccia tra questi
+  due microservizi?
+options:
+- id: a
+  text: Test dei componenti
+- id: b
+  text: Test di accettazione utente
+- id: c
+  text: Test di integrazione dei componenti
+- id: d
+  text: Test alpha
+answer:
+- c
+explanation:
+  correct: Il test di integrazione dei componenti verifica interfacce, formati dei dati, protocolli e interazioni tra componenti
+    software o microservizi integrati, rilevando incompatibilità che i test unitari isolati con mock non trovano.
+  wrong:
+    a: Il test dei componenti (unitario) isola un singolo componente usando stub o mock, quindi i contratti reali incompatibili
+      possono sfuggire.
+    b: Il test di accettazione utente convalida l'idoneità aziendale end-to-end dal punto di vista dell'utente finale, non
+      i contratti di serializzazione interni dei microservizi.
+    d: Il test alpha è un test di accettazione svolto da potenziali utenti o personale interno presso la sede del fornitore
+      prima di una distribuzione più ampia.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

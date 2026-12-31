@@ -1,0 +1,49 @@
+id: dp600-q-0022
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 数据架构师在文本编辑器中手动编辑 `.pbids` 文件，想让初级报表作者一次启动 Power BI Desktop 就连接到 Fabric Warehouse 和 SharePoint 列表。当作者打开文件时，Power
+  BI Desktop 报错。
+question: 为什么打开编辑过的 `.pbids` 文件会失败？
+options:
+- id: a
+  text: '`.pbids` 文件只支持单个数据源；定义多个数据源会导致错误。'
+- id: b
+  text: '`.pbids` 文件要求在 JSON 中以纯文本形式硬编码用户密码。'
+- id: c
+  text: '`.pbids` 文件不能将 `mode` 指定为 `DirectQuery` 或 `Import`。'
+- id: d
+  text: '`.pbids` 文件只能从 Fabric 笔记本导出，不能在文本编辑器中编辑。'
+answer:
+- a
+explanation:
+  correct: Power BI `.pbids` 连接文件每个文件只支持一个数据源；在 connections 数组中指定两个或更多数据源会触发错误。
+  wrong:
+    b: '`.pbids` 文件不会存储身份验证凭据；用户打开文件时会进行交互式身份验证。'
+    c: '`.pbids` 文件可以选择将 `mode` 设为 `DirectQuery` 或 `Import`（省略时会提示用户选择）。'
+    d: 建议从 Power BI Desktop 导出，但也支持在文本编辑器中编辑或创建有效的 `.pbids` JSON。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+  - the pbids file doesn't include authentication information
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

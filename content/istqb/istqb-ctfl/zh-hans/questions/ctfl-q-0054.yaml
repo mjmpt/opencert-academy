@@ -1,0 +1,48 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某云端薪资团队正在制定系统测试计划。测试经理记录了测试开始前必须满足的条件：所有自动化冒烟测试通过、暂存数据库已填充数据、用户故事的验收准则已批准。
+question: 在 CTFL v4.0 测试规划中，这些前置条件属于哪一类？
+options:
+- id: a
+  text: 进入准则
+- id: b
+  text: 退出准则
+- id: c
+  text: 缺陷优先级
+- id: d
+  text: 经验教训
+answer:
+- a
+explanation:
+  correct: 进入准则规定开始某项测试活动所需的前置条件，例如冒烟测试通过、环境就绪、数据已填充和需求可测试。在敏捷中，它们类似于就绪定义。
+  wrong:
+    b: 退出准则规定宣布测试活动完成前必须达到什么条件，类似于完成定义。
+    c: 缺陷优先级表示修复已报告缺陷的业务紧急程度。
+    d: 经验教训在测试完成时记录，不是开始测试的前置条件。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: dp600-q-0096
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: '一家电信公司管理一个 15 GB 的 Import 语义模型，并启用了增量刷新（`Archive: 5 Years`、`Refresh: 3 Days`，以及基于 `ModifiedUTC` 的 `Detect data
+  changes`）。财务部门追溯更正了 200 张开具于 **18 个月前**的发票（`InvoiceDate` 是 18 个月前的日期，`ModifiedUTC` 是今天）。团队需要加载这些更正后的发票，但不想重新加载全部 5 年历史数据。'
+question: 为什么下一次计划增量刷新会漏掉更正后的发票？怎样才能最高效地刷新它们？
+options:
+- id: a
+  text: 计划增量刷新只会在 3 天滚动刷新窗口中检查 `Detect data changes`，不会检查存档分区；对受影响的历史分区（例如 `2025Q2`）单独触发 XMLA 或 Enhanced Refresh REST API
+    刷新。
+- id: b
+  text: '`Detect data changes` 在超过 10 GB 后会忽略更新；从服务下载 `.pbix` 文件，在 Desktop 中本地刷新，然后重新发布覆盖模型。'
+- id: c
+  text: 每晚对整个模型运行完整的 `ProcessFull` 刷新，使存档分区自动保持同步。
+- id: d
+  text: 将表转换为 Direct Lake on OneLake，并保留 Power BI `RangeStart`/`RangeEnd` 策略，以便 Power BI 自动更新单个季度。
+answer:
+- a
+explanation:
+  correct: 计划增量刷新（包括 `Detect data changes`）只会评估滚动刷新窗口（`3 Days`）内的分区，不会处理 5 年历史存档。使用 **XMLA 写入终结点**（SSMS/Tabular Editor）或 **Power
+    BI Enhanced Refresh REST API**，可以只指定并刷新包含更正发票的单个历史分区（例如 `2025Q2`），而无需触及 15 GB 模型的其他部分。
+  wrong:
+    b: 增量刷新模型超过 10 GB 或使用服务管理的分区后，不支持下载 `.pbix` 文件；重新发布会覆盖服务分区。
+    c: 仅有一个历史分区发生变化时，重新加载全部 5 年数据会浪费容量计算资源，并可能导致刷新超时。
+    d: Direct Lake 语义模型不使用 Power BI 增量刷新策略或模型表分区（`RangeStart`/`RangeEnd`）。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - xml for analysis (xmla) endpoint
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model connectivity and management with the xmla endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

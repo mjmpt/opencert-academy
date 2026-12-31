@@ -1,0 +1,54 @@
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Engineer öffnet den SQL analytics endpoint eines Fabric Lakehouse und muss wiederverwendbare T-SQL-Geschäftslogik
+  über kuratierte Delta-Tabellen bereitstellen.
+question: Welche Aussage beschreibt korrekt, was der Engineer im SQL analytics endpoint des Lakehouse erstellen kann?
+options:
+- id: a
+  text: Sichten, Funktionen und gespeicherte Prozeduren für schreibgeschützte Abfragen über Delta-Tabellen, aber keine DML-Änderungen
+    an Basistabellen (`INSERT`, `UPDATE`, `DELETE`) und kein `CREATE TABLE`.
+- id: b
+  text: Vollständige DML-Prozeduren, die Zeilen direkt in Delta-Lake-Tabellen einfügen und löschen.
+- id: c
+  text: Nur standardmäßige Sichten; Funktionen und gespeicherte Prozeduren sind gesperrt.
+- id: d
+  text: Materialisierte Sichten und Datenbanktrigger.
+answer:
+- a
+explanation:
+  correct: Der SQL analytics endpoint unterstützt T-SQL-Sichten, Funktionen und Prozeduren für schreibgeschützte Analysen
+    über Delta-Tabellen. `CREATE`-, `ALTER`- und `DROP TABLE` sowie `INSERT`-, `UPDATE`- und `DELETE`-Änderungen sind Fabric
+    Data Warehouse vorbehalten.
+  wrong:
+    b: Schreibvorgänge auf Basistabellen werden nur in Fabric Data Warehouse unterstützt, nicht im SQL analytics endpoint
+      des Lakehouse.
+    c: Neben Sichten werden im SQL analytics endpoint auch Inline-Funktionen und schreibgeschützte Prozeduren unterstützt.
+    d: Materialisierte Sichten und Trigger werden weder im SQL analytics endpoint noch im Warehouse unterstützt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

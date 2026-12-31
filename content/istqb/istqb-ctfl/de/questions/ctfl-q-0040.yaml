@@ -1,0 +1,52 @@
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: 'Eine SaaS-Abrechnungs-API akzeptiert ganzzahlige Sitzplatzanzahlen: Unter 5 wird abgewiesen; 5 bis 19 ist die Stufe
+  Standard; 20 bis 100 die Stufe Priority; über 100 wird abgewiesen. Automatisierte Tests führen bereits die Sitzplatzanzahlen
+  4, 5, 20 und 101 aus.'
+question: Welche zusätzlichen Testwerte sind für 100% Überdeckung mit der 2-Wert-Grenzwertanalyse erforderlich?
+options:
+- id: a
+  text: 6 und 99
+- id: b
+  text: 18, 19, 99 und 100
+- id: c
+  text: 19 und 100
+- id: d
+  text: Es sind keine zusätzlichen Werte nötig, die Überdeckung beträgt bereits 100%.
+answer:
+- c
+explanation:
+  correct: Bei der 2-Wert-GWA lauten die Grenzpaare (4, 5) zwischen Abweisung und Standard, (19, 20) zwischen Standard und
+    Priority sowie (100, 101) zwischen Priority und Abweisung. Von den Werten {4, 5, 20, 101} fehlen 19 und 100. Bisher sind
+    4/6, also 66.7%, abgedeckt.
+  wrong:
+    a: 6 und 99 sind innere Nachbarn für die 3-Wert-GWA, nicht die fehlenden Grenzwerte der 2-Wert-GWA.
+    b: 18 und 99 sind zusätzliche Werte außerhalb der 2-Wert-GWA. 19 und 100 werden jedoch benötigt.
+    d: Sowohl der obere Grenzwert von Standard (19) als auch der obere Grenzwert von Priority (100) fehlen.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une compilation CI échoue de manière inattendue, alors qu’aucun script de test n’a changé. L’enquête révèle qu’un
+  collègue a modifié discrètement un fichier JSON partagé des taux de taxe de préproduction, sans contrôle de version, ce
+  qui empêche de reproduire le test de régression.
+question: Quelle discipline vise précisément à empêcher les changements non maîtrisés et à préserver l’intégrité des versions
+  des éléments de test et des environnements ?
+options:
+- id: a
+  text: Intuition face aux erreurs
+- id: b
+  text: Gestion de configuration
+- id: c
+  text: Tests fondés sur des listes de contrôle
+- id: d
+  text: Tests alpha
+answer:
+- b
+explanation:
+  correct: La gestion de configuration identifie de manière unique les éléments de configuration, les versionne, contrôle
+    leurs changements et établit des références (code, scripts, données de test, fichiers de configuration et environnements)
+    afin que les résultats restent reproductibles et traçables.
+  wrong:
+    a: L’intuition face aux erreurs anticipe des défauts probables grâce à l’expérience ; elle ne versionne pas les fichiers
+      partagés.
+    c: Les listes de contrôle rappellent des éléments de couverture de test, mais ne suivent pas les révisions de fichiers.
+    d: Les tests alpha valident en interne des fonctionnalités avant livraison avec des utilisateurs.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

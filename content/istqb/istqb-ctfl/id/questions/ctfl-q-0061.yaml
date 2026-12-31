@@ -1,0 +1,51 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Setelah tinjauan keamanan menandai kerentanan kritis pada API pembayaran, tim QA merancang uji otorisasi negatif,
+  meminta uji penetrasi independen, dan menjalankan pemindaian DAST otomatis setiap malam di staging.
+question: Strategi pengendalian risiko apa yang dicontohkan oleh pelaksanaan pengujian terarah ini?
+options:
+- id: a
+  text: Penerimaan risiko tanpa tindakan lanjutan
+- id: b
+  text: Mitigasi risiko dengan mengurangi kemungkinan cacat keamanan mencapai produksi
+- id: c
+  text: Transfer risiko kepada penyedia hosting
+- id: d
+  text: Penghapusan risiko dengan menghapusnya dari daftar
+answer:
+- b
+explanation:
+  correct: Pengujian terarah (uji otorisasi negatif, pengujian penetrasi, DAST) merupakan pengendalian mitigasi risiko untuk
+    menemukan dan memperbaiki cacat sebelum rilis sehingga kemungkinan kegagalan keamanan di produksi berkurang.
+  wrong:
+    a: Penerimaan berarti tidak mengambil tindakan korektif atau pengujian karena risiko dianggap dapat ditoleransi.
+    c: Transfer mengalihkan tanggung jawab finansial atau hukum kepada pihak ketiga (misalnya asuransi siber).
+    d: Menghapus risiko dari daftar mengabaikan kerentanan aktif, bukan mengendalikannya.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

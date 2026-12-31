@@ -1,0 +1,50 @@
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ru
+scenario: 'API выставления счетов SaaS принимает целое число мест: менее 5 отклоняется; от 5 до 19 соответствует уровню Standard;
+  от 20 до 100 уровню Priority; более 100 отклоняется. Автоматические тесты уже выполняются со значениями 4, 5, 20 и 101.'
+question: Какие дополнительные значения нужны для достижения 100% покрытия двухзначного BVA?
+options:
+- id: a
+  text: 6 и 99
+- id: b
+  text: 18, 19, 99 и 100
+- id: c
+  text: 19 и 100
+- id: d
+  text: Дополнительные значения не нужны, покрытие уже равно 100%.
+answer:
+- c
+explanation:
+  correct: 'Для двухзначного BVA пары границ такие: (4, 5) между отказом и Standard, (19, 20) между Standard и Priority, (100,
+    101) между Priority и отказом. Значения {4, 5, 20, 101} уже проверены, не хватает 19 и 100 (сейчас 4/6 = 66,7%).'
+  wrong:
+    a: 6 и 99 это внутренние соседи для трехзначного BVA, а не недостающие граничные значения двухзначного BVA.
+    b: 18 и 99 лишние для двухзначного BVA, хотя 19 и 100 необходимы.
+    d: Не проверены верхняя граница Standard (19) и верхняя граница Priority (100).
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,59 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Les statistiques du serveur pour une matrice lente ventilant 2,500 références SKU dans 400 magasins révèlent deux
+  problèmes dans une mesure écrite comme `SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount] * 0.95, 'Sales'[Amount]))
+  + 0`. Plusieurs annotations `CallbackDataID` apparaissent dans le plan de requête du moteur de stockage, et la mémoire augmente
+  fortement pendant le rendu du visuel.
+question: Quelle refactorisation combinée élimine les rappels `CallbackDataID` et l’explosion inutile du nombre de cellules
+  de la matrice ?
+options:
+- id: a
+  text: Remplacez `IF` par `SWITCH` dans `SUMX` et remplacez `+ 0` par `COALESCE(..., 0)`.
+- id: b
+  text: Séparez la mesure en deux variables `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` exécutées par le moteur de
+    stockage, combinez-les après agrégation et supprimez `+ 0` pour que les combinaisons vides restent `BLANK()`.
+- id: c
+  text: Enveloppez toute l’expression `SUMX` dans `FILTER('Sales', ...)` et conservez `+ 0` pour stabiliser le nombre de lignes.
+- id: d
+  text: Convertissez `'Sales'[Amount]` en colonne calculée et ajoutez `DISTINCTCOUNT('Sales'[Channel])` à l’expression de
+    retour externe.
+answer:
+- b
+explanation:
+  correct: 'Déplacer le branchement conditionnel hors du `SUMX` ligne par ligne et le répartir entre deux variables `CALCULATE(SUM(...),
+    KEEPFILTERS(...))` distinctes permet au moteur de stockage parallèle de calculer chaque groupe de façon native, sans déclencher
+    les rappels monothread du moteur de formule (`CallbackDataID`). Supprimer `+ 0` rétablit l’optimisation de non-vide de
+    VertiPaq : les couples `(SKU, Store)` vides sont ignorés au lieu de matérialiser 1,000,000 cellules.'
+  wrong:
+    a: '`SWITCH` dans `SUMX` déclenche toujours des rappels ligne par ligne du moteur de formule, et `COALESCE(..., 0)` provoque
+      la même explosion des cellules non vides que `+ 0`.'
+    c: Envelopper l’expression dans `FILTER('Sales', ...)` ajoute le coût de matérialisation de la table développée, tandis
+      que `+ 0` continue de forcer la génération des cellules vides.
+    d: Déplacer le calcul dans une colonne calculée gaspille de la mémoire sans résoudre l’explosion de la matrice clairsemée
+      causée par `+ 0`. `DISTINCTCOUNT` ajoute en outre un travail de déduplication sans rapport.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某订单履约状态图有 6 个有效转换：Created 到 Paid、Created 到 Cancelled、Paid 到 Packed、Paid 到 Cancelled、Packed 到 Shipped，以及 Shipped
+  到 Delivered。测试用例 1 执行 Created 到 Paid 到 Packed 到 Shipped 到 Delivered。测试用例 2 执行 Created 到 Cancelled。
+question: 已达到多少有效转换覆盖率？还缺少哪个有效转换？
+options:
+- id: a
+  text: 83.3%（6 个中的 5 个）；缺少 Paid 到 Cancelled。
+- id: b
+  text: 66.7%（6 个中的 4 个）；缺少 Created 到 Cancelled 和 Paid 到 Cancelled。
+- id: c
+  text: 100%（6 个中的 6 个）；所有有效转换都已执行。
+- id: d
+  text: 80.0%（5 个中的 4 个）；缺少 Shipped 到 Delivered。
+answer:
+- a
+explanation:
+  correct: 测试用例 1 覆盖 4 个有效转换（Created->Paid、Paid->Packed、Packed->Shipped、Shipped->Delivered）。测试用例 2 又覆盖 1 个有效转换（Created->Cancelled）。合计覆盖
+    6 个中的 5 个（83.3%），只遗漏 Paid->Cancelled。
+  wrong:
+    b: 测试用例 2 明确覆盖了 Created 到 Cancelled，因此覆盖的是 6 个转换中的 5 个，而不是 4 个。
+    c: 两个测试用例都没有执行 Paid 到 Cancelled。
+    d: 有效转换总数是 6 个，且测试用例 1 以 Delivered 结束，覆盖了 Shipped 到 Delivered。
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

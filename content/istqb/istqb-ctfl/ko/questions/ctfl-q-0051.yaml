@@ -1,0 +1,51 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 제품 책임자가 백로그 항목을 작성합니다. '배차 담당자로서 지연된 배송을 필터링해 운전자를 일찍 다른 경로로 보낼 수 있기를 원합니다.' 정제 회의에서 팀은 이 스토리가 Independent, Negotiable,
+  Valuable, Estimable, Small, Testable인지 확인합니다.
+question: 협업 기반 테스트 접근법에서 INVEST 약어는 어떤 목적을 수행합니까?
+options:
+- id: a
+  text: 소스 코드가 정적 보안 검사를 통과하는지 확인한다.
+- id: b
+  text: 사용자 스토리의 품질을 평가해 팀이 코딩 전에 명확하고 테스트 가능한지 확인한다.
+- id: c
+  text: JUnit 보고서에서 분기 커버리지 비율을 계산한다.
+- id: d
+  text: 인수 기준을 자동화된 부하 스크립트로 대체한다.
+answer:
+- b
+explanation:
+  correct: INVEST 기준(Independent, Negotiable, Valuable, Estimable, Small, Testable)은 팀이 명확한 가치를 제공하고 스프린트 중 구체적으로 검증할 수 있는
+    협업형 사용자 스토리를 작성하도록 돕습니다.
+  wrong:
+    a: INVEST는 정적 코드 보안 검사 결과가 아니라 백로그 사용자 스토리를 평가합니다.
+    c: JUnit XML 보고서는 자동화된 단위 테스트 결과를 기록하며, INVEST 스토리 속성을 다루지 않습니다.
+    d: 좋은 사용자 스토리는 명시적인 인수 기준과 함께 사용하며, 이를 부하 스크립트로 대체하지 않습니다.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

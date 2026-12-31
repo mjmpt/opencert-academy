@@ -1,0 +1,57 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique interroge une table `dbo.fact_orders` de Fabric Data Warehouse qui contient 3,5 milliards
+  de lignes. Certaines valeurs `OrderId` ont été ingérées deux fois avec des horodatages `LoadedAtUtc` différents. Les totaux
+  de revenus en aval doivent compter uniquement la version la plus récente de chaque commande.
+question: Quel modèle T-SQL déduplique de manière fiable `fact_orders` avant de sommer `NetAmount`, tout en évitant un dépassement
+  de capacité entière pour le nombre de lignes ?
+options:
+- id: a
+  text: Utiliser `SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` et envelopper le décompte avec `COUNT(*)`.
+- id: b
+  text: Calculer `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` dans une CTE, filtrer avec `WHERE
+    rn = 1`, puis utiliser `COUNT_BIG(*)`.
+- id: c
+  text: Appliquer `SET ROWCOUNT 1` avant d’interroger `dbo.fact_orders` avec un regroupement par `OrderId`.
+- id: d
+  text: Ajouter un déclencheur `AFTER INSERT` qui supprime les lignes en double à chaque arrivée de nouvelles commandes.
+answer:
+- b
+explanation:
+  correct: Le partitionnement par `OrderId` et le tri par `LoadedAtUtc DESC` avec `ROW_NUMBER()` attribuent `rn = 1` uniquement
+    à la ligne la plus récente de chaque commande. Le filtre `WHERE rn = 1` élimine les doublons avant la somme, et `COUNT_BIG(*)`
+    évite le dépassement de capacité de `INT` 32 bits au-delà de 2,14 milliards de lignes.
+  wrong:
+    a: Avec `SELECT DISTINCT`, des valeurs `LoadedAtUtc` différentes conservent plusieurs lignes, et `COUNT(*)` renvoie un
+      `INT` qui dépasse sa capacité à 3,5 milliards de lignes.
+    c: '`SET ROWCOUNT` n’est pas pris en charge dans Fabric Data Warehouse et ne dédupliquerait de toute façon pas les lignes
+      par `OrderId`.'
+    d: Les déclencheurs ne sont pas pris en charge dans Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,65 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Analytics Engineer optimiert ein langsames DirectQuery-Semantikmodell. Die Tabelle `dim_product` ist über eine
+  `1:*`-Beziehung mit `fact_sales` in einer Azure-SQL-Datenbank verbunden. Fremdschlüsselbedingungen in der Datenbank garantieren,
+  dass keine verwaisten `ProductKey`-Zeilen vorkommen. Eine andere Modelliererin berichtet inzwischen, dass Power BI eine
+  Beziehung als inaktiv markiert hat, nachdem sie die Kreuzfilterrichtung `Both` für zwei Faktentabellen aktiviert hat.
+question: Welche Aussage erklärt beide Situationen richtig?
+options:
+- id: a
+  text: Wenn Assume referential integrity für die DirectQuery-Beziehung `1:*` aktiviert wird, wechselt SQL für schnellere
+    Abfragen zu `INNER JOIN`. Power BI markierte die zweite Beziehung als inaktiv, weil bidirektionale Filterung mehrdeutige
+    konkurrierende Filterpfade erzeugte.
+- id: b
+  text: Assume referential integrity beschleunigt nur Import-Modelle. Power BI markierte die Beziehung als inaktiv, weil DirectQuery
+    nur eine Tabelle pro Modell zulässt.
+- id: c
+  text: Assume referential integrity fügt automatisch eine virtuelle Zeile `(Blank)` für verwaiste Schlüssel hinzu. Power
+    BI markierte die Beziehung als inaktiv, weil die Richtung `Single` für Sternschemata ungültig ist.
+- id: d
+  text: Assume referential integrity wandelt `1:*`-Beziehungen in `*:*` um. Power BI markierte die Beziehung als inaktiv,
+    weil `dim_product` keinen Ersatzschlüssel hat.
+answer:
+- a
+explanation:
+  correct: Bei DirectQuery-Beziehungen vom Typ `1:*` oder `1:1` mit erzwungener referenzieller Integrität ermöglicht Assume
+    referential integrity der Engine, `INNER JOIN` statt `LEFT OUTER JOIN` auszugeben. Power BI verlangt eine eindeutige Filterweitergabe
+    und markiert eine Beziehung als inaktiv, sobald bidirektionale Verknüpfungen konkurrierende, mehrdeutige Pfade zwischen
+    Tabellen erzeugen.
+  wrong:
+    b: Assume referential integrity ist ausschließlich eine DirectQuery-Einstellung und keine Import-Einstellung. DirectQuery
+      unterstützt Sternschemata mit mehreren Tabellen.
+    c: Assume referential integrity unterdrückt die Toleranz gegenüber leeren Zeilen durch die Verwendung von `INNER JOIN`.
+      Nicht übereinstimmende Schlüssel würden dabei ausgeschlossen, falls sie vorhanden wären. Für Sternschemata wird `Single`
+      als Standard empfohlen.
+    d: Assume referential integrity ändert die Kardinalität niemals zu `*:*`. Inaktive Beziehungen werden durch mehrere oder
+      mehrdeutige Pfade ausgelöst, nicht durch fehlende Ersatzschlüssel.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

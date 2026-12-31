@@ -1,0 +1,50 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Penyedia ERP perusahaan mengumumkan akhir masa pakai modul penggajian lama. Pelanggan harus mengarsipkan slip gaji
+  terenkripsi selama tujuh tahun ke brankas kepatuhan terpisah dan memastikan laporan historis tetap dapat dibaca setelah
+  modul dinonaktifkan.
+question: Pemicu pengujian pemeliharaan mana yang berlaku untuk skenario ini?
+options:
+- id: a
+  text: Modifikasi hotfix darurat
+- id: b
+  text: Pengembangan greenfield
+- id: c
+  text: Penghentian
+- id: d
+  text: Pengujian penerimaan alfa
+answer:
+- c
+explanation:
+  correct: Penghentian sistem atau modul memicu pengujian pemeliharaan yang berfokus pada migrasi data, pengarsipan jangka
+    panjang, verifikasi pemulihan, dan pemeriksaan bahwa antarmuka atau laporan historis yang dipertahankan tetap berfungsi.
+  wrong:
+    a: Ini adalah penonaktifan modul yang direncanakan, bukan perbaikan kode darurat yang tidak direncanakan.
+    b: Pengembangan greenfield membangun sistem baru dari awal, bukan memelihara sistem yang sudah ada.
+    d: Pengujian alfa mengevaluasi produk prarilis secara internal, bukan pengarsipan dan penghentian modul.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

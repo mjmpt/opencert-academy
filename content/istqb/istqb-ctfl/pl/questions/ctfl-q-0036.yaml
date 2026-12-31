@@ -1,0 +1,53 @@
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Zwinny zespół przejmuje starszy kalkulator kosztów wysyłki bez aktualnej dokumentacji wymagań. Przed sezonową wyprzedażą
+  świąteczną zostało niewiele czasu. Doświadczeni testerzy szybko łączą ustrukturyzowane poszukiwanie błędów z listą kontrolną
+  wcześniejszych pomyłek dotyczących podatków w tym okresie.
+question: Jaką kategorię technik testowania zespół stosuje przede wszystkim?
+options:
+- id: a
+  text: Techniki testowania oparte na doświadczeniu
+- id: b
+  text: Testowanie gałęzi metodą białoskrzynkową
+- id: c
+  text: Partycjonowanie równoważności na podstawie formalnej specyfikacji
+- id: d
+  text: Inspekcje statyczne
+answer:
+- a
+explanation:
+  correct: Techniki oparte na doświadczeniu, takie jak testowanie eksploracyjne, zgadywanie błędów i testowanie oparte na
+    listach kontrolnych, wykorzystują wiedzę dziedzinową oraz intuicję testerów. Są szczególnie przydatne, gdy specyfikacje
+    są niekompletne lub brakuje czasu.
+  wrong:
+    b: Opis dotyczy eksploracji i korzystania z list wcześniejszych defektów, a nie wyprowadzania testów z wewnętrznych gałęzi
+      kodu.
+    c: Formalne partycjonowanie równoważności oparte na specyfikacji wymaga wiarygodnych specyfikacji, których tutaj brakuje.
+    d: Inspekcje statyczne sprawdzają dokumenty lub kod bez uruchamiania kalkulatora kosztów wysyłki.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

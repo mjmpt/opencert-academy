@@ -1,0 +1,48 @@
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 테스터가 화물 추적 엔드포인트의 API 계약을 검토하며 구체적인 입력값을 설계하기 전에 만료된 추적 번호와 시간대 오프셋처럼 테스트 가능한 조건을 식별합니다.
+question: 테스터가 수행 중인 테스트 활동은 무엇입니까?
+options:
+- id: a
+  text: 테스트 구현
+- id: b
+  text: 테스트 실행
+- id: c
+  text: 테스트 종료
+- id: d
+  text: 테스트 분석
+answer:
+- d
+explanation:
+  correct: 테스트 분석은 API 계약 같은 테스트 베이시스를 검토하여 테스트 가능한 기능을 식별하고 우선순위가 지정된 테스트 조건, 즉 '무엇을 테스트할지'를 정의합니다.
+  wrong:
+    a: 테스트 구현은 설계 후 테스트 데이터, 테스트 스크립트, 테스트 실행 일정 같은 테스트웨어를 구성합니다.
+    b: 테스트 실행은 준비한 테스트 케이스를 테스트 대상에 적용하고 실제 결과와 기대 결과를 비교합니다.
+    c: 테스트 종료는 테스트가 끝난 뒤 테스트웨어를 보관하고 교훈을 기록하며 완료 보고서를 작성합니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

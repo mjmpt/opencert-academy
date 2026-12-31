@@ -1,0 +1,52 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Поставщик ERP для крупных организаций объявил о завершении жизненного цикла старого модуля расчета зарплаты. Клиенты
+  должны архивировать семь лет зашифрованных расчетных листков в отдельном хранилище соответствия требованиям и проверить,
+  что исторические отчеты останутся читаемыми после отключения модуля.
+question: Какая причина запуска тестирования сопровождения относится к этому сценарию?
+options:
+- id: a
+  text: Срочное исправление
+- id: b
+  text: Разработка новой системы с нуля
+- id: c
+  text: Вывод из эксплуатации
+- id: d
+  text: Альфа-приемочное тестирование
+answer:
+- c
+explanation:
+  correct: Вывод системы или модуля из эксплуатации запускает тестирование сопровождения. Оно сосредоточено на переносе и
+    долговременном архивировании данных, проверке восстановления и подтверждении работы сохраненных интерфейсов или исторических
+    отчетов.
+  wrong:
+    a: Это плановый вывод модуля из эксплуатации, а не незапланированное срочное исправление кода.
+    b: Разработка новой системы создает ПО с нуля, а не сопровождает существующую систему.
+    d: Альфа-тестирование оценивает предварительный продукт внутри организации, а не архивирование и отключение завершившего
+      жизненный цикл модуля.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

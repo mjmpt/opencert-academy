@@ -1,0 +1,49 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某零售会员门户接受整数积分兑换，等价类规则如下：低于 100（拒绝）、100 至 499（5% 优惠券）、500 至 999（10% 优惠券）、1000 至 5000（15% 优惠券）、高于 5000（拒绝）。现有测试执行了
+  50、250、750 和 1200。
+question: 应添加哪个测试输入，才能将等价类覆盖率提高到 100%？
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: 现有测试覆盖了 <100（50）、100..499（250）、500..999（750）和 1000..5000（1200）。只剩高值无效类（>5000）未覆盖，因此添加 5001 即可实现 5/5（100%）等价类覆盖。
+  wrong:
+    a: 100 属于已覆盖的 100..499 等价类。
+    c: 600 属于已覆盖的 500..999 等价类。
+    d: 999 属于已覆盖的 500..999 等价类。
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

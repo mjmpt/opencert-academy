@@ -1,0 +1,50 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Dostawca oprogramowania do rozliczeń medycznych postanawia zastosować strategię shift left po tym, jak powtarzające
+  się błędy integracji na późnym etapie opóźniły trzy kolejne wydania.
+question: Które DWIE praktyki rzeczywiście ilustrują testowanie shift left? Wybierz DWIE.
+options:
+- id: a
+  text: Przeglądanie historyjek użytkownika i specyfikacji API pod kątem testowalności przed rozpoczęciem programowania.
+- id: b
+  text: Oczekiwanie z pisaniem przypadków testowych od zera aż do testów akceptacyjnych użytkownika.
+- id: c
+  text: Rezygnacja z testów jednostkowych programistów, aby niezależne QA miało więcej czasu przed zamrożeniem wydania.
+- id: d
+  text: Pisanie zautomatyzowanych testów komponentów i API równolegle ze zmianami kodu podczas implementacji.
+answer:
+- a
+- d
+explanation:
+  correct: Shift left oznacza wykonywanie działań testowych wcześniej w SDLC, na przykład przegląd specyfikacji przed programowaniem
+    oraz automatyzowanie testów jednostkowych, komponentów lub API równolegle z implementacją.
+  wrong:
+    b: Odkładanie projektowania testów do UAT przesuwa testowanie na późniejszy etap, opóźnia feedback i zwiększa koszt poprawek.
+    c: Usunięcie testów jednostkowych odbiera szybką, wczesną detekcję defektów i przeczy zasadom shift left.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

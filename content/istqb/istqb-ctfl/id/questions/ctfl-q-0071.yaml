@@ -1,0 +1,50 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Tim rekayasa QA menginginkan satu platform untuk menghubungkan persyaratan dengan kasus uji, melacak status pelaksanaan,
+  mencatat cacat, dan mengekspor laporan keterlacakan bagi auditor eksternal.
+question: Kategori alat uji apa yang paling sesuai untuk kebutuhan ini?
+options:
+- id: a
+  text: Alat pembangkit beban nonfungsional
+- id: b
+  text: Penganalisis kode statis
+- id: c
+  text: Penganalisis paket jaringan
+- id: d
+  text: Alat manajemen pengujian
+answer:
+- d
+explanation:
+  correct: Alat manajemen pengujian mengatur persyaratan, kasus uji, jadwal, hasil pelaksanaan, cacat, dan pelaporan keterlacakan
+    di seluruh siklus pengujian.
+  wrong:
+    a: Alat pembangkit beban mensimulasikan lalu lintas serentak untuk pengujian kinerja nonfungsional.
+    b: Penganalisis statis memeriksa kode sumber secara langsung tanpa menjalankan alur kerja manajemen pengujian.
+    c: Penganalisis paket menangkap lalu lintas jaringan, bukan melacak keterlacakan pengujian atau siklus cacat.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

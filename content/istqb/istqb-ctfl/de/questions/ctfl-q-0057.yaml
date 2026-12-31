@@ -1,0 +1,53 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein agiles Team ordnet Tests den vier Testquadranten zu. Es möchte manuelle explorative Usability-Tests aus Kundensicht
+  und automatisierte Lasttests am API-Gateway einordnen.
+question: Welche Zuordnungen entsprechen dem Testquadrantenmodell von CTFL v4.0?
+options:
+- id: a
+  text: Explorative Usability in Q1; automatisierte Lasttests in Q2.
+- id: b
+  text: Explorative Usability in Q2; automatisierte Lasttests in Q3.
+- id: c
+  text: Explorative Usability in Q3; automatisierte Lasttests in Q4.
+- id: d
+  text: Beide gehören in Q1, weil beide das Produkt testen.
+answer:
+- c
+explanation:
+  correct: Q3 ist geschäftsorientiert und bewertet das Produkt, etwa mit explorativen Tests, Usability-Tests und UAT. Q4 ist
+    technologieorientiert und bewertet das Produkt, etwa mit Performance-, Last-, Sicherheits- und Zuverlässigkeitstests.
+  wrong:
+    a: Q1 (technologieorientiert, unterstützt das Team) umfasst Unit- und Komponentenintegrationstests. Q2 (geschäftsorientiert,
+      unterstützt das Team) umfasst Funktionstests und Beispiele.
+    b: Q2 unterstützt das Team mit funktionalen Beispielen, statt die Usability zu bewerten. Q3 ist geschäftsorientiert und
+      daher nicht für technische Lasttests vorgesehen.
+    d: Q1 umfasst entwicklernahe Unit- und Komponententests zur Unterstützung der Entwicklung, keine Usability- oder Lasttests.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

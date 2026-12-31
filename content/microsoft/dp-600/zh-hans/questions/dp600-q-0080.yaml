@@ -1,0 +1,49 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个财务团队维护 25 个基础 KPI，并计划添加名为 `Time Intelligence` 的计算组，其中包含 `Current`、`YTD`、`PY` 和 `YoY %` 计算项。基于同一语义模型构建的几个旧版 Power
+  BI 报表，目前通过将原始数值列拖入图表字段槽来创建视觉对象，没有使用显式度量值。
+question: 添加第一个计算组时会自动发生哪项模型更改？每个计算项中用作占位符的 DAX 函数是什么？
+options:
+- id: a
+  text: DirectQuery 回退会被禁用，`SELECTEDVALUE()` 用作度量值占位符。
+- id: b
+  text: 隐式度量值会受到限制（`discourageImplicitMeasures = true`），`SELECTEDMEASURE()` 用作度量值占位符。
+- id: c
+  text: Auto date/time 会自动关闭，`SELECTEDMEASURENAME()` 会返回数值度量值。
+- id: d
+  text: 计算项会绕过行级安全性，`CALCULATE()` 会自动替换基础度量值，无需占位符。
+answer:
+- b
+explanation:
+  correct: 添加第一个计算组会自动在语义模型上设置 `discourageImplicitMeasures = true`，要求用户使用显式度量值，而不是直接拖入原始数值列（这可能会破坏使用隐式求和的旧版视觉对象）。在每个计算项中，`SELECTEDMEASURE()`
+    用作占位符，引用当前上下文中正在计算的度量值。
+  wrong:
+    a: 计算组不会控制 DirectQuery 回退；`SELECTEDVALUE()` 返回列值，而不是拦截度量值。
+    c: 添加计算组不会更改 Auto date/time 设置；`SELECTEDMEASURENAME()` 返回度量值的文本名称，而不是它的值。
+    d: 计算组遵循 RLS 规则；计算项需要使用 `SELECTEDMEASURE()` 动态引用当前度量值。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

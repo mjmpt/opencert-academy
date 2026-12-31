@@ -1,0 +1,50 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Организация разрабатывает и казуальную игру-головоломку, и приложение-компаньон для имплантируемого кардиомонитора.
+  Руководство спрашивает, почему команды используют заметно разные процессы тестирования.
+question: Какие ДВА контекстных фактора из CTFL v4.0 напрямую объясняют различия в их процессах тестирования? Выберите ДВА
+  варианта.
+options:
+- id: a
+  text: Требование, чтобы каждый проект использовал одинаковые уровни тестирования независимо от риска продукта.
+- id: b
+  text: Особенности предметной области, включая критичность, выявленные риски и правовые нормы.
+- id: c
+  text: Глобальное требование ISTQB, устанавливающее фиксированную длину спринтов для команд разработки.
+- id: d
+  text: Ограничения проекта, такие как бюджет, расписание и доступность команды.
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 выделяет контекстные факторы, например предметную область (критичность, риски, нормативные требования)
+    и ограничения проекта (бюджет, время, ресурсы), которые определяют настройку процесса тестирования.
+  wrong:
+    a: Одинаковые уровни тестирования во всех случаях игнорируют зависимость от контекста и различия в рисках.
+    c: ISTQB не устанавливает обязательную длину спринта или единый ритм SDLC.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

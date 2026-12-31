@@ -1,0 +1,52 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Restano solo quattro ore prima della chiusura della finestra per una correzione urgente dell'e-commerce. Il test
+  lead ordina i controlli manuali e automatizzati in modo che il calcolo delle imposte al checkout e l'autorizzazione della
+  carta vengano eseguiti per primi, mentre l'allineamento del banner della newsletter venga controllato per ultimo.
+question: Quale strategia di prioritizzazione dei casi di test sta applicando il test lead?
+options:
+- id: a
+  text: Prioritizzazione basata sulla copertura
+- id: b
+  text: Prioritizzazione basata sul rischio
+- id: c
+  text: Prioritizzazione alfabetica
+- id: d
+  text: Prioritizzazione con ordine casuale
+answer:
+- b
+explanation:
+  correct: La prioritizzazione basata sul rischio esegue per primi i test che coprono le funzioni aziendali più rischiose,
+    in questo caso il calcolo delle imposte al checkout e l’autorizzazione del pagamento. Così, quando il tempo è limitato,
+    i difetti gravi possono essere individuati prima.
+  wrong:
+    a: La prioritizzazione basata sulla copertura ordina i test in base alla copertura del codice o dei requisiti raggiunta,
+      non all’esposizione al rischio aziendale.
+    c: L’ordine alfabetico non considera né la probabilità dei difetti né il loro impatto aziendale.
+    d: Un ordine casuale non aiuta a individuare tempestivamente i guasti finanziari critici.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

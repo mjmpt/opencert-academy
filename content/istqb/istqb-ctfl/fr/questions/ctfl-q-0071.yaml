@@ -1,0 +1,51 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe d'ingénierie QA veut une plateforme unique pour relier les exigences aux cas de test, suivre l'état de
+  leur exécution, consigner les anomalies et exporter des rapports de traçabilité à l'intention d'auditeurs externes.
+question: Quelle catégorie d'outil de test répond le mieux à ces besoins ?
+options:
+- id: a
+  text: Outil de génération de charge pour les tests non fonctionnels.
+- id: b
+  text: Analyseur statique de code.
+- id: c
+  text: Analyseur de paquets réseau.
+- id: d
+  text: Outil de gestion des tests.
+answer:
+- d
+explanation:
+  correct: Les outils de gestion des tests organisent les exigences, les cas de test, les calendriers, les résultats d'exécution,
+    les anomalies et les rapports de traçabilité sur l'ensemble du cycle de test.
+  wrong:
+    a: Les générateurs de charge simulent du trafic concurrent pour les tests de performance non fonctionnels.
+    b: Les analyseurs statiques inspectent directement le code source sans gérer les processus de test.
+    c: Les analyseurs de paquets capturent le trafic réseau au lieu de suivre la traçabilité des tests ou le cycle de vie
+      des anomalies.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

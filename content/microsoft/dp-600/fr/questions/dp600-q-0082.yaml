@@ -1,0 +1,55 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Dans un seul graphique à barres Power BI, les utilisateurs métier veulent un segment qui leur permette de faire
+  basculer dynamiquement l’axe X entre `Product[Category]`, `Store[Region]` et `Channel[SalesChannel]`, sans dupliquer la
+  page du rapport ni créer de signets.
+question: Quelle fonctionnalité du modèle sémantique faut-il créer pour répondre à cette exigence avec un minimum de maintenance
+  ?
+options:
+- id: a
+  text: Un paramètre de champ construit avec des références `NAMEOF()` et placé dans la zone d’axe du visuel ainsi que dans
+    un segment.
+- id: b
+  text: Un groupe de calcul avec trois éléments de calcul qui appellent `SELECTEDMEASURE()`.
+- id: c
+  text: Une chaîne de format dynamique qui renvoie le nom de la colonne sélectionnée.
+- id: d
+  text: Un modèle composite qui définit les trois tables de dimensions en mode DirectQuery.
+answer:
+- a
+explanation:
+  correct: Les paramètres de champ génèrent une table calculée avec des références `NAMEOF()`. Les lecteurs du rapport peuvent
+    ainsi basculer dynamiquement entre des colonnes (dimensions) ou des mesures sur les axes, les légendes ou les valeurs
+    d’un visuel à l’aide d’un segment, sans signets ni pages dupliquées.
+  wrong:
+    b: Les groupes de calcul transforment des expressions de mesure au lieu de remplacer les colonnes de dimension sur l’axe
+      d’un graphique.
+    c: Les chaînes de format dynamiques modifient uniquement la mise en forme visuelle des valeurs de mesure.
+    d: Le changement de mode de stockage en DirectQuery modifie l’emplacement d’interrogation des données et n’autorise pas
+      le basculement dynamique de l’axe à l’aide d’un segment.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

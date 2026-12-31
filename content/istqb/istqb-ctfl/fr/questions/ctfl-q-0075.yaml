@@ -1,0 +1,53 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une jeune entreprise achète une coûteuse suite d'automatisation GUI de bout en bout après qu'une démonstration du
+  fournisseur a promis « zéro QA manuel en 30 jours ». Six mois plus tard, les tests échouent après chaque retouche CSS et
+  personne ne comprend le langage de script personnalisé.
+question: Quels DEUX risques connus de l'automatisation des tests décrits dans le matériel CTFL v4.0 se sont concrétisés dans
+  cette jeune entreprise ? Sélectionnez DEUX réponses.
+options:
+- id: a
+  text: Un retour de régression plus rapide et reproductible dans CI.
+- id: b
+  text: Des attentes irréalistes quant à ce que l'outil d'automatisation peut accomplir.
+- id: c
+  text: La sous-estimation du temps, du coût et des compétences nécessaires à la maintenance des artefacts de test automatisés.
+- id: d
+  text: Une meilleure cohérence des comparaisons automatisées de données.
+answer:
+- b
+- c
+explanation:
+  correct: Parmi les risques d'automatisation mentionnés dans CTFL v4.0 figurent les attentes irréalistes (s'attendre à supprimer
+    tout QA manuel) et la sous-estimation de l'effort continu, du coût de maintenance et des compétences techniques nécessaires
+    pour conserver des tests fiables.
+  wrong:
+    a: Un retour de régression plus rapide et reproductible est un avantage d'une automatisation bien menée, pas un risque.
+    d: La cohérence des comparaisons de données est un avantage de l'automatisation, pas un mode d'échec.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

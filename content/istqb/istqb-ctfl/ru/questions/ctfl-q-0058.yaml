@@ -1,0 +1,51 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: 'В проекте системы отслеживания грузов выявлены две проблемы: (1) алгоритм маршрутизации отправлений может неверно
+  рассчитывать таможенные пошлины для международных грузов и (2) единственный архитектор баз данных уходит за две недели до
+  пика миграции.'
+question: Как следует классифицировать эти два риска?
+options:
+- id: a
+  text: Оба являются рисками продукта.
+- id: b
+  text: (1) является риском проекта; (2) является риском продукта.
+- id: c
+  text: Оба являются рисками проекта.
+- id: d
+  text: (1) является риском продукта; (2) является риском проекта.
+answer:
+- d
+explanation:
+  correct: Риск продукта связан с характеристиками качества ПО. Неверный расчет таможенной пошлины вредит функциональной корректности
+    продукта. Риск проекта влияет на график, персонал, бюджет или возможность поставки. Уход единственного архитектора БД
+    является риском проекта.
+  wrong:
+    a: Уход ключевого сотрудника угрожает поставке проекта и соблюдению графика. Это риск проекта, а не дефект качества ПО.
+    b: Здесь два определения переставлены местами.
+    c: Неверный расчет пошлины напрямую является риском качества продукта.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

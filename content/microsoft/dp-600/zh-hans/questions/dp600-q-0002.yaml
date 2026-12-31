@@ -1,0 +1,48 @@
+id: dp600-q-0002
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某 Microsoft Fabric 工作区的 analytics lead 拥有 Member 角色。该负责人尝试将工作区连接到 Azure DevOps Git 存储库并创建工作区标识，但这两个选项都不可用。
+question: 为什么 analytics lead 无法执行这两项操作？
+options:
+- id: a
+  text: 只有工作区 Admin 可以将工作区连接到 Git 存储库并创建工作区标识。
+- id: b
+  text: 只有工作区 Contributor 可以连接到 Git，因为 Git 同步属于创作任务。
+- id: c
+  text: Member 必须先获得项级 Reshare 权限，才能启用 Git 集成。
+- id: d
+  text: 工作区标识要求先在租户中启用 Microsoft Purview 敏感度标签。
+answer:
+- a
+explanation:
+  correct: 在 Microsoft Fabric 中，将工作区连接到 Git 存储库和创建工作区标识是工作区 Admin 角色专有的权限。删除工作区和管理其他 Admin 也属于该角色。
+  wrong:
+    b: Contributor 的权限少于 Member，不能配置 Git 集成或工作区标识。
+    c: Reshare 权限用于控制用户能否与他人共享项，不会授予 Git 集成权限。
+    d: Purview 敏感度标签用于信息保护和导出加密，不控制工作区标识的创建。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create workspace identity
+  - connect workspace to a git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

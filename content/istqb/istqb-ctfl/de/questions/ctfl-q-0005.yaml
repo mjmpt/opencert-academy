@@ -1,0 +1,41 @@
+---
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: "Eine Flugbuchungsplattform belastet Kunden doppelt, wenn sie während des Checkouts die Zurück-Schaltfläche des Browsers drücken. Die technische Nachbesprechung zeichnet die Kette von einem menschlichen Irrtum beim Entwurf bis zum beobachtbaren Checkout-Fehler nach."
+question: "Geben Sie den englischen Begriff ein: In der Kausalkette von CTFL führt ein menschlicher Irrtum zu einem ____ in einem Arbeitsergebnis, der bei Ausführung einen Fehler verursachen kann."
+options:
+  - { id: a, text: "defect" }
+  - { id: b, text: "metric" }
+  - { id: c, text: "baseline" }
+  - { id: d, text: "retrospective" }
+answer: [a]
+explanation:
+  correct: "Menschliche Irrtümer verursachen Defekte (auch Fehler oder Bugs genannt) in Arbeitsergebnissen wie Code oder Spezifikationen. Wird ein fehlerhaftes Artefakt unter auslösenden Bedingungen ausgeführt, kann daraus ein Fehler im Betrieb entstehen."
+  wrong:
+    b: "Ein Messwert dient zur Überwachung von Fortschritt oder Qualität und ist keine Unvollkommenheit in einem Arbeitsergebnis."
+    c: "Eine Baseline ist eine genehmigte Referenzversion unter Konfigurationskontrolle."
+    d: "Eine Retrospektive ist ein Teammeeting, in dem Prozessverbesserungen ermittelt werden."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "defect"
+  - "bug"
+  - "fault"
+fold_case: true

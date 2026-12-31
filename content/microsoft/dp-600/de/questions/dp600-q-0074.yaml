@@ -1,0 +1,57 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Import-Semantikmodell ist auf 9 GB angewachsen. Eine Faktentabelle enthält eine hochkardinale `EventTimestamp`-Spalte
+  mit Millisekunden sowie sechs ungenutzte ETL-Audit-Hashspalten.
+question: Welche ZWEI Maßnahmen verringern tatsächlich den VertiPaq-Speicherverbrauch im Semantikmodell? (Wählen Sie zwei
+  aus.)
+options:
+- id: a
+  text: Entfernen Sie die sechs ungenutzten ETL-Audit-Hashspalten vor dem Laden aus der Quellansicht oder in Power Query.
+- id: b
+  text: Blenden Sie die sechs ungenutzten ETL-Audit-Hashspalten in der Berichtsansicht von Power BI Desktop aus.
+- id: c
+  text: Teilen Sie `EventTimestamp` in separate Spalten für `Date` und gerundete `Time` auf, oder reduzieren Sie die Zeitpräzision,
+    falls sie nicht benötigt wird.
+- id: d
+  text: Aktivieren Sie Auto Date/Time, damit Power BI `EventTimestamp` automatisch in verborgene lokale Datumstabellen komprimiert.
+answer:
+- a
+- c
+explanation:
+  correct: Wenn ungenutzte Spalten vollständig entfernt werden, entfallen ihre VertiPaq-Wörterbücher und ihr RAM-Bedarf. Außerdem
+    senkt das Aufteilen hochkardinaler `DateTime`-Spalten in separate Spalten für Datum und Uhrzeit mit gerundeter Genauigkeit,
+    oder das Weglassen unnötiger Zeitpräzision, die Kosten der Speicherung unterschiedlicher Werte deutlich.
+  wrong:
+    b: Das Ausblenden von Spalten in der Berichtsansicht bereinigt nur die Feldliste der Benutzeroberfläche. Verborgene Spalten
+      belegen weiterhin Speicher und verlängern die Aktualisierung.
+    d: Auto Date/Time erhöht den Modellspeicher tatsächlich, weil für jede Datums- und Uhrzeitspalte im Modell zusätzliche
+      verborgene Datumstabellen erstellt werden.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

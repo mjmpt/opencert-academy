@@ -1,0 +1,53 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Alat cakupan melaporkan cakupan cabang 100% pada pengujian unit layanan perutean armada. Seminggu setelah peluncuran,
+  cacat besar muncul karena seluruh aturan harga lonjakan wajib tidak pernah ditulis dalam kode.
+question: Keterbatasan penting cakupan kotak putih apa yang ditunjukkan insiden ini?
+options:
+- id: a
+  text: Alat cakupan cabang gagal mengukur pernyataan `if` dalam bahasa terkompilasi.
+- id: b
+  text: Cakupan cabang 100% memaksa pengujian berjalan lambat dalam pipeline CI.
+- id: c
+  text: Cakupan cabang hanya dapat menemukan cacat pada kode yang diterapkan dan tidak dapat mengungkap fungsi yang hilang
+    atau persyaratan yang dihilangkan.
+- id: d
+  text: Pengujian kotak putih mengharuskan semua pengujian penerimaan kotak hitam dinonaktifkan.
+answer:
+- c
+explanation:
+  correct: Teknik kotak putih hanya menganalisis kode yang benar-benar ada. Teknik ini tidak dapat menemukan cacat akibat
+    penghilangan, seperti persyaratan yang sama sekali tidak pernah diterapkan; pengujian kotak hitam berbasis spesifikasi
+    diperlukan untuk menemukan logika yang hilang.
+  wrong:
+    a: Alat cakupan menangani cabang kondisional pada bahasa interpretasi maupun bahasa terkompilasi.
+    b: Pengukuran cakupan tidak menjelaskan aturan bisnis yang dihilangkan.
+    d: Teknik kotak putih dan kotak hitam saling melengkapi dan sebaiknya digabungkan.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

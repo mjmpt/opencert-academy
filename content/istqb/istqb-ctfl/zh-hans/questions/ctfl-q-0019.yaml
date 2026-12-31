@@ -1,0 +1,49 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一次混乱的冲刺中有三个紧急修复流入生产环境。Scrum 团队在冲刺回顾会上，测试人员分享数据指出，不稳定的测试环境占用了 40% 的验证时间。
+question: 在回顾会上讨论测试问题的首要目标是什么？
+options:
+- id: a
+  text: 找出流程低效的根因，并就未来冲刺的具体改进达成一致。
+- id: b
+  text: 把紧急修复的责任归咎于触发问题的工程师个人。
+- id: c
+  text: 用临时的口头批准取代 Definition of Done。
+- id: d
+  text: 在回顾会议上现场执行探索式回归测试。
+answer:
+- a
+explanation:
+  correct: 回顾会让团队反思哪些方面进展顺利、哪些方面不顺利，诊断反复出现问题的根因（例如不稳定的环境），并确定可执行的流程改进措施。
+  wrong:
+    b: 指责个人会损害心理安全，使团队难以坦诚地分析根因。
+    c: 回顾会应强化 Definition of Done 等共同标准，而不是将其弃用。
+    d: 回顾会是检查并调整的讨论，不是执行测试的环节。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

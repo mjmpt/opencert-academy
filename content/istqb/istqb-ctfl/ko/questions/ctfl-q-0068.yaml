@@ -1,0 +1,48 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 테스터가 Android 14 결제 과정에서 앱이 충돌하는 문제를 발견해 결함 티켓을 등록했습니다. 티켓에는 '결제 오류'라는 제목과 '긴급 수정'이라는 한 줄 댓글만 있습니다. 개발자는 세부 정보가 필요하다며
+  티켓을 되돌려 보냈습니다.
+question: 개발자가 결함을 효율적으로 진단하고 수정할 수 있도록 추가해야 할 가장 중요한 정보 조합은 무엇입니까?
+options:
+- id: a
+  text: 정확한 재현 단계, 실제 결과와 기대 결과, 환경 및 버전 정보, 관련 로그나 스크린샷
+- id: b
+  text: 개발자의 자택 주소, 스프린트 속도, 팀 점심 예산
+- id: c
+  text: 재현 정보 없이 심각도를 Critical로만 표시
+- id: d
+  text: 결제 서비스를 전면 재작성하라는 요구
+answer:
+- a
+explanation:
+  correct: 실행 가능한 결함 보고서에는 명확한 재현 단계, 기대 결과와 실제 결과, 환경 및 빌드 메타데이터(장치, OS, 앱 버전), 로그나 스크린샷 같은 증거, 객관적인 심각도와 우선순위 분류가 포함됩니다.
+  wrong:
+    b: 개인 정보나 기술과 무관한 행정 정보는 기술적 충돌을 재현하는 데 도움이 되지 않습니다.
+    c: 심각도 표시만으로는 개발자가 실패를 분리해 진단하거나 수정하는 데 필요한 정보를 얻을 수 없습니다.
+    d: 근본 원인을 분석하기 전에 전면 재작성을 요구하는 것은 성급하고 부적절합니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

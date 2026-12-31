@@ -1,0 +1,52 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: 'Un projet de suivi de fret relève deux problèmes : (1) l’algorithme de routage des expéditions pourrait mal calculer
+  les droits de douane pour le fret transfrontalier et (2) le seul architecte de base de données part deux semaines avant
+  la migration de pointe.'
+question: Comment classer ces deux risques ?
+options:
+- id: a
+  text: Les deux sont des risques produit.
+- id: b
+  text: (1) est un risque projet ; (2) est un risque produit.
+- id: c
+  text: Les deux sont des risques projet.
+- id: d
+  text: (1) est un risque produit ; (2) est un risque projet.
+answer:
+- d
+explanation:
+  correct: 'Un risque produit concerne les caractéristiques de qualité du logiciel : un calcul incorrect des droits de douane
+    nuit à l’exactitude fonctionnelle. Un risque projet affecte le calendrier, le personnel, le budget ou la capacité à livrer
+    : la perte de l’unique architecte de base de données.'
+  wrong:
+    a: La perte d’un membre clé du personnel menace la livraison et le calendrier du projet. C’est un risque projet, pas un
+      défaut de qualité du logiciel.
+    b: Cette proposition inverse les deux définitions.
+    c: Le calcul douanier incorrect constitue directement un risque de qualité du produit.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

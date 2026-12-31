@@ -1,0 +1,51 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Ein Entwickler markiert Fehler #902 als „Behoben“, nachdem er eine Korrektur für einen Rundungsfehler in der SaaS-Abrechnung
+  eingespielt hat. Bevor die QA-Fachkraft den Fehlerstatus auf „Geschlossen“ setzt, muss sie das Verhalten überprüfen.'
+question: 'Welcher Schritt muss im üblichen Fehlerablauf erfolgreich sein, bevor Fehler #902 geschlossen werden sollte?'
+options:
+- id: a
+  text: Den ursprünglichen Fehlerbericht löschen, damit die Kennzahlen sauberer aussehen.
+- id: b
+  text: Auf die nächste jährliche Finanzprüfung warten.
+- id: c
+  text: Den Fehlernachtest auf dem Build mit der Korrektur bestehen.
+- id: d
+  text: Das Ticket dem Product Owner zurückgeben, damit dieser die User Story neu formuliert.
+answer:
+- c
+explanation:
+  correct: Nachdem ein Entwickler einen Fehler behoben hat, muss ein Fehlernachtest den zuvor fehlgeschlagenen Ablauf im neuen
+    Build erneut ausführen und prüfen, ob die Korrektur den Fehler tatsächlich beseitigt hat. Erst danach wird der Bericht
+    auf „Geschlossen“ gesetzt.
+  wrong:
+    a: Das Löschen von Fehlerberichten beschädigt den Auditverlauf und vernichtet Daten für Trendanalysen.
+    b: Ein Fehler wird im Veröffentlichungszyklus geschlossen, sobald er erneut getestet wurde, und nicht erst ein Jahr später.
+    d: Eine Neufassung der User Story ist nur dann relevant, wenn die Anforderung selbst falsch war, nicht bei einer gewöhnlichen
+      bestätigten Korrektur eines Rundungsfehlers.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

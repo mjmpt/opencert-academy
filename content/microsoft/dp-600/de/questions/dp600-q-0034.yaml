@@ -1,0 +1,55 @@
+id: dp600-q-0034
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler fügt eine OneLake-Verknüpfung zu Parquet-Protokollen in einer KQL-Datenbank eines Eventhouse hinzu.
+  Die Verknüpfung erscheint im Ordner Shortcuts der Datenbank.
+question: Welche Kusto Query Language (KQL)-Funktion ersetzt die Lücke in `____('sensor_archive')`, um diese KQL-Datenbankverknüpfung
+  als externe Tabelle abzufragen?
+options:
+- id: a
+  text: datatable
+- id: b
+  text: external_table
+- id: c
+  text: lookup
+- id: d
+  text: materialize
+answer:
+- b
+explanation:
+  correct: Eine KQL-Datenbank behandelt Verknüpfungen als externe Tabellen. In KQL fragt man sie mit der Funktion `external_table()`
+    ab.
+  wrong:
+    a: '`datatable` definiert statische Inline-Zeilen in einer KQL-Abfrage, statt auf eine externe Verknüpfung zu verweisen.'
+    c: '`lookup` verknüpft zwei vorhandene Tabellen und öffnet keine Datenbankverknüpfung.'
+    d: '`materialize` speichert das Ergebnis einer Unterabfrage während einer einzelnen KQL-Abfrage zwischen.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - external_table
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- external_table
+fold_case: true

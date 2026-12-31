@@ -1,0 +1,52 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Руководитель QA хочет внедрить статическое тестирование на логистической платформе, где сейчас любые проверки начинаются
+  только после создания сборки в staging.
+question: Какой рабочий продукт НЕЛЬЗЯ напрямую оценить статическим тестированием?
+options:
+- id: a
+  text: Спецификацию требований с описанием правил перевозки опасных грузов.
+- id: b
+  text: Сценарий миграции базы данных и архитектурную диаграмму.
+- id: c
+  text: Зашифрованную прошивку стороннего поставщика, доступную только как непрозрачный работающий прибор без читаемой спецификации
+    или кода.
+- id: d
+  text: Автоматизированный набор тестов на Python.
+answer:
+- c
+explanation:
+  correct: 'Почти любой читаемый человеком рабочий продукт можно статически проверить: требования, диаграммы, код, сценарии
+    тестов и контракты. Закрытое нечитаемое двоичное ПО или работающий прибор без изучаемых артефактов можно только динамически
+    тестировать.'
+  wrong:
+    a: Спецификации требований хорошо подходят для ранних проверок и статического анализа неоднозначностей.
+    b: Сценарии миграции SQL и архитектурные диаграммы можно проверять вручную и статически.
+    d: Сценарии тестирования являются артефактами кода и текста, подходящими для экспертной проверки и статического линтинга.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

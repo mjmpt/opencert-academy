@@ -1,0 +1,58 @@
+id: dp600-q-0071
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein zusammengesetztes Power-BI-Semantikmodell enthält eine historische Import-Tabelle (`fact_sales_archive`), eine
+  DirectQuery-Tabelle mit aktuellen Bestellungen (`fact_orders_live`) und eine gemeinsame `dim_store`-Tabelle, die mit beiden
+  Faktentabellen verknüpft ist. Visuals, die `fact_sales_archive` abfragen, sollen vollständig im Speicher ausgeführt werden.
+  Visuals für `fact_orders_live` sollen Verknüpfungen an die SQL-Quelldatenbank weiterleiten.
+question: Welcher Speichermodus sollte für `dim_store` konfiguriert werden?
+options:
+- id: a
+  text: Import
+- id: b
+  text: DirectQuery
+- id: c
+  text: Dual
+- id: d
+  text: Direct Lake an einem SQL-Endpunkt
+answer:
+- c
+explanation:
+  correct: Der Speichermodus Dual hält eine zwischengespeicherte Kopie von `dim_store` im Arbeitsspeicher und unterstützt
+    zugleich die Live-Weiterleitung über DirectQuery. Dadurch kann die Engine abhängig von der jeweils abgefragten Faktentabelle
+    den schnellsten Ausführungspfad wählen.
+  wrong:
+    a: Wenn `dim_store` auf Import gesetzt wird, erzwingt das beim Verknüpfen mit der DirectQuery-Tabelle `fact_orders_live`
+      ineffiziente eingeschränkte Beziehungen zwischen den Modi.
+    b: Wenn `dim_store` auf DirectQuery gesetzt wird, entstehen unnötige SQL-Roundtrips, auch wenn Visuals nur die zwischengespeicherte
+      Import-Tabelle `fact_sales_archive` abfragen.
+    d: Direct Lake on SQL ist an einen einzelnen Fabric-SQL-Analytics-Endpunkt gebunden. Der Modus gleicht kein zusammengesetztes
+      Import- und DirectQuery-Modell über einer externen SQL-Quelle aus.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dual
+  - import mode
+  - directquery
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - composite semantic model
+  - table storage modes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

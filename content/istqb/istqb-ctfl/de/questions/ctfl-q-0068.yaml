@@ -1,0 +1,52 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Tester entdeckt einen Absturz beim Checkout auf Android 14 und erstellt ein Fehler-Ticket mit dem Titel „Checkout
+  defekt“ und dem einzeiligen Kommentar „Sofort beheben.“ Die Entwickler geben das Ticket zurück und bitten um Einzelheiten.
+question: Welche Kombination von Angaben sollte ergänzt werden, damit die Entwickler den Fehler effizient diagnostizieren
+  und beheben können?
+options:
+- id: a
+  text: Genaue Reproduktionsschritte, tatsächliche und erwartete Ergebnisse, Angaben zu Umgebung und Version sowie relevante
+    Protokolle oder Bildschirmfotos.
+- id: b
+  text: Die Privatadresse des Entwicklers, die Sprintgeschwindigkeit und das Budget für das Teamessen.
+- id: c
+  text: Nur den Schweregrad „Kritisch“, ohne Angaben zur Reproduktion.
+- id: d
+  text: Die Forderung, den gesamten Checkout-Dienst von Grund auf neu zu schreiben.
+answer:
+- a
+explanation:
+  correct: Ein verwertbarer Fehlerbericht enthält klare Schritte zur Reproduktion, erwartete und tatsächliche Ergebnisse,
+    Angaben zu Umgebung und Build (Gerät, Betriebssystem, App-Version) sowie Belege wie Protokolle oder Bildschirmfotos und
+    eine sachliche Einstufung von Schweregrad und Priorität.
+  wrong:
+    b: Persönliche oder sachfremde Verwaltungsangaben helfen niemandem, einen technischen Absturz zu reproduzieren.
+    c: Eine Schweregradangabe allein liefert den Entwicklern keinerlei Informationen, um den Fehler einzugrenzen oder zu beheben.
+    d: Einen vollständigen Neuaufbau zu verlangen, ist vor einer Ursachenanalyse verfrüht und unprofessionell.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

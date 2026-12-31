@@ -1,0 +1,55 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: 'Rozważ poniższy fragment dotyczący uzupełniania zapasów w magazynie, zawierający dwie decyzje: `read stock; if
+  (stock < 10) { send_alert(''low''); if (stock == 0) { block_orders(); } } log_check();`. Załóż, że każda instrukcja `if`
+  ma dwa wyniki gałęzi (True i False), co daje łącznie 4 wyniki gałęzi.'
+question: Ile minimalnie przypadków testowych potrzeba odpowiednio do osiągnięcia 100% pokrycia instrukcji i 100% pokrycia
+  gałęzi?
+options:
+- id: a
+  text: 1 dla pokrycia instrukcji; 2 dla pokrycia gałęzi.
+- id: b
+  text: 1 dla pokrycia instrukcji; 3 dla pokrycia gałęzi.
+- id: c
+  text: 2 dla pokrycia instrukcji; 3 dla pokrycia gałęzi.
+- id: d
+  text: 3 dla pokrycia instrukcji; 4 dla pokrycia gałęzi.
+answer:
+- b
+explanation:
+  correct: Jeden test (`stock=0`) wykonuje każdą instrukcję (100% pokrycia instrukcji), ponieważ uruchamia oba ciała instrukcji
+    `if`. Jednak `stock=0` obejmuje tylko D1-True i D2-True (2/4 = 50% pokrycia gałęzi). Dodanie `stock=5` (D1-True, D2-False)
+    i `stock=15` (D1-False) obejmuje wszystkie 4 wyniki gałęzi, więc do 100% pokrycia gałęzi potrzeba 3 testów.
+  wrong:
+    a: Żadna para testów nie obejmie wszystkich trzech wzajemnie wykluczających się ścieżek (D1-False, D1-True/D2-False i
+      D1-True/D2-True).
+    c: Do 100% pokrycia instrukcji wystarczy 1 test (`stock=0`), a nie 2.
+    d: Ani pokrycie instrukcji, ani pokrycie gałęzi nie wymaga odpowiednio 3 i 4 testów. Minimum wynosi 1 i 3.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: Webhook 重试将同一 `order_id` 的多个版本写入 bronze Lakehouse 表，每个版本的 `updated_at` 时间戳都更新。PySpark 笔记本必须为每个 `order_id` 仅保留时间最新的一行。
+question: 哪种 PySpark 转换可以确保确定性去重？
+options:
+- id: a
+  text: 不带排序直接调用 `raw_df.dropDuplicates(['order_id'])`。
+- id: b
+  text: 按 `order_id` 对 `Window` 分区，按 `F.col('updated_at').desc_nulls_last()` 排序，赋予 `F.row_number()`，然后筛选 `== 1`。
+- id: c
+  text: 对所有列调用 `raw_df.distinct()`。
+- id: d
+  text: 写入 Delta 前调用 `raw_df.na.drop()`。
+answer:
+- b
+explanation:
+  correct: 使用 `Window.partitionBy('order_id').orderBy(F.col('updated_at').desc_nulls_last())`，再筛选 `row_number() == 1`，可以按确定性规则选出每个订单最新且权威的版本。
+  wrong:
+    a: 不指定排序时，`dropDuplicates([''order_id''])` 会任意保留一行。
+    c: '`distinct()` 只会删除整行完全相同的重复记录，仍会保留同一 `order_id` 的旧版本。'
+    d: '`na.drop()` 会删除包含空值的行，而不是解决重复键问题。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

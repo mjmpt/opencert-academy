@@ -1,0 +1,51 @@
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Regulowany portal medyczny przygotowuje duże wydanie, które wprowadza odnawianie e-recept. Interesariusze pytają
+  lidera testów, dlaczego testowanie wykracza poza klikanie w interfejsie w celu wykrywania awarii.
+question: Które DWA poniższe stwierdzenia opisują prawidłowe cele testowania według CTFL v4.0? Wybierz DWIE odpowiedzi.
+options:
+- id: a
+  text: Weryfikacja zgodności z obowiązującymi przepisami dotyczącymi ochrony zdrowia i zobowiązaniami umownymi.
+- id: b
+  text: Matematyczne udowodnienie, że w module odnawiania recept nie pozostały żadne defekty.
+- id: c
+  text: Przekazanie interesariuszom informacji o jakości wydania, aby mogli podejmować świadome decyzje.
+- id: d
+  text: Zagwarantowanie, że przyszłe zmiany procesów klinicznych nie będą wymagać żadnych prac utrzymaniowych.
+answer:
+- a
+- c
+explanation:
+  correct: Typowe cele testowania CTFL v4.0 obejmują weryfikację zgodności z wymaganiami prawnymi, regulacyjnymi i umownymi
+    oraz dostarczanie interesariuszom informacji o jakości potrzebnych do podejmowania świadomych decyzji o wydaniu.
+  wrong:
+    b: Testowanie może wykazać obecność defektów, ale w rzeczywistym oprogramowaniu nie może dowieść ich całkowitego braku.
+    d: Przyszłe zmiany wymagań zawsze mogą wymagać testów utrzymaniowych. Bieżące testowanie nie usuwa przyszłych potrzeb
+      utrzymania.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

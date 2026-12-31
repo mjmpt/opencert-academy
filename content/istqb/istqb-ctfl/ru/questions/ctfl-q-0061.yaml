@@ -1,0 +1,52 @@
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: После того как проверка безопасности выявила критическую уязвимость API платежей, команда QA разрабатывает негативные
+  тесты авторизации, запрашивает независимое тестирование на проникновение и каждую ночь запускает автоматические сканирования
+  DAST на стенде.
+question: Какую стратегию контроля риска иллюстрирует запуск этих целевых тестов?
+options:
+- id: a
+  text: Принятие риска без дальнейших действий
+- id: b
+  text: Снижение риска путем уменьшения вероятности попадания дефектов безопасности в рабочую среду
+- id: c
+  text: Передача риска поставщику хостинга
+- id: d
+  text: Удаление риска путем исключения его из реестра
+answer:
+- b
+explanation:
+  correct: Целевое тестирование (негативные проверки авторизации, тестирование на проникновение, DAST) снижает риск за счет
+    выявления и исправления дефектов до выпуска. Оно уменьшает вероятность сбоя безопасности в рабочей среде.
+  wrong:
+    a: При принятии риска не предпринимают корректирующих или тестовых действий, поскольку риск признан допустимым.
+    c: Передача риска переносит финансовую или юридическую ответственность третьей стороне, например, киберстраховщику.
+    d: Удаление риска из реестра игнорирует действующую уязвимость, а не контролирует ее.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

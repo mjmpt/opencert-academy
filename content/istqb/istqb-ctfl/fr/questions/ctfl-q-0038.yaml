@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un portail de fidélité accepte les échanges de points entiers selon ces partitions : moins de 100 (refusé), 100
+  à 499 (bon de 5 %), 500 à 999 (bon de 10 %), 1000 à 5000 (bon de 15 %) et plus de 5000 (refusé). Les tests existants exécutent
+  les valeurs 50, 250, 750 et 1200.'
+question: Quelle entrée de test faut-il ajouter pour porter la couverture des partitions d’équivalence à 100 % ?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: Les tests couvrent déjà <100 (avec 50), 100..499 (250), 500..999 (750) et 1000..5000 (1200). Seule la partition
+    invalide haute (>5000) manque. Ajouter 5001 porte la couverture EP à 5/5 (100 %).
+  wrong:
+    a: 100 appartient à la partition 100..499 déjà couverte.
+    c: 600 appartient à la partition 500..999 déjà couverte.
+    d: 999 appartient à la partition 500..999 déjà couverte.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

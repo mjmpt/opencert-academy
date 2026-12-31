@@ -1,0 +1,50 @@
+---
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某平台团队在 Fabric 中管理一个共享 Azure SQL Database 连接。初级管道开发人员必须能在 Data Factory pipelines 中选择该连接，但不能查看已存储的凭据、轮换密码或向其他同事授予访问权限。"
+question: "平台团队应向初级开发人员分配哪种连接权限角色？"
+options:
+- id: a
+  text: "Owner"
+- id: b
+  text: "User with resharing"
+- id: c
+  text: "User"
+- id: d
+  text: "Workspace Viewer"
+answer:
+- c
+explanation:
+  correct: "User 角色允许开发人员在获授权的项目（pipelines、Dataflow Gen2、Copy jobs）中绑定共享连接，但不能查看凭据、编辑终结点或转授访问权限。"
+  wrong:
+    a: "Owner 可以编辑终结点设置、轮换机密、转授访问权限以及删除连接。"
+    b: "User with resharing 可以向其他同事授予连接访问权限，这违反了限制。"
+    d: "工作区角色不会自动授予独立管理的 Fabric 数据连接访问权限。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

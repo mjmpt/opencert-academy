@@ -1,0 +1,57 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Nella pagina pubblica dei prezzi dell'azienda, il cognome dell'amministratore delegato è scritto male nel piè di
+  pagina. Nel frattempo, un raro deadlock del database interrompe la liquidazione notturna per il 2% degli account aziendali,
+  anche se una nuova esecuzione manuale risolve il problema.
+question: Come si dovrebbero distinguere in genere, in questo caso, la priorità del difetto (urgenza aziendale) e la gravità
+  (impatto tecnico)?
+options:
+- id: a
+  text: L'errore nel piè di pagina ha gravità alta e priorità bassa; il deadlock ha gravità bassa e priorità alta.
+- id: b
+  text: L'errore nel piè di pagina può avere gravità bassa ma priorità alta per ragioni di immagine; il deadlock ha gravità
+    alta e la sua priorità va valutata in base al rischio operativo.
+- id: c
+  text: Gravità e priorità sono sempre numeri identici assegnati dal server CI.
+- id: d
+  text: Solo i tester possono stabilire la priorità aziendale e solo i dirigenti possono misurare la gravità tecnica di un
+    arresto anomalo.
+answer:
+- b
+explanation:
+  correct: La gravità misura l'impatto tecnico sul sistema (un errore di battitura è basso, un arresto della liquidazione
+    è alto). La priorità riflette l'urgenza aziendale della correzione (un errore nel nome di un dirigente su una pagina pubblica
+    può essere trattato con urgenza nonostante la bassa gravità tecnica, mentre la priorità del deadlock considera l'esposizione
+    dei clienti e il costo della soluzione alternativa).
+  wrong:
+    a: Un errore nel piè di pagina non causa un grave guasto tecnico del sistema, mentre l'arresto della liquidazione ha gravità
+      tecnica elevata.
+    c: Gravità e priorità rappresentano dimensioni indipendenti e spesso sono diverse.
+    d: Di norma i tester valutano la gravità tecnica, mentre gli stakeholder aziendali o i product owner determinano la priorità
+      in modo collaborativo.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

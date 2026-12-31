@@ -1,0 +1,53 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Eine mobile QA-Gruppe pflegt eine kompakte Checkliste mit Freigabeprüfungen für iOS- und Android-Updates: Kontrast
+  im dunklen Modus, Wiederherstellung offline, Benachrichtigungsberechtigungen und biometrischer Fallback.'
+question: Welche ZWEI Aussagen beschreiben checklistenbasiertes Testen korrekt? Wählen Sie ZWEI aus.
+options:
+- id: a
+  text: Jeder Checklistenpunkt muss dieselben detaillierten Tastendrücke und Klicks wie ein starres Testskript vorgeben.
+- id: b
+  text: Checklisten garantieren dauerhaft 100% Zweigüberdeckung des Backend-Codes.
+- id: c
+  text: Checklisten sollten anhand aktueller Fehleranalysen regelmäßig aktualisiert und veraltete Prüfungen entfernt werden.
+- id: d
+  text: Checklistenbasiertes Testen kann schnell eine breitere Überdeckung erzielen, auch wenn die Wiederholbarkeit geringer
+    sein kann als bei detaillierten Skripten.
+answer:
+- c
+- d
+explanation:
+  correct: Wirksame Checklisten entwickeln sich weiter, wenn neue Fehler auftreten und alte an Bedeutung verlieren. Sie bieten
+    schnelle, flexible Orientierung und fördern Prüfungen bekannter Risikobereiche. Im Vergleich zu stark skriptgesteuerten
+    Schritten ist die Wiederholbarkeit etwas geringer.
+  wrong:
+    a: Checklisten bleiben bewusst kompakt und allgemein, oft in Form von Fragen. Sie legen keine starren Klick-für-Klick-Skripte
+      fest.
+    b: Checklisten sind erfahrungsbasierte Black-Box-Erinnerungshilfen und messen keine Code-Zweigüberdeckung.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

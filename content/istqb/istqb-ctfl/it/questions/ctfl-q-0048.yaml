@@ -1,0 +1,51 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Una tester avvia una nuova build di un'app calendario SaaS, definisce un charter di 90 minuti incentrato sugli inviti
+  ricorrenti durante il passaggio all'ora legale e, nel frattempo, apprende la funzionalità, progetta verifiche, le esegue
+  e registra i risultati.
+question: Quale tecnica di test sta praticando?
+options:
+- id: a
+  text: Test delle tabelle decisionali
+- id: b
+  text: Ispezione formale
+- id: c
+  text: Test di copertura delle istruzioni
+- id: d
+  text: Test esplorativo
+answer:
+- d
+explanation:
+  correct: Il test esplorativo basato su sessioni combina progettazione, esecuzione e apprendimento durante la sessione, guidati
+    da un charter a tempo che definisce la missione e l'area di interesse.
+  wrong:
+    a: Il test delle tabelle decisionali mappa sistematicamente in anticipo le combinazioni delle regole aziendali.
+    b: L'ispezione formale è una revisione statica strutturata, non un'esecuzione interattiva.
+    c: La copertura delle istruzioni misura le righe di codice eseguite nel test white-box.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

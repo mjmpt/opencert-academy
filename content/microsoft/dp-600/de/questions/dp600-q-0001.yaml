@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Datenanalyst muss unformatierte Parquet-Dateien im Lakehouse-Explorer durchsuchen und Delta-Tabellen direkt mit Apache-Spark-Notebooks in einem Microsoft-Fabric-Arbeitsbereich abfragen. Der Analyst muss den Arbeitsbereich weder löschen noch Git-Verbindungen verwalten.
+question: Welche minimale Arbeitsbereichsrolle sollte diesem Analysten zugewiesen werden, damit er Lesezugriff auf Spark und den Lakehouse-Explorer erhält?
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: Die Rolle Contributor im Arbeitsbereich gewährt ReadAll-Berechtigungen für OneLake-APIs, Apache Spark und den Lakehouse-Explorer sowie Erstellungsrechte für Notebooks und Pipelines. Sie gewährt keine Verwaltungsaktionen der Rollen Member oder Admin.
+  wrong:
+    a: Viewer gewährt nur T-SQL-Lesezugriff über den TDS-Endpunkt (ReadData). Damit erhält man keinen ReadAll-Zugriff zum Durchsuchen von Lakehouse-Explorer-Dateien oder zum Lesen mit Spark.
+    c: Member umfasst zusätzliche Freigabe- und Rollenzuweisungsrechte, die über die hier erforderliche Mindestrolle im Arbeitsbereich hinausgehen.
+    d: Admin gewährt weitreichende Berechtigungen zum Löschen des Arbeitsbereichs, zum Verbinden mit Git und zur Verwaltung von Admins, die das Prinzip der geringsten Rechte verletzen.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

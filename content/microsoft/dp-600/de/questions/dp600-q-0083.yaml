@@ -1,0 +1,59 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Logistikteam in einem Unternehmen plant, ein 13 GB großes Semantikmodell auf einer F64-Fabric-Kapazität bereitzustellen.
+  Das Modell kombiniert eine historische Import-Versandtabelle aus Azure SQL, eine DirectQuery-Tabelle mit dem aktuellen Status
+  der Laderampen aus derselben Azure-SQL-Datenbank und eine gemeinsame `DimDate`-Tabelle. Außerdem automatisiert das Team
+  die Bereitstellung von Partitionen über den XMLA-Schreibendpunkt.
+question: Welche zwei Entwurfsentscheidungen sind für optimale Leistung und XMLA-Schreibvorgänge erforderlich oder empfohlen?
+  (Wählen Sie zwei aus.)
+options:
+- id: a
+  text: Aktivieren Sie in den Einstellungen des Semantikmodells im F64-Arbeitsbereich das Speicherformat für große Semantikmodelle.
+- id: b
+  text: Setzen Sie den Speichermodus von `DimDate` auf `Dual`, damit Verknüpfungen mit `FactLiveDock` reguläre native SQL-Beziehungen
+    bleiben und Verknüpfungen mit historischen Importdaten VertiPaq verwenden.
+- id: c
+  text: Lassen Sie `DimDate` im `Import`-Modus, damit Power BI keine Beziehung innerhalb der DirectQuery-Quellgruppe erstellt.
+- id: d
+  text: Stellen Sie das Modell in einem freigegebenen Power-BI-Pro-Arbeitsbereich bereit, um Speichergrenzen der Fabric-Kapazität
+    zu vermeiden.
+answer:
+- a
+- b
+explanation:
+  correct: Das Speicherformat für große Semantikmodelle muss für Modelle über 10 GB aktiviert werden. Es wird außerdem für
+    XMLA-Schreibvorgänge empfohlen. Wird die konforme Dimension `DimDate` aus derselben Azure-SQL-Quelle wie die DirectQuery-Faktentabelle
+    auf `Dual` gesetzt, wird die eingeschränkte gruppenübergreifende Beziehung für DirectQuery zu einer regulären Beziehung.
+    Bei Import-Abfragen bleibt zugleich die VertiPaq-Leistung im Speicher erhalten.
+  wrong:
+    c: Wenn `DimDate` im Import-Modus bleibt, entsteht mit `FactLiveDock` eine eingeschränkte Beziehung zwischen verschiedenen
+      Quellen. Das verlangsamt SQL-Abfragen und lässt das Verhalten mit einer leeren Zeile für nicht übereinstimmende Schlüssel
+      aus.
+    d: Freigegebene Power-BI-Pro-Arbeitsbereiche unterstützen weder Modelle oberhalb der 1-GB-Standardgrenze noch XMLA-Schreibvorgänge.
+      Sie können keine großen Semantikmodelle hosten.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

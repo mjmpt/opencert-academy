@@ -1,0 +1,56 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un développeur a écrit une mesure sur une table `Sales` Import de 70 millions de lignes : `CALCULATE([Total Sales],
+  FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2))`. La mesure s’exécute lentement et remplace de façon inattendue un segment
+  actif sur `Product[Color]`.'
+question: Quelle réécriture optimise le moteur de stockage tout en conservant les segments existants sur la même colonne et
+  les tables associées ?
+options:
+- id: a
+  text: '`CALCULATE([Total Sales], FILTER(ALL(''Sales''), ''Sales''[DiscountPct] > 0.2))`'
+- id: b
+  text: '`CALCULATE([Total Sales], KEEPFILTERS(''Sales''[DiscountPct] > 0.2))`'
+- id: c
+  text: '`SUMX(FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2), [Total Sales])`'
+- id: d
+  text: '`CALCULATE([Total Sales], ''Sales''[DiscountPct] > 0.2, REMOVEFILTERS(''Product''))`'
+answer:
+- b
+explanation:
+  correct: Remplacer l’argument `FILTER('Sales', ...)` appliqué à toute la table par un prédicat booléen direct sur une colonne,
+    enveloppé dans `KEEPFILTERS('Sales'[DiscountPct] > 0.2)`, évite de développer toute la table de faits et ses tables de
+    dimensions associées. Le moteur de stockage analyse uniquement le dictionnaire compressé de cette colonne, et le filtre
+    s’intersecte correctement avec les segments existants.
+  wrong:
+    a: Passer `FILTER(ALL('Sales'), ...)` continue d’itérer sur toute la table de faits développée et efface les filtres existants
+      sur `'Sales'` et les dimensions associées.
+    c: Placer `[Total Sales]` dans `SUMX(FILTER('Sales', ...))` impose une transition de contexte ligne par ligne sur des
+      millions de lignes et dégrade fortement les performances.
+    d: Ajouter `REMOVEFILTERS('Product')` efface explicitement le segment `Product[Color]` de l’utilisateur au lieu de le
+      conserver.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

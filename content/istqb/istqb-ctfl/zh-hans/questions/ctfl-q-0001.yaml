@@ -1,0 +1,47 @@
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某移动银行团队在夜间批处理测试中发现，转账会间歇性重复。开发人员打开转账服务，检查重试循环，修改幂等性检查，并请测试人员重新运行失败场景。
+question: 以下哪项陈述正确区分了此场景中的测试与调试？
+options:
+- id: a
+  text: 检测重复转账并检查修复结果属于测试；诊断并修复重试循环属于调试。
+- id: b
+  text: 检查重试循环并修改幂等性检查属于动态测试活动。
+- id: c
+  text: 测试人员在跟踪系统中记录重复转账失效后，调试就已完成。
+- id: d
+  text: 测试与调试是完全相同的任务，只是由不同职位名称的人员执行。
+answer:
+- a
+explanation:
+  correct: 测试会揭示由缺陷造成的失效，并验证修复是否有效，这也称为确认测试。调试是开发活动，包括重现失效、在代码中查找根本原因、修复缺陷，并进行初步检查，然后交回测试人员执行确认测试。
+  wrong:
+    b: 诊断缺陷并修改产品代码以将其消除属于调试活动，而不是动态测试。
+    c: 记录失效发生在调试开始之前；调试还要调查并纠正其根本缺陷。
+    d: CTFL 将测试与调试区分为目标不同的活动，即使两者由同一人执行也一样。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

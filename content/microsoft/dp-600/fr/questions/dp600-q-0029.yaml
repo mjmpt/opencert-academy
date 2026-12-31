@@ -1,0 +1,55 @@
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe de recherche médicale doit stocker des rapports de laboratoire PDF numérisés, des exports JSON imbriqués
+  bruts provenant d’appareils et des tables Delta organisées pour des notebooks de machine learning Python dans un seul élément
+  Fabric.
+question: Quel stockage de données Fabric convient le mieux à cette charge de travail ?
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Modèle sémantique Power BI Import
+- id: d
+  text: Point de terminaison SQL analytics sans lakehouse
+answer:
+- b
+explanation:
+  correct: Un Fabric Lakehouse fournit une zone Files pour les formats non structurés ou semi-structurés (PDF, JSON, images)
+    et une zone Tables pour les tables Delta, avec prise en charge complète de Spark et Python.
+  wrong:
+    a: Fabric Data Warehouse ne stocke que des tables relationnelles structurées et ne dispose pas de zone Files pour les
+      PDF bruts ou les dumps binaires arbitraires.
+    c: Un modèle sémantique stocke les tables analytiques organisées dans VertiPaq pour les rapports BI, pas les PDF bruts
+      ni les fichiers d’entraînement ML.
+    d: Un point de terminaison SQL analytics est provisionné automatiquement avec un autre stockage et ne peut pas stocker
+      seul des PDF non structurés.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

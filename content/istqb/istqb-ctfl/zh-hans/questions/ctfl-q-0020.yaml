@@ -1,0 +1,49 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某包裹配送平台中的两个微服务通过消息代理交换货运事件。负载结构与单元测试模拟对象一致，但实时集成失败，因为一个服务将时间戳序列化为 epoch 毫秒，而另一个服务要求 ISO 8601 字符串。
+question: 哪种测试级别专门用于发现这两个微服务交互和接口中的缺陷？
+options:
+- id: a
+  text: 组件测试
+- id: b
+  text: 用户验收测试
+- id: c
+  text: 组件集成测试
+- id: d
+  text: Alpha 测试
+answer:
+- c
+explanation:
+  correct: 组件集成测试关注已集成软件组件或微服务之间的接口、数据格式、协议和交互，能够发现隔离的模拟单元测试遗漏的不匹配问题。
+  wrong:
+    a: 组件（单元）测试会使用桩或模拟对象隔离单个组件，因此真实契约不匹配可能逃逸。
+    b: 用户验收测试从最终用户角度验证端到端业务适用性，不检查微服务内部的序列化契约。
+    d: Alpha 测试是在广泛发布前由潜在用户或供应商内部人员在供应商场所执行的验收测试。
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

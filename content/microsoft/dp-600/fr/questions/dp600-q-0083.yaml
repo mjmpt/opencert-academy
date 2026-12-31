@@ -1,0 +1,59 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe logistique d’entreprise prévoit de déployer un modèle sémantique de 13 Go sur une capacité Fabric F64.
+  Le modèle associe une table historique d’expéditions en mode Import, issue d’Azure SQL, à une table d’état des quais en
+  direct en mode DirectQuery, issue de la même base de données Azure SQL, ainsi qu’à une table partagée `DimDate`. L’équipe
+  automatise aussi les déploiements de partitions via le point de terminaison d’écriture XMLA.
+question: Quels deux choix de conception sont nécessaires ou recommandés pour optimiser les performances et les opérations
+  d’écriture XMLA ? (Choisissez deux réponses.)
+options:
+- id: a
+  text: Activer le format de stockage des grands modèles sémantiques dans les paramètres du modèle sémantique de l’espace
+    de travail F64.
+- id: b
+  text: Définir le mode de stockage de `DimDate` sur `Dual` afin que les jointures vers `FactLiveDock` restent des relations
+    SQL natives régulières, tandis que les jointures vers les données historiques Import utilisent VertiPaq.
+- id: c
+  text: Conserver `DimDate` en mode `Import` afin que Power BI évite de créer une relation dans le groupe de sources DirectQuery.
+- id: d
+  text: Déployer le modèle dans un espace de travail partagé Power BI Pro afin d’éviter les limites de mémoire de la capacité
+    Fabric.
+answer:
+- a
+- b
+explanation:
+  correct: L’activation du format de stockage des grands modèles sémantiques est requise pour les modèles sémantiques de plus
+    de 10 Go et recommandée lors des opérations d’écriture XMLA. Le passage de la dimension conforme `DimDate` (issue de la
+    même source Azure SQL que la table de faits DirectQuery) en mode `Dual` transforme la relation limitée entre groupes en
+    relation régulière pour DirectQuery, tout en conservant la vitesse en mémoire de VertiPaq pour les requêtes Import.
+  wrong:
+    c: Laisser `DimDate` en mode Import impose une relation limitée entre sources avec `FactLiveDock`, ralentit les requêtes
+      SQL et omet le comportement de ligne vide pour les clés non correspondantes.
+    d: Les espaces de travail partagés Power BI Pro ne prennent pas en charge les modèles dépassant les limites standard de
+      1 Go ni les opérations d’écriture XMLA, et ne peuvent pas héberger de grands modèles sémantiques.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

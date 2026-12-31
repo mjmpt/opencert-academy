@@ -1,0 +1,53 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe paie dans le cloud prépare son plan de tests système. La responsable des tests indique que les tests
+  peuvent commencer uniquement après la réussite de tous les tests automatisés de fumée, l’initialisation des bases de données
+  de préproduction et l’approbation des critères d’acceptation des stories utilisateur.
+question: Comment ces conditions préalables sont-elles classées dans la planification des tests CTFL v4.0 ?
+options:
+- id: a
+  text: Critères d’entrée
+- id: b
+  text: Critères de sortie
+- id: c
+  text: Priorités des défauts
+- id: d
+  text: Enseignements tirés
+answer:
+- a
+explanation:
+  correct: Les critères d’entrée précisent les conditions préalables nécessaires pour commencer une activité de test donnée,
+    par exemple la réussite des tests de fumée, la disponibilité des environnements, la préparation des données et la testabilité
+    des exigences. En Agile, ils ressemblent à la Definition of Ready.
+  wrong:
+    b: Les critères de sortie précisent ce qui doit être atteint pour déclarer une activité de test terminée, comme la Definition
+      of Done.
+    c: La priorité d’un défaut indique l’urgence métier de corriger un défaut déjà signalé.
+    d: Les enseignements tirés sont consignés à la fin des tests, pas comme conditions préalables à leur démarrage.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

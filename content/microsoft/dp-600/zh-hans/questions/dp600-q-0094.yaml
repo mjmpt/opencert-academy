@@ -1,0 +1,48 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 你正在 Power BI Desktop 中为 Import 事实表 `FactSales` 设置增量刷新。打开增量刷新对话框时，Power BI 提示必须先设置参数，才能定义策略。
+question: 你必须在 Power Query 编辑器中创建哪些参数名称和数据类型，并设置什么筛选边界逻辑？
+options:
+- id: a
+  text: '`StartDate` 和 `EndDate`，类型为 `Date`，筛选条件为 `>= StartDate and <= EndDate`。'
+- id: b
+  text: '`RangeStart` 和 `RangeEnd`（区分大小写），类型为 `Date/Time`，筛选时使用一个包含边界、一个不包含边界的条件（例如 `>= RangeStart and < RangeEnd`）。'
+- id: c
+  text: '`rangestart` 和 `rangeend`（全小写），类型为 `Text`，筛选条件为 `<> rangestart`。'
+- id: d
+  text: '`PartitionStart` 和 `PartitionEnd`，类型为 `Whole Number`，按年份整数筛选。'
+answer:
+- b
+explanation:
+  correct: Power BI 增量刷新要求创建两个 Power Query 参数，名称必须精确匹配且区分大小写：`RangeStart` 和 `RangeEnd`，数据类型为 `Date/Time`。为避免相邻分区之间的午夜边界时间戳重复计数或漏计，应使用一个包含边界和一个不包含边界的筛选条件（例如
+    `>= RangeStart and < RangeEnd`）。
+  wrong:
+    a: '`StartDate`/`EndDate` 不是可识别的参数名称；在相邻分区中同时使用 `>=` 和 `<=` 会重复包含午夜边界行。'
+    c: 参数名称严格区分大小写（`RangeStart` 和 `RangeEnd`），数据类型必须是 `Date/Time`，而不是 `Text`。
+    d: Power BI 增量刷新不识别 `PartitionStart`/`PartitionEnd` 整数参数。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

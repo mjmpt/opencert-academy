@@ -1,0 +1,50 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ru
+scenario: Прошивка умного термостата принимает целевую температуру целым числом от 16 до 30 градусов Цельсия включительно.
+  Значения ниже 16 и выше 30 отклоняются.
+question: Какой набор значений обеспечивает 100% покрытие трехзначного анализа граничных значений (BVA)?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: 'При трехзначном BVA каждое граничное значение проверяют вместе с обоими ближайшими соседями. Для границы 16 это
+    {15, 16, 17}, а для 30 это {29, 30, 31}. Всего шесть значений: 15, 16, 17, 29, 30, 31.'
+  wrong:
+    a: Это набор двухзначного BVA (граница и одно соседнее внешнее значение); внутренние соседи 17 и 29 отсутствуют.
+    c: Значения 14 и 32 находятся на два шага за допустимым диапазоном, а внутренние соседи 17 и 29 пропущены.
+    d: В наборе нет самих граничных значений 16 и 30.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

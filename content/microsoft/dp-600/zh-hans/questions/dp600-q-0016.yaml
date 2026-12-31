@@ -1,0 +1,48 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: BI 工程团队使用 Fabric 部署管道，将一个 warehouse、一个语义模型和四个报表部署到开发、测试和生产工作区。发布要求按特定顺序部署项目，并在部署后立即执行验证操作。
+question: 团队应向 Fabric 部署管道附加什么功能，以强制执行项目顺序和部署前/后的操作？
+options:
+- id: a
+  text: 部署计划
+- id: b
+  text: '`.pbit` 报表模板'
+- id: c
+  text: 敏感度标签策略
+- id: d
+  text: OneLake 目录认可规则
+answer:
+- a
+explanation:
+  correct: Fabric 部署管道（以及受支持的 Git 操作）中的可选部署计划可以指定明确的项目部署顺序和部署前/后操作，同时保留已选项目作为部署范围。
+  wrong:
+    b: '`.pbit` 模板用于分发不含数据行的报表起始布局，不能控制管道中的部署顺序。'
+    c: 敏感度标签用于分类和保护导出的内容，不负责控制 CI/CD 执行顺序。
+    d: 认可标记用于在发现目录中说明项目可信度，不负责协调管道部署。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

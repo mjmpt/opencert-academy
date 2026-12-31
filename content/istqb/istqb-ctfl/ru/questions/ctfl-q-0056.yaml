@@ -1,0 +1,51 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: До закрытия окна для срочного исправления интернет магазина осталось четыре часа. Руководитель тестирования упорядочивает
+  автоматические и ручные проверки так, чтобы сначала выполнялись расчеты налога в корзине и авторизация карты, а выравнивание
+  рекламного баннера рассылки проверялось последним.
+question: Какую стратегию приоритизации тестовых случаев применяет руководитель тестирования?
+options:
+- id: a
+  text: Приоритизация на основе покрытия
+- id: b
+  text: Приоритизация на основе риска
+- id: c
+  text: Приоритизация по алфавиту
+- id: d
+  text: Приоритизация со случайной перестановкой
+answer:
+- b
+explanation:
+  correct: Приоритизация на основе риска сначала запускает тесты наиболее рискованных бизнес функций, таких как расчет налога
+    и авторизация платежа, чтобы при нехватке времени раньше обнаружить серьезные дефекты.
+  wrong:
+    a: При приоритизации по покрытию тесты упорядочивают строго по достигаемому покрытию кода или требований, а не по подверженности
+      бизнес риску.
+    c: Алфавитный порядок полностью игнорирует вероятность дефекта и его влияние на бизнес.
+    d: Случайный порядок не помогает раньше обнаружить критические финансовые сбои.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

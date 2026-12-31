@@ -1,0 +1,48 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 결제 체크아웃 업데이트를 출시하기 전에 선임 테스터가 과거 운영 중단에서 만든 오류 공격 목록을 확인합니다. 만료된 카드 12/26, 금액이 0인 청구서, 주소의 유니코드 이모지, 결제 버튼 더블 클릭이
+  포함되어 있습니다.
+question: 예상되는 개발자 실수와 과거 실패 패턴을 사용해 표적 테스트를 만드는 경험 기반 기법은 무엇입니까?
+options:
+- id: a
+  text: 오류 추정
+- id: b
+  text: 상태 전이 테스트
+- id: c
+  text: 브랜치 커버리지 분석
+- id: d
+  text: 인수 테스트 주도 개발(ATDD)
+answer:
+- a
+explanation:
+  correct: 오류 추정은 유사 애플리케이션 경험과 과거 결함 데이터를 바탕으로 흔한 오류, 결함, 실패를 체계적으로 예상합니다. 오류 공격 목록으로 구조화할 수 있습니다.
+  wrong:
+    b: 상태 전이 테스트는 상태 다이어그램이나 상태 테이블에서 시퀀스를 도출합니다.
+    c: 브랜치 커버리지는 화이트박스 코드 측정값입니다.
+    d: ATDD는 코딩 전에 합의된 인수 테스트를 실행 가능한 명세로 바꾸는 협업 기반 접근법입니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

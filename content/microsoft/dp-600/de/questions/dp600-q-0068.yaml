@@ -1,0 +1,58 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Data Scientist arbeitet in einem Fabric-Python-Notebook und muss zertifizierte monatliche Umsatzkennzahlen aus
+  einem vorhandenen Power BI-Semantikmodell (`SalesModel`) abrufen. Ein Prognoseskript soll dieselben DAX-Measures verwenden
+  wie die Berichte für Führungskräfte. Ein weiterer Engineer muss außerdem die genaue DAX-Abfrage untersuchen, die von einem
+  langsamen Kartenvisual in Power BI Desktop ausgegeben wird.
+question: Welche Kombination von Funktionen erfüllt beide Aufgaben?
+options:
+- id: a
+  text: Im Fabric-Notebook Semantic Link (`evaluate_dax`) verwenden und in Power BI Desktop im Leistungsanalysebereich die
+    Option Abfrage kopieren (`Copy query`) nutzen.
+- id: b
+  text: Im Fabric-Notebook den visuellen Abfrage-Editor verwenden und das Kartenvisual in Power BI Desktop als PDF exportieren.
+- id: c
+  text: Das Semantikmodell über ein KQL-Abfrageset abfragen und in Power BI Desktop Automatische Datum/Uhrzeit (`Auto Date/Time`)
+    aktivieren.
+- id: d
+  text: Im Fabric-Notebook `FOR TIMESTAMP AS OF` verwenden und das Kartenvisual in den DirectQuery-Modus umschalten.
+answer:
+- a
+explanation:
+  correct: Mit Semantic Link können Fabric-Notebooks DAX-Abfragen direkt für verwaltete Semantikmodelle ausführen (`evaluate_dax`).
+    Die Leistungsanalyse zeichnet die Laufzeiten der Berichtsvisuals auf und stellt Abfrage kopieren bereit, um die genaue
+    vom Visual gesendete `EVALUATE`-DAX-Abfrage abzurufen.
+  wrong:
+    b: Der visuelle Abfrage-Editor arbeitet mit Warehouses und SQL-Endpunkten statt mit Power BI-Semantikmodellen. PDF-Exporte
+      legen den DAX-Abfragetext nicht offen.
+    c: KQL-Abfragesets richten sich an Eventhouse- und KQL-Datenbanken sowie Azure Monitor, nicht an Measures in Power BI-Semantikmodellen.
+      Automatische Datum/Uhrzeit fügt ausgeblendete Datumstabellen hinzu und vergrößert das Modell.
+    d: '`FOR TIMESTAMP AS OF` ist eine Zeitreisesyntax für Warehouse- und SQL-Endpunkte und keine Methode zum Lesen von DAX-Measures.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

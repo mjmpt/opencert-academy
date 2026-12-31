@@ -1,0 +1,55 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Eine Analytics-Organisation möchte Änderungen in Feature-Branches isolieren, Pull Requests in Azure DevOps prüfen,
+  sie in einen gemeinsamen `dev`-Branch zusammenführen, der mit einem Entwicklungsarbeitsbereich verbunden ist, und anschließend
+  ausgewählte Elemente mit wenig Skripterstellung visuell durch Test und Produktion fördern.
+question: Welches Fabric-CI/CD-Veröffentlichungsmuster erfüllt diese Anforderungen direkt?
+options:
+- id: a
+  text: Git-Integration im Entwicklungsarbeitsbereich mit Fabric-Bereitstellungspipelines kombinieren, die Elemente nach Test
+    und Produktion fördern.
+- id: b
+  text: '`.pbix`-Dateien wöchentlich aus der Entwicklung exportieren und manuell in Test- und Produktionsarbeitsbereiche hochladen.'
+- id: c
+  text: Allen Entwicklern Administratorrechte in der Produktion geben, damit sie Notebooks direkt bearbeiten und Pull Requests
+    überspringen können.
+- id: d
+  text: Alle drei Arbeitsbereiche (Entwicklung, Test und Produktion) gleichzeitig mit demselben `feature`-Branch verbinden.
+answer:
+- a
+explanation:
+  correct: Option 3 der Microsoft-Anleitung zu Fabric-CI/CD kombiniert die Git-Integration für isolierte Branches und Pull-Request-Prüfungen
+    in der Entwicklungsumgebung mit Fabric-Bereitstellungspipelines. Diese ermöglichen den visuellen Vergleich der Stufen,
+    die gezielte Auswahl der zu fördernden Elemente und eine regelbasierte Einführung in Test und Produktion.
+  wrong:
+    b: Manuelle `.pbix`-Uploads verlieren automatisierte Stufenvergleiche, Bereitstellungsregeln und zuverlässige Nachverfolgbarkeit.
+    c: Direkte Änderungen in Produktion umgehen Änderungssteuerung, Pull Requests und Tests in einer gestuften Umgebung.
+    d: Wenn alle Umgebungen mit demselben nicht zusammengeführten Feature-Branch verbunden sind, werden ungetestete Änderungen
+      direkt für Produktionsbenutzer sichtbar.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un team fintech che adotta l'Acceptance Test-Driven Development (ATDD) tiene un workshop di specifica prima di iniziare
+  l'implementazione di una nuova storia sui rimborsi immediati.
+question: In quale sequenza si svolgono di norma le attività nell'ATDD?
+options:
+- id: a
+  text: Distribuire in produzione, attendere ticket all'assistenza, scrivere i test di accettazione e correggere il codice.
+- id: b
+  text: Scrivere tutto il backend, congelare le API, passare il lavoro al QA il trimestre successivo ed eliminare i test unitari.
+- id: c
+  text: Saltare la discussione della user story e generare test esclusivamente dalle metriche statiche del codice.
+- id: d
+  text: Discutere gli esempi in collaborazione, definire e automatizzare i test di accettazione prima della programmazione,
+    quindi implementare il software finché quei test non passano.
+answer:
+- d
+explanation:
+  correct: 'L''ATDD è un approccio collaborativo che parte dai test: il team discute esempi, li trasforma in test di accettazione
+    concordati, spesso automatizzati, prima dello sviluppo, quindi scrive il codice di produzione necessario a farli passare.'
+  wrong:
+    a: Attendere le segnalazioni dopo il rilascio capovolge l'intento preventivo dell'ATDD, che definisce i criteri prima
+      dello sviluppo.
+    b: I passaggi tardivi tra gruppi isolati e la rimozione dei test unitari contraddicono la collaborazione e lo sviluppo
+      guidato dai test.
+    c: Le metriche statiche non definiscono il comportamento aziendale richiesto per accettare il prodotto.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

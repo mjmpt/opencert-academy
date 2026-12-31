@@ -1,0 +1,50 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某发票折扣函数包含两个顺序执行的 `if` 语句（共 4 个分支结果）：`if (is_vip) { discount += 10; } if (amount > 500) { discount += 5; } apply(discount);`。现有测试分别运行
+  `(is_vip=true, amount=600)` 和 `(is_vip=true, amount=200)`。
+question: 这两个现有测试实现了多少分支覆盖率？
+options:
+- id: a
+  text: 50%（4 个分支结果中的 2 个）
+- id: b
+  text: 75%（4 个分支结果中的 3 个）
+- id: c
+  text: 100%（4 个分支结果中的 4 个）
+- id: d
+  text: 25%（4 个分支结果中的 1 个）
+answer:
+- b
+explanation:
+  correct: 第一个测试覆盖 D1-True 和 D2-True。第二个测试覆盖 D1-True 和 D2-False。合计覆盖 4 个结果中的 3 个（75%）；D1-False（`is_vip=false`）尚未执行。
+  wrong:
+    a: 第二个 `if` 的两个结果都已执行，同时 D1-True 也已执行，因此覆盖 3 个结果，而不是 2 个。
+    c: 两个测试输入都设置了 `is_vip=true`，因此从未执行 D1-False。
+    d: 两个输入合计执行了 3 个分支结果，远多于 1 个。
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

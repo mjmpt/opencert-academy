@@ -1,0 +1,48 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某分析组织希望开发人员在功能分支中隔离更改，在 Azure DevOps 中审查拉取请求，将更改合并到连接开发工作区的共享 `dev` 分支，然后通过最少的脚本以可视方式将所选项目发布到测试和生产工作区。
+question: 哪种 Fabric CI/CD 发布模式最符合这些要求？
+options:
+- id: a
+  text: 在开发工作区使用 Git 集成，并通过 Fabric 部署管道将内容发布到测试和生产阶段。
+- id: b
+  text: 每周从开发环境导出 `.pbix` 文件，再手动上传到测试和生产工作区。
+- id: c
+  text: 授予每位开发人员生产环境 Admin 权限，让他们直接编辑笔记本并跳过拉取请求。
+- id: d
+  text: 将开发、测试和生产三个工作区同时连接到同一个 `feature` 分支。
+answer:
+- a
+explanation:
+  correct: Microsoft Fabric CI/CD 指南中的选项 3，将开发阶段的 Git 集成用于隔离分支和 PR 审查，再使用 Fabric 部署管道进行可视化阶段比较、选择性发布，并通过规则将内容部署到测试和生产阶段。
+  wrong:
+    b: 手动上传 `.pbix` 会失去自动阶段比较、部署规则和可靠的可追溯性。
+    c: 直接在生产环境中编辑会绕过拉取请求和分阶段测试，违反变更控制。
+    d: 让所有环境连接到同一个未合并功能分支，会将未经测试的开发人员更改直接暴露给生产用户。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

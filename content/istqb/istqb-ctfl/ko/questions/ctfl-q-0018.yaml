@@ -1,0 +1,48 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 의료 청구 소프트웨어 공급업체는 통합 실패가 릴리스 후반에 반복되어 세 차례 연속 출시가 지연되자 시프트 레프트 전략을 적용하기로 했다.
+question: 시프트 레프트 테스트를 실제로 보여주는 방법 두 가지는 무엇인가? 두 개를 선택하라.
+options:
+- id: a
+  text: 개발을 시작하기 전에 사용자 스토리와 API 명세의 테스트 가능성을 검토한다.
+- id: b
+  text: 사용자 인수 테스트가 시작될 때까지 기다렸다가 테스트 사례를 처음부터 작성한다.
+- id: c
+  text: 릴리스 동결 기간에 독립 QA 시간을 늘리기 위해 개발자 단위 테스트를 없앤다.
+- id: d
+  text: 구현 중 코드 변경과 함께 자동 컴포넌트 및 API 테스트를 작성한다.
+answer:
+- a
+- d
+explanation:
+  correct: 시프트 레프트는 명세 검토와 테스트 설계를 개발보다 일찍 수행하고, 구현 중에도 컴포넌트와 API 테스트를 작성하는 것을 포함한다.
+  wrong:
+    b: 사용자 인수 테스트까지 테스트 사례 작성을 미루면 피드백이 늦어지고 재작업 비용이 커진다.
+    c: 개발자 단위 테스트를 없애면 빠른 초기 결함 탐지가 사라져 시프트 레프트 원칙에 어긋난다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

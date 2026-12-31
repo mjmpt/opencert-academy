@@ -1,0 +1,51 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: 'Прошло две недели четырехнедельного этапа системного тестирования. Руководитель тестирования собрал метрики: выполнено
+  35% запланированных тестов при запланированных 55%, остаются открытыми 12 дефектов высокого приоритета, средний срок исправления
+  дефекта составляет четыре дня.'
+question: Какая активность сравнивает фактический ход тестирования с планом, чтобы выявить отклонения?
+options:
+- id: a
+  text: Реализация тестов
+- id: b
+  text: Анализ тестирования
+- id: c
+  text: Мониторинг тестирования
+- id: d
+  text: Аудит конфигурации
+answer:
+- c
+explanation:
+  correct: Мониторинг тестирования непрерывно собирает и проверяет сведения о тестовых активностях, сравнивая фактический
+    ход и метрики качества с целевыми значениями плана.
+  wrong:
+    a: Реализация тестов создает скрипты, данные и графики выполнения.
+    b: Анализ тестирования выводит тестовые условия из тестовой основы.
+    d: Аудит конфигурации проверяет полноту и согласованность версионируемых элементов конфигурации.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

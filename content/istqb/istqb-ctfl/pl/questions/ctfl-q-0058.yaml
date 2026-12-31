@@ -1,0 +1,51 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: 'W projekcie śledzenia ładunków zidentyfikowano dwa zagrożenia: (1) algorytm wyznaczania trasy przesyłki może błędnie
+  obliczać cła dla ładunków transgranicznych oraz (2) jedyny architekt baz danych odchodzi dwa tygodnie przed szczytem migracji.'
+question: Jak należy sklasyfikować te dwa rodzaje ryzyka?
+options:
+- id: a
+  text: Oba to ryzyka produktu.
+- id: b
+  text: (1) to ryzyko projektu; (2) to ryzyko produktu.
+- id: c
+  text: Oba to ryzyka projektu.
+- id: d
+  text: (1) to ryzyko produktu; (2) to ryzyko projektu.
+answer:
+- d
+explanation:
+  correct: Ryzyko produktu dotyczy cech jakościowych oprogramowania. Nieprawidłowe wyliczenie cła zagraża poprawności funkcjonalnej
+    produktu. Ryzyko projektu wpływa na harmonogram, obsadę, budżet lub możliwość dostarczenia. Utrata jedynego architekta
+    zagraża realizacji projektu.
+  wrong:
+    a: Odejście kluczowego pracownika zagraża dostarczeniu projektu i harmonogramowi, więc jest ryzykiem projektu, a nie defektem
+      jakości oprogramowania.
+    b: Ta odpowiedź odwraca obie definicje.
+    c: Błędne obliczenie cła jest bezpośrednio ryzykiem jakości produktu.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

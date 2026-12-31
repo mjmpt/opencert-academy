@@ -1,0 +1,51 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某语义模型需要统计 Import 事实表中的订单行总数，其中每行代表一个订单行，且没有需要排除的空值。目前度量值写作 `COUNT('Sales'[OrderLineID])`。你希望遵循 Microsoft 的 DAX 最佳实践，并删除不再使用的
+  `OrderLineID` 列。
+question: 在 `____('Sales')` 中应使用哪个 DAX 函数名来高效统计表的行数？
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''''Sales'''')` 可直接统计表的行数，无需扫描特定列来检查空值。这符合 Microsoft 的 DAX 最佳实践，也使你能够删除仅为计数而保留的高基数 ID 列。'
+  wrong:
+    a: '`COUNT` 接受列引用，会逐行检查空值，而且不能直接接受表名。'
+    c: '`COUNTA` 统计列中的非空值，而不是表的行数。'
+    d: '`DISTINCTCOUNT` 使用哈希去重来统计单列中的非空唯一值，开销高于统计行数。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

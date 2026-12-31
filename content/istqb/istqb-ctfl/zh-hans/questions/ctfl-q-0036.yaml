@@ -1,0 +1,48 @@
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某敏捷团队接手一个旧版运费计算器，没有现行需求文档，距离节日旺季促销开始也只剩很短时间。经验丰富的测试人员迅速开展结构化缺陷探索，并参考整理好的往年节日期间税费错误检查表。
+question: 团队主要使用哪类测试技术？
+options:
+- id: a
+  text: 基于经验的测试技术
+- id: b
+  text: 白盒分支测试
+- id: c
+  text: 基于正式规格说明的等价类划分
+- id: d
+  text: 基于检查的静态测试
+answer:
+- a
+explanation:
+  correct: 基于经验的技术（例如探索式测试、错误猜测和基于检查表的测试）利用领域知识和测试人员的直觉，在规格说明不完整或时间紧迫时尤其有用。
+  wrong:
+    b: 场景描述的是探索测试和使用过往缺陷检查表，并非根据内部代码分支导出测试。
+    c: 基于正式规格说明的等价类划分需要可靠的规格说明，而这里缺少此类文档。
+    d: 静态检查是在不执行运费计算器的情况下审查文档或代码。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

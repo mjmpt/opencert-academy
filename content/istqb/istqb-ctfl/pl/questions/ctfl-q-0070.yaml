@@ -1,0 +1,50 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Programista oznacza defekt #902 jako „Naprawiony” po opublikowaniu poprawki błędu zaokrąglania w rozliczeniach
+  SaaS. Zanim zmieni stan defektu na „Zamknięty”, inżynier QA musi zweryfikować działanie.'
+question: 'Który krok standardowego procesu obsługi defektu musi zakończyć się powodzeniem, zanim defekt #902 zostanie zamknięty?'
+options:
+- id: a
+  text: Usunięcie pierwotnego raportu defektu, aby wskaźniki wyglądały czyściej.
+- id: b
+  text: Odczekanie do następnego corocznego audytu finansowego.
+- id: c
+  text: Pomyślne przejście testu potwierdzającego na kompilacji zawierającej poprawkę.
+- id: d
+  text: Przypisanie zgłoszenia z powrotem właścicielowi produktu w celu przepisania historyjki użytkownika.
+answer:
+- c
+explanation:
+  correct: Po naprawieniu defektu przez programistę test potwierdzający, czyli ponowne wykonanie wcześniej nieudanego scenariusza
+    na nowej kompilacji, musi wykazać, że poprawka rzeczywiście usunęła problem. Dopiero wtedy raport można zmienić na „Zamknięty”.
+  wrong:
+    a: Usunięcie raportów defektów niszczy historię audytową i dane do analizy trendów.
+    b: Defekt zamyka się w cyklu wydania po ponownym przetestowaniu, a nie rok później.
+    d: Przepisanie historyjki ma znaczenie tylko wtedy, gdy samo wymaganie było błędne, a nie w przypadku zwykłego potwierdzenia
+      naprawy błędu zaokrąglania.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

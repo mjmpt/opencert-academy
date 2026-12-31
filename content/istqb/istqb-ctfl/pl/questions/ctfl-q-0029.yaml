@@ -1,0 +1,52 @@
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Podczas audytu procesu dyrektor ds. dostarczania prosi o konkretne powody finansowania narzędzi testowania statycznego
+  i przeglądów współpracowników zamiast polegania wyłącznie na dynamicznych testach end-to-end.
+question: Które DWIE zalety są typowe dla testowania statycznego w porównaniu z dynamicznym? Wybierz DWIE.
+options:
+- id: a
+  text: Pomiar dokładnego opóźnienia systemu przy 20 000 równoczesnych żądań produkcyjnych.
+- id: b
+  text: Bezpośrednie wykrywanie defektów wymagań lub kodu, zanim możliwe będzie wykonanie dynamiczne.
+- id: c
+  text: Wykrywanie anomalii, takich jak martwy kod, antywzorce bezpieczeństwa lub sprzeczne wymagania, które testy dynamiczne
+    mogą łatwo przeoczyć.
+- id: d
+  text: Automatyczne eliminowanie wszystkich fałszywych alarmów bez weryfikacji przez człowieka.
+answer:
+- b
+- c
+explanation:
+  correct: Testowanie statyczne wykrywa defekty wcześniej, nawet zanim istnieje wykonywalne oprogramowanie, oraz bezpośrednio
+    znajduje problemy takie jak nieosiągalny kod, naruszenia standardów i niejednoznaczne specyfikacje, zamiast czekać na
+    awarie podczas działania.
+  wrong:
+    a: Pomiar opóźnień podczas obciążenia wymaga dynamicznego testowania wydajności uruchomionego oprogramowania.
+    d: Narzędzia analizy statycznej regularnie generują fałszywe alarmy, które wymagają przeglądu przez programistę lub testera.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

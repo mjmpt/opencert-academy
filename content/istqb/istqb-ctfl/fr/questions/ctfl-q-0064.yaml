@@ -1,0 +1,54 @@
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une responsable des tests envoie le même tableur brut de 400 lignes d’échecs JUnit à la directrice financière, à
+  l’équipe de développement et à la responsable de conformité réglementaire, sans adapter le contenu ni le format.
+question: Pourquoi cette communication ne respecte-t-elle pas les recommandations de compte rendu CTFL v4.0 ?
+options:
+- id: a
+  text: Les rapports de statut des tests doivent être adaptés aux besoins d’information, au niveau de détail et au contexte
+    de décision de chaque public.
+- id: b
+  text: Les rapports JUnit sont interdits dans les secteurs réglementés.
+- id: c
+  text: Les responsables de test ne doivent jamais communiquer de métriques de test aux responsables financiers.
+- id: d
+  text: Les rapports de statut ne doivent être distribués qu’après le retrait du logiciel.
+answer:
+- a
+explanation:
+  correct: Un compte rendu de test efficace adapte le message, les métriques et le niveau de détail au public visé. La direction
+    a besoin de synthèses sur les risques métier et l’état de préparation, les développeurs ont besoin de détails exploitables
+    sur les défauts, et les responsables de conformité ont besoin de traçabilité et de preuves liées aux critères de sortie.
+  wrong:
+    b: Les rapports automatisés de tests unitaires sont largement acceptés comme éléments de preuve lorsqu’ils sont présentés
+      avec le bon contexte.
+    c: La direction a besoin de résumés concis sur la qualité et les risques pour décider de la livraison et du budget.
+    d: Des rapports d’avancement sont nécessaires pendant toute la période de test active, pas uniquement après le retrait
+      du logiciel.
+sources:
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

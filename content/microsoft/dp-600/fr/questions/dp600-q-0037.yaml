@@ -1,0 +1,54 @@
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un administrateur Fabric désactive le paramètre de locataire `Users can create Fabric items` pour une capacité F64
+  particulière lors d’un audit de gouvernance. Peu après, un raccourci Lakehouse qui lit un modèle sémantique Finance Import
+  exporté cesse de recevoir les lignes actualisées, même si les actualisations planifiées réussissent.
+question: Pourquoi les exports Delta ont-ils cessé d’être actualisés ?
+options:
+- id: a
+  text: Désactiver `Users can create Fabric items` arrête l’export des tables Import vers OneLake pour les modèles nouveaux
+    et déjà configurés.
+- id: b
+  text: Les raccourcis OneLake expirent automatiquement après 24 heures lorsqu’ils sont liés à des modèles sémantiques.
+- id: c
+  text: Finance doit remplacer la capacité F64 par Power BI Pro pour reprendre les exports.
+- id: d
+  text: Les actualisations planifiées ne mettent jamais à jour les exports OneLake ; seul l’exécuteur de scripts XMLA les
+    déclenche.
+answer:
+- a
+explanation:
+  correct: Le paramètre `Users can create Fabric items` régit les fonctionnalités Fabric de production, notamment OneLake
+    integration au niveau de l’organisation ou de la capacité. Sa désactivation arrête l’export des modèles déjà configurés.
+  wrong:
+    b: Les raccourcis OneLake n’expirent pas automatiquement au bout de 24 heures.
+    c: Power BI Pro ne prend pas en charge OneLake integration des modèles sémantiques.
+    d: Les actualisations manuelles et planifiées du modèle sémantique déclenchent les exports Delta OneLake.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

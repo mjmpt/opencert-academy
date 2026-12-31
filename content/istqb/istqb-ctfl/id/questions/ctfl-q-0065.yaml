@@ -1,0 +1,53 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Build CI gagal secara tak terduga meskipun tidak ada skrip pengujian yang berubah. Penyelidikan menunjukkan rekan
+  kerja diam-diam memperbarui berkas JSON tarif pajak staging bersama tanpa kontrol versi, sehingga pengulangan regresi tidak
+  dapat direproduksi.
+question: Disiplin apa yang secara khusus mencegah perubahan tak terkendali dan menjaga integritas versi testware serta lingkungan?
+options:
+- id: a
+  text: Tebakan kesalahan
+- id: b
+  text: Manajemen konfigurasi
+- id: c
+  text: Pengujian berbasis daftar periksa
+- id: d
+  text: Pengujian alfa
+answer:
+- b
+explanation:
+  correct: Manajemen konfigurasi secara unik mengidentifikasi, memberi versi, mengendalikan perubahan, dan menetapkan baseline
+    item konfigurasi (kode, skrip pengujian, data uji, berkas konfigurasi, lingkungan) agar hasil pengujian dapat direproduksi
+    dan ditelusuri.
+  wrong:
+    a: Tebakan kesalahan memprediksi kemungkinan cacat berdasarkan pengalaman; teknik ini tidak mengontrol versi berkas bersama.
+    c: Daftar periksa membantu mengingat cakupan pengujian, bukan melacak revisi berkas.
+    d: Pengujian alfa memvalidasi fitur pra-rilis secara internal bersama pengguna.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

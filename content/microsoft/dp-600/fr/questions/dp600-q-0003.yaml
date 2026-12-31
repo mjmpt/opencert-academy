@@ -1,0 +1,48 @@
+id: dp600-q-0003
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un Admin de l’espace de travail partage un Fabric Warehouse avec un groupe d’audit externe via la boîte de dialogue Share et laisse toutes les cases d’autorisations supplémentaires décochées. Les auditeurs peuvent se connecter au point de terminaison d’analyse SQL, mais obtiennent des erreurs d’autorisation lorsqu’ils interrogent une table ou une vue.
+question: Quelle action accorde aux auditeurs un accès en lecture uniquement à `dbo.vw_AuditSummary`, sans exposer aucune autre table du Warehouse ?
+options:
+- id: a
+  text: Modifier la boîte de dialogue Share et activer ReadAll sur le Warehouse.
+- id: b
+  text: Conserver l’autorisation Read par défaut sur le Warehouse et exécuter `GRANT SELECT ON dbo.vw_AuditSummary` pour le groupe d’audit en T-SQL.
+- id: c
+  text: Ajouter le groupe d’audit à l’espace de travail comme Contributor afin qu’il puisse exécuter des requêtes SQL.
+- id: d
+  text: Modifier la boîte de dialogue Share et activer ReadData sur le Warehouse pour que toutes les vues puissent être interrogées.
+answer:
+- b
+explanation:
+  correct: Le partage d’un Warehouse sans case supplémentaire accorde l’autorisation Read par défaut, équivalente à SQL CONNECT, qui permet uniquement de se connecter. Accorder SELECT sur dbo.vw_AuditSummary en T-SQL applique le moindre privilège et limite l’accès à cette vue approuvée.
+  wrong:
+    a: ReadAll expose les fichiers Delta bruts et les données par les API OneLake et Spark, au lieu de limiter l’accès à une vue SQL.
+    c: Contributor accorde des droits complets de création et de lecture sur tous les éléments de l’espace de travail.
+    d: ReadData accorde l’accès en lecture à toutes les tables et vues du Warehouse via T-SQL, exposant davantage que dbo.vw_AuditSummary.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the equivalent of connect permissions in sql server
+  - grant access
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - manage object-level security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

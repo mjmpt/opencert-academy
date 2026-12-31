@@ -1,0 +1,51 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 语义模型设计人员希望在将修改保存到 Power BI 语义模型之前，先在所有产品类别中对现有度量值 `'Sales'[Gross Margin %]` 的修订版本与当前生产公式进行测试。
+question: 使用 DAX 查询视图时，最简洁的做法是什么？
+options:
+- id: a
+  text: 先覆盖模型中的度量值并刷新所有表，然后手动比较报表矩阵的屏幕截图。
+- id: b
+  text: 在 `DEFINE MEASURE` 块中声明候选公式，在 `EVALUATE SUMMARIZECOLUMNS(...)` 中并排比较两个公式，确认数值一致后再更新模型。
+- id: c
+  text: 创建一个计算表，为每个产品类别复制事实行，然后对该表运行 SQL 查询。
+- id: d
+  text: 不使用任何表构造函数或 `DEFINE` 块，直接运行 `EVALUATE [Gross Margin %]`。
+answer:
+- b
+explanation:
+  correct: 在 `DEFINE MEASURE` 块中声明候选公式，然后在 `EVALUATE SUMMARIZECOLUMNS(...)` 中并排比较两个公式，确认数值一致后再更新模型。查询范围内的 `DEFINE MEASURE`
+    块可让设计人员在验证前测试候选 DAX 逻辑而不更改实时模型；`SUMMARIZECOLUMNS` 会并列显示旧公式和候选公式的结果，以便逐行精确核对。
+  wrong:
+    a: 在验证前修改生产度量值可能会破坏实时报表，而且无需刷新任何表。
+    c: 将事实行复制到计算表会浪费内存，也无法比较候选度量值与生产度量值的语法。
+    d: '`EVALUATE` 需要表表达式，因此直接传入单个标量度量值名称会导致语法错误。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

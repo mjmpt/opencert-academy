@@ -1,0 +1,52 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Il reste seulement quatre heures avant la fin de la fenêtre de correctif urgent du site de commerce électronique.
+  La responsable des tests ordonne les vérifications automatisées et manuelles : le calcul des taxes au paiement et l’autorisation
+  des cartes passent en premier, tandis que l’alignement de la bannière de newsletter passe en dernier.'
+question: Quelle stratégie de priorisation des cas de test applique la responsable ?
+options:
+- id: a
+  text: Priorisation fondée sur la couverture
+- id: b
+  text: Priorisation fondée sur les risques
+- id: c
+  text: Priorisation alphabétique
+- id: d
+  text: Priorisation par mélange aléatoire
+answer:
+- b
+explanation:
+  correct: La priorisation fondée sur les risques exécute d’abord les tests couvrant les fonctions métier présentant le risque
+    le plus élevé, comme les taxes au paiement et l’autorisation de paiement, afin de détecter tôt les défauts graves quand
+    le temps manque.
+  wrong:
+    a: La priorisation fondée sur la couverture ordonne les tests selon la couverture du code ou des exigences atteinte, et
+      non selon l’exposition au risque métier.
+    c: L’ordre alphabétique ignore complètement la probabilité des défauts et leur impact métier.
+    d: Un ordre aléatoire ne protège pas contre la découverte tardive de défaillances financières critiques.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

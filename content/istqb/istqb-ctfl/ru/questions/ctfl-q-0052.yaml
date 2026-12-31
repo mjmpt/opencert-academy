@@ -1,0 +1,51 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: 'На встрече «трех амиго» разработчик, тестировщик и бизнес аналитик записывают такой сценарий: «Дано: у клиента
+  есть действующий годовой абонемент. Когда он бронирует дополнительное место багажа на внутренний рейс, тогда плата рассчитывается
+  как $0». '
+question: Какой стиль критериев приемки показан в этом примере?
+options:
+- id: a
+  text: Формат контрольного списка, ориентированный на правила
+- id: b
+  text: Граф потока управления при структурном тестировании
+- id: c
+  text: Сценарно ориентированный формат (Given/When/Then)
+- id: d
+  text: Трехточечная оценка PERT
+answer:
+- c
+explanation:
+  correct: Синтаксис Given/When/Then (предусловие, действие, ожидаемый результат) представляет сценарно ориентированный формат,
+    применяемый в критериях приемки BDD и ATDD.
+  wrong:
+    a: Формат, ориентированный на правила, перечисляет бизнес правила или ограничения без формулировки сценария Given/When/Then.
+    b: Графы потока управления моделируют пути выполнения кода при структурном тестировании.
+    d: Трехточечная оценка PERT является методом оценки трудозатрат на тестирование.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

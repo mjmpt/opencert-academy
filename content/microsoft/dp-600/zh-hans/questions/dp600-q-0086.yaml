@@ -1,0 +1,48 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一名开发人员在包含 7000 万行的 Import `Sales` 表上编写了度量值：`CALCULATE([Total Sales], FILTER('Sales', 'Sales'[DiscountPct] > 0.2))`。该度量值运行缓慢，而且意外覆盖了
+  `Product[Color]` 上正在使用的切片器。
+question: 哪种改写能最大限度提高存储引擎效率，同时保留同一列及相关表上的现有切片器？
+options:
+- id: a
+  text: "`CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))`"
+- id: b
+  text: "`CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))`"
+- id: c
+  text: "`SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])`"
+- id: d
+  text: "`CALCULATE([Total Sales], 'Sales'[DiscountPct] > 0.2, REMOVEFILTERS('Product'))`"
+answer:
+- b
+explanation:
+  correct: 将完整表的 `FILTER('Sales', ...)` 参数替换为直接的布尔列谓词，并用 `KEEPFILTERS('Sales'[DiscountPct] > 0.2)` 包裹，可避免展开整个事实表及其相关维度表。存储引擎只需扫描一个压缩列字典，并能与任何现有切片器筛选相交。
+  wrong:
+    a: 传入 `FILTER(ALL('Sales'), ...)` 仍会迭代整个扩展事实表，并清除 `'Sales'` 及相关维度上的所有现有筛选。
+    c: 将 `[Total Sales]` 放进 `SUMX(FILTER('Sales', ...))` 会在数百万行上逐行触发上下文转换，严重降低性能。
+    d: 添加 `REMOVEFILTERS('Product')` 会明确清除用户的 `Product[Color]` 切片器，而不是保留它。
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

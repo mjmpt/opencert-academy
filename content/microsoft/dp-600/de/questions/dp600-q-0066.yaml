@@ -1,0 +1,57 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Analytics Engineer öffnet die DAX-Abfrageansicht in Power BI Desktop und möchte den Tabellenausdruck `SUMMARIZECOLUMNS('Product'[Category],
+  "Total Sales", [Net Sales])` als eigenständige Abfrage ausführen.
+question: Welches erforderliche Schlüsselwort muss die Lücke in `____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales",
+  [Net Sales])` ersetzen, damit die Ergebnistabelle zurückgegeben wird?
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: Jede gültige DAX-Abfrage erfordert eine `EVALUATE`-Anweisung, gefolgt von einem Tabellenausdruck, der die von der
+    Abfrage zurückgegebenen Daten angibt.
+  wrong:
+    a: '`DEFINE` ist optional und deklariert abfragebezogene Measures, Variablen, Tabellen oder Spalten vor `EVALUATE`.'
+    c: '`ORDER BY` ist optional und sortiert die Ausgabe einer vorangehenden `EVALUATE`-Anweisung.'
+    d: '`RETURN` wird innerhalb eines DAX-Ausdrucks mit `VAR` verwendet und leitet keine Ergebnistabelle auf oberster Abfrageebene
+      ein.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

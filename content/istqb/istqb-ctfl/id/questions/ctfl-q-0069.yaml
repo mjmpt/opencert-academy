@@ -1,0 +1,58 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Di halaman harga publik perusahaan, nama belakang CEO salah eja di footer. Sementara itu, deadlock database yang
+  jarang terjadi membuat proses penyelesaian transaksi malam hari gagal pada 2% akun korporat, meskipun proses ulang manual
+  berhasil.
+question: Bagaimana prioritas cacat (urgensi bisnis) dan tingkat keparahan (dampak teknis) biasanya dibedakan dalam situasi
+  ini?
+options:
+- id: a
+  text: Salah ketik di footer memiliki tingkat keparahan tinggi dan prioritas rendah; deadlock memiliki tingkat keparahan
+    rendah dan prioritas tinggi.
+- id: b
+  text: Salah ketik di footer dapat berdampak rendah tetapi berprioritas tinggi karena alasan merek; deadlock berdampak tinggi
+    dan prioritasnya perlu dinilai berdasarkan risiko operasional.
+- id: c
+  text: Tingkat keparahan dan prioritas selalu merupakan angka identik yang ditetapkan oleh server CI.
+- id: d
+  text: Hanya tester yang boleh menetapkan prioritas bisnis, dan hanya eksekutif yang boleh mengukur tingkat keparahan kerusakan
+    teknis.
+answer:
+- b
+explanation:
+  correct: Tingkat keparahan mengukur dampak teknis pada sistem (salah ketik berdampak rendah, kegagalan penyelesaian transaksi
+    berdampak tinggi). Prioritas mencerminkan urgensi bisnis untuk memperbaikinya (salah ketik nama eksekutif di halaman publik
+    dapat dipercepat karena alasan merek meskipun dampak teknisnya rendah, sedangkan prioritas deadlock mempertimbangkan paparan
+    pelanggan dan biaya solusi sementara).
+  wrong:
+    a: Salah eja di footer tidak menyebabkan kegagalan teknis sistem yang parah, sedangkan kegagalan penyelesaian transaksi
+      memiliki tingkat keparahan teknis tinggi.
+    c: Tingkat keparahan dan prioritas adalah dimensi yang terpisah dan sering kali berbeda.
+    d: Tester biasanya menilai tingkat keparahan teknis, sedangkan pemangku kepentingan bisnis atau pemilik produk menentukan
+      prioritas secara kolaboratif.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

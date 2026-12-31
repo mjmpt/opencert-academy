@@ -1,0 +1,51 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 창고 재주문 코드에는 두 결정이 있습니다. `read stock; if (stock < 10) { send_alert('low'); if (stock == 0) { block_orders(); } }
+  log_check();`. 각 if에 True와 False 두 결과가 있어 브랜치 결과는 총 4개라고 가정합니다.
+question: 문장 커버리지 100%와 브랜치 커버리지 100%를 달성하는 데 필요한 최소 테스트 케이스 수는 각각 얼마입니까?
+options:
+- id: a
+  text: 문장 커버리지 1개, 브랜치 커버리지 2개
+- id: b
+  text: 문장 커버리지 1개, 브랜치 커버리지 3개
+- id: c
+  text: 문장 커버리지 2개, 브랜치 커버리지 3개
+- id: d
+  text: 문장 커버리지 3개, 브랜치 커버리지 4개
+answer:
+- b
+explanation:
+  correct: 테스트 하나(stock=0)로 두 if 본문이 실행되어 모든 문장을 실행하므로 문장 커버리지 100%입니다. 하지만 stock=0은 D1-True와 D2-True만, 즉 브랜치 결과 4개 중 2개(50%)만
+    다룹니다. stock=5(D1-True, D2-False)와 stock=15(D1-False)를 추가하면 브랜치 결과 4개를 모두 다루므로 100% 브랜치 커버리지에 테스트 3개가 필요합니다.
+  wrong:
+    a: 서로 배타적인 세 경로(D1-False, D1-True/D2-False, D1-True/D2-True)를 테스트 두 개로 모두 다룰 수 없습니다.
+    c: 문장 커버리지 100%에는 테스트(stock=0) 하나면 충분하며 두 개가 아닙니다.
+    d: 문장 커버리지에 3개, 브랜치 커버리지에 4개가 필요한 것이 아닙니다. 최소는 각각 1개와 3개입니다.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

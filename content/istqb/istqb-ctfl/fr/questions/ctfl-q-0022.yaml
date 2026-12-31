@@ -1,0 +1,54 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Avant d’approuver une nouvelle version d’une application bancaire mobile, l’équipe de sécurité vérifie si un attaquant
+  disposant d’un jeton de session valide à privilèges limités peut lire l’historique de compte d’un autre client. L’équipe
+  de performance mesure les temps de réponse avec 10 000 connexions simultanées.
+question: Comment ces deux tests sont-ils classés selon les types de test CTFL v4.0 ?
+options:
+- id: a
+  text: Tests non fonctionnels
+- id: b
+  text: Tests unitaires en boîte blanche
+- id: c
+  text: Tests fonctionnels
+- id: d
+  text: Tests de confirmation
+answer:
+- a
+explanation:
+  correct: La sécurité, qui vise à empêcher les accès non autorisés, et l’efficacité des performances, qui mesure les temps
+    de réponse en charge, évaluent la qualité du comportement du système. Ce sont donc deux tests non fonctionnels.
+  wrong:
+    b: Les deux tests évaluent le comportement du système, pas des modules de code isolés.
+    c: Les tests fonctionnels vérifient ce que fait le système, par exemple un transfert de fonds. La sécurité et l’efficacité
+      en charge sont des attributs de qualité évalués par des tests non fonctionnels.
+    d: Un test de confirmation vérifie une correction précise, et n’évalue pas des caractéristiques générales de sécurité
+      ou de charge.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

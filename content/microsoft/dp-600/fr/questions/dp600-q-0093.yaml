@@ -1,0 +1,63 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur de la sécurité migre vers **Direct Lake sur OneLake** un modèle sémantique qui lit un Fabric Warehouse.
+  Auparavant, les responsables régionaux s’appuyaient sur la sécurité au niveau des lignes (RLS) T-SQL configurée sur le point
+  de terminaison d’analytique SQL du Warehouse pour limiter les lignes visibles. Après la migration, les responsables utilisant
+  le SSO voient des lignes non autorisées ou des erreurs d’autorisation.
+question: Pourquoi la RLS T-SQL ne s’applique-t-elle plus, et comment l’équipe doit-elle gérer l’accès aux lignes dans Direct
+  Lake sur OneLake ?
+options:
+- id: a
+  text: Direct Lake sur OneLake ignore les mises à jour automatiques de cadrage ; planifiez plutôt une actualisation Import
+    complète chaque nuit.
+- id: b
+  text: Direct Lake sur OneLake contourne le point de terminaison d’analytique SQL et n’évalue pas sa RLS ; configurez la
+    RLS du modèle sémantique (fortement recommandé avec une connexion cloud à identité fixe) ou passez à Direct Lake sur le
+    point de terminaison d’analytique SQL.
+- id: c
+  text: Direct Lake sur OneLake prend uniquement en charge la RLS dans les espaces de travail partagés Power BI Pro sans SKU
+    de capacité Fabric.
+- id: d
+  text: La RLS T-SQL exige de définir `directLakeBehavior` sur `DirectQueryOnly` pour les modèles Direct Lake sur OneLake.
+answer:
+- b
+explanation:
+  correct: Direct Lake sur OneLake lit directement les fichiers Delta Parquet dans le stockage OneLake et n’appelle pas le
+    point de terminaison d’analytique SQL. Par conséquent, la RLS, la CLS et l’OLS du point de terminaison SQL ne sont pas
+    appliquées. Pour gérer correctement l’accès aux lignes, implémentez la RLS du modèle sémantique, de préférence avec une
+    connexion cloud à identité fixe, ou utilisez Direct Lake sur le point de terminaison d’analytique SQL si la RLS SQL doit
+    être respectée directement via le basculement vers DirectQuery.
+  wrong:
+    a: Les planifications de cadrage contrôlent l’actualisation de l’instantané des métadonnées, pas l’application de la RLS
+      SQL.
+    c: Direct Lake nécessite un abonnement à une capacité Fabric (SKU F) et n’est pas disponible dans les espaces de travail
+      partagés Power BI Pro.
+    d: Direct Lake sur OneLake ne bascule pas vers DirectQuery par le point de terminaison d’analytique SQL. `DirectQueryOnly`
+      ne peut donc pas l’acheminer pour appliquer la RLS T-SQL.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

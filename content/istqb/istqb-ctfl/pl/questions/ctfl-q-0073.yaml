@@ -1,0 +1,51 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Platforma medyczna chce sprawdzić, czy obsłuży 5,000 równoczesnych logowań do wideokonsultacji, utrzymując czas
+  odpowiedzi p95 poniżej 400 ms. Ręczni testerzy nie są w stanie praktycznie odtworzyć takiego obciążenia.
+question: Która kategoria narzędzi testowych bezpośrednio wspiera ten cel?
+options:
+- id: a
+  text: Narzędzia do statycznej kontroli stylu kodu (linting)
+- id: b
+  text: Narzędzia do testów niefunkcjonalnych (testów wydajności i obciążenia)
+- id: c
+  text: Narzędzia wiki do pozyskiwania wymagań
+- id: d
+  text: Biblioteki mockujące do testów jednostkowych
+answer:
+- b
+explanation:
+  correct: Narzędzia do testów niefunkcjonalnych, takie jak generatory obciążenia i testów przeciążeniowych, pozwalają mierzyć
+    wydajność, skalowalność i niezawodność przy dużej liczbie równoczesnych operacji, których ręczne wykonanie nie jest praktyczne.
+  wrong:
+    a: Statyczne lintersy sprawdzają wzorce jakości kodu, ale nie generują obciążenia użytkowników w czasie działania.
+    c: Wiki wspierają współpracę i dokumentację, a nie symulację równoczesnego obciążenia.
+    d: Biblioteki mockujące izolują pojedyncze komponenty w testach jednostkowych, zamiast sprawdzać równoczesne działanie
+      całego systemu.
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

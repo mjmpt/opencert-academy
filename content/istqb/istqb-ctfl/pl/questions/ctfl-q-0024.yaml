@@ -1,0 +1,50 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Dostawca korporacyjnego ERP ogłasza koniec życia starszego modułu płacowego. Klienci muszą zarchiwizować siedem
+  lat zaszyfrowanych pasków płacowych w oddzielnym repozytorium zgodności i sprawdzić, czy raporty historyczne pozostaną czytelne
+  po wycofaniu modułu.
+question: Który wyzwalacz testowania konserwacyjnego dotyczy tego scenariusza?
+options:
+- id: a
+  text: Modyfikacja w postaci awaryjnej poprawki
+- id: b
+  text: Wytwarzanie nowego systemu
+- id: c
+  text: Wycofanie
+- id: d
+  text: Akceptacyjne testowanie alfa
+answer:
+- c
+explanation:
+  correct: Wycofanie systemu lub modułu uruchamia testowanie konserwacyjne skupione na migracji danych, długoterminowej archiwizacji,
+    weryfikacji odtwarzania i sprawdzeniu działania zachowanych interfejsów lub raportów historycznych.
+  wrong:
+    a: To zaplanowane wycofanie modułu, a nie nieplanowana, pilna poprawka kodu.
+    b: Wytwarzanie nowego systemu od podstaw nie jest utrzymywaniem istniejącego.
+    d: Testowanie alfa ocenia produkt przed wydaniem wewnątrz organizacji, a nie archiwizację i wyłączanie wycofanego modułu.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

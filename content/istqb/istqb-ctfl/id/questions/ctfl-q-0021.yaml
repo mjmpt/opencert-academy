@@ -1,0 +1,55 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Seorang pengembang memperbaiki cacat #418 ketika penanda pembebasan PPN diabaikan pada faktur B2B. Sebelum menyetujui
+  kandidat rilis, engineer QA menjalankan ulang skenario faktur yang sebelumnya gagal dan juga menjalankan rangkaian terarah
+  yang mencakup pembuatan faktur, pencatatan buku besar, serta pembuatan tanda terima PDF.'
+question: Pasangan jenis pengujian apa yang dijalankan engineer QA?
+options:
+- id: a
+  text: 'Pengujian regresi untuk cacat #418 dan pengujian statis untuk tanda terima PDF.'
+- id: b
+  text: 'Pengujian kinerja untuk cacat #418 dan pengujian portabilitas untuk pencatatan buku besar.'
+- id: c
+  text: 'Pengujian smoke untuk cacat #418 dan pengujian alfa untuk pembuatan faktur.'
+- id: d
+  text: 'Pengujian konfirmasi untuk cacat #418 dan pengujian regresi untuk pembuatan faktur, pencatatan buku besar, serta
+    tanda terima PDF.'
+answer:
+- d
+explanation:
+  correct: 'Menjalankan ulang pengujian yang sebelumnya gagal memastikan cacat #418 telah diperbaiki dengan benar (pengujian
+    konfirmasi). Pengujian pada fitur faktur, buku besar, dan tanda terima yang berdekatan memeriksa apakah perubahan merusak
+    fungsionalitas lain yang tidak berubah (pengujian regresi).'
+  wrong:
+    a: Pilihan ini menukar definisi pengujian konfirmasi dan keliru menyebut pemeriksaan PDF dinamis sebagai pengujian statis.
+    b: Tidak satu pun aktivitas mengukur beban/throughput atau portabilitas lintas platform.
+    c: Pengujian smoke memeriksa kesehatan awal dasar, sedangkan pengujian alfa melibatkan calon pengguna yang memvalidasi
+      kesiapan bisnis.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某受监管医疗器械团队准备发布 v2.4。为了通过 ISO 审计，他们必须证明记录的通过结果具体来自哪个版本的需求、固件二进制文件、自动化测试脚本和测试数据集。
+question: 哪种配置管理概念会把这份确切且经批准的发布与审计快照固定在一起？
+options:
+- id: a
+  text: 测试章程
+- id: b
+  text: 等价类
+- id: c
+  text: 基线
+- id: d
+  text: 回顾行动项
+answer:
+- c
+explanation:
+  correct: 基线是在某个里程碑正式评审并达成一致的配置项快照，可作为测试、审计、复现结果和受控后续变更的稳定依据。
+  wrong:
+    a: 测试章程指导探索式测试会话，不负责冻结工件版本。
+    b: 等价类划分会在黑盒测试设计中对等价输入值进行分组。
+    d: 回顾行动项记录流程改进，不是锁定工件的快照。
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

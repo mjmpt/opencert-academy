@@ -1,0 +1,60 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Team stellt in einem Fabric-Arbeitsbereich mit F64-Kapazität ein Direct-Lake-Semantikmodell für einen SQL-Analyseendpunkt
+  bereit. Während der Benutzerakzeptanztests reagieren Abfragen langsamer als erwartet. Server Timings zeigen `SQL`-Abfragen
+  statt `VertiScan`. Das Team möchte sofort feststellen, ob eine Tabellen- oder Sicherheitseinstellung unbemerkt einen DirectQuery-Fallback
+  auslöst.
+question: Welche Konfigurationsänderung macht verborgene Fallback-Auslöser während der Tests zu expliziten Fehlern, und welcher
+  Objekttyp erzwingt bei Direct Lake für SQL-Analyseendpunkte immer einen Fallback?
+options:
+- id: a
+  text: Legen Sie `Direct Lake behavior` auf `DirectQueryOnly` fest. OLS im semantischen Modell erzwingt immer einen Fallback.
+- id: b
+  text: Legen Sie `Direct Lake behavior` auf `DirectLakeOnly` fest. SQL-Ansichten oder SQL-basierte RLS auf dem SQL-Analyseendpunkt
+    erzwingen einen Fallback.
+- id: c
+  text: Deaktivieren Sie die automatische Framing-Aktualisierung. Berechnete Measures erzwingen immer einen Fallback auf DirectQuery.
+- id: d
+  text: Aktivieren Sie das Speicherformat für große semantische Modelle. V-Ordered-Delta-Tabellen erzwingen einen Fallback
+    auf SQL.
+answer:
+- b
+explanation:
+  correct: Wenn Sie für die Eigenschaft `directLakeBehavior` des Semantikmodells `DirectLakeOnly` festlegen, wird der stille
+    Fallback auf DirectQuery deaktiviert. Bei jeder Fallback-Bedingung tritt dann während der Tests ein expliziter Fehler
+    auf. Bei Direct Lake für SQL-Analyseendpunkte führen Tabellen, die auf SQL-Ansichten verweisen, und Tabellen mit SQL-basierter
+    Row-Level Security (RLS) auf dem SQL-Analyseendpunkt immer zu einem Fallback auf DirectQuery.
+  wrong:
+    a: '`DirectQueryOnly` leitet jede Abfrage an DirectQuery weiter, statt bei einem Fallback einen Fehler auszulösen. OLS
+      im semantischen Modell funktioniert in Direct Lake, ohne einen Fallback zu verursachen.'
+    c: Durch Deaktivieren des automatischen Framings wird gesteuert, wann Metadatenmomentaufnahmen aktualisiert werden. DAX-Measures
+      werden in VertiPaq ausgewertet und erzwingen keinen Fallback.
+    d: V-Order beschleunigt das Direct-Lake-Transcoding, statt einen Fallback auszulösen. Das Speicherformat für große semantische
+      Modelle ist für Importmodelle vorgesehen, die 10 GB überschreiten.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

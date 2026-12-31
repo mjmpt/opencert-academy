@@ -1,0 +1,50 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une organisation développe à la fois un jeu de puzzle occasionnel et l'application compagnon d'un moniteur cardiaque
+  implantable. La direction demande pourquoi les deux équipes appliquent des processus de test très différents.
+question: Quels DEUX facteurs contextuels cités dans CTFL v4.0 expliquent directement la différence entre leurs processus
+  de test ? Choisissez-en DEUX.
+options:
+- id: a
+  text: L'obligation d'utiliser les mêmes niveaux de test dans chaque projet, quel que soit le risque produit.
+- id: b
+  text: Les caractéristiques du domaine métier, notamment la criticité, les risques identifiés et les réglementations légales.
+- id: c
+  text: Un mandat mondial de l'ISTQB imposant une durée fixe de sprint aux équipes logicielles.
+- id: d
+  text: Les contraintes du projet, par exemple le budget, le calendrier et la disponibilité de l'équipe.
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 souligne les facteurs contextuels tels que le domaine métier (criticité, risques, réglementations) et
+    les contraintes du projet (budget, temps, ressources), qui déterminent la manière d'adapter le processus de test.
+  wrong:
+    a: Appliquer les mêmes niveaux de test partout ignore la dépendance au contexte et les différences de risque.
+    c: L'ISTQB n'impose ni durée de sprint fixe ni cadence SDLC unique.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

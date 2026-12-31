@@ -1,0 +1,57 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: 'Sie führen Performance Analyzer in Power BI Desktop für eine langsame Berichtsseite mit 26 Visuals aus. Ein Tabellenvisual
+  meldet `DAX query: 180 ms`, `Visual display: 120 ms` und `Other: 4,900 ms`.'
+question: Worauf weist die hohe Dauer von `Other` hin, und was ist die wirksamste erste Abhilfemaßnahme?
+options:
+- id: a
+  text: Der DAX-Abfrage des Visuals fehlt ein Aufruf von `REMOVEFILTERS`; schreiben Sie die Measures sofort um.
+- id: b
+  text: Das Visual wartete in der Warteschlange hinter anderen Visuals der Seite, die um Ausführungsthreads konkurrierten.
+    Verringern oder konsolidieren Sie die Anzahl der Visuals auf der Seite.
+- id: c
+  text: Der Browser konnte die JSON-Datei des visuellen Designs nicht zwischenspeichern. Deaktivieren Sie benutzerdefinierte
+    Berichtdesigns.
+- id: d
+  text: Das semantische Modell hat das Speicherlimit von 10 GB im Standardformat überschritten. Verschieben Sie den Bericht
+    in einen paginierten Bericht (`Paginated Report`).
+answer:
+- b
+explanation:
+  correct: In Performance Analyzer erfasst die Kategorie `Other` die Zeit, in der das Visual warten musste, während andere
+    Visuals Abfragen ausführten oder Threads belegten, sowie die Zeit für die Hintergrundvorbereitung. Ein Wert von 4,9 Sekunden
+    bei `Other` auf einer Seite mit 26 Visuals weist stark auf Konflikte zwischen Visuals auf Seitenebene hin. Am besten konsolidieren
+    Sie Karten, entfernen nicht benötigte Visuals und verschieben sekundäre Details auf Drillthrough-Seiten.
+  wrong:
+    a: Die DAX-Abfrage selbst wurde in nur 180 ms abgeschlossen. Eine alleinige Überarbeitung des Measures beseitigt daher
+      nicht die Wartezeit von 4,9 Sekunden in der Warteschlange.
+    c: Das Laden der JSON-Datei für das Berichtdesign ist vernachlässigbar und verursacht keine mehrsekündigen `Other`-Wartezeiten
+      pro Visual.
+    d: Die Zeitkategorien von Performance Analyzer dienen zur Diagnose von Konflikten bei der Visualausführung, nicht zur
+      Erkennung einer Überschreitung des Speicherlimits von 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

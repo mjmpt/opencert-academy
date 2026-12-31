@@ -1,0 +1,48 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一个分析团队使用存储在 `FiscalDate` 表中的自定义 4-4-5 零售财年日历报告收入。该表包含 `FiscalPeriod` 和整数排序列 `FiscalPeriodSeq`。一些零售门店会在整个财务期间暂时停业，因此销售历史中会有间隔。团队需要按门店计算最近三个有活动的期间的滚动平均值。
+question: 哪种 DAX 方法可以根据 `FiscalPeriodSeq` 顺序准确返回最近三个期间的滚动平均值？
+options:
+- id: a
+  text: 按三个月的日期区间筛选日期，使用 `DATESINPERIOD('FiscalDate'[FiscalPeriod], MAX('FiscalDate'[FiscalPeriod]), -3, MONTH)` 函数。
+- id: b
+  text: 在 `AVERAGEX` 中使用 `SAMEPERIODLASTYEAR('FiscalDate'[FiscalPeriodSeq])`。
+- id: c
+  text: 在 `AVERAGEX` 中使用 `WINDOW(-2, REL, 0, REL, ALLSELECTED('FiscalDate'[FiscalPeriod], 'FiscalDate'[FiscalPeriodSeq]),
+    ORDERBY('FiscalDate'[FiscalPeriodSeq], ASC))`。
+- id: d
+  text: 使用 `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))` 返回之前的全部三行。
+answer:
+- c
+explanation:
+  correct: '`WINDOW` 可针对任意排序关系返回跨越相对或绝对区间的多行，因此适合不要求公历日期连续的自定义财务序列。按 `FiscalPeriodSeq` 排序并传入 `-2, REL` 到 `0, REL`，即可准确选择当前期间及之前两个期间。'
+  wrong:
+    a: '`DATESINPERIOD` 需要包含连续日历日期的日期列，而不是自定义财务期间键。'
+    b: '`SAMEPERIODLASTYEAR` 会将公历日期列向前移动一年，不接受整数序列，也不会计算三个期间的滚动窗口。'
+    d: '`OFFSET` 返回单个偏移行（或并列行），而不是三行区间；按文本 `FiscalPeriod` 的字母顺序排序也会破坏时间顺序。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

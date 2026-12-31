@@ -1,0 +1,55 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein QA-Team prüft die komplexe Temperatursteuerungssoftware eines eingebetteten IoT-Thermostats. Die Anforderungen
+  sind allgemein gehalten, für die behördliche Zertifizierung muss das Team jedoch nachweisen, dass interne Zweige ausgeführt
+  wurden.
+question: Welche Kategorie von Testtechniken nutzt gezielt die interne Code-Struktur, um Tests abzuleiten und die Überdeckung
+  zu messen?
+options:
+- id: a
+  text: Erfahrungsbasierte Testtechniken
+- id: b
+  text: Kollaborative Testansätze
+- id: c
+  text: Zustandsübergangstests
+- id: d
+  text: White-Box-Testtechniken
+answer:
+- d
+explanation:
+  correct: White-Box-Testtechniken (strukturorientiert) untersuchen die interne Struktur des Codes, der Architektur oder der
+    Datenflüsse, um Tests abzuleiten und Überdeckungsmaße wie Anweisungs- und Zweigüberdeckung zu bestimmen.
+  wrong:
+    a: Erfahrungsbasierte Techniken beruhen auf der Intuition der Testenden, Checklisten und Kenntnissen früherer Fehler statt
+      auf der Code-Struktur.
+    b: Kollaborative Testansätze richten Teams anhand von User Stories und gemeinsam vereinbarten Abnahmekriterien vor oder
+      während der Programmierung aus.
+    c: Zustandsübergangstests sind eine Black-Box-Technik, bei der Zustände, Ereignisse und Übergänge modelliert werden.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Tim agile mewarisi kalkulator pengiriman lama tanpa dokumen persyaratan terkini dan memiliki sedikit waktu sebelum
+  penjualan liburan puncak. Tester berpengalaman segera menggabungkan pencarian bug terstruktur dengan daftar periksa kesalahan
+  pajak liburan terdahulu.
+question: Kategori teknik pengujian apa yang terutama digunakan tim?
+options:
+- id: a
+  text: Teknik pengujian berbasis pengalaman
+- id: b
+  text: Pengujian cabang kotak putih
+- id: c
+  text: Partisi ekuivalensi berdasarkan spesifikasi formal
+- id: d
+  text: Pengujian statis berbasis inspeksi
+answer:
+- a
+explanation:
+  correct: Teknik berbasis pengalaman (seperti pengujian eksploratif, prediksi kesalahan, dan pengujian berbasis daftar periksa)
+    memanfaatkan pengetahuan domain dan intuisi tester. Teknik ini sangat berguna saat spesifikasi tidak lengkap atau waktu
+    terbatas.
+  wrong:
+    b: Skenario ini menjelaskan eksplorasi dan penggunaan daftar periksa cacat masa lalu, bukan penurunan pengujian dari cabang
+      kode internal.
+    c: Partisi ekuivalensi berbasis spesifikasi formal memerlukan spesifikasi tepercaya, yang tidak tersedia di sini.
+    d: Inspeksi statis meninjau dokumen atau kode tanpa menjalankan kalkulator pengiriman.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

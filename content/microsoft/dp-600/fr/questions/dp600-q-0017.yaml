@@ -1,0 +1,58 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une organisation analytique veut isoler les changements des développeurs dans des branches de fonctionnalité, réviser
+  les demandes de fusion dans Azure DevOps, fusionner dans une branche partagée `dev` connectée à un espace de travail Développement,
+  puis promouvoir visuellement des éléments sélectionnés vers les espaces Test et Production avec peu de scripts.
+question: Quel modèle de mise en production CI/CD Fabric correspond directement à ces exigences ?
+options:
+- id: a
+  text: Associer l’intégration Git dans l’espace de travail Développement aux pipelines de déploiement Fabric pour promouvoir
+    vers Test et Production.
+- id: b
+  text: Exporter chaque semaine les fichiers `.pbix` de Développement et les charger manuellement dans les espaces Test et
+    Production.
+- id: c
+  text: Accorder des droits Admin de Production à chaque développeur pour modifier directement les notebooks et éviter les
+    demandes de fusion.
+- id: d
+  text: Connecter simultanément les trois espaces de travail Développement, Test et Production à la même branche `feature`.
+answer:
+- a
+explanation:
+  correct: L’option 3 des recommandations CI/CD de Fabric associe l’intégration Git pour les branches isolées et la revue
+    des demandes de fusion en Développement aux pipelines de déploiement Fabric pour comparer visuellement les étapes, promouvoir
+    les éléments sélectionnés et appliquer des règles vers Test et Production.
+  wrong:
+    b: Les chargements manuels de fichiers `.pbix` perdent les comparaisons automatisées entre étapes, les règles de déploiement
+      et la traçabilité fiable.
+    c: La modification directe de Production enfreint le contrôle des changements et contourne les demandes de fusion et les
+      tests par étapes.
+    d: Connecter chaque environnement à une même branche de fonctionnalité non fusionnée expose directement les modifications
+      non testées des développeurs aux utilisateurs de Production.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

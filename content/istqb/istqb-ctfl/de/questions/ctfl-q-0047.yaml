@@ -1,0 +1,53 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Überdeckungswerkzeug meldet für die Unit-Tests eines Flottenrouting-Dienstes 100% Zweigüberdeckung. Eine Woche
+  nach dem Start tritt ein schwerer Fehler auf, weil eine vollständig erforderliche Regel für Spitzenlastpreise nie programmiert
+  wurde.
+question: Welche zentrale Einschränkung der White-Box-Überdeckung zeigt dieser Vorfall?
+options:
+- id: a
+  text: Zweigüberdeckungswerkzeuge können `if`-Anweisungen in kompilierten Sprachen nicht messen.
+- id: b
+  text: 100% Zweigüberdeckung erzwingt langsame Tests in CI-Pipelines.
+- id: c
+  text: Zweigüberdeckung erkennt nur Fehler im implementierten Code und keine fehlenden Funktionen oder ausgelassenen Anforderungen.
+- id: d
+  text: Beim White-Box-Testen müssen alle Black-Box-Abnahmetests deaktiviert werden.
+answer:
+- c
+explanation:
+  correct: White-Box-Verfahren untersuchen nur Code, der tatsächlich vorhanden ist. Sie können Auslassungsfehler nicht erkennen,
+    etwa eine Anforderung, die überhaupt nicht implementiert wurde. Um fehlende Logik zu finden, ist Black-Box-Testen auf
+    Basis der Spezifikation erforderlich.
+  wrong:
+    a: Überdeckungswerkzeuge messen bedingte Zweige sowohl in interpretierten als auch in kompilierten Sprachen.
+    b: Die Überdeckungsmessung erklärt keine ausgelassene Geschäftsregel.
+    d: White-Box- und Black-Box-Verfahren ergänzen einander und sollten kombiniert werden.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

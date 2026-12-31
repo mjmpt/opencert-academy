@@ -1,0 +1,50 @@
+id: dp600-q-0073
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个语义模型跟踪包含 `OrderDateKey` 和 `ShipDateKey` 的 `fact_orders`。业务用户希望在一个 Power BI 矩阵视觉对象中同时显示行上的 `Order Year`、列上的 `Ship
+  Year`，以及值区域中的 `Order Count`。
+question: 哪种建模设计可以在同一视觉对象中独立按这两个日期进行切片？
+options:
+- id: a
+  text: 创建一个 `dim_date` 表，使其与 `OrderDateKey` 建立活动关系、与 `ShipDateKey` 建立非活动关系，然后将 `dim_date[Year]` 同时放入行和列。
+- id: b
+  text: 公开角色扮演日期维度表（`Order Date` 和 `Ship Date`），分别连接到 `OrderDateKey` 和 `ShipDateKey`，并建立活动的 `1:*` 关系。
+- id: c
+  text: 启用 Auto Date/Time，并从模型中删除所有显式日期表。
+- id: d
+  text: 将 `OrderDateKey` 和 `ShipDateKey` 合并为一个拼接字符串列，并将其连接到 `dim_date`。
+answer:
+- b
+explanation:
+  correct: 单独的角色扮演维度表（`Order Date` 和 `Ship Date`）可以在同一个视觉对象中分别为行和列提供独立的筛选上下文。
+  wrong:
+    a: 即使度量值使用 `USERELATIONSHIP()`，同一个物理 `dim_date` 表也无法在同一矩阵的行和列上同时承载两个独立的筛选上下文。
+    c: Auto Date/Time 会为每个列创建隐藏的日期层次结构，不适合共享的企业级建模、财年日历或清晰的交叉筛选。
+    d: 将两个日期键拼接起来会破坏标准整数键联接，并妨碍日期层次结构切片和时间智能函数。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - role-playing dimensions
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - active
+  - one-to-many
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

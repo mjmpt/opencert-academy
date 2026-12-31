@@ -1,0 +1,58 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: 'Vous exécutez Performance Analyzer dans Power BI Desktop sur une page de rapport lente qui contient 26 visuels.
+  Un visuel de tableau indique `DAX query: 180 ms`, `Visual display: 120 ms` et `Other: 4,900 ms`.'
+question: Que révèle la durée élevée de `Other`, et quelle est la mesure corrective initiale la plus efficace ?
+options:
+- id: a
+  text: Il manque un appel à `REMOVEFILTERS` dans la requête DAX du visuel ; réécrivez immédiatement ses mesures.
+- id: b
+  text: Le visuel a attendu en file derrière d’autres visuels de la page qui se disputaient les threads d’exécution ; réduisez
+    ou regroupez le nombre de visuels sur la page.
+- id: c
+  text: Le navigateur n’a pas pu mettre en cache le fichier JSON du thème visuel ; désactivez les thèmes personnalisés du
+    rapport.
+- id: d
+  text: Le modèle sémantique a dépassé la limite de 10 GB du format de stockage standard ; déplacez le rapport vers un rapport
+    paginé (`Paginated Report`).
+answer:
+- b
+explanation:
+  correct: Dans Performance Analyzer, la catégorie `Other` enregistre le temps pendant lequel le visuel attend que d’autres
+    visuels exécutent leurs requêtes ou occupent les threads, ainsi que le temps de préparation en arrière-plan. Une valeur
+    de 4,9 secondes dans `Other` sur une page comportant 26 visuels indique fortement une contention entre visuels à l’échelle
+    de la page. Pour y remédier, consolidez les cartes, supprimez les visuels inutiles et déplacez les détails secondaires
+    vers des pages d’extraction (`drill-through`).
+  wrong:
+    a: La requête DAX elle-même s’est terminée en seulement 180 ms. Réécrire sa mesure ne supprimera donc pas à elle seule
+      les 4,9 secondes d’attente en file d’attente.
+    c: Le chargement du JSON du thème du rapport est négligeable et ne provoque pas plusieurs secondes d’attente `Other` pour
+      chaque visuel.
+    d: Les catégories de durée de Performance Analyzer servent à diagnostiquer la contention lors de l’exécution des visuels,
+      pas un dépassement de la limite de stockage de 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

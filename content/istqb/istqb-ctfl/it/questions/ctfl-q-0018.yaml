@@ -1,0 +1,51 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un fornitore di sistemi di fatturazione medica decide di applicare una strategia shift left dopo ripetuti errori
+  di integrazione nelle fasi finali che hanno ritardato tre rilasci consecutivi.
+question: Quali DUE pratiche rappresentano davvero il test shift left? Seleziona DUE.
+options:
+- id: a
+  text: Rivedere la verificabilità delle storie utente e delle specifiche API prima di iniziare lo sviluppo.
+- id: b
+  text: Aspettare il test di accettazione utente per iniziare a scrivere da zero i casi di test.
+- id: c
+  text: Eliminare i test unitari degli sviluppatori per lasciare più tempo al QA indipendente prima del rilascio.
+- id: d
+  text: Scrivere test automatizzati dei componenti e delle API insieme alle modifiche al codice durante l'implementazione.
+answer:
+- a
+- d
+explanation:
+  correct: Shift left significa svolgere le attività di test prima nel SDLC, per esempio rivedere le specifiche prima della
+    codifica e automatizzare test unitari, dei componenti o API insieme all'implementazione.
+  wrong:
+    b: Rimandare la progettazione dei test fino all'UAT sposta i test verso la fine, ritarda i riscontri e aumenta il costo
+      delle rilavorazioni.
+    c: Eliminare i test unitari rimuove il rilevamento anticipato dei difetti e contraddice i principi dello shift left.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

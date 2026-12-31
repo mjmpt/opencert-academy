@@ -1,0 +1,51 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Во время формальной инспекции логики предупреждений управления полетом один участник следит за расписанием, помогает
+  разрешить разногласия двух старших инженеров и создает безопасную обстановку, в которой младшие проверяющие могут свободно
+  высказаться.
+question: Какую формальную роль проверки выполняет этот участник?
+options:
+- id: a
+  text: Модератор (фасилитатор)
+- id: b
+  text: Автор
+- id: c
+  text: Регистратор
+- id: d
+  text: Менеджер
+answer:
+- a
+explanation:
+  correct: 'Модератор эффективно ведет встречу: управляет временем, помогает разрешать разногласия и поддерживает безопасную
+    среду, где каждый проверяющий может свободно участвовать.'
+  wrong:
+    b: Автор создает рабочий продукт, который проверяют, а затем исправляет его.
+    c: Регистратор собирает аномалии и записывает решения проверки и новые обнаруженные проблемы.
+    d: Менеджер принимает решение о проверке и выделяет ресурсы, бюджет и время, но не ведет встречу.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

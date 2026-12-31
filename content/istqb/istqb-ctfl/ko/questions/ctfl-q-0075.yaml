@@ -1,0 +1,50 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 한 스타트업이 공급업체 시연에서 '30일 안에 수동 QA를 없앤다'고 약속한 고가의 엔드투엔드 GUI 자동화 도구 모음을 구매했습니다. 6개월 뒤에는 CSS를 조금만 수정해도 테스트가 깨지고, 사용자
+  지정 스크립트 언어를 이해하는 사람이 없습니다.
+question: 이 스타트업에서 현실화된 CTFL v4.0의 테스트 자동화 위험 두 가지는 무엇입니까? 두 개를 선택하십시오.
+options:
+- id: a
+  text: CI에서 더 빠르고 반복 가능한 회귀 피드백을 얻습니다.
+- id: b
+  text: 자동화 도구가 달성할 수 있는 것에 대해 비현실적인 기대를 합니다.
+- id: c
+  text: 자동화된 테스트웨어 유지보수에 필요한 시간, 비용, 기술을 과소평가합니다.
+- id: d
+  text: 자동화된 데이터 비교의 일관성이 향상됩니다.
+answer:
+- b
+- c
+explanation:
+  correct: CTFL v4.0에서 흔히 다루는 자동화 위험에는 비현실적인 기대(수동 QA가 없어질 것이라는 기대)와 안정적인 테스트를 유지하는 데 필요한 지속적인 노력, 유지보수 비용, 기술 역량을 과소평가하는
+    일이 포함됩니다.
+  wrong:
+    a: 더 빠르고 반복 가능한 피드백은 자동화를 잘 운영할 때 얻는 이점이지 위험이 아닙니다.
+    d: 일관된 데이터 비교는 자동화의 이점이지 실패 양상이 아닙니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un servizio di instradamento di magazzino etichetta erroneamente i pallet refrigerati come merci a temperatura ambiente.
+  L'indagine mostra che un ingegnere, stanco dopo un doppio turno, ha scambiato due costanti enum durante la codifica, e il
+  sistema ha poi instradato prodotti surgelati su un camion non refrigerato.
+question: Come si devono classificare le costanti enum scambiate nel codice sorgente?
+options:
+- id: a
+  text: Un guasto
+- id: b
+  text: Un errore (svista)
+- id: c
+  text: Una causa radice
+- id: d
+  text: Un difetto (bug)
+answer:
+- d
+explanation:
+  correct: Le costanti enum scambiate memorizzate nel codice sono un difetto (fault/bug). La svista dell'ingegnere stanco
+    è l'errore, la stanchezza è la causa radice e l'instradamento dei prodotti su un camion non refrigerato è il guasto.
+  wrong:
+    a: Il guasto è il comportamento errato osservabile durante l'esecuzione, cioè l'instradamento del pallet su un camion
+      non refrigerato.
+    b: L'errore è lo sbaglio umano commesso dall'ingegnere quando ha scambiato accidentalmente le costanti.
+    c: La causa radice è il motivo sottostante che ha contribuito all'errore, come l'eccessiva stanchezza dovuta a un doppio
+      turno.
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

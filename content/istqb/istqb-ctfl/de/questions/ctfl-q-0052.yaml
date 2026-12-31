@@ -1,0 +1,50 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Bei einer Three-Amigos-Sitzung verfassen Entwickler, Tester und Business Analyst folgendes Szenario: ''Given ein
+  Kunde hat einen aktiven Jahrespass, When er ein inländisches Gepäck-Add-on bucht, Then beträgt die Gebühr 0 $.'''
+question: Welches Format von Akzeptanzkriterien veranschaulicht dieses Beispiel?
+options:
+- id: a
+  text: Regelorientiertes Checklistenformat
+- id: b
+  text: White-Box-Kontrollflussgraph
+- id: c
+  text: Szenarioorientiertes Format (Given/When/Then)
+- id: d
+  text: Drei-Punkt-PERT-Schätzung
+answer:
+- c
+explanation:
+  correct: Die Given/When/Then-Syntax (Vorbedingung, Aktion, erwartetes Ergebnis) ist das szenarioorientierte Format, das
+    in Akzeptanzkriterien für Behavior-Driven Development (BDD) und ATDD verwendet wird.
+  wrong:
+    a: Das regelorientierte Format listet Geschäftsregeln oder Einschränkungen auf, ohne die Formulierung als Given/When/Then-Szenario.
+    b: Kontrollflussgraphen modellieren Codepfade beim White-Box-Testen.
+    d: PERT mit drei Schätzwerten ist eine Technik zur Schätzung des Testaufwands.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

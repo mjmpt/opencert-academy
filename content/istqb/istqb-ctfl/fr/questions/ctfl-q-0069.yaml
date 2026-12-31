@@ -1,0 +1,58 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Sur la page publique des tarifs de l'entreprise, le nom de famille du PDG est mal orthographié dans le pied de page.
+  Pendant ce temps, un interblocage rare de la base de données fait échouer le règlement nocturne de 2 % des comptes d'entreprise,
+  mais une relance manuelle résout le problème.
+question: Comment distinguer généralement ici la priorité de l'anomalie (urgence métier) de sa sévérité (impact technique)
+  ?
+options:
+- id: a
+  text: La faute dans le pied de page est de forte sévérité et de faible priorité ; l'interblocage est de faible sévérité
+    et de forte priorité.
+- id: b
+  text: La faute dans le pied de page peut être de faible sévérité mais de forte priorité pour des raisons d'image de marque
+    ; l'interblocage est de forte sévérité, et sa priorité doit être évaluée selon le risque opérationnel.
+- id: c
+  text: La sévérité et la priorité sont toujours des nombres identiques attribués par le serveur CI.
+- id: d
+  text: Seuls les testeurs peuvent définir la priorité métier, et seuls les dirigeants peuvent évaluer la sévérité technique
+    d'un plantage.
+answer:
+- b
+explanation:
+  correct: La sévérité mesure l'impact technique sur le système (une faute de frappe est de faible sévérité, tandis qu'un
+    plantage du règlement est de forte sévérité). La priorité reflète l'urgence métier de la correction. Une faute dans le
+    nom d'un dirigeant sur une page publique peut être traitée rapidement malgré sa faible sévérité technique, tandis que
+    la priorité de l'interblocage dépend de l'exposition des clients et du coût de la solution de contournement.
+  wrong:
+    a: Une faute dans un pied de page ne provoque pas de défaillance technique grave, alors qu'un plantage du règlement a
+      une forte sévérité technique.
+    c: La sévérité et la priorité représentent des dimensions indépendantes et diffèrent souvent.
+    d: Les testeurs évaluent généralement la sévérité technique, tandis que les parties prenantes métier et les responsables
+      produit déterminent la priorité de manière concertée.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

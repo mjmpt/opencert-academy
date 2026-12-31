@@ -1,0 +1,52 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un progetto di portale assicurativo scopre che un fornitore terzo di firma PDF consegnerà il proprio SDK con tre
+  settimane di ritardo. Per rispettare il calendario della release, il project manager riorganizza l'ambito dello sprint e
+  prepara un prototipo basato su una libreria open source alternativa.
+question: Quale tipo di rischio viene controllato e qual è lo scopo principale di questa azione?
+options:
+- id: a
+  text: Un rischio di progetto controllato modificando il calendario e predisponendo un piano tecnico alternativo.
+- id: b
+  text: Un rischio di prodotto mitigato aggiungendo altri test esplorativi di usabilità.
+- id: c
+  text: Un errore della baseline di configurazione corretto tramite analisi statica del codice.
+- id: d
+  text: Un difetto white-box in un ramo risolto ristrutturando la logica di un ciclo.
+answer:
+- a
+explanation:
+  correct: Il ritardo nella consegna del fornitore è un rischio di progetto, nello specifico un rischio legato al fornitore,
+    che minaccia la pianificazione e gli obiettivi. Riorganizzare l’ambito e predisporre una libreria alternativa riduce il
+    rischio per la consegna del progetto.
+  wrong:
+    b: Il ritardo del fornitore riguarda la pianificazione del progetto, non una caratteristica di usabilità del prodotto.
+    c: Lo scenario non descrive una discrepanza nella baseline di configurazione né un problema rilevabile con l’analisi statica
+      del codice.
+    d: Il problema è un ritardo nella consegna del fornitore, non un difetto di ciclo nel codice sorgente.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

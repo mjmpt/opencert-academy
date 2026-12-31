@@ -1,0 +1,52 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: 'Prima di lanciare un aggiornamento del checkout dei pagamenti, una tester senior consulta un elenco di attacchi
+  ai guasti ricavato da interruzioni passate in produzione: mese di scadenza carta 12/26, fattura di importo zero, emoji Unicode
+  nell''indirizzo e doppio clic su Pay.'
+question: Quale tecnica basata sull'esperienza usa gli errori previsti degli sviluppatori e i modelli di guasto passati per
+  creare test mirati?
+options:
+- id: a
+  text: Previsione degli errori
+- id: b
+  text: Test di transizione di stato
+- id: c
+  text: Analisi della copertura dei rami
+- id: d
+  text: Sviluppo guidato dai test di accettazione (Acceptance Test-Driven Development, ATDD)
+answer:
+- a
+explanation:
+  correct: La previsione degli errori anticipa sistematicamente errori, difetti e guasti comuni sulla base dell'esperienza
+    con applicazioni simili e dei dati storici sui difetti, spesso organizzandoli in elenchi di attacchi ai guasti.
+  wrong:
+    b: Il test di transizione di stato ricava sequenze da un diagramma o da una tabella di stato.
+    c: La copertura dei rami è una metrica white-box del codice.
+    d: ATDD è un approccio collaborativo che trasforma i test di accettazione concordati in specifiche eseguibili prima della
+      scrittura del codice.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

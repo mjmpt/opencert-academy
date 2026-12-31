@@ -1,0 +1,51 @@
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: 'Un diagramme d’état de traitement de commande comporte 6 transitions valides : Créée vers Payée, Créée vers Annulée,
+  Payée vers Préparée, Payée vers Annulée, Préparée vers Expédiée et Expédiée vers Livrée. Le cas de test 1 suit Créée vers
+  Payée vers Préparée vers Expédiée vers Livrée. Le cas de test 2 suit Créée vers Annulée.'
+question: Quelle couverture des transitions valides a été atteinte et quelle transition valide manque encore ?
+options:
+- id: a
+  text: 83,3 % (5 sur 6) ; Payée vers Annulée manque.
+- id: b
+  text: 66,7 % (4 sur 6) ; Créée vers Annulée et Payée vers Annulée manquent.
+- id: c
+  text: 100 % (6 sur 6) ; toutes les transitions valides sont exercées.
+- id: d
+  text: 80,0 % (4 sur 5) ; Expédiée vers Livrée manque.
+answer:
+- a
+explanation:
+  correct: Le cas 1 couvre 4 transitions valides (Créée->Payée, Payée->Préparée, Préparée->Expédiée, Expédiée->Livrée). Le
+    cas 2 en ajoute une (Créée->Annulée). Cela donne 5 transitions sur 6 (83,3 %) ; seule Payée->Annulée n’est pas couverte.
+  wrong:
+    b: Le cas 2 couvre explicitement Créée vers Annulée, donc 5 transitions sur 6 sont couvertes, pas 4.
+    c: Payée vers Annulée n’a été exécutée dans aucun cas de test.
+    d: Il existe 6 transitions valides et le cas 1 se termine à Livrée, couvrant Expédiée vers Livrée.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

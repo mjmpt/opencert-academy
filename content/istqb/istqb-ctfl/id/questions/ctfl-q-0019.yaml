@@ -1,0 +1,51 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Setelah sprint yang kacau dan tiga hotfix lolos ke produksi, sebuah Scrum Team mengadakan Sprint Retrospective.
+  Penguji menyampaikan metrik yang menunjukkan bahwa lingkungan pengujian yang tidak stabil menghabiskan 40% waktu verifikasi.
+question: Apa tujuan utama membahas masalah pengujian dalam retrospektif?
+options:
+- id: a
+  text: Mengidentifikasi akar penyebab ketidakefisienan proses dan menyepakati perbaikan konkret untuk sprint berikutnya.
+- id: b
+  text: Menetapkan kesalahan pribadi kepada engineer yang memicu hotfix.
+- id: c
+  text: Mengganti Definition of Done dengan persetujuan lisan ad hoc.
+- id: d
+  text: Menjalankan pengujian regresi eksploratif secara langsung selama rapat retrospektif.
+answer:
+- a
+explanation:
+  correct: Retrospektif memberi kesempatan kepada tim untuk meninjau hal yang berjalan baik dan yang tidak, mendiagnosis akar
+    penyebab masalah berulang seperti lingkungan yang tidak stabil, lalu menyepakati perbaikan proses yang dapat ditindaklanjuti.
+  wrong:
+    b: Menyalahkan individu merusak keamanan psikologis dan menghambat pembelajaran jujur tentang akar penyebab.
+    c: Retrospektif memperkuat standar bersama seperti Definition of Done, bukan membuangnya.
+    d: Retrospektif adalah diskusi untuk memeriksa dan menyesuaikan proses, bukan sesi pelaksanaan pengujian.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

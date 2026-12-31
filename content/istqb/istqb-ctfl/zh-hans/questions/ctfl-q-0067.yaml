@@ -1,0 +1,49 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 开发人员在微服务代码库中合并了修改 API 速率限制的拉取请求，而对应的 Playwright 契约测试却放在另一个没有版本控制的共享文件夹中。两天后，main 分支构建因断言相互矛盾而失败。
+question: 哪种做法最符合将配置管理与持续集成结合的原则？
+options:
+- id: a
+  text: 将测试脚本保存在一名测试人员的本地笔记本电脑上，防止意外编辑。
+- id: b
+  text: 每当 API 参数变化时禁用自动化契约检查。
+- id: c
+  text: 每个季度末通过邮件手动发送更新后的测试文件。
+- id: d
+  text: 将测试脚本、配置和测试数据与应用代码一起存入版本控制，让更改保持同步且可追溯。
+answer:
+- d
+explanation:
+  correct: 把测试脚本、配置和测试数据与应用代码一起存入版本控制，让更改保持同步且可追溯。
+  wrong:
+    a: 只在一名测试人员的本地笔记本电脑上保存测试脚本，会造成单点故障并破坏 CI 可复现性。
+    b: API 参数变化时禁用检查会掩盖真实契约破坏，而不是同步测试件。
+    c: 每季度通过邮件手动发送更新后的测试文件，无法跟上持续集成提交的节奏。
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

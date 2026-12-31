@@ -1,0 +1,51 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Testerka ma dostęp wyłącznie do publicznej dokumentacji użytkownika i interfejsu płatności sklepu internetowego.
+  Nie widzi kodu źródłowego ani architektury wewnętrznej. Projektuje przypadki testowe wyłącznie na podstawie danych wejściowych
+  i oczekiwanych, obserwowalnych wyników.
+question: Jaką kategorię technik testowania stosuje?
+options:
+- id: a
+  text: Techniki testowania białoskrzynkowego (oparte na strukturze)
+- id: b
+  text: Techniki statycznej analizy kodu
+- id: c
+  text: Techniki testowania czarnoskrzynkowego (oparte na specyfikacji)
+- id: d
+  text: Techniki instrumentacji pokrycia gałęzi
+answer:
+- c
+explanation:
+  correct: Techniki testowania czarnoskrzynkowego (oparte na specyfikacji) wyprowadzają warunki i przypadki testowe ze specyfikacji
+    zewnętrznych, wymagań lub udokumentowanego zachowania, bez analizowania struktury wewnętrznej ani kodu źródłowego.
+  wrong:
+    a: Techniki białoskrzynkowe opierają się na kodzie wewnętrznym, architekturze lub strukturze przepływu sterowania.
+    b: Statyczna analiza kodu bez uruchamiania systemu bada bezpośrednio kod źródłowy.
+    d: Instrumentacja pokrycia gałęzi mierzy wykonanie w testowaniu białoskrzynkowym.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

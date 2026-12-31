@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: "Ein funktionsübergreifendes Team entwickelt eine Treue-App für eine Fluggesellschaft und nutzt den Whole-Team-Ansatz. Entwickler, Tester und Business Analyst präzisieren gemeinsam User Stories, arbeiten paarweise an Testautomatisierung und teilen die Verantwortung für Qualität."
+question: "Welche Aussage beschreibt den Whole-Team-Ansatz korrekt?"
+options:
+  - { id: a, text: "Er beseitigt die Notwendigkeit spezieller Testkenntnisse im Team." }
+  - { id: b, text: "Nur fest angestellte Tester dürfen automatisierte Prüfungen schreiben oder Defekte melden." }
+  - { id: c, text: "Der Ansatz verbietet externe Sicherheitsexperten bei der Prüfung der Releasebereitschaft." }
+  - { id: d, text: "Jedes Teammitglied mit den nötigen Fähigkeiten kann jede Aufgabe übernehmen, und alle teilen die Verantwortung für Qualität." }
+answer: [d]
+explanation:
+  correct: "Beim Whole-Team-Ansatz trägt das gesamte Team gemeinsam Verantwortung für Qualität. Die Mitglieder arbeiten rollenübergreifend zusammen, sodass alle mit den nötigen Fähigkeiten zu jeder Aufgabe beitragen können."
+  wrong:
+    a: "Spezielle Testkenntnisse bleiben wertvoll, um risikobasierte Strategien, Testverfahren und Qualitätscoaching zu unterstützen."
+    b: "Testaufgaben ausschließlich fest angestellten Testern zuzuweisen, schafft Silos und widerspricht dem Whole-Team-Ansatz."
+    c: "Unabhängige Experten wie Penetrationstester können weiterhin hinzugezogen werden, wenn ein hoher Grad an Unabhängigkeit nützlich ist."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: 'Uno sviluppatore corregge il difetto #418, per cui un flag di esenzione IVA veniva ignorato sulle fatture B2B.
+  Prima di approvare il candidato al rilascio, l''ingegnere QA ripete lo scenario di fatturazione che aveva fallito e anche
+  una suite mirata che copre fatturazione, registrazione contabile e generazione delle ricevute PDF.'
+question: Quale coppia di tipi di test sta eseguendo l'ingegnere QA?
+options:
+- id: a
+  text: 'Test di regressione per il difetto #418 e test statico delle ricevute PDF.'
+- id: b
+  text: 'Test delle prestazioni per il difetto #418 e test di portabilità per la registrazione contabile.'
+- id: c
+  text: 'Test smoke per il difetto #418 e test alpha per la fatturazione.'
+- id: d
+  text: 'Test di conferma per il difetto #418 e test di regressione per fatturazione, registrazione contabile e ricevute PDF.'
+answer:
+- d
+explanation:
+  correct: 'Ripetere il test precedentemente fallito conferma che il difetto #418 è stato corretto (test di conferma). Eseguire
+    test sulle funzionalità vicine di fatturazione, contabilità e ricevute verifica che la modifica non abbia danneggiato
+    funzionalità invariate (test di regressione).'
+  wrong:
+    a: Questa risposta scambia la definizione del test di conferma e classifica erroneamente come statici i controlli dinamici
+      delle ricevute PDF.
+    b: Nessuna delle due attività misura carico o throughput, né la portabilità tra piattaforme.
+    c: Il test smoke controlla il funzionamento di base all'avvio, mentre il test alpha coinvolge utenti potenziali che verificano
+      la preparazione aziendale.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

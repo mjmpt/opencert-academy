@@ -1,0 +1,55 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Geschäftsanwender möchten in einem einzelnen Power-BI-Balkendiagramm einen Datenschnitt verwenden, um die X-Achse
+  dynamisch zwischen `Product[Category]`, `Store[Region]` und `Channel[SalesChannel]` umzuschalten. Sie möchten weder die
+  Berichtsseite duplizieren noch Lesezeichen erstellen.
+question: Welche Funktion des Semantikmodells sollten Sie erstellen, um diese Anforderung mit möglichst geringem Wartungsaufwand
+  zu erfüllen?
+options:
+- id: a
+  text: Ein Feldparameter, der mit `NAMEOF()`-Verweisen erstellt und im Achsenbereich des Visuals sowie in einem Datenschnitt
+    platziert wird.
+- id: b
+  text: Eine Berechnungsgruppe mit drei Berechnungselementen, die `SELECTEDMEASURE()` aufrufen.
+- id: c
+  text: Eine dynamische Formatzeichenfolge, die den Namen der ausgewählten Spalte zurückgibt.
+- id: d
+  text: Eine Einstellung für ein zusammengesetztes Modell, bei der die drei Dimensionstabellen auf den DirectQuery-Modus gesetzt
+    werden.
+answer:
+- a
+explanation:
+  correct: Feldparameter erzeugen eine berechnete Tabelle mit Verweisen auf `NAMEOF()`. Damit können Berichtsanwender über
+    einen Datenschnitt dynamisch Spalten, also Dimensionen, oder Measures auf Achsen, Legenden oder Werte in Visuals umschalten,
+    ohne Lesezeichen oder doppelte Seiten zu benötigen.
+  wrong:
+    b: Berechnungsgruppen ändern Measure-Ausdrücke, statt Dimensionsspalten auf einer Diagrammachse auszutauschen.
+    c: Dynamische Formatzeichenfolgen ändern nur die visuelle Formatierung von Measure-Werten.
+    d: Eine Änderung des Speichermodus zu DirectQuery beeinflusst, woher Daten abgefragt werden. Sie ermöglicht kein dynamisches
+      Umschalten der Achse über einen Datenschnitt.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

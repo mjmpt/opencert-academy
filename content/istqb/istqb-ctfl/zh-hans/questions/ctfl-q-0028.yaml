@@ -1,0 +1,48 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某 QA 负责人希望在物流平台中引入静态测试，而该平台目前要等到暂存环境构建完成后才开始任何测试。
+question: 哪种工作产品无法通过静态测试直接评估？
+options:
+- id: a
+  text: 描述危险货物规则的需求规格。
+- id: b
+  text: 数据库迁移脚本和架构图。
+- id: c
+  text: 加密的第三方固件，只能作为不透明的实时设备使用，没有可读规格或代码。
+- id: d
+  text: 用 Python 编写的自动化测试套件。
+answer:
+- c
+explanation:
+  correct: 几乎所有人类可读的工作产品都可以进行静态测试（需求、图表、代码、测试脚本和契约）。但是，没有可读规格或代码、只能作为不透明实时设备使用的封闭黑盒二进制文件，只能通过动态方式运行和测试。
+  wrong:
+    a: 需求规格非常适合尽早评审并静态分析其中的歧义。
+    b: SQL 迁移脚本和架构图都可以进行静态评审和 lint 检查。
+    d: 测试脚本本身也是适合同行评审和静态 lint 的代码/文本产物。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

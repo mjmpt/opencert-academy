@@ -1,0 +1,58 @@
+id: dp600-q-0069
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Einzelhandelsunternehmen speichert eine Delta-Verkaufstabelle mit 2,5 Milliarden Zeilen in einem Microsoft Fabric
+  Lakehouse. Das Replizieren der gesamten Tabelle in ein Import-Semantikmodell überschreitet die geplanten Aktualisierungsfenster.
+  Analysten benötigen jedoch interaktive Antwortzeiten auf VertiPaq-Niveau und schnellen Zugriff auf neue Daten nach jedem
+  abgeschlossenen Lakehouse-Ladevorgang.
+question: Welcher Tabellenspeichermodus erfüllt diese Anforderungen am besten?
+options:
+- id: a
+  text: DirectQuery
+- id: b
+  text: Direct Lake
+- id: c
+  text: Import mit aktiviertem Auto Date/Time
+- id: d
+  text: Dual-Modus mit einem externen CSV-Ordner als Ziel
+answer:
+- b
+explanation:
+  correct: Direct Lake lädt Delta-Parquet-Spalten bei Bedarf direkt aus OneLake in den VertiPaq-Speicher, ohne den gesamten
+    Datensatz während einer geplanten Aktualisierung zu kopieren. So verbindet der Modus schnelle interaktive Leistung mit
+    raschen Framing-Aktualisierungen.
+  wrong:
+    a: DirectQuery sendet bei jeder Interaktion mit einem visuellen Element Live-SQL-Abfragen. Dadurch entstehen zusätzliche
+      Latenz und Rechenlast, statt die Daten im Speicher auf VertiPaq-Niveau auszuführen.
+    c: Import muss die vollständige Tabelle mit 2,5 Milliarden Zeilen während der Aktualisierung kopieren und komprimieren.
+      Das verletzt die Vorgabe für das Aktualisierungsfenster. Außerdem erhöht Auto Date/Time den Speicherbedarf weiter.
+    d: Dual gilt nur für zusammengesetzte Modelle, die Import- und DirectQuery-Tabellen mit abfragbaren Datenquellen kombinieren,
+      nicht für unverarbeitete CSV-Ordner.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - onelake
+  - vertipaq
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - import mode
+  - directquery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

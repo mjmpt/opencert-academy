@@ -1,0 +1,50 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: Python API 팀이 `pytest`, `coverage.py`, GitHub Actions를 통합해 모든 pull request에서 단위 테스트를 자동으로 실행하고, 실행된 코드 행과 분기를 게시합니다.
+question: '`pytest`와 `coverage.py`는 어떤 테스트 도구 범주에 속하며, GitHub Actions는 어떤 범주에 해당합니까?'
+options:
+- id: a
+  text: 테스트 실행 및 커버리지 도구, DevOps CI/CD 파이프라인 도구
+- id: b
+  text: 협업 도구, 정적 요구사항 검토 도구
+- id: c
+  text: 테스트 데이터 생성 도구, 침투 테스트 스캐너
+- id: d
+  text: 결함 관리 도구, 스프레드시트 편집기
+answer:
+- a
+explanation:
+  correct: '`pytest`는 자동화된 테스트를 실행하고 `coverage.py`는 문장 및 분기 커버리지를 측정하므로 테스트 실행 및 커버리지 도구에 해당합니다. GitHub Actions는 자동화된 빌드,
+    테스트 및 워크플로 단계를 조정하므로 DevOps CI/CD 도구입니다.'
+  wrong:
+    b: 이 도구들 중 어느 것도 정적 요구사항 검토 유틸리티가 아닙니다.
+    c: '`pytest`와 `coverage.py`는 침투 테스트 스캐너도 합성 데이터 생성기도 아닙니다.'
+    d: 결함 추적 도구는 버그 처리 워크플로를 관리합니다. 이 도구들은 테스트 실행, 커버리지 측정, 파이프라인 자동화를 담당합니다.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

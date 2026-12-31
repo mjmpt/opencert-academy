@@ -1,0 +1,52 @@
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: 'Diagram status pemenuhan pesanan memiliki 6 transisi valid: Created ke Paid, Created ke Cancelled, Paid ke Packed,
+  Paid ke Cancelled, Packed ke Shipped, dan Shipped ke Delivered. Kasus uji 1 menjalankan Created ke Paid ke Packed ke Shipped
+  ke Delivered. Kasus uji 2 menjalankan Created ke Cancelled.'
+question: Berapa cakupan transisi valid yang tercapai, dan transisi valid mana yang masih belum diuji?
+options:
+- id: a
+  text: 83,3% (5 dari 6); Paid ke Cancelled belum dicakup.
+- id: b
+  text: 66,7% (4 dari 6); Created ke Cancelled dan Paid ke Cancelled belum dicakup.
+- id: c
+  text: 100% (6 dari 6); semua transisi valid telah diuji.
+- id: d
+  text: 80,0% (4 dari 5); Shipped ke Delivered belum dicakup.
+answer:
+- a
+explanation:
+  correct: Kasus Uji 1 mencakup 4 transisi valid (Created->Paid, Paid->Packed, Packed->Shipped, Shipped->Delivered). Kasus
+    Uji 2 menambah 1 transisi valid (Created->Cancelled). Jumlahnya 5 dari 6 transisi (83,3%); hanya Paid->Cancelled yang
+    belum dicakup.
+  wrong:
+    b: Kasus Uji 2 secara eksplisit mencakup Created ke Cancelled, jadi 5 dari 6 transisi tercakup, bukan 4.
+    c: Paid ke Cancelled belum dijalankan oleh kasus uji mana pun.
+    d: Ada 6 transisi valid, dan Kasus Uji 1 berakhir di Delivered sehingga mencakup Shipped ke Delivered.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

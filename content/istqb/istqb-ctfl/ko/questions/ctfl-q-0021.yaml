@@ -1,0 +1,51 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: '개발자가 B2B 송장에 VAT 면제 플래그가 적용되지 않던 결함 #418을 수정했다. 릴리스 후보를 승인하기 전에 QA 엔지니어는 실패했던 정확한 송장 시나리오를 다시 실행하고 송장, 원장 기록, PDF
+  영수증 생성까지 포함하는 대상 테스트 묶음도 실행한다.'
+question: QA 엔지니어가 수행하는 두 테스트 유형은 무엇인가?
+options:
+- id: a
+  text: '결함 #418의 회귀 테스트와 PDF 영수증의 정적 테스트'
+- id: b
+  text: '결함 #418의 성능 테스트와 원장 기록의 이식성 테스트'
+- id: c
+  text: '결함 #418의 스모크 테스트와 송장 기능의 알파 테스트'
+- id: d
+  text: '결함 #418의 확인 테스트와 송장, 원장 기록, PDF 영수증의 회귀 테스트'
+answer:
+- d
+explanation:
+  correct: '이전에 실패한 테스트를 다시 실행해 결함 #418의 수정 여부를 확인하는 것은 확인 테스트다. 주변 송장, 원장, 영수증 기능에 테스트를 실행해 변경이 다른 기능을 깨뜨리지 않았는지 확인하는 것은
+    회귀 테스트다.'
+  wrong:
+    a: 이 선택지는 확인 테스트의 정의를 회귀 테스트와 바꾸고 동적 PDF 검사를 정적 테스트로 잘못 분류한다.
+    b: 두 활동 모두 부하나 처리량 또는 플랫폼 간 이식성을 측정하지 않는다.
+    c: 스모크 테스트는 기본 시작 상태를 확인하고, 알파 테스트는 잠재 사용자가 업무 준비 상태를 검증하는 활동이다.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

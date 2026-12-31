@@ -1,0 +1,56 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Sie richten in Power BI Desktop eine inkrementelle Aktualisierung für eine Import-Faktentabelle `FactSales` ein.
+  Wenn Sie das Dialogfeld für die inkrementelle Aktualisierung öffnen, zeigt Power BI eine Meldung an, dass Parameter eingerichtet
+  werden müssen, bevor Sie die Richtlinie definieren können.
+question: Welche Parameternamen, welchen Datentyp und welche Filtergrenzen müssen Sie im Power Query-Editor erstellen?
+options:
+- id: a
+  text: '`StartDate` und `EndDate` mit dem Typ `Date`, gefiltert mit `>= StartDate and <= EndDate`.'
+- id: b
+  text: '`RangeStart` und `RangeEnd` (Groß- und Kleinschreibung beachten) mit dem Typ `Date/Time`, gefiltert mit einer eingeschlossenen
+    und einer ausgeschlossenen Grenze (zum Beispiel `>= RangeStart and < RangeEnd`).'
+- id: c
+  text: '`rangestart` und `rangeend` (alles kleingeschrieben) mit dem Typ `Text`, gefiltert mit `<> rangestart`.'
+- id: d
+  text: '`PartitionStart` und `PartitionEnd` mit dem Typ `Whole Number`, gefiltert nach Jahreszahl als Ganzzahl.'
+answer:
+- b
+explanation:
+  correct: Die inkrementelle Aktualisierung in Power BI erfordert zwei Power-Query-Parameter mit den exakten, hinsichtlich
+    Groß- und Kleinschreibung relevanten Namen `RangeStart` und `RangeEnd` sowie dem Datentyp `Date/Time`. Um doppelte oder
+    fehlende Datensätze an Mitternachtsgrenzen benachbarter Partitionen zu verhindern, filtern Sie mit einer eingeschlossenen
+    und einer ausgeschlossenen Grenze (zum Beispiel `>= RangeStart and < RangeEnd`).
+  wrong:
+    a: '`StartDate` und `EndDate` sind keine erkannten Parameternamen. Werden sowohl `>=` als auch `<=` verwendet, werden
+      Mitternachtsdatensätze an benachbarten Partitionsgrenzen doppelt gezählt.'
+    c: Die Parameternamen unterscheiden strikt zwischen Groß- und Kleinschreibung (`RangeStart` und `RangeEnd`) und müssen
+      den Typ `Date/Time` statt `Text` verwenden.
+    d: Ganzzahlige Parameter `PartitionStart` und `PartitionEnd` werden von der inkrementellen Aktualisierung in Power BI
+      nicht erkannt.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

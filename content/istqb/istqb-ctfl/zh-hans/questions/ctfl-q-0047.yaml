@@ -1,0 +1,49 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某覆盖率工具报告某车队路线服务的单元测试达到了 100% 分支覆盖率。上线一周后出现重大缺陷，因为一整条必需的高峰定价规则从未编写。
+question: 这起事件揭示了白盒覆盖率的哪项关键局限？
+options:
+- id: a
+  text: 分支覆盖率工具无法度量编译型语言中的 `if` 语句。
+- id: b
+  text: 100% 分支覆盖率会导致 CI 流水线中的测试运行缓慢。
+- id: c
+  text: 分支覆盖率只能发现已实现代码中的缺陷，无法揭示缺失功能或遗漏的需求。
+- id: d
+  text: 白盒测试要求禁用所有黑盒验收测试。
+answer:
+- c
+explanation:
+  correct: 白盒技术只分析实际存在的代码。它无法发现遗漏型缺陷，例如从未实现的需求；要发现缺失逻辑，还需要基于规格说明的黑盒测试。
+  wrong:
+    a: 覆盖率工具既能处理解释型语言，也能处理编译型语言中的条件分支。
+    b: 覆盖率度量无法解释一条业务规则为何被遗漏。
+    d: 白盒和黑盒技术相互补充，应结合使用。
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

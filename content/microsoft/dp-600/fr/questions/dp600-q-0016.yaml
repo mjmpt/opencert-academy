@@ -1,0 +1,56 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe d’ingénierie BI déploie un entrepôt, un modèle sémantique et quatre rapports dans les espaces de travail
+  Développement, Test et Production à l’aide de pipelines de déploiement Fabric. La version exige un ordre précis pour les
+  éléments et une action de validation immédiatement après le déploiement.
+question: Quelle fonctionnalité l’équipe doit-elle associer à son pipeline de déploiement Fabric pour imposer l’ordre des
+  éléments et les actions avant ou après le déploiement ?
+options:
+- id: a
+  text: Un plan de déploiement
+- id: b
+  text: Un modèle de rapport `.pbit`
+- id: c
+  text: Une stratégie d’étiquettes de sensibilité
+- id: d
+  text: Une règle de certification du catalogue OneLake
+answer:
+- a
+explanation:
+  correct: Dans les pipelines de déploiement Fabric et les opérations Git prises en charge, un plan de déploiement facultatif
+    définit l’ordre explicite des éléments et les actions avant ou après le déploiement, tout en conservant les éléments sélectionnés
+    comme portée du déploiement.
+  wrong:
+    b: Les modèles de rapport `.pbit` distribuent des mises en page de départ sans lignes de données. Ils ne définissent pas
+      l’ordre de déploiement dans les pipelines.
+    c: Les stratégies d’étiquettes de sensibilité classifient et protègent les exportations de contenu, mais ne contrôlent
+      pas l’ordre d’exécution CI/CD.
+    d: Les badges de certification du catalogue OneLake indiquent la fiabilité des éléments découverts et n’orchestrent pas
+      les déploiements des pipelines.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein reguliertes Team für Medizinprodukte bereitet Version 2.4 vor. Für ein ISO-Audit muss es genau belegen, welche
+  Version jeder Anforderung, Firmware-Binärdatei, jedes automatisierten Testskripts und Testdatensatzes die dokumentierten
+  bestandenen Tests erzeugt hat.
+question: Welches Konzept des Konfigurationsmanagements fixiert diesen genehmigten Gesamtstand für Freigabe und Audit?
+options:
+- id: a
+  text: Eine Test-Charta
+- id: b
+  text: Eine Äquivalenzklasse
+- id: c
+  text: Eine Baseline
+- id: d
+  text: Ein Maßnahmenpunkt aus einer Retrospektive
+answer:
+- c
+explanation:
+  correct: Eine Baseline ist ein formal überprüfter und vereinbarter Stand von Konfigurationselementen zu einem Meilenstein.
+    Sie dient als stabile Grundlage für Tests, Audits, die Reproduktion von Ergebnissen und kontrollierte spätere Änderungen.
+  wrong:
+    a: Eine Test-Charta leitet eine explorative Testsitzung, statt Artefaktversionen festzuschreiben.
+    b: Eine Äquivalenzklasse gruppiert gleichwertige Eingabewerte beim Black-Box-Testentwurf.
+    d: Ein Retrospektiven-Maßnahmenpunkt dokumentiert Prozessverbesserungen, keinen festgelegten Artefaktstand.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

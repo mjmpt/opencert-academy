@@ -1,0 +1,62 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein multinationales Vertriebsmodell zeigt `[Total Revenue]` mit einer dynamischen Formatzeichenfolge an, die abhängig
+  von einem Währungsdatenschnitt zwischen den Währungssymbolen (`$`, `€`, `¥`) wechselt. Das Modell enthält außerdem eine
+  Berechnungsgruppe `Time Intelligence` mit einem Berechnungselement `YoY %`, das einen eigenen Ausdruck für die Formatzeichenfolge
+  definiert.
+question: Welche zwei Aussagen beschreiben das Verhalten dynamischer Formatzeichenfolgen in diesem Semantikmodell korrekt?
+  (Wählen Sie zwei aus.)
+options:
+- id: a
+  text: Der DAX-Ausdruck der dynamischen Formatzeichenfolge muss eine Zeichenfolge mit einem Formatmuster zurückgeben, etwa
+    `"$#,0.0"`. Der zugrunde liegende Measure-Wert bleibt dadurch für Sortierung und Berechnungen numerisch.
+- id: b
+  text: Wenn der zurückgegebene Ausdruck in `FORMAT(SELECTEDMEASURE(), "$#,0")` eingeschlossen wird, wird das Measure in Text
+    umgewandelt und die numerische Sortierung der Diagrammachse bleibt erhalten.
+- id: c
+  text: Wenn sowohl ein Measure als auch ein aktives Berechnungselement eine dynamische Formatzeichenfolge definieren, überschreibt
+    die Formatzeichenfolge des Berechnungselements die des Measures, sofern sie nicht ausdrücklich `SELECTEDMEASUREFORMATSTRING()`
+    einbezieht.
+- id: d
+  text: Dynamische Formatzeichenfolgen ändern bei geplanten Aktualisierungen die physisch in VertiPaq-Spaltenwörterbüchern
+    gespeicherten Daten.
+answer:
+- a
+- c
+explanation:
+  correct: Der DAX-Ausdruck für die dynamische Formatzeichenfolge gibt Text mit einem Formatmuster zurück, keinen bereits
+    formatierten Wert. Dadurch bleibt der zugrunde liegende Measure-Wert für Diagramme, Sortierung und weitere Berechnungen
+    numerisch. Außerdem überschreibt `formatStringDefinition` eines aktiven Berechnungselements die Formatzeichenfolge eines
+    Measures, sofern das Berechnungselement nicht `SELECTEDMEASUREFORMATSTRING()` zurückgibt oder darauf verweist.
+  wrong:
+    b: '`FORMAT()` innerhalb eines Measures gibt eine Textzeichenfolge statt eines numerischen Werts zurück. Dadurch werden
+      die numerische Achsenskalierung und Sortierung beeinträchtigt. Dynamische Formatzeichenfolgen sollten ein Muster und
+      nicht die Ausgabe von `FORMAT()` zurückgeben.'
+    d: Dynamische Formatzeichenfolgen werden ausschließlich bei der Anzeige von Abfrageergebnissen angewendet. Sie schreiben
+      weder VertiPaq-Spaltenwörterbücher noch gespeicherte Daten um.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

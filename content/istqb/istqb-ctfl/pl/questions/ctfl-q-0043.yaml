@@ -1,0 +1,52 @@
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: 'Diagram stanów realizacji zamówienia w magazynie zawiera 6 poprawnych przejść: Created do Paid, Created do Cancelled,
+  Paid do Packed, Paid do Cancelled, Packed do Shipped oraz Shipped do Delivered. Przypadek testowy 1 wykonuje Created do
+  Paid do Packed do Shipped do Delivered. Przypadek testowy 2 wykonuje Created do Cancelled.'
+question: Jakie pokrycie poprawnych przejść osiągnięto i którego poprawnego przejścia nadal brakuje?
+options:
+- id: a
+  text: 83,3% (5 z 6); brakuje Paid do Cancelled.
+- id: b
+  text: 66,7% (4 z 6); brakuje Created do Cancelled i Paid do Cancelled.
+- id: c
+  text: 100% (6 z 6); wykonano wszystkie poprawne przejścia.
+- id: d
+  text: 80,0% (4 z 5); brakuje Shipped do Delivered.
+answer:
+- a
+explanation:
+  correct: Przypadek testowy 1 obejmuje 4 poprawne przejścia (Created->Paid, Paid->Packed, Packed->Shipped, Shipped->Delivered).
+    Przypadek testowy 2 dodaje 1 poprawne przejście (Created->Cancelled). To 5 z 6 poprawnych przejść (83,3%). Niepokryte
+    pozostaje tylko Paid->Cancelled.
+  wrong:
+    b: Przypadek testowy 2 jawnie obejmuje Created do Cancelled, więc pokryto 5 z 6 przejść, a nie 4.
+    c: Żaden z przypadków testowych nie wykonał przejścia Paid do Cancelled.
+    d: Łącznie istnieje 6 poprawnych przejść, a przypadek testowy 1 kończy się stanem Delivered, obejmując Shipped do Delivered.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

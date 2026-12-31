@@ -1,0 +1,51 @@
+---
+id: dp600-q-0031
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: "一名分析人员使用 SQL Server Management Studio (SSMS) 连接 Fabric Lakehouse 的 SQL analytics endpoint，并执行 `UPDATE dbo.DimCustomer SET Segment = 'Enterprise' WHERE CustomerId = 4021;`。该语句执行失败。"
+question: "失败的根本原因是什么？团队应如何解决？"
+options:
+- id: a
+  text: "SQL analytics endpoint 对基础 Delta 表数据为只读；应通过 Spark、Dataflow Gen2、pipeline 写入，或将表移到 Warehouse。"
+- id: b
+  text: "SSMS 无法连接任何 Fabric SQL 终结点；只有 Web 编辑器允许对 lakehouse 执行 UPDATE 语句。"
+- id: c
+  text: "Delta Lake 表不支持在任何 Fabric 计算引擎中更新现有行。"
+- id: d
+  text: "分析人员需要创建第二个 OneLake 实例来存放可写表。"
+answer:
+- a
+explanation:
+  correct: "Lakehouse SQL analytics endpoint 对基础 Delta 表数据为只读；应通过 Spark、Dataflow Gen2 或 pipeline 执行写入，或者将表移到 Warehouse。"
+  wrong:
+    b: "Lakehouse SQL analytics endpoint 的 Web 查询编辑器也执行相同的只读限制。"
+    c: "Delta Lake 原生支持通过 Spark 执行 ACID 更新（Fabric Warehouse 也支持 T-SQL UPDATE/MERGE）。"
+    d: "每个 Fabric 租户都恰好有一个 OneLake 实例，不能创建第二个 OneLake。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

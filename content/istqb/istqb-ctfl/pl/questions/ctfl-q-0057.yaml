@@ -1,0 +1,53 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Zespół Agile klasyfikuje testy za pomocą czterech kwadrantów testowania. Chce przypisać eksploracyjne testy użyteczności
+  wykonywane ręcznie z perspektywy klienta oraz automatyczne testy obciążeniowe uruchamiane wobec bramy API.
+question: Które przypisanie kwadrantów odpowiada modelowi CTFL v4.0?
+options:
+- id: a
+  text: Eksploracyjne testy użyteczności w Q1; automatyczne testy obciążeniowe w Q2.
+- id: b
+  text: Eksploracyjne testy użyteczności w Q2; automatyczne testy obciążeniowe w Q3.
+- id: c
+  text: Eksploracyjne testy użyteczności w Q3; automatyczne testy obciążeniowe w Q4.
+- id: d
+  text: Oba należą do Q1, ponieważ oba testują produkt.
+answer:
+- c
+explanation:
+  correct: Q3 jest zorientowany na biznes i krytykuje produkt (testy eksploracyjne, użyteczności i akceptacyjne użytkownika).
+    Q4 jest zorientowany na technologię i krytykuje produkt (testy wydajności, obciążenia, bezpieczeństwa i niezawodności).
+  wrong:
+    a: Q1 (zorientowany na technologię, wspiera zespół) obejmuje testy jednostkowe i integracyjne komponentów. Q2 (zorientowany
+      na biznes, wspiera zespół) obejmuje testy funkcjonalne i przykłady.
+    b: Q2 wspiera zespół przykładami funkcjonalnymi, a nie krytyką użyteczności. Q3 jest zorientowany na biznes, a nie na
+      techniczne testy obciążeniowe.
+    d: Q1 obejmuje testy jednostkowe i integracyjne komponentów wspierające programowanie, a nie testy użyteczności lub obciążenia.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

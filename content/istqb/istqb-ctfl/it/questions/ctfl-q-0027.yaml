@@ -1,0 +1,54 @@
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Una pipeline CI esegue un analizzatore statico sul codice per ogni pull request in un servizio di fatturazione Python,
+  segnalando un ramo di eccezione irraggiungibile e una query SQL senza parametri, senza eseguire l'applicazione.
+question: Come si classifica questo controllo e in che modo si confronta con il test dinamico?
+options:
+- id: a
+  text: È un test dinamico perché viene eseguito automaticamente nella pipeline CI.
+- id: b
+  text: È un test statico che rileva direttamente anomalie nel codice senza eseguirlo e integra il test dinamico.
+- id: c
+  text: È un test di usabilità che valuta la soddisfazione degli utenti con le schermate di fatturazione.
+- id: d
+  text: Sostituisce completamente i test dinamici, quindi non servono più test di integrazione.
+answer:
+- b
+explanation:
+  correct: È un test statico che rileva direttamente anomalie nel codice senza eseguirlo e integra il test dinamico. Il test
+    statico esamina i prodotti di lavoro tramite revisioni o strumenti di analisi statica e trova difetti come codice irraggiungibile
+    o rischi di SQL injection; il test dinamico rileva guasti durante l'esecuzione.
+  wrong:
+    a: L'automazione da sola non rende dinamico un controllo. La distinzione consiste nell'esecuzione o meno dell'oggetto
+      di test.
+    c: Il test di usabilità valuta la facilità d'uso di un'interfaccia in esecuzione, non i modelli del codice sorgente.
+    d: Il test statico non osserva comportamenti in esecuzione, come timeout di rete o prestazioni sotto carico, quindi il
+      test dinamico resta necessario.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Bei einem Versicherungsportalprojekt erfährt das Team, dass ein Drittanbieter sein SDK zum Signieren von PDFs drei
+  Wochen verspätet liefert. Damit die Version im Zeitplan bleibt, ordnet der Projektmanager den Sprintumfang neu und prüft
+  einen alternativen Open-Source-Prototyp.
+question: Welche Art von Risiko wird gesteuert, und was ist das Hauptziel dieser Maßnahme?
+options:
+- id: a
+  text: Ein Projektrisiko, das durch eine Anpassung des Zeitplans und einen technischen Alternativplan gesteuert wird.
+- id: b
+  text: Ein Produktrisiko, das durch zusätzliche explorative Usability-Tests gemindert wird.
+- id: c
+  text: Ein Fehler in einer Konfigurationsbaseline, der durch statische Codeanalyse behoben wird.
+- id: d
+  text: Ein White-Box-Branch-Defekt, der durch Umstrukturierung der Schleifenlogik behoben wird.
+answer:
+- a
+explanation:
+  correct: Eine verspätete Lieferung eines Anbieters ist ein Projektrisiko (Lieferantenrisiko), das Zeitplan und Projektziele
+    gefährdet. Die Umplanung des Umfangs und die Vorbereitung einer alternativen Bibliothek mindern das Risiko für die termingerechte
+    Lieferung.
+  wrong:
+    b: Eine Verzögerung beim Lieferanten ist ein Projektrisiko und keine Usability-Eigenschaft der Software.
+    c: Es ist weder eine Abweichung von einer Konfigurationsbaseline noch ein Problem, das durch statische Codeanalyse behoben
+      wird.
+    d: Beschrieben ist eine Verzögerung bei der Lieferung des Anbieters, kein Fehler in einer Schleife des Quellcodes.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

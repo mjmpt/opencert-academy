@@ -1,0 +1,63 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Bank-Semantikmodell enthält `dim_customer` mit eindeutigen `CustomerKey`-Werten, `dim_account` mit eindeutigen
+  `AccountKey`-Werten und `fact_balances`, das auf `AccountKey` verweist. Da Kunden gemeinsame Konten haben, kann ein Kunde
+  mehrere Konten besitzen und ein Konto mehreren Kunden gehören.
+question: Welches Schemapattern löst dieses Viele-zu-viele-Szenario zwischen Dimensionen sauber auf und hält dabei Gesamtsummen
+  pro Konto dedupliziert?
+options:
+- id: a
+  text: Fügen Sie zwischen `dim_customer` und `dim_account` eine Brückentabelle ohne Kennzahlen mit eindeutigen Paaren aus
+    `(CustomerKey, AccountKey)` ein. Lassen Sie Filter über bidirektionale Filterung auf dem Abschnitt zwischen Brücke und
+    Konto nach `dim_account` weiterlaufen, oder verwenden Sie DAX `CROSSFILTER`.
+- id: b
+  text: Fügen Sie zehn optionale Spalten (`Owner1Key` bis `Owner10Key`) in `fact_balances` ein und verknüpfen Sie sie nicht
+    mit `dim_customer`.
+- id: c
+  text: Führen Sie `dim_customer` direkt mit `fact_balances` zu einer flachen Tabelle zusammen, sodass der Kontostand jedes
+    Gemeinschaftskontos einmal pro Inhaber in `fact_balances` wiederholt wird.
+- id: d
+  text: Aktivieren Sie Assume referential integrity für eine direkte Import-Beziehung vom Typ `*:*` zwischen `dim_customer`
+    und `fact_balances`.
+answer:
+- a
+explanation:
+  correct: Eine Brückentabelle ohne Kennzahlen speichert jede gültige Zuordnung aus `(CustomerKey, AccountKey)`. Dabei bleiben
+    die Schlüssel in beiden Dimensionen eindeutig und `fact_balances` behält eine Zeile pro Kontostandereignis. So werden
+    Gesamtsummen über verschiedene Konten korrekt dedupliziert.
+  wrong:
+    b: Fest codierte Spalten für Kontoinhaber lassen sich nicht sauber skalieren, versagen bei mehr als zehn Inhabern pro
+      Konto und verlieren die relationale Filterung aus `dim_customer`.
+    c: Werden Kontostandzeilen in `fact_balances` für jeden Inhaber wiederholt, zählen Gesamtsummen gemeinsame Konten mehrfach,
+      sofern sie nicht überall sorgfältig dedupliziert werden.
+    d: Assume referential integrity wird nur für DirectQuery-Beziehungen vom Typ `1:*` und `1:1` unterstützt, nicht für Import-
+      oder `*:*`-Beziehungen.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

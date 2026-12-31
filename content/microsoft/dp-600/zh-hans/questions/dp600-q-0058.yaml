@@ -1,0 +1,51 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某团队将旧版 SQL Server 报表脚本迁移到 Microsoft Fabric Data Warehouse。部分构造可以成功部署，另一些则因超出 Fabric Data Warehouse 的 T-SQL 支持范围而无法通过验证。
+question: Fabric Data Warehouse 不支持哪两种构造，必须重新设计？（选择两项。）
+options:
+- id: a
+  text: 递归查询（递归 CTE）
+- id: b
+  text: 用于增量 upsert 的 `MERGE` 语句
+- id: c
+  text: 数据库触发器和同义词
+- id: d
+  text: 维度表中的 `IDENTITY` 列
+answer:
+- a
+- c
+explanation:
+  correct: 递归查询（递归 CTE）以及触发器和同义词均列为 Fabric Data Warehouse T-SQL 支持范围内不支持的内容。因此，层级遍历应移至 ETL 或 Spark，审计逻辑应使用管道或存储过程。
+  wrong:
+    b: Fabric Data Warehouse 支持 `MERGE` 语法，并且该功能已正式发布。
+    d: Fabric Data Warehouse 支持在维度表中使用 `IDENTITY` 列生成代理键。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

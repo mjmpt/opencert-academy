@@ -1,0 +1,48 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在一次正式飞行控制警报逻辑检查中，一名参与者负责控制会议进度，在两名资深工程师发生分歧时进行调解，并确保初级评审人员可以放心地自由发言。
+question: 该参与者承担的是哪种正式评审角色？
+options:
+- id: a
+  text: 主持人（引导者）
+- id: b
+  text: 作者
+- id: c
+  text: 记录员
+- id: d
+  text: 经理
+answer:
+- a
+explanation:
+  correct: 主持人（引导者）负责有效开展评审会议、管理时间、调解冲突，并营造安全环境，让每位评审人员都能自由参与。
+  wrong:
+    b: 作者负责创建被评审的工作产品，并在之后修复其中的问题。
+    c: 记录员负责汇总异常，并记录评审决定和新发现的问题。
+    d: 经理决定是否开展评审并分配资源、预算和时间，而不是主持会议。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

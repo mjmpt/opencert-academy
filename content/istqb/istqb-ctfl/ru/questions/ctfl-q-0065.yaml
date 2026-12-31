@@ -1,0 +1,54 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Сборка CI неожиданно завершается с ошибкой, хотя тестовый скрипт не менялся. Выясняется, что коллега без ведома
+  команды обновил общий JSON файл ставок налога на стенде без контроля версий, из-за чего результаты регрессионного запуска
+  нельзя воспроизвести.
+question: Какая дисциплина специально предназначена для предотвращения неуправляемых изменений и сохранения целостности версий
+  тестовых материалов и сред?
+options:
+- id: a
+  text: Предположение об ошибках
+- id: b
+  text: Управление конфигурацией
+- id: c
+  text: Тестирование по контрольным спискам
+- id: d
+  text: Альфа тестирование
+answer:
+- b
+explanation:
+  correct: Управление конфигурацией однозначно идентифицирует элементы конфигурации, управляет их версиями и изменениями,
+    формирует базовые версии (код, тестовые скрипты, данные, файлы конфигурации, среды), чтобы результаты тестирования оставались
+    воспроизводимыми и трассируемыми.
+  wrong:
+    a: Предположение об ошибках прогнозирует вероятные дефекты на основе опыта, но не обеспечивает контроль версий общих файлов.
+    c: Контрольные списки помогают не забыть о тестовом покрытии, а не отслеживают редакции файлов.
+    d: Альфа тестирование проверяет функции до выпуска вместе с внутренними пользователями.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

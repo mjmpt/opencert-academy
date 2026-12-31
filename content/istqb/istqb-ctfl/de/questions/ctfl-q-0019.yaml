@@ -1,0 +1,51 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Nach einem chaotischen Sprint, in dem drei Hotfixes in die Produktion gelangt sind, trifft sich ein Scrum-Team zur
+  Sprint-Retrospektive. Tester zeigen Messwerte, laut denen instabile Testumgebungen 40 % der Prüfzeit beanspruchten.
+question: Was ist das Hauptziel, wenn Testprobleme in einer Retrospektive besprochen werden?
+options:
+- id: a
+  text: Ursachen für ineffiziente Prozesse zu erkennen und konkrete Verbesserungen für künftige Sprints zu vereinbaren.
+- id: b
+  text: Den einzelnen Ingenieuren, die die Hotfixes ausgelöst haben, die Schuld zuzuweisen.
+- id: c
+  text: Die Definition of Done durch spontane mündliche Freigaben zu ersetzen.
+- id: d
+  text: Während der Retrospektive live explorative Regressionstests auszuführen.
+answer:
+- a
+explanation:
+  correct: In Retrospektiven reflektiert das Team, was gut und weniger gut lief, untersucht Ursachen wiederkehrender Probleme
+    wie instabile Umgebungen und vereinbart umsetzbare Prozessverbesserungen.
+  wrong:
+    b: Einzelne zu beschuldigen, schwächt die psychologische Sicherheit und verhindert ehrliches Lernen über die Ursachen.
+    c: Retrospektiven stärken gemeinsame Standards wie die Definition of Done, statt sie abzuschaffen.
+    d: Eine Retrospektive dient der Überprüfung und Anpassung des Vorgehens. Sie ist keine Sitzung zur Testausführung.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

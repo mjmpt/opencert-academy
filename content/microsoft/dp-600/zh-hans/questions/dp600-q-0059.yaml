@@ -1,0 +1,50 @@
+id: dp600-q-0059
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: ETL 作业于 09:00 UTC 运行，并意外覆盖了 Fabric Data Warehouse 中 `dbo.dimension_customer` 的值。财务部门希望查看该表在 2026 年 3 月 31 日 08:30
+  UTC 时的原样状态，但不想还原单独的数据库备份。
+question: 哪条 T-SQL 查询可以检索 `dbo.dimension_customer` 在 2026 年 3 月 31 日 08:30 UTC 时的历史状态？
+options:
+- id: a
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (FOR TIMESTAMP AS OF '2026-03-31T08:30:00.000');`"
+- id: b
+  text: "`SELECT * FROM dbo.dimension_customer WHERE UpdatedAt <= '2026-03-31T08:30:00.000' WITH NOLOCK;`"
+- id: c
+  text: "`SELECT * FROM dbo.dimension_customer FOR SYSTEM_TIME ALL;`"
+- id: d
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (SNAPSHOT_RESTORE = '2026-03-31T08:30:00');`"
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse 支持使用查询提示 `OPTION (FOR TIMESTAMP AS OF 'YYYY-MM-DDTHH:MM:SS[.fff]')` 执行语句级时间旅行，该时间按 UTC 解读。
+  wrong:
+    b: '`WHERE UpdatedAt <= ...` 筛选条件仍然读取最新的已提交版本，此时被覆盖的行已经包含错误值。'
+    c: '`FOR SYSTEM_TIME ALL` 是 SQL Server 时态表语法，不是 Fabric Data Warehouse Delta 时间旅行语法。'
+    d: '`SNAPSHOT_RESTORE` 不是 Fabric Data Warehouse 中有效的 T-SQL 查询提示。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel
+  title: Time travel in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for timestamp as of
+  - utc
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - t-sql surface area
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

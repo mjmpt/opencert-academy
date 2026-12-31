@@ -1,0 +1,52 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Tim perangkat medis teregulasi menyiapkan rilis v2.4. Untuk lolos audit ISO, mereka harus membuktikan dengan tepat
+  versi setiap kebutuhan, berkas firmware biner, skrip uji otomatis, dan kumpulan data pengujian yang menghasilkan hasil lulus
+  tercatat.
+question: Konsep manajemen konfigurasi apa yang mengunci snapshot persetujuan ini untuk rilis dan audit?
+options:
+- id: a
+  text: Piagam pengujian
+- id: b
+  text: Partisi ekuivalensi
+- id: c
+  text: Baseline
+- id: d
+  text: Butir tindakan retrospektif
+answer:
+- c
+explanation:
+  correct: Baseline adalah snapshot item konfigurasi yang telah ditinjau dan disepakati secara formal pada suatu tonggak.
+    Baseline menjadi dasar stabil untuk pengujian, audit, reproduksi hasil, dan perubahan terkontrol berikutnya.
+  wrong:
+    a: Piagam pengujian memandu sesi pengujian eksploratori, bukan membekukan versi artefak.
+    b: Partisi ekuivalensi mengelompokkan nilai input yang setara dalam desain uji black-box.
+    d: Butir tindakan retrospektif mencatat peningkatan proses, bukan snapshot artefak yang dikunci.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

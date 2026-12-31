@@ -1,0 +1,47 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某组织既开发休闲益智游戏，也开发植入式心脏监护仪的配套应用。管理层询问为什么两个团队遵循的测试过程明显不同。
+question: CTFL v4.0 中列出的哪些两项情境因素直接解释了测试过程为何不同？请选择两项。
+options:
+- id: a
+  text: 要求每个项目不论产品风险如何都使用相同测试级别。
+- id: b
+  text: 业务领域特征，包括关键性、已识别风险和法律法规。
+- id: c
+  text: ISTQB 全球规定软件团队必须使用固定的迭代长度。
+- id: d
+  text: 项目约束，例如预算、进度和团队可用性。
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 强调业务领域（关键性、风险和法规）以及项目约束（预算、时间和资源）等情境因素，它们会影响测试过程的实施方式。
+  wrong:
+    a: 处处应用相同测试级别，会忽视情境依赖和风险差异。
+    c: ISTQB 并未规定固定的迭代长度或单一 SDLC 节奏。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

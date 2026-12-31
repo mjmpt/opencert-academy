@@ -1,0 +1,54 @@
+id: ctfl-q-0033
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: I revisori completano la preparazione individuale per una revisione tecnica di una specifica di webhook di pagamento
+  e registrano 14 possibili anomalie. Il team si riunisce per discuterle, concorda le modifiche necessarie e l'autore aggiorna
+  la specifica. Prima di chiudere formalmente la revisione resta un passaggio critico.
+question: Secondo il processo di revisione CTFL v4.0, quale attività avviene subito dopo la correzione e la segnalazione per
+  verificare la risoluzione e raccogliere metriche?
+options:
+- id: a
+  text: Ripetere da zero la revisione individuale di moduli non correlati.
+- id: b
+  text: Confermare che le anomalie siano state risolte correttamente, verificare i criteri di uscita e aggiornare lo stato
+    del prodotto di lavoro (correzione e segnalazione).
+- id: c
+  text: Aspettare che i reclami dei clienti mostrino se le correzioni hanno funzionato.
+- id: d
+  text: Saltare la conferma e fare subito merge perché l'autore ha già salvato le modifiche.
+answer:
+- b
+explanation:
+  correct: Nella fase finale del processo formale di revisione (pianificazione, avvio, revisione individuale, comunicazione
+    e analisi, correzione e segnalazione) si conferma che ogni anomalia è stata risolta, si verificano i criteri di uscita,
+    si aggiorna lo stato dei difetti e del prodotto di lavoro e si raccolgono metriche.
+  wrong:
+    a: Rivedere di nuovo da zero moduli non correlati spreca risorse al di fuori dell'ambito definito.
+    c: Aspettare i reclami dei clienti contraddice la finalità preventiva del test statico.
+    d: Chiudere una revisione senza confermare le correzioni e i criteri di uscita permette modifiche incomplete o non verificate.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

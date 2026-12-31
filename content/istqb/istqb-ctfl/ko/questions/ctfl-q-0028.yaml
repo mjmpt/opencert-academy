@@ -1,0 +1,49 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: QA 책임자는 현재 스테이징 빌드가 나올 때까지 어떤 것도 테스트하지 않는 물류 플랫폼에 정적 테스트를 도입하려 한다.
+question: 정적 테스트로 직접 평가할 수 없는 작업 산출물은 무엇인가?
+options:
+- id: a
+  text: 위험 화물 규칙을 설명하는 요구사항 명세
+- id: b
+  text: 데이터베이스 마이그레이션 스크립트와 아키텍처 다이어그램
+- id: c
+  text: 읽을 수 있는 명세나 코드가 없고 불투명한 실시간 어플라이언스로만 제공되는 암호화된 제3자 펌웨어
+- id: d
+  text: Python으로 작성된 자동 테스트 묶음
+answer:
+- c
+explanation:
+  correct: 거의 모든 사람이 읽을 수 있는 작업 산출물은 정적으로 테스트할 수 있다. 요구사항, 다이어그램, 코드, 테스트 스크립트, 계약 등이 해당한다. 그러나 검사 가능한 산출물이 없는 폐쇄적이고 읽을 수
+    없는 바이너리나 실시간 어플라이언스는 동적으로만 실행해 볼 수 있다.
+  wrong:
+    a: 요구사항 명세는 모호성을 검토하고 정적 분석을 적용하기에 좋은 초기 대상이다.
+    b: SQL 마이그레이션 스크립트와 아키텍처 다이어그램 모두 정적으로 검토하고 린트할 수 있다.
+    d: 테스트 스크립트도 동료 검토와 정적 린트가 가능한 코드 또는 텍스트 산출물이다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

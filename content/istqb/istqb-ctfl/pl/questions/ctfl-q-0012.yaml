@@ -1,0 +1,50 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Organizacja tworzy zarówno prostą grę logiczną, jak i aplikację towarzyszącą implantowanemu monitorowi pracy serca.
+  Kierownictwo pyta, dlaczego zespoły stosują wyraźnie różne procesy testowania.
+question: Które DWA czynniki kontekstowe wymienione w CTFL v4.0 bezpośrednio wyjaśniają różnicę między ich procesami testowania?
+  Wybierz DWIE odpowiedzi.
+options:
+- id: a
+  text: Wymóg, by każdy projekt stosował identyczne poziomy testów niezależnie od ryzyka produktu.
+- id: b
+  text: Cechy domeny biznesowej, w tym krytyczność, rozpoznane ryzyka i regulacje prawne.
+- id: c
+  text: Ogólnoświatowy wymóg ISTQB przypisujący zespołom stałą długość sprintów.
+- id: d
+  text: Ograniczenia projektu, takie jak budżet, harmonogram i dostępność zespołu.
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 wskazuje czynniki kontekstowe, takie jak domena biznesowa (krytyczność, ryzyka, regulacje) i ograniczenia
+    projektu (budżet, czas, zasoby), które dostosowują sposób realizacji procesu testowego.
+  wrong:
+    a: Stosowanie wszędzie identycznych poziomów testów ignoruje zależność od kontekstu i różnice ryzyka.
+    c: ISTQB nie narzuca stałej długości sprintów ani jednego rytmu cyklu życia oprogramowania.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

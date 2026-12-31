@@ -1,0 +1,53 @@
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 개발자는 결제 수수료 계산기의 단위 테스트가 문장 커버리지 100%를 달성했다고 보고하며 조건 결과 확인은 필요하지 않다고 주장합니다.
+question: CTFL v4.0 화이트박스 테스트에서 문장 커버리지 100%가 보장되도록 하려면, 100% ____ 커버리지를 달성해야 합니다. 반대 방향은 보장되지 않습니다. 정답은 영어 용어로 입력하세요.
+options:
+- id: a
+  text: smoke
+- id: b
+  text: branch
+- id: c
+  text: checklist
+- id: d
+  text: boundary
+answer:
+- b
+explanation:
+  correct: 브랜치 커버리지는 문장 커버리지보다 엄격하며 이를 포함합니다. 모든 조건 분기 결과를 실행하면 도달 가능한 모든 문장이 실행됩니다. 반면 모든 문장을 실행해도 비어 있거나 암묵적인 False 분기는
+    빠질 수 있습니다.
+  wrong:
+    a: 스모크 테스트는 빌드의 기본 상태를 확인하며 문장 커버리지를 포함하지 않습니다.
+    c: 체크리스트 기반 테스트는 경험 기반 기법이며 코드 커버리지 측정이 아닙니다.
+    d: 경계값 분석은 코드 문장이 아니라 입력 범위에 적용하는 블랙박스 기법입니다.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- branch
+fold_case: true

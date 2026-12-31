@@ -1,0 +1,49 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 产品负责人编写了一项待办事项：“作为车队调度员，我希望筛选延误的货运，以便尽早改派司机。”细化时，团队检查该故事是否独立、可协商、有价值、可估算、小且可测试。
+question: 在基于协作的测试方法中，INVEST 这个助记词有什么用途？
+options:
+- id: a
+  text: 它验证源代码是否通过静态安全扫描。
+- id: b
+  text: 它评估用户故事的质量，让团队在编码前确认故事清晰且可测试。
+- id: c
+  text: 它根据 JUnit 报告计算分支覆盖率百分比。
+- id: d
+  text: 它用自动化负载脚本取代验收准则。
+answer:
+- b
+explanation:
+  correct: INVEST 准则包括独立、可协商、有价值、可估算、小且可测试。团队借助这些准则协作编写用户故事，使故事能够交付明确价值，并能在冲刺期间通过具体方式验证。
+  wrong:
+    a: INVEST 用于评估待办列表中的用户故事，而不是静态代码安全扫描。
+    c: JUnit XML 报告跟踪自动化单元测试结果，不评估 INVEST 故事属性。
+    d: 优质用户故事应配有明确的验收准则，而不是用负载脚本取代验收准则。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

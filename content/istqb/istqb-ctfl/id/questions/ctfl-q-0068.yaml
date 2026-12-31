@@ -1,0 +1,53 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Seorang tester menemukan aplikasi tertutup tiba-tiba saat pembayaran di Android 14 dan membuat laporan cacat yang
+  hanya berisi judul 'Pembayaran rusak' serta komentar satu baris 'Segera perbaiki.' Pengembang mengembalikan tiket karena
+  meminta detail.
+question: Kombinasi detail apa yang paling penting ditambahkan agar pengembang dapat mendiagnosis dan memperbaiki cacat secara
+  efisien?
+options:
+- id: a
+  text: Langkah reproduksi yang tepat, hasil aktual dibandingkan hasil yang diharapkan, detail lingkungan dan versi, serta
+    log atau tangkapan layar yang relevan.
+- id: b
+  text: Alamat rumah pengembang, kecepatan sprint, dan anggaran makan siang tim.
+- id: c
+  text: Hanya penilaian tingkat keparahan Kritis tanpa detail reproduksi.
+- id: d
+  text: Tuntutan untuk menulis ulang seluruh layanan pembayaran dari awal.
+answer:
+- a
+explanation:
+  correct: Laporan cacat yang dapat ditindaklanjuti mencakup langkah reproduksi yang jelas, hasil yang diharapkan dan hasil
+    aktual, metadata lingkungan dan build (perangkat, sistem operasi, versi aplikasi), bukti seperti log atau tangkapan layar,
+    serta klasifikasi tingkat keparahan dan prioritas yang objektif.
+  wrong:
+    b: Informasi pribadi atau administratif yang tidak terkait tidak membantu siapa pun mereproduksi kerusakan teknis.
+    c: Label tingkat keparahan saja tidak memberi pengembang informasi untuk mengisolasi atau memperbaiki kegagalan.
+    d: Menuntut penulisan ulang total terlalu dini dan tidak profesional sebelum analisis akar penyebab dilakukan.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

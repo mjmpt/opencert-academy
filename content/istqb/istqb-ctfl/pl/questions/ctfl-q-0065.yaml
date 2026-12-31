@@ -1,0 +1,53 @@
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Kompilacja CI nieoczekiwanie kończy się błędem, mimo że nie zmieniono żadnego skryptu testowego. Analiza wykazuje,
+  że współpracownik po cichu zaktualizował wspólny plik JSON ze stawkami podatkowymi dla środowiska staging bez kontroli wersji,
+  przez co test regresji nie daje się odtworzyć.
+question: Która dyscyplina ma zapobiegać niezarządzanym zmianom i zachowywać integralność wersji elementów testów oraz środowisk?
+options:
+- id: a
+  text: Zgadywanie błędów
+- id: b
+  text: Zarządzanie konfiguracją
+- id: c
+  text: Testowanie oparte na listach kontrolnych
+- id: d
+  text: Testy alfa
+answer:
+- b
+explanation:
+  correct: Zarządzanie konfiguracją jednoznacznie identyfikuje elementy konfiguracji, wersjonuje je, kontroluje ich zmiany
+    i ustanawia linie bazowe (kod, skrypty testowe, dane testowe, pliki konfiguracyjne i środowiska), dzięki czemu wyniki
+    testów można odtworzyć i prześledzić.
+  wrong:
+    a: Zgadywanie błędów przewiduje prawdopodobne defekty na podstawie doświadczenia, ale nie wersjonuje wspólnych plików.
+    c: Listy kontrolne pomagają pamiętać o zakresie testów, ale nie śledzą wersji plików.
+    d: Testy alfa sprawdzają funkcje przed wydaniem wewnętrznie z udziałem użytkowników.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

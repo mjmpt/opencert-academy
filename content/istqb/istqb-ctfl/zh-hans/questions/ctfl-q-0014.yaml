@@ -1,0 +1,49 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某跨职能团队正在开发航空公司会员应用，并采用全员参与的方法。开发人员、测试人员和业务分析师共同细化用户故事、结对编写自动化测试，并共同承担质量责任。
+question: 以下哪项陈述准确反映了全员参与的方法？
+options:
+- id: a
+  text: 团队不再需要专门的测试知识。
+- id: b
+  text: 只有专职测试人员可以编写自动化检查或报告缺陷。
+- id: c
+  text: 禁止在发布就绪检查中聘请外部安全专家。
+- id: d
+  text: 任何具备必要技能的团队成员都可以执行任何任务，所有人共同对质量负责。
+answer:
+- d
+explanation:
+  correct: 在全员参与的方法中，整个团队共同承担质量责任，成员跨角色协作，任何具备所需技能的人都可以贡献于任何任务。
+  wrong:
+    a: 测试专长依然有价值，可以指导基于风险的策略、测试技术和质量辅导。
+    b: 把测试任务限制给专职测试人员会形成孤岛，与全员参与的方法相矛盾。
+    c: 如果较高独立性能带来价值，仍可以聘请渗透测试人员等独立专家。
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

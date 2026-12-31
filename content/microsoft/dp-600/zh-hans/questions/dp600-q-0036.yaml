@@ -1,0 +1,51 @@
+---
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: "某财务团队希望将现有 Power BI Import 语义模型中的整理表公开为 OneLake 中的 Delta 表，以便数据科学家在 PySpark 笔记本中读取。"
+question: "要通过 OneLake 集成导出这些 Delta 表，必须满足哪两项要求？（选择两项。）"
+options:
+- id: a
+  text: "工作区必须运行在 Power BI Premium (P) 或 Microsoft Fabric (F) 容量 SKU 上。"
+- id: b
+  text: "将 OneLake integration 切换为 On 后，必须至少运行一次手动或计划的语义模型刷新。"
+- id: c
+  text: "语义模型中的所有表都必须使用 DirectQuery 存储模式。"
+- id: d
+  text: "工作区必须分配 Premium Per User (PPU) 许可证。"
+answer:
+- a
+- b
+explanation:
+  correct: "语义模型 OneLake 集成要求使用 Power BI Premium P 或 Fabric F SKU（不支持 Pro、PPU 或 A/EM），并且仅在执行手动或计划刷新时将 Import 表导出为 Delta 文件。"
+  wrong:
+    c: "OneLake 集成会导出加载到内存中的 Import 模型表，不会导出仅使用 DirectQuery 的表。"
+    d: "Premium Per User (PPU) 不支持语义模型 OneLake 集成。"
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

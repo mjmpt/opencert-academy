@@ -1,0 +1,54 @@
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Pipeline CI menjalankan penganalisis kode statis pada setiap pull request di layanan penagihan Python. Alat menandai
+  cabang pengecualian yang tidak dapat dicapai dan kueri SQL tanpa parameter tanpa menjalankan aplikasi.
+question: Bagaimana pemeriksaan ini diklasifikasikan dan bagaimana perbandingannya dengan pengujian dinamis?
+options:
+- id: a
+  text: Ini pengujian dinamis karena berjalan otomatis di pipeline CI.
+- id: b
+  text: Ini pengujian statis yang langsung menemukan anomali dalam kode tanpa mengeksekusinya dan melengkapi pengujian dinamis.
+- id: c
+  text: Ini pengujian kegunaan yang menilai kepuasan pengguna akhir terhadap layar penagihan.
+- id: d
+  text: Ini sepenuhnya menggantikan pengujian dinamis sehingga pengujian integrasi tidak lagi diperlukan.
+answer:
+- b
+explanation:
+  correct: Pengujian statis memeriksa produk kerja melalui tinjauan atau alat analisis statis tanpa mengeksekusi kode. Pengujian
+    ini menemukan cacat secara langsung, seperti kode yang tidak dapat dicapai atau risiko injeksi SQL, dan melengkapi pengujian
+    dinamis yang mendeteksi kegagalan saat eksekusi.
+  wrong:
+    a: Otomatisasi saja tidak membuat pemeriksaan menjadi dinamis. Yang membedakan pengujian dinamis adalah objek pengujian
+      dieksekusi.
+    c: Pengujian kegunaan menilai kemudahan penggunaan antarmuka yang berjalan, bukan pola kode sumber.
+    d: Pengujian statis tidak dapat mengamati perilaku runtime seperti timeout jaringan atau kinerja saat dibebani, sehingga
+      pengujian dinamis tetap penting.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

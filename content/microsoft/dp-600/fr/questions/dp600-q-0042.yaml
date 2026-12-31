@@ -1,0 +1,51 @@
+id: dp600-q-0042
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un architecte examine une bibliothèque de scripts T-SQL proposée avant son déploiement dans Fabric Data Warehouse.
+question: Quelles DEUX fonctionnalités T-SQL sont prises en charge dans Fabric Data Warehouse ? (Choisissez-en deux.)
+options:
+- id: a
+  text: '`SELECT ... QUALIFY` pour filtrer directement les résultats des fonctions de fenêtrage'
+- id: b
+  text: '`GROUP BY ALL` sans répéter la liste de toutes les colonnes non agrégées'
+- id: c
+  text: Des déclencheurs de base de données exécutés automatiquement `AFTER INSERT`
+- id: d
+  text: Des synonymes pointant vers des vues interbases de données
+answer:
+- a
+- b
+explanation:
+  correct: Fabric Data Warehouse prend en charge `SELECT ... QUALIFY` et `GROUP BY ALL` (ainsi que `ORDER BY ALL` et `MERGE`).
+  wrong:
+    c: Les déclencheurs ne sont explicitement pas pris en charge dans Fabric Data Warehouse.
+    d: Les synonymes ne sont explicitement pas pris en charge dans Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - group by all
+  - triggers
+  - synonyms
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

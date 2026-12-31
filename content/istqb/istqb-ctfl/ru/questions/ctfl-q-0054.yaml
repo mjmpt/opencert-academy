@@ -1,0 +1,52 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Команда облачной системы расчета зарплаты готовит план системного тестирования. Руководитель тестирования указывает,
+  что тестирование можно начать только после успешного прохождения всех автоматизированных дымовых тестов, загрузки тестовых
+  данных в базы стенда и утверждения критериев приемки историй пользователя.
+question: Как в планировании тестирования CTFL v4.0 классифицируются эти предварительные условия?
+options:
+- id: a
+  text: Критерии входа
+- id: b
+  text: Критерии выхода
+- id: c
+  text: Приоритеты дефектов
+- id: d
+  text: Извлеченные уроки
+answer:
+- a
+explanation:
+  correct: Критерии входа определяют предварительные условия для начала конкретной тестовой активности, например, успешные
+    дымовые тесты, готовые среды, загруженные данные и проверяемые требования. В Agile они похожи на Definition of Ready.
+  wrong:
+    b: Критерии выхода определяют, что должно быть достигнуто для объявления тестовой активности завершенной. Они похожи на
+      Definition of Done.
+    c: Приоритет дефекта задает срочность исправления уже зарегистрированного дефекта с точки зрения бизнеса.
+    d: Извлеченные уроки фиксируют по завершении тестирования, а не как предварительные условия его начала.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

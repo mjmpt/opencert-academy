@@ -1,0 +1,49 @@
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 결제 정산 업그레이드를 준비하는 동안 팀은 각 인수 기준을 파생 테스트 조건, 테스트 케이스, 자동화 스크립트, 미해결 결함 보고서와 추적 플랫폼에서 연결합니다.
+question: 이 양방향 추적성을 유지하는 주된 이점은 무엇입니까?
+options:
+- id: a
+  text: 요구사항 변경 시 영향 분석을 지원하고 요구사항 커버리지를 감사할 수 있게 합니다.
+- id: b
+  text: 테스트 스크립트의 형상 관리 필요성을 없앱니다.
+- id: c
+  text: 자동 요구사항 분석으로 테스트 설계 기법을 대체합니다.
+- id: d
+  text: CI 파이프라인에서 단위 테스트가 더 빨리 실행되도록 보장합니다.
+answer:
+- a
+explanation:
+  correct: 양방향 추적성은 테스트 베이시스 항목을 테스트웨어 및 결함과 연결합니다. 이를 통해 요구사항 커버리지를 평가하고 변경의 영향을 빠르게 분석하며 감사 요건을 충족할 수 있습니다.
+  wrong:
+    b: 코드와 요구사항처럼 테스트웨어에도 버전을 지정하고 베이스라인을 관리해야 하므로 형상 관리는 여전히 필요합니다.
+    c: 추적성은 산출물을 연결할 뿐 체계적인 테스트 설계 기법을 대체하지 않습니다.
+    d: CI 실행 속도는 추적성 링크가 아니라 테스트 아키텍처와 환경 효율성에 좌우됩니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

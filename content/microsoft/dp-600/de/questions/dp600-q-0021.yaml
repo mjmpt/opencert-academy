@@ -1,0 +1,56 @@
+id: dp600-q-0021
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine BI-Leitung möchte eine standardisierte Power BI-Berichtsvorlage mit Berichtsseiten, visuellen Designs, DAX-Measures
+  und Power Query-Parametern verteilen, die keine geladenen Datenzeilen enthält, damit die Datei klein bleibt.
+question: 'Welche Dateierweiterung ersetzt beim Exportieren einer Power BI Desktop-Berichtsvorlage `.pbix`? (Mit oder ohne
+  führenden Punkt): `____`?'
+options:
+- id: a
+  text: .pbids
+- id: b
+  text: .pbit
+- id: c
+  text: .pbip
+- id: d
+  text: .tmdl
+answer:
+- b
+explanation:
+  correct: Power BI Desktop-Berichtsvorlagen verwenden die Erweiterung `.pbit`. Sie enthalten Berichtsseiten, Visuals, Modelldefinitionen,
+    Measures sowie Power Query-Abfragen und Parameter, aber keine geladenen Datenzeilen.
+  wrong:
+    a: '`.pbids`-Dateien enthalten nur einen einzelnen Verweis auf eine Datenquellenverbindung und keine Visuals, Measures
+      oder Abfragen.'
+    c: '`.pbip` ist eine Power BI Desktop-Projektdatei, die auf Klartextordner für die Git-Quellcodeverwaltung verweist.'
+    d: '`.tmdl`-Dateien enthalten einzelne Definitionen tabellarischer Modellmetadaten in einem `.pbip`-Projektordner.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+  - smaller than a power bi desktop report because templates don't contain any data
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- .pbit
+- pbit
+fold_case: true

@@ -1,0 +1,51 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebuah startup membeli rangkaian otomatisasi GUI end-to-end yang mahal setelah demo vendor menjanjikan 'zero manual
+  QA in 30 days.' Enam bulan kemudian, pengujian rusak setiap kali CSS diubah dan tidak ada yang memahami bahasa skrip kustomnya.
+question: DUA risiko otomatisasi pengujian yang dikenal dari materi CTFL v4.0 mana yang terjadi di startup ini? Pilih DUA.
+options:
+- id: a
+  text: Umpan balik regresi yang lebih cepat dan berulang di dalam CI.
+- id: b
+  text: Ekspektasi yang tidak realistis tentang kemampuan yang dapat dicapai alat otomatisasi.
+- id: c
+  text: Meremehkan waktu, biaya, dan keterampilan yang diperlukan untuk memelihara perangkat uji otomatis.
+- id: d
+  text: Konsistensi yang lebih baik dalam perbandingan data otomatis.
+answer:
+- b
+- c
+explanation:
+  correct: Risiko otomatisasi umum dalam CTFL v4.0 mencakup ekspektasi yang tidak realistis (mengharapkan QA manual menjadi
+    nol) dan meremehkan upaya berkelanjutan, biaya pemeliharaan, serta keterampilan teknis yang diperlukan untuk menjaga keandalan
+    pengujian.
+  wrong:
+    a: Umpan balik yang lebih cepat dan berulang adalah manfaat otomatisasi yang dijalankan dengan baik, bukan risiko.
+    d: Perbandingan data yang konsisten adalah manfaat otomatisasi, bukan pola kegagalan.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,137 @@
+[
+  [
+    "Eingefrorene DAX-Anteilsberechnung korrigieren",
+    "Eine Produktprofitabilitätsmatrix zeigt nach dem Speichern von [Total Revenue] in einer DAX-Variablen vor der Übergabe an CALCULATE(..., REMOVEFILTERS('Product')) in jeder Zeile 100 %. Stellen Sie den tatsächlichen Anteil am Gesamtumsatz wieder her.",
+    [
+      [
+        "dp600-q-0077",
+        "DAX-Ausdruck für den Anteil am Gesamtwert",
+        "CALCULATE(ProductRev, REMOVEFILTERS('Product'))",
+        "CALCULATE([Total Revenue], REMOVEFILTERS('Product'))",
+        "DIVIDE(ProductRev, ALLEXCEPT('Sales', 'Product'))",
+        "Eine DAX-Variable fixiert ihren ausgewerteten Wert, bevor CALCULATE den Filterkontext ändert.",
+        "Wenn Sie das Measure direkt in CALCULATE aufrufen, wird REMOVEFILTERS('Product') im bereinigten Kontext ausgewertet."
+      ]
+    ]
+  ],
+  [
+    "Stilles Direct Lake-Fallback verhindern",
+    "Executive-Dashboards mit Verbindung zu einem Fabric Warehouse werden deutlich langsamer, weil Abfragen geschützter CLS-Spalten unbemerkt von Direct Lake auf DirectQuery zurückfallen. Machen Sie das Fallback-Verhalten beim Testen sichtbar und beheben Sie die Abfrageverlangsamung.",
+    [
+      [
+        "dp600-q-0090",
+        "DirectLakeBehavior-Eigenschaft",
+        "Automatic",
+        "DirectLakeOnly",
+        "DirectQueryOnly",
+        "Wählen Sie die Einstellung, die explizite Fehler auslöst, statt das Fallback auf DirectQuery zu verbergen.",
+        "DirectLakeOnly macht nicht unterstützte Funktionen oder SQL-Sicherheitsauslöser für ein Fallback bei der Validierung sofort sichtbar."
+      ]
+    ]
+  ],
+  [
+    "Verlangsamte inkrementelle Aktualisierung reparieren",
+    "Nachdem für eine SQL Server-Importtabelle ein dreijähriges Archiv und eine gleitende Aktualisierung über zehn Tage aktiviert wurden, laufen geplante Aktualisierungen langsamer. Stellen Sie die Partitionsfilterung wieder her und erkennen Sie geänderte Zeilen zuverlässig.",
+    [
+      [
+        "dp600-q-0095",
+        "Spalte zur Erkennung von Datenänderungen",
+        "Die Partitionsspalte OrderDate wiederverwenden",
+        "Eine separate Auditspalte LastModifiedDateTime verwenden",
+        "Den ganzzahligen Primärschlüssel OrderID verwenden",
+        "Wählen Sie eine Datums- und Uhrzeitspalte, die sich von RangeStart und RangeEnd unterscheidet, um Aktualisierungen in vorhandenen Partitionen zu erkennen.",
+        "Eine separate Änderungszeitstempelspalte erkennt Zeilenänderungen und bewahrt das Abfrage-Folding von RangeStart und RangeEnd."
+      ]
+    ]
+  ],
+  [
+    "Lebenszyklus semantischer Modelle sicher automatisieren",
+    "Ein BI-Team verwaltet semantische Modelle mit Power BI Desktop-Projekten (.pbip) in Git und muss Änderungen über Dev, Test und Prod bereitstellen, ohne abhängige Executive-Berichte zu beschädigen.",
+    [
+      [
+        "dp600-q-0013",
+        "Umfang der Git-Integration",
+        "Nur einen Bericht pro Git-Repository synchronisieren",
+        "Den Workspace mit einem Branch und Ordner des Repositorys mit unterstützten Elementdefinitionen verbinden",
+        "OneLake-Parquetdatenzeilen direkt in Git speichern",
+        "Git verfolgt Elementmetadaten und Definitionen, nicht die unformatierten Tabellenzeilen.",
+        "Die Workspace-Git-Integration ordnet einen Branch und Unterordner unterstützten Fabric-Elementdefinitionen zu."
+      ],
+      [
+        "dp600-q-0016",
+        "Bereitstellungsvalidierung",
+        "Test überspringen und Production direkt überschreiben",
+        "Bereitstellungsregeln für Datenquellen je Phase konfigurieren und nachgelagerte Auswirkungen prüfen",
+        "Verbindungszeichenfolgen in Production nach jeder Veröffentlichung manuell bearbeiten",
+        "Bewahren Sie die Trennung der Phasen und prüfen Sie Abhängigkeiten vor der Bereitstellung.",
+        "Bereitstellungsregeln binden Verbindungen je Phase neu ein, während die Auswirkungsanalyse abhängige Berichte markiert."
+      ]
+    ]
+  ],
+  [
+    "Langsame Berichtsseite und VertiPaq-Speicherbedarf optimieren",
+    "Ein Finanzbericht mit 26 Visualisierungen reagiert bei jeder Interaktion fünf Sekunden verzögert. Sein Importmodell mit 60 Millionen Zeilen belegt wegen ungenutzter GUIDs, Zeitstempeln mit Millisekunden und unnötigem Auto date/time 8,5 GB RAM. Optimieren Sie beide Ebenen.",
+    [
+      [
+        "dp600-q-0084",
+        "Dauer von Other im Performance Analyzer",
+        "Zuerst alle DAX-Measures umschreiben",
+        "Visualisierungen auf der Seite zusammenfassen, um Konkurrenz um Threads zu verringern",
+        "Benutzerdefinierte Berichtdesigns deaktivieren",
+        "Other misst die Wartezeit von Measures hinter konkurrierenden Visualisierungen auf derselben Seite.",
+        "Durch das Entfernen überflüssiger Visualisierungen wird die Ausführungswarteschlange kürzer und die Wartezeit der Visualisierungen sinkt sofort."
+      ],
+      [
+        "dp600-q-0085",
+        "Maßnahmen zur VertiPaq-Reduzierung",
+        "Zahlen in Text umwandeln und Auto date/time aktiviert lassen",
+        "Unbenutzte GUID entfernen, Date und Hour trennen und eine einzige markierte Date-Tabelle verwenden",
+        "Für jeden Zeitstempel formatierte berechnete Textspalten hinzufügen",
+        "Reduzieren Sie Spalten mit hoher Kardinalität und verborgene Kalendertabellen je Spalte.",
+        "Das Entfernen von GUIDs, die Verringerung der Zeitstempelpräzision und das Deaktivieren von Auto date/time senken den RAM-Bedarf für Wörterbücher und Segmente deutlich."
+      ]
+    ]
+  ],
+  [
+    "Eine unternehmensweite Direct Lake-Analyseplattform bereitstellen",
+    "Sie führen eine Fabric-Analyselösung über mehrere Domänen ein: Analysten benötigen Spark- und Lakehouse-Zugriff mit den geringsten erforderlichen Berechtigungen, rohe Warehouse-Daten müssen sicher bereinigt werden, KQL-Telemetrie muss schnell bleiben und das Bereitstellungsmodell muss Delta-Tabellen aus mehreren Quellen ohne Fallback auf den SQL-Endpunkt kombinieren.",
+    [
+      [
+        "dp600-q-0001",
+        "Mindestens erforderliche Workspace-Rolle",
+        "Viewer",
+        "Contributor",
+        "Admin",
+        "Wählen Sie die niedrigste Rolle, mit der Notebooks und Lakehouse-Elemente erstellt und ausgeführt werden können, ohne Workspace-Berechtigungen zu verwalten.",
+        "Contributor ermöglicht das Erstellen und Ausführen von Elementen, ohne die Berechtigungsverwaltung von Admin freizugeben."
+      ],
+      [
+        "dp600-q-0062",
+        "KQL-Zeitreihenfilterung",
+        "Vor dem Filtern nach Zeitstempeln alle Spalten durchsuchen",
+        "Strenge Zeitbereichsfilter und where-Filter auf indizierte Spalten vor summarize anwenden",
+        "Alle Rohspalten zuerst in eine einzelne Zeichenfolge projizieren",
+        "Wenden Sie selektive Filter möglichst früh in der KQL-Pipeline an.",
+        "Wenn Zeitstempel- und Schlüsselspalten zuerst gefiltert werden, verringert sich die Menge der vor der Aggregation gescannten Extents."
+      ],
+      [
+        "dp600-q-0086",
+        "DAX-Prädikat für die Storage Engine",
+        "CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))",
+        "CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))",
+        "SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])",
+        "Vermeiden Sie Iterationen über die gesamte erweiterte Faktentabelle und erhalten Sie aktive Slicer.",
+        "KEEPFILTERS mit einem direkten Spaltenprädikat scannt ein Wörterbuch und schränkt die Ergebnisse mit den Slicern der Benutzer ein."
+      ],
+      [
+        "dp600-q-0092",
+        "Direct Lake-Modus für mehrere Quellen",
+        "Direct Lake on SQL analytics endpoint",
+        "Direct Lake on OneLake",
+        "Import with Auto date/time",
+        "Wählen Sie den Direct Lake-Modus, der mehrere Fabric-Elemente umfasst und ein DirectQuery-Fallback auf den SQL-Endpunkt vermeidet.",
+        "Direct Lake on OneLake liest Delta-Tabellen direkt über mehrere Fabric-Elemente hinweg, ohne Fallback auf den SQL-Endpunkt."
+      ]
+    ]
+  ]
+]

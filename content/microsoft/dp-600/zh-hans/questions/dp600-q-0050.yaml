@@ -1,0 +1,49 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某汇总表存储一家零售商每家门店的 `avg_order_value`。小型售货亭每天平均有 20 笔订单，旗舰店每天平均有 8,000 笔订单。区域主管对所有门店的 `avg_order_value` 求平均，得到不准确的区域数据。
+question: 分析工程师应如何重新设计汇总表？
+options:
+- id: a
+  text: 存储可加的组成数据 (`total_order_revenue` 和 `order_count`)，并在查询时计算 `SUM(total_order_revenue) / SUM(order_count)`。
+- id: b
+  text: 将 `avg_order_value` 替换为标准视图中的 `AVG(avg_order_value)`。
+- id: c
+  text: 存储前将 `avg_order_value` 四舍五入为最接近的整数。
+- id: d
+  text: 求平均值前对 `avg_order_value` 使用 `DISTINCT`。
+answer:
+- a
+explanation:
+  correct: 平均值不能在不同规模的组之间直接相加。持久化存储可加的分子和分母 (`total_order_revenue`、`order_count`)，便于在任何汇总层级计算准确的加权比率。
+  wrong:
+    b: 对预先计算的平均值再求平均，会让小型售货亭和大型旗舰店权重相同，保留原有数学错误。
+    c: 四舍五入会引入额外偏差，且无法修复权重问题。
+    d: 应用 DISTINCT 会丢弃平均值恰好相同的有效门店。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

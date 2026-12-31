@@ -1,0 +1,56 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Zwei Entwickler semantischer Modelle bearbeiten gleichzeitig verschiedene Tabellen in einem `.pbip`-Projekt in Git.
+  Sie möchten modulare Klartextdateien pro Tabelle, damit Pull Requests übersichtliche Diffs ohne Zusammenführungskonflikte
+  in einer einzigen großen JSON-Datei zeigen.
+question: Welches Serialisierungsformat und welche Ordnerstruktur für semantische Modelle sollte das Team im `.pbip`-Projekt
+  speichern?
+options:
+- id: a
+  text: TMDL-Format im Ordner `definition\`
+- id: b
+  text: TMSL-Format in einer einzelnen Datei `model.bim`
+- id: c
+  text: Binärformat `.pbix` in `.pbi\cache.abf`
+- id: d
+  text: Eine `.pbids`-Verbindungsdatei mit mehreren eingebetteten Tabellendefinitionen
+answer:
+- a
+explanation:
+  correct: Wenn das Team ein semantisches Modell in einem `.pbip`-Projekt im TMDL-Format speichert, entsteht der Ordner `definition\`
+    mit modularen, menschenlesbaren `.tmdl`-Dateien für jedes Objekt. Das vereinfacht Codeprüfungen deutlich und ermöglicht
+    paralleles Bearbeiten im Team.
+  wrong:
+    b: TMSL schreibt die gesamte Definition in eine einzelne JSON-Datei `model.bim`. Das erhöht die Konfliktgefahr bei gleichzeitigen
+      Änderungen.
+    c: '`.pbi\cache.abf` ist eine lokale binäre Datensicherung, die in Git ignoriert werden muss, und kein Format für die
+      Quellcodeverwaltung von Modellen.'
+    d: '`.pbids` speichert einen einzelnen Verweis auf eine Datenquellenverbindung und kann weder Tabellen noch Modelldefinitionen
+      enthalten.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

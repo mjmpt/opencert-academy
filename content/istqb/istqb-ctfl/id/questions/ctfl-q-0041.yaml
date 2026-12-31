@@ -1,0 +1,54 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: 'Portal layanan kesehatan mengevaluasi 3 kondisi biner untuk pengisian ulang resep daring: C1 (identitas pasien
+  terverifikasi), C2 (sisa pengisian ulang > 0), dan C3 (obat bukan zat terkendali). Jika C1 False, permintaan selalu ditolak
+  tanpa memedulikan C2 dan C3. Jika C1 True dan C2 False, permintaan ditolak tanpa memedulikan C3. Jika C1 dan C2 True, C3=True
+  menyetujui otomatis, sedangkan C3=False mengarahkan ke peninjauan dokter.'
+question: Berapa banyak kolom (aturan) dalam tabel keputusan yang diminimalkan dibandingkan tabel keputusan lengkap?
+options:
+- id: a
+  text: 3 aturan gabungan dibanding 6 aturan lengkap
+- id: b
+  text: 4 aturan gabungan dibanding 8 aturan lengkap
+- id: c
+  text: 5 aturan gabungan dibanding 8 aturan lengkap
+- id: d
+  text: 6 aturan gabungan dibanding 12 aturan lengkap
+answer:
+- b
+explanation:
+  correct: 'Dengan 3 kondisi biner, tabel lengkap memiliki 2^3 = 8 aturan. Penggabungan kombinasi don''t-care menghasilkan
+    4 aturan: (F,-,-) tolak (4 kombinasi), (T,F,-) tolak (2 kombinasi), (T,T,T) setujui otomatis (1 kombinasi), dan (T,T,F)
+    tinjauan dokter (1 kombinasi). Jumlahnya 4+2+1+1 = 8.'
+  wrong:
+    a: Tiga kondisi biner menghasilkan 8 kombinasi penuh, bukan 6, dan setelah penggabungan ada empat hasil aturan yang berbeda.
+    c: C1=F menggabungkan empat baris menjadi satu aturan dan (T,F,-) menggabungkan dua baris menjadi satu, sehingga tersisa
+      tepat 4 aturan, bukan 5.
+    d: Tiga kondisi biner tidak dapat menghasilkan 12 kombinasi.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

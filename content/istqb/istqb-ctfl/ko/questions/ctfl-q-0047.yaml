@@ -1,0 +1,49 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 커버리지 도구는 차량 경로 지정 서비스의 단위 테스트에서 브랜치 커버리지 100%를 보고합니다. 출시 일주일 후 필수 급증 요금 규칙 전체를 코딩하지 않아 큰 결함이 발생합니다.
+question: 이 사건에서 드러난 화이트박스 커버리지의 주요 한계는 무엇입니까?
+options:
+- id: a
+  text: 컴파일 언어의 `if` 문은 브랜치 커버리지 도구로 측정할 수 없다.
+- id: b
+  text: 브랜치 커버리지가 100%이면 CI 파이프라인에서 테스트 실행이 느려진다.
+- id: c
+  text: 브랜치 커버리지는 구현된 코드의 결함만 탐지할 수 있고 누락 기능이나 요구사항은 드러내지 못한다.
+- id: d
+  text: 화이트박스 테스트를 하려면 모든 블랙박스 인수 테스트를 비활성화해야 한다.
+answer:
+- c
+explanation:
+  correct: 화이트박스 기법은 실제로 존재하는 코드만 분석합니다. 전혀 구현하지 않은 요구사항과 같은 누락 결함은 찾을 수 없으므로, 빠진 로직을 찾으려면 명세 기반 블랙박스 테스트도 필요합니다.
+  wrong:
+    a: 커버리지 도구는 인터프리터 언어와 컴파일 언어 모두에서 조건 브랜치를 처리합니다.
+    b: 커버리지 측정은 누락된 비즈니스 규칙을 설명하지 못합니다.
+    d: 화이트박스와 블랙박스 기법은 서로 보완하므로 함께 사용해야 합니다.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

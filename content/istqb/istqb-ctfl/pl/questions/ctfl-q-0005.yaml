@@ -1,0 +1,55 @@
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Silnik rezerwacji lotniczych obciąża klientów podwójnie, gdy podczas płatności naciskają przycisk Wstecz w przeglądarce.
+  Analiza po incydencie odtwarza łańcuch od błędu człowieka podczas projektowania do widocznej awarii procesu płatności.
+question: W łańcuchu przyczynowym CTFL błąd człowieka wprowadza ____ do produktu pracy, który po wykonaniu może spowodować
+  awarię. Wpisz angielski termin.
+options:
+- id: a
+  text: defect
+- id: b
+  text: metric
+- id: c
+  text: baseline
+- id: d
+  text: retrospective
+answer:
+- a
+explanation:
+  correct: Błędy człowieka powodują defekty (zwane też usterkami lub bugami) w produktach pracy, takich jak kod lub specyfikacje.
+    Gdy wadliwy artefakt zostanie wykonany w warunkach wyzwalających, może spowodować awarię.
+  wrong:
+    b: Miara to pomiar używany do monitorowania postępu lub jakości, a nie niedoskonałość produktu pracy.
+    c: Linia bazowa to zatwierdzona wersja referencyjna objęta kontrolą konfiguracji.
+    d: Retrospektywa to spotkanie zespołu służące identyfikacji usprawnień procesu.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- defect
+- bug
+- fault
+fold_case: true

@@ -1,0 +1,54 @@
+id: dp600-q-0052
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Analyst führt `SELECT COUNT(*) FROM silver.customers WHERE country_code <> 'CA';` aus und erwartet alle nicht
+  kanadischen Kunden, darunter 1.200 neu importierte Kontakte mit `country_code` gleich `NULL`. Das Abfrageergebnis enthält
+  genau 1.200 Zeilen zu wenig.
+question: Warum wurden diese 1.200 Zeilen ausgeschlossen, und wie sollte der Filter formuliert werden?
+options:
+- id: a
+  text: Bei der dreiwertigen SQL-Logik ergibt `NULL <> 'CA'` den Wert UNKNOWN. Verwende `WHERE country_code <> 'CA' OR country_code
+    IS NULL` (oder `COALESCE(country_code, '') <> 'CA'`).
+- id: b
+  text: Fabric SQL ignoriert `<>` bei Zeichenfolgenspalten. Ersetze es durch `HAVING`.
+- id: c
+  text: Delta Lake löscht Zeilen mit NULL-Werten automatisch während `COUNT(*)`.
+- id: d
+  text: Verwende `WHERE country_code = NULL`, um fehlende Werte einzuschließen.
+answer:
+- a
+explanation:
+  correct: SQL verwendet dreiwertige Logik. Da `NULL <> 'CA'` den Wert UNKNOWN ergibt, erfüllt die Bedingung für diese Zeilen
+    nicht das Prädikat in `WHERE`. Um sie einzubeziehen, muss der Filter NULL-Werte ausdrücklich mit `IS NULL` behandeln oder
+    sie mit `COALESCE` ersetzen.
+  wrong:
+    b: '`<>` funktioniert bei Zeichenfolgenspalten normal. `HAVING` filtert Gruppen nach der Aggregation.'
+    c: Delta Lake behält Zeilen mit `NULL`-Werten regulär bei.
+    d: '`country_code = NULL` ergibt immer UNKNOWN und liefert keine Zeilen. Verwende `IS NULL`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: В проекте страхового портала выясняется, что сторонний поставщик электронной подписи PDF задержит поставку SDK на
+  три недели. Чтобы сохранить график выпуска, руководитель проекта меняет объем спринта и готовит прототип резервной библиотеки
+  с открытым исходным кодом.
+question: Какой тип риска контролируется и какова главная цель этого действия?
+options:
+- id: a
+  text: Риск проекта, контролируемый изменением графика и альтернативным техническим планом.
+- id: b
+  text: Риск продукта, снижаемый дополнительными исследовательскими тестами удобства использования.
+- id: c
+  text: Ошибка базовой конфигурации, исправленная статическим анализом кода.
+- id: d
+  text: Дефект ветви при структурном тестировании, устраненный рефакторингом логики цикла.
+answer:
+- a
+explanation:
+  correct: Поздняя поставка поставщиком является риском проекта (поставщика), угрожающим графику и целям. Перестановка задач
+    и подготовка альтернативной библиотеки снижают риск для поставки проекта.
+  wrong:
+    b: Задержка графика поставщика является риском проекта, а не характеристикой удобства использования ПО.
+    c: Несоответствие базовой конфигурации или проблема статического анализа кода не описаны.
+    d: Описана задержка поставки от поставщика, а не дефект цикла в исходном коде.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

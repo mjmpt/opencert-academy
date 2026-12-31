@@ -1,0 +1,63 @@
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe Opérations diffuse 50,000 événements par seconde vers une base KQL Eventhouse. Les scientifiques des
+  données veulent que seule la table agrégée `HourlyAlerts` soit disponible dans OneLake comme table Delta pour l’entraînement
+  PySpark, sans exposer les journaux de débogage bruts à haut débit.
+question: Comment l’ingénieur doit-il configurer OneLake availability, et quel comportement de latence l’équipe doit-elle
+  prévoir ?
+options:
+- id: a
+  text: Activez OneLake availability au niveau de la table, uniquement sur `HourlyAlerts` ; prévoyez un léger délai de regroupement
+    adaptatif par rapport aux requêtes KQL en direct.
+- id: b
+  text: Activez OneLake availability dans tout le locataire et prévoyez le même délai que les étendues KQL en direct.
+- id: c
+  text: Écrivez chaque jour un export CSV du jeu de requêtes KQL dans le dossier Files d’Eventhouse.
+- id: d
+  text: Désactivez les stratégies de rétention KQL pour conserver définitivement les données Delta OneLake sans frais.
+answer:
+- a
+explanation:
+  correct: Activez OneLake availability uniquement au niveau de la table `HourlyAlerts`. Prévoyez un léger délai dû au regroupement
+    adaptatif par rapport aux requêtes KQL en direct.
+  wrong:
+    b: OneLake availability se configure par base de données KQL ou par table, pas à l’échelle du locataire, et utilise le
+      regroupement adaptatif plutôt que des écritures synchrones sans délai.
+    c: Les exports CSV manuels ou scriptés dupliquent la gestion du stockage et contournent l’intégration Delta native de
+      OneLake.
+    d: OneLake availability respecte automatiquement la stratégie de rétention de la base KQL ; désactiver la rétention gonfle
+      inutilement le stockage opérationnel.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

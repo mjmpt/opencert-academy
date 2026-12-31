@@ -1,0 +1,56 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Un développeur corrige le défaut n° 418 : un indicateur d’exonération de TVA était ignoré sur les factures interentreprises.
+  Avant d’approuver la version candidate, l’ingénieure QA relance le scénario de facture qui avait échoué et exécute aussi
+  une suite ciblée couvrant la facturation, la comptabilisation au grand livre et la génération des reçus PDF.'
+question: Quelle paire de types de test l’ingénieure QA exécute-t-elle ?
+options:
+- id: a
+  text: Un test de régression pour le défaut n° 418 et un test statique des reçus PDF.
+- id: b
+  text: Un test de performance pour le défaut n° 418 et un test de portabilité de la comptabilisation au grand livre.
+- id: c
+  text: Un test de fumée pour le défaut n° 418 et un test alpha de la facturation.
+- id: d
+  text: Un test de confirmation pour le défaut n° 418 et un test de régression de la facturation, du grand livre et des reçus
+    PDF.
+answer:
+- d
+explanation:
+  correct: 'Relancer le test qui avait échoué confirme que le défaut n° 418 a été corrigé correctement : c’est un test de
+    confirmation. Tester les fonctions voisines de facturation, de grand livre et de reçus vérifie que la modification n’a
+    pas cassé de fonctionnalités inchangées : c’est un test de régression.'
+  wrong:
+    a: Cette réponse inverse la définition du test de confirmation et qualifie à tort de statiques des vérifications dynamiques
+      de PDF.
+    b: Aucune de ces activités ne mesure la charge ou le débit, ni la portabilité entre plateformes.
+    c: Un test de fumée vérifie le bon fonctionnement de base au démarrage. Un test alpha fait intervenir des utilisateurs
+      potentiels pour évaluer l’aptitude métier.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

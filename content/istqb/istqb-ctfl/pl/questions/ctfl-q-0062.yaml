@@ -1,0 +1,51 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: 'Dwa tygodnie po rozpoczęciu czterotygodniowej fazy testów systemowych kierownik testów zbiera metryki: wykonano
+  35% zaplanowanych testów wobec 55% przewidzianych na ten moment, nadal otwartych jest 12 defektów o wysokim priorytecie,
+  a średni czas naprawy defektu wynosi cztery dni.'
+question: Które działanie porównuje rzeczywisty postęp testów z planem, aby wykryć odchylenia?
+options:
+- id: a
+  text: Implementacja testów
+- id: b
+  text: Projektowanie testów
+- id: c
+  text: Monitorowanie testów
+- id: d
+  text: Audyt konfiguracji
+answer:
+- c
+explanation:
+  correct: Monitorowanie testów stale zbiera i sprawdza informacje o działaniach testowych oraz porównuje rzeczywisty postęp
+    i metryki jakości z zaplanowanymi wartościami docelowymi.
+  wrong:
+    a: Implementacja testów przygotowuje skrypty, dane i harmonogramy wykonania.
+    b: Projektowanie testów wyprowadza przypadki testowe i elementy pokrycia z warunków testowych.
+    d: Audyt konfiguracji weryfikuje kompletność i spójność wersjonowanych elementów konfiguracji.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

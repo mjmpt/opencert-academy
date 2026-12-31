@@ -1,0 +1,51 @@
+id: dp600-q-0039
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique veut créer un objet T-SQL réutilisable dans Fabric Data Warehouse. Il doit accepter les
+  paramètres `@StartDate` et `@RegionCode` et être directement joint dans la clause `FROM` ou `CROSS APPLY` de l’appelant.
+question: Quel objet SQL l’ingénieur doit-il créer ?
+options:
+- id: a
+  text: Une vue standard
+- id: b
+  text: Une fonction table en ligne (iTVF)
+- id: c
+  text: Une procédure stockée
+- id: d
+  text: Un synonyme
+answer:
+- b
+explanation:
+  correct: Une fonction table en ligne accepte des paramètres et renvoie une expression de table que l’appelant peut référencer
+    directement dans les clauses FROM, JOIN ou CROSS APPLY.
+  wrong:
+    a: Les vues SQL standard n’acceptent pas de paramètres d’exécution.
+    c: Les procédures stockées sont appelées avec EXEC et ne peuvent pas être jointes directement dans une clause FROM.
+    d: Les synonymes ne sont pas pris en charge dans Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql?view=fabric
+  title: CREATE FUNCTION (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create function
+  - table-valued
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=fabric
+  title: CREATE VIEW (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create view
+  - virtual table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

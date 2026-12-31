@@ -1,0 +1,49 @@
+id: dp600-q-0064
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 基于一个包含数十亿行的 Eventhouse 表构建的 KQL 查询集仪表板，每次刷新耗时超过 25 秒。团队根据 Microsoft 的 KQL 性能最佳做法检查查询。
+question: 以下哪两种做法有助于降低 KQL 查询延迟？（选择两项。）
+options:
+- id: a
+  text: 在联接或聚合之前，尽早使用 `where` 子句按时间范围和已编制索引的列筛选数据量。
+- id: b
+  text: 即使处于活动数据库中，也始终使用完整的 `cluster(...).database(...).TableName` 语法限定本地表名。
+- id: c
+  text: 使用不带限定符的本地表名；查询当前数据库中的实体时，避免添加多余的限定引用。
+- id: d
+  text: 将所有 `has` 替换为 `contains`，以利用 KQL 的倒排词项索引。
+answer:
+- a
+- c
+explanation:
+  correct: Microsoft 的 KQL 最佳做法明确建议尽早使用 `where` 筛选条件减少要处理的数据，并且在查询当前数据库中的本地实体时避免冗余的限定引用。
+  wrong:
+    b: 对于本地表，明确不建议使用多余的完整群集和数据库限定引用。
+    d: 倒排词项索引可加速 `has`，而非 `contains`；用 `contains` 替换 `has` 会降低字符串筛选性能。
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - avoid using redundant qualified references
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

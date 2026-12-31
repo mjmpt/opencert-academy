@@ -1,0 +1,49 @@
+id: dp600-q-0048
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位数据工程师维护一个夜间运行的 Fabric Data Warehouse 管道，该管道从 `stg.order_updates` 执行 `MERGE INTO gold.FactOrders`。
+question: 哪两项做法可以避免运行时故障和不必要的 Delta 文件重写？（选择两项。）
+options:
+- id: a
+  text: 运行 `MERGE` 前，按匹配键 (`order_id`) 对 `stg.order_updates` 去重。
+- id: b
+  text: 为 `WHEN MATCHED` 添加变更检测谓词，避免重写未更改的行。
+- id: c
+  text: 删除 `ON` 匹配条件，以便一起更新所有行。
+- id: d
+  text: 删除 `gold.FactOrders` 并将其重新创建为物化视图。
+answer:
+- a
+- b
+explanation:
+  correct: 多个源行匹配同一个目标行会导致 `MERGE` 失败，因此暂存表的键必须唯一。为 `WHEN MATCHED` 添加变更检测条件可避免重写相同的 Parquet 行，从而节省 Fabric 容量单位。
+  wrong:
+    c: T-SQL MERGE 要求提供有效的 ON 谓词来匹配源行和目标行。
+    d: Fabric Data Warehouse 不支持物化视图。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - synchronize new and changed rows
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - materialized views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

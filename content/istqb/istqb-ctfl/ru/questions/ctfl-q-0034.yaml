@@ -1,0 +1,51 @@
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Тестировщица располагает только общедоступной пользовательской документацией сайта электронной торговли и его интерфейсом
+  оформления заказа. Исходный код и внутренняя архитектура ей недоступны. Она проектирует тесты только на основе входных данных
+  и ожидаемых наблюдаемых результатов.
+question: Какую категорию техник тестирования она применяет?
+options:
+- id: a
+  text: Техники тестирования «белого ящика» (основанные на структуре)
+- id: b
+  text: Техники статического анализа кода
+- id: c
+  text: Техники тестирования «черного ящика» (основанные на спецификации)
+- id: d
+  text: Техники инструментирования покрытия ветвей
+answer:
+- c
+explanation:
+  correct: Техники тестирования «черного ящика» (основанные на спецификации) выводят условия и тестовые случаи из внешних
+    спецификаций, требований или описанного поведения, не проверяя внутреннюю структуру или исходный код.
+  wrong:
+    a: Техники «белого ящика» опираются на внутренний код, архитектуру или структуру потока управления.
+    b: Статический анализ кода непосредственно проверяет исходный код без запуска системы.
+    d: Инструментирование покрытия ветвей относится к измерениям выполнения «белого ящика».
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

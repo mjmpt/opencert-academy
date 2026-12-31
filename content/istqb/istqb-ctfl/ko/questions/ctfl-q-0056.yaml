@@ -1,0 +1,48 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 전자상거래 서비스의 긴급 수정 작업 시간이 끝나기까지 4시간밖에 남지 않았습니다. 테스트 리드는 체크아웃 세금 계산과 카드 승인을 먼저 자동 및 수동으로 확인하고, 뉴스레터 배너 정렬은 마지막에 확인하도록
+  지시합니다.
+question: 테스트 리드가 적용하는 테스트 케이스 우선순위 전략은 무엇입니까?
+options:
+- id: a
+  text: 커버리지 기반 우선순위 지정
+- id: b
+  text: 위험 기반 우선순위 지정
+- id: c
+  text: 알파벳순 우선순위 지정
+- id: d
+  text: 무작위 섞기 우선순위 지정
+answer:
+- b
+explanation:
+  correct: 위험 기반 우선순위 지정은 시간 제약이 있을 때 심각한 결함을 일찍 발견할 수 있도록 가장 위험한 업무 기능(체크아웃 세금 계산과 결제 승인)을 다루는 테스트를 먼저 실행합니다.
+  wrong:
+    a: 커버리지 기반 우선순위 지정은 업무 위험 노출이 아니라 달성한 코드 또는 요구사항 커버리지를 기준으로 테스트 순서를 정합니다.
+    c: 알파벳순은 결함 발생 가능성과 업무 영향을 전혀 고려하지 않습니다.
+    d: 무작위 순서는 중요한 금융 오류를 조기에 발견하지 못할 위험을 줄여 주지 않습니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

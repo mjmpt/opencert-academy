@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: "Bei den letzten vier Releases einer E-Commerce-Plattform lief exakt dieselbe nächtliche Regressionstestsuite unverändert. In den vergangenen sechs Wochen wurden keine neuen Defekte gefunden. Käufer melden jedoch weiterhin Checkout-Probleme in neu hinzugefügten Gutscheinabläufen."
+question: "Welches Testprinzip erklärt am besten, warum die vorhandene Regressionstestsuite keine neuen Defekte mehr findet?"
+options:
+  - { id: a, text: "Vollständiges Testen ist unmöglich." }
+  - { id: b, text: "Trugschluss der Fehlerfreiheit." }
+  - { id: c, text: "Defekte häufen sich an bestimmten Stellen." }
+  - { id: d, text: "Tests nutzen sich ab." }
+answer: [d]
+explanation:
+  correct: "Das Prinzip „Tests nutzen sich ab“ (früher Pestizid-Paradoxon genannt) besagt, dass unveränderte Wiederholungen derselben Tests irgendwann keine neuen Defekte mehr aufdecken. Tests müssen überprüft, aktualisiert und für geänderten Code sowie neue Risiken erweitert werden."
+  wrong:
+    a: "Vollständiges Testen beschreibt, warum sich nicht jede Eingabekombination testen lässt. Es erklärt nicht den Wirkungsverlust einer unveränderten Suite im Lauf der Zeit."
+    b: "Der Trugschluss der Fehlerfreiheit warnt davor, dass fehlerfreie Software dennoch nutzlos sein kann, wenn sie Nutzerbedürfnisse verfehlt."
+    c: "Die Häufung von Defekten bedeutet, dass die meisten Defekte in einem kleinen Teil der Module auftreten."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

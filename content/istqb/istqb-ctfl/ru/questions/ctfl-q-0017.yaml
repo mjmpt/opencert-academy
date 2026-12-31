@@ -1,0 +1,53 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Команда облачного SaaS внедряет DevOps с разработкой на основе trunk и непрерывной интеграцией. Каждый коммит запускает
+  автоматические модульные, компонентные интеграционные и контрактные тесты API за восемь минут до развертывания в staging.
+question: Как подход DevOps в первую очередь меняет тестирование?
+options:
+- id: a
+  text: Он переносит все тестирование в один ручной этап непосредственно перед квартальным выпуском.
+- id: b
+  text: Он заменяет мониторинг и наблюдаемость в производственной среде письменными спецификациями тестов.
+- id: c
+  text: Он устраняет необходимость нефункциональных проверок, например безопасности и производительности.
+- id: d
+  text: Он использует автоматизированные тесты в конвейере CI/CD для быстрой непрерывной обратной связи и общей ответственности
+    за качество.
+answer:
+- d
+explanation:
+  correct: DevOps включает быстрые автоматизированные тесты в конвейеры CI/CD, быстро сообщает о результатах изменений кода
+    и способствует общей ответственности разработки, QA и эксплуатации.
+  wrong:
+    a: Перенос тестирования в один поздний ручной барьер противоречит непрерывной поставке DevOps.
+    b: DevOps дополняет тесты конвейера мониторингом и наблюдаемостью в производственной среде, а не заменяет их.
+    c: Зрелые конвейеры DevOps активно включают нефункциональные проверки, например сканирование безопасности и базовые показатели
+      производительности.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

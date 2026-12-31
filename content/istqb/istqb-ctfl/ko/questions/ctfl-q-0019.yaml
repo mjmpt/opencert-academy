@@ -1,0 +1,49 @@
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 핫픽스 세 건이 운영 환경에 반영된 혼란스러운 스프린트가 끝난 뒤 Scrum 팀이 스프린트 회고를 연다. 테스터들은 테스트 환경 불안정으로 검증 시간의 40%가 소모됐다는 지표를 공유한다.
+question: 회고에서 테스트 문제를 논의하는 주된 목적은 무엇인가?
+options:
+- id: a
+  text: 프로세스 비효율의 근본 원인을 찾아 향후 스프린트를 위한 구체적 개선에 합의한다.
+- id: b
+  text: 핫픽스를 발생시킨 엔지니어 개인에게 책임을 돌린다.
+- id: c
+  text: Definition of Done을 즉흥적인 구두 승인으로 대체한다.
+- id: d
+  text: 회고 회의 중 탐색적 회귀 테스트를 실행한다.
+answer:
+- a
+explanation:
+  correct: 회고에서는 잘된 점과 그렇지 않은 점을 돌아보고, 반복되는 문제의 근본 원인을 파악하며, 실행 가능한 프로세스 개선에 합의한다.
+  wrong:
+    b: 개인을 탓하면 심리적 안전성이 약해지고 근본 원인을 솔직히 학습하기 어렵다.
+    c: 회고는 Definition of Done 같은 공동 기준을 버리는 대신 강화한다.
+    d: 회고는 테스트 실행 회의가 아니라 점검하고 조정하는 논의다.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

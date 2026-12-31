@@ -1,0 +1,52 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Zespół płacowy w chmurze przygotowuje plan testów systemowych. Kierownik testów zapisuje, że testowanie może się
+  rozpocząć dopiero po przejściu automatycznych testów dymnych, przygotowaniu baz danych środowiska staging i zatwierdzeniu
+  kryteriów akceptacji historyjek użytkownika.
+question: Jak te warunki wstępne klasyfikuje planowanie testów CTFL v4.0?
+options:
+- id: a
+  text: Kryteria wejścia
+- id: b
+  text: Kryteria wyjścia
+- id: c
+  text: Priorytety defektów
+- id: d
+  text: Wnioski z doświadczeń
+answer:
+- a
+explanation:
+  correct: Kryteria wejścia określają warunki wstępne wymagane do rozpoczęcia działania testowego, takie jak pomyślne testy
+    dymne, gotowe środowiska, przygotowane dane i testowalne wymagania. W Agile przypominają Definition of Ready.
+  wrong:
+    b: Kryteria wyjścia określają, co trzeba osiągnąć, aby uznać działanie testowe za zakończone. Są podobne do Definition
+      of Done.
+    c: Priorytet defektu określa pilność biznesową naprawy już zgłoszonego defektu.
+    d: Wnioski z doświadczeń zapisuje się po zakończeniu testów, a nie jako warunki ich rozpoczęcia.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un team QA che verifica il controller incorporato di un termostato IoT deve testare codice complesso per il controllo
+  della temperatura. I requisiti sono di alto livello, ma la certificazione normativa richiede di dimostrare che i rami interni
+  sono stati eseguiti.
+question: Quale categoria di tecniche di test usa specificamente la struttura interna del codice per derivare i test e misurare
+  la copertura?
+options:
+- id: a
+  text: Tecniche di test basate sull'esperienza
+- id: b
+  text: Approcci di test collaborativi
+- id: c
+  text: Test di transizione di stato
+- id: d
+  text: Tecniche di test white-box
+answer:
+- d
+explanation:
+  correct: Le tecniche di test white-box (basate sulla struttura) esaminano la struttura interna del codice, l'architettura
+    o i flussi di dati per derivare i test e misurare la copertura, per esempio di istruzioni e rami.
+  wrong:
+    a: Le tecniche basate sull'esperienza si affidano all'intuizione del tester, alle liste di controllo e alla conoscenza
+      dei difetti passati, non alla struttura del codice.
+    b: Gli approcci collaborativi allineano i team sulle storie utente e sui criteri di accettazione condivisi prima o durante
+      la scrittura del codice.
+    c: Il test di transizione di stato è una tecnica black-box che modella stati, eventi e transizioni.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

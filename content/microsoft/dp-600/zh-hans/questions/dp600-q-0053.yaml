@@ -1,0 +1,51 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一位 SQL Server 架构师为新的 Fabric Data Warehouse 设计表 DDL，之后这些表将与通过 Lakehouse SQL 分析终结点公开的表进行跨库联接。
+question: 架构师必须考虑 Fabric Data Warehouse 的哪两项数据类型规则？（选择两项。）
+options:
+- id: a
+  text: '`uniqueidentifier` 列无法在 SQL 分析终结点读取，并会导致跨库联接失败（应改用 `VARCHAR(36)` 或整数键）。'
+- id: b
+  text: '`datetime2` 和 `time` 的精度限制为 6 位小数（微秒）。'
+- id: c
+  text: '`varchar(max)` 可在 Warehouse 表中支持无限长度的 2 GB 字符串。'
+- id: d
+  text: '`nvarchar` 和 `money` 是建议使用的持久化 Warehouse 列类型。'
+answer:
+- a
+- b
+explanation:
+  correct: 在 Fabric Data Warehouse 中，`uniqueidentifier` 以二进制形式存储于 Delta Parquet，无法通过 SQL 分析终结点读取；`datetime2` 和 `time` 支持的小数秒精度最多为
+    6 位。
+  wrong:
+    c: 在 Fabric Data Warehouse 中，持久化表的 `varchar(max)` 和 `varbinary(max)` 存储上限为 16 MB。
+    d: Fabric Data Warehouse 的表不支持 `nvarchar` 和 `money`；应改用 `varchar` 和 `decimal`。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

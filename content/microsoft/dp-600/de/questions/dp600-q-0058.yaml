@@ -1,0 +1,56 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Team migriert ältere SQL-Server-Berichtsskripts in ein Microsoft Fabric Data Warehouse. Einige Konstrukte werden
+  erfolgreich bereitgestellt, während andere die Validierung nicht bestehen, weil sie außerhalb des T-SQL-Funktionsumfangs
+  von Fabric Data Warehouse liegen.
+question: Welche ZWEI Konstrukte werden in Fabric Data Warehouse NICHT unterstützt und müssen neu entworfen werden? (Wählen
+  Sie zwei aus.)
+options:
+- id: a
+  text: Rekursive Abfragen (rekursive CTEs)
+- id: b
+  text: '`MERGE`-Anweisungen für inkrementelle Upserts'
+- id: c
+  text: Datenbanktrigger und Synonyme
+- id: d
+  text: '`IDENTITY`-Spalten in Dimensionstabellen'
+answer:
+- a
+- c
+explanation:
+  correct: Rekursive Abfragen (rekursive CTEs) sowie Trigger und Synonyme sind im T-SQL-Funktionsumfang von Fabric Data Warehouse
+    als nicht unterstützt aufgeführt. Daher muss die Hierarchienavigation in ETL oder Spark verlagert werden, und die Auditlogik
+    muss Pipelines oder gespeicherte Prozeduren verwenden.
+  wrong:
+    b: Die `MERGE`-Syntax wird in Fabric Data Warehouse unterstützt und ist allgemein verfügbar.
+    d: '`IDENTITY`-Spalten werden in Fabric Data Warehouse zur Erzeugung von Surrogatschlüsseln unterstützt.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0013
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 分析团队在 Microsoft Fabric 工作区的嵌套文件夹中组织 lakehouse、笔记本和语义模型，并将该工作区连接到 Git 存储库。
+question: Microsoft Fabric Git 集成如何处理工作区范围以及存储库中的子文件夹结构？
+options:
+- id: a
+  text: Git 集成在工作区级别运行，并在 Git 存储库中保留工作区子文件夹。
+- id: b
+  text: Git 集成分别绑定到每个笔记本，并将所有子文件夹展平到存储库根目录。
+- id: c
+  text: Git 集成跟踪 Delta 表中的数据行，同时忽略笔记本定义。
+- id: d
+  text: Git 集成支持将更改导出到 Git，但不能从 Git 分支更新工作区。
+answer:
+- a
+explanation:
+  correct: Fabric Git 集成在工作区级别运行，因此开发人员可以通过一个流程共同对受支持的工作区项目进行版本控制，并在已连接的 Git 存储库中保留工作区子文件夹。
+  wrong:
+    b: 集成的范围是工作区，而不是单个笔记本，并且会保留子文件夹层次结构。
+    c: Git 对项目定义和元数据进行版本控制，不跟踪 OneLake Delta 表中存储的数据行。
+    d: Git 同步既支持将工作区更改提交到 Git，也支持从 Git 更新工作区。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+  - preserved in the git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - git sync supports both committing workspace changes to git and updating a workspace from git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

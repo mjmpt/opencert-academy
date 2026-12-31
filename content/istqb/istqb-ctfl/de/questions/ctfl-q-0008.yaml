@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: "Ein Telemetrieanalyse-Dashboard besteht jeden Test der funktionalen Anforderungen und hat keine offenen kritischen Defekte. Nach der Einführung geben Außendiensttechniker das Werkzeug auf, weil sie fünf Klicks brauchen, um eine dringende Störungsmeldung zu bestätigen."
+question: "Welches Testprinzip wird durch dieses Ergebnis am unmittelbarsten veranschaulicht?"
+options:
+  - { id: a, text: "Trugschluss der Fehlerfreiheit." }
+  - { id: b, text: "Frühes Testen spart Zeit und Geld." }
+  - { id: c, text: "Testen zeigt das Vorhandensein, nicht die Abwesenheit von Defekten." }
+  - { id: d, text: "Testen ist kontextabhängig." }
+answer: [a]
+explanation:
+  correct: "Der Trugschluss der Fehlerfreiheit besagt, dass das Finden und Beheben von Defekten keinen Erfolg garantiert, wenn das ausgelieferte System unbrauchbar ist oder die Bedürfnisse der Stakeholder und Nutzer nicht erfüllt."
+  wrong:
+    b: "Frühes Testen betrifft die Kosten von Defekten in verschiedenen Lebenszyklusphasen und nicht die Ablehnung wegen mangelnder Nutzbarkeit nach bestandenen Funktionstests."
+    c: "Tests können zwar nicht beweisen, dass keine Defekte vorhanden sind. Hier liegt das Kernproblem jedoch darin, dass trotz bestandener Tests praktische Nutzerbedürfnisse nicht erfüllt werden."
+    d: "Kontextabhängigkeit erklärt, warum sich Testansätze etwa zwischen Spielen und Medizinprodukten unterscheiden. Sie erklärt nicht, warum ein technisch sauberes Produkt aufgegeben wird."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

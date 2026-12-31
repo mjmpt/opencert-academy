@@ -1,0 +1,53 @@
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe bancaire mobile détecte des virements en double intermittents pendant les tests nocturnes par lots. Un
+  développeur examine le service de virement, inspecte la boucle de nouvelle tentative, modifie le contrôle d'idempotence
+  et demande au testeur de relancer les scénarios en échec.
+question: Quelle affirmation distingue correctement le test du débogage dans ce scénario ?
+options:
+- id: a
+  text: Détecter les virements en double et vérifier le correctif relève du test ; diagnostiquer et corriger la boucle de
+    nouvelle tentative relève du débogage.
+- id: b
+  text: Inspecter la boucle et modifier le contrôle d'idempotence sont des activités de test dynamique.
+- id: c
+  text: Le débogage est terminé dès que le testeur consigne le virement en double dans l'outil de suivi.
+- id: d
+  text: Le test et le débogage sont des tâches identiques effectuées sous des intitulés de poste différents.
+answer:
+- a
+explanation:
+  correct: Le test révèle les défaillances causées par des défauts et vérifie que les corrections fonctionnent (test de confirmation).
+    Le débogage est l'activité de développement qui consiste à reproduire une défaillance, à en localiser la cause racine
+    dans le code, à corriger le défaut et à effectuer les vérifications initiales avant de transmettre le résultat au test
+    de confirmation.
+  wrong:
+    b: Diagnostiquer et modifier le code de production pour supprimer un défaut relève du débogage, pas du test dynamique.
+    c: La consignation d'une défaillance précède le débogage ; celui-ci recherche et corrige le défaut sous-jacent.
+    d: CTFL distingue le test et le débogage par leurs objectifs, même si la même personne effectue les deux activités.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

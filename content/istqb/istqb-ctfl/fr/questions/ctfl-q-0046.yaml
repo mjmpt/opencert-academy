@@ -1,0 +1,57 @@
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un développeur indique que les tests unitaires d’un calculateur de frais de paiement atteignent 100 % de couverture
+  des instructions et estime inutile de vérifier les résultats des conditions.
+question: 'Selon les tests boîte blanche CTFL v4.0, saisissez le terme anglais désignant la couverture de 100 % qui garantit
+  une couverture des instructions de 100 %, tandis que l’inverse n’est pas garanti : ____.'
+options:
+- id: a
+  text: smoke
+- id: b
+  text: branch
+- id: c
+  text: checklist
+- id: d
+  text: boundary
+answer:
+- b
+explanation:
+  correct: 'La couverture des branches est plus forte que la couverture des instructions et l’englobe : exercer chaque résultat
+    de branche conditionnelle force l’exécution de chaque instruction atteignable, alors qu’exécuter chaque instruction peut
+    laisser des branches False vides ou implicites sans test.'
+  wrong:
+    a: Les tests de fumée vérifient l’état élémentaire d’une version et n’englobent pas la couverture des instructions.
+    c: Le test par liste de contrôle est une technique fondée sur l’expérience, pas une mesure de couverture du code.
+    d: L’analyse des valeurs limites est une technique boîte noire portant sur des plages d’entrée, pas sur les instructions
+      du code.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- branch
+fold_case: true

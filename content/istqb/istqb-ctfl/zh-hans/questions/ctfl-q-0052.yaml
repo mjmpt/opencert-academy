@@ -1,0 +1,48 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在一次“三人组”讨论中，开发人员、测试人员和业务分析师编写了以下场景：“Given 客户持有有效的年度通行证，When 客户预订国内行李附加服务，Then 费用计算为 $0。”
+question: 这个示例体现了哪种验收准则形式？
+options:
+- id: a
+  text: 规则导向的检查清单形式
+- id: b
+  text: 白盒控制流图
+- id: c
+  text: 场景导向形式（Given/When/Then）
+- id: d
+  text: 三点 PERT 估算
+answer:
+- c
+explanation:
+  correct: Given/When/Then 语法（前置条件、操作、预期结果）是行为驱动开发（BDD）和 ATDD 验收准则中使用的场景导向形式。
+  wrong:
+    a: 规则导向形式会列出业务规则或约束，通常采用项目符号，而不会使用 Given/When/Then 场景措辞。
+    b: 控制流图用于白盒测试，表示代码路径。
+    d: 三点 PERT 是测试工作量估算技术。
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,62 @@
+id: dp600-q-0096
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: 'Ein Telekommunikationsunternehmen verwaltet ein 15 GB großes Import-Semantikmodell mit inkrementeller Aktualisierung
+  (`Archive: 5 Years`, `Refresh: 3 Days` und **Detect data changes** für `ModifiedUTC`). Die Finanzabteilung korrigiert rückwirkend
+  200 Rechnungen mit Datum vor **18 Monaten** (`InvoiceDate` ist 18 Monate alt, `ModifiedUTC` ist heute). Das Team muss die
+  korrigierten Rechnungen laden, ohne den Verlauf von 5 Jahren vollständig neu zu laden.'
+question: Warum überspringt die nächste geplante inkrementelle Aktualisierung die korrigierten Rechnungen, und wie lassen
+  sie sich am effizientesten aktualisieren?
+options:
+- id: a
+  text: Die geplante inkrementelle Aktualisierung prüft **Detect data changes** nur innerhalb des rollierenden 3-Tage-Aktualisierungsfensters,
+    nicht in archivierten Partitionen. Lösen Sie eine gezielte Aktualisierung der betroffenen historischen Partition (zum
+    Beispiel `2025Q2`) über XMLA oder die Enhanced Refresh REST API aus.
+- id: b
+  text: '**Detect data changes** ignoriert Aktualisierungen oberhalb von 10 GB. Laden Sie die `.pbix`-Datei aus dem Dienst
+    herunter, aktualisieren Sie sie lokal in Desktop und veröffentlichen Sie das Modell erneut.'
+- id: c
+  text: Führen Sie jede Nacht eine vollständige `ProcessFull`-Aktualisierung des gesamten Modells aus, damit archivierte Partitionen
+    automatisch synchron bleiben.
+- id: d
+  text: Wandeln Sie die Tabelle in Direct Lake on OneLake um und behalten Sie die Power-BI-Richtlinie `RangeStart`/`RangeEnd`
+    bei, damit Power BI das einzelne Quartal automatisch aktualisiert.
+answer:
+- a
+explanation:
+  correct: Die geplante inkrementelle Aktualisierung (einschließlich **Detect data changes**) prüft nur Partitionen innerhalb
+    des rollierenden Aktualisierungsfensters (`3 Days`). Das 5-Jahres-Archiv bleibt unangetastet. Über den **XMLA write endpoint**
+    (SSMS/Tabular Editor) oder die **Power BI Enhanced Refresh REST API** können Sie gezielt nur die historische Partition
+    mit den korrigierten Rechnungen (`2025Q2`) aktualisieren, ohne den Rest des 15-GB-Modells anzufassen.
+  wrong:
+    b: Wenn ein inkrementell aktualisiertes Modell größer als 10 GB ist oder dienstverwaltete Partitionen nutzt, wird das
+      Herunterladen der `.pbix`-Datei nicht unterstützt. Eine erneute Veröffentlichung überschreibt die Dienstpartitionen.
+    c: Das vollständige Neuladen des gesamten 5-Jahres-Verlaufs verschwendet Kapazitätsressourcen und birgt das Risiko von
+      Zeitüberschreitungen, obwohl sich nur eine historische Partition geändert hat.
+    d: Direct-Lake-Semantikmodelle verwenden keine inkrementellen Aktualisierungsrichtlinien oder Modelltabellenpartitionen
+      mit `RangeStart` und `RangeEnd`.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - xml for analysis (xmla) endpoint
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model connectivity and management with the xmla endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

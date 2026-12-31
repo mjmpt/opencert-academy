@@ -1,0 +1,51 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 请看这个仓库补货代码片段，其中有两个判定：`read stock; if (stock < 10) { send_alert('low'); if (stock == 0) { block_orders(); } } log_check();`。假设每个
+  `if` 有两个分支结果（True 和 False），共 4 个分支结果。
+question: 分别实现 100% 语句覆盖率和 100% 分支覆盖率，最少需要多少个测试用例？
+options:
+- id: a
+  text: 语句覆盖率需 1 个；分支覆盖率需 2 个。
+- id: b
+  text: 语句覆盖率需 1 个；分支覆盖率需 3 个。
+- id: c
+  text: 语句覆盖率需 2 个；分支覆盖率需 3 个。
+- id: d
+  text: 语句覆盖率需 3 个；分支覆盖率需 4 个。
+answer:
+- b
+explanation:
+  correct: 一个测试（`stock=0`）会执行每条语句，因为两个 `if` 语句体都会运行，因此语句覆盖率为 100%。但 `stock=0` 只覆盖 D1-True 和 D2-True（2/4 = 50% 分支覆盖率）。再加入 `stock=5`（D1-True、D2-False）和
+    `stock=15`（D1-False），即可覆盖全部 4 个分支结果。实现 100% 分支覆盖率需要 3 个测试。
+  wrong:
+    a: 没有任何两个测试能覆盖三个互斥路径（D1-False、D1-True/D2-False 和 D1-True/D2-True）。
+    c: 实现 100% 语句覆盖率只需 1 个测试（`stock=0`），而不是 2 个。
+    d: 语句覆盖率和分支覆盖率分别不需要 3 个和 4 个测试；最少数量是 1 个和 3 个。
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

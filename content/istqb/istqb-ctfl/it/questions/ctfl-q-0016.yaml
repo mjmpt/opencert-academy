@@ -1,0 +1,53 @@
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un test API automatizzato segnala una discrepanza inattesa nell'arrotondamento della valuta. Il tester prepara un
+  rapporto sul difetto calmo e oggettivo, citando input esatti, decimali e regole contabili attese, senza attribuire colpe
+  allo sviluppatore che ha scritto il gestore.
+question: Quale competenza essenziale di testing sta dimostrando il tester?
+options:
+- id: a
+  text: Seguire ciecamente le regole di analisi statica senza indagare il contesto.
+- id: b
+  text: Eliminare la comunicazione tra QA e sviluppatori usando esclusivamente ticket per i passaggi di consegne.
+- id: c
+  text: Comunicazione cortese e costruttiva e diplomazia professionale nel segnalare i difetti.
+- id: d
+  text: Rimandare tutti i problemi di arrotondamento a dopo la distribuzione in produzione.
+answer:
+- c
+explanation:
+  correct: I tester efficaci uniscono rigore analitico e comunicazione costruttiva. Riferiscono i fatti in modo obiettivo
+    senza attaccare le persone, così i risultati vengono accolti e corretti rapidamente.
+  wrong:
+    a: In questo caso il tester valuta con attenzione il comportamento in esecuzione, senza fidarsi ciecamente dell'avviso
+      di uno strumento.
+    b: I bravi tester favoriscono la collaborazione aperta invece di isolare gli sviluppatori dietro ai ticket.
+    d: Rimandare a dopo la produzione difetti noti di arrotondamento finanziario creerebbe gravi rischi per i clienti e per
+      la conformità.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

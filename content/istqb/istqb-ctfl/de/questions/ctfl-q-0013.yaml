@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: "Am Ende einer Migration des Kernbankensystems archiviert das QA-Team wiederverwendbare synthetische Kontodatensätze, protokolliert ungelöste kleinere Defekte als bekannte Probleme, hält Erkenntnisse fest und übergibt der Geschäftsleitung eine formelle Zusammenfassung."
+question: "Welche Gruppe von Testware entsteht gezielt durch die Testabschlussaktivität?"
+options:
+  - { id: a, text: "Testcharters, Testbedingungslisten und erste Testpläne." }
+  - { id: b, text: "Nachverfolgbarkeitsmatrizen, die ausschließlich bei der Unit-Testausführung erstellt werden." }
+  - { id: c, text: "Testabschlussbericht, Erkenntnisse, Verbesserungsmaßnahmen und Änderungsanträge." }
+  - { id: d, text: "Testdatengeneratoren, Testsuiten und Stub-Konfigurationen für die Integration." }
+answer: [c]
+explanation:
+  correct: "Beim Testabschluss werden Daten aus abgeschlossenen Testaktivitäten gesammelt. Daraus entstehen der Testabschlussbericht, dokumentierte Erkenntnisse, Maßnahmen zur Verbesserung und Änderungsanträge oder Backlog-Einträge für ungelöste Arbeit."
+  wrong:
+    a: "Testbedingungen gehören zur Testanalyse, Charters zum Testentwurf oder zu explorativen Tests und erste Pläne zur Testplanung."
+    b: "Nachverfolgbarkeit reicht ab der Analyse über mehrere Aktivitäten hinweg und wird nicht ausschließlich beim Testabschluss erstellt."
+    d: "Testsuites, Generatoren und Stubs sind Arbeitsergebnisse der Testimplementierung."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

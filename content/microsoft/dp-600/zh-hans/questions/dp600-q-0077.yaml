@@ -1,0 +1,49 @@
+id: dp600-q-0077
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位 Fabric 分析工程师编写 DAX 度量值，使用 `VAR ProductRev = [Total Revenue]` 计算每种产品占公司总收入的比例，随后返回 `DIVIDE(ProductRev, CALCULATE(ProductRev,
+  REMOVEFILTERS('Product')))`. 将该度量值放入产品矩阵后，每一行的结果都是 100%。
+question: 为什么每一行都显示 100%，工程师应如何修正该度量值？
+options:
+- id: a
+  text: '`REMOVEFILTERS` 无法清除维度表上的筛选；应在事实表上使用 `ALLEXCEPT` 替代。'
+- id: b
+  text: '`VAR ProductRev` 会在 `CALCULATE` 执行前固定为当前行筛选上下文中的值；应在 `CALCULATE` 内直接调用 `[Total Revenue]`。'
+- id: c
+  text: 当两个参数使用同名变量时，`DIVIDE` 会自动忽略 `CALCULATE` 修饰符。
+- id: d
+  text: 度量值中的变量只能存储文本；应将 `ProductRev` 改为计算列。
+answer:
+- b
+explanation:
+  correct: DAX `VAR` 会在定义它的筛选上下文中计算一次，之后作为不可变标量使用。在 `CALCULATE(..., REMOVEFILTERS('Product'))` 中传入 `ProductRev` 不会重新计算 `[Total
+    Revenue]`，因此分子和分母仍然相等，结果为 100%。在 `CALCULATE` 中直接调用 `[Total Revenue]`，才能让 `REMOVEFILTERS('Product')` 正确修改筛选上下文。
+  wrong:
+    a: '`REMOVEFILTERS(''Product'')` 可以正确清除 `''Product''` 上的筛选；问题在于 `CALCULATE` 中调用了已预先计算的变量。'
+    c: '`DIVIDE` 只执行安全的标量除法，不会覆盖 `CALCULATE` 的筛选修饰符。'
+    d: DAX 变量支持标量、表和数值度量值结果，并非只能存储文本。
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/calculate-function-dax
+  title: CALCULATE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluates an expression in a modified filter context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Testerka rozpoczyna pracę z nową kompilacją kalendarza SaaS. Wyznacza 90-minutowy zakres testów dotyczący cyklicznych
+  zaproszeń podczas zmiany czasu na letni. Jednocześnie poznaje funkcję, projektuje próby, wykonuje je i zapisuje obserwacje.
+question: Jaką technikę testowania stosuje?
+options:
+- id: a
+  text: Testowanie tabel decyzyjnych
+- id: b
+  text: Formalna inspekcja
+- id: c
+  text: Testowanie pokrycia instrukcji
+- id: d
+  text: Testowanie eksploracyjne
+answer:
+- d
+explanation:
+  correct: Sesyjne testowanie eksploracyjne łączy projektowanie testów, ich wykonywanie i zdobywanie wiedzy. Kieruje nim ograniczony
+    czasowo zakres testów opisujący cel i obszar zainteresowania.
+  wrong:
+    a: Testowanie tabel decyzyjnych z wyprzedzeniem systematycznie odwzorowuje kombinacje reguł biznesowych w tabeli.
+    b: Formalna inspekcja jest ustrukturyzowanym przeglądem statycznym, a nie interaktywnym wykonywaniem testów.
+    c: Pokrycie instrukcji mierzy wykonane wiersze kodu w testowaniu białoskrzynkowym.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

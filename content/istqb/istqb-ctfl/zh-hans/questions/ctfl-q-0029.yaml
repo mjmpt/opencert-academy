@@ -1,0 +1,48 @@
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一次流程审计中，交付总监要求团队说明为什么要投入资金购买静态测试工具并开展同行评审，而不是只依赖动态端到端测试。
+question: 与动态测试相比，哪两项是静态测试的典型优势？请选择两项。
+options:
+- id: a
+  text: 测量 20,000 个并发生产请求下的精确系统延迟。
+- id: b
+  text: 在可能进行动态执行之前，直接发现需求或代码中的缺陷。
+- id: c
+  text: 发现死代码、安全反模式或需求矛盾等动态测试可能容易漏掉的异常。
+- id: d
+  text: 自动消除所有误报，无需人工分类处理。
+answer:
+- b
+- c
+explanation:
+  correct: 静态测试能够在软件尚不能执行时及早发现缺陷，并直接找出不可达代码、违反编码标准和规格含糊等问题，而不是等待它们表现为运行时故障。
+  wrong:
+    a: 测量 20,000 个并发生产请求下的精确系统延迟，需要对运行中的软件进行动态性能测试。
+    d: 静态分析工具常会产生误报，需要开发人员或测试人员复核。
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

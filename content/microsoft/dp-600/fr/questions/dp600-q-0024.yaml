@@ -1,0 +1,60 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe d’ingénierie de plateforme prévoit d’exposer directement le point de terminaison XMLA d’un modèle sémantique
+  Fabric au serveur dorsal d’un portail Web public multi-utilisateur, afin que des milliers d’utilisateurs finaux exécutent
+  des requêtes ad hoc avec un compte principal de service partagé.
+question: Comment les conditions d’utilisation de Microsoft classent-elles les applications clientes prises en charge pour
+  le point de terminaison XMLA ?
+options:
+- id: a
+  text: L’utilisation du point de terminaison XMLA est conçue pour des applications mono-utilisateur, comme les outils de
+    développement, les scripts d’administration et les processus CI/CD automatisés.
+- id: b
+  text: L’utilisation du point de terminaison XMLA est exclusivement destinée aux portails Web publics non authentifiés qui
+    partagent un compte entre utilisateurs simultanés.
+- id: c
+  text: L’utilisation du point de terminaison XMLA désactive automatiquement le chiffrement lors d’un accès par des processus
+    automatisés.
+- id: d
+  text: L’utilisation du point de terminaison XMLA remplace Power BI Apps comme canal recommandé de distribution aux consommateurs
+    externes.
+answer:
+- a
+explanation:
+  correct: Les conditions d’utilisation XMLA de Microsoft limitent la connectivité XMLA aux applications mono-utilisateur,
+    telles que les outils de développement, les scripts d’administration et les processus automatisés qui modifient les métadonnées
+    ou exécutent des opérations de sauvegarde et de restauration. Toutes les données transmises via XMLA sont entièrement
+    chiffrées.
+  wrong:
+    b: Le partage d’une identité unique dans des portails multi-utilisateurs non authentifiés contrevient à la conception
+      mono-utilisateur de XMLA et à ses limites de sécurité.
+    c: Le trafic XMLA est toujours entièrement chiffré, qu’il provienne d’un utilisateur ou d’un script automatisé.
+    d: Power BI Apps et les rapports intégrés restent les canaux recommandés pour une consommation étendue par plusieurs utilisateurs,
+      et non les points de terminaison XMLA bruts.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

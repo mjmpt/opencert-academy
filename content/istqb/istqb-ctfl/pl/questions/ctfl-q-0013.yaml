@@ -1,0 +1,52 @@
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Po zakończeniu migracji bankowości podstawowej zespół QA archiwizuje wielokrotnego użytku syntetyczne zestawy danych
+  kont, zapisuje nierozwiązane drobne defekty jako znane problemy, dokumentuje wnioski i przekazuje kierownictwu formalne
+  podsumowanie.
+question: Który zestaw produktów testowych powstaje konkretnie podczas zakończenia testów?
+options:
+- id: a
+  text: Karty testów, listy warunków testowych i początkowe plany testów.
+- id: b
+  text: Macierze identyfikowalności budowane wyłącznie podczas wykonywania testów jednostkowych.
+- id: c
+  text: Raport z zakończenia testów, wnioski, działania usprawniające i żądania zmian.
+- id: d
+  text: Generatory danych testowych, zestawy testów i konfiguracje atrap do integracji.
+answer:
+- c
+explanation:
+  correct: Zakończenie testów gromadzi dane z zakończonych działań testowych i tworzy raport z zakończenia, udokumentowane
+    wnioski, działania usprawniające oraz żądania zmian lub pozycje backlogu dla nierozwiązanych prac.
+  wrong:
+    a: Warunki testowe należą do analizy testów, karty do projektowania testów lub pracy eksploracyjnej, a wstępne plany do
+      planowania testów.
+    b: Identyfikowalność obejmuje wiele działań od etapu analizy i nie powstaje wyłącznie podczas zakończenia testów.
+    d: Zestawy testów, generatory i atrapy są produktami implementowania testów.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

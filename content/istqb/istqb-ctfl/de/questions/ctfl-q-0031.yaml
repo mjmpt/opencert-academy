@@ -1,0 +1,52 @@
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Bei einer formellen Inspektion der Alarmierungslogik einer Flugsteuerung achtet eine Person auf den Zeitplan, vermittelt
+  bei Meinungsverschiedenheiten zwischen zwei erfahrenen Ingenieuren und sorgt dafür, dass jüngere Reviewer sich sicher fühlen,
+  frei zu sprechen.
+question: Welche formelle Reviewrolle übernimmt diese Person?
+options:
+- id: a
+  text: Moderator (Facilitator)
+- id: b
+  text: Autor
+- id: c
+  text: Protokollführer
+- id: d
+  text: Manager
+answer:
+- a
+explanation:
+  correct: Der Moderator führt die Reviewsitzung wirksam, verwaltet die Zeit, vermittelt bei Konflikten und sorgt für eine
+    sichere Umgebung, in der jeder Reviewer frei beitragen kann.
+  wrong:
+    b: Der Autor erstellt das geprüfte Arbeitsergebnis und korrigiert es später.
+    c: Der Protokollführer führt Auffälligkeiten zusammen und hält Reviewentscheidungen sowie neu erkannte Probleme fest.
+    d: Der Manager entscheidet über die Durchführung des Reviews und weist Ressourcen, Budget und Zeit zu. Er moderiert nicht
+      die Sitzung.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: dp600-q-0022
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Datenarchitekt bearbeitet eine `.pbids`-Datei manuell in einem Texteditor, damit neue Berichtsersteller Power
+  BI Desktop in einem Schritt sowohl mit einem Fabric Warehouse als auch mit einer SharePoint-Liste verbinden können. Beim
+  Öffnen der Datei gibt Power BI Desktop einen Fehler aus.
+question: Warum ist das Öffnen der bearbeiteten `.pbids`-Datei fehlgeschlagen?
+options:
+- id: a
+  text: Eine `.pbids`-Datei unterstützt nur eine Datenquelle. Mehrere Datenquellen in einer Datei führen zu einem Fehler.
+- id: b
+  text: Eine `.pbids`-Datei erfordert, dass Benutzerpasswörter unverschlüsselt in der JSON-Datei gespeichert werden.
+- id: c
+  text: Eine `.pbids`-Datei kann `mode` nicht auf `DirectQuery` oder `Import` setzen.
+- id: d
+  text: Eine `.pbids`-Datei kann nur aus Fabric-Notebooks exportiert werden und darf nicht in einem Texteditor bearbeitet
+    werden.
+answer:
+- a
+explanation:
+  correct: Power BI `.pbids`-Verbindungsdateien unterstützen genau eine Datenquelle pro Datei. Wenn das Array `connections`
+    zwei oder mehr Datenquellen enthält, wird ein Fehler ausgelöst.
+  wrong:
+    b: '`.pbids`-Dateien speichern niemals Anmeldeinformationen. Benutzer authentifizieren sich interaktiv, wenn sie die Datei
+      öffnen.'
+    c: '`.pbids`-Dateien können optional `mode` mit dem Wert `DirectQuery` oder `Import` enthalten. Fehlt der Wert, wird der
+      Benutzer gefragt.'
+    d: Der Export aus Power BI Desktop wird empfohlen, aber gültiges `.pbids`-JSON kann in einem Texteditor erstellt oder
+      bearbeitet werden.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+  - the pbids file doesn't include authentication information
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

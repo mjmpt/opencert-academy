@@ -1,0 +1,49 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: SaaS 플랫폼이 기본 고객 데이터베이스를 한 클라우드 리전과 엔진 버전에서 다른 곳으로 마이그레이션한다. 애플리케이션 코드의 업무 기능은 바꾸지 않았지만 데이터베이스 드라이버와 저장 형식이 변경됐다.
+question: 이 마이그레이션에서 유지보수 테스트의 주요 초점은 무엇이어야 하는가?
+options:
+- id: a
+  text: 데이터 변환 무결성, 새 환경에서의 연결, 핵심 워크플로의 회귀를 테스트한다.
+- id: b
+  text: 애플리케이션 기능 코드는 그대로이므로 테스트를 완전히 생략한다.
+- id: c
+  text: 사용하지 않는 헬퍼 클래스를 대상으로 새 단위 테스트만 실행한다.
+- id: d
+  text: 마케팅 웹사이트 템플릿의 코드 검토만 수행한다.
+answer:
+- a
+explanation:
+  correct: 플랫폼이나 데이터베이스 마이그레이션에서는 새 환경의 운영 호환성과 변환된 데이터의 무결성을 확인하고 핵심 업무 워크플로 회귀 검사도 수행한다.
+  wrong:
+    b: 애플리케이션 로직을 수정하지 않았더라도 환경과 저장 계층 변경은 호환성, 지연 시간, 데이터 잘림 결함을 드러낼 수 있다.
+    c: 사용하지 않는 헬퍼 클래스를 테스트하면 데이터 무결성과 런타임 연결이라는 실제 마이그레이션 위험을 놓친다.
+    d: 마케팅 템플릿은 마이그레이션된 고객 데이터베이스 및 드라이버 변경과 관련이 없다.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

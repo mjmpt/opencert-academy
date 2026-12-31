@@ -1,0 +1,59 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une équipe Finance gère 25 KPI de base et prévoit d’ajouter un groupe de calcul nommé `Time Intelligence` contenant
+  les éléments de calcul `Current`, `YTD`, `PY` et `YoY %`. Plusieurs rapports Power BI existants, basés sur le même modèle
+  sémantique, affichent actuellement des visuels créés en faisant glisser des colonnes numériques brutes dans les zones de
+  graphique, sans mesures explicites.
+question: Quelle modification du modèle se produit automatiquement lors de l’ajout du premier groupe de calcul, et quelle
+  fonction DAX sert d’espace réservé dans chaque élément de calcul ?
+options:
+- id: a
+  text: Le basculement DirectQuery est désactivé et `SELECTEDVALUE()` sert d’espace réservé de mesure.
+- id: b
+  text: Les mesures implicites sont déconseillées (`discourageImplicitMeasures = true`) et `SELECTEDMEASURE()` sert d’espace
+    réservé de mesure.
+- id: c
+  text: Auto date/time est désactivé automatiquement et `SELECTEDMEASURENAME()` renvoie la valeur numérique de la mesure.
+- id: d
+  text: La sécurité au niveau des lignes est contournée pour les éléments de calcul et `CALCULATE()` remplace automatiquement
+    la mesure de base sans espace réservé.
+answer:
+- b
+explanation:
+  correct: L’ajout du premier groupe de calcul définit automatiquement `discourageImplicitMeasures = true` sur le modèle sémantique.
+    Les utilisateurs doivent alors utiliser des mesures explicites plutôt que des colonnes numériques brutes déposées dans
+    un visuel, ce qui peut interrompre les anciens visuels utilisant des sommes implicites. Dans chaque élément de calcul,
+    `SELECTEDMEASURE()` sert d’espace réservé et fait référence à la mesure évaluée dans le contexte.
+  wrong:
+    a: Les groupes de calcul ne contrôlent pas le basculement DirectQuery, et `SELECTEDVALUE()` renvoie une valeur de colonne
+      au lieu d’intercepter une mesure.
+    c: L’ajout d’un groupe de calcul ne modifie pas les paramètres Auto date/time, et `SELECTEDMEASURENAME()` renvoie le nom
+      textuel de la mesure plutôt que sa valeur.
+    d: Les groupes de calcul respectent les règles RLS, et les éléments de calcul nécessitent `SELECTEDMEASURE()` pour référencer
+      dynamiquement la mesure active.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

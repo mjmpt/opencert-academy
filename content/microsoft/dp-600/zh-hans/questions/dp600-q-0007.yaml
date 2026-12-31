@@ -1,0 +1,47 @@
+id: dp600-q-0007
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: BI 团队在 Fabric Data Warehouse 上构建 Direct Lake 语义模型，其中列级安全性（CLS）通过 `GRANT SELECT` 语句限制对 `TaxId` 和 `BaseSalary` 的访问。部署后，用户发现 Power BI 查询执行速度明显低于预期。
+question: Direct Lake 查询访问受 CLS 保护的 warehouse 表时会发生什么？
+options:
+- id: a
+  text: Direct Lake 会静默地将整个语义模型的存储模式永久切换为 Import。
+- id: b
+  text: Direct Lake 会阻止所有 warehouse 查询，并为每位用户返回空白视觉对象。
+- id: c
+  text: Direct Lake 查询会回退到 DirectQuery 模式，由 warehouse 实施列级安全性。
+- id: d
+  text: Direct Lake 会移除 CLS 保护，并使用所有者帐户直接读取 Parquet 列。
+answer:
+- c
+explanation:
+  correct: 为遵守 Fabric warehouse 或 SQL analytics endpoint 中定义的列级安全性，以 Direct Lake 模式运行的 Power BI 查询会自动回退到 DirectQuery 模式。这样会牺牲纯内存模式的速度，以便实施 SQL 安全性。
+  wrong:
+    a: Direct Lake 不会将语义模型永久转换为 Import 模型。
+    b: 经过授权的列仍可查询；Direct Lake 会回退到 DirectQuery，而不是清空所有视觉对象。
+    d: 使用 SSO 的 Direct Lake 不会通过冒充模型所有者来绕过 SQL CLS。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake mode will fall back to direct query mode to abide by column-level security
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake uses sso (microsoft entra id) and uses the identity of the current user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

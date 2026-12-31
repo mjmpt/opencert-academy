@@ -9,8 +9,8 @@ exams:
     version: "skills measured as of October 19, 2026"
     target_for_content: true
     archetype: data-ai
-    exam_languages: [en, ja, es, pt-BR]
-    language_notes: "English, Japanese, Spanish, and Portuguese (Brazil) are the course languages in this release. On 2026-12-30, Microsoft Learn listed seven exam languages: English, Japanese, Chinese (Simplified), German, French, Spanish, and Portuguese (Brazil). Chinese (Simplified), German, and French are planned for a follow-up wave. Localized exam versions generally follow English updates by about eight weeks, but schedules can vary."
+    exam_languages: [en, ja, es, pt-BR, de, fr, zh-hans]
+    language_notes: "Checked 2026-12-31. Microsoft Learn lists these seven DP-600 exam languages and links to Pearson VUE booking. Its listing specifies no country limits by language. Localized exam updates generally follow English updates by about eight weeks, but schedules can vary."
     question_count: not stated
     question_types: ["interactive components may appear"]
     duration_minutes: 100
@@ -22,6 +22,7 @@ exams:
     renewal: "Annual, by a free online assessment on Microsoft Learn"
     level: associate
     sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-600/
       - https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/
       - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600
       - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports

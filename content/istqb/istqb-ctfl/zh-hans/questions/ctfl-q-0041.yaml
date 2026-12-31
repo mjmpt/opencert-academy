@@ -1,0 +1,50 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某医疗门户通过 3 个二元条件判断在线处方续配：C1（患者身份已验证）、C2（剩余续配次数 > 0）和 C3（非管制药品）。如果 C1 为 False，无论 C2 和 C3 如何都拒绝请求。如果 C1 为 True 且 C2
+  为 False，无论 C3 如何都拒绝请求。如果 C1 和 C2 都为 True，则 C3=True 时自动批准，C3=False 时转交医生审核。
+question: 与完整决策表相比，最小化（合并后的）决策表有多少列（规则）？
+options:
+- id: a
+  text: 合并后 3 条规则，完整表 6 条规则
+- id: b
+  text: 合并后 4 条规则，完整表 8 条规则
+- id: c
+  text: 合并后 5 条规则，完整表 8 条规则
+- id: d
+  text: 合并后 6 条规则，完整表 12 条规则
+answer:
+- b
+explanation:
+  correct: 3 个二元条件构成完整表，包含 2^3 = 8 条规则。合并不关心的组合后有 4 条规则：(F,-,-) 拒绝（4 种组合）、(T,F,-) 拒绝（2 种组合）、(T,T,T) 自动批准（1 种组合）、(T,T,F) 医生审核（1
+    种组合）。合计 4+2+1+1 = 8。
+  wrong:
+    a: 3 个二元条件会产生 8 种完整组合，而不是 6 种；合并后有 4 种不同规则结果。
+    c: C1=F 的四行可合并为一条规则，(T,F,-) 的两行也可合并为一条规则，最终恰好是 4 条规则，而不是 5 条。
+    d: 3 个二元条件不可能产生 12 种组合。
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

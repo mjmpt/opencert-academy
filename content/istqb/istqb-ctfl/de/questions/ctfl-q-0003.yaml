@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: "Bei der Sprintplanung für eine SaaS-Abrechnungsplattform bittet ein Product Owner den QA Engineer, den Entwurf der Steuerberechnung explorativ zu prüfen, bevor eine einzige Codezeile geschrieben wurde."
+question: "Welches Testziel verfolgt der QA Engineer hauptsächlich?"
+options:
+  - { id: a, text: "Überprüfen, ob die bereitgestellte Produktionsinfrastruktur bei Spitzenlast skaliert." }
+  - { id: b, text: "Laufzeitfehler im Payment Gateway der Staging-Umgebung auslösen." }
+  - { id: c, text: "Defekte frühzeitig verhindern, indem ein Arbeitsergebnis vor der Implementierung bewertet wird." }
+  - { id: d, text: "Die durch die Unit-Test-Suite der Abrechnung erreichte Branch-Abdeckung messen." }
+answer: [c]
+explanation:
+  correct: "Anforderungen oder Entwurfsdokumente vor Beginn der Programmierung zu bewerten, verhindert, dass Defekte in die Software gelangen. Das ist neben dem Finden von Defekten bei der dynamischen Ausführung ein zentrales Testziel."
+  wrong:
+    a: "Die Skalierung in der Produktion lässt sich nur mit ausführbarer Software und Performancewerkzeugen validieren, nicht durch eine Entwurfsprüfung vor dem Programmieren."
+    b: "Laufzeitfehler können nicht ausgelöst werden, bevor Code existiert und ausgeführt wird."
+    d: "Branch-Abdeckung bezieht sich auf ausgeführten Code beim White-Box-Testen und nicht auf noch nicht implementierte Entwurfsartefakte."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

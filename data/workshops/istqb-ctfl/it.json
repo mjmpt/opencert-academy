@@ -1,0 +1,137 @@
+[
+  [
+    "Chiarire il passaggio di consegne nel triage del checkout",
+    "La riunione quotidiana dello sprint si blocca perché gli ingegneri confondono la rilevazione delle failure con la correzione della causa principale nelle note di stato. Distingui il testing dal debugging per mantenere chiara la responsabilità.",
+    [
+      [
+        "ctfl-q-0001",
+        "Confine tra attività",
+        "Definire testing la localizzazione e la correzione del codice difettoso",
+        "Mantenere la rilevazione delle failure nel testing e la correzione della causa principale nel debugging",
+        "Unire testing e debugging in un'unica fase di approvazione",
+        "Concentrati sull'attività che osserva le failure e su quella che corregge il codice sorgente.",
+        "Il testing individua le failure e valuta la qualità, mentre il debugging individua, analizza e corregge il difetto sottostante."
+      ]
+    ]
+  ],
+  [
+    "Rinnovare una suite di regressione obsoleta",
+    "Una suite smoke invariata ha superato senza problemi sei rilasci, mentre nuovi bug di produzione continuano a raggiungere i clienti. Diagnostica perché i test ripetuti smettono di rilevare difetti.",
+    [
+      [
+        "ctfl-q-0007",
+        "Obsolescenza della suite",
+        "Eseguire gli stessi identici test il doppio delle volte a ogni sprint",
+        "Aggiornare e alternare i test perché le suite invariate perdono efficacia",
+        "Rimuovere del tutto i test di regressione dai controlli di rilascio",
+        "Ricorda il principio del testing che spiega perché test identici smettono di trovare nuovi difetti.",
+        "Il principio dell'usura dei test afferma che ripetere gli stessi test smette di individuare nuovi difetti, a meno che i casi non evolvano insieme al software."
+      ]
+    ]
+  ],
+  [
+    "Separare il retest dalla regressione",
+    "Dopo l'applicazione di una correzione urgente a un difetto di arrotondamento delle imposte, il responsabile del rilascio deve verificare la correzione e proteggere i flussi di fatturazione vicini prima della promozione.",
+    [
+      [
+        "ctfl-q-0021",
+        "Verifica dopo la correzione",
+        "Eseguire solo test esplorativi su schermate amministrative non correlate",
+        "Abbinare il testing di conferma della correzione al testing di regressione delle aree vicine",
+        "Ripetere solo il benchmark completo delle prestazioni prima della pubblicazione",
+        "Abbina un tipo di test al difetto corretto e un altro alle aree rimaste invariate.",
+        "Il testing di conferma verifica che il difetto originale sia stato risolto, mentre il testing di regressione controlla che la modifica non abbia compromesso il comportamento esistente."
+      ]
+    ]
+  ],
+  [
+    "Standardizzare il ciclo di revisione tra pari",
+    "Un team di fatturazione adotta revisioni strutturate delle specifiche dopo aver rilasciato regole di sconto contraddittorie. Scegli il tipo di revisione in base all'obiettivo del team e mantieni intatta la sequenza del processo.",
+    [
+      [
+        "ctfl-q-0030",
+        "Scelta della revisione",
+        "Saltare la preparazione e tenere una discussione non moderata in chat",
+        "Scegliere un tipo di revisione formale adeguato al rischio e allo scopo del documento",
+        "Eseguire test dinamici di carico invece di leggere la bozza delle specifiche",
+        "Scegli un approccio strutturato di revisione statica prima che esista del codice.",
+        "Adeguare la formalità della revisione, dalla revisione informale all'ispezione, permette di commisurare lo sforzo di rilevamento dei difetti al rischio delle specifiche."
+      ],
+      [
+        "ctfl-q-0033",
+        "Sequenza del processo",
+        "Passare direttamente dalla pianificazione alla correzione dei difetti",
+        "Dopo pianificazione e avvio, svolgere la revisione individuale prima dell'analisi di gruppo",
+        "Pubblicare le metriche di completamento prima che i revisori leggano il work product",
+        "Ogni revisore dovrebbe esaminare il work product da solo prima della riunione di gruppo.",
+        "Nel processo di revisione CTFL v4.0, la revisione individuale precede la comunicazione e l'analisi, così i revisori individuano le anomalie in autonomia."
+      ]
+    ]
+  ],
+  [
+    "Rafforzare la progettazione black-box e white-box",
+    "Un modulo di limitazione della frequenza non ha rilevato un bug di scostamento di un'unità e ha lasciato senza test un percorso di errore. Rafforza i controlli dei valori di confine e misura con precisione la copertura dei rami.",
+    [
+      [
+        "ctfl-q-0039",
+        "Progettazione dei valori di confine",
+        "Testare un solo valore intermedio nell'intervallo consentito",
+        "Applicare la BVA a 3 valori usando il confine e i due valori adiacenti",
+        "Scegliere tre valori arbitrari ben interni all'intervallo valido",
+        "L'analisi dei valori di confine a 3 valori valuta più del solo valore esatto del limite.",
+        "La BVA a 3 valori verifica ogni valore di confine insieme ai valori adiacenti immediatamente inferiore e superiore, per individuare difetti di scostamento di un'unità e negli operatori relazionali."
+      ],
+      [
+        "ctfl-q-0045",
+        "Metrica di copertura",
+        "Supporre che una copertura delle istruzioni del 100% dimostri l'esecuzione di ogni esito dei rami",
+        "Misurare la copertura dei rami per tutti gli esiti decisionali veri e falsi",
+        "Conteggiare solo i casi di test del percorso positivo nella copertura totale dei rami",
+        "Ogni decisione condizionale crea esiti distinti che devono essere eseguiti tutti.",
+        "La copertura dei rami misura la percentuale degli esiti decisionali eseguiti; raggiungere il 100% di copertura dei rami garantisce il 100% di copertura delle istruzioni."
+      ]
+    ]
+  ],
+  [
+    "Preparare l'approvazione della prontezza al rilascio",
+    "Coordina la preparazione finale di un rilascio SaaS di fatturazione tra più team, gestendo tracciabilità, priorità dei rischi, triage dei difetti e manutenzione dell'automazione dei test.",
+    [
+      [
+        "ctfl-q-0011",
+        "Collegamento di tracciabilità",
+        "Archiviare i casi di test senza riferimenti a requisiti o rischi",
+        "Mantenere la tracciabilità bidirezionale tra test basis e testware",
+        "Eliminare i risultati storici dei test alla chiusura di ogni sprint",
+        "Pensa all'analisi d'impatto quando un requisito cambia nella settimana del rilascio.",
+        "La tracciabilità bidirezionale collega requisiti, test, difetti e rischi, così i team possono valutare con precisione la copertura e l'impatto delle modifiche."
+      ],
+      [
+        "ctfl-q-0058",
+        "Classificazione dei rischi",
+        "Trattare i ritardi di pianificazione e la corruzione del database come rischi identici",
+        "Separare i rischi di progetto dai rischi per la qualità del prodotto prima di pianificare",
+        "Monitorare solo i rischi tecnici e ignorare la carenza di personale",
+        "Distingui le minacce alla capacità di consegna dalle minacce alla qualità del software.",
+        "I rischi di progetto incidono su pianificazione, budget o risorse, mentre i rischi di prodotto minacciano direttamente la qualità o il comportamento del sistema consegnato."
+      ],
+      [
+        "ctfl-q-0068",
+        "Qualità della segnalazione dei difetti",
+        "Aprire un ticket di una riga dicendo che il checkout sembra guasto",
+        "Includere passaggi di riproduzione, risultati attesi e effettivi e dati dell'ambiente",
+        "Allegare solo uno screenshot senza versione della build né log",
+        "Chiediti di quali informazioni ha bisogno uno sviluppatore per riprodurre e isolare subito il guasto.",
+        "Le segnalazioni di difetti utilizzabili riportano passaggi di riproduzione, risultati attesi ed effettivi, versione della build, dettagli dell'ambiente e prove di supporto."
+      ],
+      [
+        "ctfl-q-0076",
+        "Sostenibilità dell'automazione",
+        "Congelare per sempre i test automatizzati dopo la creazione iniziale",
+        "Pianificare la manutenzione continua al variare dei requisiti e delle interfacce",
+        "Disabilitare i controlli automatizzati non riusciti quando uno sprint è in ritardo",
+        "Ricorda il rischio a lungo termine di trattare il testware automatizzato come un'attività una tantum.",
+        "Riservare capacità alla manutenzione evita il deterioramento della suite di test e i falsi positivi man mano che evolve il sistema sottoposto a test."
+      ]
+    ]
+  ]
+]

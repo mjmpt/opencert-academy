@@ -1,0 +1,50 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebuah organisasi mengembangkan gim teka-teki santai sekaligus aplikasi pendamping monitor jantung implan. Manajemen
+  bertanya mengapa kedua tim mengikuti proses pengujian yang sangat berbeda.
+question: Dua faktor kontekstual mana yang tercantum dalam CTFL v4.0 dan secara langsung menjelaskan perbedaan proses pengujian
+  mereka? Pilih DUA.
+options:
+- id: a
+  text: Persyaratan agar setiap proyek memakai tingkat pengujian yang identik tanpa memedulikan risiko produk.
+- id: b
+  text: Karakteristik domain bisnis, termasuk tingkat kritis, risiko yang diketahui, dan regulasi hukum.
+- id: c
+  text: Mandat ISTQB global yang menetapkan panjang sprint tetap bagi tim perangkat lunak.
+- id: d
+  text: Batasan proyek seperti anggaran, jadwal, dan ketersediaan tim.
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 menyoroti faktor kontekstual seperti domain bisnis, termasuk tingkat kritis, risiko, dan regulasi, serta
+    batasan proyek seperti anggaran, waktu, dan sumber daya untuk menyesuaikan pelaksanaan proses pengujian.
+  wrong:
+    a: Menerapkan tingkat pengujian yang sama di semua tempat mengabaikan ketergantungan pada konteks dan perbedaan risiko.
+    c: ISTQB tidak menetapkan panjang sprint tertentu atau satu irama SDLC untuk semua tim.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

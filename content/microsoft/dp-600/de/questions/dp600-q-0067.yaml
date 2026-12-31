@@ -1,0 +1,59 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Semantic Modeler möchte eine überarbeitete Version eines vorhandenen Measures `'Sales'[Gross Margin %]` mit
+  der aktuellen Produktionsformel über alle Produktkategorien hinweg testen, bevor die Änderung im Power BI-Semantikmodell
+  gespeichert wird.
+question: Wie lässt sich dies am besten mit der DAX-Abfrageansicht umsetzen?
+options:
+- id: a
+  text: Das Measure zuerst im Modell überschreiben, alle Tabellen aktualisieren und Screenshots einer Berichtsmatrix manuell
+    vergleichen.
+- id: b
+  text: Die Kandidatenformel in einem `DEFINE MEASURE`-Block deklarieren, beide Formeln in `EVALUATE SUMMARIZECOLUMNS(...)`
+    nebeneinander vergleichen und das Modell erst nach Abgleich der Werte aktualisieren.
+- id: c
+  text: Eine berechnete Tabelle mit duplizierten Faktzeilen für jede Produktkategorie erstellen und eine SQL-Abfrage dagegen
+    ausführen.
+- id: d
+  text: '`EVALUATE [Gross Margin %]` direkt ohne Tabellenausdruck oder `DEFINE`-Block ausführen.'
+answer:
+- b
+explanation:
+  correct: Mit einem abfragebezogenen `DEFINE MEASURE`-Block kann der Modeler die DAX-Kandidatenlogik testen, ohne das Live-Modell
+    zu ändern. `SUMMARIZECOLUMNS` zeigt die bisherigen und die Kandidatenergebnisse gemeinsam an, sodass sie zeilenweise genau
+    abgeglichen werden können.
+  wrong:
+    a: Wenn das Produktions-Measure vor der Prüfung geändert wird, können Liveberichte beschädigt werden. Außerdem ist keine
+      Tabellenaktualisierung erforderlich.
+    c: Das Duplizieren von Faktzeilen in einer berechneten Tabelle verschwendet Speicher und vergleicht nicht die Syntax des
+      Kandidaten-Measures mit dem Produktions-Measure.
+    d: '`EVALUATE` erfordert einen Tabellenausdruck. Ein einzelner skalarer Measure-Name führt daher zu einem Syntaxfehler.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Le directeur technique d'une jeune entreprise de logistique propose de renommer le service d'assurance qualité en
+  service de test, estimant que test et assurance qualité sont des termes interchangeables.
+question: Quelle explication clarifie le mieux la différence entre le test et l'assurance qualité (QA) ?
+options:
+- id: a
+  text: Le test se concentre sur le respect des processus, tandis que la QA exécute uniquement des scripts de régression automatisés.
+- id: b
+  text: La QA est une activité corrective orientée produit, tandis que le test est uniquement préventif.
+- id: c
+  text: Le test est une forme de contrôle qualité orientée produit, tandis que la QA est une approche préventive orientée
+    processus.
+- id: d
+  text: La QA concerne uniquement la fabrication matérielle, tandis que le test concerne uniquement les versions logicielles.
+answer:
+- c
+explanation:
+  correct: L'assurance qualité (QA) est orientée processus et préventive. Elle vise à améliorer les processus de développement
+    et de test afin de créer moins de défauts. Le test est une forme de contrôle qualité orientée produit qui évalue le logiciel
+    pour détecter les défauts et rendre compte de sa qualité.
+  wrong:
+    a: 'Cette proposition inverse les rôles : la QA se concentre sur les processus, tandis que le test évalue le produit.'
+    b: 'Là encore, les rôles sont inversés : la QA est orientée processus et préventive, tandis que le test est un contrôle
+      qualité orienté produit.'
+    d: La QA et le test font tous deux partie de l'ingénierie logicielle, et la QA soutient la qualité dans toute l'organisation.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/quality_assurance
+  title: 'NIST CSRC Glossary: Quality Assurance'
+  checked: '2026-12-30'
+  expect:
+  - quality assurance
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

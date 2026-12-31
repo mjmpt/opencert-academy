@@ -1,0 +1,48 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某移动端 QA 社群维护了一份简明发布检查表，用于检查 iOS 和 Android 更新（深色模式对比度、离线恢复、通知权限、生物识别回退）。
+question: 以下哪两项准确描述了基于检查表的测试？请选择两项。
+options:
+- id: a
+  text: 每个检查项都必须规定低层次按键和点击步骤，并与严格脚本化测试过程完全相同。
+- id: b
+  text: 检查表可以永久保证后端代码达到 100% 分支覆盖率。
+- id: c
+  text: 应结合近期缺陷分析定期更新检查表，并删除过时检查项。
+- id: d
+  text: 基于检查表的测试可以快速实现更广泛的覆盖，但结果的可重复性可能低于详细脚本。
+answer:
+- c
+- d
+explanation:
+  correct: 有效的检查表会随着新缺陷出现、旧缺陷消失而持续更新。它能快速、灵活地提供指引，帮助覆盖已知风险领域，但与详细脚本相比，结果的可重复性会稍低。
+  wrong:
+    a: 检查表有意保持简洁且处于较高层次（通常写成问题），不会详细规定僵化的逐次点击脚本。
+    b: 检查表是基于经验的黑盒提醒工具，不会度量代码分支覆盖率。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Bei einer Prozessprüfung bittet ein Delivery-Direktor um konkrete Gründe, statische Testwerkzeuge und Peer-Reviews
+  zu finanzieren, statt sich ausschließlich auf dynamische End-to-End-Tests zu verlassen.
+question: Welche ZWEI Vorteile sind für statisches Testen im Vergleich zu dynamischem Testen typisch? Wählen Sie ZWEI aus.
+options:
+- id: a
+  text: Exakte Systemlatenz bei 20.000 gleichzeitigen Produktionsanfragen messen.
+- id: b
+  text: Fehler in Anforderungen oder Code direkt erkennen, bevor dynamische Ausführung überhaupt möglich ist.
+- id: c
+  text: Auffälligkeiten wie toten Code, unsichere Muster oder widersprüchliche Anforderungen aufdecken, die dynamischen Tests
+    leicht entgehen.
+- id: d
+  text: Jedes falsch positive Ergebnis ohne menschliche Prüfung automatisch beseitigen.
+answer:
+- b
+- c
+explanation:
+  correct: Statisches Testen erkennt Fehler früher, auch bevor ausführbare Software existiert. Es findet Probleme wie unerreichbaren
+    Code, Verstöße gegen Codierungsstandards und mehrdeutige Spezifikationen direkt, statt auf Laufzeitfehler zu warten.
+  wrong:
+    a: Die Latenz unter Last zu messen erfordert dynamische Leistungstests mit ausgeführter Software.
+    d: Werkzeuge für statische Analyse erzeugen regelmäßig falsch positive Meldungen, die von Entwicklern oder Testern geprüft
+      werden müssen.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

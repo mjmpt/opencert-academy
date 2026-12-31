@@ -1,0 +1,60 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un modélisateur sémantique veut tester une version révisée d’une mesure existante `'Sales'[Gross Margin %]` par
+  rapport à la formule actuellement en production pour toutes les catégories de produits, avant d’enregistrer la modification
+  dans le modèle sémantique Power BI.
+question: Quelle est la méthode la plus directe avec la vue de requête DAX ?
+options:
+- id: a
+  text: Remplacer d’abord la mesure dans le modèle, actualiser toutes les tables, puis comparer manuellement des captures
+    d’écran d’une matrice de rapport.
+- id: b
+  text: Déclarer la formule candidate dans un bloc `DEFINE MEASURE`, comparer les deux mesures côte à côte dans `EVALUATE
+    SUMMARIZECOLUMNS(...)`, puis mettre à jour le modèle uniquement après concordance des valeurs.
+- id: c
+  text: Créer une table calculée contenant des lignes de faits dupliquées pour chaque catégorie de produit et exécuter une
+    requête SQL dessus.
+- id: d
+  text: Exécuter directement `EVALUATE [Gross Margin %]` sans constructeur de table ni bloc `DEFINE`.
+answer:
+- b
+explanation:
+  correct: Un bloc `DEFINE MEASURE` propre à la requête permet au modélisateur de tester la logique DAX candidate sans modifier
+    le modèle actif avant vérification. `SUMMARIZECOLUMNS` affiche ensemble l’ancienne mesure et le résultat candidat pour
+    une comparaison précise ligne par ligne.
+  wrong:
+    a: Modifier la mesure de production avant de la valider risque de perturber les rapports actifs. L’opération ne nécessite
+      pas d’actualisation des tables.
+    c: La duplication des lignes de faits dans une table calculée gaspille de la mémoire et ne compare pas la syntaxe de la
+      mesure candidate à celle de la mesure en production.
+    d: '`EVALUATE` exige une expression de table. Lui transmettre le nom d’une mesure scalaire seule provoque une erreur de
+      syntaxe.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

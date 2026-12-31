@@ -1,0 +1,48 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: '개발자가 SaaS 청구의 반올림 버그를 수정하는 패치를 푸시한 뒤 결함 #902를 ''수정됨(Fixed)''으로 표시했습니다. QA 엔지니어는 결함 상태를 ''종료됨(Closed)''으로 바꾸기 전에
+  동작을 확인해야 합니다.'
+question: '표준 결함 워크플로에서 결함 #902를 종료하기 전에 어떤 단계가 성공해야 합니까?'
+options:
+- id: a
+  text: 지표가 더 깔끔해 보이도록 원래 결함 보고서를 삭제합니다.
+- id: b
+  text: 다음 연례 재무 감사를 기다립니다.
+- id: c
+  text: 수정이 포함된 빌드에서 확인 테스트를 통과합니다.
+- id: d
+  text: 사용자 스토리를 다시 작성하도록 티켓을 제품 책임자에게 돌려보냅니다.
+answer:
+- c
+explanation:
+  correct: 개발자가 결함을 수정한 뒤에는 새 빌드에서 이전에 실패한 시나리오를 다시 실행하는 확인 테스트를 수행해야 합니다. 이 테스트로 수정이 실제로 실패를 해결했는지 확인한 다음 보고서를 종료 상태로 옮깁니다.
+  wrong:
+    a: 결함 보고서를 삭제하면 감사 이력이 훼손되고 추세 분석 데이터가 사라집니다.
+    b: 결함은 재테스트가 끝나면 릴리스 주기 중에 종료합니다. 1년 뒤까지 기다릴 필요가 없습니다.
+    d: 요구사항 자체가 잘못된 경우에만 스토리 재작성이 관련됩니다. 정상적으로 수정된 반올림 문제를 확인하는 일과는 관계없습니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

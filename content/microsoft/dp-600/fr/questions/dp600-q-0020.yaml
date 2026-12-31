@@ -1,0 +1,55 @@
+id: dp600-q-0020
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur de modèle sémantique sur une nouvelle capacité Fabric F64 interroge avec succès les mesures du modèle
+  et les DMV à l’aide de DAX Studio via le point de terminaison XMLA, mais reçoit une erreur lorsqu’il tente de déployer un
+  nouveau groupe de calcul depuis Tabular Editor.
+question: Quel changement de paramètre au niveau de la capacité est requis pour autoriser les déploiements Tabular Editor
+  via le point de terminaison XMLA ?
+options:
+- id: a
+  text: Remplacer le mode Read Only par défaut par Read Write dans le paramètre de charge de travail XMLA Endpoint.
+- id: b
+  text: Remplacer le mode Off par Read Only dans le paramètre de charge de travail XMLA Endpoint.
+- id: c
+  text: Désactiver le chiffrement TLS dans la chaîne de connexion du point de terminaison XMLA.
+- id: d
+  text: Convertir le modèle sémantique de l’espace de travail en fichier de connexion `.pbids` avant le déploiement.
+answer:
+- a
+explanation:
+  correct: Par défaut, Fabric active la connectivité XMLA en mode Read Only, ce qui autorise les requêtes sur les données,
+    les métadonnées, les événements et le schéma. Le déploiement de groupes de calcul ou la modification des métadonnées avec
+    Tabular Editor exige de passer le paramètre XMLA Endpoint de la capacité à Read Write.
+  wrong:
+    b: Read Only est déjà le mode par défaut. Il autorise les requêtes DAX Studio, mais bloque les écritures de métadonnées.
+    c: Les données transmises via le protocole XMLA sont toujours entièrement chiffrées. La désactivation du chiffrement n’est
+      ni prise en charge ni nécessaire.
+    d: Les fichiers `.pbids` indiquent à Power BI Desktop une source de données unique et ne permettent pas les écritures
+      XMLA.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - by default, read-only connectivity using the endpoint is enabled
+  - read-write operations using the endpoint can be enabled
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - release process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

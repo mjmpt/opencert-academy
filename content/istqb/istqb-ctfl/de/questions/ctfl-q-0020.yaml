@@ -1,0 +1,56 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Zwei Microservices einer Paketzustellplattform tauschen Versandereignisse über einen Message Broker aus. Das Payload-Schema
+  stimmt mit den Unit-Test-Mocks überein, doch die Live-Integration scheitert, weil ein Dienst Zeitstempel in Epoch-Millisekunden
+  serialisiert und der andere ISO-8601-Zeichenfolgen erwartet.
+question: Welche Teststufe ist speziell darauf ausgelegt, Fehler in der Interaktion und Schnittstelle zwischen diesen beiden
+  Microservices zu erkennen?
+options:
+- id: a
+  text: Komponententest
+- id: b
+  text: Benutzerabnahmetest
+- id: c
+  text: Komponenten-Integrationstest
+- id: d
+  text: Alpha-Test
+answer:
+- c
+explanation:
+  correct: Komponenten-Integrationstests untersuchen Schnittstellen, Datenformate, Protokolle und Interaktionen zwischen integrierten
+    Softwarekomponenten oder Microservices. Sie finden Abweichungen, die isolierte Unit-Tests mit Mocks übersehen.
+  wrong:
+    a: Komponenten- beziehungsweise Unit-Tests isolieren eine einzelne Komponente mit Stubs oder Mocks. Abweichungen im realen
+      Vertrag können daher unentdeckt bleiben.
+    b: Benutzerabnahmetests prüfen aus Sicht der Endnutzer, ob Geschäftsabläufe durchgängig passen. Sie prüfen nicht interne
+      Serialisierungsverträge zwischen Microservices.
+    d: Alpha-Tests sind Abnahmetests potenzieller Nutzer oder interner Mitarbeiter am Standort des Anbieters vor einer breiteren
+      Veröffentlichung.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

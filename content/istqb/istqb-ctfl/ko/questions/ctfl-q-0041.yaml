@@ -1,0 +1,50 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 의료 포털은 온라인 처방전 재조제를 위해 세 가지 이진 조건을 평가합니다. C1은 환자 신원 확인, C2는 재조제 횟수 잔여(>0), C3는 비규제 약물 여부입니다. C1이 False이면 C2와 C3에
+  관계없이 항상 거부합니다. C1이 True이고 C2가 False이면 C3와 관계없이 거부합니다. C1과 C2가 True이면 C3=True는 자동 승인되고 C3=False는 의사 검토로 전달됩니다.
+question: 축약 결정 테이블에는 전체 결정 테이블과 비교해 몇 개의 열(규칙)이 있습니까?
+options:
+- id: a
+  text: 축약 규칙 3개, 전체 규칙 6개
+- id: b
+  text: 축약 규칙 4개, 전체 규칙 8개
+- id: c
+  text: 축약 규칙 5개, 전체 규칙 8개
+- id: d
+  text: 축약 규칙 6개, 전체 규칙 12개
+answer:
+- b
+explanation:
+  correct: 이진 조건 3개인 전체 테이블은 2^3=8개 규칙입니다. 무관 조건 조합을 축약하면 4개 규칙이 됩니다. (F,-,-) 거부는 4개 조합, (T,F,-) 거부는 2개, (T,T,T) 자동 승인은 1개,
+    (T,T,F) 의사 검토는 1개 조합을 나타냅니다. 합계는 8개입니다.
+  wrong:
+    a: 이진 조건 3개는 전체 조합 8개를 만들며, 축약 후 결과 규칙은 4개입니다.
+    c: C1=F는 네 행을 하나로, (T,F,-)는 두 행을 하나로 합칩니다. 따라서 규칙은 5개가 아니라 4개입니다.
+    d: 이진 조건 3개로는 조합 12개가 나올 수 없습니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

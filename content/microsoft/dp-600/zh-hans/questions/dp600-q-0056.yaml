@@ -1,0 +1,51 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 财务分析师在 Fabric 可视化查询编辑器中完成了一个包含多个步骤的合并和分组依据探索。该编辑器采用 Power Query 图表视图体验。现在，分析工程师需要在完全相同的查询逻辑中添加滚动 `SUM(...) OVER
+  (...)` 窗口函数。
+question: 团队应如何从可视化查询原型转到窗口函数查询，同时尽量减少返工？
+options:
+- id: a
+  text: 将预览网格导出到 Excel，再将其导入 Lakehouse 笔记本。
+- id: b
+  text: 选择查看 SQL（View SQL），再选择编辑 SQL 脚本（Edit SQL script），以便在 SQL 查询编辑器中打开转换后的 T-SQL。
+- id: c
+  text: 将数据仓库模式更改为 DirectQuery，使图表画布能够直接接受窗口函数。
+- id: d
+  text: 创建第二个可视化查询，并使用追加查询为新查询计算运行总计。
+answer:
+- b
+explanation:
+  correct: 在查看 SQL（View SQL）体验中选择编辑 SQL 脚本（Edit SQL script），即可将转换后的 T-SQL 直接交给 SQL 查询编辑器。工程师可以在那里添加 `SUM(...) OVER (...)`
+    等窗口函数并简化别名。
+  wrong:
+    a: 将预览网格导出到 Excel 再导入 Lakehouse 笔记本，会丢失超出预览限制的行，并切断与实时数据仓库查询逻辑的直接关联。
+    c: Fabric Data Warehouse 没有 DirectQuery 模式切换，无法借此让图表画布支持窗口函数编写。
+    d: 追加查询为新查询会纵向合并表，无法跨行计算运行总计窗口。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

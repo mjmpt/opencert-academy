@@ -1,0 +1,53 @@
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Firma fintech zatrudnia zewnętrzną firmę audytorską do walidacji nowo zbudowanego silnika oceny zdolności kredytowej
+  przed zatwierdzeniem regulacyjnym, zamiast polegać wyłącznie na testach napisanych przez programistów funkcji.
+question: Jaka jest główna wada, którą może wprowadzić wysoka niezależność testowania, jeśli jest źle zarządzana?
+options:
+- id: a
+  text: Testerzy mogą odizolować się od zespołu programistycznego, co powoduje opóźnienia komunikacji i kulturę „my kontra
+    oni”.
+- id: b
+  text: Niezależni testerzy nie potrafią wykrywać innych rodzajów awarii niż programiści.
+- id: c
+  text: Niezależni testerzy nigdy nie sprawdzają założeń przyjętych podczas specyfikowania wymagań.
+- id: d
+  text: Niezależne testowanie gwarantuje, że programiści tracą dostęp do narzędzi testów jednostkowych.
+answer:
+- a
+explanation:
+  correct: Wysoka niezależność daje świeżą perspektywę i pomaga ujawniać ukryte założenia, ale może odizolować testerów od
+    programistów, spowolnić informację zwrotną, tworzyć postawy antagonistyczne lub skłonić programistów do zrzucenia odpowiedzialności
+    za jakość.
+  wrong:
+    b: Wykrywanie różnych rodzajów awarii dzięki odmiennym błędom poznawczym jest jedną z głównych korzyści niezależności.
+    c: Kwestionowanie niejawnych założeń specyfikacji jest jedną z głównych zalet niezależnego testowania.
+    d: Programiści zachowują pełną odpowiedzialność i dostęp do narzędzi testów jednostkowych niezależnie od niezależnych
+      testów akceptacyjnych lub audytowych.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

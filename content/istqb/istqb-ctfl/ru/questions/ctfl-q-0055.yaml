@@ -1,0 +1,55 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Три старших инженера QA применяют трехточечную оценку (PERT) для оценки регрессионного тестирования при обновлении
+  SSO в медицинской организации. Они согласовали оптимистичную оценку `a = 6` человеко дней, наиболее вероятную `m = 10` человеко
+  дней и пессимистичную `b = 20` человеко дней.
+question: Используя формулу `E = (a + 4*m + b) / 6`, итоговая ожидаемая оценка `E` составляет ____ человеко дней.
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: Подстановка в формулу PERT дает `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` человеко дней. Неопределенность
+    измерения `SD = (b-a)/6` составляет `(20-6)/6 = 2.33` человеко дней.
+  wrong:
+    a: 10 это только наиболее вероятная оценка `m`, которая не учитывает пессимистичный сдвиг к 20.
+    c: 12 это простое среднее без весов `(6+10+20)/3 = 12`, а не взвешенное среднее PERT.
+    d: 14 придает пессимистичной оценке больший вес, чем предусмотрено формулой PERT.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

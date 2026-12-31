@@ -1,0 +1,52 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Platforma SaaS migruje główną bazę danych klientów z jednego regionu chmury i wersji silnika do innego. Funkcje
+  biznesowe w kodzie aplikacji nie zostały zmienione, ale zmieniono sterownik bazy danych i format przechowywania.
+question: Na czym powinno się przede wszystkim skupić testowanie konserwacyjne tej migracji?
+options:
+- id: a
+  text: Sprawdzić integralność konwersji danych, łączność w nowym środowisku i regresję krytycznych przepływów.
+- id: b
+  text: Całkowicie pominąć testowanie, ponieważ kod funkcji aplikacji pozostał bez zmian.
+- id: c
+  text: Wykonać wyłącznie nowe testy jednostkowe dla nieużywanych klas pomocniczych.
+- id: d
+  text: Przeprowadzić jedynie przegląd kodu szablonów witryny marketingowej.
+answer:
+- a
+explanation:
+  correct: Migracja platformy lub bazy danych uruchamia testy konserwacyjne, które sprawdzają zgodność operacyjną w nowym
+    środowisku, konwersję i integralność danych oraz regresję kluczowych przepływów biznesowych.
+  wrong:
+    b: Zmiany środowiska i warstwy przechowywania często ujawniają problemy zgodności, opóźnień lub obcinania danych, nawet
+      gdy logika aplikacji się nie zmieniła.
+    c: Testowanie nieużywanych klas pomocniczych pomija rzeczywiste ryzyka migracji danych i łączności podczas działania.
+    d: Szablony marketingowe nie są związane ze zmianami migrowanej bazy klientów ani sterownika.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

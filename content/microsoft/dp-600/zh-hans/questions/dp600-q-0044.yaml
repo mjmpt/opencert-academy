@@ -1,0 +1,49 @@
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某销售组织在 7 月 1 日将一位客户从中西部区域重新分配到西部区域。高管报表必须继续将第一季度和第二季度收入计入中西部，并将第三季度和第四季度收入计入西部。
+question: 哪种维度设计模式能满足此历史报表要求？
+options:
+- id: a
+  text: SCD 类型 1，原位覆盖客户的区域
+- id: b
+  text: 缓慢变化维度 (SCD) 类型 2：使用新的代理键插入新行，并设置 `effective_start_date`、`effective_end_date` 和 `is_current`
+- id: c
+  text: 从事实表中删除客户上一季度的销售行
+- id: d
+  text: 使用自然键联接，不存储历史行
+answer:
+- b
+explanation:
+  correct: 缓慢变化维度 (SCD) Type 2 会关闭旧行，并使用不同的代理键插入新行，从而保留历史。这样，较早的事实记录仍关联到 Midwest，而新的记录可关联到当前地区。
+  wrong:
+    a: SCD 类型 1 会覆盖历史归属，使第一季度和第二季度销售额也追溯计入西部。
+    c: 删除历史事实数据会破坏可审计的财务总额。
+    d: 只按自然键联接无法区分每笔历史销售发生时适用的区域。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

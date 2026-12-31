@@ -1,0 +1,52 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Lors d’une séance des « trois amigos », un développeur, une testeuse et une analyste métier rédigent le scénario
+  suivant : « Étant donné qu’un client détient un abonnement annuel actif, quand il réserve un supplément de bagage domestique,
+  alors les frais sont calculés à 0 $. »'
+question: Quel style de critères d’acceptation cet exemple illustre-t-il ?
+options:
+- id: a
+  text: Format de liste de contrôle orienté règles
+- id: b
+  text: Graphe de flot de contrôle boîte blanche
+- id: c
+  text: Format orienté scénario (Étant donné / Quand / Alors)
+- id: d
+  text: Estimation PERT à trois points
+answer:
+- c
+explanation:
+  correct: La syntaxe Étant donné / Quand / Alors (précondition, action, résultat attendu) correspond au format orienté scénario
+    utilisé en BDD et dans les critères d’acceptation ATDD.
+  wrong:
+    a: Le format orienté règles énumère des règles métier ou des contraintes sans formuler de scénario Étant donné / Quand
+      / Alors.
+    b: Les graphes de flot de contrôle modélisent les chemins du code dans les tests boîte blanche.
+    d: L’estimation PERT à trois points est une technique d’estimation de l’effort de test.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

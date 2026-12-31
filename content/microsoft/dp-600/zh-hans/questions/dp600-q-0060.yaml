@@ -1,0 +1,51 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师查询 Fabric Data Warehouse 表 `dbo.fact_orders`，其中包含 35 亿行。部分 `OrderId` 条目因 `LoadedAtUtc` 时间戳不同而被重复载入，下游收入总额必须仅统计每个订单的最新版本。
+question: 哪种 T-SQL 模式可以在汇总 `NetAmount` 前可靠地对 `fact_orders` 去重，同时避免行计数发生整数溢出？
+options:
+- id: a
+  text: 使用 `SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc`，并用 `COUNT(*)` 包装计数。
+- id: b
+  text: 在 CTE 中按 `OrderId` 分区，并按 `LoadedAtUtc DESC` 排序计算 `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC)
+    AS rn`，筛选 `WHERE rn = 1`，再使用 `COUNT_BIG(*)`。
+- id: c
+  text: 在查询 `dbo.fact_orders` 并按 `OrderId` 分组之前，应用 `SET ROWCOUNT 1`。
+- id: d
+  text: 添加 `AFTER INSERT` 触发器，在新订单到达时删除重复行。
+answer:
+- b
+explanation:
+  correct: 在 CTE 中按 `OrderId` 分区，并按 `LoadedAtUtc DESC` 排序计算 `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc
+    DESC) AS rn`，然后筛选 `WHERE rn = 1` 并使用 `COUNT_BIG(*)`。
+  wrong:
+    a: 跨 `LoadedAtUtc` 使用 `SELECT DISTINCT` 时，只要时间戳不同，就会保留多行；`COUNT(*)` 返回 `INT`，在 35 亿行时会溢出。
+    c: Fabric Data Warehouse 不支持 `SET ROWCOUNT`，而且它无论如何也不能按 `OrderId` 去重。
+    d: Fabric Data Warehouse 不支持触发器。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

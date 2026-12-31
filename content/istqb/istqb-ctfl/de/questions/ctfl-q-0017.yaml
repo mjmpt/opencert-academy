@@ -1,0 +1,55 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Cloud-SaaS-Team führt DevOps mit trunk-basierter Entwicklung und kontinuierlicher Integration ein. Jeder Commit
+  startet automatisierte Unit-, Komponentenintegrations- und API-Vertragstests, die innerhalb von acht Minuten vor der Bereitstellung
+  in der Staging-Umgebung abgeschlossen sind.
+question: Wie verändert ein DevOps-Ansatz hauptsächlich die Testaktivitäten?
+options:
+- id: a
+  text: Er verlagert alle Tests in eine einzelne manuelle Phase direkt vor den Quartals-Releases.
+- id: b
+  text: Er ersetzt Monitoring und Beobachtbarkeit in der Produktion durch schriftliche Testspezifikationen.
+- id: c
+  text: Er macht nichtfunktionale Tests wie Sicherheits- und Leistungsprüfungen überflüssig.
+- id: d
+  text: Er nutzt automatisierte Tests in der CI/CD-Pipeline für schnelles, kontinuierliches Feedback und fördert gemeinsame
+    Verantwortung für Qualität.
+answer:
+- d
+explanation:
+  correct: DevOps bindet schnelle automatisierte Tests direkt in CI/CD-Pipelines ein. Das liefert rasches Feedback zu Codeänderungen
+    und fördert die gemeinsame Verantwortung von Entwicklung, QA und Betrieb.
+  wrong:
+    a: Tests bis zu einem einzelnen späten manuellen Gate aufzuschieben, widerspricht den Prinzipien kontinuierlicher Bereitstellung
+      bei DevOps.
+    b: DevOps ergänzt Pipeline-Tests durch Monitoring und Beobachtbarkeit in der Produktion, statt diese zu ersetzen.
+    c: Nichtfunktionale Prüfungen wie Sicherheitsscans und Leistungsbaselines werden aktiv in ausgereifte DevOps-Pipelines
+      integriert.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

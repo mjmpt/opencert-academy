@@ -1,0 +1,48 @@
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某测试经理将内容和格式完全没有调整的同一份 JUnit 失败原始电子表格（共 400 行）发给 CFO、开发团队和监管合规负责人。
+question: 为什么这种沟通方式不符合 CTFL v4.0 的测试报告指导？
+options:
+- id: a
+  text: 测试状态报告应根据各受众的信息需求、细节级别和决策情境进行调整。
+- id: b
+  text: 受监管行业禁止使用 JUnit 报告。
+- id: c
+  text: 测试经理绝不能向财务高管分享测试度量。
+- id: d
+  text: 状态报告只能在软件退役后分发。
+answer:
+- a
+explanation:
+  correct: 有效的测试报告会根据目标受众调整信息、度量和细节：高管需要业务风险与就绪情况摘要，开发人员需要可采取行动的缺陷详情，合规负责人需要可追溯性和退出准则证据。
+  wrong:
+    b: 正确说明上下文后，自动化单元测试报告可以广泛用作支持证据。
+    c: 高管需要简洁的质量和风险摘要，以支持发布和预算决策。
+    d: 活动测试期间需要持续提供进度报告，不能等到软件退役后才报告。
+sources:
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

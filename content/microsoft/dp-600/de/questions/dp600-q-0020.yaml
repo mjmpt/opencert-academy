@@ -1,0 +1,53 @@
+id: dp600-q-0020
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler semantischer Modelle kann auf einer neuen Fabric-F64-Kapazität Modellmeasures und DMVs mit DAX Studio
+  über den XMLA-Endpunkt abfragen, erhält aber beim Bereitstellen einer Berechnungsgruppe mit Tabular Editor einen Fehler.
+question: Welche Änderung an der Kapazitätseinstellung ist erforderlich, um Bereitstellungen mit Tabular Editor über den XMLA-Endpunkt
+  zuzulassen?
+options:
+- id: a
+  text: Die Workload-Einstellung XMLA Endpoint vom standardmäßigen Modus Read Only auf Read Write ändern.
+- id: b
+  text: Die Workload-Einstellung XMLA Endpoint von Off auf Read Only ändern.
+- id: c
+  text: Die TLS-Verschlüsselung für die XMLA-Endpunktverbindung deaktivieren.
+- id: d
+  text: Das semantische Modell vor der Bereitstellung in eine `.pbids`-Verbindungsdatei konvertieren.
+answer:
+- a
+explanation:
+  correct: Fabric aktiviert XMLA-Verbindungen standardmäßig im Modus Read Only. Damit lassen sich Daten, Metadaten, Ereignisse
+    und das Schema abfragen. Zum Bereitstellen von Berechnungsgruppen oder Ändern von Metadaten mit Tabular Editor muss die
+    Kapazitätseinstellung XMLA Endpoint auf Read Write gesetzt werden.
+  wrong:
+    b: Read Only ist bereits der Standardmodus, erlaubt DAX-Studio-Abfragen und blockiert Schreibvorgänge an Metadaten.
+    c: Daten über das XMLA-Protokoll sind stets vollständig verschlüsselt. Eine Deaktivierung wird weder unterstützt noch
+      benötigt.
+    d: '`.pbids`-Dateien verweisen Power BI Desktop auf eine einzelne Datenquelle und ermöglichen keine XMLA-Schreibvorgänge.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - by default, read-only connectivity using the endpoint is enabled
+  - read-write operations using the endpoint can be enabled
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - release process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

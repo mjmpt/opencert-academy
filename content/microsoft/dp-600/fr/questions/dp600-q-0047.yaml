@@ -1,0 +1,54 @@
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur écrivant du T-SQL dans `FinanceWH` doit enrichir les commandes stockées dans `SalesLakehouse.dbo.raw_orders`
+  avec les coûts de gros de `FinanceWH.dbo.dim_product_cost`. De nouvelles références SKU arrivent parfois avant que Finance
+  ajoute leur coût et ces commandes ne doivent PAS disparaître des totaux de revenus.
+question: Quel modèle de requête doit-il utiliser ?
+options:
+- id: a
+  text: Une `LEFT JOIN` référençant `SalesLakehouse.dbo.raw_orders` avec une notation en trois parties, afin de conserver
+    les SKU sans correspondance avec un coût `NULL`.
+- id: b
+  text: Une `INNER JOIN` après avoir copié manuellement `raw_orders` dans des fichiers CSV.
+- id: c
+  text: Une `CROSS JOIN` avec un filtre `sku IS NULL`.
+- id: d
+  text: Une `UNION` combinant verticalement les identifiants de commande et les montants des coûts.
+answer:
+- a
+explanation:
+  correct: La notation en trois parties interroge directement le Lakehouse dans OneLake sans copie. LEFT JOIN conserve chaque
+    commande même si son coût de gros n’est pas encore renseigné.
+  wrong:
+    b: INNER JOIN supprime silencieusement les commandes des nouveaux SKU absents de `dim_product_cost`, ce qui sous-estime
+      les revenus.
+    c: CROSS JOIN crée un produit cartésien et ne met pas en correspondance les commandes et les coûts.
+    d: UNION empile verticalement les lignes au lieu d’enrichir horizontalement les colonnes des commandes avec les coûts.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

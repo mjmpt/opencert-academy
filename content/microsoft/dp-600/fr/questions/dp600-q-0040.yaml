@@ -1,0 +1,59 @@
+id: dp600-q-0040
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un développeur migrant depuis un autre entrepôt cloud tente de créer une vue matérialisée dans Fabric Data Warehouse
+  afin de précalculer et mettre en cache automatiquement les agrégats quotidiens de revenus.
+question: Que doit faire le développeur dans Fabric Data Warehouse ?
+options:
+- id: a
+  text: Enregistrer les agrégats précalculés dans une table physique actualisée par une procédure stockée avec CTAS ou DELETE/INSERT
+    dans un pipeline.
+- id: b
+  text: Ajouter `WITH SCHEMABINDING` à une vue standard et créer un index cluster sur celle-ci.
+- id: c
+  text: Activer un déclencheur sur la table de faits pour recalculer la vue à chaque insertion de ligne.
+- id: d
+  text: Créer une vue CTE récursive pour mettre en cache les résultats de façon permanente.
+answer:
+- a
+explanation:
+  correct: Les vues matérialisées et les déclencheurs ne sont pas pris en charge dans Fabric Data Warehouse. Matérialisez
+    les résumés précalculés dans une table physique, puis actualisez-la avec une procédure stockée ou un notebook Spark.
+  wrong:
+    b: Les vues indexées ou matérialisées ne sont pas prises en charge dans Fabric Data Warehouse.
+    c: Les déclencheurs de base de données figurent parmi les fonctionnalités non prises en charge dans Fabric Data Warehouse.
+    d: Les requêtes récursives ne sont pas prises en charge dans Fabric Data Warehouse et les CTE ne conservent pas les résultats
+      en cache.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - materialized views
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql?view=fabric
+  title: CREATE PROCEDURE (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create procedure
+  - stored procedure
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/stored-procedure-activity
+  title: Use the stored procedure activity (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - stored procedure activity
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

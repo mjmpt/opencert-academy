@@ -1,0 +1,56 @@
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Dwa mikrousługi platformy dostaw paczek wymieniają zdarzenia przesyłek za pośrednictwem brokera wiadomości. Schemat
+  danych pasuje do atrap w testach jednostkowych, ale integracja na żywo zawodzi, ponieważ jedna usługa zapisuje znaczniki
+  czasu jako milisekundy epoki, a druga oczekuje ciągów ISO 8601.
+question: Który poziom testów jest przeznaczony do wykrywania defektów interakcji i interfejsu między tymi mikrousługami?
+options:
+- id: a
+  text: Testowanie komponentów
+- id: b
+  text: Testowanie akceptacyjne użytkownika
+- id: c
+  text: Testowanie integracji komponentów
+- id: d
+  text: Testowanie alfa
+answer:
+- c
+explanation:
+  correct: Testowanie integracji komponentów skupia się na interfejsach, formatach danych, protokołach i interakcjach między
+    zintegrowanymi komponentami oprogramowania lub mikrousługami. Wykrywa niezgodności pomijane przez izolowane testy jednostkowe
+    z atrapami.
+  wrong:
+    a: Testowanie komponentów (jednostkowe) izoluje jeden komponent przy użyciu atrap, więc niezgodności rzeczywistych kontraktów
+      mogą pozostać niewykryte.
+    b: Testowanie akceptacyjne użytkownika weryfikuje przydatność kompleksowych procesów biznesowych z perspektywy użytkownika
+      końcowego, a nie wewnętrzne kontrakty serializacji mikrousług.
+    d: Testowanie alfa to testowanie akceptacyjne prowadzone przez potencjalnych użytkowników lub pracowników wewnętrznych
+      u dostawcy przed szerszym wydaniem.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://docs.python.org/3/library/unittest.html
+  title: Python unittest Framework Documentation
+  checked: '2026-12-30'
+  expect:
+  - test case
+  - test suite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

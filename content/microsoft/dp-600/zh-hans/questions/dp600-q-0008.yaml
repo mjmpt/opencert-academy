@@ -1,0 +1,48 @@
+id: dp600-q-0008
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 语义模型架构师在 Power BI 表格模型中同时设计对象级安全性（OLS）和行级安全性（RLS），模型关系链为 `FactSales -> DimProduct -> DimCategory`。
+question: 以下哪两项陈述说明了此语义模型必须遵守的有效 OLS 限制？（选择两项。）
+options:
+- id: a
+  text: 如果在 `DimProduct` 上配置表级 OLS 会破坏 `FactSales` 与 `DimCategory` 之间的关系链，则不能这样配置。
+- id: b
+  text: 将同一用户分配给一个含 RLS 的角色和另一个含 OLS 的角色，会导致查询时错误。
+- id: c
+  text: '使用 `metadataPermission: "none"` 保护列后，引用该列的度量值仍可自由显示数值。'
+- id: d
+  text: OLS 会隐藏敏感列的数据值，同时始终在字段列表中显示列名。
+answer:
+- a
+- b
+explanation:
+  correct: 表级 OLS 不能破坏关系链，否则会在设计时出错；同一用户从不同角色同时获得 RLS 和 OLS 时会产生查询时错误，以防止意外暴露数据。
+  wrong:
+    c: 引用受保护表或列的度量值、KPI 和 detailRows 等动态计算会自动受到限制。
+    d: 将 metadataPermission 设置为 none 会同时隐藏数据值以及敏感表或列的名称元数据。
+sources:
+- url: https://learn.microsoft.com/en-us/analysis-services/tabular-models/object-level-security?view=asallproducts-allversions
+  title: Object-level security in tabular models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - table-level security cannot be set for a model if it breaks a relationship chain
+  - row-level security and object-level security cannot be combined from different roles
+- url: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
+  title: Row-level security (RLS) with Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - define roles and rules in power bi desktop using dax filter expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

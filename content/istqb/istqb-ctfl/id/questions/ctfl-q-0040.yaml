@@ -1,0 +1,52 @@
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: 'API penagihan SaaS menerima jumlah kursi bilangan bulat: kurang dari 5 ditolak; 5 sampai 19 menggunakan tingkat
+  Standard; 20 sampai 100 menggunakan tingkat Priority; lebih dari 100 ditolak. Pengujian otomatis sudah menjalankan jumlah
+  kursi 4, 5, 20, dan 101.'
+question: Nilai pengujian tambahan apa yang diperlukan untuk mencapai cakupan BVA 2 nilai sebesar 100%?
+options:
+- id: a
+  text: 6 dan 99
+- id: b
+  text: 18, 19, 99, dan 100
+- id: c
+  text: 19 dan 100
+- id: d
+  text: Tidak perlu nilai tambahan karena cakupan sudah 100%.
+answer:
+- c
+explanation:
+  correct: Dalam BVA 2 nilai, pasangan batasnya adalah (4, 5) antara ditolak dan Standard, (19, 20) antara Standard dan Priority,
+    serta (100, 101) antara Priority dan ditolak. Karena {4, 5, 20, 101} sudah dijalankan, nilai 19 dan 100 masih kurang (saat
+    ini 4/6 = 66,7%).
+  wrong:
+    a: 6 dan 99 adalah tetangga bagian dalam yang digunakan pada BVA 3 nilai, bukan nilai batas yang kurang untuk BVA 2 nilai.
+    b: 18 dan 99 adalah nilai tambahan di luar BVA 2 nilai, meskipun 19 dan 100 memang diperlukan.
+    d: Batas atas Standard (19) dan batas atas Priority (100) sama-sama belum diuji.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一个跨国销售模型通过动态格式字符串显示 `[Total Revenue]`，根据货币切片器切换货币符号（`$`、`€`、`¥`）。模型还包含 `Time Intelligence` 计算组，其中的 `YoY %` 计算项定义了自己的格式字符串表达式。
+question: 以下哪两项陈述准确描述了此语义模型中动态格式字符串的行为？（选择两项。）
+options:
+- id: a
+  text: 动态格式字符串 DAX 表达式必须返回格式模式字符串（例如 `"$#,0.0"`），底层度量值仍保持数值类型，便于排序和计算。
+- id: b
+  text: 将返回的表达式包装在 `FORMAT(SELECTEDMEASURE(), "$#,0")` 中，会将度量值转换为文本，同时保留数值图表坐标轴排序。
+- id: c
+  text: 当度量值和活动计算项都定义了动态格式字符串时，除非计算项明确包含 `SELECTEDMEASUREFORMATSTRING()`，否则计算项的格式字符串会覆盖度量值的格式字符串。
+- id: d
+  text: 动态格式字符串会在计划刷新期间修改 VertiPaq 列字典中存储的物理数据。
+answer:
+- a
+- c
+explanation:
+  correct: 动态格式字符串 DAX 表达式必须返回格式模式文本（例如 `"$#,0.0"`），底层度量值仍保持数值类型，便于排序和计算。此外，当度量值和当前活动计算项都定义了动态格式字符串时，计算项的格式字符串会覆盖度量值的格式字符串，除非计算项明确采用
+    `SELECTEDMEASUREFORMATSTRING()`。
+  wrong:
+    b: 在度量值中使用 `FORMAT()` 会返回文本字符串，而不是数值，这会破坏数值坐标轴缩放和排序；动态格式字符串应返回格式模式，而不是 `FORMAT()` 的输出。
+    d: 动态格式字符串仅在查询显示时应用，不会在计划刷新期间重写 VertiPaq 列字典或已存储的数据。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

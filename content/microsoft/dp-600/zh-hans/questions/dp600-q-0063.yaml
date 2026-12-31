@@ -1,0 +1,51 @@
+id: dp600-q-0063
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 车队遥测 KQL 数据库持续接收包含 `DeviceId`、`EventTime`、`TempC` 和 `BatteryPct` 列的事件。调度员需要按每个 `DeviceId` 和每个 5 分钟时间段返回一行，其中包含该时间段内最新事件的确切
+  `TempC` 和 `BatteryPct` 值。
+question: 哪条 KQL `summarize` 子句可以生成所需结果？
+options:
+- id: a
+  text: '`| summarize max(EventTime), max(TempC), max(BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: b
+  text: '`| summarize arg_max(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: c
+  text: '`| summarize count(), dcount(TempC) by DeviceId, bin(EventTime, 5m)`'
+- id: d
+  text: '`| summarize arg_min(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+answer:
+- b
+explanation:
+  correct: '`arg_max(EventTime, TempC, BatteryPct)` 会在每个 `(DeviceId, 5m bin)` 分组中查找最大的 `EventTime`，并返回该最新行中对应的 `TempC` 和 `BatteryPct`
+    值。'
+  wrong:
+    a: 独立调用 `max()` 可能会在同一个 5 分钟时间段内，把一个时间戳对应的 `TempC` 与另一个完全不同时间戳对应的 `BatteryPct` 组合起来。
+    c: '`count()` 和 `dcount()` 返回事件数量和不同温度值的数量，而不是最新的传感器值。'
+    d: '`arg_min()` 会返回每个 5 分钟时间段内最早的事件，而不是最新事件。'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/summarize-operator
+  title: summarize operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - arg_max
+  - bin(
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

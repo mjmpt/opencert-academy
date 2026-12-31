@@ -1,0 +1,48 @@
+id: dp600-q-0020
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师在新建的 Fabric F64 容量上通过 XMLA 终结点使用 DAX Studio 成功查询模型度量值和 DMV，但尝试使用 Tabular Editor 部署新的计算组时收到错误。
+question: 若要允许通过 XMLA 终结点使用 Tabular Editor 进行部署，需要更改哪个容量级设置？
+options:
+- id: a
+  text: 将 XMLA Endpoint 工作负载设置从默认的 Read Only 改为 Read Write。
+- id: b
+  text: 将 XMLA Endpoint 工作负载设置从 Off 改为 Read Only。
+- id: c
+  text: 在 XMLA 终结点连接字符串中禁用 TLS 加密。
+- id: d
+  text: 部署前将工作区语义模型转换为 `.pbids` 连接文件。
+answer:
+- a
+explanation:
+  correct: Fabric 默认启用 Read Only XMLA 连接，允许查询数据、元数据、事件和架构。使用 Tabular Editor 部署计算组或修改元数据，需要将容量的 XMLA Endpoint 设置改为 Read Write。
+  wrong:
+    b: Read Only 已经是默认设置（因此 DAX Studio 查询可用），但它会阻止写入元数据。
+    c: XMLA 协议传输的数据始终完全加密；不支持也不需要关闭加密。
+    d: '`.pbids` 文件用于让 Power BI Desktop 指向单个数据源，无法启用 XMLA 写入。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - by default, read-only connectivity using the endpoint is enabled
+  - read-write operations using the endpoint can be enabled
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - release process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,56 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe migre des scripts de rapports SQL Server hérités vers un entrepôt de données Microsoft Fabric. Certaines
+  constructions sont déployées correctement, tandis que d’autres échouent à la validation parce qu’elles ne font pas partie
+  du périmètre T-SQL de Fabric Data Warehouse.
+question: Quelles DEUX constructions ne sont PAS prises en charge dans Fabric Data Warehouse et doivent être repensées ? (Sélectionnez
+  deux réponses.)
+options:
+- id: a
+  text: Requêtes récursives (CTE récursives)
+- id: b
+  text: Instructions `MERGE` pour les insertions et mises à jour incrémentielles
+- id: c
+  text: Déclencheurs de base de données et synonymes
+- id: d
+  text: Colonnes `IDENTITY` dans les tables de dimensions
+answer:
+- a
+- c
+explanation:
+  correct: Les requêtes récursives (CTE récursives) ainsi que les déclencheurs et synonymes figurent parmi les éléments non
+    pris en charge dans le périmètre T-SQL de Fabric Data Warehouse. Le parcours des hiérarchies doit donc être déplacé vers
+    l’ETL ou Spark, et la logique d’audit doit utiliser des pipelines ou des procédures stockées.
+  wrong:
+    b: La syntaxe `MERGE` est prise en charge et généralement disponible dans Fabric Data Warehouse.
+    d: Les colonnes `IDENTITY` sont prises en charge dans Fabric Data Warehouse pour générer des clés de substitution.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

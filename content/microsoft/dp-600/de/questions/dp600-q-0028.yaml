@@ -1,0 +1,53 @@
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Supply-Chain-Team möchte eine Fabric-Pipeline sofort ausführen, sobald ein externer Lieferant eine neue Parquet-Datei
+  in einen OneLake-Files-Ordner lädt. Die Pipeline soll nicht alle zehn Minuten nach neuen Dateien suchen.
+question: Welche Funktion stellt den nativen Dateierstellungsereignisstrom in Fabric ohne eigenen Polling-Code bereit?
+options:
+- id: a
+  text: OneLake events unter Microsoft sources im Real-Time hub
+- id: b
+  text: Bestätigungskennzeichen auf der Registerkarte Govern des OneLake-Katalogs
+- id: c
+  text: Ein jede Minute geplanter Dataflow Gen2
+- id: d
+  text: Abfragen per T-SQL über mehrere Datenbanken in einer Warehouse-gespeicherten Prozedur
+answer:
+- a
+explanation:
+  correct: Der Real-Time hub zeigt automatisch Microsoft-Quellen an, darunter OneLake events wie Datei erstellt, umbenannt
+    oder gelöscht. Damit lassen sich ereignisgesteuerte Pipeline-Trigger einrichten.
+  wrong:
+    b: Bestätigungskennzeichen kennzeichnen vertrauenswürdige Elemente für die Governance. Sie senden keine Ereignisse bei
+      Dateieingängen.
+    c: Auch ein minütlich geplanter Dataflow fragt weiterhin wiederholt ab und verbraucht unnötig Kapazitätseinheiten.
+    d: Eine geplante oder wiederholte gespeicherte Prozedur, die den Speicher abfragt, bietet keine native ereignisgesteuerte
+      Aktivierung.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

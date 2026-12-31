@@ -1,0 +1,51 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Firmware termostat pintar menerima suhu target bilangan bulat dari 16 sampai 30 derajat Celsius, termasuk batasnya.
+  Nilai di bawah 16 atau di atas 30 ditolak.
+question: Kumpulan nilai pengujian mana yang mencapai cakupan analisis nilai batas (BVA) 3 nilai sebesar 100%?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: 'Dalam BVA 3 nilai, setiap nilai batas diuji bersama kedua tetangga langsungnya. Untuk batas 16, nilainya {15,
+    16, 17}; untuk batas 30, nilainya {29, 30, 31}. Total ada 6 nilai: 15, 16, 17, 29, 30, 31.'
+  wrong:
+    a: Ini adalah kumpulan BVA 2 nilai (batas dan satu nilai di luar yang berdekatan), sehingga tetangga dalam 17 dan 29 tidak
+      ada.
+    c: Nilai 14 dan 32 berjarak dua langkah di luar rentang valid, dan tetangga dalam valid 17 dan 29 tidak ada.
+    d: Nilai batas itu sendiri, 16 dan 30, tidak disertakan.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

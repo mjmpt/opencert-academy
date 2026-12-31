@@ -1,0 +1,55 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Programista naprawia defekt nr 418, w którym ignorowano flagę zwolnienia z VAT na fakturach B2B. Przed zatwierdzeniem
+  kandydata do wydania inżynier QA ponownie uruchamia dokładny scenariusz faktury, który wcześniej nie przeszedł, oraz ukierunkowany
+  zestaw testów fakturowania, księgowania i generowania potwierdzeń PDF.
+question: Jaką parę rodzajów testów wykonuje inżynier QA?
+options:
+- id: a
+  text: Testowanie regresji defektu nr 418 i testowanie statyczne potwierdzeń PDF.
+- id: b
+  text: Testowanie wydajności dla defektu nr 418 i testowanie przenośności księgowania.
+- id: c
+  text: Testowanie dymne dla defektu nr 418 i testowanie alfa fakturowania.
+- id: d
+  text: Testowanie potwierdzające naprawę defektu nr 418 oraz testowanie regresji fakturowania, księgowania i potwierdzeń
+    PDF.
+answer:
+- d
+explanation:
+  correct: Ponowne uruchomienie testu, który wcześniej nie przeszedł, potwierdza prawidłową naprawę defektu nr 418 (testowanie
+    potwierdzające). Testy sąsiednich funkcji fakturowania, księgowania i potwierdzeń sprawdzają, czy zmiana nie uszkodziła
+    niezmienionych elementów (testowanie regresji).
+  wrong:
+    a: Odpowiedź zamienia definicje testowania potwierdzającego i błędnie nazywa dynamiczne kontrole PDF testowaniem statycznym.
+    b: Żadne z działań nie mierzy obciążenia, przepustowości ani przenośności między platformami.
+    c: Testowanie dymne sprawdza podstawową sprawność uruchomienia, a testowanie alfa obejmuje walidację gotowości biznesowej
+      przez potencjalnych użytkowników.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,57 @@
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur ouvre le point de terminaison SQL analytics d’un Lakehouse Fabric et doit regrouper une logique métier
+  T-SQL réutilisable sur des tables Delta préparées.
+question: Quelle affirmation décrit correctement ce que l’ingénieur peut créer sur le point de terminaison SQL analytics du
+  Lakehouse ?
+options:
+- id: a
+  text: Des vues, fonctions et procédures stockées pour des requêtes en lecture seule sur les tables Delta, sans DML sur les
+    tables de base (`INSERT`, `UPDATE`, `DELETE`) ni `CREATE TABLE`.
+- id: b
+  text: Des procédures stockées DML complètes qui insèrent et suppriment directement des lignes dans les tables Delta Lake.
+- id: c
+  text: Uniquement des vues standard, les fonctions et procédures stockées étant bloquées.
+- id: d
+  text: Des vues matérialisées et des déclencheurs de base de données.
+answer:
+- a
+explanation:
+  correct: Le point de terminaison SQL analytics prend en charge la création de vues, fonctions et procédures T-SQL sur les
+    tables Delta pour l’analyse en lecture seule. Les instructions CREATE/ALTER/DROP TABLE et INSERT/UPDATE/DELETE sont réservées
+    à Fabric Data Warehouse.
+  wrong:
+    b: Les écritures DML sur les tables de base sont prises en charge uniquement dans Fabric Data Warehouse, pas sur le point
+      de terminaison SQL analytics du Lakehouse.
+    c: Les fonctions en ligne et procédures en lecture seule sont prises en charge avec les vues sur le point de terminaison
+      SQL analytics.
+    d: Les vues matérialisées et les déclencheurs ne sont pris en charge ni sur le point de terminaison SQL analytics ni dans
+      Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

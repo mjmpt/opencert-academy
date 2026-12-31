@@ -1,0 +1,53 @@
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une organisation commerciale réaffecte un client du territoire Midwest au territoire West le 1er juillet. Les rapports
+  de direction doivent continuer à attribuer les revenus des T1 et T2 à Midwest, et ceux des T3 et T4 à West.
+question: Quel modèle de dimension répond à cette exigence de rapport historique ?
+options:
+- id: a
+  text: SCD de type 1, en remplaçant sur place le territoire du client
+- id: b
+  text: SCD de type 2, en insérant une nouvelle ligne avec une nouvelle clé de substitution, `effective_start_date`, `effective_end_date`
+    et `is_current`
+- id: c
+  text: Supprimer les ventes des trimestres précédents du client dans la table de faits
+- id: d
+  text: Utiliser une jointure sur la clé naturelle sans stocker les lignes historiques
+answer:
+- b
+explanation:
+  correct: La dimension à évolution lente (SCD) de type 2 préserve l’historique en fermant l’ancienne ligne et en insérant
+    une nouvelle ligne avec une clé de substitution distincte. Les faits plus anciens restent ainsi associés à Midwest.
+  wrong:
+    a: La SCD de type 1 écrase l’attribution historique et réaffecte rétroactivement les ventes des T1 et T2 à West.
+    c: Supprimer des faits historiques détruit les totaux financiers auditables.
+    d: Une jointure fondée uniquement sur la clé naturelle ne permet pas de distinguer le territoire applicable à la date
+      de chaque vente historique.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

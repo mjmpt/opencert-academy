@@ -1,0 +1,54 @@
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Una dashboard di analisi della telemetria supera tutti i test dei requisiti funzionali e non ha difetti critici
+  aperti. Dopo il lancio, i tecnici sul campo abbandonano lo strumento perché servono cinque clic per confermare un avviso
+  di interruzione urgente.
+question: Quale principio di testing è illustrato più direttamente da questo risultato?
+options:
+- id: a
+  text: L'illusione dell'assenza di difetti.
+- id: b
+  text: Il testing anticipato fa risparmiare tempo e denaro.
+- id: c
+  text: Il testing dimostra la presenza, non l'assenza, di difetti.
+- id: d
+  text: Il testing dipende dal contesto.
+answer:
+- a
+explanation:
+  correct: L'illusione dell'assenza di difetti afferma che trovare e correggere difetti non garantisce il successo se il sistema
+    distribuito è inutilizzabile o non soddisfa le esigenze degli stakeholder e degli utenti.
+  wrong:
+    b: Il testing anticipato riguarda il costo dei difetti nelle diverse fasi del ciclo di vita, non il rifiuto di usabilità
+      dopo il superamento dei controlli funzionali.
+    c: Anche se il testing non può dimostrare che i difetti siano assenti, il problema centrale qui è il mancato soddisfacimento
+      delle esigenze pratiche degli utenti nonostante il superamento dei test.
+    d: La dipendenza dal contesto spiega perché gli approcci di test cambiano tra ambiti come videogiochi e dispositivi medici,
+      non perché un prodotto tecnicamente pulito venga abbandonato.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Betriebsingenieur durchsucht die 90-Tage-Tabelle `AppLogs` in Eventhouse nach Einträgen, bei denen die Spalte
+  `Message` in den letzten 2 Stunden das vollständige Wort "timeout" enthält, unabhängig von Groß- und Kleinschreibung.
+question: Welche KQL-Abfrage liefert die passenden Zeilen mit der besten Abfrageleistung?
+options:
+- id: a
+  text: '`AppLogs | where Message contains "timeout" | where Timestamp >= ago(2h)`'
+- id: b
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message has "timeout"`'
+- id: c
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message == "timeout"`'
+- id: d
+  text: '`AppLogs | where Message has_cs "Timeout" | where Timestamp >= ago(2h)`'
+answer:
+- b
+explanation:
+  correct: Wenn zuerst `Timestamp >= ago(2h)` angewendet wird, werden Datenbereiche mit fast 90 Tagen Verlauf sofort ausgeschlossen.
+    `has` verwendet den invertierten Begriffindex für die Suche nach dem vollständigen Wort "timeout" ohne Beachtung der Groß-
+    und Kleinschreibung.
+  wrong:
+    a: '`contains` über 90 Tage auszuführen, bevor nach Zeit gefiltert wird, verursacht einen kostspieligen, nicht indexgestützten
+      Teilzeichenfolgenscan über unnötige Zeilen.'
+    c: '`==` führt einen groß- und kleinschreibungssensitiven exakten Vergleich mit der gesamten Zeichenfolge in `Message`
+      durch. Dadurch werden Nachrichten übersehen, in denen "timeout" als einzelnes Wort in einem Satz vorkommt.'
+    d: '`has_cs` unterscheidet zwischen Groß- und Kleinschreibung und übersieht daher das kleingeschriebene "timeout". Wenn
+      der Text vor der Zeit gefiltert wird, werden außerdem unnötig viele Verlaufsdaten durchsucht.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

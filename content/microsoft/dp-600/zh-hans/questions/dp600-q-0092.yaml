@@ -1,0 +1,49 @@
+id: dp600-q-0092
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一名 Fabric 架构师正在评估是否在 F64 容量上使用 **Direct Lake on OneLake** 或 **Direct Lake on SQL analytics endpoint** 来构建新的企业语义模型。
+question: 以下哪两项功能仅适用于 **Direct Lake on OneLake**，而不适用于 **Direct Lake on SQL analytics endpoint**？（选择两项。）
+options:
+- id: a
+  text: 在同一语义模型中组合来自多个独立 Fabric 数据源的 Delta 表（并在网页建模中添加 Import 表）。
+- id: b
+  text: 直接连接到 Fabric Warehouse SQL 分析终结点中定义的 SQL 视图，并自动回退到 DirectQuery。
+- id: c
+  text: 避免通过数据源的 SQL 分析终结点回退到 DirectQuery 模式。
+- id: d
+  text: 强制执行 Lakehouse SQL 分析终结点上已定义的 SQL 行级安全性（RLS）策略。
+answer:
+- a
+- c
+explanation:
+  correct: Direct Lake on OneLake 可以引用一个或多个 Fabric 项目中的 Delta 表（原生引用或通过快捷方式引用），支持在 Power BI 网页建模中组合 Import 表的复合模型（也支持通过 XMLA
+    使用 DirectQuery），并且不会通过 SQL 分析终结点回退到 DirectQuery。
+  wrong:
+    b: 只有 Direct Lake on SQL analytics endpoint 支持连接到 SQL 视图（并自动回退到 DirectQuery）。
+    d: 只有 Direct Lake on SQL analytics endpoint 会读取并强制执行 SQL 分析终结点的 RLS/CLS/OLS 策略；Direct Lake on OneLake 会绕过 SQL 终结点。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake can use data from one or more fabric data sources
+  - direct lake on onelake doesn't fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

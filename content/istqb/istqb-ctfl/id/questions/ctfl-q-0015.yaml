@@ -1,0 +1,52 @@
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Perusahaan fintech menyewa firma audit eksternal untuk memvalidasi mesin penilaian pinjaman yang baru dibuat sebelum
+  persetujuan regulator, alih-alih hanya mengandalkan pengujian yang ditulis oleh pengembang fitur.
+question: Apa kelemahan utama yang dapat muncul dari independensi pengujian tinggi jika dikelola dengan buruk?
+options:
+- id: a
+  text: Tester dapat terisolasi dari tim pengembangan sehingga komunikasi terlambat dan muncul budaya 'kami melawan mereka'.
+- id: b
+  text: Tester independen tidak mampu mengidentifikasi jenis kegagalan yang berbeda dari pengembang.
+- id: c
+  text: Tester independen tidak pernah memverifikasi asumsi yang dibuat dalam spesifikasi persyaratan.
+- id: d
+  text: Pengujian independen menjamin pengembang kehilangan akses ke kerangka pengujian unit.
+answer:
+- a
+explanation:
+  correct: Independensi tinggi membawa sudut pandang baru dan mengungkap asumsi tersembunyi, tetapi dapat mengisolasi tester
+    dari pengembang, memperlambat umpan balik, menumbuhkan sikap berlawanan, atau membuat pengembang melepaskan tanggung jawab
+    atas kualitas.
+  wrong:
+    b: Menemukan jenis kegagalan yang berbeda karena bias kognitif yang berbeda justru merupakan manfaat utama independensi.
+    c: Menantang asumsi spesifikasi yang tersirat adalah salah satu kekuatan utama pengujian independen.
+    d: Pengembang tetap bertanggung jawab penuh dan tetap dapat menggunakan alat pengujian unit, apa pun pengujian penerimaan
+      atau audit independennya.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

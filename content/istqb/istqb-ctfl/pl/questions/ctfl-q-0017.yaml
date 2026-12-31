@@ -1,0 +1,54 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Zespół SaaS w chmurze wdraża DevOps z programowaniem opartym na trunk i ciągłą integracją. Każde zatwierdzenie uruchamia
+  zautomatyzowane testy jednostkowe, integracyjne komponentów i kontraktów API, które kończą się w ciągu ośmiu minut przed
+  wdrożeniem na środowisko testowe.
+question: Jakie główne zmiany podejście DevOps wprowadza w działaniach testowych?
+options:
+- id: a
+  text: Przenosi wszystkie testy do jednej ręcznej fazy tuż przed kwartalnymi wydaniami.
+- id: b
+  text: Zastępuje monitorowanie i obserwowalność produkcji pisemnymi specyfikacjami testów.
+- id: c
+  text: Usuwa potrzebę testowania niefunkcjonalnego, takiego jak kontrole bezpieczeństwa i wydajności.
+- id: d
+  text: Opiera się na testach automatycznych w potoku CI/CD, które zapewniają szybki, ciągły feedback i wspólną odpowiedzialność
+    za jakość.
+answer:
+- d
+explanation:
+  correct: DevOps osadza szybkie testy automatyczne bezpośrednio w potokach CI/CD. Zapewnia to szybką informację zwrotną o
+    zmianach kodu i wspólną odpowiedzialność zespołów programistycznych, QA i operacyjnych.
+  wrong:
+    a: Odkładanie testów do jednej późnej, ręcznej bramki jest sprzeczne z zasadami ciągłego dostarczania DevOps.
+    b: DevOps uzupełnia testy w potoku o monitorowanie i obserwowalność produkcji, a nie zastępuje ich.
+    c: Dojrzałe potoki DevOps aktywnie integrują kontrole niefunkcjonalne, takie jak skanowanie bezpieczeństwa i bazowe pomiary
+      wydajności.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Wielofunkcyjny zespół tworzący aplikację lojalnościową linii lotniczej stosuje podejście całego zespołu. Programiści,
+  testerzy i analityk biznesowy wspólnie dopracowują historyjki użytkownika, pracują w parach nad automatyzacją testów i współdzielą
+  odpowiedzialność za jakość.
+question: Które stwierdzenie prawidłowo opisuje podejście całego zespołu?
+options:
+- id: a
+  text: Eliminuje potrzebę posiadania w zespole specjalistycznej wiedzy o testowaniu.
+- id: b
+  text: Tylko dedykowani testerzy mogą pisać kontrole automatyczne lub zgłaszać defekty.
+- id: c
+  text: Zabrania angażowania zewnętrznych specjalistów bezpieczeństwa przed wydaniem.
+- id: d
+  text: Każdy członek zespołu z niezbędnymi umiejętnościami może wykonać dowolne zadanie, a wszyscy współdzielą odpowiedzialność
+    za jakość.
+answer:
+- d
+explanation:
+  correct: W podejściu całego zespołu jakość jest wspólną odpowiedzialnością, a członkowie współpracują ponad podziałami ról,
+    dzięki czemu każda osoba z wymaganymi umiejętnościami może przyczynić się do wykonania dowolnego zadania.
+  wrong:
+    a: Specjalistyczna wiedza o testowaniu nadal pomaga w doborze strategii opartej na ryzyku, technik testowania i wspieraniu
+      jakości.
+    b: Ograniczenie zadań testowych wyłącznie do dedykowanych testerów tworzy silosy i przeczy podejściu całego zespołu.
+    c: W razie potrzeby można angażować niezależnych specjalistów, takich jak testerzy penetracyjni, szczególnie gdy niezależność
+      przynosi wartość.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

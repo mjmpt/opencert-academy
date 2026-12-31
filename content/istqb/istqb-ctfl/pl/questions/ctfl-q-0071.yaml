@@ -1,0 +1,50 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Zespół inżynierii QA chce korzystać z jednej platformy do łączenia wymagań z przypadkami testowymi, śledzenia stanu
+  wykonania, rejestrowania defektów i eksportowania raportów identyfikowalności dla audytorów zewnętrznych.
+question: Która kategoria narzędzi testowych najlepiej odpowiada tym potrzebom?
+options:
+- id: a
+  text: Niefunkcjonalne narzędzie do generowania obciążenia
+- id: b
+  text: Statyczny analizator kodu
+- id: c
+  text: Sniffer pakietów
+- id: d
+  text: Narzędzie do zarządzania testami
+answer:
+- d
+explanation:
+  correct: Narzędzia do zarządzania testami porządkują wymagania, przypadki testowe, harmonogramy, wyniki wykonania, defekty
+    i raportowanie identyfikowalności w całym cyklu testowania.
+  wrong:
+    a: Generatory obciążenia symulują równoczesny ruch na potrzeby niefunkcjonalnych testów wydajności.
+    b: Analizatory statyczne bezpośrednio sprawdzają kod źródłowy, nie realizując procesów zarządzania testami.
+    c: Sniffery pakietów przechwytują ruch sieciowy, zamiast śledzić identyfikowalność testów lub cykl życia defektów.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: 'Grupa QA dla aplikacji mobilnych utrzymuje krótką listę kontrolną testów wydań iOS oraz Androida: kontrast trybu
+  ciemnego, odzyskiwanie po pracy offline, uprawnienia powiadomień i awaryjna metoda biometryczna.'
+question: Które DWA stwierdzenia prawidłowo opisują testowanie oparte na listach kontrolnych? Wybierz DWIE odpowiedzi.
+options:
+- id: a
+  text: Każdy punkt listy musi opisywać szczegółowe naciśnięcia klawiszy i kliknięcia, identycznie jak sztywna procedura testowa.
+- id: b
+  text: Listy kontrolne na stałe gwarantują 100% pokrycia gałęzi kodu zaplecza.
+- id: c
+  text: Listy kontrolne należy okresowo aktualizować na podstawie analizy niedawnych defektów i usuwać nieaktualne kontrole.
+- id: d
+  text: Testowanie oparte na listach kontrolnych może szybko zapewnić szersze pokrycie, choć jego powtarzalność może być mniejsza
+    niż w przypadku szczegółowych skryptów.
+answer:
+- c
+- d
+explanation:
+  correct: Skuteczne listy kontrolne ewoluują wraz z pojawianiem się nowych defektów i zanikaniem starych. Zapewniają szybkie,
+    elastyczne wskazówki i pomagają objąć znane obszary ryzyka, kosztem nieco mniejszej powtarzalności niż szczegółowe skrypty.
+  wrong:
+    a: Listy kontrolne celowo pozostają zwięzłe i ogólne, często mają formę pytań, zamiast zawierać sztywne instrukcje klik
+      po kliku.
+    b: Testowanie oparte na listach kontrolnych przypomina o testach z perspektywy doświadczenia i nie mierzy pokrycia gałęzi
+      kodu.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

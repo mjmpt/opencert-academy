@@ -1,0 +1,49 @@
+id: dp600-q-0057
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师使用 SSMS 连接到 Lakehouse SQL 分析终结点，并尝试运行 `DELETE` 语句，从 Spark 笔记本创建的 Delta 表中删除 14 条测试行。该命令执行失败。
+question: '`DELETE` 语句为何执行失败？工程师应如何删除这些行？'
+options:
+- id: a
+  text: SQL 分析终结点对 Delta 表数据为只读；使用针对 Lakehouse 的 Spark、Dataflow Gen2 或管道删除这些行。
+- id: b
+  text: SSMS 无法对 Fabric 项运行 DML；请在 Fabric 门户 SQL 查询编辑器中重新运行 `DELETE` 语句。
+- id: c
+  text: Lakehouse 缺少 V-Order 优化；请先在 SSMS 中运行 `OPTIMIZE`，然后再删除行。
+- id: d
+  text: 只有可视化查询编辑器支持删除 Lakehouse Delta 表中的单独行。
+answer:
+- a
+explanation:
+  correct: SQL 分析终结点对 Delta 表数据是只读的。应使用 Spark、Dataflow Gen2 或针对 Lakehouse 的管道删除这些行。
+  wrong:
+    b: 限制适用于 SQL 分析终结点本身，与客户端工具无关。因此，门户 SQL 查询编辑器也会阻止对 Delta 表执行 DML 写入。
+    c: V-Order 会影响 Parquet 读取压缩和性能，不会改变 SQL 分析终结点上的 DML 写入权限。
+    d: 可视化查询编辑器是无代码读取查询设计器，不能删除 Delta 行。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - read-only
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

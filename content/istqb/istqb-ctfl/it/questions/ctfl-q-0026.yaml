@@ -1,0 +1,56 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Una piattaforma SaaS migra il database principale dei clienti da una regione cloud e versione del motore a un'altra.
+  Nel codice applicativo non è stata modificata alcuna funzionalità aziendale, ma sono cambiati il driver del database e il
+  formato di archiviazione.
+question: Quale dovrebbe essere l'obiettivo principale dei test di manutenzione per questa migrazione?
+options:
+- id: a
+  text: Verificare l'integrità della conversione dei dati, la connettività nel nuovo ambiente e la regressione dei flussi
+    di lavoro critici.
+- id: b
+  text: Saltare completamente i test perché il codice delle funzionalità applicative è rimasto invariato.
+- id: c
+  text: Eseguire solo nuovi test unitari per classi helper inutilizzate.
+- id: d
+  text: Svolgere solo una revisione guidata del codice dei modelli del sito di marketing.
+answer:
+- a
+explanation:
+  correct: La migrazione di una piattaforma o di un database richiede test di manutenzione che verificano la compatibilità
+    operativa nel nuovo ambiente e l'integrità della conversione dei dati, oltre ai controlli di regressione sui flussi aziendali
+    principali.
+  wrong:
+    b: Modifiche all'ambiente e al livello di archiviazione possono rivelare difetti di compatibilità, latenza o troncamento
+      dei dati anche senza modifiche alla logica applicativa.
+    c: Testare classi helper inutilizzate ignora i rischi reali della migrazione relativi all'integrità dei dati e alla connettività
+      in esecuzione.
+    d: I modelli del sito di marketing non sono pertinenti al database clienti migrato e alle modifiche del driver.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

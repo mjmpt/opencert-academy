@@ -1,0 +1,54 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Des tentatives de webhook ont livré plusieurs versions du même `order_id` dans une table Lakehouse bronze, chacune
+  avec un horodatage `updated_at` plus récent. Un notebook PySpark doit conserver strictement la ligne la plus récente pour
+  chaque `order_id`.
+question: Quelle transformation PySpark garantit une déduplication déterministe ?
+options:
+- id: a
+  text: Appeler `raw_df.dropDuplicates(['order_id'])` sans ordre.
+- id: b
+  text: Partitionner une `Window` par `order_id`, trier par `F.col('updated_at').desc_nulls_last()`, attribuer `F.row_number()`
+    et filtrer sur `== 1`.
+- id: c
+  text: Appeler `raw_df.distinct()` sur toutes les colonnes.
+- id: d
+  text: Appeler `raw_df.na.drop()` avant l’écriture dans Delta.
+answer:
+- b
+explanation:
+  correct: Utiliser `Window.partitionBy('order_id').orderBy(F.col('updated_at').desc_nulls_last())` avec `row_number() ==
+    1` sélectionne de façon déterministe la version faisant autorité la plus récente de chaque commande.
+  wrong:
+    a: '`dropDuplicates([''order_id''])` sans tri conserve une ligne survivante arbitraire.'
+    c: '`distinct()` supprime uniquement les doublons exacts sur toutes les colonnes et conserve les anciennes versions du
+      même `order_id`.'
+    d: '`na.drop()` supprime les lignes contenant des valeurs NULL au lieu de résoudre les clés dupliquées.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

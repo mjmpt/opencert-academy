@@ -1,0 +1,55 @@
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Finance-Team möchte kuratierte Tabellen aus einem vorhandenen Power BI Import-Semantikmodell als Delta-Tabellen
+  in OneLake verfügbar machen, damit Data Scientists sie in einem PySpark-Notebook lesen können.
+question: Welche ZWEI Voraussetzungen müssen für den Export dieser Delta-Tabellen durch die OneLake-Integration erfüllt sein?
+  (Zwei auswählen.)
+options:
+- id: a
+  text: Der Workspace muss auf einer Power BI Premium-Kapazität (P) oder einer Microsoft Fabric-Kapazitäts-SKU (F) laufen.
+- id: b
+  text: Nach dem Aktivieren der OneLake-Integration muss mindestens eine manuelle oder geplante Aktualisierung des Semantikmodells
+    erfolgen.
+- id: c
+  text: Alle Tabellen im Semantikmodell müssen den DirectQuery-Speichermodus verwenden.
+- id: d
+  text: Dem Workspace muss eine Premium Per User (PPU)-Lizenz zugewiesen sein.
+answer:
+- a
+- b
+explanation:
+  correct: Für die OneLake-Integration eines Semantikmodells ist eine Power-BI-Premium-P- oder Fabric-F-Kapazität erforderlich,
+    nicht Pro, PPU oder A/EM. Importtabellen werden erst bei einer manuellen oder geplanten Aktualisierung als Delta-Dateien
+    exportiert.
+  wrong:
+    c: Die OneLake-Integration exportiert Importtabellen, die in den Speicher geladen werden, keine Tabellen, die ausschließlich
+      DirectQuery verwenden.
+    d: Premium Per User (PPU) unterstützt die OneLake-Integration von Semantikmodellen nicht.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

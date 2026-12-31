@@ -1,0 +1,48 @@
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: QA 엔지니어링 팀은 요구사항과 테스트 케이스 연결, 실행 상태 추적, 결함 기록, 외부 감사인을 위한 추적성 보고서 내보내기를 한 플랫폼에서 처리하고자 합니다.
+question: 이 요구를 가장 잘 충족하는 테스트 도구 범주는 무엇입니까?
+options:
+- id: a
+  text: 비기능 부하 생성 도구
+- id: b
+  text: 정적 코드 분석기
+- id: c
+  text: 패킷 스니퍼
+- id: d
+  text: 테스트 관리 도구
+answer:
+- d
+explanation:
+  correct: 테스트 관리 도구는 테스트 수명 주기 전반에서 요구사항, 테스트 케이스, 일정, 실행 결과, 결함, 추적성 보고를 정리하고 관리합니다.
+  wrong:
+    a: 부하 생성기는 비기능 성능 테스트를 위해 동시 트래픽을 시뮬레이션합니다.
+    b: 정적 분석기는 테스트 관리 워크플로를 실행하지 않고 소스 코드를 직접 검사합니다.
+    c: 패킷 스니퍼는 네트워크 트래픽을 캡처하며 테스트 추적성이나 결함 수명 주기를 관리하지 않습니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

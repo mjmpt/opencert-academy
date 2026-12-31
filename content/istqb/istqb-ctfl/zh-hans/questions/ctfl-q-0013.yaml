@@ -1,0 +1,48 @@
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 核心银行系统迁移结束时，QA 团队归档可复用的合成账户数据集，把未解决的小缺陷记录为已知问题，总结经验，并向高管提交正式摘要。
+question: 哪一组测试工作产品是由测试完成活动专门产出的？
+options:
+- id: a
+  text: 测试章程、测试条件清单和初始测试计划。
+- id: b
+  text: 仅在单元测试执行期间构建的可追溯矩阵。
+- id: c
+  text: 测试完成报告、经验总结、改进行动项和变更请求。
+- id: d
+  text: 用于集成测试的测试数据生成器、测试套件和桩配置。
+answer:
+- c
+explanation:
+  correct: 测试完成会收集已完成测试活动的数据，并生成测试完成报告、记录的经验、改进行动项，以及未完成工作对应的变更请求或产品待办事项。
+  wrong:
+    a: 测试条件属于测试分析，测试章程属于测试设计或探索性工作，初始计划属于测试计划。
+    b: 可追溯性从分析开始贯穿多项活动，并非仅在测试完成时创建。
+    d: 测试套件、生成器和桩属于测试实施工作产品。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

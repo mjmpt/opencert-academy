@@ -1,0 +1,51 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Anbieter eines Unternehmens-ERP kündigt das Supportende für ein älteres Lohnabrechnungsmodul an. Kunden müssen
+  sieben Jahre verschlüsselte Gehaltsabrechnungen in ein separates Compliance-Archiv übertragen und prüfen, ob historische
+  Berichte nach der Stilllegung des Moduls lesbar bleiben.
+question: Welcher Auslöser für Wartungstests liegt in diesem Szenario vor?
+options:
+- id: a
+  text: Änderung durch einen Notfall-Hotfix
+- id: b
+  text: Neuentwicklung auf der grünen Wiese
+- id: c
+  text: Stilllegung
+- id: d
+  text: Abnahme als Alpha-Test
+answer:
+- c
+explanation:
+  correct: Die Stilllegung eines Systems oder Moduls löst Wartungstests aus. Im Fokus stehen Datenmigration, langfristige
+    Archivierung, Wiederherstellungsprüfung und die Prüfung, ob erhaltene Schnittstellen und historische Berichte weiter funktionieren.
+  wrong:
+    a: Es geht um eine geplante Stilllegung und nicht um eine ungeplante dringende Codekorrektur.
+    b: Bei einer Neuentwicklung wird ein neues System von Grund auf erstellt, statt ein bestehendes zu warten.
+    d: Ein Alpha-Test bewertet ein Produkt vor der Freigabe intern. Er prüft nicht Archivierung und Abschaltung eines stillgelegten
+      Moduls.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

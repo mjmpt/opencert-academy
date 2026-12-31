@@ -1,0 +1,51 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在一个 Fabric 工作区中，`dw_sales` 是包含 `dbo.fact_sales` 的 Data Warehouse，`lh_crm` 是其 SQL 分析终结点公开了 `dbo.dim_customer` 的 Lakehouse。分析师希望运行一条
+  T-SQL 查询，联接客户细分和销售总额，而不将 `dim_customer` 复制到 `dw_sales`。
+question: 分析师应如何在 `dw_sales` 中执行的 T-SQL 查询里引用这两个表？
+options:
+- id: a
+  text: 在 `dw_sales` 中创建一个指向 `lh_crm.dbo.dim_customer` 的 SQL Server 同义词。
+- id: b
+  text: 在跨数据库 `JOIN` 中使用三段式命名（`lh_crm.dbo.dim_customer`），并确保调用方对这两个项都具有读取权限。
+- id: c
+  text: 使用 `sp_addlinkedserver` 在 `dw_sales` 和 `lh_crm` 之间启用链接服务器。
+- id: d
+  text: 在 `dw_sales` 中使用 `OPENROWSET`，并指定 Lakehouse Delta 文件夹的 OneLake HTTPS URL。
+answer:
+- b
+explanation:
+  correct: 在跨数据库 `JOIN` 中使用三段式名称（`lh_crm.dbo.dim_customer`），并确保调用方对这两个项都具有读取权限。Fabric Data Warehouse 和同一工作区内的 SQL 分析终结点支持使用标准三段式命名（`database.schema.table`）进行跨数据库
+    T-SQL 查询，前提是调用方拥有这两个项的读取权限。
+  wrong:
+    a: Fabric Data Warehouse 不支持同义词。
+    c: 链接服务器（`sp_addlinkedserver`）是 SQL Server 构造，在同一工作区内执行 Fabric 跨数据库查询时既不需要也不受支持。
+    d: 虽然 `OPENROWSET` 可用于特定场景中的外部文件，但同一工作区项之间的直接跨数据库查询应使用针对 SQL 分析终结点的三段式命名。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

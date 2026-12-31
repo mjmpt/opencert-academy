@@ -1,0 +1,55 @@
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Eine kommunale Steuerbehörde kauft ein kommerzielles Softwarepaket. Vor der Zahlung der letzten Rate prüfen Behördenauditoren,
+  ob die Anwendung digitale Signaturen gemäß den gesetzlichen Vorgaben des Bundesstaats erzeugt. Die IT-Abteilung prüft die
+  Wiederherstellung von Sicherungen und Failover-Verfahren.
+question: Welche zwei Formen des Abnahmetests sind hier vertreten?
+options:
+- id: a
+  text: Beta-Test durch Bürger und Komponententest durch Anbieter.
+- id: b
+  text: Regulatorischer Abnahmetest durch Auditoren und betrieblicher Abnahmetest durch die IT.
+- id: c
+  text: Vertraglicher Unit-Test und Systemintegrationstest.
+- id: d
+  text: Alpha-Test und Wartungsregressionstest.
+answer:
+- b
+explanation:
+  correct: Auditoren, die die Einhaltung gesetzlicher Vorgaben prüfen, führen regulatorische Abnahmetests durch. Die Betriebsmitarbeiter
+    prüfen mit Sicherungs-, Wiederherstellungs- und Failover-Tests die betriebliche Einsatzbereitschaft. Das ist Operational
+    Acceptance Testing (OAT).
+  wrong:
+    a: Interne Auditoren und IT-Mitarbeiter, die Gesetzeskonformität und Failover prüfen, führen weder einen Beta-Test durch
+      Bürger noch Unit-Tests beim Anbieter aus.
+    c: Unit- und Systemintegrationstests finden früher im Lebenszyklus statt und konzentrieren sich nicht auf gesetzliche
+      Freigabe oder betriebliche Bereitschaft.
+    d: Alpha-Tests sind Erprobungen am Standort des Anbieters. Wartungstests finden nach der Bereitstellung bei Änderungen,
+      Migrationen oder Stilllegungen statt.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

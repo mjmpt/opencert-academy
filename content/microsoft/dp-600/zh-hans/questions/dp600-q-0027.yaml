@@ -1,0 +1,49 @@
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一名分析工程师加入大型 Fabric 租户，希望找到现有的 Certified 客户 lakehouse，并在创建任何新摄取作业之前并排检查三个工作区中的项目。
+question: 工程师应在 OneLake catalog 的哪个位置执行此发现操作？
+options:
+- id: a
+  text: 使用搜索筛选器和 object explorer 的 Explore 选项卡
+- id: b
+  text: 按容量 SKU 筛选的 Secure 选项卡
+- id: c
+  text: Real-Time hub 的 Microsoft sources 列表
+- id: d
+  text: Manage connections and gateways 页面中的连接管理和网关设置
+answer:
+- a
+explanation:
+  correct: Explore 选项卡是 OneLake catalog 的默认体验，可用于搜索、按背书筛选、检查项目详细信息，并通过 object explorer 并排浏览多个工作区。
+  wrong:
+    b: Secure 选项卡侧重访问管理和数据保护，不用于跨工作区发现项目。
+    c: Real-Time hub 编录流数据和事件源，而不是批处理 lakehouse。
+    d: Manage connections and gateways 页面列出源连接凭据，而不是整理好的 Fabric lakehouse。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

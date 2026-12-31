@@ -1,0 +1,52 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Pendant la planification d'un sprint pour une plateforme de facturation SaaS, un responsable produit demande à l'ingénieur
+  QA d'effectuer une revue exploratoire de la conception du calcul des taxes avant l'écriture de la moindre ligne de code.
+question: Quel objectif de test l'ingénieur QA poursuit-il principalement ?
+options:
+- id: a
+  text: Valider la mise à l'échelle de l'infrastructure de production déployée en période de pointe.
+- id: b
+  text: Provoquer des défaillances à l'exécution dans la passerelle de paiement de préproduction.
+- id: c
+  text: Prévenir les défauts en amont en évaluant un produit d'activité avant son implémentation.
+- id: d
+  text: Mesurer la couverture des branches obtenue par la suite de tests unitaires de facturation.
+answer:
+- c
+explanation:
+  correct: Évaluer les documents d'exigences ou de conception avant le début du codage permet d'éviter l'introduction de défauts
+    dans le logiciel. C'est un objectif essentiel du test, au même titre que détecter les défauts pendant l'exécution dynamique.
+  wrong:
+    a: La validation de la mise à l'échelle en production exige un logiciel exécutable et des outils de performance, pas une
+      revue de conception avant le codage.
+    b: Il est impossible de provoquer des défaillances à l'exécution avant que le code existe et s'exécute.
+    d: La couverture des branches concerne le code exécuté lors de tests en boîte blanche, pas des éléments de conception
+      qui ne sont pas encore implémentés.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

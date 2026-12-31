@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某组织在 Microsoft Fabric 中配置 Microsoft Purview 信息保护敏感度标签。数据所有者希望从已标记的外部数据源引入数据时，Fabric 项能自动继承敏感度标签。
+question: 当前哪种 Fabric 项类型支持直接从外部数据源自动继承敏感度标签？
+options:
+- id: a
+  text: 仅 Lakehouse
+- id: b
+  text: 仅 Power BI 语义模型
+- id: c
+  text: 仅 Fabric Data Factory 管道
+- id: d
+  text: 仅 KQL 数据库
+answer:
+- b
+explanation:
+  correct: 下游继承会将标签从已标记的 Fabric 项传播到 Fabric 中依赖它的子项。目前，只有 Power BI 语义模型支持直接从已标记的外部数据源自动继承标签，之后还会将标签向下游传播给其子项。
+  wrong:
+    a: Lakehouse 参与 Fabric 内部的下游继承，但不直接从外部数据源继承标签。
+    c: Data Factory 管道当前不支持从外部源自动继承敏感度标签。
+    d: 当前未将 KQL 数据库列为支持直接从外部已标记数据源继承标签的项类型。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

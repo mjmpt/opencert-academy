@@ -1,0 +1,50 @@
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un'organizzazione sviluppa sia un gioco casual di enigmi sia un'app complementare per un monitor cardiaco impiantabile.
+  La direzione chiede perché i due team seguano processi di test molto diversi.
+question: Quali DUE fattori contestuali elencati in CTFL v4.0 spiegano direttamente la differenza tra i processi di test?
+  Seleziona DUE.
+options:
+- id: a
+  text: L'obbligo che ogni progetto usi livelli di test identici indipendentemente dal rischio del prodotto.
+- id: b
+  text: Le caratteristiche del dominio aziendale, compresi criticità, rischi individuati e normative legali.
+- id: c
+  text: Un mandato ISTQB globale che assegna durate fisse agli sprint dei team software.
+- id: d
+  text: I vincoli del progetto, come budget, pianificazione e disponibilità del team.
+answer:
+- b
+- d
+explanation:
+  correct: CTFL v4.0 evidenzia fattori contestuali come il dominio aziendale (criticità, rischi, regolamenti) e i vincoli
+    del progetto (budget, tempo, risorse), che adattano il modo in cui si svolge il processo di test.
+  wrong:
+    a: Applicare ovunque livelli di test identici ignora la dipendenza dal contesto e le differenze di rischio.
+    c: ISTQB non impone durate fisse degli sprint né un'unica cadenza SDLC.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: 'Uno sviluppatore contrassegna il difetto #902 come ''Fixed'' dopo aver inviato una patch per un errore di arrotondamento
+  nella fatturazione SaaS. Prima di cambiare lo stato del difetto in ''Closed'', l''ingegnere QA deve verificare il comportamento.'
+question: 'Quale passaggio deve avere esito positivo nel normale flusso di lavoro dei difetti prima di chiudere il difetto
+  #902?'
+options:
+- id: a
+  text: Eliminare il rapporto di difetto originale per far apparire più pulite le metriche.
+- id: b
+  text: Aspettare la prossima revisione finanziaria annuale.
+- id: c
+  text: Superare il test di conferma sulla build che contiene la correzione.
+- id: d
+  text: Riassegnare il ticket al product owner affinché riscriva la user story.
+answer:
+- c
+explanation:
+  correct: Dopo che uno sviluppatore corregge un difetto, un test di conferma (ripetizione dello scenario precedentemente
+    non riuscito sulla nuova build) deve verificare che la correzione abbia davvero risolto il problema prima di spostare
+    il rapporto allo stato Closed.
+  wrong:
+    a: Eliminare i rapporti dei difetti compromette la cronologia di audit e distrugge i dati per l'analisi delle tendenze.
+    b: Il difetto si chiude durante il ciclo di rilascio dopo il nuovo test, non un anno più tardi.
+    d: Riscrivere la storia è pertinente solo se il requisito stesso era errato, non per una normale correzione verificata
+      dell'arrotondamento.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

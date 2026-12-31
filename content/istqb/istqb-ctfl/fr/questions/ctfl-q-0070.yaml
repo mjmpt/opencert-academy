@@ -1,0 +1,51 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un développeur marque l'anomalie n° 902 comme « Corrigée » après avoir livré un correctif pour un problème d'arrondi
+  dans la facturation SaaS. Avant de faire passer son statut à « Fermée », l'ingénieure QA doit vérifier le comportement.
+question: Quelle étape du flux de traitement standard des anomalies doit réussir avant de fermer l'anomalie n° 902 ?
+options:
+- id: a
+  text: Supprimer le rapport d'anomalie d'origine pour rendre les métriques plus propres.
+- id: b
+  text: Attendre le prochain audit financier annuel.
+- id: c
+  text: Réussir le test de confirmation sur la version qui contient le correctif.
+- id: d
+  text: Renvoyer le ticket au responsable produit pour réécrire le récit utilisateur.
+answer:
+- c
+explanation:
+  correct: Après la correction d'une anomalie par un développeur, un test de confirmation (réexécution du scénario précédemment
+    en échec sur la nouvelle version) doit vérifier que le correctif a bien résolu la défaillance avant que le rapport passe
+    à l'état Fermé.
+  wrong:
+    a: Supprimer les rapports d'anomalie compromet l'historique d'audit et détruit les données d'analyse des tendances.
+    b: L'anomalie est fermée pendant le cycle de livraison après un nouveau test, pas un an plus tard.
+    d: La réécriture du récit utilisateur ne se justifie que si l'exigence elle-même était erronée, pas pour une correction
+      d'arrondi normalement vérifiée.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

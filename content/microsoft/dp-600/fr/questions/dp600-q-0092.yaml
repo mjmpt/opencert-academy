@@ -1,0 +1,58 @@
+id: dp600-q-0092
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Un architecte Fabric évalue s’il faut créer un nouveau modèle sémantique d’entreprise avec **Direct Lake sur OneLake**
+  ou **Direct Lake sur le point de terminaison d’analytique SQL**, sur une capacité F64.
+question: Quelles sont les deux fonctionnalités propres à **Direct Lake sur OneLake**, plutôt qu’à **Direct Lake sur le point
+  de terminaison d’analytique SQL** ? (Choisissez deux réponses.)
+options:
+- id: a
+  text: Combinez des tables Delta de plusieurs sources de données Fabric distinctes (et ajoutez des tables Import dans la
+    modélisation web) au sein du même modèle sémantique.
+- id: b
+  text: Connectez-vous directement aux vues SQL définies dans un point de terminaison d’analytique SQL Fabric Warehouse avec
+    basculement automatique vers DirectQuery.
+- id: c
+  text: Évitez de basculer vers le mode DirectQuery via le point de terminaison d’analytique SQL de la source de données.
+- id: d
+  text: Appliquez les stratégies de sécurité au niveau des lignes (RLS) SQL existantes définies sur un point de terminaison
+    d’analytique SQL Lakehouse.
+answer:
+- a
+- c
+explanation:
+  correct: Direct Lake sur OneLake peut référencer des tables Delta provenant d’un ou plusieurs éléments Fabric, nativement
+    ou au moyen de raccourcis. Il prend en charge les modèles composites combinant des tables Import dans la modélisation
+    web Power BI (et DirectQuery via XMLA) et ne bascule pas vers DirectQuery par l’intermédiaire du point de terminaison
+    d’analytique SQL.
+  wrong:
+    b: Seul Direct Lake sur le point de terminaison d’analytique SQL prend en charge la connexion aux vues SQL, en basculant
+      automatiquement vers DirectQuery.
+    d: Seul Direct Lake sur le point de terminaison d’analytique SQL lit et applique les stratégies RLS, CLS et OLS du point
+      de terminaison d’analytique SQL. Direct Lake sur OneLake contourne ce point de terminaison.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake can use data from one or more fabric data sources
+  - direct lake on onelake doesn't fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

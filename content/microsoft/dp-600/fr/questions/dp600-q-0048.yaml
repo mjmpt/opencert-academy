@@ -1,0 +1,53 @@
+id: dp600-q-0048
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur des données gère un pipeline nocturne Fabric Data Warehouse qui exécute `MERGE INTO gold.FactOrders`
+  à partir de `stg.order_updates`.
+question: Quelles DEUX pratiques évitent les échecs à l’exécution et les réécritures inutiles de fichiers Delta ? (Choisissez-en
+  deux.)
+options:
+- id: a
+  text: Dédupliquer `stg.order_updates` sur la clé de correspondance (`order_id`) avant `MERGE`.
+- id: b
+  text: Ajouter un prédicat de détection des changements à `WHEN MATCHED` pour ne pas réécrire les lignes inchangées.
+- id: c
+  text: Supprimer la condition de correspondance `ON` pour mettre à jour toutes les lignes ensemble.
+- id: d
+  text: Supprimer `gold.FactOrders` et la recréer comme vue matérialisée.
+answer:
+- a
+- b
+explanation:
+  correct: Plusieurs lignes sources correspondant à une ligne cible font échouer MERGE. Les clés de la zone de préparation
+    doivent donc être uniques. Une garde `WHEN MATCHED` évite de réécrire les lignes Parquet identiques et économise des unités
+    de capacité Fabric.
+  wrong:
+    c: T-SQL MERGE exige un prédicat ON valide qui associe les lignes source et cible.
+    d: Les vues matérialisées ne sont pas prises en charge dans Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - synchronize new and changed rows
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - materialized views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

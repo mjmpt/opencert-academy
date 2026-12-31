@@ -5,7 +5,15 @@
   "10% (4 questions)": {
     "es": "10% (4 preguntas)",
     "ja": "10% (4 問)",
-    "pt-br": "10% (4 questões)"
+    "pt-br": "10% (4 questões)",
+    "de": "10 % (4 Fragen)",
+    "fr": "10 % (4 questions)",
+    "id": "10% (4 soal)",
+    "pl": "10% (4 pytania)",
+    "ru": "10% (4 вопроса)",
+    "zh-hans": "10%（4 题）",
+    "it": "10% (4 domande)",
+    "ko": "10% (4문항)"
   },
   "100 to 150 items": {
     "*": "100-150"
@@ -19,7 +27,15 @@
   "15% (6 questions)": {
     "es": "15% (6 preguntas)",
     "ja": "15% (6 問)",
-    "pt-br": "15% (6 questões)"
+    "pt-br": "15% (6 questões)",
+    "de": "15 % (6 Fragen)",
+    "fr": "15 % (6 questions)",
+    "id": "15% (6 soal)",
+    "pl": "15% (6 pytań)",
+    "ru": "15% (6 вопросов)",
+    "zh-hans": "15%（6 题）",
+    "it": "15% (6 domande)",
+    "ko": "15% (6문항)"
   },
   "15 to 20 performance based tasks": {
     "de": "15-20 praktische Aufgaben",
@@ -39,20 +55,52 @@
   "20% (8 questions)": {
     "es": "20% (8 preguntas)",
     "ja": "20% (8 問)",
-    "pt-br": "20% (8 questões)"
+    "pt-br": "20% (8 questões)",
+    "de": "20 % (8 Fragen)",
+    "fr": "20 % (8 questions)",
+    "id": "20% (8 soal)",
+    "pl": "20% (8 pytań)",
+    "ru": "20% (8 вопросов)",
+    "zh-hans": "20%（8 题）",
+    "it": "20% (8 domande)",
+    "ko": "20% (8문항)"
   },
   "22.5% (9 questions)": {
     "es": "22.5% (9 preguntas)",
     "ja": "22.5% (9 問)",
-    "pt-br": "22,5% (9 questões)"
+    "pt-br": "22,5% (9 questões)",
+    "de": "22,5 % (9 Fragen)",
+    "fr": "22,5 % (9 questions)",
+    "id": "22.5% (9 soal)",
+    "pl": "22,5% (9 pytań)",
+    "ru": "22,5% (9 вопросов)",
+    "zh-hans": "22.5%（9 题）",
+    "it": "22.5% (9 domande)",
+    "ko": "22.5% (9문항)"
   },
   "26/40 (65%)": {
-    "*": "26/40 (65%)"
+    "*": "26/40 (65%)",
+    "de": "26/40 (65 %)",
+    "fr": "26/40 (65 %)",
+    "id": "26/40 (65%)",
+    "pl": "26/40 (65%)",
+    "ru": "26 из 40 (65%)",
+    "zh-hans": "26/40（65%）",
+    "it": "26/40 (65%)",
+    "ko": "40점 중 26점 (65%)"
   },
   "27.5% (11 questions)": {
     "es": "27.5% (11 preguntas)",
     "ja": "27.5% (11 問)",
-    "pt-br": "27,5% (11 questões)"
+    "pt-br": "27,5% (11 questões)",
+    "de": "27,5 % (11 Fragen)",
+    "fr": "27,5 % (11 questions)",
+    "id": "27.5% (11 soal)",
+    "pl": "27,5% (11 pytań)",
+    "ru": "27,5% (11 вопросов)",
+    "zh-hans": "27.5%（11 题）",
+    "it": "27.5% (11 domande)",
+    "ko": "27.5% (11문항)"
   },
   "2V0-13.25 Exam Guide, November 2026": {
     "ja": "2V0-13.25 試験ガイド（2026 年 11 月版）"
@@ -85,7 +133,15 @@
   "5% (2 questions)": {
     "es": "5% (2 preguntas)",
     "ja": "5% (2 問)",
-    "pt-br": "5% (2 questões)"
+    "pt-br": "5% (2 questões)",
+    "de": "5 % (2 Fragen)",
+    "fr": "5 % (2 questions)",
+    "id": "5% (2 soal)",
+    "pl": "5% (2 pytania)",
+    "ru": "5% (2 вопроса)",
+    "zh-hans": "5%（2 题）",
+    "it": "5% (2 domande)",
+    "ko": "5% (2문항)"
   },
   "50 to 60 multiple choice questions": {
     "ja": "50-60 問（選択式）"
@@ -155,7 +211,10 @@
     "*": "700"
   },
   "700 (scaled)": {
-    "*": "700"
+    "*": "700",
+    "de": "700 (skaliert)",
+    "fr": "700 (score étalonné)",
+    "zh-hans": "700（标准分）"
   },
   "700 (study guide: 'A score of 700 or greater is required to pass'); scale to confirm": {
     "*": "700"
@@ -246,7 +305,15 @@
   "CTFL Syllabus v4.0.1 (2024-09-15)": {
     "es": "Programa CTFL v4.0.1 (2024-09-15)",
     "ja": "CTFL シラバス v4.0.1 (2024-09-15)",
-    "pt-br": "Syllabus CTFL v4.0.1 (15/09/2024)"
+    "pt-br": "Syllabus CTFL v4.0.1 (15/09/2024)",
+    "de": "CTFL-Syllabus v4.0.1 (2024-09-15)",
+    "fr": "Syllabus CTFL v4.0.1 (2024-09-15)",
+    "id": "Silabus CTFL v4.0.1 (2024-09-15)",
+    "pl": "Sylabus CTFL v4.0.1 (2024-09-15)",
+    "ru": "Программа CTFL v4.0.1 от 15 сентября 2024 года",
+    "zh-hans": "CTFL 大纲 v4.0.1（2024-09-15）",
+    "it": "Syllabus CTFL v4.0.1 (2024-09-15)",
+    "ko": "CTFL 강의 계획서 v4.0.1 (2024-09-15)"
   },
   "Core 1: 675, Core 2: 700 (scale 100-900)": {
     "*": "Core 1 · 675 / Core 2 · 700 (100-900)"
@@ -471,7 +538,10 @@
     "*": "2026-12-18"
   },
   "skills measured as of October 19, 2026": {
-    "*": "2026-10-19"
+    "*": "2026-10-19",
+    "de": "Kompetenzbereiche, die ab dem 19. Oktober 2026 geprüft werden",
+    "fr": "Compétences évaluées depuis le 19 octobre 2026",
+    "zh-hans": "自 2026 年 10 月 19 日起考核的技能"
   },
   "skills measured as of October 21, 2026": {
     "*": "2026-10-21"

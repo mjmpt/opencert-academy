@@ -1,0 +1,54 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Sebelum menyetujui versi baru aplikasi mobile banking, tim keamanan menguji apakah penyerang dengan token sesi valid
+  berhak istimewa rendah dapat membaca riwayat rekening nasabah lain. Tim kinerja mengukur waktu respons dengan 10.000 login
+  serentak.
+question: Bagaimana kedua pengujian ini diklasifikasikan menurut jenis pengujian CTFL v4.0?
+options:
+- id: a
+  text: Pengujian nonfungsional
+- id: b
+  text: Pengujian unit white-box
+- id: c
+  text: Pengujian fungsional
+- id: d
+  text: Pengujian konfirmasi
+answer:
+- a
+explanation:
+  correct: Keamanan (mencegah akses tanpa izin) dan efisiensi kinerja (waktu respons di bawah beban) mengevaluasi seberapa
+    baik sistem berperilaku, bukan hanya fungsi bisnis yang disediakannya. Karena itu keduanya termasuk pengujian nonfungsional.
+  wrong:
+    b: Keduanya mengevaluasi perilaku tingkat sistem, bukan modul kode yang diisolasi.
+    c: Pengujian fungsional memeriksa apa yang dilakukan sistem, seperti transfer dana. Keamanan dan efisiensi beban adalah
+      atribut kualitas yang dinilai melalui pengujian nonfungsional.
+    d: Pengujian konfirmasi memverifikasi perbaikan cacat tertentu, bukan menilai atribut kualitas keamanan atau beban secara
+      luas.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

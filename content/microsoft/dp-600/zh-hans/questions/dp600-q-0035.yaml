@@ -1,0 +1,50 @@
+---
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某分析团队需要在 OneLake 中持续同步某运营 Azure SQL Database 的近实时 Delta Parquet 副本，以便用于 Power BI Direct Lake 报表和 Spark 联接，同时无需编写水位线列或计划 ETL 管道。"
+question: "哪项 Fabric 功能能在持续复制数据的同时最大限度减少维护工作？"
+options:
+- id: a
+  text: "Mirroring in Fabric"
+- id: b
+  text: "每天执行完整覆盖的 Dataflow Gen2"
+- id: c
+  text: "直接指向 Azure SQL Database IP 的 OneLake shortcut"
+- id: d
+  text: "每天早上从 SSMS 手动导出 CSV 文件"
+answer:
+- a
+explanation:
+  correct: "Mirroring in Fabric 会持续将受支持的运营数据库（包括 Azure SQL Database）复制到 OneLake 中的只读 Delta Parquet 表，只需极少的手动 ETL。"
+  wrong:
+    b: "每天完整覆盖的 Dataflow Gen2 作业会增加延迟、加重源负载，并需要人工维护。"
+    c: "OneLake shortcuts 指向存储帐户和表格式，而不是事务型 Azure SQL Database 引擎。"
+    d: "手动 CSV 导出不满足自动化和近实时要求。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

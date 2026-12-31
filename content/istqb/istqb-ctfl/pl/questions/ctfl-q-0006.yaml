@@ -1,0 +1,53 @@
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Dyrektor techniczny startupu logistycznego proponuje zmianę nazwy działu zapewniania jakości na dział testowania,
+  twierdząc, że testowanie i zapewnianie jakości oznaczają to samo.
+question: Które wyjaśnienie najlepiej opisuje różnicę między testowaniem a zapewnianiem jakości (QA)?
+options:
+- id: a
+  text: Testowanie koncentruje się na przestrzeganiu procesu, a QA polega wyłącznie na wykonywaniu automatycznych skryptów
+    regresji.
+- id: b
+  text: QA jest działaniem korygującym zorientowanym na produkt, a testowanie ma wyłącznie charakter zapobiegawczy.
+- id: c
+  text: Testowanie jest zorientowaną na produkt formą kontroli jakości, a QA to zorientowane na proces podejście zapobiegawcze.
+- id: d
+  text: QA dotyczy wyłącznie produkcji sprzętu, a testowanie wyłącznie wydań oprogramowania.
+answer:
+- c
+explanation:
+  correct: Zapewnianie jakości (QA) jest zorientowane na proces i ma charakter zapobiegawczy. Ma usprawniać procesy wytwarzania
+    i testowania, aby powstawało mniej defektów. Testowanie to zorientowana na produkt forma kontroli jakości, która ocenia
+    oprogramowanie, wykrywa defekty i dostarcza informacji o jakości.
+  wrong:
+    a: Role są tu odwrócone. QA koncentruje się na procesach, a testowanie ocenia produkt.
+    b: 'To ponownie odwraca role: QA jest zorientowane na proces i zapobiegawcze, a testowanie jest zorientowaną na produkt
+      kontrolą jakości.'
+    d: QA i testowanie są integralną częścią inżynierii oprogramowania, a QA wspiera jakość w całej organizacji.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/quality_assurance
+  title: 'NIST CSRC Glossary: Quality Assurance'
+  checked: '2026-12-30'
+  expect:
+  - quality assurance
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

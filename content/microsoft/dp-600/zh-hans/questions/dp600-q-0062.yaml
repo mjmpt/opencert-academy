@@ -1,0 +1,49 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 运维工程师在 Eventhouse 的 90 天 `AppLogs` 表中搜索最近 2 小时内 `Message` 列包含完整单词 `"timeout"` 的条目，且不区分大小写。
+question: 哪条 KQL 查询能以最佳查询性能返回匹配的行？
+options:
+- id: a
+  text: '`AppLogs | where Message contains "timeout" | where Timestamp >= ago(2h)`'
+- id: b
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message has "timeout"`'
+- id: c
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message == "timeout"`'
+- id: d
+  text: '`AppLogs | where Message has_cs "Timeout" | where Timestamp >= ago(2h)`'
+answer:
+- b
+explanation:
+  correct: 先应用 `Timestamp >= ago(2h)`，可立即将近 90 天的历史数据范围缩减到相关时间段；`has` 使用倒排词项索引，以不区分大小写的方式匹配完整单词 `"timeout"`。
+  wrong:
+    a: 在筛选时间之前对 90 天的数据运行 `contains`，会对不必要的行执行成本较高且不使用索引的子字符串扫描。
+    c: '`==` 会对整个 `Message` 字符串进行区分大小写的精确匹配，因此无法匹配句子中包含 `"timeout"` 这一单词的消息。'
+    d: '`has_cs` 区分大小写，会漏掉小写的 `"timeout"`；而且在时间筛选之前先筛选文本会扫描多余的历史数据。'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

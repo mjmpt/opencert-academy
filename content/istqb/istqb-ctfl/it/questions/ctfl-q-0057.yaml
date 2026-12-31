@@ -1,0 +1,56 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Un team Agile classifica i test usando i quattro quadranti di test. Vuole collocare i test esplorativi di usabilità,
+  eseguiti manualmente dal punto di vista del cliente, insieme ai test di carico automatizzati eseguiti sul gateway API.
+question: Quali assegnazioni ai quadranti corrispondono al modello dei quadranti di test di CTFL v4.0?
+options:
+- id: a
+  text: Test esplorativi di usabilità in Q1; test di carico automatizzati in Q2.
+- id: b
+  text: Test esplorativi di usabilità in Q2; test di carico automatizzati in Q3.
+- id: c
+  text: Test esplorativi di usabilità in Q3; test di carico automatizzati in Q4.
+- id: d
+  text: Entrambi appartengono a Q1 perché entrambi prevedono di testare il prodotto.
+answer:
+- c
+explanation:
+  correct: Q3 è orientato al business e valuta criticamente il prodotto. Include, per esempio, test esplorativi, di usabilità
+    e di accettazione utente (UAT). Q4 è orientato alla tecnologia e valuta criticamente il prodotto con test di prestazioni,
+    carico, sicurezza e affidabilità.
+  wrong:
+    a: Q1 è orientato alla tecnologia e supporta il team con test unitari e di integrazione dei componenti. Q2 è orientato
+      al business e supporta il team con test funzionali ed esempi.
+    b: Q1 ospita i test unitari e di integrazione dei componenti che supportano il team. Q2 contiene test funzionali ed esempi
+      orientati al business, non test di usabilità che criticano il prodotto. Q3 è orientato al business, mentre i test di
+      carico appartengono al quadrante tecnologico Q4.
+    d: Q1 contiene test unitari e di integrazione dei componenti, orientati alla tecnologia e di supporto al team. Non comprende
+      i test di usabilità o di carico che valutano il prodotto.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

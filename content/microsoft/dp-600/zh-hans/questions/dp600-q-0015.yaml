@@ -1,0 +1,48 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 两位语义模型开发人员同时编辑存储在 Git 中的 `.pbip` 项目中的不同表。他们希望每个表使用模块化纯文本文件，以便拉取请求显示清晰差异，并避免单个大型 JSON 文件中的合并冲突。
+question: 团队应在 `.pbip` 项目中使用哪种语义模型序列化格式和文件夹结构？
+options:
+- id: a
+  text: 使用 `definition\` 文件夹的 TMDL 格式
+- id: b
+  text: 使用单个 `model.bim` 文件的 TMSL 格式
+- id: c
+  text: 将二进制 `.pbix` 格式存储在 `.pbi\cache.abf` 中
+- id: d
+  text: 在 `.pbids` 连接文件中嵌入多个表定义
+answer:
+- a
+explanation:
+  correct: 以 TMDL 格式保存 `.pbip` 语义模型会创建 `definition\` 文件夹，其中按对象保存模块化、易读的 `.tmdl` 文件，从而大幅简化代码审查和并行团队编辑。
+  wrong:
+    b: TMSL 会将整个语义模型定义写入单个 `model.bim` JSON 文件。多位开发人员同时编辑时，这会增加合并冲突处理难度。
+    c: '`.pbi\cache.abf` 是必须在 Git 中忽略的本地二进制数据备份，不是源代码管理模型格式。'
+    d: '`.pbids` 只保存一个数据源连接地址，不能保存表或语义模型定义。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 一位工程副总裁要求列出一个实际的业务收益：针对每天发布两次的 SaaS 计费服务，自动化重复的冒烟检查和回归检查。
+question: 以下哪项陈述体现了测试自动化的真实收益？
+options:
+- id: a
+  text: 永久取消所有探索性测试和可用性测试。
+- id: b
+  text: 即使 UI 布局每周变化，也能保证完全不需要维护。
+- id: c
+  text: 减少重复手动执行所花的时间，并更快、更一致地反馈回归问题。
+- id: d
+  text: 阻止开发人员再编写任何缺陷。
+answer:
+- c
+explanation:
+  correct: 测试自动化擅长在流水线中快速且一致地运行重复回归检查，从而让测试人员腾出时间开展价值更高的探索性测试、风险分析和可用性测试。
+  wrong:
+    a: 探索性测试和依赖人工判断的可用性测试仍然很重要，需要与自动化并行开展。
+    b: 自动化 UI 测试套件通常需要持续维护，尤其是在界面不断变化时。
+    d: 自动化能在缺陷出现后快速检测回归问题，但不会神奇地阻止人员犯错。
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

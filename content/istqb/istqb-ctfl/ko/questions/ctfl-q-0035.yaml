@@ -1,0 +1,49 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: QA 팀은 규제 인증에서 내부 브랜치를 실행했음을 입증해야 하는 임베디드 IoT 온도 조절기 제어기의 복잡한 온도 제어 코드를 테스트합니다. 요구사항은 상위 수준으로만 작성되어 있습니다.
+question: 내부 코드 구조를 사용해 테스트를 도출하고 커버리지를 측정하는 테스트 기법 범주는 무엇입니까?
+options:
+- id: a
+  text: 경험 기반 테스트 기법
+- id: b
+  text: 협업 기반 테스트 접근법
+- id: c
+  text: 상태 전이 테스트
+- id: d
+  text: 화이트박스 테스트 기법
+answer:
+- d
+explanation:
+  correct: 화이트박스(구조 기반) 테스트 기법은 코드, 아키텍처 또는 데이터 흐름의 내부 구조를 살펴 테스트를 도출하고 문장 및 브랜치 커버리지와 같은 측정값을 구합니다.
+  wrong:
+    a: 경험 기반 기법은 코드 구조가 아니라 테스터의 직관, 체크리스트, 과거 결함 지식에 의존합니다.
+    b: 협업 기반 접근법은 코딩 전이나 진행 중에 사용자 스토리와 공통 인수 기준을 중심으로 팀을 조율합니다.
+    c: 상태 전이 테스트는 상태, 이벤트, 전이를 모델링하는 블랙박스 기법입니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

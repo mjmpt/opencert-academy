@@ -1,0 +1,52 @@
+id: dp600-q-0031
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Analyst verbindet SQL Server Management Studio (SSMS) mit dem SQL-Analyseendpunkt eines Fabric Lakehouse und
+  führt `UPDATE dbo.DimCustomer SET Segment = 'Enterprise' WHERE CustomerId = 4021;` aus. Die Anweisung schlägt fehl.
+question: Was ist die Ursache des Fehlers, und wie sollte das Team ihn beheben?
+options:
+- id: a
+  text: Der SQL-Analyseendpunkt ist für Basistabellen im Delta-Format schreibgeschützt. Schreibvorgänge müssen mit Spark,
+    Dataflow Gen2 oder einer Pipeline erfolgen, oder die Tabelle wird in ein Warehouse verschoben.
+- id: b
+  text: SSMS kann keine Fabric-SQL-Endpunkte verbinden. Nur der Web-Editor erlaubt UPDATE-Anweisungen für Lakehouses.
+- id: c
+  text: Delta-Lake-Tabellen unterstützen in keiner Fabric-Rechenengine die Aktualisierung vorhandener Zeilen.
+- id: d
+  text: Der Analyst muss eine zweite OneLake-Instanz für beschreibbare Tabellen erstellen.
+answer:
+- a
+explanation:
+  correct: Ein SQL-Analyseendpunkt eines Lakehouse stellt über Delta-Tabellen eine schreibgeschützte T-SQL-Oberfläche bereit.
+    Änderungen müssen in Spark, Pipelines oder Dataflow Gen2 oder in einem Fabric Data Warehouse ausgeführt werden.
+  wrong:
+    b: Der Web-Abfrageeditor erzwingt für einen Lakehouse-SQL-Analyseendpunkt dieselbe Schreibschutzbeschränkung.
+    c: Delta Lake unterstützt ACID-Aktualisierungen über Spark. Fabric Warehouse unterstützt außerdem T-SQL-UPDATE und MERGE.
+    d: Jeder Fabric-Mandant hat genau eine OneLake-Instanz. Eine zweite OneLake-Instanz kann nicht erstellt werden.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

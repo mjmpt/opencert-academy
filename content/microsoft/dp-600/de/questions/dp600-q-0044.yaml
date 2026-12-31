@@ -1,0 +1,54 @@
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Vertriebsunternehmen weist einen Kunden am 1. Juli dem Gebiet West statt dem Mittleren Westen zu. In Berichten
+  für die Geschäftsleitung muss der Umsatz aus Q1 und Q2 weiterhin dem Mittleren Westen zugeordnet sein, während der Umsatz
+  aus Q3 und Q4 dem Westen zugerechnet wird.
+question: Welches Entwurfsmuster für Dimensionen erfüllt diese Anforderung an die historische Berichterstattung?
+options:
+- id: a
+  text: 'SCD Type 1: Das Gebiet des Kunden direkt überschreiben'
+- id: b
+  text: 'SCD Type 2: Eine neue Zeile mit neuem Surrogatschlüssel, `effective_start_date`, `effective_end_date` und `is_current`
+    einfügen'
+- id: c
+  text: Die Verkaufszeilen des Kunden aus dem Vorquartal aus der Faktentabelle löschen
+- id: d
+  text: Einen Join über einen natürlichen Schlüssel verwenden, ohne historische Zeilen zu speichern
+answer:
+- b
+explanation:
+  correct: 'Eine Slowly Changing Dimension (SCD) vom Typ 2 bewahrt den Verlauf: Die alte Zeile wird geschlossen und eine neue
+    Zeile mit eigenem Surrogatschlüssel eingefügt. Ältere Fakten bleiben so mit dem Mittleren Westen verknüpft.'
+  wrong:
+    a: SCD Type 1 überschreibt die historische Zuordnung. Dadurch würden Umsätze aus Q1 und Q2 rückwirkend dem Westen zugeordnet.
+    c: Das Löschen historischer Fakten vernichtet prüfbare Finanzsummen.
+    d: Eine Verknüpfung nur über den natürlichen Schlüssel kann nicht unterscheiden, welches Gebiet zum Zeitpunkt des jeweiligen
+      Verkaufs galt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

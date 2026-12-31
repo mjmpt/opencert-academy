@@ -1,0 +1,52 @@
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Eine QA-Leitung will statische Tests in einer Logistikplattform einführen, bei der bisher erst Builds in der Staging-Umgebung
+  getestet werden.
+question: Welches Arbeitsergebnis kann NICHT direkt mit statischen Tests bewertet werden?
+options:
+- id: a
+  text: Eine Anforderungsspezifikation mit Regeln für Gefahrgut.
+- id: b
+  text: Ein Datenbankmigrationsskript und ein Architekturdiagramm.
+- id: c
+  text: Verschlüsselte Firmware eines Drittanbieters, die nur als undurchsichtige Live-Appliance ohne lesbare Spezifikation
+    oder Code verfügbar ist.
+- id: d
+  text: Eine in Python geschriebene automatisierte Testsuite.
+answer:
+- c
+explanation:
+  correct: Nahezu jedes für Menschen lesbare Arbeitsergebnis kann statisch getestet werden, darunter Anforderungen, Diagramme,
+    Code, Testskripte und Verträge. Eine geschlossene, nicht lesbare Binärdatei oder Live-Appliance ohne prüfbare Artefakte
+    kann nur dynamisch ausgeführt werden.
+  wrong:
+    a: Anforderungsspezifikationen eignen sich gut für frühe Reviews und statische Analyse auf Mehrdeutigkeit.
+    b: Sowohl SQL-Migrationsskripte als auch Architekturdiagramme können statisch geprüft und analysiert werden.
+    d: Testskripte sind Code- und Textartefakte, die sich für Peer-Review und statische Lint-Prüfungen eignen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

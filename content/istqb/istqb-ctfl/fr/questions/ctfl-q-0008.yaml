@@ -1,0 +1,54 @@
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un tableau de bord d'analyse de télémétrie réussit tous les tests des exigences fonctionnelles et ne présente aucun
+  défaut critique ouvert. Après le lancement, les techniciens de terrain abandonnent l'outil, car il faut cinq clics pour
+  accuser réception d'une alerte de panne urgente.
+question: Quel principe de test ce résultat illustre-t-il le plus directement ?
+options:
+- id: a
+  text: Le sophisme de l'absence de défauts.
+- id: b
+  text: Les tests précoces font gagner du temps et de l'argent.
+- id: c
+  text: Le test montre la présence, et non l'absence, de défauts.
+- id: d
+  text: Le test dépend du contexte.
+answer:
+- a
+explanation:
+  correct: Le sophisme de l'absence de défauts indique que détecter et corriger des défauts ne garantit pas la réussite si
+    le système livré est inutilisable ou ne répond pas aux besoins des parties prenantes et des utilisateurs.
+  wrong:
+    b: Les tests précoces réduisent le coût des défauts entre les étapes du cycle de vie, tandis que le problème décrit ici
+      est le rejet lié à l'utilisabilité après réussite des contrôles fonctionnels.
+    c: Même si le test ne peut pas prouver l'absence de défauts, le problème central est ici l'incapacité à répondre aux besoins
+      pratiques des utilisateurs malgré la réussite des tests.
+    d: La dépendance au contexte explique pourquoi les approches diffèrent entre des domaines comme les jeux et les dispositifs
+      médicaux, pas pourquoi un produit techniquement propre est abandonné.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

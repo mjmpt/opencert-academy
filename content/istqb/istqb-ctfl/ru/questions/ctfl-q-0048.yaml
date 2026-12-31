@@ -1,0 +1,50 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: Тестировщица запускает новую сборку SaaS-календаря, задает 90-минутную цель сессии, посвященную повторяющимся приглашениям
+  на переходах летнего времени, и одновременно изучает функцию, проектирует проверки, выполняет их и записывает наблюдения.
+question: Какую технику тестирования она применяет?
+options:
+- id: a
+  text: Тестирование по таблицам решений
+- id: b
+  text: Формальное инспектирование
+- id: c
+  text: Тестирование покрытия операторов
+- id: d
+  text: Исследовательское тестирование
+answer:
+- d
+explanation:
+  correct: Исследовательское тестирование на основе сессий одновременно сочетает проектирование тестов, их выполнение и обучение.
+    Работу направляет ограниченная по времени цель тестирования, задающая миссию и область внимания.
+  wrong:
+    a: Тестирование по таблице решений заранее систематически отображает сочетания бизнес-правил.
+    b: Формальное инспектирование это структурированная статическая проверка, а не интерактивное выполнение.
+    c: Покрытие операторов измеряет выполненные строки кода при тестировании «белого ящика».
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

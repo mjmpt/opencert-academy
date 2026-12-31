@@ -1,0 +1,56 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un analyste métier utilise l’éditeur de requêtes visuelles dans le portail Fabric pour joindre `fact_sales` à `dim_store`
+  et filtrer les retours du trimestre en cours. Il souhaite examiner le T-SQL généré et publier la requête comme objet réutilisable
+  dans le schéma `analytics`, sans copier les lignes dans une nouvelle table.
+question: Quelle paire d’actions de la barre d’outils de l’éditeur de requêtes visuelles répond aux deux exigences ?
+options:
+- id: a
+  text: Télécharger un fichier Excel (`Download Excel file`) et visualiser les résultats (`Visualize results`)
+- id: b
+  text: Afficher le SQL (`View SQL`) et enregistrer comme vue (`Save as view`)
+- id: c
+  text: Nouvelle requête visuelle (`New visual query`) et aperçu des données (`Data preview`)
+- id: d
+  text: Modifier le script SQL (`Edit SQL script`) et cloner la table (`Clone table`)
+answer:
+- b
+explanation:
+  correct: Afficher le SQL (`View query`) présente le T-SQL traduit à partir des étapes du diagramme, et Enregistrer comme
+    vue (`Save as view`) inscrit une définition de vue SQL persistante dans le schéma choisi sans dupliquer les lignes des
+    tables sous-jacentes.
+  wrong:
+    a: Télécharger un fichier Excel exporte les résultats vers une feuille de calcul, et Visualiser les résultats crée un
+      rapport Power BI rapide. Aucune de ces actions ne publie une vue SQL ni n’affiche le T-SQL généré.
+    c: Nouvelle requête visuelle ouvre un canevas de requête vide, et Aperçu des données affiche des exemples de lignes d’une
+      table.
+    d: Cloner la table crée une copie de table en T-SQL. Cette action de la barre d’outils de l’éditeur de requêtes visuelles
+      ne permet pas de publier une vue.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

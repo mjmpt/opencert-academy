@@ -1,0 +1,51 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pl
+scenario: Oprogramowanie sprzętowe inteligentnego termostatu przyjmuje całkowite temperatury docelowe od 16 do 30 stopni Celsjusza
+  włącznie. Wartości poniżej 16 lub powyżej 30 są odrzucane.
+question: Który zestaw wartości testowych zapewnia 100% pokrycia trójwartościowej analizy wartości brzegowych (BVA)?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: 'W trójwartościowej BVA dla każdej wartości brzegowej sprawdza się ją wraz z oboma bezpośrednimi sąsiadami. Dla
+    granicy 16 są to {15, 16, 17}, a dla granicy 30: {29, 30, 31}, łącznie 6 wartości: 15, 16, 17, 29, 30, 31.'
+  wrong:
+    a: To zestaw dla dwuwartościowej BVA (granica i jedna sąsiednia wartość zewnętrzna). Brakuje wewnętrznych sąsiadów 17
+      i 29.
+    c: Wartości 14 i 32 leżą dwa kroki poza zakresem. Brakuje wewnętrznych sąsiadów 17 i 29.
+    d: Pomija same wartości brzegowe 16 i 30.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

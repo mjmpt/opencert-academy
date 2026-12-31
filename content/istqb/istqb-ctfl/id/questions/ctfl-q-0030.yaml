@@ -1,0 +1,52 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Arsitek produk menjadwalkan rapat terstruktur untuk membahas spesifikasi pembatasan laju API baru bersama pengembang,
+  penguji, dan engineer dukungan. Tujuan utamanya adalah mengedukasi peserta, mengumpulkan umpan balik tentang skenario, dan
+  menyepakati pendekatan.
+question: Jenis tinjauan mana yang paling sesuai dengan skenario ini?
+options:
+- id: a
+  text: Tinjauan informal
+- id: b
+  text: Inspeksi
+- id: c
+  text: Uji penetrasi
+- id: d
+  text: Walkthrough
+answer:
+- d
+explanation:
+  correct: Walkthrough biasanya dipimpin oleh penulis produk kerja dan berfokus pada penjelasan isi, pembangunan pemahaman
+    bersama, evaluasi kualitas, serta pengumpulan gagasan perbaikan melalui skenario dan diskusi.
+  wrong:
+    a: Tinjauan informal tidak memiliki proses dan format rapat terstruktur, seperti pemeriksaan singkat oleh rekan.
+    b: Inspeksi adalah jenis tinjauan paling formal, dengan kriteria masuk/keluar, daftar periksa, pengumpulan metrik, dan
+      moderator terlatih yang terpisah, bukan dipimpin penulis.
+    c: Uji penetrasi adalah aktivitas pengujian keamanan dinamis, bukan jenis tinjauan statis.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

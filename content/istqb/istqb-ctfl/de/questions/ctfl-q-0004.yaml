@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: "Ein Lager-Routingdienst kennzeichnet gekühlte Paletten fälschlich als Fracht bei Umgebungstemperatur. Die Untersuchung ergibt, dass ein nach einer Doppelschicht erschöpfter Entwickler beim Programmieren zwei Enum-Konstanten vertauscht hat. Später leitete das System Tiefkühlware auf einen ungekühlten Lkw um."
+question: "Wie sind die vertauschten Enum-Konstanten im Quellcode einzuordnen?"
+options:
+  - { id: a, text: "Ein Fehler im Betrieb" }
+  - { id: b, text: "Ein Irrtum" }
+  - { id: c, text: "Eine Grundursache" }
+  - { id: d, text: "Ein Defekt (Bug)" }
+answer: [d]
+explanation:
+  correct: "Die im Code gespeicherten vertauschten Enum-Konstanten sind ein Defekt (Fehler oder Bug). Das Versehen des erschöpften Entwicklers ist der Irrtum, die Erschöpfung ist die Grundursache und die Umleitung der Ware auf einen ungekühlten Lkw ist der Fehler im Betrieb."
+  wrong:
+    a: "Der Fehler im Betrieb ist das beobachtbare falsche Verhalten bei der Ausführung, hier die Umleitung der Palette auf einen ungekühlten Lkw."
+    b: "Der Irrtum ist der menschliche Fehler des Entwicklers, der die Konstanten versehentlich vertauschte."
+    c: "Die Grundursache ist der zugrunde liegende Grund für den Irrtum, etwa übermäßige Ermüdung nach einer Doppelschicht."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

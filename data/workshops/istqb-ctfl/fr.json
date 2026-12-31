@@ -1,0 +1,137 @@
+[
+  [
+    "Clarifier le relais du triage des paiements",
+    "Le point quotidien du sprint s’enlise, car les ingénieurs confondent dans leurs comptes rendus la détection des défaillances et la réparation de leur cause racine. Distinguez les tests du débogage pour clarifier les responsabilités.",
+    [
+      [
+        "ctfl-q-0001",
+        "Frontière entre activités",
+        "Classer la localisation et la correction du code fautif comme des tests",
+        "Laisser la détection des défaillances aux tests et la réparation de la cause racine au débogage",
+        "Fusionner les tests et le débogage en une seule étape de validation",
+        "Concentrez-vous sur la différence entre l’activité qui observe les défaillances et celle qui répare le code source.",
+        "Les tests identifient les défaillances et évaluent la qualité, tandis que le débogage localise, analyse et corrige le défaut sous-jacent."
+      ]
+    ]
+  ],
+  [
+    "Renouveler une suite de régression vieillissante",
+    "Une suite de tests de fumée inchangée réussit depuis six livraisons, alors que de nouveaux défauts de production continuent d’atteindre les clients. Déterminez pourquoi la répétition des tests ne détecte plus les défauts.",
+    [
+      [
+        "ctfl-q-0007",
+        "Vieillissement de la suite",
+        "Exécuter exactement les mêmes tests deux fois plus souvent à chaque sprint",
+        "Mettre à jour et renouveler les tests, car les suites inchangées perdent en efficacité",
+        "Retirer complètement les tests de régression des contrôles de livraison",
+        "Rappelez-vous le principe du test qui explique pourquoi des tests identiques cessent de trouver de nouveaux défauts.",
+        "Le principe selon lequel les tests s’usent indique que répéter les mêmes tests ne permet plus de découvrir de nouveaux défauts, à moins de faire évoluer les cas avec le logiciel."
+      ]
+    ]
+  ],
+  [
+    "Distinguer retest et régression",
+    "Après la mise en place d’un correctif urgent pour un défaut d’arrondi des taxes, le responsable de livraison doit vérifier la correction et protéger les processus de facturation voisins avant la mise en production.",
+    [
+      [
+        "ctfl-q-0021",
+        "Vérification après correction",
+        "Effectuer uniquement des tests exploratoires sur des écrans d’administration sans rapport",
+        "Associer un test de confirmation de la correction à des tests de régression des zones voisines",
+        "Répéter uniquement le test complet de performance avant la livraison",
+        "Associez un type de test au défaut corrigé et un autre aux zones inchangées.",
+        "Le test de confirmation vérifie que le défaut initial est résolu, tandis que le test de régression vérifie que le changement n’a pas altéré le comportement existant."
+      ]
+    ]
+  ],
+  [
+    "Standardiser le cycle de revue par les pairs",
+    "Une équipe de facturation adopte des revues structurées des spécifications après avoir livré des règles de remise contradictoires. Choisissez le type de revue adapté à l’objectif de l’équipe et conservez l’ordre du processus.",
+    [
+      [
+        "ctfl-q-0030",
+        "Choix de la revue",
+        "Ignorer la préparation et tenir une discussion non modérée dans un fil de discussion",
+        "Choisir un type de revue formel adapté au risque et à l’objectif du document",
+        "Exécuter des tests de charge dynamiques au lieu de lire le brouillon de spécification",
+        "Choisissez une approche structurée de revue statique avant que le code existe.",
+        "Adapter le degré de formalité, de la revue informelle à l’inspection, permet d’ajuster l’effort de détection des défauts au risque de la spécification."
+      ],
+      [
+        "ctfl-q-0033",
+        "Ordre du processus",
+        "Passer directement de la planification à la correction des défauts",
+        "Après la planification et le lancement, effectuer une revue individuelle avant l’analyse de groupe",
+        "Publier les métriques d’achèvement avant que les réviseurs lisent le produit d’activité",
+        "Chaque réviseur doit examiner seul le produit d’activité avant la réunion de groupe.",
+        "Dans le processus de revue CTFL v4.0, la revue individuelle précède la communication et l’analyse afin que les réviseurs identifient les anomalies de manière indépendante."
+      ]
+    ]
+  ],
+  [
+    "Renforcer la conception boîte noire et boîte blanche",
+    "Un module de limitation de débit a laissé passer un défaut de décalage d’une unité et un chemin d’erreur n’a pas été testé. Renforcez les vérifications des limites et mesurez précisément la couverture des branches.",
+    [
+      [
+        "ctfl-q-0039",
+        "Conception des limites",
+        "Tester une seule valeur médiane dans la plage autorisée",
+        "Appliquer une BVA à 3 valeurs avec la limite et ses deux voisines immédiates",
+        "Choisir trois valeurs arbitraires bien à l’intérieur de la plage valide",
+        "L’analyse des valeurs limites à 3 valeurs évalue davantage que la valeur exacte du bord.",
+        "La BVA à 3 valeurs teste chaque valeur limite ainsi que les valeurs adjacentes immédiatement inférieure et supérieure, ce qui aide à détecter les défauts de décalage d’une unité et les erreurs d’opérateurs relationnels."
+      ],
+      [
+        "ctfl-q-0045",
+        "Métrique de couverture",
+        "Supposer qu’une couverture des instructions de 100 % prouve que chaque issue de branche a été exécutée",
+        "Mesurer la couverture des branches pour chaque issue vraie et fausse d’une décision",
+        "Ne compter que les cas de test du parcours nominal dans la couverture totale des branches",
+        "Chaque décision conditionnelle produit plusieurs issues distinctes qui doivent toutes être exécutées.",
+        "La couverture des branches mesure la proportion des issues de décision exécutées. Atteindre 100 % de couverture des branches garantit 100 % de couverture des instructions."
+      ]
+    ]
+  ],
+  [
+    "Préparer la validation de la disponibilité d’une livraison",
+    "Coordonnez la préparation finale d’une livraison de facturation SaaS impliquant plusieurs équipes : traçabilité, priorisation des risques, triage des défauts et maintenance de l’automatisation des tests.",
+    [
+      [
+        "ctfl-q-0011",
+        "Lien de traçabilité",
+        "Stocker les cas de test sans référence aux exigences ni aux risques",
+        "Maintenir une traçabilité bidirectionnelle entre la base de test et le testware",
+        "Supprimer les résultats historiques des tests à la fin de chaque sprint",
+        "Pensez à l’analyse d’impact lorsqu’une exigence change à la fin de la semaine de livraison.",
+        "La traçabilité bidirectionnelle relie les exigences, les tests, les défauts et les risques afin que les équipes évaluent correctement la couverture et l’impact des changements."
+      ],
+      [
+        "ctfl-q-0058",
+        "Classification des risques",
+        "Traiter les retards de calendrier et la corruption de la base de données comme des risques identiques",
+        "Distinguer les risques projet des risques liés à la qualité du produit avant la planification",
+        "Suivre uniquement les risques techniques et ignorer le manque de personnel",
+        "Distinguez les menaces qui pèsent sur la capacité de livraison de celles qui pèsent sur la qualité logicielle.",
+        "Les risques projet affectent le calendrier, le budget ou les ressources, tandis que les risques produit menacent directement la qualité ou le comportement du système livré."
+      ],
+      [
+        "ctfl-q-0068",
+        "Qualité du rapport de défaut",
+        "Créer un ticket d’une ligne indiquant que le paiement semble défectueux",
+        "Inclure les étapes de reproduction, les résultats attendus et réels, ainsi que les données d’environnement",
+        "Joindre uniquement une capture d’écran sans version de build ni journaux",
+        "Demandez-vous ce dont un développeur a besoin pour reproduire et isoler immédiatement la défaillance.",
+        "Un rapport de défaut exploitable consigne les étapes de reproduction, les résultats attendus et réels, la version de build, les détails de l’environnement et les éléments de preuve."
+      ],
+      [
+        "ctfl-q-0076",
+        "Pérennité de l’automatisation",
+        "Geler définitivement les tests automatisés après leur création initiale",
+        "Prévoir la maintenance continue à mesure que les exigences et les interfaces évoluent",
+        "Désactiver les contrôles automatisés en échec chaque fois qu’un sprint prend du retard",
+        "Rappelez-vous le risque à long terme qui consiste à traiter le testware automatisé comme un travail ponctuel.",
+        "Prévoir une capacité de maintenance évite la dégradation de la suite de tests et les faux positifs à mesure que le système testé évolue."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,55 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe pluridisciplinaire qui développe une application de fidélité aérienne applique l'approche d'équipe complète.
+  Développeurs, testeurs et analyste métier affinent ensemble les récits utilisateur, travaillent en binôme sur l'automatisation
+  des tests et partagent la responsabilité de la qualité.
+question: Quelle affirmation décrit correctement l'approche d'équipe complète ?
+options:
+- id: a
+  text: Elle supprime le besoin de compétences spécialisées en test dans l'équipe.
+- id: b
+  text: Seuls les testeurs dédiés peuvent écrire des contrôles automatisés ou signaler des défauts.
+- id: c
+  text: Elle interdit le recours à des spécialistes externes de la sécurité avant la livraison.
+- id: d
+  text: Tout membre ayant les compétences requises peut réaliser n'importe quelle tâche et toute l'équipe partage la responsabilité
+    de la qualité.
+answer:
+- d
+explanation:
+  correct: Dans l'approche d'équipe complète, toute l'équipe porte collectivement la qualité et ses membres collaborent au-delà
+    des rôles afin que toute personne possédant les compétences nécessaires contribue à n'importe quelle tâche.
+  wrong:
+    a: L'expertise spécialisée en test reste utile pour guider la stratégie fondée sur les risques, les techniques de test
+      et l'accompagnement qualité.
+    b: Réserver les tâches de test aux seuls testeurs dédiés crée des silos et contredit l'approche d'équipe complète.
+    c: Des spécialistes indépendants, comme les testeurs d'intrusion, peuvent toujours être engagés lorsque l'indépendance
+      apporte une valeur importante.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

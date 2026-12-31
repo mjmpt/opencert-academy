@@ -1,0 +1,50 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一个 Python API 团队集成了 `pytest`、`coverage.py` 和 GitHub Actions，使每个拉取请求都会自动运行单元测试，并报告哪些代码行和分支已执行。
+question: '`pytest` 和 `coverage.py` 属于哪类测试工具？GitHub Actions 又属于哪类工具？'
+options:
+- id: a
+  text: 测试执行和覆盖率工具；DevOps CI/CD 流水线工具。
+- id: b
+  text: 协作工具；静态需求审查工具。
+- id: c
+  text: 测试数据生成工具；渗透测试扫描器。
+- id: d
+  text: 缺陷管理工具；电子表格编辑器。
+answer:
+- a
+explanation:
+  correct: '`pytest` 用于执行自动化测试，`coverage.py` 用于测量语句覆盖率和分支覆盖率，两者属于测试执行和覆盖率工具。GitHub Actions 用于编排自动构建、测试和工作流步骤，属于 DevOps CI/CD
+    工具。'
+  wrong:
+    b: 这些工具都不是静态需求审查工具。
+    c: '`pytest` 和 `coverage.py` 都不是渗透测试扫描器或合成数据生成器。'
+    d: 缺陷跟踪工具用于管理错误工作流，而这些工具用于执行测试、测量覆盖率和自动化流水线。
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

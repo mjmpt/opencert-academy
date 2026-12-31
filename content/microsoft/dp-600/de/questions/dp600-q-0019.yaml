@@ -1,0 +1,51 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Finanzanalyst mit der Rolle Viewer öffnet die Herkunftsansicht in einem Fabric-Arbeitsbereich, um zu prüfen,
+  welche externen SQL-Server die semantischen Modelle für Monatsberichte speisen. Berichte und Modell sind sichtbar, externe
+  Datenquellen jedoch nicht.
+question: Warum werden die externen Datenquellen für diesen Analysten in der Herkunftsansicht ausgeblendet?
+options:
+- id: a
+  text: Die Herkunftsansicht zeigt in Fabric für keine Arbeitsbereichsrolle Datenquellen an.
+- id: b
+  text: Benutzer mit der Rolle Viewer können Datenquellen in der Herkunftsansicht nicht sehen.
+- id: c
+  text: Datenquellen werden erst angezeigt, nachdem ein Arbeitsbereich mit einem Git-Repository verbunden wurde.
+- id: d
+  text: Externe Datenquellen sind nur sichtbar, wenn das semantische Modell das Empfehlungskennzeichen Master data hat.
+answer:
+- b
+explanation:
+  correct: Jeder Benutzer mit einer Arbeitsbereichsrolle kann die Herkunftsansicht öffnen und darin Elemente innerhalb des
+    Arbeitsbereichs prüfen. Fabric blendet externe Datenquellen jedoch absichtlich für Benutzer mit der Rolle Viewer aus.
+  wrong:
+    a: Höhere Rollen wie Contributor, Member und Admin sehen Datenquellen eine Ebene außerhalb des Arbeitsbereichs.
+    c: Jeder Fabric-Arbeitsbereich verfügt automatisch über eine Herkunftsansicht, unabhängig von der Git-Integration.
+    d: Empfehlungskennzeichen steuern nicht die Sichtbarkeit externer Datenquellen in der Herkunftsansicht.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

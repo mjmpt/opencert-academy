@@ -1,0 +1,52 @@
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler erstellt im Abschnitt `Tables` eines Lakehouse eine OneLake-Verknüpfung zu einem ADLS-Gen2-Ordner
+  mit gültigen Delta-Parquet-Dateien. Er nennt die Verknüpfung `Regional Sales`. Nach der Aktualisierung erscheint sie nicht
+  als abfragbare Tabelle.
+question: Warum hat die automatische Delta-Tabellenerkennung diese Verknüpfung übersprungen?
+options:
+- id: a
+  text: Verknüpfungen in Tables können nicht auf ADLS Gen2 verweisen.
+- id: b
+  text: Der Name der Verknüpfung enthält ein Leerzeichen, das Delta-Lake-Tabellennamen nicht erlauben.
+- id: c
+  text: Für Delta-Verknüpfungen muss zuerst das OneLake-Verknüpfungscaching deaktiviert werden.
+- id: d
+  text: OneLake-Verknüpfungen können nur im Ordner Files erstellt werden.
+answer:
+- b
+explanation:
+  correct: Das Delta-Format unterstützt keine Tabellennamen mit Leerzeichen. OneLake registriert eine Verknüpfung mit Leerzeichen
+    nicht als Delta-Tabelle. Ein Name ohne Leerzeichen wie `regional_sales` ermöglicht die Erkennung.
+  wrong:
+    a: ADLS Gen2 ist ein unterstütztes externes Ziel für OneLake-Verknüpfungen in den Bereichen Files und Tables.
+    c: Das Verknüpfungscaching wirkt sich auf ausgehenden Datenverkehr und Latenz aus, nicht auf die Delta-Tabellenerkennung.
+    d: Verknüpfungen werden sowohl in den Bereichen Tables als auch Files eines Lakehouse unterstützt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

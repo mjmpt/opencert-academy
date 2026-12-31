@@ -1,0 +1,54 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Tim QA yang mengaudit pengendali termostat IoT tertanam harus menguji kode kontrol suhu yang kompleks. Persyaratan
+  hanya tingkat tinggi, tetapi sertifikasi regulasi mengharuskan pembuktian bahwa cabang internal telah dijalankan.
+question: Kategori teknik pengujian mana yang secara khusus menggunakan struktur kode internal untuk menurunkan pengujian
+  dan mengukur cakupan?
+options:
+- id: a
+  text: Teknik pengujian berbasis pengalaman
+- id: b
+  text: Pendekatan pengujian berbasis kolaborasi
+- id: c
+  text: Pengujian transisi status
+- id: d
+  text: Teknik pengujian kotak putih
+answer:
+- d
+explanation:
+  correct: Teknik pengujian kotak putih (berbasis struktur) memeriksa struktur kode, arsitektur, atau aliran data internal
+    untuk menurunkan pengujian dan mengukur cakupan seperti cakupan pernyataan dan cabang.
+  wrong:
+    a: Teknik berbasis pengalaman mengandalkan intuisi tester, daftar periksa, dan pengetahuan cacat terdahulu, bukan struktur
+      kode.
+    b: Pendekatan berbasis kolaborasi menyelaraskan tim pada cerita pengguna dan kriteria penerimaan bersama sebelum atau
+      selama pengodean.
+    c: Pengujian transisi status adalah teknik kotak hitam yang memodelkan status, peristiwa, dan transisi.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

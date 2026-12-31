@@ -1,0 +1,50 @@
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 새 모바일 뱅킹 앱 버전을 승인하기 전에 보안 팀은 유효한 낮은 권한 세션 토큰을 가진 공격자가 다른 고객의 계좌 내역을 읽을 수 있는지 테스트한다. 성능 팀은 동시 로그인 10,000건에서 응답 시간을
+  측정한다.
+question: CTFL v4.0 테스트 유형에 따르면 두 테스트는 어떻게 분류되는가?
+options:
+- id: a
+  text: 비기능 테스트
+- id: b
+  text: 화이트박스 단위 테스트
+- id: c
+  text: 기능 테스트
+- id: d
+  text: 확인 테스트
+answer:
+- a
+explanation:
+  correct: 보안 테스트는 무단 접근 방지를 평가하고 성능 효율성 테스트는 부하 상태에서 응답 시간을 평가한다. 둘 다 단순히 시스템이 어떤 업무 기능을 제공하는지보다 얼마나 잘 동작하는지를 평가하므로 비기능 테스트다.
+  wrong:
+    b: 두 테스트는 격리된 코드 모듈이 아니라 시스템 수준 동작을 평가한다.
+    c: 기능 테스트는 자금 이체처럼 시스템이 무엇을 하는지 확인한다. 보안과 부하 효율성은 비기능 테스트로 평가하는 품질 특성이다.
+    d: 확인 테스트는 광범위한 보안이나 부하 품질 특성 평가가 아니라 특정 결함 수정 여부를 검증한다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

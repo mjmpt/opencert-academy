@@ -1,0 +1,54 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: 'Betrachten Sie diesen Lager-Wiedervorbestellungscode mit zwei Entscheidungen: `read stock; if (stock < 10) { send_alert(''low'');
+  if (stock == 0) { block_orders(); } } log_check();`. Gehen Sie davon aus, dass jedes `if` zwei Zweigausgänge (True und False)
+  hat, also insgesamt 4 Zweigausgänge.'
+question: Wie viele Testfälle sind mindestens erforderlich, um jeweils 100% Anweisungsüberdeckung und 100% Zweigüberdeckung
+  zu erreichen?
+options:
+- id: a
+  text: 1 für Anweisungsüberdeckung; 2 für Zweigüberdeckung.
+- id: b
+  text: 1 für Anweisungsüberdeckung; 3 für Zweigüberdeckung.
+- id: c
+  text: 2 für Anweisungsüberdeckung; 3 für Zweigüberdeckung.
+- id: d
+  text: 3 für Anweisungsüberdeckung; 4 für Zweigüberdeckung.
+answer:
+- b
+explanation:
+  correct: Ein Test (`stock=0`) führt jede Anweisung aus und erreicht 100% Anweisungsüberdeckung, weil beide `if`-Blöcke ausgeführt
+    werden. `stock=0` deckt jedoch nur D1-True und D2-True ab (2/4 = 50% Zweigüberdeckung). Mit `stock=5` (D1-True, D2-False)
+    und `stock=15` (D1-False) werden alle 4 Zweigausgänge abgedeckt. Für 100% Zweigüberdeckung sind 3 Tests erforderlich.
+  wrong:
+    a: 'Zwei Tests können nicht alle drei voneinander getrennten Pfade abdecken: D1-False, D1-True/D2-False und D1-True/D2-True.'
+    c: Für 100% Anweisungsüberdeckung genügt ein Test (`stock=0`), nicht zwei.
+    d: Weder Anweisungs- noch Zweigüberdeckung erfordern 3 beziehungsweise 4 Tests. Das Minimum ist 1 und 3.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

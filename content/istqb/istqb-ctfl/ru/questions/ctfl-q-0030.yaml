@@ -1,0 +1,52 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ru
+scenario: 'Архитектор продукта назначил структурированную встречу, чтобы разобрать новую спецификацию ограничения частоты
+  запросов API вместе с разработчиками, тестировщиками и инженерами поддержки. Основная цель: объяснить содержание, получить
+  отзывы о сценариях и согласовать подход.'
+question: Какой вид проверки лучше всего соответствует сценарию?
+options:
+- id: a
+  text: Неформальная проверка
+- id: b
+  text: Инспекция
+- id: c
+  text: Тест на проникновение
+- id: d
+  text: Пошаговый разбор (walkthrough)
+answer:
+- d
+explanation:
+  correct: Пошаговый разбор обычно ведет автор рабочего продукта. Он объясняет содержание, помогает выработать общее понимание,
+    оценить качество и собрать идеи по улучшению через сценарии и обсуждение.
+  wrong:
+    a: Неформальная проверка не имеет заданного структурированного процесса и формата встречи, например быстрой проверки коллегой.
+    b: Инспекция является самым формальным видом проверки, с заданными критериями входа и выхода, контрольными списками и
+      метриками. Ее ведет отдельный обученный модератор, а не автор.
+    c: Тест на проникновение является динамической проверкой безопасности, а не видом статической проверки.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

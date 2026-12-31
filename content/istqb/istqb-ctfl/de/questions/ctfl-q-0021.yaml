@@ -1,0 +1,55 @@
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler behebt Fehler Nr. 418, bei dem ein Mehrwertsteuerbefreiungskennzeichen auf B2B-Rechnungen ignoriert
+  wurde. Vor Freigabe des Release-Kandidaten führt der QA-Ingenieur das zuvor fehlgeschlagene Rechnungsszenario erneut aus
+  und testet außerdem gezielt Fakturierung, Buchung im Hauptbuch und PDF-Belegerstellung.
+question: Welche Kombination von Testarten führt der QA-Ingenieur aus?
+options:
+- id: a
+  text: Regressionstest für Fehler Nr. 418 und statischer Test der PDF-Belege.
+- id: b
+  text: Leistungstest für Fehler Nr. 418 und Portabilitätstest für die Hauptbuchbuchung.
+- id: c
+  text: Smoke-Test für Fehler Nr. 418 und Alpha-Test für die Fakturierung.
+- id: d
+  text: Fehlernachtest für Fehler Nr. 418 und Regressionstest für Fakturierung, Hauptbuchbuchung und PDF-Belege.
+answer:
+- d
+explanation:
+  correct: Das erneute Ausführen des zuvor fehlgeschlagenen Tests bestätigt, dass Fehler Nr. 418 behoben wurde. Das ist ein
+    Fehlernachtest. Tests benachbarter Funktionen prüfen, ob die Änderung unveränderte Funktionalität beschädigt hat. Das
+    ist Regressionstest.
+  wrong:
+    a: Diese Antwort vertauscht die Bedeutung von Fehlernachtest und bezeichnet dynamische PDF-Prüfungen fälschlich als
+      statisches Testen.
+    b: Keine der Aktivitäten misst Last oder Durchsatz beziehungsweise Portabilität zwischen Plattformen.
+    c: Ein Smoke-Test prüft grundlegende Startfähigkeit. Bei einem Alpha-Test prüfen potenzielle Nutzer die geschäftliche
+      Einsatzbereitschaft.
+sources:
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 한 의료 플랫폼 팀은 원격 진료 영상 로그인 5,000건이 동시에 발생해도 p95 응답 시간을 400 ms 미만으로 유지할 수 있는지 확인하려고 합니다. 수동 테스터가 이런 상황을 현실적으로 재현하기는
+  어렵습니다.
+question: 이 목표를 직접 지원하는 테스트 도구 범주는 무엇입니까?
+options:
+- id: a
+  text: 정적 코드 린팅 도구
+- id: b
+  text: 비기능 테스트 도구(성능 및 부하 테스트)
+- id: c
+  text: 요구사항 도출용 위키 도구
+- id: d
+  text: 단위 테스트용 모킹 라이브러리
+answer:
+- b
+explanation:
+  correct: 부하 및 스트레스 생성기 같은 비기능 테스트 도구를 사용하면 수동으로 현실성 있게 실행하기 어려운 높은 동시 접속 상황에서 성능, 확장성, 신뢰성을 측정할 수 있습니다.
+  wrong:
+    a: 정적 린터는 코드 품질 패턴을 검사하지만 런타임 사용자 부하를 발생시키지는 않습니다.
+    c: 위키는 협업과 문서화를 지원하며 동시 부하를 시뮬레이션하지 않습니다.
+    d: 모킹 라이브러리는 단위 테스트에서 개별 구성 요소를 격리합니다. 시스템 전체의 동시 접속을 실행하는 도구는 아닙니다.
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

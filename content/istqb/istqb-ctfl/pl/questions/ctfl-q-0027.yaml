@@ -1,0 +1,54 @@
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Potok CI uruchamia statyczny analizator kodu dla każdego pull requestu w usłudze rozliczeniowej Python. Bez uruchamiania
+  aplikacji wskazuje nieosiągalną gałąź wyjątku i zapytanie SQL bez parametryzacji.
+question: Jak sklasyfikować tę kontrolę i jak porównać ją z testowaniem dynamicznym?
+options:
+- id: a
+  text: To testowanie dynamiczne, ponieważ jest automatycznie uruchamiane w potoku CI.
+- id: b
+  text: To testowanie statyczne, które bez uruchamiania kodu bezpośrednio wykrywa nieprawidłowości i uzupełnia testowanie
+    dynamiczne.
+- id: c
+  text: To testowanie użyteczności oceniające zadowolenie użytkowników z ekranów rozliczeniowych.
+- id: d
+  text: Zastępuje całkowicie testowanie dynamiczne, więc testy integracji nie są już potrzebne.
+answer:
+- b
+explanation:
+  correct: Testowanie statyczne bada produkty pracy, za pomocą przeglądów lub narzędzi analizy statycznej, bez uruchamiania
+    kodu. Bezpośrednio wykrywa defekty, takie jak nieosiągalny kod lub ryzyko wstrzyknięcia SQL, i uzupełnia testowanie dynamiczne,
+    które wykrywa awarie podczas wykonania.
+  wrong:
+    a: Sama automatyzacja nie czyni kontroli dynamiczną. O tym rozróżnieniu decyduje uruchomienie badanego obiektu testów.
+    c: Testowanie użyteczności ocenia łatwość korzystania z działającego interfejsu, a nie wzorce kodu źródłowego.
+    d: Testowanie statyczne nie obserwuje zachowania podczas działania, na przykład limitów czasu sieci ani wydajności pod
+      obciążeniem, dlatego testy dynamiczne nadal są konieczne.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

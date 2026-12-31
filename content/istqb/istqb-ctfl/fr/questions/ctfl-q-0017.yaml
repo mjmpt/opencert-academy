@@ -1,0 +1,54 @@
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe SaaS cloud adopte DevOps avec un développement fondé sur la branche principale et l’intégration continue.
+  Chaque commit déclenche des tests unitaires automatisés, des tests d’intégration de composants et des tests de contrat API
+  en huit minutes avant le déploiement en préproduction.
+question: Comment une approche DevOps transforme-t-elle principalement les activités de test ?
+options:
+- id: a
+  text: Elle regroupe tous les tests dans une seule phase manuelle juste avant les livraisons trimestrielles.
+- id: b
+  text: Elle remplace la supervision et l’observabilité en production par des spécifications de test écrites.
+- id: c
+  text: Elle supprime le besoin de tests non fonctionnels, tels que les contrôles de sécurité et de performance.
+- id: d
+  text: Elle s’appuie sur des tests automatisés dans le pipeline CI/CD pour fournir un retour rapide et continu, et favorise
+    une responsabilité qualité partagée.
+answer:
+- d
+explanation:
+  correct: DevOps intègre directement des tests automatisés rapides aux pipelines CI/CD. Cela fournit un retour rapide sur
+    les modifications de code et partage la responsabilité entre développement, assurance qualité et opérations.
+  wrong:
+    a: Reporter les tests à une seule étape manuelle tardive contredit les principes de livraison continue de DevOps.
+    b: DevOps complète les tests du pipeline par la supervision et l’observabilité en production, au lieu de les remplacer.
+    c: Les contrôles non fonctionnels, comme les analyses de sécurité et les mesures de performance de référence, sont intégrés
+      aux pipelines DevOps matures.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

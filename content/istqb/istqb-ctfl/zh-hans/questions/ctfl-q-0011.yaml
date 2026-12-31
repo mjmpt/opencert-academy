@@ -1,0 +1,49 @@
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某团队准备升级支付清算系统时，在跟踪平台中把每项验收标准链接到由其推导出的测试条件、测试用例、自动化脚本和未解决缺陷报告。
+question: 维护这种双向可追溯性的主要好处是什么？
+options:
+- id: a
+  text: 需求变更时可支持影响分析，并使需求覆盖情况可供审计。
+- id: b
+  text: 无需再对测试脚本进行配置管理。
+- id: c
+  text: 用自动解析需求取代测试设计技术。
+- id: d
+  text: 保证单元测试在 CI 流水线中运行得更快。
+answer:
+- a
+explanation:
+  correct: 双向可追溯性把测试依据项目与测试工作产品和缺陷连接起来，使团队能够评估需求覆盖情况、快速分析变更影响并满足审计需要。
+  wrong:
+    b: 配置管理仍然需要为测试工作产品与代码和需求进行版本管理并建立基线。
+    c: 可追溯性用于链接产物，不会取代系统化的测试设计技术。
+    d: CI 执行速度取决于测试架构和环境效率，而不是可追溯性链接。
+sources:
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

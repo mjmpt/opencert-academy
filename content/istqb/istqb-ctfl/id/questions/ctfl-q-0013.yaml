@@ -1,0 +1,53 @@
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Pada akhir migrasi perbankan inti, tim QA mengarsipkan kumpulan data akun sintetis yang dapat digunakan kembali,
+  mencatat cacat minor yang belum terselesaikan sebagai isu yang diketahui, mendokumentasikan pelajaran, dan menyerahkan ringkasan
+  formal kepada eksekutif.
+question: Kumpulan testware mana yang secara khusus dihasilkan oleh aktivitas penyelesaian pengujian?
+options:
+- id: a
+  text: Charter pengujian, daftar kondisi pengujian, dan rencana pengujian awal.
+- id: b
+  text: Matriks keterlacakan yang dibuat hanya selama eksekusi pengujian unit.
+- id: c
+  text: Laporan penyelesaian pengujian, pelajaran, butir tindakan perbaikan, dan permintaan perubahan.
+- id: d
+  text: Generator data pengujian, rangkaian pengujian, dan konfigurasi stub untuk integrasi.
+answer:
+- c
+explanation:
+  correct: Penyelesaian pengujian mengumpulkan data dari aktivitas pengujian yang telah selesai dan menghasilkan laporan penyelesaian
+    pengujian, pelajaran yang terdokumentasi, butir tindakan perbaikan, serta permintaan perubahan atau item backlog produk
+    untuk pekerjaan yang belum selesai.
+  wrong:
+    a: Kondisi pengujian termasuk analisis pengujian, charter termasuk desain pengujian atau pekerjaan eksploratif, dan rencana
+      awal termasuk perencanaan pengujian.
+    b: Keterlacakan mencakup berbagai aktivitas sejak analisis dan tidak dibuat khusus saat penyelesaian pengujian.
+    d: Rangkaian pengujian, generator, dan stub merupakan produk kerja implementasi pengujian.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

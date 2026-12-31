@@ -1,0 +1,53 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Команда разработчиков регулируемого медицинского устройства готовит выпуск версии 2.4. Для прохождения аудита ISO
+  она должна доказать, какие именно версии каждого требования, двоичного файла прошивки, автоматизированного тестового скрипта
+  и набора тестовых данных дали зафиксированные успешные результаты.
+question: Какая концепция управления конфигурацией фиксирует этот точный утвержденный снимок для выпуска и аудита?
+options:
+- id: a
+  text: Памятка тестирования
+- id: b
+  text: Класс эквивалентности
+- id: c
+  text: Базовая версия
+- id: d
+  text: Задача по итогам ретроспективы
+answer:
+- c
+explanation:
+  correct: Базовая версия представляет собой формально проверенный и согласованный снимок элементов конфигурации на контрольном
+    этапе. Она служит стабильной основой для тестирования, аудита, воспроизведения результатов и контролируемых последующих
+    изменений.
+  wrong:
+    a: Памятка тестирования задает направление исследовательскому сеансу тестирования, а не фиксирует версии артефактов.
+    b: Класс эквивалентности группирует эквивалентные значения входных данных при проектировании черноящичных тестов.
+    d: Задачи по итогам ретроспективы фиксируют улучшения процесса, а не закрепляют снимки артефактов.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

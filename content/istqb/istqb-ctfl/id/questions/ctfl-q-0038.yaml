@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Portal loyalitas ritel menerima penukaran poin bilangan bulat dengan partisi berikut: kurang dari 100 (ditolak),
+  100 sampai 499 (voucher 5%), 500 sampai 999 (voucher 10%), 1000 sampai 5000 (voucher 15%), dan lebih dari 5000 (ditolak).
+  Pengujian yang ada menjalankan nilai 50, 250, 750, dan 1200.'
+question: Masukan pengujian apa yang perlu ditambahkan agar cakupan partisi ekuivalensi menjadi 100%?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: Pengujian yang ada mencakup <100 (dengan 50), 100..499 (dengan 250), 500..999 (dengan 750), dan 1000..5000 (dengan
+    1200). Hanya partisi tidak valid tinggi (>5000) yang belum dicakup, jadi penambahan 5001 menghasilkan cakupan EP 5/5 (100%).
+  wrong:
+    a: 100 termasuk dalam partisi 100..499 yang sudah dicakup.
+    c: 600 termasuk dalam partisi 500..999 yang sudah dicakup.
+    d: 999 termasuk dalam partisi 500..999 yang sudah dicakup.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

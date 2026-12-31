@@ -1,0 +1,47 @@
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某保险门户项目得知，第三方 PDF 签名供应商会晚三周交付 SDK。为按期发布，项目经理重新安排冲刺范围，并着手准备一个备用开源库原型。
+question: 正在控制哪种风险？该行动的主要目标是什么？
+options:
+- id: a
+  text: 通过调整进度和准备替代技术方案来控制项目风险。
+- id: b
+  text: 通过增加探索式可用性测试来缓解产品风险。
+- id: c
+  text: 通过静态代码分析修复配置基线错误。
+- id: d
+  text: 通过重构循环逻辑解决白盒分支缺陷。
+answer:
+- a
+explanation:
+  correct: 供应商延迟交付属于项目（供应商）风险，会威胁进度和项目目标。重新安排范围顺序并准备替代库，可以缓解对交付造成的项目风险。
+  wrong:
+    b: 供应商进度延误属于项目风险，不是软件的可用性特征。
+    c: 题干没有描述配置基线不匹配或静态代码问题。
+    d: 这是供应商交付延误，不是源代码中的循环错误。
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

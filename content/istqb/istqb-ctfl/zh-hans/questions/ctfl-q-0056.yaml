@@ -1,0 +1,47 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 电商热修复窗口关闭前只剩四小时。测试负责人安排自动和手动检查的顺序，让结账税费计算和银行卡授权先执行，新闻简报横幅对齐最后执行。
+question: 测试负责人采用了哪种测试用例优先级策略？
+options:
+- id: a
+  text: 基于覆盖率的优先级
+- id: b
+  text: 基于风险的优先级
+- id: c
+  text: 按字母顺序排序
+- id: d
+  text: 随机打乱优先级
+answer:
+- b
+explanation:
+  correct: 基于风险的优先级先运行覆盖最高风险业务功能（结账税费和支付授权）的测试，以便在时间受限时尽早发现严重缺陷。
+  wrong:
+    a: 基于覆盖率的优先级严格根据代码或需求覆盖率排序，而不是业务风险暴露。
+    c: 字母顺序完全忽略缺陷可能性和业务影响。
+    d: 随机顺序无法确保尽早发现关键财务故障。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

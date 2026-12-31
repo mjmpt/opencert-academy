@@ -1,0 +1,56 @@
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une équipe d’analyse de vente au détail doit ingérer les tables de ventes nocturnes d’une instance SQL Server hébergée
+  dans un centre de données d’entreprise derrière un pare-feu autorisant uniquement les connexions sortantes. La source n’a
+  pas d’adresse IP publique et n’est intégrée ni à Azure ExpressRoute ni à un VNet.
+question: Quelle option de connexion Fabric l’ingénieur doit-il configurer pour que les pipelines et Dataflow Gen2 puissent
+  accéder à l’instance SQL Server ?
+options:
+- id: a
+  text: Une connexion cloud avec authentification Anonymous
+- id: b
+  text: Une connexion On-premises data gateway (OPDG)
+- id: c
+  text: Un raccourci OneLake pointant directement vers le port SQL Server
+- id: d
+  text: Une association de domaine de l’espace de travail
+answer:
+- b
+explanation:
+  correct: Une passerelle de données locale (OPDG) relaie les demandes de manière sécurisée en HTTPS sortant depuis un hôte
+    du réseau d’entreprise, sans exposer publiquement SQL Server.
+  wrong:
+    a: Les connexions cloud ne peuvent pas accéder aux réseaux privés d’entreprise sans routage public ou approuvé, et SQL
+      Server exige un accès authentifié.
+    c: Les raccourcis OneLake ciblent des services de stockage de fichiers et de tables (par exemple ADLS Gen2, S3 ou OneLake),
+      pas les points de terminaison TDS privés de SQL Server.
+    d: Les domaines organisent la responsabilité de gouvernance entre espaces de travail et ne fournissent pas de connectivité
+      réseau.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

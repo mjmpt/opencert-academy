@@ -1,0 +1,52 @@
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Sebelum meluncurkan pembaruan checkout pembayaran, tester senior memeriksa daftar serangan kesalahan dari gangguan
+  produksi masa lalu: bulan kartu kedaluwarsa 12/26, faktur bernilai nol, emoji Unicode pada alamat jalan, dan klik ganda
+  pada Pay.'
+question: Teknik berbasis pengalaman mana yang menggunakan perkiraan kesalahan pengembang dan pola kegagalan terdahulu untuk
+  membuat pengujian terarah?
+options:
+- id: a
+  text: Prediksi kesalahan
+- id: b
+  text: Pengujian transisi status
+- id: c
+  text: Analisis cakupan cabang
+- id: d
+  text: Pengembangan Berbasis Pengujian Penerimaan (ATDD)
+answer:
+- a
+explanation:
+  correct: Prediksi kesalahan secara sistematis memperkirakan kesalahan, cacat, dan kegagalan umum berdasarkan pengalaman
+    pada aplikasi serupa serta data cacat historis, sering kali dengan daftar serangan kesalahan.
+  wrong:
+    b: Pengujian transisi status menurunkan urutan dari diagram atau tabel status.
+    c: Analisis cakupan cabang adalah metrik kode kotak putih.
+    d: ATDD adalah pendekatan berbasis kolaborasi yang mengubah pengujian penerimaan yang disepakati menjadi spesifikasi yang
+      dapat dijalankan sebelum pengodean.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

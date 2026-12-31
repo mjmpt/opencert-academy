@@ -1,0 +1,53 @@
+id: dp600-q-0048
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Data Engineer betreut eine nächtliche Fabric-Data-Warehouse-Pipeline, die `MERGE INTO gold.FactOrders` aus `stg.order_updates`
+  ausführt.
+question: Welche ZWEI Vorgehensweisen verhindern Laufzeitfehler und unnötiges Neuschreiben von Delta-Dateien? (Wähle zwei
+  aus.)
+options:
+- id: a
+  text: '`stg.order_updates` vor dem `MERGE` anhand des Vergleichsschlüssels (`order_id`) deduplizieren.'
+- id: b
+  text: Eine Änderungserkennungsbedingung in `WHEN MATCHED` ergänzen, damit unveränderte Zeilen nicht neu geschrieben werden.
+- id: c
+  text: Die `ON`-Vergleichsbedingung entfernen, damit alle Zeilen gemeinsam aktualisiert werden.
+- id: d
+  text: '`gold.FactOrders` löschen und als materialisierte Sicht neu erstellen.'
+answer:
+- a
+- b
+explanation:
+  correct: Mehrere Quellzeilen, die einer Zielzeile entsprechen, lassen `MERGE` fehlschlagen. Daher müssen Staging-Schlüssel
+    eindeutig sein. Eine Änderungserkennung in `WHEN MATCHED` vermeidet das Neuschreiben identischer Parquet-Zeilen und spart
+    Fabric-Kapazitätseinheiten.
+  wrong:
+    c: T-SQL `MERGE` erfordert eine gültige `ON`-Bedingung, die Quell- und Zielzeilen zuordnet.
+    d: Materialisierte Sichten werden in Fabric Data Warehouse nicht unterstützt.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - synchronize new and changed rows
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - materialized views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

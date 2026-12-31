@@ -1,0 +1,49 @@
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某零售分析团队需要从企业数据中心内、位于仅允许出站连接的防火墙之后的 SQL Server 实例，每晚摄取销售表。该源没有公共 IP 地址，也未集成 Azure ExpressRoute 或 VNet。
+question: 工程师应配置哪种 Fabric 连接选项，以便 pipelines 和 Dataflow Gen2 能访问此 SQL Server 实例？
+options:
+- id: a
+  text: 使用 Anonymous 身份验证的 cloud connection
+- id: b
+  text: 本地数据网关 (on-premises data gateway, OPDG) 连接
+- id: c
+  text: 直接指向 SQL Server 端口的 OneLake shortcut
+- id: d
+  text: 工作区域绑定
+answer:
+- b
+explanation:
+  correct: 本地数据网关 (on-premises data gateway, OPDG) 可从企业网络内部的主机通过出站 HTTPS 安全中继请求，无需向公共网络公开 SQL Server。
+  wrong:
+    a: Cloud connection 无法访问缺少公共或受信任路由的企业专用网络，而且 SQL Server 需要经过身份验证的访问。
+    c: OneLake shortcuts 指向文件和表存储服务（例如 ADLS Gen2、S3 或 OneLake），而不是专用 SQL Server TDS 终结点。
+    d: 域用于组织跨工作区的治理所有权，不提供网络连接。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

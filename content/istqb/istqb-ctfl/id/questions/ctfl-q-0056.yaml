@@ -1,0 +1,51 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: Hanya tersisa empat jam sebelum jendela hotfix e-commerce ditutup. Pemimpin pengujian mengurutkan pemeriksaan otomatis
+  dan manual agar perhitungan pajak checkout dan otorisasi kartu dijalankan lebih dahulu, sementara perataan banner buletin
+  dijalankan terakhir.
+question: Strategi prioritas kasus uji apa yang diterapkan pemimpin pengujian?
+options:
+- id: a
+  text: Prioritas berbasis cakupan
+- id: b
+  text: Prioritas berbasis risiko
+- id: c
+  text: Prioritas alfabetis
+- id: d
+  text: Prioritas pengacakan
+answer:
+- b
+explanation:
+  correct: Prioritas berbasis risiko menjalankan pengujian yang mencakup fungsi bisnis berisiko tertinggi (pajak checkout
+    dan otorisasi pembayaran) lebih dahulu agar cacat serius ditemukan sedini mungkin saat waktu terbatas.
+  wrong:
+    a: Prioritas berbasis cakupan mengurutkan pengujian berdasarkan cakupan kode atau kebutuhan yang dicapai, bukan paparan
+      risiko bisnis.
+    c: Urutan alfabet mengabaikan kemungkinan cacat dan dampak bisnis sepenuhnya.
+    d: Urutan acak tidak membantu menemukan kegagalan keuangan kritis lebih awal.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

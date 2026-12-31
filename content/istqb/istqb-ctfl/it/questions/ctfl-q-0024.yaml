@@ -1,0 +1,50 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un fornitore ERP aziendale annuncia la fine del ciclo di vita di un vecchio modulo paghe. I clienti devono archiviare
+  sette anni di cedolini cifrati in un archivio di conformità separato e verificare che i rapporti storici restino leggibili
+  dopo la dismissione del modulo.
+question: Quale evento attiva i test di manutenzione in questo scenario?
+options:
+- id: a
+  text: Modifica con hotfix di emergenza
+- id: b
+  text: Sviluppo greenfield
+- id: c
+  text: Dismissione
+- id: d
+  text: Test di accettazione alpha
+answer:
+- c
+explanation:
+  correct: La dismissione di un sistema o modulo attiva test di manutenzione che si concentrano sulla migrazione dei dati,
+    l'archiviazione a lungo termine, la verifica del ripristino e il funzionamento di interfacce o rapporti storici conservati.
+  wrong:
+    a: Si tratta della dismissione pianificata di un modulo, non di una correzione urgente e imprevista del codice.
+    b: Lo sviluppo greenfield crea un nuovo sistema da zero, invece di mantenere uno esistente.
+    d: Il test alpha valuta internamente un prodotto prima del rilascio, non l'archiviazione e la chiusura di un modulo dismesso.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

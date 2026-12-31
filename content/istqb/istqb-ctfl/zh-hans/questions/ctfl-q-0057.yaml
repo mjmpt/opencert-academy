@@ -1,0 +1,49 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某敏捷团队使用四个测试象限对测试分类。他们想把从客户视角手动执行的探索式可用性测试，与针对 API 网关执行的自动化负载测试放入相应象限。
+question: 哪些象限分配符合 CTFL v4.0 的测试象限模型？
+options:
+- id: a
+  text: 探索式可用性测试属于 Q1；自动化负载测试属于 Q2。
+- id: b
+  text: 探索式可用性测试属于 Q2；自动化负载测试属于 Q3。
+- id: c
+  text: 探索式可用性测试属于 Q3；自动化负载测试属于 Q4。
+- id: d
+  text: 两者都属于 Q1，因为它们都涉及测试产品。
+answer:
+- c
+explanation:
+  correct: Q3 面向业务并评估产品（探索式测试、可用性测试、UAT）。Q4 面向技术并评估产品（性能、负载、安全、可靠性测试）。
+  wrong:
+    a: Q1（面向技术、支持团队）包含单元和组件集成测试；Q2（面向业务、支持团队）包含功能测试和示例。
+    b: Q2 通过功能示例支持团队，而不是评估可用性；Q3 面向业务，不是面向技术的负载测试。
+    d: Q1 包含支持开发的开发人员视角单元和组件测试，不包括可用性或负载测试。
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

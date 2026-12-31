@@ -1,0 +1,53 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Narzędzie do pomiaru pokrycia zgłasza 100% pokrycia gałęzi w testach jednostkowych usługi routingu floty. Tydzień
+  po wdrożeniu pojawia się poważny defekt, ponieważ nie zakodowano całej wymaganej reguły cenowej dla okresów wzmożonego popytu.
+question: Jakie kluczowe ograniczenie pokrycia białoskrzynkowego ujawnia ten incydent?
+options:
+- id: a
+  text: Narzędzia pokrycia gałęzi nie mierzą instrukcji `if` w językach kompilowanych.
+- id: b
+  text: 100% pokrycia gałęzi wymusza powolne działanie testów w potokach CI.
+- id: c
+  text: Pokrycie gałęzi wykrywa tylko defekty w zaimplementowanym kodzie i nie ujawnia brakującej funkcjonalności ani pominiętych
+    wymagań.
+- id: d
+  text: Testowanie białoskrzynkowe wymaga wyłączenia wszystkich testów akceptacyjnych czarnoskrzynkowych.
+answer:
+- c
+explanation:
+  correct: Techniki białoskrzynkowe analizują tylko istniejący kod. Nie wykrywają defektów polegających na pominięciu, takich
+    jak wymaganie, którego w ogóle nie zaimplementowano. Do wykrycia brakującej logiki potrzebne jest testowanie czarnoskrzynkowe
+    oparte na specyfikacji.
+  wrong:
+    a: Narzędzia do pomiaru pokrycia obsługują gałęzie warunkowe zarówno w językach interpretowanych, jak i kompilowanych.
+    b: Pomiar pokrycia nie wyjaśnia pominięcia reguły biznesowej.
+    d: Techniki białoskrzynkowe i czarnoskrzynkowe uzupełniają się i należy je łączyć.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

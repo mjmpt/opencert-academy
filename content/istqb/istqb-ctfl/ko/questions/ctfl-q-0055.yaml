@@ -1,0 +1,54 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 시니어 QA 엔지니어 세 명이 의료 기관의 SSO 업그레이드에 대한 회귀 테스트를 추정하기 위해 3점 추정(PERT)을 적용합니다. 낙관값 `a = 6` 인일, 최빈값 `m = 10` 인일, 비관값 `b
+  = 20` 인일로 합의합니다.
+question: 공식 `E = (a + 4*m + b) / 6`을 사용하면 최종 기대 추정값 `E`는 ____ 인일입니다.
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: PERT 공식에 값을 대입하면 `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` 인일입니다. 측정 불확실성 `SD = (b-a)/6`은 `(20-6)/6
+    = 2.33` 인일입니다.
+  wrong:
+    a: 10은 최빈 추정값 `m`일 뿐이며, 20을 향한 비관적 편향을 반영하지 않습니다.
+    c: 12는 가중치를 적용하지 않은 단순 평균 `(6+10+20)/3 = 12`이며, 가중 PERT 평균이 아닙니다.
+    d: 14는 PERT 공식에서 정한 수준보다 비관적 추정값에 지나치게 큰 가중치를 둔 결과입니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

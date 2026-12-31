@@ -1,0 +1,52 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Проверки кода и проектирования в команде финтеха затягиваются, становятся напряженными и пропускают очевидные граничные
+  дефекты в формулах расчетов.
+question: Какие ДВЕ практики признаны факторами успешной проверки в CTFL v4.0? Выберите ДВА варианта.
+options:
+- id: a
+  text: Заранее определить ясные цели проверки и измеримые критерии выхода.
+- id: b
+  text: Разделить крупные рабочие продукты на небольшие фрагменты и выделить достаточно времени на подготовку с контрольными
+    списками.
+- id: c
+  text: Объединить спецификацию на 800 страниц в одну дневную сессию, чтобы не назначать дополнительные встречи.
+- id: d
+  text: Поручить руководству использовать число аномалий для ранжирования зарплат отдельных разработчиков.
+answer:
+- a
+- b
+explanation:
+  correct: Успешные проверки задают ясные цели и критерии выхода, разбивают рабочие продукты на управляемые фрагменты, дают
+    время на индивидуальную подготовку и используют контрольные списки подходящих видов дефектов.
+  wrong:
+    c: Перегрузка проверяющих огромным документом за одну сессию вызывает усталость и резко снижает эффективность обнаружения
+      дефектов.
+    d: Карательное использование числа дефектов разрушает доверие и отбивает желание честно и тщательно сообщать о проблемах.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

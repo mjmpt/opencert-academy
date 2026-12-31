@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Ein Governance-Team möchte ein Lakehouse mit maßgeblichen Produktcodes und Kundenlisten als zentrale, verbindliche Datenquelle der Organisation kennzeichnen, damit Analysten es im OneLake-Katalog sofort erkennen.
+question: Welche Endorsement-Kennzeichnung sollte eine dazu berechtigte und vom Administrator autorisierte Person auf das Lakehouse anwenden?
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: Die Endorsement-Kennzeichnung Master data gilt ausschließlich für Elemente mit Daten, etwa Lakehouses und Semantikmodelle. Sie kennzeichnet zentrale, organisationsweite Single-Source-of-Truth-Entitäten wie Produktcodes oder Kundenlisten. Nur vom Fabric-Administrator festgelegte Benutzer können sie anwenden.
+  wrong:
+    a: Promoted signalisiert, dass ein Ersteller ein Element zur Freigabe und Wiederverwendung empfiehlt. Die Kennzeichnung steht nicht für eine vom Administrator geprüfte zentrale Stammdatenquelle.
+    c: Confidential ist eine Vertraulichkeitsbezeichnung von Microsoft Purview zum Informationsschutz und keine Endorsement-Kennzeichnung.
+    d: Verified dashboard ist keine Fabric-Endorsement-Kennzeichnung. Power-BI-Dashboards können nicht als Promoted oder Certified gekennzeichnet werden.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

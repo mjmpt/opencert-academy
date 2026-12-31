@@ -1,0 +1,51 @@
+id: dp600-q-0069
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一家零售企业在 Microsoft Fabric Lakehouse 中存储一个包含 25 亿行的销售 Delta 表。将整张表复制到 Import 语义模型会超出计划的刷新时段，但分析人员要求达到 VertiPaq 级别的交互速度，并在每次
+  Lakehouse 加载完成后快速看到数据。
+question: 哪种表存储模式最符合此要求？
+options:
+- id: a
+  text: DirectQuery
+- id: b
+  text: Direct Lake
+- id: c
+  text: 启用 Auto Date/Time 的 Import
+- id: d
+  text: 指向外部 CSV 文件夹的 Dual 模式
+answer:
+- b
+explanation:
+  correct: Direct Lake 会按需将 Delta Parquet 列直接从 OneLake 加载到 VertiPaq 内存中，无需在计划刷新期间复制整个数据集，因此兼具快速的交互性能和快速的 framing 更新。
+  wrong:
+    a: DirectQuery 会在每次视觉对象交互时推送实时 SQL 查询，增加延迟和计算负载，而不是使用 VertiPaq 级别的内存中执行。
+    c: Import 需要在刷新期间复制并压缩完整的 25 亿行表，这违反了场景中的刷新时段限制，而且 Auto Date/Time 还会进一步增加内存占用。
+    d: Dual 仅适用于针对可查询数据源组合 Import 和 DirectQuery 表的复合模型，不适用于原始 CSV 文件夹。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - onelake
+  - vertipaq
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - import mode
+  - directquery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

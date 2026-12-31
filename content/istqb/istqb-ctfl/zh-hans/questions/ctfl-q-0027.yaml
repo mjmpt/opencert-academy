@@ -1,0 +1,49 @@
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某 Python 计费服务的 CI 流水线会对每个拉取请求运行静态代码分析器，在不执行应用的情况下标记无法到达的异常分支和未参数化的 SQL 查询。
+question: 这种检查如何分类？它与动态测试有什么区别？
+options:
+- id: a
+  text: 因为检查在 CI 流水线中自动运行，所以它属于动态测试。
+- id: b
+  text: 它是静态测试，不执行代码就能直接发现代码异常，并补充动态测试。
+- id: c
+  text: 它是可用性测试，用于评估最终用户对计费界面的满意度。
+- id: d
+  text: 它完全取代动态测试，因此不再需要集成测试。
+answer:
+- b
+explanation:
+  correct: 这是静态测试，通过评审或静态分析工具检查工作产品而不执行代码。它能直接发现无法到达的代码或 SQL 注入风险等缺陷，并补充会在执行期间发现故障的动态测试。
+  wrong:
+    a: 自动化本身不会让检查变成动态测试，只有执行测试对象才是区分动静态测试的关键。
+    c: 可用性测试评估最终用户使用计费界面的体验，而非源代码模式。
+    d: 静态测试无法观察网络超时或负载下的性能等运行时行为，因此动态测试仍不可或缺。
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

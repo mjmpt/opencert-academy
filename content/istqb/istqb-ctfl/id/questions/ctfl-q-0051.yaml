@@ -1,0 +1,56 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: 'Seorang pemilik produk menulis item backlog: ''Sebagai petugas pengiriman armada, saya ingin memfilter kiriman
+  yang terlambat agar dapat mengalihkan rute pengemudi lebih awal.'' Saat refinement, tim memeriksa apakah story itu Independent,
+  Negotiable, Valuable, Estimable, Small, dan Testable.'
+question: Apa tujuan mnemonik INVEST dalam pendekatan pengujian berbasis kolaborasi?
+options:
+- id: a
+  text: Memastikan kode sumber lolos pemindaian keamanan statis.
+- id: b
+  text: Menilai kualitas user story agar tim memastikan story jelas dan dapat diuji sebelum pengodean.
+- id: c
+  text: Menghitung persentase branch coverage dari laporan JUnit.
+- id: d
+  text: Mengganti kriteria penerimaan dengan skrip beban otomatis.
+answer:
+- b
+explanation:
+  correct: Kriteria INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) membantu tim menulis user story
+    secara kolaboratif. Kriteria ini mendukung penyampaian nilai yang jelas dan memungkinkan story diverifikasi secara konkret
+    selama sprint.
+  wrong:
+    a: INVEST digunakan untuk menilai user story dalam backlog, bukan untuk memindai kode sumber terhadap kerentanan keamanan
+      statis.
+    c: Laporan JUnit dapat mencatat hasil pengujian unit otomatis, tetapi atribut story INVEST tidak digunakan untuk menghitung
+      persentase branch coverage.
+    d: User story yang baik tetap memerlukan kriteria penerimaan yang eksplisit. INVEST tidak menggantinya dengan skrip uji
+      beban.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

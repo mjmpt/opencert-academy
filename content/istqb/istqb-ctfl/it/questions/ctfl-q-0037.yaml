@@ -1,0 +1,53 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: 'Un''API per armadietti pacchi accetta pesi in chilogrammi interi e applica queste regole: meno di 1 kg viene rifiutato;
+  da 1 a 5 kg si applica la tariffa Small; da 6 a 15 kg la tariffa Medium; da 16 a 30 kg la tariffa Large; oltre 30 kg viene
+  rifiutato.'
+question: Quale insieme di input di test ottiene la copertura del 100% del partizionamento di equivalenza, includendo partizioni
+  valide e non valide, con il numero minimo di test?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 'Ci sono 5 partizioni di equivalenza: non valida inferiore (<1), Small (1..5), Medium (6..15), Large (16..30) e
+    non valida superiore (>30). Scegliendo un valore per partizione si ottiene {0, 3, 10, 22, 31}, con esattamente 5 test
+    e copertura EP del 100%.'
+  wrong:
+    a: Omette entrambe le partizioni non valide (<1 e >30), raggiungendo solo 3/5 (60%) di copertura EP.
+    c: Esercita 8 valori lungo i confini, più dei 5 necessari per la copertura EP minima.
+    d: Non copre la partizione non valida inferiore (<1), raggiungendo solo 4/5 (80%) di copertura EP.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

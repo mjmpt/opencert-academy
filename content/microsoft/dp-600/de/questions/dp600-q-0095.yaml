@@ -1,0 +1,66 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Nachdem ein Ingenieur für eine Importtabelle aus SQL Server die inkrementelle Aktualisierung (`Archive: 3 Years`,
+  `Refresh: 10 Days`) aktiviert hat, dauern geplante Aktualisierungen länger als zuvor. Das Team möchte außerdem **Detect
+  data changes** aktivieren, damit Partitionen innerhalb des 10-Tage-Fensters übersprungen werden, wenn sich die vorgelagerten
+  Zeilen nicht geändert haben.'
+question: Was ist die wahrscheinlichste Ursache der langsameren Aktualisierung, und welche Spalte muss für **Detect data changes**
+  ausgewählt werden?
+options:
+- id: a
+  text: Das Abfragefalten wurde vor dem Filterschritt `RangeStart`/`RangeEnd` unterbrochen, sodass für jede Partition die
+    gesamte Tabelle heruntergeladen wird. Richten Sie **Detect data changes** mit einer separaten Änderungszeitstempelspalte
+    ein (zum Beispiel `LastModifiedDateTime`).
+- id: b
+  text: Das Speicherformat für große semantische Modelle wurde aktiviert. Richten Sie **Detect data changes** mit derselben
+    `OrderDate`-Spalte ein, die an `RangeStart`/`RangeEnd` gebunden ist.
+- id: c
+  text: Das rollierende Aktualisierungsfenster ist zu klein (10 Tage). Richten Sie **Detect data changes** mit einer ganzzahligen
+    Primärschlüsselspalte `OrderID` ein.
+- id: d
+  text: Abfragefalten wird von SQL Server nicht unterstützt. Deaktivieren Sie den `RangeEnd`-Filter in Power Query, damit
+    Power BI ausschließlich in VertiPaq filtert.
+answer:
+- a
+explanation:
+  correct: Wenn ein nicht faltbarer Power-Query-Schritt das Abfragefalten vor dem Filter `RangeStart`/`RangeEnd` unterbricht,
+    ruft Power BI für *jede* Partition die gesamte 3-Jahres-Tabelle von SQL Server ab und filtert sie lokal. Dadurch kann
+    die Aktualisierung deutlich langsamer als eine vollständige Aktualisierung werden. Wählen Sie für **Detect data changes**
+    eine separate Datum/Uhrzeit-Prüfspalte (`LastModifiedDateTime`), die sich vom Partitionsschlüssel unterscheidet. So kann
+    Power BI Änderungen über `MAX(LastModifiedDateTime)` erkennen.
+  wrong:
+    b: Das Speicherformat für große semantische Modelle verbessert die Leistung der inkrementellen Aktualisierung, statt sie
+      zu verlangsamen. Wenn Sie die Partitionierungsspalte `OrderDate` erneut verwenden, können Änderungen an vorhandenen
+      Zeilen innerhalb einer Partition nicht erkannt werden.
+    c: Ein Aktualisierungsfenster von 10 Tagen ist effizient. **Detect data changes** erfordert eine Datum/Uhrzeit-Spalte
+      und keine ganzzahlige Primärschlüsselspalte.
+    d: SQL Server unterstützt Abfragefalten vollständig. Wenn Sie den `RangeEnd`-Filter entfernen, funktioniert die Partitionsaufteilung
+      der inkrementellen Aktualisierung nicht mehr.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

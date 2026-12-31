@@ -1,0 +1,55 @@
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: Команда Python API интегрирует `pytest`, `coverage.py` и GitHub Actions, чтобы каждый pull request автоматически
+  запускал модульные тесты и показывал, какие строки и ветви кода были выполнены.
+question: К какой категории тестовых инструментов относятся `pytest` и `coverage.py`, и какая категория описывает GitHub Actions?
+options:
+- id: a
+  text: Инструменты выполнения тестов и измерения покрытия; инструмент CI/CD-конвейера DevOps.
+- id: b
+  text: Инструменты для совместной работы; инструменты статического анализа требований.
+- id: c
+  text: Инструменты генерации тестовых данных; сканеры тестирования на проникновение.
+- id: d
+  text: Инструменты управления дефектами; редакторы электронных таблиц.
+answer:
+- a
+explanation:
+  correct: '`pytest` запускает автоматизированные тесты, а `coverage.py` измеряет покрытие операторов и ветвей. Это инструменты
+    выполнения тестов и измерения покрытия. GitHub Actions координирует автоматические сборку, тестирование и шаги рабочего
+    процесса, поэтому относится к инструментам DevOps-конвейеров CI/CD.'
+  wrong:
+    b: Эти инструменты запускают тесты, измеряют покрытие и автоматизируют рабочие процессы. Ни один из них не является средством
+      совместной работы или статической проверки требований.
+    c: '`pytest` и `coverage.py` не создают синтетические тестовые данные и не сканируют систему на проникновение: первый
+      запускает тесты, второй измеряет покрытие.'
+    d: Средства управления дефектами ведут рабочий процесс обработки ошибок. Здесь инструменты выполняют тесты, измеряют покрытие
+      кода и автоматизируют конвейер, а не редактируют таблицы.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+  title: 'GitHub Actions: Building and Testing Python'
+  checked: '2026-12-30'
+  expect:
+  - workflow
+  - test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

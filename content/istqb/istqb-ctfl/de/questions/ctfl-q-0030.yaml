@@ -1,0 +1,54 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Eine Produktarchitektin plant eine strukturierte Sitzung, um Entwicklern, Testern und Support-Ingenieuren eine neue
+  Spezifikation zur API-Ratenbegrenzung vorzustellen. Ihr Hauptziel ist, die Teilnehmenden zu informieren, Feedback zu Szenarien
+  zu sammeln und sich auf das Vorgehen zu einigen.
+question: Welche Reviewart passt am besten zu diesem Szenario?
+options:
+- id: a
+  text: Informelles Review
+- id: b
+  text: Inspektion
+- id: c
+  text: Penetrationstest
+- id: d
+  text: Walkthrough
+answer:
+- d
+explanation:
+  correct: Ein Walkthrough wird typischerweise vom Autor des Arbeitsergebnisses geleitet. Der Schwerpunkt liegt darauf, Inhalte
+    zu erklären, gemeinsames Verständnis zu schaffen, Qualität zu bewerten und anhand von Szenarien und Gesprächen Verbesserungsideen
+    zu sammeln.
+  wrong:
+    a: Ein informelles Review hat keinen festgelegten strukturierten Ablauf oder Sitzungsrahmen, etwa bei einer kurzen Prüfung
+      durch einen Kollegen.
+    b: Eine Inspektion ist die formellste Reviewart mit festgelegten Ein- und Austrittskriterien, Checklisten, Kennzahlen
+      und einem getrennten geschulten Moderator. Der Autor leitet sie nicht.
+    c: Ein Penetrationstest ist eine dynamische Sicherheitsprüfung und keine statische Reviewart.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

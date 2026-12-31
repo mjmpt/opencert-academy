@@ -1,0 +1,54 @@
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Ein Entwickler führt eine Änderung der API-Ratenbegrenzung in einem Microservices-Repository zusammen. Die dazugehörigen
+  Playwright-Vertragstests liegen in einem separaten, nicht versionierten gemeinsamen Ordner. Zwei Tage später schlagen Builds
+  des Main-Branches mit widersprüchlichen Erwartungen fehl.
+question: Welche Vorgehensweise stimmt das Konfigurationsmanagement am besten mit Continuous Integration ab?
+options:
+- id: a
+  text: Testskripte auf dem Laptop eines einzelnen Testers aufbewahren, um versehentliche Änderungen zu verhindern.
+- id: b
+  text: Automatisierte Vertragstests bei jeder Änderung von API-Parametern deaktivieren.
+- id: c
+  text: Aktualisierte Testdateien am Ende jedes Quartals manuell per E-Mail verschicken.
+- id: d
+  text: Testskripte, Konfiguration und Testdaten zusammen mit dem Anwendungscode versionieren, damit Änderungen synchron und
+    rückverfolgbar bleiben.
+answer:
+- d
+explanation:
+  correct: Wer Testware, Umgebungskonfiguration und Anwendungscode in der Versionsverwaltung speichert, ermöglicht gemeinsame
+    atomare Änderungen, vollständige Versionshistorie, Rückverfolgbarkeit und reproduzierbare CI-Ausführungen im gesamten
+    Team.
+  wrong:
+    a: Eine lokale Ablage erzeugt einzelne Ausfallpunkte und verhindert reproduzierbare CI-Ausführungen.
+    b: Automatisierte Prüfungen zu deaktivieren verschleiert echte Vertragsbrüche, statt Testware und Anwendung abzustimmen.
+    c: Manuelle vierteljährliche E-Mails können mit Änderungen aus Continuous Integration nicht Schritt halten.
+sources:
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+- url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  title: 'Pro Git: About Version Control'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

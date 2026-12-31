@@ -1,0 +1,52 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: 'In einem Frachtverfolgungsprojekt werden zwei Risiken erkannt: (1) Der Algorithmus zur Routenberechnung könnte
+  Zollabgaben für grenzüberschreitende Fracht falsch berechnen. (2) Der einzige Datenbankarchitekt verlässt das Team zwei
+  Wochen vor der Hauptmigration.'
+question: Wie sind diese beiden Risiken einzuordnen?
+options:
+- id: a
+  text: Beide sind Produktrisiken.
+- id: b
+  text: (1) ist ein Projektrisiko; (2) ist ein Produktrisiko.
+- id: c
+  text: Beide sind Projektrisiken.
+- id: d
+  text: (1) ist ein Produktrisiko; (2) ist ein Projektrisiko.
+answer:
+- d
+explanation:
+  correct: Ein Produktrisiko betrifft Qualitätsmerkmale der Software. Eine falsche Berechnung von Zollabgaben beeinträchtigt
+    die funktionale Korrektheit. Ein Projektrisiko gefährdet Zeitplan, Personal, Budget oder Lieferfähigkeit. Der Weggang
+    des einzigen Datenbankarchitekten ist ein Projektrisiko.
+  wrong:
+    a: Der Weggang einer Schlüsselperson gefährdet die Projektabwicklung und den Zeitplan. Er ist daher ein Projektrisiko
+      und kein Qualitätsmangel des Produkts.
+    b: Diese Antwort vertauscht die beiden Definitionen.
+    c: Eine falsche Zollberechnung ist unmittelbar ein Produktrisiko für die Produktqualität.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Nelle ultime quattro release di una piattaforma e-commerce è stato eseguito senza modifiche lo stesso pacchetto
+  notturno di regressione. Nelle ultime sei settimane non sono stati rilevati nuovi difetti, ma i clienti continuano a segnalare
+  problemi nel checkout dei nuovi flussi di coupon.
+question: Quale principio di testing spiega meglio perché la suite di regressione esistente ha smesso di trovare nuovi difetti?
+options:
+- id: a
+  text: Il testing esaustivo è impossibile.
+- id: b
+  text: Il testing senza difetti è un'illusione.
+- id: c
+  text: I difetti si concentrano.
+- id: d
+  text: I test si usurano.
+answer:
+- d
+explanation:
+  correct: Il principio secondo cui i test si usurano (in precedenza chiamato paradosso del pesticida) afferma che ripetere
+    gli stessi test senza modificarli alla fine non permette più di scoprire nuovi difetti. I test vanno riesaminati, aggiornati
+    e ampliati per coprire codice modificato e nuovi rischi.
+  wrong:
+    a: Il testing esaustivo riguarda l'impossibilità di provare ogni combinazione di input, non la perdita di efficacia nel
+      tempo di una suite invariata.
+    b: L'illusione dell'assenza di difetti avverte che un software privo di bug resta inutile se non soddisfa le esigenze
+      degli utenti.
+    c: La concentrazione dei difetti indica che la maggior parte dei difetti si trova in un piccolo sottoinsieme dei moduli.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

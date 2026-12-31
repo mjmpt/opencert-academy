@@ -1,0 +1,53 @@
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: Architekt produktu organizuje ustrukturyzowane spotkanie, aby omówić nową specyfikację limitowania tempa żądań API
+  z programistami, testerami i inżynierami wsparcia. Chce przede wszystkim wyjaśnić treść, zebrać opinie o scenariuszach i
+  uzgodnić podejście.
+question: Który rodzaj przeglądu najlepiej pasuje do tego scenariusza?
+options:
+- id: a
+  text: Przegląd nieformalny
+- id: b
+  text: Inspekcja
+- id: c
+  text: Test penetracyjny
+- id: d
+  text: Przejście przez produkt pracy (walkthrough)
+answer:
+- d
+explanation:
+  correct: Walkthrough jest zwykle prowadzony przez autora produktu pracy i skupia się na objaśnianiu treści, budowaniu wspólnego
+    zrozumienia, ocenie jakości i zbieraniu pomysłów na usprawnienia przez analizę scenariuszy i dyskusję.
+  wrong:
+    a: Przegląd nieformalny nie ma zdefiniowanego ustrukturyzowanego procesu ani formatu spotkania, jak szybka kontrola w
+      parze.
+    b: Inspekcja to najbardziej formalny rodzaj przeglądu, z kryteriami wejścia i wyjścia, listami kontrolnymi i metrykami
+      oraz osobnym, przeszkolonym moderatorem zamiast autora.
+    c: Test penetracyjny jest dynamicznym działaniem testowania bezpieczeństwa, a nie statycznym rodzajem przeglądu.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

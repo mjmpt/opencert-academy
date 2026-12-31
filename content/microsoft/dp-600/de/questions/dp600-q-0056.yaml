@@ -1,0 +1,57 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Finanzanalyst hat im visuellen Abfrage-Editor von Fabric, der die Diagrammansicht von Power Query verwendet,
+  eine mehrstufige Untersuchung mit Zusammenführen und Gruppieren erstellt. Nun muss ein Analytics Engineer derselben Abfragelogik
+  eine Fensterfunktion für eine fortlaufende Summe mit `SUM(...) OVER (...)` hinzufügen.
+question: Wie kann das Team mit möglichst wenig Nacharbeit vom visuellen Abfrageprototyp zur Abfrage mit Fensterfunktion wechseln?
+options:
+- id: a
+  text: Das Vorschauraster nach Excel exportieren und in ein Lakehouse-Notebook importieren.
+- id: b
+  text: SQL anzeigen auswählen und dann SQL-Skript bearbeiten wählen, um den übersetzten T-SQL-Code im SQL-Abfrage-Editor
+    zu öffnen.
+- id: c
+  text: Den Warehouse-Modus auf DirectQuery umstellen, damit die Diagrammfläche Fensterfunktionen direkt akzeptiert.
+- id: d
+  text: Eine zweite visuelle Abfrage erstellen und Abfragen als neue anfügen verwenden, um laufende Summen zu berechnen.
+answer:
+- b
+explanation:
+  correct: Wenn im Bereich SQL anzeigen die Option SQL-Skript bearbeiten gewählt wird, wird der übersetzte T-SQL-Code direkt
+    an den SQL-Abfrage-Editor übergeben. Dort kann der Engineer Fensterfunktionen wie `SUM(...) OVER (...)` ergänzen und Aliase
+    vereinfachen.
+  wrong:
+    a: Beim Export der Vorschauergebnisse nach Excel gehen Zeilen verloren, die über die Vorschaugrenzen hinausgehen. Außerdem
+      wird die direkte Herkunftsverbindung zur Live-Abfragelogik des Warehouses unterbrochen.
+    c: Fabric Data Warehouse verfügt nicht über einen DirectQuery-Modus, der das Erstellen von Fensterfunktionen auf der visuellen
+      Diagrammfläche ermöglicht.
+    d: Abfragen als neue anfügen führt Tabellen vertikal zusammen und kann keine fortlaufenden Fenster-Summen über Zeilen
+      hinweg berechnen.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

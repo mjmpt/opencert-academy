@@ -1,0 +1,55 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Dalam analisis risiko untuk rilis mobile banking, tim memberi skor risiko berdasarkan kemungkinan (1 sampai 5) dan
+  dampak (1 sampai 5). Risiko X (kerning font UI di tablet lama) memiliki kemungkinan 4 dan dampak 1 (skor 4). Risiko Y (debit
+  ganda saat jaringan terputus) memiliki kemungkinan 2 dan dampak 5 (skor 10).
+question: Pernyataan MANA tentang analisis dan pengendalian risiko yang benar? Pilih DUA.
+options:
+- id: a
+  text: Tingkat risiko ditentukan dengan menggabungkan kemungkinan dan dampak, sehingga paparan Risiko Y lebih tinggi daripada
+    Risiko X.
+- id: b
+  text: Mitigasi risiko lewat pengujian menghapus semua kemungkinan dampak jika cacat lolos.
+- id: c
+  text: Risiko berkemungkinan rendah dengan dampak finansial katastrofik harus selalu diabaikan saat perencanaan pengujian.
+- id: d
+  text: Tim dapat menerapkan tindakan pengendalian risiko seperti mitigasi (pengujian), penerimaan, transfer, atau perencanaan
+    kontingensi secara proporsional terhadap tingkat risiko.
+answer:
+- a
+- d
+explanation:
+  correct: Tingkat risiko menggabungkan kemungkinan risiko dan dampaknya, sehingga Risiko Y memiliki paparan risiko lebih
+    tinggi daripada Risiko X. Tim dapat menerapkan tindakan pengendalian risiko seperti mitigasi (pengujian), penerimaan,
+    transfer, atau perencanaan kontingensi secara proporsional terhadap tingkat risiko.
+  wrong:
+    b: Mitigasi melalui pengujian tidak menghilangkan semua kemungkinan dampak jika cacat lolos. Pengujian biasanya mengurangi
+      kemungkinan cacat mencapai produksi, tetapi tidak langsung mengubah dampak bisnis saat kegagalan terjadi.
+    c: Risiko dengan dampak keuangan katastrofik tetap memerlukan mitigasi dan pemantauan kuat meskipun kemungkinannya tampak
+      rendah.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

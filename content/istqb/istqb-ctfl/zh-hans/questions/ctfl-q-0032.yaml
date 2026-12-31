@@ -1,0 +1,48 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某金融科技团队的代码和设计评审经常超时、气氛紧张，还会漏掉结算公式中明显的边界缺陷。
+question: 以下哪两项是 CTFL v4.0 认可的评审有效性成功因素？请选择两项。
+options:
+- id: a
+  text: 开始前制定明确的评审目标和可衡量的退出标准。
+- id: b
+  text: 将大型工作产品拆成小块，并结合检查清单安排充足的准备时间。
+- id: c
+  text: 为避免增加会议，将 800 页规格合并到一个下午的会议中。
+- id: d
+  text: 让管理层用异常数量给开发人员个人薪资排名。
+answer:
+- a
+- b
+explanation:
+  correct: 有效评审会设定明确目标和退出标准，将工作产品拆分成可管理的小块，留出充足的个人准备时间，并采用针对相关缺陷类型的检查清单。
+  wrong:
+    c: 在一个下午的会议中审查整套 800 页规格会使评审人员疲劳，并显著降低缺陷发现效果。
+    d: 用评审缺陷数量惩罚性地评价员工会破坏信任，并阻碍诚实、全面地报告问题。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Po tym, jak monitorowanie wykazało, że niestabilne środowisko testowe płatności opóźniło testy systemowe o pełne
+  trzy dni, kierownik testów ustala wcześniejsze wykonanie testów rozliczeń o wysokim ryzyku, uruchamia środowisko zastępcze
+  z atrapą i prosi o zgodę na pracę jednego inżyniera QA w weekend.
+question: Jakie działanie w zarządzaniu testami reprezentują te korekty?
+options:
+- id: a
+  text: Analiza testów
+- id: b
+  text: Planowanie przeglądu statycznego
+- id: c
+  text: Transfer ryzyka
+- id: d
+  text: Sterowanie testami
+answer:
+- d
+explanation:
+  correct: Sterowanie testami podejmuje konkretne działania korygujące lub dyrektywne na podstawie danych z monitorowania,
+    takie jak zmiana priorytetów testów, środowiska, obsady lub harmonogramu, aby testowanie nadal realizowało cele.
+  wrong:
+    a: Analiza testów identyfikuje warunki testowe na podstawie podstawy testów.
+    b: Planowanie przeglądu statycznego ustala terminy przeglądów dokumentów lub kodu, a nie reaguje na bieżące opóźnienia
+      wykonania.
+    c: Zmiana priorytetów testów i dodanie środowiska zastępczego ogranicza ryzyko, a nie przenosi go na zewnętrzną stronę.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

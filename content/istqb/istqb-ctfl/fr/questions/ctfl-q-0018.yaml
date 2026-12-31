@@ -1,0 +1,52 @@
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Après plusieurs échecs d’intégration tardifs qui ont retardé trois livraisons consécutives, un fournisseur de facturation
+  médicale décide d’appliquer une stratégie de « shift left ».
+question: Quelles DEUX pratiques illustrent réellement le test shift-left ? Sélectionnez-en DEUX.
+options:
+- id: a
+  text: Examiner les récits utilisateur et les spécifications d’API pour vérifier leur testabilité avant le début du développement.
+- id: b
+  text: Attendre les tests d’acceptation utilisateur pour commencer à rédiger les cas de test à partir de zéro.
+- id: c
+  text: Supprimer les tests unitaires des développeurs afin que l’assurance qualité indépendante dispose de plus de temps
+    avant le gel de la version.
+- id: d
+  text: Rédiger des tests automatisés de composants et d’API parallèlement aux modifications de code pendant l’implémentation.
+answer:
+- a
+- d
+explanation:
+  correct: Shift left signifie réaliser les activités de test plus tôt dans le SDLC. Cela comprend l’examen des spécifications
+    avant le codage et l’automatisation des tests unitaires, de composants ou d’API en parallèle de l’implémentation.
+  wrong:
+    b: Reporter la conception des tests jusqu’aux tests d’acceptation utilisateur revient à déplacer les tests vers la droite.
+      Le retour arrive plus tard et les reprises coûtent davantage.
+    c: Supprimer les tests unitaires élimine une détection rapide des défauts et contredit les principes shift-left.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://agilemanifesto.org/principles.html
+  title: Principles Behind the Agile Manifesto
+  checked: '2026-12-30'
+  expect:
+  - continuous delivery
+  - changing requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

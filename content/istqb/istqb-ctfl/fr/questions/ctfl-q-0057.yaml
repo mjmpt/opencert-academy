@@ -1,0 +1,54 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Une équipe Agile classe les tests selon les quatre quadrants de test. Elle veut situer les tests exploratoires d’utilisabilité
+  effectués manuellement du point de vue du client ainsi que les tests de charge automatisés exécutés sur la passerelle API.
+question: Quelles affectations aux quadrants correspondent au modèle des quadrants de test CTFL v4.0 ?
+options:
+- id: a
+  text: Utilisabilité exploratoire en Q1 ; tests de charge automatisés en Q2.
+- id: b
+  text: Utilisabilité exploratoire en Q2 ; tests de charge automatisés en Q3.
+- id: c
+  text: Utilisabilité exploratoire en Q3 ; tests de charge automatisés en Q4.
+- id: d
+  text: Les deux relèvent de Q1, car tous deux testent le produit.
+answer:
+- c
+explanation:
+  correct: Q3 est orienté métier et critique le produit (tests exploratoires, d’utilisabilité et d’acceptation utilisateur).
+    Q4 est orienté technologie et critique le produit (performances, charge, sécurité et fiabilité).
+  wrong:
+    a: Q1 (orienté technologie, soutien à l’équipe) comprend les tests unitaires et d’intégration de composants ; Q2 (orienté
+      métier, soutien à l’équipe) comprend les tests fonctionnels et les exemples.
+    b: Q2 soutient l’équipe au moyen d’exemples fonctionnels plutôt que de critiquer l’utilisabilité ; Q3 est orienté métier,
+      pas vers les tests de charge techniques.
+    d: Q1 contient les tests unitaires et d’intégration de composants destinés aux développeurs, qui soutiennent le développement,
+      pas les tests d’utilisabilité ou de charge.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

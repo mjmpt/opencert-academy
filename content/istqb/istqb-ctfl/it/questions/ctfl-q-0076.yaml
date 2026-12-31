@@ -1,0 +1,55 @@
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: Un'azienda di logistica adotta un framework open source per automatizzare i test dell'app per gli scanner di magazzino.
+  Per evitare un'adozione improvvisa e fragile, il responsabile QA prepara una piccola prova di fattibilità e assegna a due
+  ingegneri tempo dedicato per mantenere superati i test instabili.
+question: Quale rischio continuativo viene affrontato principalmente assegnando tempo dedicato alla manutenzione?
+options:
+- id: a
+  text: Il rischio che gli analizzatori statici del codice non riescano ad analizzare i documenti dei requisiti.
+- id: b
+  text: Il rischio che i tester manuali esauriscano gli ID dei rapporti sui bug.
+- id: c
+  text: Il rischio che il controllo versione git elimini la cronologia dei commit dopo 30 giorni.
+- id: d
+  text: Il rischio che gli script di test automatizzati non restino sincronizzati con l'app in evoluzione, generando falsi
+    allarmi e minando la fiducia del team.
+answer:
+- d
+explanation:
+  correct: 'Le suite automatizzate si degradano rapidamente se non vengono mantenute: le modifiche all''app causano falsi
+    positivi e test instabili, inducendo i team a ignorare i risultati della pipeline e ad abbandonare la suite. La manutenzione
+    dedicata mantiene i test affidabili e utili.'
+  wrong:
+    a: Gli analizzatori statici esaminano il codice sorgente, non l'analisi dei requisiti da parte di un framework GUI automatizzato.
+    b: Le pratiche di manutenzione dei test non esauriscono gli ID dei rapporti nei sistemi di gestione dei problemi.
+    c: Il controllo versione conserva la cronologia dei commit nel tempo; questo non è collegato alla manutenzione dei test
+      automatizzati instabili.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

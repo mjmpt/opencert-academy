@@ -1,0 +1,52 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: 'Функция скидки в счете содержит два последовательных оператора `if` (всего 4 исхода ветвей): `if (is_vip) { discount
+  += 10; } if (amount > 500) { discount += 5; } apply(discount);`. Уже выполняются тесты `(is_vip=true, amount=600)` и `(is_vip=true,
+  amount=200)`.'
+question: Какое покрытие ветвей дают два существующих теста?
+options:
+- id: a
+  text: 50% (2 из 4 исходов ветвей)
+- id: b
+  text: 75% (3 из 4 исходов ветвей)
+- id: c
+  text: 100% (4 из 4 исходов ветвей)
+- id: d
+  text: 25% (1 из 4 исходов ветвей)
+answer:
+- b
+explanation:
+  correct: Первый тест проходит D1-True и D2-True. Второй проходит D1-True и D2-False. Вместе они покрывают 3 из 4 исходов
+    (75%); D1-False (`is_vip=false`) не выполнялся.
+  wrong:
+    a: Вместе с D1-True выполняются оба исхода второго `if`, итого три исхода, а не два.
+    c: D1-False не проверен, поскольку во входных данных обоих тестов `is_vip=true`.
+    d: Для двух входов выполняются три исхода ветвей, намного больше одного.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

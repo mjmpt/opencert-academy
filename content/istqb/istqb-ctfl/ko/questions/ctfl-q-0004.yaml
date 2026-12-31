@@ -1,0 +1,48 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 창고 경로 지정 서비스가 냉장 팔레트를 상온 화물로 잘못 표시합니다. 조사 결과, 야간 연속 근무로 피곤한 엔지니어가 코딩 중 enum 상수 두 개를 바꿔 썼고 시스템은 나중에 냉동 농산물을 냉방 장치가
+  없는 트럭으로 보냈습니다.
+question: 소스 코드에서 바뀐 enum 상수는 어떻게 분류해야 합니까?
+options:
+- id: a
+  text: 장애
+- id: b
+  text: 에러(실수)
+- id: c
+  text: 근본 원인
+- id: d
+  text: 결함(버그)
+answer:
+- d
+explanation:
+  correct: 코드에 저장된 enum 상수의 뒤바뀜은 결함(오류/버그)입니다. 피곤한 엔지니어의 실수는 에러(실수)이고, 피로는 근본 원인이며, 프로덕션에서 농산물을 잘못 보내는 것은 장애입니다.
+  wrong:
+    a: 장애는 실행 중에 관찰되는 잘못된 동작입니다. 여기서는 팔레트를 냉방되지 않는 트럭으로 보내는 일입니다.
+    b: 에러는 엔지니어가 실수로 상수를 바꿔 쓴 인간의 실수입니다.
+    c: 근본 원인은 이중 근무로 인한 과도한 피로처럼 에러에 영향을 준 기저 이유입니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

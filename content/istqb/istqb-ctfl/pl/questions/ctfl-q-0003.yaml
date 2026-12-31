@@ -1,0 +1,51 @@
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Podczas planowania sprintu dla platformy rozliczeniowej SaaS właściciel produktu prosi inżyniera QA o przegląd eksploracyjny
+  projektu obliczania podatku, zanim powstanie choć jedna linia kodu.
+question: Jaki cel testowania realizuje przede wszystkim inżynier QA?
+options:
+- id: a
+  text: Sprawdzenie, czy wdrożona infrastruktura produkcyjna skaluje się przy szczytowym obciążeniu.
+- id: b
+  text: Wywołanie awarii środowiska uruchomieniowego w bramie płatniczej na środowisku testowym.
+- id: c
+  text: Wczesne zapobieganie defektom przez ocenę produktu pracy przed wdrożeniem.
+- id: d
+  text: Pomiar pokrycia gałęzi uzyskanego przez zestaw testów jednostkowych rozliczeń.
+answer:
+- c
+explanation:
+  correct: Ocena wymagań lub dokumentów projektowych przed rozpoczęciem programowania zapobiega wprowadzaniu defektów do oprogramowania.
+    Jest to jeden z podstawowych celów testowania, obok wykrywania defektów podczas wykonania dynamicznego.
+  wrong:
+    a: Ocena skalowania produkcji wymaga wykonywalnego oprogramowania i narzędzi do testów wydajności, a nie przeglądu projektu
+      przed kodowaniem.
+    b: Nie można wywołać awarii środowiska uruchomieniowego, zanim kod powstanie i zostanie wykonany.
+    d: Pokrycie gałęzi dotyczy wykonanego kodu podczas testowania białoskrzynkowego, a nie niewdrożonych artefaktów projektowych.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

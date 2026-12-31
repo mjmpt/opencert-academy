@@ -1,0 +1,47 @@
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 测试人员在 Android 14 上发现结账流程崩溃，并创建了一张缺陷单，其中只有标题“结账故障”和一行评论“尽快修复”。开发人员因缺少详情而退回了缺陷单。
+question: 为了让开发人员能够高效诊断并修复缺陷，最有必要补充哪些信息？
+options:
+- id: a
+  text: 准确的复现步骤、实际结果与预期结果、环境和版本详情，以及相关日志或屏幕截图。
+- id: b
+  text: 开发人员的家庭住址、冲刺速度和团队午餐预算。
+- id: c
+  text: 只标注“严重”这一严重程度，不提供复现详情。
+- id: d
+  text: 要求从头重写整个结账服务。
+answer:
+- a
+explanation:
+  correct: 一份可执行的缺陷报告应包含清晰的复现步骤、预期结果和实际结果、环境与构建元数据（设备、操作系统、应用版本）、日志或屏幕截图等证据，以及客观的严重程度和优先级分类。
+  wrong:
+    b: 个人信息或无关的行政信息无助于任何人复现技术故障。
+    c: 只有严重程度标签，并不能给开发人员提供定位或修复故障所需的信息。
+    d: 在进行根本原因分析之前就要求全面重写，既为时过早，也不专业。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

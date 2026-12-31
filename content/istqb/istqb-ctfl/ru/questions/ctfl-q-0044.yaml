@@ -1,0 +1,53 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ru
+scenario: 'Рассмотрите фрагмент складского кода с двумя решениями: `read stock; if (stock < 10) { send_alert(''low''); if
+  (stock == 0) { block_orders(); } } log_check();`. Считайте, что у каждого `if` по два исхода ветвления (True и False), всего
+  4 исхода.'
+question: Сколько минимально тестов нужно для достижения 100% покрытия операторов и 100% покрытия ветвей соответственно?
+options:
+- id: a
+  text: 1 для покрытия операторов; 2 для покрытия ветвей.
+- id: b
+  text: 1 для покрытия операторов; 3 для покрытия ветвей.
+- id: c
+  text: 2 для покрытия операторов; 3 для покрытия ветвей.
+- id: d
+  text: 3 для покрытия операторов; 4 для покрытия ветвей.
+answer:
+- b
+explanation:
+  correct: Одного теста (`stock=0`) достаточно, чтобы выполнить каждый оператор (100% покрытия операторов), так как выполняются
+    тела обоих `if`. Однако `stock=0` покрывает лишь D1-True и D2-True (2/4 = 50% ветвей). Добавив `stock=5` (D1-True, D2-False)
+    и `stock=15` (D1-False), можно покрыть все 4 исхода ветвей. Для 100% покрытия ветвей нужны 3 теста.
+  wrong:
+    a: 'Двух тестов недостаточно для покрытия трех взаимоисключающих путей: D1-False, D1-True/D2-False и D1-True/D2-True.'
+    c: Для 100% покрытия операторов достаточно одного теста (`stock=0`), а не двух.
+    d: Для покрытия операторов и ветвей требуется минимум соответственно 1 и 3 теста, а не 3 и 4.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

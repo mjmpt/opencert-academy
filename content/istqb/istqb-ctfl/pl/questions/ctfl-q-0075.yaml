@@ -1,0 +1,53 @@
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Startup kupuje kosztowny zestaw automatyzacji testów GUI end-to-end po demonstracji dostawcy, który obiecał „zero
+  ręcznego QA w 30 dni”. Po sześciu miesiącach testy psują się po każdej zmianie CSS, a nikt nie rozumie niestandardowego
+  języka skryptowego.
+question: Które DWA znane ryzyka automatyzacji testów opisane w materiale CTFL v4.0 wystąpiły w tym startupie? Wybierz DWIE
+  odpowiedzi.
+options:
+- id: a
+  text: Szybsza, bardziej powtarzalna informacja zwrotna o regresjach w CI.
+- id: b
+  text: Nierealistyczne oczekiwania wobec możliwości narzędzia automatyzacji.
+- id: c
+  text: Niedoszacowanie czasu, kosztów i umiejętności potrzebnych do utrzymania zautomatyzowanych zasobów testowych.
+- id: d
+  text: Większa spójność zautomatyzowanych porównań danych.
+answer:
+- b
+- c
+explanation:
+  correct: Typowe ryzyka automatyzacji w CTFL v4.0 obejmują nierealistyczne oczekiwania (oczekiwanie, że ręczne QA nie będzie
+    potrzebne) oraz niedoszacowanie bieżącego nakładu pracy, kosztu utrzymania i umiejętności technicznych wymaganych do zachowania
+    niezawodności testów.
+  wrong:
+    a: Szybsza, powtarzalna informacja zwrotna o regresjach jest korzyścią dobrze wdrożonej automatyzacji, a nie ryzykiem.
+    d: Spójne porównywanie danych jest korzyścią automatyzacji, a nie trybem awarii.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

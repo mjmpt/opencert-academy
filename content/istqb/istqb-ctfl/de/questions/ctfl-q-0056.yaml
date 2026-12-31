@@ -1,0 +1,51 @@
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Bis zum Ende des E-Commerce-Hotfix-Fensters bleiben nur vier Stunden. Die Testleitung ordnet automatisierte und
+  manuelle Prüfungen so, dass zuerst die Steuerberechnung im Checkout und die Kartenautorisierung laufen. Die Ausrichtung
+  des Newsletter-Banners kommt zuletzt.
+question: Welche Strategie zur Priorisierung von Testfällen setzt die Testleitung ein?
+options:
+- id: a
+  text: Abdeckungsbasierte Priorisierung
+- id: b
+  text: Risikobasierte Priorisierung
+- id: c
+  text: Alphabetische Priorisierung
+- id: d
+  text: Zufällige Priorisierung
+answer:
+- b
+explanation:
+  correct: Bei der risikobasierten Priorisierung werden zuerst Tests für die Geschäftsbereiche mit dem höchsten Risiko ausgeführt,
+    hier Steuerberechnung und Zahlungsautorisierung. So werden bei knapper Zeit schwerwiegende Defekte früh erkannt.
+  wrong:
+    a: Bei der abdeckungsbasierten Priorisierung richtet sich die Reihenfolge strikt nach erreichter Code- oder Anforderungsabdeckung
+      und nicht nach dem geschäftlichen Risiko.
+    c: Eine alphabetische Reihenfolge berücksichtigt weder die Wahrscheinlichkeit von Defekten noch deren geschäftliche Auswirkung.
+    d: Eine zufällige Reihenfolge schützt nicht davor, kritische Fehler im Finanzbereich frühzeitig zu übersehen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

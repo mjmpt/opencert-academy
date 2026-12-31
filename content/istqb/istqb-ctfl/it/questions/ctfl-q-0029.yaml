@@ -1,0 +1,53 @@
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Durante un audit di processo, un direttore delle consegne chiede motivi concreti per finanziare strumenti di test
+  statico e revisioni tra pari, invece di affidarsi esclusivamente a test dinamici end-to-end.
+question: Quali DUE vantaggi caratterizzano il test statico rispetto a quello dinamico? Seleziona DUE.
+options:
+- id: a
+  text: Misurare la latenza esatta del sistema con 20.000 richieste simultanee in produzione.
+- id: b
+  text: Rilevare direttamente difetti nei requisiti o nel codice prima che sia possibile eseguire il software.
+- id: c
+  text: Individuare anomalie come codice morto, pratiche di sicurezza scorrette o contraddizioni nei requisiti che i test
+    dinamici potrebbero facilmente non rilevare.
+- id: d
+  text: Eliminare automaticamente ogni falso positivo senza valutazione umana.
+answer:
+- b
+- c
+explanation:
+  correct: Il test statico rileva i difetti prima, anche prima che esista software eseguibile, e individua direttamente problemi
+    come codice irraggiungibile, violazioni degli standard di codifica e specifiche ambigue, senza aspettare che si manifestino
+    come guasti in esecuzione.
+  wrong:
+    a: Misurare la latenza durante il funzionamento sotto carico richiede test dinamici delle prestazioni del software in
+      esecuzione.
+    d: Gli strumenti di analisi statica producono spesso falsi positivi che richiedono la valutazione di sviluppatori o tester.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

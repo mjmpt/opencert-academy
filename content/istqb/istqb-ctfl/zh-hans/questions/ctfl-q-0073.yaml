@@ -1,0 +1,48 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某医疗平台希望验证系统能否同时处理 5,000 个远程医疗视频登录，并将 p95 响应时间控制在 400 ms 以内。人工测试人员实际上无法复现这种情况。
+question: 哪一类测试工具能直接支持这一目标？
+options:
+- id: a
+  text: 静态代码检查工具
+- id: b
+  text: 非功能性测试工具（性能和负载测试）
+- id: c
+  text: 需求收集 Wiki 工具
+- id: d
+  text: 单元测试模拟库
+answer:
+- b
+explanation:
+  correct: 非功能性测试工具（例如负载和压力生成工具）可以测量系统在人工无法实际模拟的高并发条件下的性能、可扩展性和可靠性。
+  wrong:
+    a: 静态代码检查器会检查代码质量模式，但不会生成运行时用户负载。
+    c: Wiki 有助于协作和文档编写，不能模拟并发负载。
+    d: 模拟库会在单元测试中隔离单个组件，而不是对整个系统施加并发负载。
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

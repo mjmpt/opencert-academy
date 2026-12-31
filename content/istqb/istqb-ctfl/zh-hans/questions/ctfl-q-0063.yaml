@@ -1,0 +1,47 @@
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 监控发现不稳定的支付沙箱让系统测试延误整整三天后，测试经理将高风险账单测试重新排在前面，启动模拟沙箱作为备用方案，并申请一名 QA 工程师周末加班。
+question: 这些纠正调整体现了哪项测试管理活动？
+options:
+- id: a
+  text: 测试分析
+- id: b
+  text: 静态评审规划
+- id: c
+  text: 风险转移
+- id: d
+  text: 测试控制
+answer:
+- d
+explanation:
+  correct: 测试控制会根据监控数据采取具体纠正或指令性措施（调整测试优先级、切换环境、重新分配人员或进度），让测试继续符合目标。
+  wrong:
+    a: 测试分析会从测试依据中识别测试条件。
+    b: 静态评审规划会安排文档或代码评审，而不是应对实际执行延误。
+    c: 重新安排测试并增加备用环境属于缓解风险，而非向外部转移风险。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 业务分析师在 Fabric 门户的可视化查询编辑器中，将 `fact_sales` 与 `dim_store` 联接，并筛选当前季度的退货记录。分析师希望查看生成的 T-SQL，并将查询作为 `analytics` 架构中的可重用对象发布，而不把行复制到新表中。
+question: 可视化查询编辑器工具栏中的哪一组操作能同时满足这两个要求？
+options:
+- id: a
+  text: 下载 Excel 文件（Download Excel file）和直观呈现结果（Visualize results）
+- id: b
+  text: 查看 SQL（View SQL）和另存为视图（Save as view）
+- id: c
+  text: 新建可视化查询（New visual query）和数据预览（Data preview）
+- id: d
+  text: 编辑 SQL 脚本（Edit SQL script）和克隆表（Clone table）
+answer:
+- b
+explanation:
+  correct: 查看 SQL（View SQL）可显示由图表步骤转换而来的 T-SQL，另存为视图（Save as view）可在所选架构中注册持久的 SQL 视图定义，而无需复制底层表中的行。
+  wrong:
+    a: 下载 Excel 文件会将结果导出到电子表格，直观呈现结果会创建 Power BI 快速报表。这两项操作都不会发布 SQL 视图或显示生成的 T-SQL。
+    c: 新建可视化查询会打开空白查询画布，数据预览会显示一个表中的示例行。
+    d: 克隆表会通过 T-SQL 创建表级副本，并非用于发布视图的可视化查询编辑器工具栏操作。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

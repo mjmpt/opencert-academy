@@ -1,0 +1,51 @@
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 주문 이행 상태 다이어그램에는 유효 전이 6개가 있습니다. Created에서 Paid, Created에서 Cancelled, Paid에서 Packed, Paid에서 Cancelled, Packed에서
+  Shipped, Shipped에서 Delivered입니다. 테스트 케이스 1은 Created에서 Paid, Packed, Shipped, Delivered 순으로 실행합니다. 테스트 케이스 2는 Created에서 Cancelled로
+  실행합니다.
+question: 유효 전이 커버리지는 얼마이며 어떤 유효 전이가 아직 빠졌습니까?
+options:
+- id: a
+  text: 83.3%(6개 중 5개), Paid에서 Cancelled가 빠졌다.
+- id: b
+  text: 66.7%(6개 중 4개), Created에서 Cancelled와 Paid에서 Cancelled가 빠졌다.
+- id: c
+  text: 100%(6개 중 6개), 모든 유효 전이가 실행되었다.
+- id: d
+  text: 80.0%(5개 중 4개), Shipped에서 Delivered가 빠졌다.
+answer:
+- a
+explanation:
+  correct: 테스트 케이스 1은 Created→Paid, Paid→Packed, Packed→Shipped, Shipped→Delivered의 유효 전이 4개를 다룹니다. 테스트 케이스 2는 Created→Cancelled를
+    추가합니다. 합계 6개 중 5개, 즉 83.3%이며 Paid→Cancelled만 실행되지 않았습니다.
+  wrong:
+    b: 테스트 케이스 2가 Created에서 Cancelled 전이를 명시적으로 다루므로 4개가 아니라 5/6 전이가 커버됩니다.
+    c: Paid에서 Cancelled로의 전이는 어느 테스트 케이스에서도 실행되지 않았습니다.
+    d: 전체 유효 전이는 6개입니다. 테스트 케이스 1은 Delivered에서 끝나므로 Shipped에서 Delivered를 다룹니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

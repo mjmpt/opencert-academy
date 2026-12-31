@@ -1,0 +1,50 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 一个 Import 语义模型已增长到 9 GB，因为事实表包含高基数的毫秒级 `EventTimestamp` 列和六个未使用的 ETL 审计哈希列。
+question: 以下哪两项操作确实能减少语义模型中的 VertiPaq 内存消耗？（选择两项。）
+options:
+- id: a
+  text: 在加载前从源视图或 Power Query 中删除六个未使用的 ETL 审计哈希列。
+- id: b
+  text: 在 Power BI Desktop 的 Report 视图中隐藏六个未使用的 ETL 审计哈希列。
+- id: c
+  text: 将 `EventTimestamp` 拆分为单独的 `Date` 和经过舍入的 `Time` 列（如果不需要时间精度，也可以降低精度）。
+- id: d
+  text: 启用 Auto Date/Time，让 Power BI 自动将 `EventTimestamp` 压缩到隐藏的本地日期表中。
+answer:
+- a
+- c
+explanation:
+  correct: 在加载前从源视图或 Power Query 中完全删除未使用的列，可以将它们从 VertiPaq 字典和 RAM 中移除；将高基数 `DateTime` 列拆分为低基数的 `Date` 和 `Time` 列，也能显著降低不同值的存储成本。
+  wrong:
+    b: 在 Report 视图中隐藏列只会整理界面中的字段列表；隐藏的列仍会占用内存和刷新时间。
+    d: Auto Date/Time 实际上会为模型中的每个日期或时间列生成额外的隐藏日期表，从而增加模型内存。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,61 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Sicherheitsingenieur migriert ein Semantikmodell, das ein Fabric-Warehouse liest, zu **Direct Lake on OneLake**.
+  Bisher verließen sich regionale Manager auf die am SQL-Analyseendpunkt des Warehouse konfigurierte T-SQL-Row-Level Security
+  (RLS), um den Zeilenzugriff einzuschränken. Nach der Migration sehen Manager mit SSO nicht autorisierte Zeilen oder erhalten
+  Berechtigungsfehler.
+question: Warum wird die T-SQL-RLS nicht mehr angewendet, und wie sollte das Team den Zeilenzugriff bei Direct Lake on OneLake
+  steuern?
+options:
+- id: a
+  text: Direct Lake on OneLake ignoriert automatische Framing-Aktualisierungen. Planen Sie stattdessen eine nächtliche vollständige
+    Importaktualisierung.
+- id: b
+  text: Direct Lake on OneLake umgeht den SQL-Analyseendpunkt und wertet SQL-Endpunkt-RLS nicht aus. Konfigurieren Sie RLS
+    im semantischen Modell (dringend empfohlen mit einer festen Identitätscloudverbindung) oder wechseln Sie zu Direct Lake
+    on SQL analytics endpoint.
+- id: c
+  text: Direct Lake on OneLake unterstützt RLS nur in gemeinsam genutzten Power-BI-Pro-Arbeitsbereichen ohne Fabric-Kapazitäts-SKU.
+- id: d
+  text: T-SQL-RLS erfordert, dass Sie `directLakeBehavior` bei Direct-Lake-on-OneLake-Modellen auf `DirectQueryOnly` festlegen.
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake liest Delta-Parquet-Dateien direkt aus dem OneLake-Speicher und ruft den SQL-Analyseendpunkt
+    nicht auf. Daher werden SQL-Endpunkt-Richtlinien für RLS, CLS und OLS nicht durchgesetzt. Für eine korrekte Steuerung
+    des Zeilenzugriffs richten Sie RLS im semantischen Modell ein, zusammen mit einer festen Identitätscloudverbindung, oder
+    verwenden Sie Direct Lake on SQL analytics endpoint, wenn SQL-RLS direkt über einen DirectQuery-Fallback berücksichtigt
+    werden muss.
+  wrong:
+    a: Framing-Zeitpläne steuern die Aktualität von Metadatenmomentaufnahmen, nicht die Durchsetzung von SQL-RLS.
+    c: Direct Lake erfordert ein Fabric-Kapazitätsabonnement (F-SKU) und ist in gemeinsam genutzten Power-BI-Pro-Arbeitsbereichen
+      nicht verfügbar.
+    d: Direct Lake on OneLake greift nicht über den SQL-Analyseendpunkt auf DirectQuery zurück. `DirectQueryOnly` kann es
+      daher nicht über T-SQL-RLS leiten.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

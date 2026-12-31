@@ -1,0 +1,48 @@
+id: dp600-q-0023
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 中央 BI 团队在 Core BI 工作区中维护一个标准化的 `GlobalSales` 语义模型，希望 Finance、Marketing 和 Operations 工作区的报表作者都能基于它创建报表，并将它作为单一事实来源。
+question: 哪两项控制措施有助于治理并安全启用该共享语义模型的跨工作区复用？（选择两项。）
+options:
+- id: a
+  text: 向获准的报表作者授予 `GlobalSales` 的 `Build` 权限，使他们能够基于该模型创建新报表。
+- id: b
+  text: 将 `GlobalSales` 认证或提升为受认可项目，让报表创建者能够发现这个可信、权威的模型。
+- id: c
+  text: 将语义模型的 `.pbix` 文件复制到每个部门工作区，并分别安排刷新。
+- id: d
+  text: 将共享管理员凭据嵌入 `.pbids` 文件并通过电子邮件发送给所有部门分析师。
+answer:
+- a
+- b
+explanation:
+  correct: 共享语义模型通过 `Build` 权限控制哪些人可以基于模型创作新报表，并通过 Certified 或 Promoted 等认可，让报表作者识别高质量的权威模型。
+  wrong:
+    c: 在各工作区复制 `.pbix` 模型会造成版本偏移、KPI 定义重复以及刷新负载冗余。
+    d: '`.pbids` 文件不能保存凭据，也无法在多个工作区公开集中式企业语义模型。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces
+  title: Introduction to semantic models across workspaces (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model creators can control who has access to their data by using the build permission
+  - certify or promote semantic models so others can discover them
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

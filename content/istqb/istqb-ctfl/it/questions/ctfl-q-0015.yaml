@@ -1,0 +1,53 @@
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Una società fintech incarica una società di audit esterna di convalidare il motore di valutazione dei prestiti appena
+  costruito prima dell'approvazione normativa, invece di affidarsi soltanto ai test scritti dagli sviluppatori delle funzionalità.
+question: Quale principale svantaggio può introdurre un'elevata indipendenza del testing se viene gestita male?
+options:
+- id: a
+  text: I tester possono isolarsi dal team di sviluppo, causando ritardi nella comunicazione e una cultura del tipo 'noi contro
+    loro'.
+- id: b
+  text: I tester indipendenti non sono in grado di identificare tipi di failure diversi da quelli rilevati dagli sviluppatori.
+- id: c
+  text: I tester indipendenti non verificano mai le ipotesi formulate durante la specifica dei requisiti.
+- id: d
+  text: Il testing indipendente garantisce che gli sviluppatori perdano accesso ai framework di test unitario.
+answer:
+- a
+explanation:
+  correct: Un'elevata indipendenza porta prospettive nuove e fa emergere ipotesi nascoste, ma può isolare i tester dagli sviluppatori,
+    rallentare il feedback, alimentare atteggiamenti antagonisti o indurre gli sviluppatori a rinunciare alla responsabilità
+    della qualità.
+  wrong:
+    b: Individuare tipi diversi di failure grazie a bias cognitivi differenti è proprio un vantaggio chiave dell'indipendenza.
+    c: Mettere in discussione le ipotesi implicite delle specifiche è un punto di forza fondamentale del testing indipendente.
+    d: Gli sviluppatori mantengono piena responsabilità e accesso agli strumenti di test unitario, indipendentemente dal testing
+      indipendente di accettazione o audit.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: 'NIST CSRC Glossary: Penetration Testing'
+  checked: '2026-12-30'
+  expect:
+  - penetration testing
+  - security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

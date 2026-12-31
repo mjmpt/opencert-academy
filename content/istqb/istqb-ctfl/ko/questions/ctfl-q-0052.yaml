@@ -1,0 +1,49 @@
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: '''세 명의 친구(three amigos)'' 세션에서 개발자, 테스터, 비즈니스 분석가가 다음 시나리오를 작성합니다. ''고객이 유효한 연간 패스를 보유하고 있고, 국내 수하물 추가 서비스를 예약하면,
+  요금은 $0으로 계산된다.'''
+question: 이 예는 어떤 스타일의 인수 기준을 보여 줍니까?
+options:
+- id: a
+  text: 규칙 중심 체크리스트 형식
+- id: b
+  text: 화이트박스 제어 흐름 그래프
+- id: c
+  text: 시나리오 중심 형식(Given/When/Then)
+- id: d
+  text: 3점 PERT 추정
+answer:
+- c
+explanation:
+  correct: Given/When/Then 구문(사전 조건, 동작, 기대 결과)은 행동 주도 개발(BDD)과 ATDD의 인수 기준에서 사용하는 시나리오 중심 형식입니다.
+  wrong:
+    a: 규칙 중심 형식은 Given/When/Then 시나리오 문장 없이 업무 규칙이나 제약을 글머리표로 나열합니다.
+    b: 제어 흐름 그래프는 화이트박스 테스트에서 코드 경로를 모델링합니다.
+    d: 3점 PERT는 테스트 공수 추정 기법입니다.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

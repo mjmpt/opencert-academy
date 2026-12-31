@@ -1,0 +1,51 @@
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: 'Zwei Wochen nach Beginn einer vierwöchigen Systemtestphase erfasst der Testmanager Kennzahlen: 35 % der geplanten
+  Tests wurden ausgeführt, gegenüber 55 % laut Zeitplan. Zwölf Defekte mit hoher Priorität sind noch offen, und die durchschnittliche
+  Behebungsdauer beträgt vier Tage.'
+question: Welche Aktivität vergleicht den tatsächlichen Testfortschritt mit dem Testplan, um Abweichungen zu erkennen?
+options:
+- id: a
+  text: Testrealisierung
+- id: b
+  text: Testentwurf
+- id: c
+  text: Testmonitoring
+- id: d
+  text: Konfigurationsaudit
+answer:
+- c
+explanation:
+  correct: Beim Testmonitoring werden laufend Informationen über Testaktivitäten gesammelt und geprüft. Der tatsächliche Fortschritt
+    und Qualitätskennzahlen werden mit den geplanten Zielen verglichen.
+  wrong:
+    a: Bei der Testrealisierung werden Skripte, Daten und Ausführungspläne erstellt.
+    b: Beim Testentwurf werden aus der Testbasis Testfälle und Abdeckungselemente abgeleitet.
+    d: Ein Konfigurationsaudit prüft Vollständigkeit und Konsistenz versionierter Konfigurationselemente.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+  title: 'GitLab CI: Unit Test Reports'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

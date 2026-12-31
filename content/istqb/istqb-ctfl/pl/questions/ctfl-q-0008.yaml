@@ -1,0 +1,53 @@
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Pulpit analityczny telemetrii przechodzi wszystkie testy wymagań funkcjonalnych i nie ma otwartych defektów krytycznych.
+  Po wdrożeniu technicy terenowi porzucają narzędzie, bo potwierdzenie pilnego alarmu o awarii wymaga pięciu kliknięć.
+question: Która zasada testowania jest najtrafniej zilustrowana przez ten wynik?
+options:
+- id: a
+  text: Błędne przekonanie o braku defektów.
+- id: b
+  text: Wczesne testowanie oszczędza czas i pieniądze.
+- id: c
+  text: Testowanie wykazuje obecność, a nie brak defektów.
+- id: d
+  text: Testowanie zależy od kontekstu.
+answer:
+- a
+explanation:
+  correct: Błędne przekonanie o braku defektów oznacza, że wykrycie i usunięcie defektów nie gwarantuje sukcesu, jeśli dostarczony
+    system jest nieużyteczny albo nie spełnia potrzeb interesariuszy i użytkowników.
+  wrong:
+    b: Wczesne testowanie dotyczy kosztu defektów na różnych etapach cyklu życia, a nie odrzucenia użyteczności po przejściu
+      testów funkcjonalnych.
+    c: Testowanie nie może dowieść braku defektów, ale głównym problemem w tej sytuacji jest niespełnienie praktycznych potrzeb
+      użytkowników mimo pomyślnych testów.
+    d: Zależność od kontekstu wyjaśnia, dlaczego podejście do testowania różni się między dziedzinami, takimi jak gry i urządzenia
+      medyczne, a nie dlaczego porzucono technicznie poprawny produkt.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

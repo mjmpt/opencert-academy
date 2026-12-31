@@ -1,0 +1,51 @@
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une plateforme de santé veut vérifier qu'elle peut gérer 5,000 connexions simultanées à la visioconférence de télésanté
+  avec des temps de réponse p95 inférieurs à 400 ms, ce que des testeurs manuels ne peuvent pas reproduire de façon réaliste.
+question: Quelle catégorie d'outils de test répond directement à cet objectif ?
+options:
+- id: a
+  text: Outils d'analyse statique du style du code (linting).
+- id: b
+  text: Outils de test non fonctionnel (test de performance et de charge).
+- id: c
+  text: Outils wiki de recueil des exigences.
+- id: d
+  text: Bibliothèques de simulation pour les tests unitaires.
+answer:
+- b
+explanation:
+  correct: Les outils de test non fonctionnel, comme les générateurs de charge et de stress, permettent aux équipes de mesurer
+    les performances, l'évolutivité et la fiabilité sous une forte concurrence, conditions difficiles à reproduire manuellement.
+  wrong:
+    a: Les analyseurs statiques examinent les critères de qualité du code sans générer de charge d'utilisateurs à l'exécution.
+    c: Les wikis facilitent la collaboration et la documentation, mais ne simulent pas une charge simultanée.
+    d: Les bibliothèques de simulation isolent des composants individuels dans des tests unitaires au lieu de solliciter la
+      concurrence à l'échelle du système.
+sources:
+- url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+  title: 'OWASP: Vulnerability Scanning Tools'
+  checked: '2026-12-30'
+  expect:
+  - dynamic
+  - vulnerabilities
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

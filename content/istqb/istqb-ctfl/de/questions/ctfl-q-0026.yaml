@@ -1,0 +1,53 @@
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Eine SaaS-Plattform migriert ihre primäre Kundendatenbank in eine andere Cloud-Region und auf eine andere Engine-Version.
+  Der Anwendungscode wurde funktional nicht geändert, aber Datenbanktreiber und Speicherformat sind neu.
+question: Worauf sollten sich die Wartungstests für diese Migration hauptsächlich konzentrieren?
+options:
+- id: a
+  text: Integrität der Datenumwandlung, Konnektivität in der neuen Umgebung und Regression wichtiger Arbeitsabläufe testen.
+- id: b
+  text: Tests vollständig überspringen, da sich der Anwendungscode für Funktionen nicht geändert hat.
+- id: c
+  text: Nur neu erstellte Unit-Tests für ungenutzte Hilfsklassen ausführen.
+- id: d
+  text: Nur eine Codebesprechung der Vorlagen der Marketingwebsite durchführen.
+answer:
+- a
+explanation:
+  correct: Eine Plattform- oder Datenbankmigration löst Wartungstests aus. Diese prüfen die Betriebskompatibilität in der
+    neuen Umgebung und die Umwandlung sowie Integrität migrierter Daten. Zusätzlich werden wichtige Geschäftsabläufe auf Regressionen
+    geprüft.
+  wrong:
+    b: Änderungen an Umgebung und Speicher können Kompatibilitäts-, Latenz- oder Datenkürzungsfehler verursachen, selbst wenn
+      die Anwendungslogik unverändert bleibt.
+    c: Tests ungenutzter Hilfsklassen ignorieren die tatsächlichen Migrationsrisiken bei Datenintegrität und Laufzeitverbindungen.
+    d: Marketingvorlagen haben keinen Bezug zur migrierten Kundendatenbank oder zu Änderungen am Treiber.
+sources:
+- url: https://dora.dev/capabilities/deployment-automation/
+  title: 'DORA: Deployment Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - deployment automation
+  - automated
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

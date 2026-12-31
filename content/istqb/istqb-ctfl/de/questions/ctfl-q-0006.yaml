@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: "Der CTO eines Logistik-Start-ups schlägt vor, die Qualitätssicherungsabteilung in Testabteilung umzubenennen. Er argumentiert, Testen und Qualitätssicherung seien austauschbare Begriffe."
+question: "Welche Erklärung verdeutlicht den Unterschied zwischen Testen und Qualitätssicherung (QA) am besten?"
+options:
+  - { id: a, text: "Testen konzentriert sich auf die Einhaltung von Prozessen, während QA nur automatisierte Regressionstests ausführt." }
+  - { id: b, text: "QA ist eine produktorientierte korrigierende Aktivität, während Testen rein vorbeugend ist." }
+  - { id: c, text: "Testen ist eine produktorientierte Form der Qualitätskontrolle, QA dagegen ein prozessorientierter präventiver Ansatz." }
+  - { id: d, text: "QA gilt nur für die Hardwarefertigung, Testen nur für Software-Releases." }
+answer: [c]
+explanation:
+  correct: "Qualitätssicherung (QA) ist prozessorientiert und präventiv. Sie soll Entwicklungs- und Testprozesse verbessern, damit weniger Defekte entstehen. Testen ist eine produktorientierte Form der Qualitätskontrolle: Es bewertet die Software, um Defekte zu erkennen und die Qualität zu melden."
+  wrong:
+    a: "Hier sind die Rollen vertauscht. QA konzentriert sich auf Prozesse, während Testen das Produkt bewertet."
+    b: "Auch hier sind die Rollen vertauscht: QA ist prozessorientiert und präventiv, Testen produktorientierte Qualitätskontrolle."
+    d: "QA und Testen gehören beide zur Softwareentwicklung. QA unterstützt Qualität in der gesamten Organisation."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/quality_assurance
+    title: "NIST CSRC Glossary: Quality Assurance"
+    checked: '2026-12-30'
+    expect: ["quality assurance", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

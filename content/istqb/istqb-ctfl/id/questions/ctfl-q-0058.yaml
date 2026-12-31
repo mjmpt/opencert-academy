@@ -1,0 +1,51 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: 'Sebuah proyek pelacakan kargo mengidentifikasi dua kekhawatiran: (1) algoritme perutean kiriman mungkin salah menghitung
+  bea cukai untuk kargo lintas batas, dan (2) satu-satunya arsitek basis data akan keluar dua minggu sebelum migrasi puncak.'
+question: Bagaimana kedua risiko ini seharusnya dikategorikan?
+options:
+- id: a
+  text: Keduanya risiko produk.
+- id: b
+  text: (1) risiko proyek; (2) risiko produk.
+- id: c
+  text: Keduanya risiko proyek.
+- id: d
+  text: (1) risiko produk; (2) risiko proyek.
+answer:
+- d
+explanation:
+  correct: Risiko produk berkaitan dengan karakteristik mutu perangkat lunak (perhitungan bea cukai yang salah merusak ketepatan
+    fungsional produk). Risiko proyek memengaruhi jadwal, staf, anggaran, atau kemampuan menyerahkan produk (kehilangan satu-satunya
+    arsitek basis data).
+  wrong:
+    a: Kehilangan anggota staf kunci mengancam penyampaian dan penjadwalan proyek, sehingga termasuk risiko proyek, bukan
+      cacat mutu perangkat lunak.
+    b: Pilihan ini membalik kedua definisi.
+    c: Kesalahan perhitungan bea cukai merupakan risiko mutu produk secara langsung.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

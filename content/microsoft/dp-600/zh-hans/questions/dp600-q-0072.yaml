@@ -1,0 +1,50 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位 Power BI 模型设计人员在 Fabric Data Warehouse 中将宽扁平表重构为星型架构，然后加载到 Import 语义模型。
+question: 以下哪两项特征准确描述了为 Power BI 和 Fabric 设计良好的星型架构？（选择两项。）
+options:
+- id: a
+  text: 事实表保持行数多、列数少，在单一声明粒度下存储数值度量值和整数外键。
+- id: b
+  text: 维度表包含用于筛选的描述性属性和扁平化层次结构，并通过单跳关系直接连接事实表。
+- id: c
+  text: 事实表在每一行重复存储完整的客户电子邮件地址和街道地址，以避免使用关系。
+- id: d
+  text: 将每日门店目标和单条收据明细混合在同一事实表中，可简化 SUM 计算。
+answer:
+- a
+- b
+explanation:
+  correct: 星型架构由高而窄、粒度明确且单一的事实表（外键和度量值）与宽的反规范化维度表构成，维度表通过单跳关系连接。这种设计可提高 VertiPaq 压缩率并简化 DAX。
+  wrong:
+    c: 在每条事实记录中重复描述性文本会形成臃肿的扁平表，而不是星型架构，并降低内存使用效率。
+    d: 在同一事实表中混合不同粒度会导致用户跨较细的收据行汇总较粗粒度的目标值时发生重复计数。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

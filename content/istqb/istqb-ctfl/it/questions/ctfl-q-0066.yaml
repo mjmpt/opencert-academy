@@ -1,0 +1,54 @@
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Un team che sviluppa un dispositivo medico regolamentato prepara la release v2.4. Per superare un audit ISO, deve
+  dimostrare esattamente quale versione di ogni requisito, binario firmware, script di test automatizzato e dataset di test
+  ha prodotto i risultati registrati come superati.
+question: Quale concetto di gestione della configurazione riunisce questa istantanea approvata esatta per la release e l'audit?
+options:
+- id: a
+  text: Una carta di test
+- id: b
+  text: Una partizione di equivalenza
+- id: c
+  text: Una baseline
+- id: d
+  text: Un'azione da retrospettiva
+answer:
+- c
+explanation:
+  correct: Una baseline è un’istantanea degli elementi di configurazione, revisionata e approvata formalmente in corrispondenza
+    di una milestone. Fornisce una base stabile per test, audit e riproduzione dei risultati, oltre a controllare le modifiche
+    successive.
+  wrong:
+    a: Una carta di test guida una sessione di test esplorativo, ma non fissa le versioni degli artefatti.
+    b: Una partizione di equivalenza raggruppa valori di input equivalenti nella progettazione black-box; non definisce uno
+      snapshot degli elementi.
+    d: Le azioni di una retrospettiva registrano miglioramenti di processo, non uno snapshot approvato degli artefatti.
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_management
+  title: 'NIST CSRC Glossary: Configuration Management'
+  checked: '2026-12-30'
+  expect:
+  - configuration management
+  - control
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

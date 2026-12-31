@@ -1,0 +1,48 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ko
+scenario: 테스터가 SaaS 캘린더 앱의 새 빌드를 열고, 일광 절약 시간제 반복 초대에 초점을 둔 90분 차터를 정합니다. 기능을 배우면서 동시에 탐색을 설계하고 실행하며 발견 사항을 기록합니다.
+question: 테스터가 사용하는 기법은 무엇입니까?
+options:
+- id: a
+  text: 결정 테이블 테스트
+- id: b
+  text: 정형 인스펙션
+- id: c
+  text: 문장 커버리지 테스트
+- id: d
+  text: 탐색적 테스트
+answer:
+- d
+explanation:
+  correct: 세션 기반 탐색적 테스트는 테스트 목적과 초점 영역을 밝히는 시간 제한 차터에 따라 테스트 설계, 실행, 학습을 동시에 진행합니다.
+  wrong:
+    a: 결정 테이블 테스트는 비즈니스 규칙 조합을 사전에 체계적으로 표에 매핑합니다.
+    b: 정형 인스펙션은 실행 중 상호작용이 아니라 구조화된 정적 검토입니다.
+    c: 문장 커버리지는 화이트박스 테스트에서 실행된 코드 줄을 측정합니다.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

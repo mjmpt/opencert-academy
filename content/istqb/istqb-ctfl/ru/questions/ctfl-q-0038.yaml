@@ -1,0 +1,51 @@
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ru
+scenario: 'Портал программы лояльности принимает целое число баллов для обмена. Классы: менее 100 (отказ), от 100 до 499 (купон
+  5%), от 500 до 999 (купон 10%), от 1000 до 5000 (купон 15%), более 5000 (отказ). Уже выполняются тесты со значениями 50,
+  250, 750 и 1200.'
+question: Какое тестовое значение нужно добавить, чтобы довести покрытие разбиения на классы эквивалентности до 100%?
+options:
+- id: a
+  text: '100'
+- id: b
+  text: '5001'
+- id: c
+  text: '600'
+- id: d
+  text: '999'
+answer:
+- b
+explanation:
+  correct: Существующие тесты покрывают <100 (значение 50), 100..499 (250), 500..999 (750) и 1000..5000 (1200). Не охвачен
+    только недопустимый верхний класс (>5000), поэтому добавление 5001 доводит покрытие EP до 5/5 (100%).
+  wrong:
+    a: 100 относится к уже покрытому классу 100..499.
+    c: 600 относится к уже покрытому классу 500..999.
+    d: 999 относится к уже покрытому классу 500..999.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,55 @@
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Selama empat rilis terakhir platform e-commerce, paket regresi malam yang sama persis dijalankan tanpa perubahan.
+  Tidak ada cacat baru yang ditemukan dalam enam minggu terakhir, tetapi pembeli terus melaporkan gangguan checkout pada alur
+  kupon yang baru ditambahkan.
+question: Prinsip pengujian mana yang paling tepat menjelaskan mengapa rangkaian regresi yang ada berhenti menemukan cacat
+  baru?
+options:
+- id: a
+  text: Pengujian menyeluruh tidak mungkin dilakukan.
+- id: b
+  text: Kekeliruan menganggap tidak adanya cacat.
+- id: c
+  text: Cacat cenderung mengelompok.
+- id: d
+  text: Pengujian menjadi usang.
+answer:
+- d
+explanation:
+  correct: Prinsip 'pengujian menjadi usang' (sebelumnya disebut paradoks pestisida) menyatakan bahwa mengulang pengujian
+    yang sama tanpa perubahan pada akhirnya berhenti menemukan cacat baru. Pengujian harus ditinjau, diperbarui, dan diperluas
+    untuk mencakup kode yang berubah serta risiko baru.
+  wrong:
+    a: Pengujian menyeluruh berkaitan dengan mustahilnya menguji setiap kombinasi masukan, bukan alasan rangkaian yang tidak
+      berubah kehilangan efektivitas seiring waktu.
+    b: Kekeliruan menganggap tidak adanya cacat memperingatkan bahwa perangkat lunak tanpa bug tetap tidak berguna jika tidak
+      memenuhi kebutuhan pengguna.
+    c: Cacat yang mengelompok berarti sebagian besar cacat berada pada sejumlah kecil modul.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Podczas przygotowywania testów modernizacji rozliczeń płatności zespół łączy każde kryterium akceptacji z pochodnymi
+  warunkami i przypadkami testowymi, skryptami automatycznymi oraz otwartymi zgłoszeniami defektów na platformie śledzenia.
+question: Jaka jest główna korzyść z utrzymywania takiej dwukierunkowej identyfikowalności?
+options:
+- id: a
+  text: Ułatwia analizę wpływu zmian wymagań i pozwala audytować pokrycie wymagań.
+- id: b
+  text: Eliminuje potrzebę zarządzania konfiguracją skryptów testowych.
+- id: c
+  text: Zastępuje techniki projektowania testów automatycznym analizowaniem wymagań.
+- id: d
+  text: Gwarantuje szybsze wykonywanie testów jednostkowych w pipeline CI.
+answer:
+- a
+explanation:
+  correct: Dwukierunkowa identyfikowalność łączy elementy podstawy testów z produktami testowymi i defektami. Pozwala ocenić
+    pokrycie wymagań, szybko analizować wpływ zmian i spełnić potrzeby audytu.
+  wrong:
+    b: Zarządzanie konfiguracją nadal jest potrzebne do wersjonowania i tworzenia linii bazowych produktów testowych wraz
+      z kodem i wymaganiami.
+    c: Identyfikowalność łączy artefakty, ale nie zastępuje systematycznych technik projektowania testów.
+    d: Szybkość CI zależy od architektury testów i wydajności środowiska, a nie od powiązań identyfikowalności.
+sources:
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+- url: https://dora.dev/capabilities/version-control/
+  title: 'DORA: Version Control Capability'
+  checked: '2026-12-30'
+  expect:
+  - version control
+  - traceability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

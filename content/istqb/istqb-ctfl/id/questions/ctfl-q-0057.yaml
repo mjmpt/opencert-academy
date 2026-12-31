@@ -1,0 +1,54 @@
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Sebuah tim Agile mengelompokkan pengujian dengan empat kuadran pengujian. Mereka ingin menempatkan uji kegunaan
+  eksploratori yang dilakukan manual dari sudut pandang pelanggan, bersama uji beban otomatis yang dijalankan terhadap gateway
+  API.
+question: Penempatan kuadran mana yang sesuai dengan model kuadran pengujian CTFL v4.0?
+options:
+- id: a
+  text: Uji kegunaan eksploratori di Q1; uji beban otomatis di Q2.
+- id: b
+  text: Uji kegunaan eksploratori di Q2; uji beban otomatis di Q3.
+- id: c
+  text: Uji kegunaan eksploratori di Q3; uji beban otomatis di Q4.
+- id: d
+  text: Keduanya termasuk Q1 karena sama-sama menguji produk.
+answer:
+- c
+explanation:
+  correct: Q3 berorientasi bisnis dan mengkritisi produk (pengujian eksploratori, kegunaan, UAT). Q4 berorientasi teknologi
+    dan mengkritisi produk (pengujian kinerja, beban, keamanan, dan keandalan).
+  wrong:
+    a: Q1 (berorientasi teknologi, mendukung tim) mencakup uji unit dan integrasi komponen; Q2 (berorientasi bisnis, mendukung
+      tim) mencakup uji fungsional dan contoh.
+    b: Q2 mendukung tim dengan contoh fungsional, bukan mengkritisi kegunaan. Q3 berorientasi bisnis, bukan pengujian beban
+      teknis.
+    d: Q1 berisi uji unit dan integrasi komponen yang mendukung pengembangan, bukan uji kegunaan atau beban.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

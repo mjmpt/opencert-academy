@@ -1,0 +1,55 @@
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: 'Un système de gestion de sinistres d''assurance comprend 18 microservices. Les données historiques d''incidents
+  de production montrent que 78 % des défauts graves de l''année passée provenaient de deux services seulement : tarification
+  des polices et report des franchises.'
+question: Comment le responsable des tests doit-il appliquer le principe « les défauts se regroupent » lors de la planification
+  de la prochaine version ?
+options:
+- id: a
+  text: Ne tester aucun des 16 autres microservices, puisqu'ils échouent rarement.
+- id: b
+  text: Répartir également les heures de test prévues entre les 18 microservices, par souci d'équité.
+- id: c
+  text: Renforcer les tests fondés sur les risques pour la tarification et le report des franchises, tout en conservant des
+    contrôles de base ailleurs.
+- id: d
+  text: Geler la suite de régression de ces deux services pour que les tests existants restent inchangés.
+answer:
+- c
+explanation:
+  correct: Comme les défauts ont tendance à se regrouper dans un petit nombre de modules complexes ou fréquemment modifiés,
+    l'effort de test doit être concentré proportionnellement sur ces services à risque élevé, tout en maintenant une couverture
+    de base appropriée pour le reste du système.
+  wrong:
+    a: Ignorer les 16 autres services laisse des risques sans surveillance. Le regroupement guide les priorités, mais ne justifie
+      pas une omission complète.
+    b: Une répartition égale ignore la concentration connue des défauts et teste insuffisamment les zones à risque le plus
+      élevé.
+    d: Geler la suite enfreint le principe « les tests s'usent » et n'explore pas les défauts évolutifs dans les modules sensibles.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

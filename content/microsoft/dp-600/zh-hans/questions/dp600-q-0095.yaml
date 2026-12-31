@@ -1,0 +1,51 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: '在从 SQL Server 提取数据的 Import 表上启用增量刷新（`Archive: 3 Years`、`Refresh: 10 Days`）后，一名工程师发现计划刷新实际耗时比以前更长。同时，团队希望启用 **Detect
+  data changes**（检测数据更改），这样在上游行未修改时，10 天刷新窗口内的分区就会跳过刷新。'
+question: 刷新变慢最可能的原因是什么？为 **Detect data changes** 应选择哪个列？
+options:
+- id: a
+  text: 在 `RangeStart`/`RangeEnd` 筛选步骤之前，查询折叠已中断，导致每个分区都下载整张表；使用独立的修改时间戳列（例如 `LastModifiedDateTime`）配置 **Detect data changes**。
+- id: b
+  text: 已启用 Large semantic model storage format；使用与 `RangeStart`/`RangeEnd` 绑定的同一个 `OrderDate` 列配置 **Detect data changes**。
+- id: c
+  text: 滚动刷新窗口太短（10 天）；在整数主键 `OrderID` 上配置 **Detect data changes**。
+- id: d
+  text: SQL Server 不支持查询折叠；在 Power Query 中禁用 `RangeEnd` 筛选，让 Power BI 仅在 VertiPaq 中处理筛选。
+answer:
+- a
+explanation:
+  correct: 如果某个不可折叠的 Power Query 步骤在 `RangeStart`/`RangeEnd` 筛选步骤之前破坏了查询折叠，Power BI 就会从 SQL Server 为*每个*分区提取整张 3 年数据表，再在本地筛选，导致刷新比完整刷新慢得多。对于
+    **Detect data changes**，应选择与分区键列不同的独立日期/时间审计列（`LastModifiedDateTime`），让 Power BI 可以通过 `MAX(LastModifiedDateTime)` 检测编辑。
+  wrong:
+    b: Large semantic model storage format 会提升增量刷新性能，而不是使其变慢；重复使用分区列 `OrderDate` 无法检测分区内现有行的编辑。
+    c: 10 天刷新窗口是有效的；**Detect data changes** 要求使用日期/时间列，而不是整数主键。
+    d: SQL Server 完全支持查询折叠；删除 `RangeEnd` 会破坏增量刷新分区。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

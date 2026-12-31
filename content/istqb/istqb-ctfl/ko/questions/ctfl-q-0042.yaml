@@ -1,0 +1,49 @@
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ko
+scenario: 모바일 뱅킹 송금 결정 테이블은 우선순위 규칙을 적용합니다. 계정 확인이 False이면 한도와 국가에 관계없이 KYC를 요청하고 차단합니다. 계정 확인이 True이고 국가 승인이 False이면 한도와
+  관계없이 제한 관할 구역으로 차단합니다. 계정과 국가가 모두 승인되고 일일 한도가 충분하지 않으면 한도 수동 검토 대기열에 넣습니다. 그 외에는 즉시 실행합니다.
+question: 확인된 고객이 승인된 국가로 일일 한도를 초과하는 금액을 보내면 어떤 결과가 발생해야 합니까?
+options:
+- id: a
+  text: 차단하고 KYC를 요청한다
+- id: b
+  text: 제한 관할 구역으로 차단한다
+- id: c
+  text: 즉시 실행한다
+- id: d
+  text: 한도 수동 검토 대기열에 넣는다
+answer:
+- d
+explanation:
+  correct: 조건을 평가하면 계정 확인=True, 국가 승인=True, 일일 한도 충분=False입니다. 이는 송금을 한도 수동 검토 대기열에 넣는 규칙에 해당합니다.
+  wrong:
+    a: KYC 요청은 계정 확인이 False일 때만 적용됩니다.
+    b: 제한 관할 구역 차단은 국가 승인이 False일 때만 적용됩니다.
+    c: 즉시 실행하려면 세 조건이 모두 True여야 합니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 一个银行语义模型包含 `dim_customer`（唯一的 `CustomerKey`）、`dim_account`（唯一的 `AccountKey`）和引用 `AccountKey` 的 `fact_balances`。由于客户会共同持有账户，一个客户可能拥有多个账户，一个账户也可能属于多个客户。
+question: 哪种架构模式可以清晰地解决此维度多对多场景，同时确保总计按账户去重？
+options:
+- id: a
+  text: 在 `dim_customer` 和 `dim_account` 之间插入桥接表（无事实事实表），存储唯一的 `(CustomerKey, AccountKey)` 对，并允许通过桥接表到账户表这一侧进行双向筛选传播（或使用 DAX
+    `CROSSFILTER`）。
+- id: b
+  text: 在 `fact_balances` 中添加十个可空列（`Owner1Key` 到 `Owner10Key`），并使它们与 `dim_customer` 不相关联。
+- id: c
+  text: 将 `dim_customer` 直接合并到 `fact_balances` 中形成扁平表，使每个共同账户余额在 `fact_balances` 中按每位所有者重复一次。
+- id: d
+  text: 在 `dim_customer` 与 `fact_balances` 之间的 Import `*:*` 关系上启用 Assume referential integrity。
+answer:
+- a
+explanation:
+  correct: 桥接表（无事实事实表）存储每个有效的 `(CustomerKey, AccountKey)` 关联，同时保留两个维度中的唯一键，并使 `fact_balances` 维持每个账户余额事件一行。因此，跨不同账户汇总时可以正确去重。
+  wrong:
+    b: 硬编码的所有者列难以扩展，账户所有者超过十人时就会失效，而且无法通过 `dim_customer` 进行关系筛选。
+    c: 在 `fact_balances` 中按所有者重复余额行，会使共同持有账户的总计重复计算，除非所有地方都仔细去重。
+    d: Assume referential integrity 仅支持 DirectQuery 的 `1:*` 和 `1:1` 关系，不支持 Import 或 `*:*` 关系。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

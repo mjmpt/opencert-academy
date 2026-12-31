@@ -1,0 +1,53 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: W stopce publicznej strony z cennikiem firmy nazwisko prezesa jest błędnie zapisane. Tymczasem rzadki zakleszczenie
+  bazy danych przerywa nocne rozliczanie 2% kont firmowych, choć ręczne ponowne uruchomienie procesu usuwa problem.
+question: Jak w tym przypadku zwykle odróżnia się priorytet defektu (pilność biznesową) od jego ważności (wpływu technicznego)?
+options:
+- id: a
+  text: Literówka w stopce ma dużą ważność i niski priorytet, a zakleszczenie ma małą ważność i wysoki priorytet.
+- id: b
+  text: Literówka w stopce może mieć małą ważność, ale wysoki priorytet ze względu na wizerunek marki; zakleszczenie ma dużą
+    ważność, a jego priorytet należy ocenić na podstawie ryzyka operacyjnego.
+- id: c
+  text: Ważność i priorytet są zawsze identycznymi wartościami przypisanymi przez serwer CI.
+- id: d
+  text: Priorytet biznesowy mogą ustalać wyłącznie testerzy, a techniczną ważność awarii mogą oceniać wyłącznie dyrektorzy.
+answer:
+- b
+explanation:
+  correct: Ważność mierzy techniczny wpływ na system (literówka ma mały wpływ, awaria rozliczania duży). Priorytet odzwierciedla
+    biznesową pilność naprawy. Błędne nazwisko prezesa na publicznej stronie może wymagać szybkiej poprawki mimo małej ważności
+    technicznej, natomiast priorytet zakleszczenia zależy od narażenia klientów i kosztu obejścia problemu.
+  wrong:
+    a: Błędna pisownia w stopce nie powoduje poważnej awarii technicznej systemu, natomiast awaria rozliczania ma dużą ważność
+      techniczną.
+    c: Ważność i priorytet to niezależne wymiary, które często mają różne wartości.
+    d: Testerzy zwykle oceniają ważność techniczną, a interesariusze biznesowi lub właściciele produktu wspólnie ustalają
+      priorytet.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

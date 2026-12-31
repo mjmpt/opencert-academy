@@ -1,0 +1,47 @@
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某仓库路径规划服务把冷藏托盘错误标记为常温货物。调查发现，一名工程师连续上了两班后十分疲惫，在编码时交换了两个枚举常量，系统随后把冷冻农产品运到了没有制冷设备的卡车上。
+question: 源代码中交换的枚举常量应归类为什么？
+options:
+- id: a
+  text: 失效
+- id: b
+  text: 错误（失误）
+- id: c
+  text: 根本原因
+- id: d
+  text: 缺陷（Bug）
+answer:
+- d
+explanation:
+  correct: 存储在代码中的枚举常量交换属于缺陷（故障或 Bug）。疲惫工程师的失误属于错误，疲劳是根本原因，生产中把农产品运错车辆则是失效。
+  wrong:
+    a: 失效是执行期间观察到的不正确行为，也就是把托盘错误地送上没有制冷设备的卡车。
+    b: 错误是工程师意外交换常量时所犯的人为失误。
+    c: 根本原因是促成该错误的潜在理由，例如连续两班造成的过度疲劳。
+sources:
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

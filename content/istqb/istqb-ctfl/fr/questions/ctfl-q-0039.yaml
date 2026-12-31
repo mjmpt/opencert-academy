@@ -1,0 +1,50 @@
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: Le micrologiciel d’un thermostat intelligent accepte des températures cibles entières de 16 à 30 degrés Celsius
+  inclus. Les valeurs sous 16 ou au-dessus de 30 sont refusées.
+question: Quel ensemble de valeurs atteint une couverture de l’analyse des valeurs limites (BVA) à 3 valeurs de 100 % ?
+options:
+- id: a
+  text: 15, 16, 30, 31
+- id: b
+  text: 15, 16, 17, 29, 30, 31
+- id: c
+  text: 14, 15, 16, 30, 31, 32
+- id: d
+  text: 15, 17, 29, 31
+answer:
+- b
+explanation:
+  correct: En BVA à 3 valeurs, chaque limite est testée avec ses deux voisins immédiats. Pour la limite 16, on obtient {15,
+    16, 17}, et pour 30, {29, 30, 31}, soit les six valeurs 15, 16, 17, 29, 30, 31.
+  wrong:
+    a: C’est l’ensemble BVA à 2 valeurs (limite et voisin extérieur), sans les voisins intérieurs 17 et 29.
+    c: 14 et 32 sont à deux pas de la plage valide ; les voisins valides 17 et 29 manquent.
+    d: Les valeurs limites 16 et 30 elles-mêmes manquent.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

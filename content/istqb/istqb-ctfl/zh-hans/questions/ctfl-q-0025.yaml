@@ -1,0 +1,51 @@
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 在更新在线电商后端中的共享货币转换库之前，测试负责人评估哪些下游结账、退款和报告模块可能受到影响，以便确定回归测试范围。
+question: 评估计划变更可能影响系统哪些部分，从而确定维护测试范围，这称为 ____ 分析。请在空格中填写该术语的英文。
+options:
+- id: a
+  text: mutation
+- id: b
+  text: syntax
+- id: c
+  text: burnout
+- id: d
+  text: impact
+answer:
+- d
+explanation:
+  correct: 影响分析用于识别可能受变更影响的系统区域、集成和测试件，帮助团队高效制定回归测试目标，并判断变更是否值得实施。
+  wrong:
+    a: 变异分析会注入人为故障，以衡量单元测试套件的强度。
+    b: 语法分析会在编译或静态 lint 检查时解析源代码语法。
+    c: 倦怠不是维护测试分析技术。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- impact
+fold_case: true

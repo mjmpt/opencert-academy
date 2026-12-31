@@ -1,0 +1,53 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 三名高级 QA 工程师使用三点估算（PERT）估算医疗机构 SSO 升级的回归测试工作量。他们一致认为乐观值 `a = 6` 人日，最可能值 `m = 10` 人日，悲观值 `b = 20` 人日。
+question: 使用公式 `E = (a + 4*m + b) / 6`，最终预期估算值 `E` 为 ____ 人日。
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: 代入 PERT 公式可得 `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` 人日。测量不确定性 `SD = (b-a)/6`，即 `(20-6)/6 = 2.33`
+    人日。
+  wrong:
+    a: 10 只是最可能估算值 `m`，忽略了偏向 20 的悲观因素。
+    c: 12 是未加权的简单平均值 `(6+10+20)/3 = 12`，不是加权 PERT 平均值。
+    d: 14 对悲观估算值赋予了超过 PERT 公式的权重。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

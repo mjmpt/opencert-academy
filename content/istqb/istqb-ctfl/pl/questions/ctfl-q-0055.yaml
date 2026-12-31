@@ -1,0 +1,55 @@
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Trzech starszych inżynierów QA stosuje estymację trzypunktową (PERT), aby oszacować testy regresji dla aktualizacji
+  SSO w systemie opieki zdrowotnej. Uzgadniają optymistyczne `a = 6` osobodni, najbardziej prawdopodobne `m = 10` osobodni
+  i pesymistyczne `b = 20` osobodni.
+question: Korzystając ze wzoru `E = (a + 4*m + b) / 6`, końcowa oczekiwana estymata `E` wynosi ____ osobodni.
+options:
+- id: a
+  text: '10'
+- id: b
+  text: '11'
+- id: c
+  text: '12'
+- id: d
+  text: '14'
+answer:
+- b
+explanation:
+  correct: Po podstawieniu do wzoru PERT otrzymujemy `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` osobodni. Niepewność
+    pomiaru `SD = (b-a)/6` wynosi `(20-6)/6 = 2.33` osobodni.
+  wrong:
+    a: 10 to tylko najbardziej prawdopodobna estymata `m`, bez uwzględnienia pesymistycznego wyniku 20.
+    c: 12 to nieważona średnia prosta `(6+10+20)/3 = 12`, a nie ważona średnia PERT.
+    d: 14 przypisuje estymacie pesymistycznej większą wagę, niż przewiduje wzór PERT.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- '11'
+- 11 days
+- 11 person-days
+fold_case: true

@@ -1,0 +1,52 @@
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: 'Fungsi diskon faktur berisi dua pernyataan `if` berurutan (total 4 hasil cabang): `if (is_vip) { discount += 10;
+  } if (amount > 500) { discount += 5; } apply(discount);`. Pengujian yang ada menjalankan `(is_vip=true, amount=600)` dan
+  `(is_vip=true, amount=200)`.'
+question: Berapa cakupan cabang yang dicapai oleh dua pengujian yang ada?
+options:
+- id: a
+  text: 50% (2 dari 4 hasil cabang)
+- id: b
+  text: 75% (3 dari 4 hasil cabang)
+- id: c
+  text: 100% (4 dari 4 hasil cabang)
+- id: d
+  text: 25% (1 dari 4 hasil cabang)
+answer:
+- b
+explanation:
+  correct: Pengujian pertama menjalankan D1-True dan D2-True. Pengujian kedua menjalankan D1-True dan D2-False. Jika digabung,
+    3 dari 4 hasil tercakup (75%); D1-False (`is_vip=false`) belum dijalankan.
+  wrong:
+    a: Kedua hasil `if` kedua dijalankan bersama D1-True, jadi ada 3 hasil, bukan 2.
+    c: D1-False tidak pernah dijalankan karena kedua masukan pengujian menetapkan `is_vip=true`.
+    d: Tiga hasil cabang dijalankan pada kedua masukan, jauh lebih banyak daripada 1.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

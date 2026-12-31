@@ -1,0 +1,53 @@
+id: dp600-q-0049
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Une entreprise stocke des commandes terminées dans deux tables d’archive disjointes (`orders_2025` et `orders_2026`)
+  aux schémas identiques, sans identifiant de commande commun. Un analyste veut une requête combinée avec le plus faible coût
+  de calcul.
+question: Quel opérateur doit-il utiliser ?
+options:
+- id: a
+  text: '`UNION ALL`'
+- id: b
+  text: '`UNION`'
+- id: c
+  text: '`FULL OUTER JOIN`'
+- id: d
+  text: '`INTERSECT`'
+answer:
+- a
+explanation:
+  correct: '`UNION ALL` concatène verticalement les jeux de résultats sans effectuer de tri global ou de hachage coûteux pour
+    éliminer les doublons.'
+  wrong:
+    b: '`UNION` déclenche une élimination de doublons inutile entre les partitions alors qu’elles sont garanties disjointes.'
+    c: '`FULL OUTER JOIN` combine les colonnes horizontalement au lieu d’empiler des schémas identiques.'
+    d: '`INTERSECT` renvoie uniquement les lignes présentes dans les deux tables, ce qui ne donne rien pour des partitions
+      annuelles disjointes.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

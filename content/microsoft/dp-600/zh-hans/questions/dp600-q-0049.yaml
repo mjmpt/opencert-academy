@@ -1,0 +1,49 @@
+id: dp600-q-0049
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某公司在两个互不重叠的归档表 (`orders_2025` 和 `orders_2026`) 中存储已完成订单。两个表的架构相同，订单 ID 没有重叠。分析人员需要以最低计算开销执行一个合并查询。
+question: 分析人员应使用哪个运算符？
+options:
+- id: a
+  text: '`UNION ALL`'
+- id: b
+  text: '`UNION`'
+- id: c
+  text: '`FULL OUTER JOIN`'
+- id: d
+  text: '`INTERSECT`'
+answer:
+- a
+explanation:
+  correct: '`UNION ALL` 会垂直连接结果集，不执行用于消除重复项的昂贵全局排序或哈希操作。'
+  wrong:
+    b: 即使已确定两个分区互不重叠，`UNION` 仍会执行不必要的重复项消除。
+    c: '`FULL OUTER JOIN` 会横向合并列，而不是垂直堆叠架构相同的表。'
+    d: '`INTERSECT` 只返回两个表中都存在的行，而年度分区互不重叠，因此结果为空。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

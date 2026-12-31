@@ -1,0 +1,54 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Une table de synthèse stocke `avg_order_value` par magasin. Les petits kiosques ont en moyenne 20 commandes par
+  jour et les magasins phares 8 000. Un directeur régional calcule la moyenne de `avg_order_value` de tous les magasins et
+  obtient un chiffre régional inexact.
+question: Comment l’ingénieur analytique doit-il revoir la table de synthèse ?
+options:
+- id: a
+  text: Stocker les composantes additives (`total_order_revenue` et `order_count`) et calculer `SUM(total_order_revenue) /
+    SUM(order_count)` au moment de la requête.
+- id: b
+  text: Remplacer `avg_order_value` par `AVG(avg_order_value)` dans une vue standard.
+- id: c
+  text: Arrondir `avg_order_value` à l’entier le plus proche avant stockage.
+- id: d
+  text: Utiliser `DISTINCT` sur `avg_order_value` avant le calcul de la moyenne.
+answer:
+- a
+explanation:
+  correct: Les moyennes ne sont pas additives entre des groupes de tailles différentes. Conserver numérateur et dénominateur
+    additifs (`total_order_revenue`, `order_count`) permet de calculer des ratios pondérés corrects à tout niveau d’agrégation.
+  wrong:
+    b: Faire la moyenne de moyennes précalculées pondère également les petits kiosques et les grands magasins, ce qui conserve
+      l’erreur mathématique.
+    c: L’arrondi ajoute un biais sans corriger le problème de pondération.
+    d: DISTINCT supprime des magasins valides qui peuvent avoir la même moyenne.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

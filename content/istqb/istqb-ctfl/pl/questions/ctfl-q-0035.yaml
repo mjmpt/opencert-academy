@@ -1,0 +1,53 @@
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Zespół QA przeprowadza audyt sterownika termostatu IoT. Musi przetestować złożony kod regulacji temperatury, którego
+  wymagania są opisane ogólnie, a certyfikacja wymaga wykazania, że wewnętrzne gałęzie kodu zostały wykonane.
+question: Która kategoria technik testowania wykorzystuje wewnętrzną strukturę kodu do wyprowadzania testów i pomiaru pokrycia?
+options:
+- id: a
+  text: Techniki testowania oparte na doświadczeniu
+- id: b
+  text: Podejścia do testowania oparte na współpracy
+- id: c
+  text: Testowanie przejść między stanami
+- id: d
+  text: Techniki testowania białoskrzynkowego
+answer:
+- d
+explanation:
+  correct: Techniki białoskrzynkowe (oparte na strukturze) analizują wewnętrzną strukturę kodu, architekturę lub przepływy
+    danych, aby wyprowadzać testy i mierzyć pokrycie, na przykład instrukcji i gałęzi.
+  wrong:
+    a: Techniki oparte na doświadczeniu korzystają z intuicji testerów, list kontrolnych i wiedzy o wcześniejszych defektach,
+      a nie ze struktury kodu.
+    b: Podejścia oparte na współpracy uzgadniają cele zespołów wokół historyjek użytkownika i wspólnych kryteriów akceptacji
+      przed kodowaniem lub w jego trakcie.
+    c: Testowanie przejść między stanami jest techniką czarnoskrzynkową, która modeluje stany, zdarzenia i przejścia.
+sources:
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 对一个缓慢矩阵运行 Server Timings，该矩阵按 400 家门店拆分 2500 个 SKU。度量值写作 `SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount]
+  * 0.95, 'Sales'[Amount])) + 0`，存储引擎查询计划中出现多个 `CallbackDataID` 标记，而且视觉对象渲染期间内存急剧上升。
+question: 哪种组合式重构可以同时消除 `CallbackDataID` 回调和不必要的矩阵单元格膨胀？
+options:
+- id: a
+  text: 在 `SUMX` 中用 `SWITCH` 替换 `IF`，并用 `COALESCE(..., 0)` 替换 `+ 0`。
+- id: b
+  text: 将度量值拆成两个纯存储引擎 `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` 变量，在聚合后组合结果，并删除 `+ 0`，使空组合仍为 `BLANK()`。
+- id: c
+  text: 将整个 `SUMX` 表达式包在 `FILTER('Sales', ...)` 中，并保留 `+ 0` 以稳定行数。
+- id: d
+  text: 将 `'Sales'[Amount]` 转换为计算列，并在外层返回表达式中添加 `DISTINCTCOUNT('Sales'[Channel])`。
+answer:
+- b
+explanation:
+  correct: 将条件分支从逐行执行的 `SUMX` 移出，拆成两个独立的 `CALCULATE(SUM(...), KEEPFILTERS(...))` 变量，再组合聚合结果，可让并行存储引擎原生计算每个分组，避免触发单线程公式引擎回调（`CallbackDataID`）。删除
+    `+ 0` 可恢复 VertiPaq 的非空优化，使空的 `(SKU, Store)` 组合被跳过，而不是生成 1,000,000 个单元格。
+  wrong:
+    a: 在 `SUMX` 内用 `SWITCH` 替换 `IF` 仍会触发逐行公式引擎回调，而 `COALESCE(..., 0)` 与 `+ 0` 一样会导致非空优化失效、单元格膨胀。
+    c: 用 `FILTER('Sales', ...)` 包裹会增加扩展表的物化开销，同时 `+ 0` 仍会强制生成空单元格。
+    d: 将计算移至计算列会浪费内存，却无法解决 `+ 0` 导致的稀疏矩阵膨胀；`DISTINCTCOUNT` 还会增加无关的去重工作。
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

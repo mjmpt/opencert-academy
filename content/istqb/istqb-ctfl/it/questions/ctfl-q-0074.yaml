@@ -1,0 +1,53 @@
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un vicepresidente dell'area ingegneria chiede un vantaggio aziendale realistico derivante dall'automazione dei ripetitivi
+  controlli smoke e di regressione per un servizio di fatturazione SaaS rilasciato due volte al giorno.
+question: Quale affermazione descrive un autentico vantaggio dell'automazione dei test?
+options:
+- id: a
+  text: Eliminare per sempre tutti i test esplorativi e di usabilità.
+- id: b
+  text: Garantire l'assenza di manutenzione anche se le interfacce utente cambiano ogni settimana.
+- id: c
+  text: Ridurre il tempo dedicato alle ripetitive esecuzioni manuali e fornire riscontri rapidi e coerenti sulle regressioni.
+- id: d
+  text: Impedire agli sviluppatori di introdurre altri difetti.
+answer:
+- c
+explanation:
+  correct: L'automazione dei test è efficace nell'eseguire controlli di regressione ripetitivi in modo coerente e rapido nelle
+    pipeline. In questo modo i tester possono dedicarsi ad attività esplorative, analisi dei rischi e verifiche di usabilità
+    di maggior valore.
+  wrong:
+    a: I test esplorativi e quelli di usabilità basati sul giudizio umano restano essenziali insieme all'automazione.
+    b: Le suite automatizzate dell'interfaccia utente spesso richiedono una manutenzione continua significativa quando le
+      interfacce cambiano.
+    d: L'automazione rileva rapidamente le regressioni dopo che si sono verificati difetti, ma non impedisce magicamente alle
+      persone di commettere errori.
+sources:
+- url: https://dora.dev/capabilities/test-automation/
+  title: 'DORA: Test Automation Capability'
+  checked: '2026-12-30'
+  expect:
+  - test automation
+  - automated tests
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+---
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: "某工程师在 Lakehouse `Tables` 区域中创建 OneLake shortcut，指向包含有效 Delta Parquet 文件的 ADLS Gen2 文件夹。工程师将快捷方式命名为 `Regional Sales`。刷新后，它没有显示为可查询的表。"
+question: "为什么自动 Delta 表发现会跳过此快捷方式？"
+options:
+- id: a
+  text: "Tables 中的快捷方式不能引用 ADLS Gen2 存储。"
+- id: b
+  text: "快捷方式名称中包含空格字符，而 Delta Lake 表名不允许包含空格。"
+- id: c
+  text: "Delta 快捷方式要求先关闭 OneLake shortcut caching。"
+- id: d
+  text: "OneLake shortcuts 只能在 Files 文件夹中创建。"
+answer:
+- b
+explanation:
+  correct: "Delta 格式不支持表名包含空格。OneLake 不会将名称中带空格的快捷方式注册为 Delta 表；将其重命名为不含空格的名称（例如 `regional_sales`）即可解决发现问题。"
+  wrong:
+    a: "ADLS Gen2 是 OneLake shortcut 支持的主要外部目标，在 Files 和 Tables 中都可以使用。"
+    c: "快捷方式缓存影响出口费用和延迟，不影响 Delta 表发现。"
+    d: "Lakehouse 的 Tables 和 Files 区域都支持快捷方式。"
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,48 @@
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hans
+scenario: 某市税务机构购买了一套商业软件。在支付最后一个里程碑款项前，机构审计人员验证应用生成的数字签名是否符合州法规，IT 运维人员则验证备份恢复和故障转移流程。
+question: 这里体现了哪两种验收测试？
+options:
+- id: a
+  text: 市民开展 Beta 测试，供应商开展组件测试。
+- id: b
+  text: 审计人员开展监管验收测试，IT 运维人员开展运维验收测试。
+- id: c
+  text: 契约单元测试和系统集成测试。
+- id: d
+  text: Alpha 测试和维护回归测试。
+answer:
+- b
+explanation:
+  correct: 审计人员验证法定合规性，属于监管验收测试。运维人员检查备份、恢复和故障转移就绪情况，属于运维验收测试（OAT）。
+  wrong:
+    a: 执行法规和故障转移检查的内部审计人员及 IT 运维人员，不代表市民 Beta 测试或供应商单元测试。
+    c: 单元测试和系统集成测试处于生命周期较早阶段，不关注法规签核或运维就绪情况。
+    d: Alpha 测试是在供应商场所进行的试用，维护测试则是在部署后针对变更、迁移或退役开展。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

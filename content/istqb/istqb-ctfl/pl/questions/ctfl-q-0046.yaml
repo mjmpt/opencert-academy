@@ -1,0 +1,56 @@
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: pl
+scenario: Programista informuje, że testy jednostkowe kalkulatora opłat za płatności osiągnęły 100% pokrycia instrukcji, i
+  twierdzi, że sprawdzanie wyników warunków jest zbędne.
+question: "Zgodnie z testowaniem białoskrzynkowym CTFL v4.0 osiągnięcie 100% pokrycia ____ (wpisz termin w języku angielskim) gwarantuje 100% pokrycia instrukcji, natomiast 100% pokrycia instrukcji nie gwarantuje odwrotnej zależności."
+options:
+- id: a
+  text: smoke
+- id: b
+  text: branch
+- id: c
+  text: checklist
+- id: d
+  text: boundary
+answer:
+- b
+explanation:
+  correct: 'Pokrycie gałęzi jest silniejsze niż pokrycie instrukcji i je obejmuje: wykonanie każdego wyniku gałęzi warunkowej
+    powoduje wykonanie każdej osiągalnej instrukcji. Wykonanie wszystkich instrukcji może natomiast pominąć puste lub domyślne
+    gałęzie False.'
+  wrong:
+    a: Testy dymne sprawdzają podstawową sprawność kompilacji i nie obejmują pokrycia instrukcji.
+    c: Testowanie oparte na listach kontrolnych jest techniką opartą na doświadczeniu, a nie miarą pokrycia kodu.
+    d: Analiza wartości brzegowych jest techniką czarnoskrzynkową dotyczącą zakresów danych wejściowych, a nie instrukcji
+      kodu.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- branch
+fold_case: true

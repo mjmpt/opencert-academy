@@ -1,0 +1,55 @@
+id: ctfl-q-0033
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Peninjau menyelesaikan persiapan individual untuk tinjauan teknis spesifikasi webhook pembayaran dan mencatat 14
+  potensi anomali. Tim bertemu untuk membahasnya, menyepakati perubahan yang diperlukan, lalu penulis memperbarui spesifikasi.
+  Satu langkah penting masih harus dilakukan sebelum tinjauan ditutup secara formal.
+question: Menurut proses tinjauan CTFL v4.0, aktivitas apa yang berlangsung untuk memverifikasi penyelesaian dan mengumpulkan
+  metrik?
+options:
+- id: a
+  text: Mengulang tinjauan individual dari awal untuk modul yang tidak terkait.
+- id: b
+  text: Memastikan anomali diselesaikan dengan benar, memverifikasi kriteria keluar, dan memperbarui status produk kerja (perbaikan
+    dan pelaporan).
+- id: c
+  text: Menunggu keluhan pelanggan untuk mengetahui apakah perbaikan berhasil.
+- id: d
+  text: Lewati konfirmasi dan langsung merge karena penulis sudah menyimpan perubahan.
+answer:
+- b
+explanation:
+  correct: Dalam proses tinjauan formal (perencanaan, inisiasi tinjauan, tinjauan individual, komunikasi dan analisis, perbaikan
+    dan pelaporan), tahap akhir memastikan setiap anomali ditangani, memeriksa kriteria keluar, memperbarui status cacat/produk
+    kerja, dan mengumpulkan metrik tinjauan.
+  wrong:
+    a: Meninjau ulang modul yang tidak terkait membuang upaya di luar cakupan tinjauan yang ditetapkan.
+    c: Menunggu keluhan pelanggan menggagalkan tujuan pencegahan pengujian statis.
+    d: Menutup tinjauan tanpa memeriksa perbaikan dan kriteria keluar dapat meloloskan perubahan yang belum diverifikasi atau
+      belum lengkap.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/verification
+  title: 'NIST CSRC Glossary: Verification'
+  checked: '2026-12-30'
+  expect:
+  - verification
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

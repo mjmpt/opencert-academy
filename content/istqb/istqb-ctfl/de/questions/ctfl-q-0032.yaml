@@ -1,0 +1,51 @@
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Code- und Entwurfsreviews eines Fintech-Teams dauern regelmäßig zu lange, werden angespannt und übersehen offensichtliche
+  Grenzwertfehler in Abrechnungsformeln.
+question: Welche ZWEI Praktiken gelten nach CTFL v4.0 als Erfolgsfaktoren für wirksame Reviews? Wählen Sie ZWEI aus.
+options:
+- id: a
+  text: Vor Beginn klare Reviewziele und messbare Abschlusskriterien festlegen.
+- id: b
+  text: Große Arbeitsergebnisse in kleine Abschnitte zerlegen und ausreichend Vorbereitungszeit mit Checklisten einplanen.
+- id: c
+  text: Spezifikationen mit 800 Seiten in einer einzigen Nachmittagssitzung bündeln, um weitere Treffen zu vermeiden.
+- id: d
+  text: Die Leitung anhand der Anzahl von Auffälligkeiten die Gehälter einzelner Entwickler einstufen lassen.
+answer:
+- a
+- b
+explanation:
+  correct: Wirksame Reviews legen klare Ziele und Abschlusskriterien fest, teilen Arbeitsergebnisse in handhabbare Abschnitte,
+    ermöglichen genügend individuelle Vorbereitung und verwenden auf relevante Fehlertypen abgestimmte Checklisten.
+  wrong:
+    c: Zu große Dokumente in einer Sitzung überfordern Reviewer. Ermüdung senkt die Wirksamkeit bei der Fehlererkennung deutlich.
+    d: Eine strafende Verwendung der Fehlerzahlen zerstört Vertrauen und hält Beteiligte von ehrlicher, gründlicher Berichterstattung
+      ab.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+  title: 'GitHub Docs: About Pull Request Reviews'
+  checked: '2026-12-30'
+  expect:
+  - pull request
+  - review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

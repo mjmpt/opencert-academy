@@ -1,0 +1,54 @@
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pl
+scenario: W ciągu czterech ostatnich wydań platformy handlu elektronicznego nocny zestaw regresji był uruchamiany bez zmian.
+  Od sześciu tygodni nie wykryto nowych defektów, ale klienci nadal zgłaszają problemy z kasą w nowo dodanych przepływach
+  kuponów.
+question: Która zasada testowania najlepiej wyjaśnia, dlaczego istniejący zestaw regresji przestał wykrywać nowe defekty?
+options:
+- id: a
+  text: Testowanie wyczerpujące jest niemożliwe.
+- id: b
+  text: Błędne przekonanie o braku defektów.
+- id: c
+  text: Defekty grupują się.
+- id: d
+  text: Testy się zużywają.
+answer:
+- d
+explanation:
+  correct: Zasada „testy się zużywają”, dawniej nazywana paradoksem pestycydów, mówi, że powtarzanie tych samych niezmienionych
+    testów w końcu przestaje ujawniać nowe defekty. Testy trzeba przeglądać, aktualizować i rozszerzać, aby objęły zmieniony
+    kod i nowe ryzyka.
+  wrong:
+    a: Testowanie wyczerpujące dotyczy niemożności sprawdzenia każdej kombinacji danych wejściowych, a nie utraty skuteczności
+      przez niezmieniony zestaw z upływem czasu.
+    b: Błędne przekonanie o braku defektów ostrzega, że bezbłędne oprogramowanie nadal może być bezużyteczne, jeśli nie zaspokaja
+      potrzeb użytkowników.
+    c: Grupowanie defektów oznacza, że większość z nich znajduje się w niewielkiej części modułów.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://sre.google/sre-book/testing-reliability/
+  title: 'Google SRE Book: Testing for Reliability'
+  checked: '2026-12-30'
+  expect:
+  - unit test
+  - regression
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

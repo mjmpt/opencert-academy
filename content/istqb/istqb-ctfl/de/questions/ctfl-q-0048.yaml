@@ -1,0 +1,52 @@
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Eine Testerin startet einen frischen Build einer SaaS-Kalenderanwendung. Sie legt eine 90-minütige Test-Charta für
+  wiederkehrende Einladungen über die Sommerzeitumstellung fest und lernt gleichzeitig die Funktion kennen, entwirft Prüfungen,
+  führt sie aus und hält Ergebnisse fest.
+question: Welches Testverfahren wendet sie an?
+options:
+- id: a
+  text: Testen mit Entscheidungstabellen
+- id: b
+  text: Formale Inspektion
+- id: c
+  text: Anweisungsüberdeckung
+- id: d
+  text: Exploratives Testen
+answer:
+- d
+explanation:
+  correct: Beim sitzungsbasierten explorativen Testen werden Testentwurf, Ausführung und Lernen gleichzeitig durchgeführt.
+    Eine zeitlich begrenzte Test-Charta legt Auftrag und Schwerpunkt fest.
+  wrong:
+    a: Beim Testen mit Entscheidungstabellen werden Kombinationen von Geschäftsregeln systematisch vorab in einer Tabelle
+      abgebildet.
+    b: Eine formale Inspektion ist eine strukturierte statische Prüfung und keine interaktive Ausführung.
+    c: Die Anweisungsüberdeckung misst im White-Box-Testen ausgeführte Codezeilen.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

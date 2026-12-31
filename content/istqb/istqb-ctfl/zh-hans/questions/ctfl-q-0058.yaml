@@ -1,0 +1,47 @@
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某货运跟踪项目发现两个问题：（1）货运路线算法可能会算错跨境货物的关税；（2）唯一的数据库架构师将在高峰迁移前两周离职。
+question: 应如何对这两项风险分类？
+options:
+- id: a
+  text: 两项都是产品风险。
+- id: b
+  text: （1）是项目风险；（2）是产品风险。
+- id: c
+  text: 两项都是项目风险。
+- id: d
+  text: （1）是产品风险；（2）是项目风险。
+answer:
+- d
+explanation:
+  correct: 产品风险关系到软件质量特性（关税计算错误会损害产品功能正确性）。项目风险影响进度、人员、预算或交付能力（唯一的数据库架构师离职）。
+  wrong:
+    a: 关键员工离职会威胁项目交付和排期，因此属于项目风险，而不是软件质量缺陷。
+    b: 这颠倒了两个定义。
+    c: 关税计算错误直接构成产品质量风险。
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

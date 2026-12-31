@@ -1,0 +1,52 @@
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: 'Une API de consignes colis accepte des poids en kilogrammes entiers et applique ces règles : moins de 1 kg est
+  refusé ; de 1 à 5 kg, tarif Petit ; de 6 à 15 kg, tarif Moyen ; de 16 à 30 kg, tarif Grand ; plus de 30 kg est refusé.'
+question: Quel ensemble d’entrées atteint une couverture de partition d’équivalence de 100 % (partitions valides et invalides)
+  avec le nombre minimal de tests ?
+options:
+- id: a
+  text: 3, 10, 22
+- id: b
+  text: 0, 3, 10, 22, 31
+- id: c
+  text: 0, 1, 5, 6, 15, 16, 30, 31
+- id: d
+  text: 1, 6, 16, 31
+answer:
+- b
+explanation:
+  correct: 'Il existe 5 partitions d’équivalence : invalide basse (<1), Petit (1..5), Moyen (6..15), Grand (16..30) et invalide
+    haute (>30). Un représentant par partition donne {0, 3, 10, 22, 31}, soit une couverture EP de 100 % avec exactement 5
+    tests.'
+  wrong:
+    a: Les deux partitions invalides (<1 et >30) manquent. La couverture EP n’est que de 3/5 (60 %).
+    c: Cet ensemble teste 8 valeurs près des limites, soit plus que les 5 nécessaires pour couvrir les partitions EP.
+    d: La partition invalide basse (<1) manque. La couverture EP est de 4/5 (80 %).
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

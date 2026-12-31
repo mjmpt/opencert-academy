@@ -1,0 +1,54 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: it
+scenario: 'Considera questo frammento di riordino per un magazzino con due decisioni: `read stock; if (stock < 10) { send_alert(''low'');
+  if (stock == 0) { block_orders(); } } log_check();`. Supponi che ogni `if` abbia due esiti di ramo (True e False), per un
+  totale di 4 esiti.'
+question: Qual è il numero minimo di casi di test necessari per ottenere rispettivamente il 100% di copertura delle istruzioni
+  e il 100% di copertura dei rami?
+options:
+- id: a
+  text: 1 per la copertura delle istruzioni; 2 per la copertura dei rami.
+- id: b
+  text: 1 per la copertura delle istruzioni; 3 per la copertura dei rami.
+- id: c
+  text: 2 per la copertura delle istruzioni; 3 per la copertura dei rami.
+- id: d
+  text: 3 per la copertura delle istruzioni; 4 per la copertura dei rami.
+answer:
+- b
+explanation:
+  correct: Un test (`stock=0`) esegue ogni istruzione (copertura delle istruzioni del 100%), perché vengono eseguiti i corpi
+    di entrambi gli `if`. Tuttavia, `stock=0` copre solo D1-True e D2-True (2/4 = 50% di copertura dei rami). Aggiungendo
+    `stock=5` (D1-True, D2-False) e `stock=15` (D1-False) si coprono tutti e 4 gli esiti, quindi servono 3 test per il 100%.
+  wrong:
+    a: Nessuna coppia di test può coprire tutti e tre i percorsi mutuamente esclusivi (D1-False, D1-True/D2-False e D1-True/D2-True).
+    c: Per il 100% di copertura delle istruzioni basta un test (`stock=0`), non 2.
+    d: Né la copertura delle istruzioni né quella dei rami richiede rispettivamente 3 o 4 test; i minimi sono 1 e 3.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

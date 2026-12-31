@@ -1,0 +1,54 @@
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: 'Une responsable produit rédige un élément du backlog : « En tant que répartiteur de flotte, je veux filtrer les
+  expéditions en retard afin de pouvoir réacheminer rapidement les conducteurs. » Pendant le raffinement, l’équipe vérifie
+  si la story est indépendante, négociable, utile, estimable, petite et testable (INVEST).'
+question: Quel est le rôle de l’acronyme INVEST dans les approches de test fondées sur la collaboration ?
+options:
+- id: a
+  text: Il vérifie si le code source réussit les analyses statiques de sécurité.
+- id: b
+  text: Il évalue la qualité d’une story utilisateur afin que l’équipe confirme qu’elle est claire et testable avant le développement.
+- id: c
+  text: Il calcule des pourcentages de couverture des branches à partir de rapports JUnit.
+- id: d
+  text: Il remplace les critères d’acceptation par des scripts de charge automatisés.
+answer:
+- b
+explanation:
+  correct: Les critères INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) aident les équipes à rédiger
+    des stories utilisateur collaboratives qui apportent une valeur claire et peuvent être vérifiées concrètement pendant
+    le sprint. Ils servent à évaluer la qualité d’une story avant son développement.
+  wrong:
+    a: INVEST évalue les stories du backlog, pas les analyses statiques de sécurité du code.
+    c: Les rapports XML JUnit consignent les résultats des tests unitaires automatisés, pas les attributs INVEST d’une story.
+    d: Les bonnes stories utilisateur sont associées à des critères d’acceptation explicites au lieu d’être remplacées par
+      des scripts de charge.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

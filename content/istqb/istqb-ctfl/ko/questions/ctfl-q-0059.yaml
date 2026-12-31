@@ -1,0 +1,49 @@
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ko
+scenario: 모바일 뱅킹 릴리스의 위험 분석에서 팀은 발생 가능성(1~5)과 영향도(1~5)로 위험 점수를 매깁니다. 위험 X(구형 태블릿의 UI 글꼴 커닝)는 발생 가능성 4, 영향도 1로 점수는 4입니다. 위험
+  Y(네트워크 단절 시 이중 출금)는 발생 가능성 2, 영향도 5로 점수는 10입니다.
+question: 위험 분석과 통제에 관한 설명 중 옳은 것을 두 개 고르십시오.
+options:
+- id: a
+  text: 위험 수준은 발생 가능성과 영향도를 결합해 결정되므로 위험 Y가 위험 X보다 위험 노출도가 높다.
+- id: b
+  text: 집중 테스트로 위험을 완화하면 결함이 빠져나가더라도 영향이 발생할 가능성이 모두 사라진다.
+- id: c
+  text: 발생 가능성이 낮고 금전적 영향이 치명적인 위험은 테스트 계획에서 항상 무시해야 한다.
+- id: d
+  text: 팀은 위험 수준에 비례해 완화(테스트), 수용, 이전 또는 비상 계획과 같은 위험 통제 조치를 적용할 수 있다.
+answer:
+- a
+- d
+explanation:
+  correct: '위험 수준은 발생 가능성과 영향도를 결합해 산정합니다(여기서는 위험 Y=10, 위험 X=4). 위험 통제에서는 각 위험 수준에 맞춰 테스트를 통한 완화, 수용, 이전(예: 보험), 비상 계획 등의
+    대응을 선택합니다.'
+  wrong:
+    b: 테스트는 일반적으로 결함이 운영 환경에 도달할 가능성을 낮춥니다. 실패가 발생했을 때의 업무 영향 자체를 직접 바꾸지는 않습니다.
+    c: 치명적인 영향이 예상되는 위험은 발생 가능성이 낮아 보여도 강한 완화 조치와 모니터링이 필요합니다.
+sources:
+- url: https://csrc.nist.gov/glossary/term/risk_management
+  title: 'NIST CSRC Glossary: Risk Management'
+  checked: '2026-12-30'
+  expect:
+  - risk management
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

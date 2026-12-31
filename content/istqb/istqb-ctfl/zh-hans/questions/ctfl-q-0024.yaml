@@ -1,0 +1,47 @@
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 某企业 ERP 供应商宣布旧版薪资模块即将停止服务。客户必须将七年的加密工资单归档到独立的合规保管库，并验证模块退役后历史报告仍可读取。
+question: 此情境适用哪种维护测试触发因素？
+options:
+- id: a
+  text: 紧急热修复变更
+- id: b
+  text: 全新开发
+- id: c
+  text: 退役
+- id: d
+  text: Alpha 验收测试
+answer:
+- c
+explanation:
+  correct: 系统或模块退役会触发维护测试，重点检查数据迁移、长期归档、恢复验证，以及保留接口或历史报告是否仍可正常使用。
+  wrong:
+    a: 这是计划中的模块停用，不是意外发生的紧急代码修复。
+    b: 全新开发是从头构建新系统，而不是维护现有系统。
+    d: Alpha 测试是在内部评估发布前产品，不负责验证退役模块的归档和关闭。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  title: 'NIST CSRC Glossary: Software Development Life Cycle'
+  checked: '2026-12-30'
+  expect:
+  - software development life cycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

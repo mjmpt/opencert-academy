@@ -1,0 +1,55 @@
+id: dp600-q-0040
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一位开发人员从另一种云数据仓库迁移过来，尝试在 Fabric Data Warehouse 中创建物化视图，以预先计算并自动物理缓存每日收入汇总。
+question: 开发人员应在 Fabric Data Warehouse 中怎么做？
+options:
+- id: a
+  text: 将预计算的汇总写入物理表，并通过管道中的存储过程使用 CTAS 或 DELETE/INSERT 刷新该表。
+- id: b
+  text: 在标准视图中添加 `WITH SCHEMABINDING`，然后在其上创建聚集索引。
+- id: c
+  text: 在事实表上启用触发器，使其在每次插入行时重新计算视图。
+- id: d
+  text: 创建递归 CTE 视图以永久缓存结果。
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse 不支持物化视图（也不支持触发器）。若需要预先计算的汇总结果，应将结果物化到物理表中，再通过存储过程或 Spark notebook 刷新该表。
+  wrong:
+    b: Fabric Data Warehouse 不支持索引视图或物化视图。
+    c: Fabric Data Warehouse 将数据库触发器列为不支持的功能。
+    d: Fabric Data Warehouse 不支持递归查询，而且 CTE 不会持久化缓存结果。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - materialized views
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql?view=fabric
+  title: CREATE PROCEDURE (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create procedure
+  - stored procedure
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/stored-procedure-activity
+  title: Use the stored procedure activity (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - stored procedure activity
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

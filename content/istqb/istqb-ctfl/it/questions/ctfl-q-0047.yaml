@@ -1,0 +1,53 @@
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: it
+scenario: Uno strumento di copertura segnala il 100% di copertura dei rami nei test unitari di un servizio di instradamento
+  flotte. Una settimana dopo il lancio emerge un difetto grave perché una regola obbligatoria di prezzo maggiorato non è mai
+  stata codificata.
+question: Quale limite fondamentale della copertura white-box mette in evidenza questo incidente?
+options:
+- id: a
+  text: Gli strumenti di copertura non misurano le istruzioni `if` nei linguaggi compilati.
+- id: b
+  text: La copertura dei rami al 100% obbliga i test a essere lenti nelle pipeline CI.
+- id: c
+  text: La copertura dei rami può rilevare difetti solo nel codice implementato e non può rivelare funzionalità mancanti o
+    requisiti omessi.
+- id: d
+  text: Il test white-box richiede di disabilitare tutti i test di accettazione black-box.
+answer:
+- c
+explanation:
+  correct: Le tecniche white-box analizzano solo il codice che esiste davvero. Non possono rilevare difetti di omissione,
+    per esempio un requisito mai implementato; per trovare la logica mancante serve anche il test black-box basato sulle specifiche.
+  wrong:
+    a: Gli strumenti di copertura gestiscono i rami condizionali sia nei linguaggi interpretati sia in quelli compilati.
+    b: La misura della copertura non spiega una regola aziendale omessa.
+    d: Le tecniche white-box e black-box si completano e vanno combinate.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/
+  title: Coverage.py Documentation
+  checked: '2026-12-30'
+  expect:
+  - code coverage
+  - branch coverage
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

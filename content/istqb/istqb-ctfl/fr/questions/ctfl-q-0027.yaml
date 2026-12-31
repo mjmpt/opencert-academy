@@ -1,0 +1,55 @@
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un pipeline CI exécute un analyseur statique sur chaque pull request d’un service de facturation Python. Sans lancer
+  l’application, il signale une branche d’exception inaccessible et une requête SQL non paramétrée.
+question: Comment ce contrôle est-il classé et en quoi diffère-t-il des tests dynamiques ?
+options:
+- id: a
+  text: C’est un test dynamique parce qu’il s’exécute automatiquement dans le pipeline CI.
+- id: b
+  text: C’est un test statique qui détecte directement des anomalies dans le code sans l’exécuter et complète les tests dynamiques.
+- id: c
+  text: C’est un test d’utilisabilité qui évalue la satisfaction des utilisateurs finaux avec les écrans de facturation.
+- id: d
+  text: Il remplace entièrement les tests dynamiques, donc les tests d’intégration ne sont plus nécessaires.
+answer:
+- b
+explanation:
+  correct: Le test statique examine des produits d’activités, par des revues ou des outils d’analyse statique, sans exécuter
+    le code. Il révèle directement des défauts, comme du code inaccessible ou des risques d’injection SQL. Il complète le
+    test dynamique, qui détecte des défaillances pendant l’exécution.
+  wrong:
+    a: L’automatisation ne rend pas à elle seule un contrôle dynamique. C’est l’exécution de l’objet de test qui distingue
+      le test dynamique du test statique.
+    c: Le test d’utilisabilité évalue la facilité d’utilisation d’une interface en fonctionnement, et non les motifs présents
+      dans le code source.
+    d: Le test statique n’observe pas le comportement à l’exécution, comme les délais d’attente réseau ou les performances
+      en charge. Le test dynamique reste donc essentiel.
+sources:
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: 'OWASP: Source Code Analysis Tools'
+  checked: '2026-12-30'
+  expect:
+  - static analysis
+  - source code
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: 'DORA: Continuous Integration Capability'
+  checked: '2026-12-30'
+  expect:
+  - continuous integration
+  - automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

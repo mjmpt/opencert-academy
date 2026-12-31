@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 数据分析师需要在 Microsoft Fabric 工作区的 Lakehouse explorer 中浏览原始 Parquet 文件，并使用 Apache Spark 笔记本直接查询 Delta 表。该分析师不需要删除工作区或管理 Git 连接。
+question: 应分配哪个最低工作区角色，才能授予该分析师对 lakehouse 的 Spark 和 Lakehouse explorer 读取权限？
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: 工作区 Contributor 会授予通过 OneLake API、Apache Spark 和 Lakehouse explorer 使用的 ReadAll 权限，并提供创建笔记本和管道的能力，但不会授予 Member 或 Admin 的管理操作权限。
+  wrong:
+    a: Viewer 仅授予通过 TDS 终结点使用 T-SQL 读取数据的能力（ReadData），不会授予浏览 Lakehouse explorer 文件或通过 Spark 读取数据所需的 ReadAll 权限。
+    c: Member 包含额外的共享和角色分配权限，超过此处所需的最低工作区角色。
+    d: Admin 会授予删除工作区、连接 Git 和管理其他 Admin 的权限，远超最小特权要求。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

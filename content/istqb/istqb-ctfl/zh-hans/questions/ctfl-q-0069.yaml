@@ -1,0 +1,47 @@
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 在公司的公开定价页面上，首席执行官的姓氏在页脚中拼错了。与此同时，一个罕见的数据库死锁导致 2% 的企业账户夜间结算崩溃，不过手动重新运行可以恢复。
+question: 在这种情况下，通常应如何区分缺陷优先级（业务紧迫性）和严重程度（技术影响）？
+options:
+- id: a
+  text: 页脚拼写错误的严重程度高、优先级低；死锁的严重程度低、优先级高。
+- id: b
+  text: 出于品牌原因，页脚拼写错误的严重程度可能较低而优先级较高；死锁的严重程度较高，其优先级应根据运营风险评估。
+- id: c
+  text: 严重程度和优先级始终是由 CI 服务器分配的相同数值。
+- id: d
+  text: 只有测试人员可以设定业务优先级，只有高管可以衡量技术崩溃的严重程度。
+answer:
+- b
+explanation:
+  correct: 严重程度衡量缺陷对系统的技术影响（拼写错误较低，结算崩溃较高）。优先级反映修复的业务紧迫性（公开页面上的高管姓名错误虽然技术严重程度低，却可能因品牌原因被优先处理；死锁的优先级则要结合客户受影响范围和替代处理方式的成本来评估）。
+  wrong:
+    a: 页脚中的拼写错误不会造成严重的技术系统故障，而结算崩溃的技术严重程度较高。
+    c: 严重程度和优先级代表相互独立的维度，两者经常不同。
+    d: 测试人员通常评估技术严重程度，业务相关方或产品负责人则协作确定优先级。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/defect
+  title: 'NIST CSRC Glossary: Defect'
+  checked: '2026-12-30'
+  expect:
+  - defect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

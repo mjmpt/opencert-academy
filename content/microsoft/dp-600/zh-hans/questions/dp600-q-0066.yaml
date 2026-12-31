@@ -1,0 +1,54 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 分析工程师在 Power BI Desktop 中打开 DAX 查询视图，并希望将表表达式 `SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])`
+  作为独立查询执行。
+question: 要返回结果表，必须在 `____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` 中用哪个关键字替换空白？
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: 每条有效的 DAX 查询都必须包含 `EVALUATE` 语句，后接一个表表达式，用于指定查询返回的数据。
+  wrong:
+    a: '`DEFINE` 是可选的，可在 `EVALUATE` 之前声明查询范围内的度量值、变量、表或列。'
+    c: '`ORDER BY` 是可选的，用于对前面的 `EVALUATE` 语句输出进行排序。'
+    d: '`RETURN` 与 DAX 表达式中的 `VAR` 配合使用，不用于启动顶层查询结果表。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

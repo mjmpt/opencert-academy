@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: "Ein automatisierter API-Test meldet eine unerwartete Abweichung bei der Währungsrundung. Der Tester erstellt einen sachlichen, ruhigen Defektbericht mit den genauen Eingaben, Dezimalwerten und erwarteten Ledger-Regeln. Dabei vermeidet er Schuldzuweisungen an den Entwickler des Handlers."
+question: "Welche grundlegende Testfähigkeit zeigt der Tester?"
+options:
+  - { id: a, text: "Blinde Befolgung statischer Analysevorgaben ohne Untersuchung des Kontexts." }
+  - { id: b, text: "Kommunikation zwischen QA und Entwicklung durch Übergaben ausschließlich per Ticket beenden." }
+  - { id: c, text: "Höfliche, konstruktive Kommunikation und professionelles Taktgefühl beim Melden von Defekten." }
+  - { id: d, text: "Alle Rundungsprobleme bis nach der Produktionsbereitstellung aufschieben." }
+answer: [c]
+explanation:
+  correct: "Effektive Tester verbinden analytische Genauigkeit mit konstruktiver Kommunikation. Sie berichten sachlich, ohne Personen anzugreifen, damit Befunde angenommen und zügig behoben werden."
+  wrong:
+    a: "Der Tester untersucht das Laufzeitverhalten sorgfältig und vertraut nicht blind einer Werkzeugmeldung."
+    b: "Gute Tester fördern offene Zusammenarbeit, statt Entwickler hinter Tickets abzuschotten."
+    d: "Bekannte finanzielle Rundungsdefekte bis zur Produktion aufzuschieben, würde ein erhebliches Kunden- und Compliance-Risiko verursachen."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

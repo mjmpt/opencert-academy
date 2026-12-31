@@ -1,0 +1,54 @@
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: id
+scenario: Sebuah dinas pajak kota membeli paket perangkat lunak komersial. Sebelum membayar tahap akhir, auditor dinas memverifikasi
+  bahwa aplikasi menghasilkan tanda tangan digital yang sesuai aturan perundangan negara bagian, sedangkan staf operasi TI
+  memverifikasi prosedur pemulihan cadangan dan failover.
+question: Dua bentuk pengujian penerimaan apa yang ditunjukkan di sini?
+options:
+- id: a
+  text: Pengujian beta oleh warga dan pengujian komponen oleh vendor.
+- id: b
+  text: Pengujian penerimaan regulasi oleh auditor dan pengujian penerimaan operasional oleh operasi TI.
+- id: c
+  text: Pengujian unit kontraktual dan pengujian integrasi sistem.
+- id: d
+  text: Pengujian alfa dan pengujian regresi pemeliharaan.
+answer:
+- b
+explanation:
+  correct: Auditor yang memverifikasi kepatuhan terhadap peraturan menjalankan pengujian penerimaan regulasi. Staf operasi
+    yang memeriksa kesiapan pencadangan, pemulihan, dan failover menjalankan pengujian penerimaan operasional (OAT).
+  wrong:
+    a: Auditor internal dan operasi TI yang melakukan pemeriksaan peraturan serta failover bukan pengujian beta warga atau
+      pengujian unit vendor.
+    c: Pengujian unit dan integrasi sistem terjadi lebih awal dalam siklus hidup dan tidak berfokus pada persetujuan regulasi
+      atau kesiapan operasional.
+    d: Pengujian alfa adalah uji coba di lokasi vendor, sedangkan pengujian pemeliharaan dilakukan setelah deployment untuk
+      perubahan, migrasi, atau penghentian.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/validation
+  title: 'NIST CSRC Glossary: Validation'
+  checked: '2026-12-30'
+  expect:
+  - validation
+  - confirmation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

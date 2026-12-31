@@ -1,0 +1,48 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 一名 Fabric 分析工程师在一个包含 5 亿行的 Lakehouse Delta 表上配置 Direct Lake 语义模型。管理层询问 Direct Lake 模型的刷新与计划 Import 刷新有何不同，以及列数据何时实际进入内存。
+question: 哪项陈述准确描述了 Direct Lake 中的框架化（framing）和转码（transcoding）？
+options:
+- id: a
+  text: Direct Lake 刷新（框架化）只需数秒即可更新指向 Delta 表版本的元数据指针；查询时按需将列加载到 VertiPaq 内存中（转码）。
+- id: b
+  text: 框架化会在计划刷新窗口内将 OneLake 的所有行复制到永久 Import 缓存，因此之后查询不再访问 Parquet 文件。
+- id: c
+  text: 转码会将每个 DAX 度量值转换为 T-SQL，并将查询结果存储在 SQL 分析终结点仓库中。
+- id: d
+  text: Direct Lake 要求每晚执行完整的 `ProcessFull` 行重新加载，因为无法自动逐出列或从 OneLake 重新加载列。
+answer:
+- a
+explanation:
+  correct: 在 Direct Lake 中，框架化是一种快速且成本低的元数据操作，它将语义模型指向最新的 Delta Lake 事务日志版本，而不会复制表行。转码会根据查询需要，从 Delta Parquet 文件中按需将特定列加载到
+    VertiPaq 内存中；在内存压力下，闲置列可以被逐出，之后再重新加载。
+  wrong:
+    b: 在刷新期间复制每一行描述的是 Import 模式，不是 Direct Lake 框架化。
+    c: 转码会将 Delta Parquet 列直接读入 VertiPaq 内存结构，而不是将 DAX 转换为 T-SQL。
+    d: Direct Lake 支持自动或以编程方式进行元数据框架化，并会自动逐出和重新加载列，不需要每晚完整重新加载所有行。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

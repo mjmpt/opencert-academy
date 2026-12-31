@@ -1,0 +1,62 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: 'Ein Import-Semantikmodell mit 60 Millionen Verkaufszeilen belegt 8.5 GB Arbeitsspeicher in VertiPaq. Bei der Prüfung
+  fallen drei Probleme auf: Auto date/time ist für 12 Datumsspalten aktiviert, eine ungenutzte 38 Zeichen lange Spalte `TransactionGUID`
+  wird in die Faktentabelle importiert, und `OrderDateTime` speichert Millisekunden, obwohl Berichte nur Datum und Stunde
+  auswerten.'
+question: Welche Kombination von Datenreduzierungsmaßnahmen verringert den Speicherbedarf des Modells am stärksten, ohne die
+  benötigten Berichte zu beeinträchtigen?
+options:
+- id: a
+  text: Wandeln Sie alle numerischen Spalten in Text um, damit VertiPaq durchgehend Hashcodierung verwendet, und aktivieren
+    Sie Auto date/time für jede Tabelle.
+- id: b
+  text: Entfernen Sie `TransactionGUID`, teilen Sie `OrderDateTime` in separate Spalten `Date` und gerundete `Hour` auf und
+    deaktivieren Sie Auto date/time zugunsten einer einzelnen als Datumstabelle markierten `Date`-Tabelle.
+- id: c
+  text: Fügen Sie berechnete Spalten hinzu, die `OrderDateTime` als formatierte Zeichenfolgen duplizieren, und erhöhen Sie
+    die geplante Aktualisierung auf viermal täglich.
+- id: d
+  text: Ersetzen Sie die einzelne `Date`-Dimension durch zwölf separate lokale Datumstabellen, die jeweils mit einer Faktspalte
+    für Datum verknüpft sind.
+answer:
+- b
+explanation:
+  correct: Entfernen einer ungenutzten GUID-Spalte mit hoher Kardinalität, Aufteilen hochpräziser `DateTime`-Werte in Spalten
+    `Date` und `Hour` mit niedriger Kardinalität sowie Deaktivieren von Auto date/time (wodurch 12 ausgeblendete Kalendertabellen
+    entfallen) sorgen für erhebliche Einsparungen bei Wörterbüchern und Segmentkomprimierung, ohne die Analyseanforderungen
+    zu beeinträchtigen. Der VertiPaq-Speicherbedarf hängt stark von der Kardinalität der Spalten und der Anzahl der Tabellen
+    ab.
+  wrong:
+    a: Die Umwandlung von Zahlen in Text vergrößert das Wörterbuch und verhindert numerische Berechnungen. Auto date/time
+      erhöht außerdem den Umfang ausgeblendeter Tabellen.
+    c: Berechnete Textspalten benötigen zusätzlichen Arbeitsspeicher und lassen sich meist schlechter komprimieren als aus
+      der Quelle importierte Ganzzahl- oder Datumsspalten. Eine häufigere Aktualisierung verringert die Modellgröße nicht.
+    d: Zwölf separate Datumstabellen erzeugen genau den zusätzlichen Aufwand durch Tabellen, der durch das Entfernen der Auto-date/time-Tabellen
+      vermieden werden soll.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: 'Un portail de santé évalue trois conditions binaires pour renouveler une ordonnance en ligne : C1 (identité du
+  patient vérifiée), C2 (renouvellements restants > 0) et C3 (médicament non contrôlé). Si C1 est False, la demande est toujours
+  refusée, quels que soient C2 et C3. Si C1 est True et C2 est False, elle est refusée quels que soient C3. Si C1 et C2 sont
+  True, C3=True entraîne l’approbation automatique et C3=False l’envoie au médecin.'
+question: Combien de colonnes (règles) comporte la table de décision réduite par rapport à la table complète ?
+options:
+- id: a
+  text: 3 règles réduites contre 6 règles complètes
+- id: b
+  text: 4 règles réduites contre 8 règles complètes
+- id: c
+  text: 5 règles réduites contre 8 règles complètes
+- id: d
+  text: 6 règles réduites contre 12 règles complètes
+answer:
+- b
+explanation:
+  correct: 'Avec 3 conditions binaires, la table complète contient 2^3 = 8 règles. En regroupant les combinaisons indifférentes,
+    il reste 4 règles : (F,-,-) refus (4 combinaisons), (T,F,-) refus (2), (T,T,T) approbation automatique (1) et (T,T,F)
+    examen médical (1). Total : 4+2+1+1 = 8.'
+  wrong:
+    a: Trois conditions binaires donnent 8 combinaisons complètes, pas 6, et quatre règles distinctes après regroupement.
+    c: C1=F regroupe quatre lignes en une règle et (T,F,-) deux lignes en une, soit exactement 4 règles, pas 5.
+    d: Trois conditions binaires ne peuvent pas produire 12 combinaisons.
+sources:
+- url: https://csrc.nist.gov/glossary/term/black_box_testing
+  title: 'NIST CSRC Glossary: Black Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - black box testing
+  - functional
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

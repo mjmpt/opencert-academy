@@ -1,0 +1,48 @@
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: 某物流初创公司的 CTO 建议把质量保证部门改名为测试部门，理由是测试与质量保证是可以互换的术语。
+question: 以下哪项解释最能说明测试与质量保证（QA）的区别？
+options:
+- id: a
+  text: 测试关注过程遵循情况，而 QA 只执行自动化回归脚本。
+- id: b
+  text: QA 是面向产品的纠正活动，而测试纯粹以预防为目的。
+- id: c
+  text: 测试是面向产品的质量控制形式，而 QA 是面向过程、以预防为目的的方法。
+- id: d
+  text: QA 只适用于硬件制造，而测试只适用于软件发布。
+answer:
+- c
+explanation:
+  correct: 质量保证（QA）面向过程并以预防为目的，旨在改进开发和测试过程，从而减少缺陷的产生。测试是面向产品的质量控制形式，通过评估软件来发现缺陷并报告质量情况。
+  wrong:
+    a: 这颠倒了两者的职责；QA 关注过程，而测试评估产品。
+    b: 这再次颠倒了两者；QA 面向过程并以预防为目的，而测试是面向产品的质量控制。
+    d: QA 和测试都是软件工程不可缺少的部分，QA 支撑整个组织的质量工作。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/quality_assurance
+  title: 'NIST CSRC Glossary: Quality Assurance'
+  checked: '2026-12-30'
+  expect:
+  - quality assurance
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

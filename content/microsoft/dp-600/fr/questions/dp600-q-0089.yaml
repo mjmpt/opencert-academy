@@ -1,0 +1,59 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur analytique Fabric configure un modèle sémantique Direct Lake sur une table Delta Lakehouse de 500 millions
+  de lignes. La direction demande en quoi l’actualisation de Direct Lake diffère d’une actualisation Import planifiée et à
+  quel moment les données des colonnes sont chargées en mémoire.
+question: Quelle affirmation décrit correctement le cadrage et le transcodage dans Direct Lake ?
+options:
+- id: a
+  text: Une actualisation Direct Lake (cadrage) met à jour uniquement les pointeurs de métadonnées vers les versions des tables
+    Delta en quelques secondes, et les colonnes sont chargées à la demande dans la mémoire VertiPaq (transcodage) lors des
+    requêtes.
+- id: b
+  text: Le cadrage Direct Lake copie chaque ligne depuis OneLake dans un cache Import permanent pendant la fenêtre d’actualisation
+    planifiée, afin qu’aucune requête ne touche ensuite les fichiers Parquet.
+- id: c
+  text: Le transcodage convertit chaque mesure DAX en T-SQL et stocke les résultats des requêtes dans l’entrepôt du point
+    de terminaison d’analytique SQL.
+- id: d
+  text: Direct Lake nécessite chaque nuit un rechargement complet des lignes avec `ProcessFull`, car les colonnes ne peuvent
+    pas être expulsées ni rechargées automatiquement depuis OneLake.
+answer:
+- a
+explanation:
+  correct: Dans Direct Lake, le cadrage est une opération de métadonnées rapide et peu coûteuse qui pointe le modèle sémantique
+    vers la dernière version du journal des transactions Delta Lake, sans copier les lignes de la table. Le transcodage charge
+    à la demande dans la mémoire VertiPaq uniquement les colonnes demandées par les requêtes à partir des fichiers Delta Parquet.
+    En cas de pression mémoire, les colonnes inactives peuvent être expulsées, puis rechargées ultérieurement.
+  wrong:
+    b: La copie de toutes les lignes pendant l’actualisation décrit le mode Import, et non le cadrage Direct Lake.
+    c: Le transcodage lit directement les colonnes Delta Parquet dans les structures en mémoire de VertiPaq ; il ne traduit
+      pas DAX en T-SQL.
+    d: Direct Lake prend en charge le cadrage automatique ou programmatique des métadonnées, ainsi que l’expulsion et le rechargement
+      automatiques des colonnes sans rechargement complet nocturne des lignes.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

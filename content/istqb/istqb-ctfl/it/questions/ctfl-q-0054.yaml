@@ -1,0 +1,53 @@
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: it
+scenario: Un team cloud che gestisce le paghe prepara il piano di test di sistema. Il test manager documenta che i test possono
+  iniziare solo dopo il superamento di tutti gli smoke test automatizzati, il caricamento dei database di staging e l'approvazione
+  dei criteri di accettazione delle user story.
+question: Come si classificano queste precondizioni nella pianificazione dei test secondo CTFL v4.0?
+options:
+- id: a
+  text: Criteri di ingresso
+- id: b
+  text: Criteri di uscita
+- id: c
+  text: Priorità dei difetti
+- id: d
+  text: Lezioni apprese
+answer:
+- a
+explanation:
+  correct: I criteri di ingresso definiscono le precondizioni necessarie per avviare una specifica attività di test. Possono
+    includere il superamento degli smoke test, ambienti pronti, dati di test predisposti e requisiti verificabili. In Agile,
+    sono simili alla Definition of Ready.
+  wrong:
+    b: I criteri di uscita definiscono ciò che deve essere raggiunto per dichiarare conclusa un’attività di test, in modo
+      simile alla Definition of Done.
+    c: La priorità di un difetto indica l’urgenza aziendale di correggere un difetto già segnalato.
+    d: Le lezioni apprese vengono raccolte al termine dei test e non stabiliscono le precondizioni per iniziarli.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

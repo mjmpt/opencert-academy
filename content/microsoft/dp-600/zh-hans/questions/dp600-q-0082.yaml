@@ -1,0 +1,47 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hans
+scenario: 查看单个 Power BI 条形图的业务用户希望使用切片器，动态切换图表 X 轴，在 `Product[Category]`、`Store[Region]` 和 `Channel[SalesChannel]` 之间选择，而无需复制报表页或创建书签。
+question: 应创建哪项语义模型功能，以尽量减少维护工作并满足此要求？
+options:
+- id: a
+  text: 创建一个使用 `NAMEOF()` 引用构建的字段参数，并将其放入视觉对象的轴字段槽和切片器中。
+- id: b
+  text: 创建一个包含三个调用 `SELECTEDMEASURE()` 的计算项的计算组。
+- id: c
+  text: 创建一个返回所选列名称的动态格式字符串。
+- id: d
+  text: 使用复合模型设置，将三个维度表都设为 DirectQuery 模式。
+answer:
+- a
+explanation:
+  correct: 字段参数会使用 `NAMEOF()` 引用生成计算表，让报表读者通过切片器动态切换视觉对象轴、图例或值中的列（维度）或度量值，无需使用书签或重复页面。
+  wrong:
+    b: 计算组会转换度量值表达式，不会替换图表轴上的维度列。
+    c: 动态格式字符串只会更改度量值在视觉对象中的格式。
+    d: 将存储模式更改为 DirectQuery 会影响数据的查询来源，但不会启用切片器中的动态轴切换。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: id
+scenario: CTO sebuah startup logistik mengusulkan untuk mengganti nama departemen penjaminan kualitas menjadi departemen pengujian,
+  dengan alasan bahwa pengujian dan penjaminan kualitas adalah istilah yang dapat dipertukarkan.
+question: Penjelasan mana yang paling tepat memperjelas perbedaan antara pengujian dan penjaminan kualitas (QA)?
+options:
+- id: a
+  text: Pengujian berfokus pada kepatuhan proses, sedangkan QA hanya menjalankan skrip regresi otomatis.
+- id: b
+  text: QA adalah aktivitas korektif yang berorientasi pada produk, sedangkan pengujian sepenuhnya bersifat preventif.
+- id: c
+  text: Pengujian adalah bentuk kendali kualitas yang berorientasi pada produk, sedangkan QA merupakan pendekatan preventif
+    yang berorientasi pada proses.
+- id: d
+  text: QA hanya berlaku pada manufaktur perangkat keras, sedangkan pengujian hanya berlaku pada rilis perangkat lunak.
+answer:
+- c
+explanation:
+  correct: Penjaminan kualitas (QA) berorientasi pada proses dan bersifat preventif. Tujuannya memperbaiki proses pengembangan
+    dan pengujian agar lebih sedikit cacat tercipta. Pengujian adalah bentuk kendali kualitas berorientasi produk yang mengevaluasi
+    perangkat lunak untuk mendeteksi cacat dan melaporkan kualitas.
+  wrong:
+    a: Pernyataan ini membalik kedua peran. QA berfokus pada proses, sedangkan pengujian mengevaluasi produk.
+    b: 'Pernyataan ini juga membalik keduanya: QA berorientasi pada proses dan preventif, sedangkan pengujian adalah kendali
+      kualitas berorientasi produk.'
+    d: QA dan pengujian sama-sama bagian penting rekayasa perangkat lunak, dan QA mendukung kualitas di seluruh organisasi.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/quality_assurance
+  title: 'NIST CSRC Glossary: Quality Assurance'
+  checked: '2026-12-30'
+  expect:
+  - quality assurance
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

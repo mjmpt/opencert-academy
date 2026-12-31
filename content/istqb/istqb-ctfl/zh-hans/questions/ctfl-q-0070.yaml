@@ -1,0 +1,47 @@
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hans
+scenario: '开发人员为 SaaS 计费中的舍入错误推送补丁后，将缺陷 #902 标记为“已修复”。在把缺陷状态更改为“已关闭”之前，QA 工程师必须验证其行为。'
+question: '在标准缺陷工作流中，关闭缺陷 #902 之前必须成功完成哪一步？'
+options:
+- id: a
+  text: 删除原始缺陷报告，让指标看起来更整洁。
+- id: b
+  text: 等到下一次年度财务审计。
+- id: c
+  text: 在包含修复的构建上通过确认测试。
+- id: d
+  text: 把缺陷单重新分配给产品负责人，让其重写用户故事。
+answer:
+- c
+explanation:
+  correct: 开发人员修复缺陷后，必须进行确认测试，也就是在包含修复的新构建中重新测试此前失败的场景，以验证故障确实已解决，然后才能将报告状态改为“已关闭”。
+  wrong:
+    a: 删除缺陷报告会破坏审计历史，并丢失趋势分析数据。
+    b: 缺陷在重新测试通过后、发布周期内即可关闭，不必等到一年之后。
+    d: 只有在需求本身有误时才需要重写用户故事，已确认的常规舍入修复不属于这种情况。
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: 'NIST CSRC Glossary: Root Cause Analysis'
+  checked: '2026-12-30'
+  expect:
+  - root cause analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

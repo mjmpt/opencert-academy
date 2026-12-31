@@ -1,0 +1,56 @@
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: fr
+scenario: 'Considérez cet extrait de réapprovisionnement d’entrepôt avec deux décisions : `read stock; if (stock < 10) { send_alert(''low'');
+  if (stock == 0) { block_orders(); } } log_check();`. Chaque `if` a deux résultats de branche (True et False), soit 4 résultats
+  au total.'
+question: Combien de cas de test au minimum faut-il pour atteindre respectivement 100 % de couverture des instructions et
+  100 % de couverture des branches ?
+options:
+- id: a
+  text: 1 pour la couverture des instructions ; 2 pour celle des branches.
+- id: b
+  text: 1 pour la couverture des instructions ; 3 pour celle des branches.
+- id: c
+  text: 2 pour la couverture des instructions ; 3 pour celle des branches.
+- id: d
+  text: 3 pour la couverture des instructions ; 4 pour celle des branches.
+answer:
+- b
+explanation:
+  correct: Un test (`stock=0`) exécute toutes les instructions (couverture des instructions de 100 %), car les deux blocs
+    `if` s’exécutent. Cependant, `stock=0` ne couvre que D1-True et D2-True (2/4 = 50 % de couverture des branches). En ajoutant
+    `stock=5` (D1-True, D2-False) et `stock=15` (D1-False), les 4 résultats de branche sont couverts. Il faut donc 3 tests
+    pour atteindre 100 %.
+  wrong:
+    a: 'Deux tests ne peuvent couvrir les trois chemins mutuellement exclusifs : D1-False, D1-True/D2-False et D1-True/D2-True.'
+    c: Un seul test (`stock=0`) suffit pour obtenir 100 % de couverture des instructions, pas deux.
+    d: La couverture des instructions et celle des branches ne requièrent pas respectivement 3 et 4 tests ; les minima sont
+      1 et 3.
+sources:
+- url: https://coverage.readthedocs.io/en/latest/branch.html
+  title: Coverage.py Branch Coverage Measurement
+  checked: '2026-12-30'
+  expect:
+  - branch coverage
+  - statement
+- url: https://csrc.nist.gov/glossary/term/white_box_testing
+  title: 'NIST CSRC Glossary: White Box Testing'
+  checked: '2026-12-30'
+  expect:
+  - white box testing
+  - internal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

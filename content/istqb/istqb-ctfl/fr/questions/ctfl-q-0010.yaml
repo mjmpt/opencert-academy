@@ -1,0 +1,52 @@
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un testeur examine le contrat d'une API de suivi de fret et repère les conditions précises à tester, comme les numéros
+  de suivi expirés et les décalages de fuseau horaire, avant de définir des valeurs d'entrée concrètes.
+question: Quelle activité de test le testeur effectue-t-il ?
+options:
+- id: a
+  text: Implémentation des tests
+- id: b
+  text: Exécution des tests
+- id: c
+  text: Clôture des tests
+- id: d
+  text: Analyse des tests
+answer:
+- d
+explanation:
+  correct: L'analyse des tests examine la base de test, par exemple un contrat d'API, pour identifier les caractéristiques
+    testables et définir des conditions de test prioritaires, c'est-à-dire quoi tester.
+  wrong:
+    a: L'implémentation des tests prépare les produits de test, comme les données, scripts et calendriers d'exécution, après
+      la conception.
+    b: L'exécution des tests lance les cas préparés sur l'objet de test et compare les résultats réels aux résultats attendus.
+    c: La clôture des tests archive les produits de test, consigne les enseignements et produit le rapport de clôture après
+      la fin des tests.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)
+  checked: '2026-12-30'
+  expect:
+  - Certified Tester Foundation Level (CTFL) v4.0
+- url: https://csrc.nist.gov/glossary/term/traceability
+  title: 'NIST CSRC Glossary: Traceability'
+  checked: '2026-12-30'
+  expect:
+  - traceability
+  - requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

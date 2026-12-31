@@ -1,0 +1,53 @@
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: CTFL Syllabus v4.0.1 (2024-09-15)
+objective_ids:
+- ctfl-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: id
+scenario: Tim lintas fungsi yang membangun aplikasi loyalitas maskapai menerapkan pendekatan seluruh tim. Pengembang, tester,
+  dan analis bisnis bersama-sama menyempurnakan cerita pengguna, berpasangan untuk otomatisasi pengujian, dan berbagi tanggung
+  jawab atas kualitas.
+question: Pernyataan mana yang secara akurat mencerminkan pendekatan seluruh tim?
+options:
+- id: a
+  text: Pendekatan ini menghilangkan kebutuhan akan pengetahuan pengujian khusus dalam tim.
+- id: b
+  text: Hanya tester khusus yang boleh menulis pemeriksaan otomatis atau melaporkan cacat.
+- id: c
+  text: Pendekatan ini melarang pelibatan spesialis keamanan eksternal saat kesiapan rilis.
+- id: d
+  text: Setiap anggota tim dengan keterampilan yang diperlukan dapat melakukan tugas apa pun, dan semua orang berbagi tanggung
+    jawab atas kualitas.
+answer:
+- d
+explanation:
+  correct: Dalam pendekatan seluruh tim, kualitas dimiliki bersama oleh seluruh tim. Anggota berkolaborasi lintas peran sehingga
+    siapa pun yang memiliki keterampilan yang diperlukan dapat berkontribusi pada tugas apa pun.
+  wrong:
+    a: Keahlian pengujian khusus tetap bernilai untuk memandu strategi berbasis risiko, teknik pengujian, dan pembinaan kualitas.
+    b: Membatasi tugas pengujian hanya kepada tester khusus menciptakan sekat dan bertentangan dengan pendekatan seluruh tim.
+    c: Spesialis independen seperti penguji penetrasi tetap dapat dilibatkan saat independensi tinggi memberi manfaat.
+sources:
+- url: https://agilemanifesto.org/
+  title: Manifesto for Agile Software Development
+  checked: '2026-12-30'
+  expect:
+  - working software
+  - responding to change
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-30'
+  expect:
+  - Definition of Done
+  - Sprint Retrospective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

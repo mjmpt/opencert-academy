@@ -1,0 +1,53 @@
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: fr
+scenario: Un ingénieur crée un raccourci OneLake dans la section `Tables` d’un Lakehouse, vers un dossier ADLS Gen2 contenant
+  des fichiers Delta Parquet valides. Il nomme le raccourci `Regional Sales`. Après actualisation, celui-ci n’apparaît pas
+  comme table interrogeable.
+question: Pourquoi la découverte automatique de table Delta a-t-elle ignoré ce raccourci ?
+options:
+- id: a
+  text: Les raccourcis dans Tables ne peuvent pas référencer le stockage ADLS Gen2.
+- id: b
+  text: Le nom du raccourci contient un espace, interdit dans les noms de tables Delta Lake.
+- id: c
+  text: Il faut d’abord désactiver la mise en cache des raccourcis OneLake pour les raccourcis Delta.
+- id: d
+  text: Les raccourcis OneLake ne peuvent être créés que dans le dossier Files.
+answer:
+- b
+explanation:
+  correct: Le format Delta ne prend pas en charge les noms de table contenant des espaces. OneLake n’inscrit pas comme table
+    Delta un raccourci dont le nom contient un espace ; un nom sans espace, tel que `regional_sales`, résout le problème de
+    découverte.
+  wrong:
+    a: ADLS Gen2 est une cible externe prise en charge pour les raccourcis OneLake dans Files et Tables.
+    c: La mise en cache des raccourcis influe sur les frais de sortie et la latence, pas sur la découverte des tables Delta.
+    d: Les raccourcis sont pris en charge dans les sections Tables et Files d’un Lakehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,57 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: fr
+scenario: Un modèle sémantique compte le nombre total de lignes de commande dans une table de faits Import, où chaque ligne
+  représente une ligne de commande et aucune valeur vide n’est à exclure. La mesure actuelle est `COUNT('Sales'[OrderLineID])`,
+  et vous souhaitez suivre la bonne pratique DAX de Microsoft en supprimant la colonne `OrderLineID` inutilisée.
+question: Quel nom de fonction DAX doit remplacer le blanc dans `____('Sales')` pour compter efficacement les lignes de la
+  table ?
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''Sales'')` compte directement les lignes d’une table sans analyser une colonne précise pour repérer
+    les valeurs vides. Cette fonction suit la bonne pratique DAX de Microsoft et permet de supprimer les colonnes d’identifiant
+    à forte cardinalité conservées uniquement pour effectuer un comptage.'
+  wrong:
+    a: '`COUNT` prend une référence de colonne, vérifie les valeurs vides de chaque ligne et n’accepte pas directement un
+      nom de table.'
+    c: '`COUNTA` compte les valeurs non vides d’une colonne, et non les lignes d’une table.'
+    d: '`DISTINCTCOUNT` compte les valeurs non vides uniques d’une colonne au moyen d’une déduplication par hachage, opération
+      plus coûteuse qu’un comptage de lignes.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true
