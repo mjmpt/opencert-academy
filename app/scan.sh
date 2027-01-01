@@ -58,6 +58,14 @@ for entry in $pids; do
 	else
 		echo "FAIL: $name"
 		cat "$TMP/$name.log"
+		if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+			# Surface the first failing lines as annotations so the run summary shows them
+			# even when the raw step log is not available.
+			sed -n '1,60p' "$TMP/$name.log" | tr -d '\r' | while IFS= read -r line; do
+				line=$(printf '%s' "$line" | tr '%' ' ' | cut -c1-200)
+				[ -n "$line" ] && echo "::error title=scan.sh $name::$line"
+			done
+		fi
 		fail=1
 	fi
 done
