@@ -1,0 +1,43 @@
+id: crisc-q-0083
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software company's risk owner buys a cyber insurance policy to cover part of the loss from a potential customer data breach. The application team still runs the access controls, and the company still has to notify customers if a breach occurs."
+question: "What does the insurance policy accomplish as a risk response?"
+options:
+- id: a
+  text: "It removes the company's accountability for the breach and ends the need for access controls."
+- id: b
+  text: "It lowers the likelihood of a breach by moving the data handling to the insurer."
+- id: c
+  text: "It converts the exposure into avoidance because the insurer takes over the service."
+- id: d
+  text: "It shifts part of the financial loss while the company keeps the exposure and accountability."
+answer:
+- d
+explanation:
+  correct: "Insurance is a transfer or sharing response. It moves part of the financial loss to another party, but the breach can still occur and the company remains accountable to customers and regulators."
+  wrong:
+    a: "The contract changes who pays part of the loss. It does not remove the company's duty to protect data or notify customers, and controls are still needed."
+    b: "The insurer does not operate the application or handle the data, so the chance of a breach is unchanged."
+    c: "Avoidance removes the activity that creates the risk. The company still runs the application and holds the data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://csrc.nist.gov/glossary/term/risk_response
+  title: "NIST Glossary: risk response"
+  checked: '2027-01-01'
+  expect:
+  - "accepting, avoiding, mitigating, sharing, or transferring risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

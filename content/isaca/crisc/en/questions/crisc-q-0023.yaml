@@ -1,0 +1,43 @@
+id: crisc-q-0023
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software company retires 40 laptops that were used by finance staff. The asset register marks them as disposed, and the laptops are stored in a loading bay awaiting collection."
+question: "What should the risk manager confirm before the laptops leave the building?"
+options:
+- id: a
+  text: "That the laptops were removed from the asset register and the warranty list."
+- id: b
+  text: "That the laptops have been reformatted and a clean operating system has been reinstalled for resale."
+- id: c
+  text: "That the storage media was sanitized and the data destruction was verified and recorded."
+- id: d
+  text: "That the laptops were counted against the purchase orders and the disposal budget."
+answer:
+- c
+explanation:
+  correct: "The ISACA glossary defines the data life cycle as the sequence of steps that data go through, ending with archiving or deletion at the end of useful life. Retirement needs verified sanitization and a record, so the data cannot be recovered from the media."
+  wrong:
+    a: "Removing the laptops from the register updates an inventory. It does not address the data still on the disks."
+    b: "Reformatting and reinstalling an operating system can leave recoverable data. The risk manager needs sanitization that matches the data's sensitivity and a verification record."
+    d: "Counting laptops against purchase orders is an accounting check. It says nothing about whether the finance data was destroyed."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "data life cycle the sequence of steps that data go through"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

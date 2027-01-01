@@ -1,0 +1,43 @@
+id: crisc-q-0138
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital lets staff reach the dispatch database, the billing share, and the maintenance scheduler through one virtual private network. After a laptop is stolen from a clinic, investigators find the session still had broad access to all three systems because the device had connected from inside the network."
+question: "Which design change best reflects the zero trust principle in NIST SP 800-207?"
+options:
+- id: a
+  text: "Require a longer password and rotate it every 30 days before the virtual private network session starts."
+- id: b
+  text: "Split the clinical network into smaller segments and trust devices once they connect to the medical network segment."
+- id: c
+  text: "Authorize each request using user identity and device posture, and scope access to the specific resource needed."
+- id: d
+  text: "Place the dispatch application behind a web gateway and keep existing network trust for internal users."
+answer:
+- c
+explanation:
+  correct: "NIST SP 800-207 states that zero trust grants no implicit trust to assets or accounts based on location or ownership, and that authentication and authorization of the subject and device happen before a session to a resource is established. Per-request authorization with device posture and resource scoping applies that principle to the stolen laptop."
+  wrong:
+    a: "Password strength and rotation do not change the trust model. A stolen device with a valid session still reaches every resource the network allows."
+    b: "Segmentation limits lateral movement, but trusting a device once it connects still ties access to network location rather than to the user, device, and resource request."
+    d: "A gateway can add a control point, yet keeping network trust for internal users preserves the assumption that location creates trust. The stolen laptop connected inside the network."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

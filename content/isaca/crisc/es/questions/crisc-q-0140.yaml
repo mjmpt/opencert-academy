@@ -1,0 +1,24 @@
+id: crisc-q-0140
+exam: crisc
+lang: es
+scenario: "Un minorista usa una plataforma de clientes como software como servicio. El proveedor entrega un informe de auditoría vigente que cubre su centro de datos y las operaciones de la aplicación. Una revisión descubre que las cuentas de empleados que salieron hace seis meses todavía tienen acceso activo porque el minorista nunca las eliminó."
+question: "¿Qué debe concluir el profesional de riesgos sobre la brecha de control?"
+options:
+- id: a
+  text: "El informe de auditoría del proveedor cubre el problema de acceso, así que el hallazgo pertenece al dueño del control del proveedor."
+- id: b
+  text: "La empresa debería mover la plataforma a infraestructura como servicio para poder operar los controles de identidad por sí misma."
+- id: c
+  text: "La empresa debería pedir al proveedor que desaprovisione las cuentas porque la aplicación está dentro del límite del proveedor."
+- id: d
+  text: "La empresa es dueña de su ciclo de vida de identidad, así que debe corregir el desaprovisionamiento aunque el proveedor ejecute la aplicación."
+explanation:
+  correct: "En un modelo de software como servicio, el proveedor opera la aplicación y la plataforma subyacente, mientras el cliente sigue siendo responsable de sus propias identidades, acceso, configuración y datos. El informe de auditoría da garantía sobre los controles del proveedor, no sobre la falla del minorista al eliminar accesos de bajas. La brecha está del lado del cliente y debe remediarse allí."
+  wrong:
+    a: "Un informe de auditoría de proveedor abarca los controles del proveedor. No transfiere el deber del minorista de decidir quién debe conservar acceso a su propio inquilino."
+    b: "Cambiar el modelo de servicio no cierra una brecha de gobernanza. Infraestructura como servicio devolvería más deberes operativos al minorista, no resolvería quién es dueño de las decisiones de acceso."
+    c: "El proveedor puede suministrar herramientas, pero el minorista asigna y revisa el acceso de su propia fuerza laboral. Suponer que el proveedor desaprovisiona a las bajas deja abierta la brecha de control del lado del cliente."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

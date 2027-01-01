@@ -1,0 +1,24 @@
+id: crisc-q-0098
+exam: crisc
+lang: es
+scenario: "La junta de un hospital pregunta cómo se dirigen y monitorean las decisiones de tecnología, quién responde por ellas y cómo se mide el desempeño frente a las prioridades del negocio. El director de información prepara una respuesta de una página."
+question: "¿Qué tipo de documento se ajusta mejor a la pregunta de la junta?"
+options:
+- id: a
+  text: "Un punto de referencia de configuración de producto para la plataforma de base de datos del hospital."
+- id: b
+  text: "Un marco de gobernanza como COBIT con objetivos de gobernanza y de gestión."
+- id: c
+  text: "Una lista de reglas de firewall para el portal de pacientes."
+- id: d
+  text: "Una lista de materiales de software para la aplicación de programación."
+explanation:
+  correct: "La junta pregunta por dirección, responsabilidad y desempeño en toda la tecnología. Un marco de gobernanza brinda objetivos de gobernanza y objetivos de gestión y ayuda a alinear la gobernanza con las prioridades del negocio."
+  wrong:
+    a: "Un punto de referencia da orientación de configuración a nivel de producto. No describe responsabilidad ni desempeño en el nivel de gobernanza."
+    c: "Una lista de reglas de firewall es una configuración técnica. Responde una pregunta estrecha de control, no cómo se gobierna la tecnología."
+    d: "Un inventario de componentes describe qué hay dentro de un producto. No establece objetivos de gobernanza ni responsabilidad."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0083
+exam: crisc
+lang: es
+scenario: "El dueño del riesgo de una empresa de software compra una póliza de seguro cibernético para cubrir parte de la pérdida de una posible brecha de datos de clientes. El equipo de aplicación sigue operando los controles de acceso, y la empresa aún debe notificar a los clientes si ocurre una brecha."
+question: "¿Qué logra la póliza de seguro como respuesta al riesgo?"
+options:
+- id: a
+  text: "Elimina la responsabilidad de la empresa por la brecha y termina la necesidad de controles de acceso."
+- id: b
+  text: "Reduce la probabilidad de una brecha al trasladar el manejo de datos a la aseguradora."
+- id: c
+  text: "Convierte la exposición en evitación porque la aseguradora asume el servicio."
+- id: d
+  text: "Desplaza parte de la pérdida financiera mientras la empresa conserva la exposición y la responsabilidad."
+explanation:
+  correct: "El seguro es una respuesta de transferencia o compartición. Mueve parte de la pérdida financiera a otra parte, pero la brecha puede ocurrir y la empresa sigue respondiendo ante clientes y reguladores."
+  wrong:
+    a: "El contrato cambia quién paga parte de la pérdida. No elimina el deber de la empresa de proteger los datos o notificar a los clientes, y los controles siguen siendo necesarios."
+    b: "La aseguradora no opera la aplicación ni maneja los datos, así que la probabilidad de una brecha no cambia."
+    c: "La evitación elimina la actividad que crea el riesgo. La empresa sigue ejecutando la aplicación y conservando los datos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

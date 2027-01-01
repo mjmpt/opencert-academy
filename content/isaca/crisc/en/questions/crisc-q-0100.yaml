@@ -1,0 +1,43 @@
+id: crisc-q-0100
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company wants to detect unauthorized changes to the binaries on its warehouse servers. The platform team deploys a tool that alerts when a monitored binary changes and routes the alert to the operations queue for review."
+question: "Which control type does this tool represent?"
+options:
+- id: a
+  text: "Preventive, because the alert stops the change from taking effect."
+- id: b
+  text: "Corrective, because the alert restores the binary to its approved version."
+- id: c
+  text: "Directive, because the alert tells staff which changes are allowed."
+- id: d
+  text: "Detective, because the alert identifies a change after it occurs."
+answer:
+- d
+explanation:
+  correct: "The tool finds and reports a change after it happens. Identifying an event or deviation for review is the role of a detective control."
+  wrong:
+    a: "A preventive control blocks the change before it happens, such as an approval gate or a read-only file system. The alert does not stop the change."
+    b: "A corrective control restores the desired state, such as reinstalling the approved binary. The tool only alerts."
+    c: "A directive control sets the rule, such as a change policy. The alert reports a condition; it does not state the rule."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

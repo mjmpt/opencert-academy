@@ -1,0 +1,24 @@
+id: crisc-q-0049
+exam: crisc
+lang: es
+scenario: "Una empresa de agua planea un portal de clientes que acepta lecturas de medidores y datos de pago. El líder de seguridad quiere empezar el modelado de amenazas antes de que comience el desarrollo."
+question: "¿Qué debe definir primero el equipo?"
+options:
+- id: a
+  text: "Los flujos de datos, almacenes, puntos de entrada y límites de confianza del portal y sus servicios de apoyo."
+- id: b
+  text: "Una lista completa de cada técnica de una base de conocimiento de adversarios para el sector de agua."
+- id: c
+  text: "Las puntuaciones CVSS de los componentes de código abierto planificados para el portal."
+- id: d
+  text: "El catálogo final de controles y la evidencia de auditoría que se recogerá después del lanzamiento."
+explanation:
+  correct: "El modelado de amenazas modela los lados de ataque y defensa de una entidad lógica particular. Definir la entidad, sus flujos de datos y sus límites de confianza fija el alcance de cada pregunta de amenaza posterior."
+  wrong:
+    b: "Una base de conocimiento de técnicas de adversarios es una referencia, no un alcance. Enumerar cada técnica antes de dibujar el sistema produce una lista larga sin ruta por la arquitectura."
+    c: "Las puntuaciones CVSS describen la gravedad de debilidades conocidas en componentes. No muestran cómo se mueven los datos por el portal ni dónde cambia la confianza."
+    d: "Los controles y la evidencia de auditoría vienen después de que el modelo identifica amenazas y brechas. Empezar con un catálogo de controles convierte el modelo en un ejercicio de cumplimiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

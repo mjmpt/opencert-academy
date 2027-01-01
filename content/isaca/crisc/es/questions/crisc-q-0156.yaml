@@ -1,0 +1,24 @@
+id: crisc-q-0156
+exam: crisc
+lang: es
+scenario: "Un fabricante recibe una orden de retención legal para registros relacionados con una disputa con un proveedor. El trabajo automatizado de retención debe eliminar todos los registros con más de siete años, incluidos los registros cubiertos por la orden."
+question: "¿Qué debe recomendar el profesional?"
+options:
+- id: a
+  text: "Deshabilitar el trabajo de eliminación para cada registro hasta que termine la orden de retención legal."
+- id: b
+  text: "Excluir de la eliminación los registros retenidos con un alcance documentado y una fecha de revisión."
+- id: c
+  text: "Copiar los registros retenidos a un archivo separado fuera del sistema de retención."
+- id: d
+  text: "Eliminar los registros porque el calendario de retención tiene prioridad sobre la orden."
+explanation:
+  correct: "Una orden de retención legal suspende la eliminación de un conjunto definido de registros. La excepción debe limitarse a esos registros y revisarse en una fecha, para que la orden se respete sin detener la eliminación en todo lo demás."
+  wrong:
+    a: "Deshabilitar la eliminación para cada registro es más amplio que la orden y conserva datos que deberían eliminarse. También crea un atraso cuando termina la orden."
+    c: "Copiar los registros crea otra copia sin control. La orden se aplica a los registros donde estén, así que un archivo separado agrega riesgo."
+    d: "Una orden de retención legal anula el calendario normal de retención para los registros en su alcance. Eliminarlos podría destruir evidencia e incumplir una obligación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

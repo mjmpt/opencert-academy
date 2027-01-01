@@ -1,0 +1,24 @@
+id: crisc-q-0119
+exam: crisc
+lang: es
+scenario: "Una sociedad de cartera combina resultados de evaluación de controles de cuatro subsidiarias en un solo mapa de calor empresarial. Una subsidiaria califica la probabilidad en una escala de cinco puntos, otra informa un porcentaje y una tercera excluye los hallazgos de bajo impacto de sus informes."
+question: "¿Cuál es el riesgo principal al presentar el mapa de calor combinado?"
+options:
+- id: a
+  text: "El mapa de calor usa demasiados colores y categorías de riesgo para que la junta lo lea en una reunión corta."
+- id: b
+  text: "La agregación oculta diferencias de escalas, métodos y alcance, así que la vista combinada puede declarar mal el riesgo."
+- id: c
+  text: "Las subsidiarias proporcionaron demasiado detalle para una sola página y deberían resumir más sus hallazgos."
+- id: d
+  text: "La junta debería ver solo la subsidiaria con el riesgo más alto e ignorar el resto."
+explanation:
+  correct: "La agregación supone que las entradas son comparables. Cuando una unidad usa una escala distinta, otra un porcentaje y una tercera omite hallazgos, la posición combinada se construye con definiciones distintas de riesgo. La vista empresarial puede verse tranquila mientras una unidad carga exposición que su propio informe excluyó. La solución son definiciones comunes, mapeos documentados y detalle de unidad conservado."
+  wrong:
+    a: "La elección de colores afecta la legibilidad. No cambia la validez del número combinado."
+    c: "El detalle es útil. El problema es la comparabilidad de los datos, no el volumen."
+    d: "Mostrar solo una subsidiaria oculta las demás y elimina la vista empresarial que la junta necesita."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0036
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's risk profile lists ransomware as its top risk with a score of 16. The board asks which of its three-year objectives the ransomware exposure threatens and how the answer would change if the new backup site were completed."
+question: "What should the risk team improve in the profile?"
+options:
+- id: a
+  text: "Report the score to two decimal places so the board can track small changes."
+- id: b
+  text: "Replace the profile with a list of every control that addresses ransomware."
+- id: c
+  text: "Describe scenarios tied to objectives with impact, likelihood, and control effect."
+- id: d
+  text: "Move ransomware out of the profile and leave it in the technical risk register."
+answer:
+- c
+explanation:
+  correct: "A profile entry should let the board see which objective is exposed and what would change the exposure. Expressing the risk as a scenario with impact, likelihood, and the effect of planned controls answers the board's question directly."
+  wrong:
+    a: "More decimal places add false precision to an ordinal score. The board asked about objectives and a planned control, not about small movements in a rating."
+    b: "A control list describes current defenses, not the risk position. The board still would not know which objective is threatened or how much the backup site would help."
+    d: "Removing the top risk from the profile leaves a gap in the enterprise view. The register is where details live; the profile still needs the exposure described in business terms."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: "NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM"
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+  - "development of an enterprise risk register"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

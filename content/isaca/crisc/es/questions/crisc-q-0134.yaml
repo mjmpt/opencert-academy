@@ -1,0 +1,24 @@
+id: crisc-q-0134
+exam: crisc
+lang: es
+scenario: "Una empresa de logística está pilotando un centro de contacto en la nube y un modelo de acceso zero trust para agentes remotos. El comité de riesgos pide un informe sobre ambos cambios antes del corte a producción."
+question: "¿Qué enfoque de informe encaja mejor con estos riesgos emergentes?"
+options:
+- id: a
+  text: "Asignar a cada cambio una sola puntuación numérica de riesgo de la tabla de pérdidas existente e informar ambos en el mapa de calor estándar."
+- id: b
+  text: "Informar el caso de uso, la señal, los supuestos, el indicador vigilado y el disparador, con un nivel de confianza declarado."
+- id: c
+  text: "Informar solo la certificación de seguridad del proveedor y el presupuesto del proyecto, porque todavía no existen datos de pérdidas."
+- id: d
+  text: "Posponer el informe hasta que el piloto haya funcionado un año y se puedan recopilar datos de incidentes."
+explanation:
+  correct: "El informe de riesgos emergentes debe hacer útil la incertidumbre. Para cada cambio, el comité necesita el caso de uso, la señal que motivó la atención, los supuestos detrás de la vista, el indicador que se vigila, el disparador que cambia la respuesta y un nivel de confianza en palabras sencillas. Eso basta para decidir si continuar, pausar o financiar una revisión antes del corte."
+  wrong:
+    a: "La tabla de pérdidas existente no describe un centro de contacto en la nube ni un modelo zero trust. Forzar una puntuación numérica en el mapa de calor presenta una conjetura como riesgo medido."
+    c: "Una certificación de proveedor y un presupuesto describen el estado y el costo del proveedor, no el riesgo creado por el servicio nuevo o el modelo de acceso."
+    d: "Esperar un año deja la decisión de corte sin una vista de riesgo. El informe de riesgos emergentes existe para sustentar decisiones antes de que lleguen los datos de incidentes."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

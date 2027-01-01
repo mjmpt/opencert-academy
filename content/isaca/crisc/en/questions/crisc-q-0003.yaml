@@ -1,0 +1,43 @@
+id: crisc-q-0003
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital group's governance committee asks how the IT risk program should relate to the organization's strategic plan. The current program reports only on system outages and audit findings."
+question: "Which statement best describes how the risk program should connect to strategy?"
+options:
+- id: a
+  text: "It should report only on the systems named in the strategic plan, because other systems are out of scope."
+- id: b
+  text: "It should keep a technical focus and leave business planning to the strategy office."
+- id: c
+  text: "It should replace the strategic plan with a risk appetite statement that covers every department."
+- id: d
+  text: "It should align its priorities and reporting with the business priorities set in the strategic plan."
+answer:
+- d
+explanation:
+  correct: "COBIT ties governance objectives to business priorities. A risk program earns its place by aligning its priorities and reporting with the business priorities in the strategic plan, then showing how technology risks affect them."
+  wrong:
+    a: "The strategic plan names goals, not every supporting system. Limiting scope to named systems would leave out the infrastructure those goals depend on."
+    b: "A technical focus without a business connection produces a list that leaders cannot use. The program has to translate technical risk into business terms."
+    c: "A risk appetite statement guides risk-taking within the strategy. It does not replace the strategy or cover every department's objectives."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "align governance objectives with business priorities"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

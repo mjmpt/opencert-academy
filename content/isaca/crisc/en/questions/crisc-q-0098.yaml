@@ -1,0 +1,43 @@
+id: crisc-q-0098
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital board asks how technology decisions are directed and monitored, who is accountable for them, and how performance against business priorities is measured. The chief information officer is preparing a one-page answer."
+question: "Which type of document best fits the board's question?"
+options:
+- id: a
+  text: "A product configuration benchmark for the hospital's database platform."
+- id: b
+  text: "A governance framework such as COBIT with governance and management objectives."
+- id: c
+  text: "A list of firewall rules for the patient portal."
+- id: d
+  text: "A software bill of materials for the scheduling application."
+answer:
+- b
+explanation:
+  correct: "The board is asking about direction, accountability, and performance across technology. A governance framework provides governance objectives and management objectives and helps align governance with business priorities."
+  wrong:
+    a: "A benchmark gives product-level configuration guidance. It does not describe accountability or performance at the governance level."
+    c: "A firewall rule list is a technical configuration. It answers a narrow control question, not how technology is governed."
+    d: "A component inventory describes what is inside a product. It does not set out governance objectives or accountability."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "governance objectives"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

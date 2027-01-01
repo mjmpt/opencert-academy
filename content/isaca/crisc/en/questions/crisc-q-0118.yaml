@@ -1,0 +1,48 @@
+id: crisc-q-0118
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk analyst counts security incidents from the service desk ticketing system. Staff sometimes report incidents by email to the security mailbox, and those messages are not always entered as tickets."
+question: "Which validation step best addresses the completeness of the incident count?"
+options:
+- id: a
+  text: "Use only ticketing data because it is the official system of record for security incidents."
+- id: b
+  text: "Increase the number of incident summary reports sent to the risk committee each month."
+- id: c
+  text: "Reconcile the ticketing extract against the security mailbox and other intake records, and document any gaps."
+- id: d
+  text: "Round the incident count to the nearest ten to reduce noise in the monthly report."
+answer:
+- c
+explanation:
+  correct: "Completeness is tested by comparing one source against another independent source for the same period. The ticketing extract and the security mailbox should describe the same incidents, so differences reveal missed entries. Documenting the gaps tells the reader how complete the count is and supports a follow-up action."
+  wrong:
+    a: "The official system is incomplete if staff report through another channel. Using only the ticket count understates incidents."
+    b: "More reports do not fix the intake process or reveal what the current count misses."
+    d: "Rounding changes the presentation, not the completeness of the underlying data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

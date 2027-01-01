@@ -1,0 +1,44 @@
+id: crisc-q-0162
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A test restores a claims database from backup in ten hours. The business owner set a recovery time objective of four hours and a recovery point objective of thirty minutes. The backup runs nightly."
+question: "What is the most accurate conclusion from the test?"
+options:
+- id: a
+  text: "The plan meets the recovery point objective because backups are taken daily."
+- id: b
+  text: "The recovery time objective should be changed to ten hours to match the test result."
+- id: c
+  text: "Both objectives are missed, so the recovery strategy needs redesign."
+- id: d
+  text: "The backup is adequate because the restore completed without errors."
+answer:
+- c
+explanation:
+  correct: "The restore took ten hours against a four-hour recovery time objective, and a nightly backup can lose up to a day of data against a thirty-minute recovery point objective. Both gaps are measured facts from the test. The team needs a different recovery design, such as replication or more frequent backups, and the business owner decides whether the objectives stand."
+  wrong:
+    a: "A nightly backup leaves a window of up to twenty-four hours since the last copy. That does not meet a thirty-minute recovery point objective."
+    b: "Lowering the objective to match the current capability reverses the business decision. The business owner set the target from the impact of downtime, not from the backup schedule."
+    d: "A clean restore proves the backup is usable. It does not show that the restore time or the data loss meets the objectives the business accepted."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - "contingency plan"
+  - "business impact analysis"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

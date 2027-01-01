@@ -1,0 +1,24 @@
+id: crisc-q-0124
+exam: crisc
+lang: es
+scenario: "Un informe de riesgos etiqueta la disponibilidad del sistema de 99.9 por ciento como el indicador clave de riesgo para ransomware. La medida de disponibilidad proviene de la plataforma de gestión de servicios y se informa mensualmente."
+question: "¿Cuál es el problema principal de usar la disponibilidad como indicador clave de riesgo?"
+options:
+- id: a
+  text: "La disponibilidad no es una cantidad medible para la mayoría de los servicios y no se puede comparar en el tiempo."
+- id: b
+  text: "La disponibilidad debería informarse a diario en lugar de mensualmente para que el comité vea los cambios antes."
+- id: c
+  text: "La disponibilidad es un indicador clave de control en lugar de una medida de riesgo y debería reetiquetarse en el informe."
+- id: d
+  text: "La disponibilidad mide el desempeño del servicio, no la probabilidad o el impacto del escenario de ransomware, así que no da alerta temprana."
+explanation:
+  correct: "Un indicador clave de riesgo debe medir un impulsor del escenario de riesgo. La probabilidad de ransomware depende de la exposición, el estado de los parches, la superficie de ataque y la debilidad de los controles. La disponibilidad es una medida de desempeño del servicio y suele caer después de un incidente, así que no puede dar alerta temprana ni mostrar si el riesgo está aumentando."
+  wrong:
+    a: "La disponibilidad es medible. El problema es qué mide, no si se puede medir."
+    b: "La frecuencia de informe no cambia el significado de la medida. La disponibilidad diaria sigue describiendo el desempeño del servicio."
+    c: "La disponibilidad es una medida de desempeño, no una medida de eficacia de controles. Reetiquetarla como KCI todavía dejaría el riesgo de ransomware sin medir."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

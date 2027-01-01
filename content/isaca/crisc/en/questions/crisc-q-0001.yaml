@@ -1,0 +1,43 @@
+id: crisc-q-0001
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A newly appointed chief risk officer at a regional insurer finds a risk register with 300 scored entries. The board has just approved a three-year goal to move most policy administration to a cloud platform, and no register entry mentions that goal."
+question: "What should the risk team do first to make the register useful for the board's decision?"
+options:
+- id: a
+  text: "Recalculate every score with a new five-by-five matrix so the ranking is consistent."
+- id: b
+  text: "Move the register into a governance tool that the board can read on a dashboard."
+- id: c
+  text: "Trace the risks that could affect the cloud migration goal and link them to its objectives."
+- id: d
+  text: "Reduce the register to the ten highest-scoring entries and archive the rest."
+answer:
+- c
+explanation:
+  correct: "The register has to show how risks affect the cloud migration goal before the board can use it. Linking each risk to the objective and its commitments turns a generic score into a decision about the goal, which is the alignment COBIT describes between governance objectives and business priorities."
+  wrong:
+    a: "A different scoring matrix changes the numbers, not their relevance. The register would still contain no link to the goal the board just approved."
+    b: "A dashboard changes how the register is displayed. A tool cannot supply the missing connection between risk entries and business objectives."
+    d: "Cutting the list to ten entries removes information without asking which risks threaten the migration. The ranking that produced the ten is the same ranking that ignored the goal."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "align governance objectives with business priorities"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

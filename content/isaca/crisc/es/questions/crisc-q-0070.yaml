@@ -1,0 +1,24 @@
+id: crisc-q-0070
+exam: crisc
+lang: es
+scenario: "Después de una adquisición, un registro contiene tres filas para el mismo evento: incendio de almacén, falla de rociadores durante un incendio y existencias destruidas por incendio. Cada fila tiene una puntuación distinta y un equipo distinto listado como dueño."
+question: "¿Cuál es la mejor forma de resolver las tres filas?"
+options:
+- id: a
+  text: "Mantener las tres filas para no perder detalle y calificar cada fila por separado."
+- id: b
+  text: "Eliminar las dos filas más antiguas y mantener la entrada más reciente sin cambios."
+- id: c
+  text: "Combinar las filas en una sola brecha de control y dejar el dueño en blanco hasta que auditoría asigne uno."
+- id: d
+  text: "Reescribirlas como un solo riesgo con causa, evento e impacto, y luego asignar un dueño."
+explanation:
+  correct: "Las tres filas describen un evento sobre un activo con impactos relacionados. Reescribirlas como una sola declaración con causa, evento e impacto elimina la duplicación y da al riesgo fusionado un único dueño responsable."
+  wrong:
+    a: "Mantener tres filas calificadas para un evento infla el registro y produce clasificaciones en conflicto. El detalle se puede conservar en la declaración fusionada y su historial."
+    b: "Eliminar filas pierde el registro de lo que se sabía y no corrige la declaración. La fila restante sigue mezclando evento e impacto."
+    c: "Una brecha de control no es una declaración de riesgo, y dejar el dueño en blanco deja la entrada sin gestión. El riesgo fusionado necesita un dueño ahora, no después de una auditoría."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

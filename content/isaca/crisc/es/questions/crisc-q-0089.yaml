@@ -1,0 +1,24 @@
+id: crisc-q-0089
+exam: crisc
+lang: es
+scenario: "El dueño de control del firewall de aplicación web de un banco minorista se jubila. No se nombra reemplazo. Seis meses después, un auditor pide evidencia de que las reglas del firewall se revisaron. El equipo de red dice que las reglas siguen funcionando y que no ocurrió ningún incidente."
+question: "¿Cuál es la mejor conclusión para que el profesional de riesgos la registre?"
+options:
+- id: a
+  text: "El control es efectivo porque el firewall operó sin un incidente."
+- id: b
+  text: "El dueño del riesgo debió realizar la revisión de reglas del firewall."
+- id: c
+  text: "La propiedad quedó vacante, así que nadie responde por la revisión ni la evidencia."
+- id: d
+  text: "El control debe reclasificarse como preventivo para eliminar la necesidad de revisión."
+explanation:
+  correct: "Un control sin dueño no tiene a nadie responsable de ajustar, revisar y firmar evidencia. La operación continua no reemplaza la propiedad, y la brecha se vuelve visible cuando una evaluación pregunta quién tomó las decisiones del control."
+  wrong:
+    a: "Ningún incidente no es evidencia de que el control se revisó o ajustó. El auditor pidió el registro de revisión, no un historial de interrupciones."
+    b: "El dueño del riesgo posee la decisión de riesgo. Realizar la revisión de reglas del firewall es trabajo de control y pertenece a un dueño de control."
+    d: "Preventivo y detectivo describen qué hace un control. Reclasificarlo no crea un dueño ni produce la evidencia de revisión faltante."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

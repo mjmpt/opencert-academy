@@ -1,0 +1,24 @@
+id: crisc-q-0077
+exam: crisc
+lang: es
+scenario: "Un equipo de proyecto dice al comité de auditoría que el riesgo residual es bajo porque se desplegó un firewall. Un auditor pide al equipo que defina qué representa la cifra residual."
+question: "¿Qué descripción debe dar el equipo?"
+options:
+- id: a
+  text: "El riesgo que queda después de implementar y operar la respuesta planificada."
+- id: b
+  text: "El riesgo que existía antes de seleccionar o financiar cualquier control."
+- id: c
+  text: "La pérdida máxima que la organización podría soportar sin volverse insolvente."
+- id: d
+  text: "La porción de riesgo transferida a una aseguradora según la póliza actual."
+explanation:
+  correct: "El riesgo residual es lo que queda después de que la gerencia implementó una respuesta al riesgo. La definición apunta al riesgo que se sigue cargando una vez que la respuesta está en su lugar, por eso la evidencia de que el control opera importa para la cifra."
+  wrong:
+    b: "La exposición antes de seleccionar controles es el riesgo inherente. El riesgo residual se mide después de la respuesta, no antes."
+    c: "La pérdida que la organización puede soportar es una cuestión de capacidad, no la definición de riesgo residual. Fija un límite para la tolerancia en lugar de describir lo que queda."
+    d: "El riesgo transferido es una opción de respuesta. El riesgo residual es lo que queda después de aplicar todas las partes de la respuesta, incluida cualquier transferencia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

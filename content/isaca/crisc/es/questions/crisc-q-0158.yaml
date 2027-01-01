@@ -1,0 +1,24 @@
+id: crisc-q-0158
+exam: crisc
+lang: es
+scenario: "La definición de terminado de un equipo ágil no tiene criterios de seguridad. Las tareas de seguridad viven en un rastreador separado y el propietario del producto firma una aceptación de riesgo al final de cada sprint."
+question: "¿Qué cambio integra mejor el trabajo de riesgo en la entrega?"
+options:
+- id: a
+  text: "Exigir la aprobación del comité asesor de cambios para cada versión de sprint antes del despliegue."
+- id: b
+  text: "Mover las tareas de seguridad al backlog de un equipo separado e informar mensualmente."
+- id: c
+  text: "Agregar criterios de seguridad a la definición de terminado y rastrear el riesgo en el backlog."
+- id: d
+  text: "Pedir al propietario del producto que firme una aceptación de riesgo separada para cada revisión de sprint."
+explanation:
+  correct: "Poner criterios de seguridad en la definición de terminado hace que el trabajo de control forme parte de cada historia, y mantener los elementos de riesgo en el mismo backlog les da un responsable, prioridad y fecha de revisión junto con el trabajo de entrega."
+  wrong:
+    a: "Una revisión del comité para cada versión de sprint frena la cadencia y trata agile como un proceso en cascada. No hace que los criterios de seguridad formen parte del trabajo."
+    b: "Un backlog separado mantiene el trabajo de riesgo invisible para el equipo que entrega el producto. El informe mensual llega después de que se toman las decisiones del sprint."
+    d: "Firmar una aceptación en cada sprint documenta la brecha en lugar de cerrarla. También supone que el propietario del producto es dueño de un riesgo que puede pertenecer a otro."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0137
+exam: crisc
+lang: es
+scenario: "El equipo de plataforma de una empresa de logística llama nube privada a su nuevo entorno. Los servidores están en un rack dedicado, las solicitudes de capacidad pasan por una cola de tickets que tarda tres semanas y el negocio paga una tarifa anual fija independientemente del uso. La auditoría interna pregunta al profesional de riesgos si la etiqueta es exacta."
+question: "¿Qué respuesta evalúa mejor la afirmación frente al modelo de nube de NIST?"
+options:
+- id: a
+  text: "Aceptar la etiqueta porque los servidores están dedicados a la empresa y no se comparten con otros inquilinos."
+- id: b
+  text: "Cuestionar la etiqueta porque el servicio carece de autoservicio bajo demanda, elasticidad rápida y servicio medido."
+- id: c
+  text: "Aceptar la etiqueta porque el entorno usa virtualización y lo gestiona un proveedor."
+- id: d
+  text: "Cuestionar la etiqueta porque los servicios de nube deben facturarse por usuario y alojarse fuera de las instalaciones de la empresa."
+explanation:
+  correct: "NIST SP 800-145 define la computación en la nube en torno a cinco características esenciales, tres modelos de servicio y cuatro modelos de despliegue. La capacidad por tickets, una espera de varias semanas y una tarifa anual fija fallan las pruebas de autoservicio bajo demanda, elasticidad rápida y servicio medido. Un rack dedicado describe una opción de despliegue, no prueba que el servicio cumpla el modelo."
+  wrong:
+    a: "La infraestructura dedicada puede existir en varios modelos de despliegue. No suministra las características de autoservicio, elasticidad y medición de las que depende la afirmación."
+    c: "La virtualización es común en entornos alojados que no ofrecen autoservicio ni capacidad elástica. No basta para establecer un modelo de servicio en la nube."
+    d: "La computación en la nube no exige alojamiento fuera de las instalaciones ni facturación por usuario. El servicio medido rastrea el consumo; no dicta quién recibe la factura ni dónde están los servidores."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

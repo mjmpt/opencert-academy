@@ -1,0 +1,24 @@
+id: crisc-q-0166
+exam: crisc
+lang: es
+scenario: "Un equipo de marketing quiere enviar correos de clientes e historial de compras a un asistente generativo externo para que redacte texto de campaña. Los términos estándar del proveedor le permiten usar el contenido enviado para mejorar sus modelos."
+question: "¿Qué debe recomendar primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Evaluar el flujo de datos y fijar límites del piloto y términos contractuales antes de enviar datos."
+- id: b
+  text: "Aprobar el piloto porque el proveedor es un proveedor conocido con una página de seguridad."
+- id: c
+  text: "Rechazar de forma permanente el uso de asistentes generativos para todo el trabajo de marketing."
+- id: d
+  text: "Pedir al proveedor que firme un acuerdo de confidencialidad y comenzar el piloto de inmediato."
+explanation:
+  correct: "Una revisión de tecnología emergente comienza con el caso de uso y el flujo de datos. El profesional debe establecer qué datos saldrían, qué puede hacer el proveedor con ellos y qué límites aplican antes de cualquier transferencia. La guía de NIST sobre gestión de riesgos de inteligencia artificial es voluntaria y ayuda a las organizaciones a gestionar los riesgos asociados con estos sistemas, que es el trabajo que respalda este primer paso."
+  wrong:
+    b: "Una marca conocida y una página de seguridad no son evidencia sobre este caso de uso. Los términos del proveedor todavía permiten entrenar con contenido enviado, que es el riesgo que necesita una decisión."
+    c: "Un rechazo general trata la tecnología como no evaluable e ignora un posible valor. La organización puede acotar el piloto, limitar los datos y probar el caso de uso antes de decidir."
+    d: "Un acuerdo de confidencialidad ayuda, pero puede no cubrir el entrenamiento del modelo, la retención, el acceso ni la eliminación. Comenzar el piloto antes de resolver esos términos deja el flujo de datos sin control."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

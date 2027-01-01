@@ -1,0 +1,24 @@
+id: crisc-q-0116
+exam: crisc
+lang: es
+scenario: "Tres unidades de negocio envían datos de riesgo mensuales. Una califica la probabilidad en una escala de cinco puntos, otra usa una escala de diez puntos y otra informa la pérdida esperada en moneda. Un analista suma los tres valores en un solo total empresarial."
+question: "¿Qué debe hacer primero el analista?"
+options:
+- id: a
+  text: "Sumar los valores y anotar en una nota al pie que las tres unidades de negocio usan unidades de medida distintas."
+- id: b
+  text: "Promediar los tres valores para que cada unidad de negocio tenga el mismo peso en el total empresarial."
+- id: c
+  text: "Eliminar la unidad que usa moneda e informar solo las dos puntuaciones numéricas a la junta."
+- id: d
+  text: "Mapear cada fuente a una escala común con un método documentado antes de agregar."
+explanation:
+  correct: "La agregación de riesgos requiere entradas comparables. Sumar una puntuación de cinco puntos, una de diez puntos y un monto en moneda produce un número sin significado. El analista debe definir una escala común, documentar cómo se mapea cada fuente a ella y conservar los valores originales para que el resultado se pueda rastrear y cuestionar."
+  wrong:
+    a: "Una nota al pie admite el problema pero no lo corrige. El total sigue mezclando unidades incompatibles y engañará al lector."
+    b: "Promediar escalas distintas da el mismo peso a valores que no miden lo mismo y sigue produciendo un total inválido."
+    c: "Eliminar la unidad de moneda retira una región de la vista empresarial y oculta su riesgo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

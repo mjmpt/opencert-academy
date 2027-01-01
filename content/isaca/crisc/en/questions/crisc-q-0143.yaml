@@ -1,0 +1,44 @@
+id: crisc-q-0143
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An architecture team builds a target state and a five-year roadmap without input from the customer service division. When the division sees the roadmap, its director objects that the customer portal refresh has been pushed behind a data center consolidation that serves no customer-facing goal."
+question: "What should the risk practitioner do first?"
+options:
+- id: a
+  text: "Approve the target state because architecture principles take precedence over requests from individual business units and their directors."
+- id: b
+  text: "Remove the customer portal from the roadmap and add it after the technology refresh finishes."
+- id: c
+  text: "Ask the architecture team to document the technical standards used in the target state."
+- id: d
+  text: "Check alignment with business priorities and the organization's goals, risks, and needs, then raise the conflict with the sponsor."
+answer:
+- d
+explanation:
+  correct: "COBIT describes governance guidance that helps an enterprise align governance objectives with business priorities and design its governance system around unique goals, risks and needs. A roadmap that ignores a customer-facing priority is a governance problem, so the practitioner tests alignment and escalates the conflict to the sponsor who can decide."
+  wrong:
+    a: "Architecture principles exist to serve business priorities. Approving a roadmap that conflicts with a business priority without review defeats that purpose."
+    b: "Removing a business request unilaterally hides the conflict. The sponsor should decide the sequence with the trade-off visible."
+    c: "Documenting technical standards may improve the architecture record, but it does not address the misalignment between the roadmap and business priorities."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology roadmaps and enterprise architecture (ea)"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT
+  checked: '2027-01-01'
+  expect:
+  - "align governance objectives with business priorities"
+  - "unique goals, risks and needs"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

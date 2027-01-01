@@ -1,0 +1,48 @@
+id: crisc-q-0027
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "The chief information security officer wants the board to treat cyber risk as part of enterprise risk management. A board member says cyber is a technical topic that belongs in the IT committee."
+question: "Which approach best makes the case for including cyber risk in the enterprise portfolio?"
+options:
+- id: a
+  text: "Create a separate cyber risk committee that reports outside the enterprise risk process."
+- id: b
+  text: "Present the highest vulnerability severity scores and patch compliance percentages."
+- id: c
+  text: "Wait for a material incident and then ask the board to add cyber risk to its agenda."
+- id: d
+  text: "Express cyber scenarios as business impact and likelihood against enterprise objectives."
+answer:
+- d
+explanation:
+  correct: "Enterprise risk management compares risks in terms of impact and likelihood against mission objectives. NIST IR 8286 says enterprises should ensure cybersecurity risk receives appropriate attention within their ERM programs, and NIST SP 800-39 describes information security risk management as part of an organization-wide program."
+  wrong:
+    a: "A separate committee outside the ERM process isolates cyber risk further. The objective is to integrate it into the enterprise portfolio, not to create another silo."
+    b: "Severity scores and patch percentages describe technical condition. They do not tell the board which objectives are exposed or how the risk compares with other enterprise risks."
+    c: "Waiting for an incident makes the case after the loss. The board needs a view of exposure before the event to set priorities and appetite."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)"
+  checked: '2027-01-01'
+  expect:
+  - "cybersecurity risk is receiving appropriate attention within their enterprise risk management (erm) programs"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

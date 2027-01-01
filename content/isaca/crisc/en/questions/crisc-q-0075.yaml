@@ -1,0 +1,44 @@
+id: crisc-q-0075
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A junior analyst reads that risk analysis and risk evaluation are separate steps. She asks how they differ in the ISACA glossary."
+question: "Which statement best describes the difference?"
+options:
+- id: a
+  text: "Analysis selects controls; evaluation tests whether controls operate."
+- id: b
+  text: "Analysis estimates frequency and magnitude; evaluation compares the result with risk criteria."
+- id: c
+  text: "Analysis assigns owners; evaluation approves the risk response budget."
+- id: d
+  text: "Analysis reports results to the board; evaluation reports them to the audit committee."
+answer:
+- b
+explanation:
+  correct: "Risk analysis estimates the frequency and magnitude of scenarios. Risk evaluation compares that estimate with given risk criteria to judge whether the risk is significant. The first produces the estimate, and the second judges it against criteria."
+  wrong:
+    a: "Selecting and testing controls belongs to control design and assessment. Neither step defines risk analysis or risk evaluation."
+    c: "Assigning owners is part of risk governance and response work. Evaluation is a comparison against criteria, not a budget approval."
+    d: "Reporting is a communication activity that follows analysis and evaluation. The two terms describe analytical steps, not reporting lines."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated
+  - risk evaluation the process of comparing estimated risk against given risk criteria to determine the significance of the risk
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

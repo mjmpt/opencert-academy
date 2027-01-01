@@ -1,0 +1,48 @@
+id: crisc-q-0065
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A clinic's pharmacy owner is asked how long the dispensing function could operate without the electronic prescribing platform. She replies that the function must be restored within eight hours and that staff can use a manual label process in the meantime."
+question: "What is the pharmacy owner setting when she names the eight-hour limit?"
+options:
+- id: a
+  text: "The backup schedule the platform team will follow for the pharmacy system."
+- id: b
+  text: "The amount of prescription data the business can afford to lose."
+- id: c
+  text: "The longest outage the function can absorb before harm becomes unacceptable."
+- id: d
+  text: "The number of pharmacy staff required to run the manual dispensing process."
+answer:
+- c
+explanation:
+  correct: "The maximum tolerable outage is a business decision about how long a function can be unavailable before the impact is unacceptable. The owner sets the limit from the effect on the pharmacy, and the recovery team then designs a capability to meet it below that limit."
+  wrong:
+    a: "A backup schedule is a technical choice that follows from the target. The owner is stating a business tolerance, not selecting the backup method."
+    b: "The amount of data loss the business can accept is the recovery point objective. The scenario describes how long the function can be down, which is a time tolerance."
+    d: "Staffing the manual workaround is a dependency that supports the target. The eight-hour limit describes tolerable outage, not the number of people needed."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia) has historically been used to determine availability requirements for business continuity
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

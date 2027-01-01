@@ -1,0 +1,43 @@
+id: crisc-q-0091
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retail group signs a software contract with a clause that makes the vendor responsible for breach costs. The procurement lead tells the risk committee that the clause transfers all risk and that the internal security team can stop monitoring the product."
+question: "What should the risk practitioner explain to the committee?"
+options:
+- id: a
+  text: "The clause removes the need for monitoring once the contract is signed."
+- id: b
+  text: "The contract shifts some cost, but the organization stays accountable for its data."
+- id: c
+  text: "The clause makes the vendor the risk owner for the retailer's regulatory duties."
+- id: d
+  text: "The clause converts the exposure into avoidance because the vendor carries the cost."
+answer:
+- b
+explanation:
+  correct: "A contract can shift part of the financial consequence and set obligations, but it does not move the retailer's accountability to customers, regulators, or its own board. Monitoring and controls remain necessary."
+  wrong:
+    a: "The clause addresses who pays part of a loss. It does not provide visibility into the vendor's changing risks, so monitoring still has a purpose."
+    c: "The vendor can accept contractual duties, but a regulator's requirements and the retailer's accountability to its customers are not transferred by a private contract."
+    d: "Avoidance removes the activity that creates the risk. The retailer still uses the product and holds the data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - "decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

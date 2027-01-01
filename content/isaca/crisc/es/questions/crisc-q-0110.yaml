@@ -1,0 +1,24 @@
+id: crisc-q-0110
+exam: crisc
+lang: es
+scenario: "Una prueba de penetración de la plataforma de comercio electrónico de un minorista no encuentra vulnerabilidades explotables. El gerente de seguridad propone cerrar la prueba anual del control de gestión de parches como eficaz porque la prueba externa no encontró nada."
+question: "¿Cuál es la mejor respuesta del profesional de riesgos?"
+options:
+- id: a
+  text: "Aceptar la prueba de penetración como prueba de que el control de gestión de parches operó eficazmente durante todo el año en todos los hosts."
+- id: b
+  text: "Cancelar la prueba de gestión de parches para este año y depender de la próxima prueba de penetración externa."
+- id: c
+  text: "Usar la prueba de penetración como evidencia de apoyo, pero probar si la gestión de parches operó de manera consistente durante el período."
+- id: d
+  text: "Reemplazar la prueba de gestión de parches por un escaneo de vulnerabilidades de los mismos hosts externos y el mismo rango de red."
+explanation:
+  correct: "Una prueba de penetración examina el entorno en un punto en el tiempo y busca rutas que un atacante podría usar. No muestra si los parches se aplicaron según la política durante todo el año. La prueba del control de gestión de parches necesita su propia evidencia, como registros de parches, marcas de tiempo de tickets y una muestra de hosts, mientras la prueba de penetración agrega contexto sobre la exposición resultante."
+  wrong:
+    a: "Una prueba externa limpia en un momento no cubre la operación del control durante el año y puede omitir hosts fuera del alcance probado."
+    b: "Cancelar la prueba del control deja sin examinar la eficacia operativa del control. La próxima prueba de penetración seguirá siendo una verificación puntual."
+    d: "Un escaneo de vulnerabilidades puede dar datos útiles sobre la exposición actual, pero es otra verificación técnica puntual, no una prueba del proceso de parches."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

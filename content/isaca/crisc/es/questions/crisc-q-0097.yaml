@@ -1,0 +1,24 @@
+id: crisc-q-0097
+exam: crisc
+lang: es
+scenario: "Un banco marca un hallazgo de parche crítico como cerrado después de que el equipo de TI confirma que el parche se aplicó. Tres meses después, una prueba técnica encuentra que el parche se revirtió durante una ventana de mantenimiento y nunca se volvió a aplicar. El ticket original contiene solo la confirmación por correo del equipo."
+question: "¿Qué práctica faltó en el cierre?"
+options:
+- id: a
+  text: "Una aceptación de riesgo firmada por el dueño del riesgo para el servidor parchado."
+- id: b
+  text: "Una nueva excepción aprobada por el dueño de la política para la ventana de mantenimiento."
+- id: c
+  text: "Una evaluación del proveedor sobre el origen del parche."
+- id: d
+  text: "Verificación independiente o nueva prueba de que la corrección siguió cerrada."
+explanation:
+  correct: "El cierre necesita evidencia de que la condición está corregida, idealmente de alguien que no realizó el trabajo y usando una nueva prueba o una muestra. La confirmación por correo del equipo que aplicó el parche no mostró que el parche siguiera instalado."
+  wrong:
+    a: "Una aceptación registraría una decisión de convivir con el estado sin parche. El banco no tomó esa decisión; creía que el servidor estaba parchado."
+    b: "Una excepción aprueba una desviación de un requisito. La ventana de mantenimiento no justifica dejar un parche crítico sin instalar."
+    c: "El origen del parche no es el problema. La brecha es la falta de verificación de que la corrección se aplicó y permaneció en su lugar."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

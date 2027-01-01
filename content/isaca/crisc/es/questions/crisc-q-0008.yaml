@@ -1,0 +1,24 @@
+id: crisc-q-0008
+exam: crisc
+lang: es
+scenario: "Después de una fusión, un minorista descubre que tres unidades de negocio asignan la propiedad del riesgo de forma distinta. En una unidad el director de TI es dueño de cada riesgo; en otra un comité es dueño de ellos; en la tercera no hay dueño registrado para el 40 por ciento de las entradas. El nuevo director de riesgo debe proponer un solo modelo."
+question: "¿Qué acción establece mejor la responsabilidad en toda la organización fusionada?"
+options:
+- id: a
+  text: "Dejar que cada unidad conserve su modelo actual e informar las diferencias al comité de auditoría cada trimestre."
+- id: b
+  text: "Trasladar toda la propiedad del riesgo al equipo central de riesgo hasta que las unidades acuerden un estándar."
+- id: c
+  text: "Definir los derechos de decisión, asignar un dueño para cada riesgo y validar las asignaciones con cada unidad."
+- id: d
+  text: "Adoptar como estándar la unidad con menos riesgos abiertos y copiar su formato de registro."
+explanation:
+  correct: "La responsabilidad viene de los derechos de decisión y de un dueño nombrado, validados con las personas que tienen el riesgo. La tarea de apoyo de CRISC es establecer la responsabilidad asignando y validando niveles adecuados de propiedad de riesgo y control."
+  wrong:
+    a: "Informar las diferencias documenta el problema. Deja a dos unidades con responsabilidad difusa y a una sin dueño para muchas entradas."
+    b: "La propiedad central quita al negocio de la decisión y crea una cola. El equipo central no puede aceptar un riesgo que no entiende."
+    d: "Un conteo bajo de riesgos abiertos puede reflejar informes débiles, no mejor gestión. Copiar un formato no transfiere derechos de decisión."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

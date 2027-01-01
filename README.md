@@ -69,9 +69,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 131 current courses and one retired course across 32 vendor catalogs |
-| Lessons | 16,085 including 4,197 English originals |
-| Practice questions | 46,979 across all course languages |
+| Courses | 132 current courses and one retired course across 32 vendor catalogs |
+| Lessons | 16,217 including 4,241 English originals |
+| Practice questions | 47,519 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -88,7 +88,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Google Cloud | [Professional Cloud Developer](content/google-cloud/gcp-pcd/en/intro.md), [Associate Cloud Engineer](content/google-cloud/gcp-ace/en/intro.md), [Cloud Digital Leader](content/google-cloud/gcp-cdl/en/intro.md), [Professional Cloud Architect](content/google-cloud/gcp-pca/en/intro.md), [Professional Cloud Database Engineer](content/google-cloud/gcp-pcdb/en/intro.md), [Professional Cloud Security Engineer](content/google-cloud/gcp-pcse/en/intro.md), [Professional Data Engineer](content/google-cloud/gcp-pde/en/intro.md), [Professional Machine Learning Engineer](content/google-cloud/gcp-pmle/en/intro.md), [Professional Cloud DevOps Engineer](content/google-cloud/google-cloud-devops-pro/en/intro.md), [Professional Cloud Network Engineer](content/google-cloud/google-cloud-network-engineer/en/intro.md), [Associate Data Practitioner](content/google-cloud/google-data-practitioner/en/intro.md) |
 | HPE Aruba Networking | [HPE3-U01](content/hpe/hpe3-u01/en/intro.md), [HPE6-A85](content/hpe/hpe6-a85/en/intro.md), [HPE6-A86](content/hpe/hpe6-a86/en/intro.md) |
 | HashiCorp | [HashiCorp Certified: Terraform Associate (004)](content/hashicorp/terraform-004/en/intro.md), [HashiCorp Certified: Terraform Authoring & Operations Advanced](content/hashicorp/terraform-advanced/en/intro.md), [HashiCorp Certified: Vault Operations Advanced](content/hashicorp/vault-advanced/en/intro.md), [HashiCorp Certified: Vault Associate](content/hashicorp/vault-associate/en/intro.md) |
-| ISACA | [CISA](content/isaca/cisa/en/intro.md), [CISM](content/isaca/cism/en/intro.md) |
+| ISACA | [CISA](content/isaca/cisa/en/intro.md), [CISM](content/isaca/cism/en/intro.md), [CRISC](content/isaca/crisc/en/intro.md) |
 | ISC2 | [CC](content/isc2/isc2-cc/en/intro.md), [CCSP](content/isc2/isc2-ccsp/en/intro.md), [CGRC](content/isc2/isc2-cgrc/en/intro.md), [CISSP](content/isc2/isc2-cissp/en/intro.md), [SSCP](content/isc2/isc2-sscp/en/intro.md) |
 | ISTQB | [CTFL v4.0](content/istqb/istqb-ctfl/en/intro.md) |
 | JS Institute | [JSA-41-01](content/js-institute/jsa/en/intro.md), [JSE-40-01](content/js-institute/jse/en/intro.md) |

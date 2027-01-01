@@ -1,0 +1,24 @@
+id: crisc-q-0014
+exam: crisc
+lang: es
+scenario: "Una empresa de logística adopta el catálogo de controles NIST SP 800-53 para su nuevo portal de carga. El equipo del proyecto pregunta si debe implementar cada control exactamente como está escrito."
+question: "¿Qué respuesta describe mejor cómo se debe aplicar el catálogo?"
+options:
+- id: a
+  text: "Adaptar los controles al riesgo del sistema y registrar la razón de cada selección o eliminación."
+- id: b
+  text: "Implementar cada control exactamente como está escrito para que la auditoría pueda comparar con el catálogo."
+- id: c
+  text: "Seleccionar controles solo de la línea base más baja y agregar más solo después de que ocurra un incidente."
+- id: d
+  text: "Reemplazar el catálogo con las funciones de seguridad del proveedor para que los controles coincidan con el producto."
+explanation:
+  correct: "NIST SP 800-53 afirma que los controles son flexibles y personalizables y se implementan como parte de un proceso para toda la organización de gestión de riesgo. La selección parte de una línea base y luego agrega o quita controles para el riesgo del sistema, con la razón registrada."
+  wrong:
+    b: "Implementar cada control exactamente como está escrito ignora la adaptación que el catálogo permite y que el proceso de riesgo exige."
+    c: "Una línea base mínima con agregados solo después de incidentes es reactiva. Los controles deben seguir el riesgo y la categorización del sistema, no esperar una falla."
+    d: "Las funciones del proveedor describen un producto, no la selección de controles. La organización todavía debe elegir controles que atiendan sus riesgos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

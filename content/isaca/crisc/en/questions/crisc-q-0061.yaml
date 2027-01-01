@@ -1,0 +1,43 @@
+id: crisc-q-0061
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A newly hired risk analyst reads a policy that says the organization conducts an annual risk assessment. She asks what distinguishes that activity from the internal audit program."
+question: "Which description best matches a risk assessment?"
+options:
+- id: a
+  text: "An independent opinion on whether controls are designed and operating as described, issued to the audit committee after fieldwork."
+- id: b
+  text: "A scan that lists missing patches and configuration deviations on servers."
+- id: c
+  text: "A systematic examination of risk using disciplined processes, methods and tools to support decisions."
+- id: d
+  text: "A compliance check that confirms each regulation has a named owner."
+answer:
+- c
+explanation:
+  correct: "NIST defines risk assessment as a systematic examination of risk using disciplined processes, methods, and tools. It gives decision makers a structured view of risk so they can prioritize and choose a response."
+  wrong:
+    a: "That describes an internal audit opinion. An audit can feed an assessment, but its purpose is independent assurance on control design and operation."
+    b: "A scan reports technical findings against known signatures. It is one input to an assessment, not the judgment about likelihood and business impact."
+    d: "A compliance check asks whether a requirement is met and owned. It does not examine risk across processes or estimate likelihood and impact."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk assessment concepts and standards"
+- url: https://csrc.nist.gov/glossary/term/risk_assessment
+  title: "NIST Glossary: risk assessment"
+  checked: '2027-01-01'
+  expect:
+  - "a systematic examination of risk using disciplined processes, methods, and tools"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0012
+exam: crisc
+lang: es
+scenario: "Un regulador envía una solicitud escrita al equipo de riesgo de una empresa de servicios públicos para obtener registros sobre una falla de control. La política del equipo dice que los hallazgos son confidenciales y se comparten solo con quienes los necesitan. Un colega sugiere proporcionar un resumen y conservar los registros detallados."
+question: "¿Qué debe hacer el equipo de riesgo?"
+options:
+- id: a
+  text: "Rechazar la solicitud, porque la política de confidencialidad prohíbe compartir hallazgos fuera de la empresa."
+- id: b
+  text: "Proporcionar solo el resumen, porque los registros detallados podrían exponer datos de otros clientes."
+- id: c
+  text: "Pedir al dueño del control que decida qué enviar, porque el dueño conoce los registros."
+- id: d
+  text: "Enrutar la solicitud por el asesor legal y proporcionar los registros que la autoridad legal exige."
+explanation:
+  correct: "El Código de Ética Profesional de ISACA permite la divulgación cuando la autoridad legal la exige. Enrutar la solicitud por el asesor mantiene la divulgación exacta y limitada a lo que la ley demanda."
+  wrong:
+    a: "La confidencialidad protege la información de una divulgación inapropiada. No anula una solicitud legal de un regulador."
+    b: "Un resumen elegido para evitar la divulgación puede no satisfacer el requisito legal. El asesor debe decidir el alcance, incluidas las protecciones de datos de clientes."
+    c: "El dueño del control conoce los registros pero no la obligación legal. La solicitud debe pasar por el asesor y el canal de gobernanza apropiado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

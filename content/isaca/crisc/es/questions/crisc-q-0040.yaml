@@ -1,0 +1,24 @@
+id: crisc-q-0040
+exam: crisc
+lang: es
+scenario: "Una empresa de software de salud tiene una tolerancia baja a la exposición de datos de pacientes. Un equipo de producto quiere lanzar una función que envía datos de programación a un nuevo proveedor de IA que almacena datos en otro país."
+question: "¿Cuál es el mejor paso siguiente para el profesional de riesgos?"
+options:
+- id: a
+  text: "Aprobar el lanzamiento porque la función mejora la programación de pacientes y el proveedor tiene un certificado de seguridad."
+- id: b
+  text: "Evaluar el escenario frente a la tolerancia de protección de datos y presentar opciones al responsable del riesgo."
+- id: c
+  text: "Rechazar al proveedor de inmediato porque cualquier transferencia transfronteriza supera el apetito de la empresa."
+- id: d
+  text: "Pedir al proveedor un cuestionario de seguridad completado y cerrar la revisión cuando regrese."
+explanation:
+  correct: "La tolerancia fija el límite, y el escenario necesita una evaluación estructurada del flujo de datos, los controles del proveedor y la exposición residual. El responsable del riesgo decide después si la exposición cabe dentro de la tolerancia o requiere tratamiento o rechazo."
+  wrong:
+    a: "Un certificado y un beneficio de producto no responden a la pregunta de tolerancia. La evaluación debe mostrar cómo se protegerían los datos de pacientes y si la exposición residual es aceptable."
+    c: "La transferencia transfronteriza no está automáticamente fuera del apetito. La evaluación puede encontrar controles que mantengan la exposición dentro de la tolerancia, o puede encontrar que el riesgo no se puede aceptar; la decisión pertenece al responsable del riesgo."
+    d: "Un cuestionario es un insumo, no toda la revisión. Cerrar cuando regresa omite el análisis del flujo de datos, la comparación con la tolerancia y la decisión."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

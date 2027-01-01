@@ -1,0 +1,24 @@
+id: crisc-q-0005
+exam: crisc
+lang: es
+scenario: "En una empresa de software, un control que revisa el acceso privilegiado se describe como propiedad tanto del equipo de infraestructura como del equipo de seguridad. Cuando se omite una revisión de acceso, cada equipo dice que el otro era responsable."
+question: "¿Qué debe hacer el gerente de riesgo para resolver la brecha de propiedad?"
+options:
+- id: a
+  text: "Asignar un solo dueño del control con autoridad y responsabilidad sobre el control de revisión de acceso."
+- id: b
+  text: "Agregar una reunión mensual donde ambos equipos confirmen que la revisión se completó."
+- id: c
+  text: "Mover el control al presupuesto del equipo de seguridad para que reciba más atención."
+- id: d
+  text: "Registrar la revisión omitida como un riesgo aceptado y cerrar el hallazgo."
+explanation:
+  correct: "El glosario de ISACA define un dueño del control como una persona a la que la empresa asignó la autoridad y la responsabilidad de tomar decisiones relacionadas con controles. Un solo dueño nombrado con autoridad termina la disputa y hace que el control se pueda probar."
+  wrong:
+    b: "Una reunión conjunta mantiene compartida la responsabilidad. Cuando la revisión se omita de nuevo, vuelve la misma discusión."
+    c: "La ubicación del presupuesto no es propiedad. Un control puede financiarse de forma central y aun así no tener un dueño responsable."
+    d: "Aceptar un riesgo es una decisión del dueño del riesgo, y no corrige la propiedad faltante del control. Cerrar el hallazgo ocultaría la brecha."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

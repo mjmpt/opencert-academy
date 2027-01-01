@@ -1,0 +1,43 @@
+id: crisc-q-0147
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's monthly patch report says 96 percent of servers are compliant. The missing updates are on the internet-facing payment gateway, and the patch tool shows a successful deployment while the server has not rebooted."
+question: "What should the practitioner recommend first?"
+options:
+- id: a
+  text: "Accept the 96 percent result because it exceeds the monthly compliance target."
+- id: b
+  text: "Move the gateway to the internal network and close the finding."
+- id: c
+  text: "Buy a new patch management tool with better reporting."
+- id: d
+  text: "Report coverage by asset tier and verify the gateway patches."
+answer:
+- d
+explanation:
+  correct: "Patch risk depends on which assets are missing updates and whether the update is active. A gateway that has not rebooted may still be vulnerable. Report coverage by asset tier and verify the installation on the exposed host."
+  wrong:
+    a: "An aggregate percentage hides the assets that matter most. A target met on paper does not show that the exposed gateway is protected."
+    b: "Moving the host does not patch it, and an internet-facing service may not be movable without breaking the business. The exposure remains."
+    c: "The tool already reports a deployment. The problem is interpretation and verification, not a missing reporting feature."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "patching as a critical component of preventive maintenance for computing technologies"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

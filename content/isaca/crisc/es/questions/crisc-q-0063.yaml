@@ -1,0 +1,24 @@
+id: crisc-q-0063
+exam: crisc
+lang: es
+scenario: "Una agencia gubernamental realiza una evaluación de riesgos de un nuevo sistema de beneficios. El director del programa quiere saber cómo se relaciona la evaluación con el programa general de riesgos de la organización."
+question: "¿Qué afirmación refleja mejor la jerarquía de gestión de riesgos de NIST?"
+options:
+- id: a
+  text: "Una evaluación de sistema reemplaza el trabajo de riesgo a nivel de organización una vez que el sistema se autoriza."
+- id: b
+  text: "Las evaluaciones de riesgos se realizan solo a nivel de sistema porque allí existen los controles."
+- id: c
+  text: "Cada nivel usa la misma lista detallada de controles para que los resultados se puedan agregar automáticamente en una única puntuación para toda la organización destinada al consejo."
+- id: d
+  text: "Las evaluaciones se pueden realizar en los niveles de organización, misión o proceso de negocio, y sistema de información, y los resultados deben informarse entre sí."
+explanation:
+  correct: "NIST SP 800-30 sitúa las evaluaciones de riesgos en los tres niveles de la jerarquía de gestión de riesgos. Las evaluaciones de organización, misión o proceso de negocio, y sistema de información responden a preguntas distintas y deben informarse entre sí."
+  wrong:
+    a: "Una autorización de sistema no reemplaza el trabajo de riesgo a nivel de organización. El resultado del sistema alimenta la visión de la organización, que sigue fijando apetito y prioridades."
+    b: "Los controles existen en cada nivel. Las evaluaciones de sistema son solo un nivel de análisis y necesitan el contexto del proceso de negocio para describir el impacto."
+    c: "Los niveles usan preguntas y resultados distintos, no una lista de verificación idéntica. La agregación requiere juicio sobre dependencias y concentración."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

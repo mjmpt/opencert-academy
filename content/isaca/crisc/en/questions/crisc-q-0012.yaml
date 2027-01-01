@@ -1,0 +1,43 @@
+id: crisc-q-0012
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A regulator sends a written request to a utility's risk team for records about a control failure. The team's policy says findings are confidential and shared only on a need-to-know basis. A colleague suggests providing a summary and keeping the detailed logs."
+question: "What should the risk team do?"
+options:
+- id: a
+  text: "Refuse the request, because the confidentiality policy prohibits sharing findings outside the company."
+- id: b
+  text: "Provide the summary only, because detailed logs could expose other customers' data."
+- id: c
+  text: "Ask the control owner to decide what to send, because the owner knows the logs."
+- id: d
+  text: "Route the request through legal counsel and provide the records the legal authority requires."
+answer:
+- d
+explanation:
+  correct: "The ISACA Code of Professional Ethics permits disclosure when legal authority requires it. Routing the request through counsel keeps the disclosure accurate and limited to what the law demands."
+  wrong:
+    a: "Confidentiality protects information from inappropriate release. It does not override a lawful request from a regulator."
+    b: "A summary chosen to avoid disclosure may not satisfy the legal requirement. Counsel should decide the scope, including any customer data protections."
+    c: "The control owner knows the logs but not the legal obligation. The request should go through counsel and the appropriate governance channel."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "maintain the privacy and confidentiality of information obtained in the course of their activities unless disclosure is required by legal authority"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

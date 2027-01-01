@@ -1,0 +1,44 @@
+id: crisc-q-0048
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "An energy company wants to estimate the annual frequency of an insider modifying meter firmware. It has four years of incident records, two near misses found during audits, and an industry report that describes the technique but gives no rate. The risk team proposes to use the industry report as the frequency estimate because it is the only external source."
+question: "What is the best critique of that proposal?"
+options:
+- id: a
+  text: "The industry report is acceptable because the technique is described in enough detail to build a scenario, and external sources are always preferred to internal records."
+- id: b
+  text: "The incident records should be discarded because four years is too short to show a trend."
+- id: c
+  text: "Near misses should be excluded from frequency estimates because no loss occurred."
+- id: d
+  text: "The report describes a threat technique, not a rate; the team should combine its own event and near miss data with explicit uncertainty."
+answer:
+- d
+explanation:
+  correct: "A description of how a technique works does not estimate how often it occurs. Frequency comes from evidence such as incident records and near misses, and the estimate should state its uncertainty and assumptions so the risk owner can challenge it."
+  wrong:
+    a: "Detail about a technique helps build a scenario but does not supply a frequency. External sources are not automatically better than the organization's own incident and near miss records."
+    b: "Four years of internal records and two near misses are the best evidence the company has. Discarding them leaves the estimate with no local basis at all."
+    c: "Near misses carry information about how often a condition occurs and whether a control held. Excluding them understates the frequency evidence."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated"
+  - "risk factor a condition that can influence the frequency, the magnitude and ultimately the business impact of it-related risk scenarios"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

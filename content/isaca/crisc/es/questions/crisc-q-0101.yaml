@@ -1,0 +1,24 @@
+id: crisc-q-0101
+exam: crisc
+lang: es
+scenario: "Una empresa arma una hoja de cálculo que mapea cada control de NIST SP 800-53 a un objetivo de COBIT. El líder del proyecto dice a la junta que el mapeo completo prueba que la empresa cumple sus requisitos de control."
+question: "¿Cuál es la falla principal de la afirmación del líder del proyecto?"
+options:
+- id: a
+  text: "COBIT aplica solo a proveedores de nube, así que el mapeo está fuera de alcance."
+- id: b
+  text: "Los controles de NIST SP 800-53 no se pueden mapear a objetivos de gobernanza en absoluto."
+- id: c
+  text: "Un mapeo muestra cobertura, no evidencia de que los controles estén diseñados, implementados y operando."
+- id: d
+  text: "La junta debe aprobar el mapeo antes de que se pueda probar cualquier control."
+explanation:
+  correct: "Los mapeos ayudan a encontrar brechas y evitar trabajo duplicado, pero son tablas de relación, no aseguramiento. El cumplimiento necesita evidencia de que los controles seleccionados existen, funcionan y cubren el alcance definido."
+  wrong:
+    a: "COBIT es un marco de gobernanza para empresas, no un estándar específico de nube. La falla está en la afirmación sobre cumplimiento, no en el alcance de COBIT."
+    b: "Los mapeos entre marcos son comunes y útiles. El problema es tratar el mapa como prueba de implementación."
+    d: "La aprobación de la junta puede ser parte de adoptar un marco, pero no crea evidencia de que los controles estén diseñados y operando."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

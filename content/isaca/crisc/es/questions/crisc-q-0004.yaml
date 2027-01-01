@@ -1,0 +1,24 @@
+id: crisc-q-0004
+exam: crisc
+lang: es
+scenario: "La junta de un fabricante aprueba una meta de duplicar las ventas en línea en dos años. El equipo de riesgo descubre que la plataforma de comercio electrónico depende de un solo proveedor de pagos cuyo contrato vence en 14 meses y cuya caída del año pasado duró nueve horas. El dueño de la plataforma dice que el proveedor es barato y que cambiar es disruptivo."
+question: "¿Cómo debe el equipo de riesgo enmarcar este asunto para la junta?"
+options:
+- id: a
+  text: "Como un problema de desempeño de proveedor, porque el proveedor incumplió un nivel de servicio y el dueño de la plataforma ya gestiona la relación."
+- id: b
+  text: "Como un riesgo para la meta de ventas en línea, con el historial de caídas y la fecha del contrato como evidencia y una decisión solicitada."
+- id: c
+  text: "Como un asunto de adquisiciones, porque el vencimiento del contrato está en el equipo de compras y su calendario de renovación."
+- id: d
+  text: "Como una brecha de redundancia técnica, porque la plataforma carece de una segunda integración de pagos y de una prueba de conmutación."
+explanation:
+  correct: "El asunto importa porque puede mover la meta de ventas en línea. Enmarcarlo así da a la junta la evidencia, el historial de caídas y la fecha del contrato, y una decisión clara sobre un segundo proveedor. Esa es la conexión que NIST SP 800-39 traza entre la gestión del riesgo y los objetivos de misión."
+  wrong:
+    a: "El desempeño del proveedor es un hecho, no la decisión que la junta necesita. Nombrar un responsable no muestra cómo una caída afectaría la meta de ventas."
+    c: "El vencimiento del contrato es una fecha, no una declaración de riesgo. El calendario de compras no captura el impacto de una caída de nueve horas en las ventas en línea."
+    d: "Una segunda integración faltante describe una brecha técnica. La junta necesita la consecuencia de negocio y la decisión, no solo el asunto de arquitectura."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

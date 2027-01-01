@@ -1,0 +1,44 @@
+id: crisc-q-0025
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A hospital board risk committee receives a quarterly register of 60 technical vulnerabilities with severity scores and remediation dates. The chair asks which issues could stop the three-year plan to move half of outpatient care online."
+question: "What should the risk team provide so the committee can use the register in its decision?"
+options:
+- id: a
+  text: "A single consolidated list sorted by severity score and grouped by system owner."
+- id: b
+  text: "A recommendation that the chief information security officer owns all technology risk decisions."
+- id: c
+  text: "A rolled-up view tied to the online care objective, with concentrations and decisions."
+- id: d
+  text: "A copy of the vulnerability scan report with the remediation dates removed."
+answer:
+- c
+explanation:
+  correct: "The committee needs an enterprise view: risks rolled up from system level, linked to the online care objective, and presented with the decisions they require. NIST IR 8286 describes rolling risk measures up to the enterprise level and using risk registers to set out cybersecurity risk so it receives attention in ERM."
+  wrong:
+    a: "A consolidated severity list is still a technical inventory. Sorting and grouping do not connect the entries to the objective or show which decisions the board must make."
+    b: "Assigning every technology decision to the CISO removes ownership from business leaders. ERM keeps risk ownership with the people accountable for the objective."
+    d: "Removing dates makes the list less useful. The committee needs current remediation status and business context, not a report with key fields stripped."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)"
+  checked: '2027-01-01'
+  expect:
+  - "cybersecurity risk is receiving appropriate attention within their enterprise risk management (erm) programs"
+  - "use of risk registers to set out cybersecurity risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

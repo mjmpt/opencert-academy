@@ -1,0 +1,24 @@
+id: crisc-q-0160
+exam: crisc
+lang: es
+scenario: "Una oficina de gestión de proyectos pide al profesional de riesgo revisar un registro de riesgos de proyecto. Enumera 40 riesgos, todos clasificados como medios, sin responsables ni fechas de revisión."
+question: "¿Qué debe pedir el profesional al gerente de proyecto que corrija primero?"
+options:
+- id: a
+  text: "Reducir el registro a diez riesgos para que el patrocinador pueda leerlo."
+- id: b
+  text: "Recalcular cada puntuación de riesgo con una matriz diferente."
+- id: c
+  text: "Mover el registro al tablero de portafolio para informes mensuales."
+- id: d
+  text: "Asignar a cada riesgo un responsable, una respuesta y una fecha de revisión."
+explanation:
+  correct: "Un registro sin responsables, respuestas ni fechas de revisión no puede impulsar la acción. Asignar esos tres campos convierte cada entrada en una decisión con responsabilidad y un momento para la siguiente verificación."
+  wrong:
+    a: "Recortar la lista a diez oculta riesgos en lugar de gestionarlos. El registro necesita propiedad y respuestas antes de necesitar un formato más corto."
+    b: "Una matriz diferente cambia las clasificaciones pero no la responsabilidad faltante. Es probable que todas las entradas siguieran sin responsables ni fechas."
+    c: "Informar la lista mensualmente muestra las mismas brechas a más personas. La visibilidad sin propiedad no produce tratamiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

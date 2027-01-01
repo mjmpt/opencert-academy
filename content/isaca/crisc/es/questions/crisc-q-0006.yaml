@@ -1,0 +1,24 @@
+id: crisc-q-0006
+exam: crisc
+lang: es
+scenario: "Una agencia gubernamental sigue el marco de gestión de riesgo de NIST para un nuevo sistema de beneficios. El dueño del sistema quiere lanzarlo el próximo mes, y el director de información pregunta quién acepta formalmente el riesgo restante en nombre de la agencia."
+question: "¿Qué rol debe hacer esa aceptación?"
+options:
+- id: a
+  text: "El evaluador de controles, porque el evaluador revisó los controles de seguridad."
+- id: b
+  text: "El dueño del sistema, porque el dueño del sistema construyó y opera el sistema."
+- id: c
+  text: "La función ejecutiva de riesgo, porque fija la tolerancia al riesgo y resuelve conflictos en todo el portafolio."
+- id: d
+  text: "El funcionario autorizador, porque ese rol autoriza formalmente la operación y acepta el riesgo."
+explanation:
+  correct: "NIST SP 800-37 asigna la decisión de autorización al funcionario autorizador, que acepta el riesgo de operar el sistema en nombre de la organización. El dueño del sistema respalda la decisión con evidencia pero no hace la aceptación a nivel de agencia."
+  wrong:
+    a: "El evaluador evalúa los controles y produce hallazgos. La evidencia de prueba no conlleva autoridad para aceptar riesgo."
+    b: "El dueño del sistema prepara el sistema y puede tener responsabilidad operativa, pero la aceptación formal del riesgo de la agencia recae en el funcionario autorizador."
+    c: "La función ejecutiva de riesgo coordina el riesgo y la tolerancia del portafolio. Asesora a los líderes senior y no autoriza un sistema individual."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

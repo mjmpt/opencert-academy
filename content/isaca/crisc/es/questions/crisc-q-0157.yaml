@@ -1,0 +1,24 @@
+id: crisc-q-0157
+exam: crisc
+lang: es
+scenario: "El director de información de un banco quiere recortar el financiamiento de proyectos el próximo año. El proyecto de autenticación multifactor ocupa un lugar bajo porque no muestra ingresos nuevos, y un hallazgo de auditoría sobre acceso de un solo factor sigue abierto."
+question: "¿Qué debe hacer primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Mostrar el riesgo, su responsable y el costo de aplazarlo en la revisión de portafolio."
+- id: b
+  text: "Pedir al equipo de auditoría que retire el hallazgo hasta que comience el próximo ciclo presupuestario."
+- id: c
+  text: "Reclasificar el proyecto como generador de ingresos para mejorar su clasificación."
+- id: d
+  text: "Mover el proyecto al presupuesto operativo de TI sin una decisión."
+explanation:
+  correct: "El portafolio clasifica los proyectos por valor y costo, así que el trabajo de riesgo que evita pérdidas desaparece. Hacer visibles el riesgo, su responsable y la consecuencia de aplazarlo permite que el comité de portafolio haga una compensación explícita."
+  wrong:
+    b: "Retirar el hallazgo oculta la brecha de control y no elimina el riesgo. El hallazgo de auditoría describe una condición que sigue existiendo."
+    c: "Cambiar la categoría del caso de negocio no cambia el valor del proyecto ni su riesgo. Distorsiona la clasificación en lugar de informar la decisión."
+    d: "Mover el trabajo a otro presupuesto sin una decisión oculta la compensación de financiamiento y puede dejar el proyecto sin responsable ni fecha de revisión."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

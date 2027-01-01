@@ -1,0 +1,24 @@
+id: crisc-q-0175
+exam: crisc
+lang: es
+scenario: "Un procesador de pagos realiza un ejercicio de mesa para un escenario de ransomware. El facilitador se detiene en el punto donde el equipo debe decidir si notifica a los reguladores y pregunta quién es dueño de la decisión y qué evidencia necesita."
+question: "¿Cuál es el valor principal del ejercicio descrito?"
+options:
+- id: a
+  text: "Prueba que el plan de recuperación ante desastres restaura los sistemas dentro del objetivo de tiempo de recuperación."
+- id: b
+  text: "Cumple el requisito de auditoría anual para probar controles."
+- id: c
+  text: "Reemplaza la necesidad de un plan de respuesta a incidentes."
+- id: d
+  text: "Prueba planes y revela brechas en capacidades, decisiones y respuestas."
+explanation:
+  correct: "Un ejercicio de mesa es un evento basado en discusión que somete al equipo a un escenario y le pide tomar decisiones. NIST SP 800-84 describe los programas de prueba, capacitación y ejercicio como una forma de ejercitar los planes de TI y preparar al personal. El ejercicio también respalda la tarea de CRISC de facilitar ejercicios de mesa para verificar e identificar brechas en escenarios de riesgo, capacidades y respuestas."
+  wrong:
+    a: "Una discusión de mesa no restaura sistemas ni mide el tiempo de recuperación transcurrido. Probar el objetivo de tiempo de recuperación requiere una prueba de restauración o conmutación por error contra la capacidad real."
+    b: "El ejercicio puede producir evidencia útil, pero no sustituye la prueba de controles. Un requisito de auditoría se cumple con la prueba o evidencia específica que define el responsable del control."
+    c: "El ejercicio prueba el plan de respuesta a incidentes; no lo reemplaza. Un plan sigue siendo necesario para los roles, pasos y contactos que el ejercicio evalúa."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

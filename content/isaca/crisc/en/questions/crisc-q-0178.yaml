@@ -1,0 +1,44 @@
+id: crisc-q-0178
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A health insurer encrypts its member database at rest and restricts network access to the data center. A support analyst with legitimate access emails a spreadsheet of member names and diagnosis codes to a personal account so she can work from home."
+question: "Which control gap does this incident expose most directly?"
+options:
+- id: a
+  text: "The encryption algorithm is too weak for the data at rest."
+- id: b
+  text: "The network firewall rules allow too much inbound traffic."
+- id: c
+  text: "The backup schedule does not capture recent changes."
+- id: d
+  text: "Handling controls do not stop misuse by an authorized user."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-122 states that personally identifiable information should be protected from inappropriate access, use, and disclosure. Encryption at rest and network restrictions do not cover an authorized user exporting data through email. The gap is in handling controls such as data loss prevention, acceptable use rules, access review, and monitoring."
+  wrong:
+    a: "The data was readable to the analyst because she was authorized to use the system. The algorithm strength is not the issue in an export by a legitimate account."
+    b: "The analyst sent data out from inside the network. Inbound firewall rules do not address an outbound transfer by an authorized employee."
+    c: "Backups preserve copies of the data. The incident is about a live export to a personal account, not about whether recent changes were captured in a backup."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "pii should be protected from inappropriate access, use, and disclosure"
+  - "protecting the confidentiality of personally identifiable information (pii) in information systems"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

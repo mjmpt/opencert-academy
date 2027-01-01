@@ -1,0 +1,43 @@
+id: crisc-q-0084
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A utility's risk owner accepted a 90-day exposure on an unpatched billing server because a replacement was due in 60 days. On day 60 the replacement slips by six months. The risk owner asks the practitioner to change the expiry date in the register to match the new schedule."
+question: "What should the practitioner do first?"
+options:
+- id: a
+  text: "Update the date because the risk owner holds the authority for the decision."
+- id: b
+  text: "Refer the item to the owner and approver for a new decision on the exposure."
+- id: c
+  text: "Convert the acceptance into a policy exception and close the risk entry."
+- id: d
+  text: "Reclassify the risk as mitigated because the compensating control is still running."
+answer:
+- b
+explanation:
+  correct: "The basis for the original acceptance has changed. A six-month extension is a new exposure period and needs a fresh decision by the owner and the approver, with the current residual risk and the available options recorded."
+  wrong:
+    a: "The risk owner can decide, but an administrative edit hides the change in circumstances. The original approval covered 90 days on a specific assumption, not an open-ended extension."
+    c: "An exception approves a deviation from a requirement, and closing the entry would remove an active exposure from view. Neither action addresses the changed risk."
+    d: "The control is still running, but mitigation describes implemented countermeasures that reduce the risk. The server remains unpatched and the exposure period has grown."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "residual risk the remaining risk after management has implemented a risk response"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

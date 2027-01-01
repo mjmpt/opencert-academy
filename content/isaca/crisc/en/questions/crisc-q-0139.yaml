@@ -1,0 +1,43 @@
+id: crisc-q-0139
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A payment processor suffers a ransomware attack that encrypts its settlement platform. The board asks which investment would best strengthen the organization's ability to anticipate, withstand, recover from, and adapt to a similar event."
+question: "Which investment best reflects cyber resiliency engineering?"
+options:
+- id: a
+  text: "An isolated backup, a rehearsed manual settlement path, and a post-incident design review that changes controls."
+- id: b
+  text: "A larger cyber insurance limit that transfers losses after an outage."
+- id: c
+  text: "An additional perimeter firewall and a threat intelligence feed to block attacks before they enter the corporate network."
+- id: d
+  text: "A longer retention period for security logs and a quarterly access recertification."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as the ability to anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises. An isolated backup supports recovery, a manual settlement path supports continuity while systems are down, and a design review supports adaptation after the event."
+  wrong:
+    b: "Insurance transfers part of the financial loss. It does not build the capability to keep settlement running, restore service, or change the design after an attack."
+    c: "Perimeter prevention may reduce some attacks, but it does not address recovery or adaptation, and it cannot guarantee that no attack enters."
+    d: "Log retention and access recertification support detection and hygiene. They do not provide a recovery path, continuity for settlement, or a mechanism to adapt the design."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final
+  title: NIST SP 800-160 Vol. 2 Rev. 1, Cyber Resiliency Engineering
+  checked: '2027-01-01'
+  expect:
+  - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

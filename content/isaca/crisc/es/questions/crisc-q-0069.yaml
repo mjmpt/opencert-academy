@@ -1,0 +1,24 @@
+id: crisc-q-0069
+exam: crisc
+lang: es
+scenario: "Un analista nuevo pregunta en qué se diferencia el registro de riesgos del registro de incidentes. El registro de incidentes anota las interrupciones y los eventos de seguridad que ya ocurrieron, cada uno con una fecha de recuperación y una causa raíz."
+question: "¿Qué debe contener el registro de riesgos en su lugar?"
+options:
+- id: a
+  text: "Solo los riesgos que ya produjeron una pérdida, con el monto recuperado de cada uno."
+- id: b
+  text: "Los riesgos actuales con sus atributos, dueños y disposición planificada."
+- id: c
+  text: "Cada control del entorno y la fecha en que se probó por última vez."
+- id: d
+  text: "Los objetivos estratégicos de la organización y el presupuesto asignado a cada uno."
+explanation:
+  correct: "Un registro es un documento de los riesgos actuales y de la información necesaria para gestionarlos, incluidos atributos, propiedad y lo que la organización planea hacer. Mira hacia adelante, mientras que el registro de incidentes anota lo que ya ocurrió."
+  wrong:
+    a: "Esperar una pérdida convierte el registro en una historia de eventos. Un registro incluye riesgos potenciales antes de que produzcan una pérdida."
+    c: "Los controles pueden referenciarse en una entrada de riesgo, pero una lista de controles y fechas de prueba es un inventario de controles. No declara el riesgo ni su dueño."
+    d: "Los objetivos estratégicos fijan el contexto para el riesgo, pero el registro no guarda el presupuesto. Una lista de objetivos es un documento de planificación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

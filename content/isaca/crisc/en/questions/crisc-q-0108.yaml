@@ -1,0 +1,43 @@
+id: crisc-q-0108
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk analyst tests a quarterly user access review by interviewing the department manager. The manager describes the review process accurately and says no exceptions were found. The analyst plans to record the control as effective."
+question: "What is the main weakness in the analyst's approach?"
+options:
+- id: a
+  text: "Inquiry is too expensive to use as the main evidence-gathering method in a routine control test."
+- id: b
+  text: "Inquiry tests the control design but cannot confirm that the manager was trained on the review process."
+- id: c
+  text: "Inquiry requires a larger sample than inspection because it is performed through conversations with people across the business."
+- id: d
+  text: "Inquiry shows what the manager knows or believes, not that the review operated; it needs corroboration from records."
+answer:
+- d
+explanation:
+  correct: "Inquiry is a starting point. It helps the tester understand the process and locate evidence, but it depends on the person's knowledge and willingness to report accurately. To conclude that the control operated, the tester should inspect review records, observe a review, or reperform the check for a sample of accounts."
+  wrong:
+    a: "Cost is not the issue. Inquiry is inexpensive and useful; the limitation is the strength of the evidence."
+    b: "Training is a separate control. Inquiry does not test design either, because the manager's description may differ from the documented design."
+    c: "Sample size applies to inspecting or reperforming items. Inquiry is a conversation, and a larger conversation does not turn it into operating evidence."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

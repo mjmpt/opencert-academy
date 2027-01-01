@@ -1,0 +1,24 @@
+id: crisc-q-0115
+exam: crisc
+lang: es
+scenario: "Durante un plan de acción de riesgo, el proveedor declara que una corrección requerida tardará dos años. Los controles provisionales del dueño del riesgo reducen la exposición pero el riesgo residual sigue excediendo la tolerancia, y la junta pide opciones."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Mantener el plan actual sin cambios e informar el retraso del proveedor a la junta como un factor externo fuera del control de la organización."
+- id: b
+  text: "Reevaluar las opciones de respuesta, fortalecer los controles provisionales y presentar el riesgo residual para una decisión de aceptar, transferir o evitar."
+- id: c
+  text: "Cerrar la entrada de riesgo porque el proveedor es dueño del defecto y controla el cronograma de corrección del producto."
+- id: d
+  text: "Subir la puntuación de riesgo en el registro y esperar la próxima versión del proveedor antes de decidir una respuesta."
+explanation:
+  correct: "Cuando la respuesta planificada no puede llevar el riesgo dentro de la tolerancia a tiempo, el dueño del riesgo necesita una decisión, no un informe de estado. Reevaluar la respuesta puede encontrar una mitigación distinta, una transferencia o una decisión de evitar el servicio. Si el riesgo residual sigue por encima de la tolerancia, el dueño del riesgo documenta una decisión de aceptación o cambia la respuesta."
+  wrong:
+    a: "Informar el retraso no reduce el riesgo ni da a la junta una opción. El plan debe responder a condiciones cambiadas."
+    c: "El proveedor puede ser dueño del defecto, pero la organización es dueña del riesgo para sus propias operaciones. Cerrar la entrada oculta la exposición."
+    d: "Subir la puntuación registra el cambio pero no lo aborda. La junta pidió opciones, y el profesional debe traer una decisión con alternativas."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

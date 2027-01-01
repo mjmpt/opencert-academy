@@ -1,0 +1,44 @@
+id: crisc-q-0106
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A payroll migration project selects a privileged access management control. The tool is licensed but not deployed, and the risk owner asks the practitioner to mark the control implemented in the register so an upcoming audit finds the risk treated."
+question: "How should the practitioner respond?"
+options:
+- id: a
+  text: "Mark the control implemented in the risk register and add a note that deployment is still in progress."
+- id: b
+  text: "Replace the control with a different one and leave the risk assessment unchanged."
+- id: c
+  text: "Keep the control marked not implemented, keep the risk open with an action plan, and document any interim measure."
+- id: d
+  text: "Accept the risk without documentation because the audit is imminent and the tool has already been licensed for this quarter."
+answer:
+- c
+explanation:
+  correct: "Implementation means the control is operating, not that it has been purchased. The honest record is that the control is not yet implemented, the risk remains open, and a dated action plan covers the remaining work. Any interim measure, such as temporary monitoring, is recorded with its limits so the risk owner can decide whether the residual risk is tolerable."
+  wrong:
+    a: "A note does not change the status. Marking an undeployed control as implemented misrepresents the risk and the audit evidence."
+    b: "Changing the selected control without revisiting the risk assessment breaks the link between the risk and its treatment."
+    d: "Accepting a risk requires a documented decision made under the risk appetite and tolerance. Timing pressure is not a treatment decision."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring"
+  - "plan of action and milestones"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

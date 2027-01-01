@@ -1,0 +1,24 @@
+id: crisc-q-0153
+exam: crisc
+lang: es
+scenario: "El equipo de marketing de un banco conserva extracciones de clientes con nombres y números de cuenta en una unidad compartida años después del periodo de retención. El equipo dice que los archivos son convenientes para planificar campañas."
+question: "¿Cuál es el primer paso más apropiado?"
+options:
+- id: a
+  text: "Cifrar la unidad compartida y dejar las extracciones existentes en su lugar."
+- id: b
+  text: "Pedir al equipo de marketing que elimine toda la unidad."
+- id: c
+  text: "Mover las extracciones al almacén de datos para custodiarlas."
+- id: d
+  text: "Inventariar las copias, nombrar un responsable y aplicar la retención."
+explanation:
+  correct: "El riesgo comienza con copias que nadie rastrea y una regla de retención que no se aplica. Inventariar las copias, asignar un responsable y aplicar el calendario de retención elimina los datos que no deberían conservarse."
+  wrong:
+    a: "El cifrado reduce una exposición. Deja en su lugar registros que están más allá de la retención, así que el problema de privacidad y retención permanece."
+    b: "Eliminar toda la unidad puede destruir registros que deben conservarse y no aborda otras copias. Una decisión de retención necesita alcance, no una eliminación indiscriminada."
+    c: "Mover los datos cambia su ubicación, no su antigüedad ni su propósito. Las extracciones seguirían conservándose más allá del periodo de retención sin un responsable."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

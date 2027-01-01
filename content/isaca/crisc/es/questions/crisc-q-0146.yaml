@@ -1,0 +1,24 @@
+id: crisc-q-0146
+exam: crisc
+lang: es
+scenario: "Un comité de cambios aprueba una regla de firewall para una empresa de logística. El ingeniero despliega una regla más amplia que la descrita en el ticket y nadie actualiza la línea base de configuración. Un incidente posterior se remonta a la regla adicional."
+question: "¿Qué brecha de control contribuyó más al incidente?"
+options:
+- id: a
+  text: "La regla aplicada no se verificó contra el cambio aprobado ni contra la línea base."
+- id: b
+  text: "El comité de cambios se reunió con demasiada poca frecuencia para revisar cada solicitud de firewall antes de que se abriera la ventana de despliegue."
+- id: c
+  text: "El equipo de incidentes restauró el servicio de liquidación antes de diagnosticar la causa."
+- id: d
+  text: "El proveedor del firewall publicó una actualización de firmware sin avisar al equipo de red."
+explanation:
+  correct: "La aprobación cubría una regla y producción recibió otra. Verificar la configuración desplegada contra el cambio aprobado y registrarla en la línea base habría detectado la diferencia antes del incidente."
+  wrong:
+    b: "La frecuencia del comité no es la brecha. El cambio se revisó y se aprobó; el problema fue que la regla desplegada no coincidía con la aprobada."
+    c: "Restaurar el servicio primero es la prioridad normal de incidentes. La causa aún era descubrible porque el registro de cambio y la línea base estaban disponibles."
+    d: "Ninguna evidencia apunta a una actualización del proveedor. El escenario describe una regla aplicada por el ingeniero y una línea base que no se actualizó."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

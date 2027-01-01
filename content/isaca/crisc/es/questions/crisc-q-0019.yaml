@@ -1,0 +1,24 @@
+id: crisc-q-0019
+exam: crisc
+lang: es
+scenario: "El director de operaciones de un fabricante pregunta qué documento dice a los supervisores de fábrica cómo mantener los pedidos en envío mientras el sistema de almacén está caído."
+question: "¿A qué documento debe señalar el gerente de riesgo?"
+options:
+- id: a
+  text: "El plan de recuperación de desastres, porque describe cómo se restaura el sistema de almacén desde las copias de seguridad."
+- id: b
+  text: "El plan de continuidad de negocio, porque cubre la interrupción de procesos críticos de negocio."
+- id: c
+  text: "El plan de contingencia, porque enumera el sitio de respaldo y los pasos de restauración."
+- id: d
+  text: "El plan de gestión de configuración, porque registra la línea base del sistema de almacén."
+explanation:
+  correct: "El glosario de ISACA define un plan de continuidad de negocio como un plan que una empresa usa para responder a la interrupción de procesos críticos de negocio. Mantener los pedidos en movimiento es una respuesta de proceso de negocio, así que el plan de continuidad es el documento correcto."
+  wrong:
+    a: "El plan de recuperación de desastres restaura el servicio de tecnología. No dice a los supervisores cómo mantener los envíos mientras el sistema está indisponible."
+    c: "Un plan de contingencia de sistemas cubre la recuperación de tecnología. Los supervisores necesitan la alternativa de negocio."
+    d: "Un plan de gestión de configuración describe el estado aprobado del sistema. No describe cómo operar el negocio sin el sistema."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

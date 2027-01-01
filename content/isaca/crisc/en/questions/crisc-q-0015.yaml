@@ -1,0 +1,43 @@
+id: crisc-q-0015
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An insurance company's policy requires that all changes to production systems receive two approvals. The change team proposes an emergency path that skips the second approval during an outage."
+question: "How should the policy and standard be updated to handle the emergency path?"
+options:
+- id: a
+  text: "Allow the change team to decide case by case and record its reasoning in the change ticket."
+- id: b
+  text: "Remove the two-approval requirement for all changes, because emergencies make the second approval impractical."
+- id: c
+  text: "Define a time-bound emergency exception with a compensating review and a named approver."
+- id: d
+  text: "Keep the requirement unchanged and treat any emergency change as a policy violation."
+answer:
+- c
+explanation:
+  correct: "An exception should state the requirement, the reason, the compensating control, the risk owner who accepts the exposure, and an expiry. A time-bound emergency path with a named approver and a review after the fact keeps the control objective while allowing the response."
+  wrong:
+    a: "Letting the change team decide case by case creates no consistent criteria and no independent check. The exception belongs in the standard, not in individual tickets."
+    b: "Removing the requirement for every change weakens the control for routine work as well as emergencies."
+    d: "A rule with no emergency path invites staff to bypass the process quietly. The documented exception keeps the decision visible."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

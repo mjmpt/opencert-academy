@@ -1,0 +1,43 @@
+id: crisc-q-0005
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "At a software company, a control that reviews privileged access is described as owned by both the infrastructure team and the security team. When an access review is missed, each team says the other was responsible."
+question: "What should the risk manager do to resolve the ownership gap?"
+options:
+- id: a
+  text: "Assign one control owner with authority and accountability for the access review control."
+- id: b
+  text: "Add a monthly meeting where both teams confirm the review was completed."
+- id: c
+  text: "Move the control into the security team's budget so that it receives more attention."
+- id: d
+  text: "Record the missed review as an accepted risk and close the finding."
+answer:
+- a
+explanation:
+  correct: "The ISACA glossary defines a control owner as a person to whom the enterprise has assigned the authority and accountability for making control-related decisions. One named owner with authority ends the dispute and makes the control testable."
+  wrong:
+    b: "A joint meeting keeps accountability shared. When the review is missed again, the same argument returns."
+    c: "Budget location is not ownership. A control can be funded centrally and still have no accountable owner."
+    d: "Accepting a risk is a decision for the risk owner, and it does not fix the missing control ownership. Closing the finding would hide the gap."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0029
+exam: crisc
+lang: es
+scenario: "La aplicación de inventario de tiendas de una cadena minorista es operada por el equipo de operaciones de tiendas, con apoyo del equipo de plataforma. Una revisión de riesgos pregunta qué grupo es la primera línea para la disponibilidad de la aplicación."
+question: "¿Qué grupo actúa como primera línea de defensa para este riesgo?"
+options:
+- id: a
+  text: "Auditoría interna, porque prueba de forma independiente si los controles de disponibilidad operan como se diseñaron e informa al consejo."
+- id: b
+  text: "Operaciones de tiendas y el equipo de aplicaciones que operan el proceso y sus controles."
+- id: c
+  text: "La oficina de riesgos empresariales, porque es dueña del marco de riesgo y de los informes."
+- id: d
+  text: "El auditor externo, porque aporta una opinión independiente sobre los controles."
+explanation:
+  correct: "La primera línea es la parte del negocio que opera el proceso y asume el riesgo. Operaciones de tiendas es dueña del proceso de inventario y el equipo de aplicaciones opera los controles que lo mantienen disponible, así que tienen la responsabilidad de primera línea descrita por la definición de responsable del riesgo."
+  wrong:
+    a: "Auditoría interna es la tercera línea. Aporta aseguramiento independiente sobre los controles; no opera el proceso de inventario ni es dueña de su disponibilidad."
+    c: "La oficina de riesgos suele ser la segunda línea. Aporta marcos, supervisión y agregación, pero no opera el proceso de inventario de tiendas."
+    d: "Un auditor externo da una opinión independiente y queda fuera de las líneas de la organización. No puede ser la primera línea de un riesgo operativo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0112
+exam: crisc
+lang: es
+scenario: "Un plan de acción e hitos para un control fallido de cifrado de base de datos enumera un hito, desplegar el cifrado, con vencimiento en seis meses. No tiene estimación de recursos, ni medida provisional, ni un dueño nombrado más allá del departamento de TI."
+question: "¿Qué mejora debe recomendar primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Quitar la fecha de vencimiento del hito hasta que se apruebe el presupuesto y se asignen los recursos."
+- id: b
+  text: "Cerrar el hito y mover el riesgo a la categoría de aceptado en el registro de riesgos."
+- id: c
+  text: "Cambiar la respuesta de mitigación a transferencia de riesgo mediante una póliza de seguro para la base de datos."
+- id: d
+  text: "Agregar un dueño responsable, recursos, dependencias, un control provisional e hitos con evidencia."
+explanation:
+  correct: "Un plan de acción e hitos necesita suficiente detalle para ejecutarse y seguirse: un dueño responsable, los recursos y dependencias, medidas provisionales mientras la corrección está pendiente e hitos que se puedan verificar. Esas adiciones permiten al dueño del riesgo ver si el plan es creíble y si el riesgo es tolerable mientras tanto."
+  wrong:
+    a: "Quitar la fecha quita el compromiso. La brecha de recursos es una razón para resolver el financiamiento, no para abandonar el cronograma."
+    b: "Cerrar el hito sin implementar el control declararía mal el riesgo. La aceptación es una decisión del dueño del riesgo según el apetito y la tolerancia al riesgo."
+    c: "Cambiar la respuesta a transferencia puede considerarse más adelante, pero no corrige la propiedad, los recursos y los hitos faltantes del plan."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

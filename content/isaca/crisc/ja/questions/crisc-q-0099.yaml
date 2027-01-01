@@ -1,0 +1,24 @@
+id: crisc-q-0099
+exam: crisc
+lang: ja
+scenario: "プラットフォームチームは、新しいデータベース製品が本番に入る前の強化を担当している。チームはすでに会社のガバナンスモデルに従っており、適用し測定できる製品固有の構成ガイダンスを求めている。"
+question: "チームの作業に最も適切な情報源はどれか？"
+options:
+- id: a
+  text: "データベース製品の CIS Benchmarks。"
+- id: b
+  text: "完全な構成ガイドとしての NIST SP 800-53 の統制カタログ。"
+- id: c
+  text: "企業の COBIT ガバナンス目的。"
+- id: d
+  text: "会社のインシデント対応計画。"
+explanation:
+  correct: "CIS Benchmarks は、セキュリティ専門家の合意を通じて作られた製品中心の構成基準である。プラットフォームチームに、そのデータベースに適用し確認する具体的な設定を与える。"
+  wrong:
+    b: "NIST SP 800-53 はファミリーごとに整理された統制のカタログである。柔軟でカスタマイズ可能だが、特定の製品の段階的な構成ガイドではない。"
+    c: "COBIT はガバナンス目的と管理目的を提供する。技術を方向づけ監視するのに役立つが、データベースを構成しない。"
+    d: "インシデント対応計画はインシデントの扱い方を記述する。データベース製品の強化設定を提供しない。"
+review:
+  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+status: published

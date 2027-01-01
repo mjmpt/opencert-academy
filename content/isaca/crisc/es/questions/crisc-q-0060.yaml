@@ -1,0 +1,24 @@
+id: crisc-q-0060
+exam: crisc
+lang: es
+scenario: "Una empresa farmacéutica desarrolla escenarios para su plataforma de datos de ensayos clínicos. El equipo redacta 120 escenarios combinando cada amenaza con cada activo. La revisión tarda tres semanas y produce 118 calificaciones bajas. El CISO quiere un conjunto más pequeño y útil."
+question: "¿Qué debe cambiar primero el equipo?"
+options:
+- id: a
+  text: "Subir las puntuaciones de impacto de los escenarios que tocan datos clínicos para que más de ellos crucen el umbral de informe y el consejo preste atención a la plataforma."
+- id: b
+  text: "Construir escenarios en torno a rutas de ataque plausibles y procesos de negocio, y luego conservar los que podrían cambiar una decisión o superar la tolerancia."
+- id: c
+  text: "Quitar los escenarios de calificación baja del registro para que el consejo vea solo riesgos altos y el equipo pueda dedicar su tiempo de revisión a los asuntos que más importan."
+- id: d
+  text: "Reducir el número de activos en el alcance hasta que el recuento de escenarios coincida con la capacidad del equipo."
+explanation:
+  correct: "Los escenarios son útiles cuando describen una ruta plausible y una consecuencia de negocio que podría cambiar una decisión. Construir en torno a rutas de ataque y procesos de negocio reduce el ruido y conserva los escenarios que podrían superar la tolerancia."
+  wrong:
+    a: "Subir puntuaciones para cruzar un umbral manipula la evaluación. La estimación de impacto debe derivarse de la consecuencia de negocio, no de una meta de informe."
+    c: "Quitar escenarios de calificación baja oculta evidencia y pierde el registro de lo que se consideró. El problema es cómo se construyó el conjunto, no que existan calificaciones bajas."
+    d: "El alcance debe seguir la pregunta de riesgo, no la capacidad del equipo. Recortar activos hasta que el recuento encaje puede eliminar el proceso que más importa."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

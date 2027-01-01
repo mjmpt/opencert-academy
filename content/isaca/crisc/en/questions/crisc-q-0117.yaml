@@ -1,0 +1,48 @@
+id: crisc-q-0117
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A monthly risk report shows total exposure down 20 percent. The analyst later learns that one region changed its rating method, two regions submitted late, and one incident was counted twice."
+question: "How should the analyst treat the reported improvement?"
+options:
+- id: a
+  text: "As unverified until the data is restated on a consistent method, reconciled for completeness, and deduplicated."
+- id: b
+  text: "As valid because the report used the submissions provided by each region without adjustment, reconciliation, or follow-up."
+- id: c
+  text: "As valid if the region that changed its method is removed from the comparison for this period."
+- id: d
+  text: "As a minor data issue that does not affect the board's decision or the direction of the trend."
+answer:
+- a
+explanation:
+  correct: "A movement in a reported total is only meaningful when the method, scope, and population are consistent. The analyst should restate the changed region on a common method, follow up on missing submissions, merge the duplicate incident, and then recalculate. The conclusion may change in either direction."
+  wrong:
+    b: "Using the submissions as provided is the source of the error. Validation exists to test the submissions against definitions and source records."
+    c: "Removing the region drops real exposure from the view. Restating it keeps the comparison complete."
+    d: "The issues affect the direction and size of the change, which is exactly what the board is being asked to believe."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

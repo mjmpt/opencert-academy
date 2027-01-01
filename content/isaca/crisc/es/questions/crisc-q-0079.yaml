@@ -1,0 +1,24 @@
+id: crisc-q-0079
+exam: crisc
+lang: es
+scenario: "Después de implementar un control, el riesgo residual de una exposición de datos de clientes sigue por encima de la tolerancia de la junta. El dueño del negocio quiere aceptar el riesgo restante y seguir adelante sin más revisión."
+question: "¿Qué requiere la aceptación?"
+options:
+- id: a
+  text: "Una nueva prueba del control que muestre que la puntuación residual es menor."
+- id: b
+  text: "Una entrada en el registro sin más acción hasta la próxima revisión anual."
+- id: c
+  text: "Una transferencia del riesgo a un tercero antes de cualquier decisión."
+- id: d
+  text: "Una decisión formal de aceptación por la autoridad responsable de esa tolerancia."
+explanation:
+  correct: "La aceptación es una decisión tomada según el apetito y la tolerancia de riesgo fijados por la alta gerencia. Cuando la estimación residual está por encima de la tolerancia, la autoridad que posee la tolerancia debe tomar o aprobar la aceptación, con la exposición declarada."
+  wrong:
+    a: "Una prueba puede actualizar la estimación residual, pero el escenario ya supone que el residual está por encima de la tolerancia. Probar no reemplaza la decisión de aceptación."
+    b: "Registrar el riesgo sin acción deja una exposición por encima de la tolerancia sin gestión. La entrada del registro debe mostrar la decisión y la fecha, no postergarla."
+    c: "La transferencia es una opción de respuesta, no un requisito previo para la aceptación. El dueño no puede forzar una transferencia antes de decidir si acepta o trata el riesgo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

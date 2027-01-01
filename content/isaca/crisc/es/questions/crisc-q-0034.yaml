@@ -1,0 +1,24 @@
+id: crisc-q-0034
+exam: crisc
+lang: es
+scenario: "Dos unidades de negocio califican cada una una interrupción de nube como riesgo medio. Cuando se produce el perfil empresarial, la exposición se califica como alta porque ambas unidades dependen del mismo proveedor y ninguna puede operar sin él."
+question: "¿Qué explica la calificación empresarial más alta?"
+options:
+- id: a
+  text: "La agregación revela una dependencia compartida oculta en las calificaciones separadas de las unidades."
+- id: b
+  text: "Ambas unidades subestimaron sus propios riesgos y deben corregirse."
+- id: c
+  text: "El equipo empresarial usó por error una escala de puntuación distinta."
+- id: d
+  text: "El mapa de calor trazó las dos entradas en el cuadrante equivocado."
+explanation:
+  correct: "El perfil combina entradas entre unidades y busca dependencias comunes. Dos calificaciones medias que fallan juntas crean una exposición empresarial mayor, que es el propósito de agregar el riesgo en una visión empresarial."
+  wrong:
+    b: "Las unidades pueden haber calificado correctamente su propia exposición. La calificación más alta proviene de la dependencia combinada, no de un error en la evaluación de cada unidad."
+    c: "Nada sugiere una escala distinta. El cambio se explica por el proveedor compartido y la pérdida de ambas unidades a la vez."
+    d: "La ubicación en el cuadrante es un asunto de visualización. La calificación cambió porque la visión empresarial considera la dependencia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

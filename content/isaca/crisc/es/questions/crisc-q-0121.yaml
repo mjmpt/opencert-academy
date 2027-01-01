@@ -1,0 +1,24 @@
+id: crisc-q-0121
+exam: crisc
+lang: es
+scenario: "Un control exige una revisión trimestral de acceso privilegiado. El dueño del control quiere una medida que muestre si la revisión se está debilitando entre pruebas formales."
+question: "¿Qué medida es el mejor indicador clave de control?"
+options:
+- id: a
+  text: "Número de empleados que completaron el módulo anual de capacitación en concientización de seguridad antes de la fecha límite."
+- id: b
+  text: "Número total de cuentas privilegiadas en el directorio y los sistemas a los que pueden acceder."
+- id: c
+  text: "Número de incidentes de seguridad informados a la mesa de servicio durante el trimestre."
+- id: d
+  text: "Porcentaje de revisiones de acceso privilegiado completadas en la fecha de vencimiento con firma del aprobador."
+explanation:
+  correct: "Un indicador clave de control mide la eficacia de un control y puede señalar una falla o debilidad. La finalización oportuna con firma documentada refleja directamente si el control de revisión está operando. Una caída en el porcentaje da al dueño del control tiempo para intervenir antes de la próxima prueba formal."
+  wrong:
+    a: "La finalización de capacitación mide una actividad de concientización. No muestra si el control de revisión de accesos está funcionando."
+    b: "El número de cuentas privilegiadas muestra el tamaño de la exposición, no si el control de revisión operó."
+    c: "Los recuentos de incidentes son una medida de resultado. No indican la salud del control de revisión de accesos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

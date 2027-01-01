@@ -1,0 +1,44 @@
+id: crisc-q-0132
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A bank builds an enterprise risk profile by combining its cybersecurity risk register, business unit registers, and vendor register. The first draft shows 640 risks, but the risk team finds that 90 vendor risks appear in two or three registers under different names and that one business unit uses a 1 to 3 scale while the others use 1 to 5."
+question: "What should the risk practitioner do before presenting the profile?"
+options:
+- id: a
+  text: "Present the 640 figure with a note that duplicates may exist and let the board decide on the count."
+- id: b
+  text: "Keep the 640 figure but report only the average score across all registers so that the scale difference cancels out."
+- id: c
+  text: "Remove the business unit register from the profile until the unit adopts the 1 to 5 scale, and report the rest."
+- id: d
+  text: "Reconcile duplicate entries, map registers to one taxonomy and scale, and link each profile item to its source."
+answer:
+- d
+explanation:
+  correct: "NIST IR 8286C describes how cybersecurity risk register information is integrated into a holistic view that supports an enterprise risk register and an enterprise risk profile. That roll-up needs one taxonomy, one scale, and a link from each profile item to the record that owns the detail. Presenting unreconciled counts or averages would misstate the enterprise view."
+  wrong:
+    a: "Passing a known duplicate count and mixed scales to the board asks it to make a decision on unreliable data."
+    b: "Averaging across different scales does not cancel the difference; it produces a score whose meaning cannot be explained."
+    c: "Dropping one unit's register creates a blind spot in the profile and delays the fix instead of reconciling the data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+  - "risk profile"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0086
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A bank's risk register names the head of branch operations as risk owner for cash-handling fraud and the security operations manager as control owner for camera monitoring. After an incident, an auditor asks who is accountable for whether the camera retention schedule was tested."
+question: "Who should answer for the testing of the camera retention schedule?"
+options:
+- id: a
+  text: "The head of branch operations, because she owns the fraud risk."
+- id: b
+  text: "The security operations manager, because she owns the control."
+- id: c
+  text: "The internal audit committee, because it reviews fraud losses."
+- id: d
+  text: "The branch staff, because they operate the cameras every day."
+answer:
+- b
+explanation:
+  correct: "The control owner is accountable for control-related decisions, including whether the control is implemented and operating. The camera retention schedule is a control, so its testing sits with the security operations manager."
+  wrong:
+    a: "The head of branch operations owns the fraud risk and the decision to accept or treat the exposure. She does not own the operation and testing of the camera control."
+    c: "The audit committee reviews results and challenges management. It does not own the control or perform its testing."
+    d: "Branch staff may use the cameras, but daily operation does not make them accountable for the retention schedule or its test evidence."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control ownership"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

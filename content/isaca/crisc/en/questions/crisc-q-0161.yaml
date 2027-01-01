@@ -1,0 +1,44 @@
+id: crisc-q-0161
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A hospital's disaster recovery plan promises a four-hour recovery for its scheduling system. The infrastructure manager wrote the target alone, and no business owner has ever agreed to it or described how long appointments can wait."
+question: "What should the risk practitioner do first to make the recovery target credible?"
+options:
+- id: a
+  text: "Purchase a replication service that can restore the system inside the four-hour window."
+- id: b
+  text: "Confirm the objective with the business owner and record who accepted it."
+- id: c
+  text: "Rewrite the plan to state that recovery may take up to twelve hours."
+- id: d
+  text: "Schedule a full failover test for the next maintenance window."
+answer:
+- b
+explanation:
+  correct: "A recovery time objective is a business decision about acceptable downtime. The business impact analysis sets that objective, and the owner of the affected process has to accept it. Confirming the objective and recording the acceptance gives the plan a credible basis before any technology is chosen."
+  wrong:
+    a: "Replication may close a technical gap, but the target is still unvalidated. The organization could spend money on a window the business never needed or still miss the one it does."
+    c: "Changing the document to match the current capability skips the business decision. The owner may not accept twelve hours, and the plan would hide the gap instead of resolving it."
+    d: "A failover test measures what the current design can do. It is useful after the objective is agreed, and it does not establish why four hours is the right target."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis"
+  - "purpose, process, and format of information system contingency planning development"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0108
+exam: crisc
+lang: es
+scenario: "Un analista de riesgos prueba una revisión trimestral de accesos de usuarios entrevistando al gerente del departamento. El gerente describe con precisión el proceso de revisión y dice que no se encontraron excepciones. El analista planea registrar el control como eficaz."
+question: "¿Cuál es la principal debilidad del enfoque del analista?"
+options:
+- id: a
+  text: "La consulta es demasiado costosa para usarla como método principal de recopilación de evidencia en una prueba de control rutinaria."
+- id: b
+  text: "La consulta prueba el diseño del control pero no puede confirmar que el gerente fue capacitado en el proceso de revisión."
+- id: c
+  text: "La consulta requiere una muestra más grande que la inspección porque se realiza mediante conversaciones con personas de toda la empresa."
+- id: d
+  text: "La consulta muestra lo que el gerente sabe o cree, no que la revisión operó; necesita corroboración de registros."
+explanation:
+  correct: "La consulta es un punto de partida. Ayuda al probador a entender el proceso y localizar evidencia, pero depende del conocimiento de la persona y de su disposición a informar con exactitud. Para concluir que el control operó, el probador debe inspeccionar registros de revisión, observar una revisión o repetir la verificación para una muestra de cuentas."
+  wrong:
+    a: "El costo no es el problema. La consulta es económica y útil; la limitación es la fuerza de la evidencia."
+    b: "La capacitación es un control separado. La consulta tampoco prueba el diseño, porque la descripción del gerente puede diferir del diseño documentado."
+    c: "El tamaño de muestra aplica a la inspección o repetición de elementos. La consulta es una conversación, y una conversación más grande no la convierte en evidencia de operación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0099
+exam: crisc
+lang: es
+scenario: "Un equipo de plataforma es responsable de fortalecer un nuevo producto de base de datos antes de que entre en producción. El equipo ya sigue el modelo de gobernanza de la empresa y quiere orientación de configuración específica del producto que pueda aplicar y medir."
+question: "¿Qué fuente es más apropiada para la tarea del equipo?"
+options:
+- id: a
+  text: "Los CIS Benchmarks para el producto de base de datos."
+- id: b
+  text: "El catálogo de controles NIST SP 800-53 como guía de configuración completa."
+- id: c
+  text: "Los objetivos de gobernanza de COBIT para la empresa."
+- id: d
+  text: "El plan de respuesta a incidentes de la empresa."
+explanation:
+  correct: "Los CIS Benchmarks son líneas base de configuración centradas en productos, construidas mediante consenso de expertos en seguridad. Dan al equipo de plataforma ajustes específicos para aplicar y comprobar en esa base de datos."
+  wrong:
+    b: "NIST SP 800-53 es un catálogo de controles organizado por familias. Es flexible y personalizable, pero no es una guía de configuración paso a paso para un producto específico."
+    c: "COBIT brinda objetivos de gobernanza y gestión. Ayuda a dirigir y monitorear la tecnología, no a configurar una base de datos."
+    d: "Un plan de respuesta a incidentes describe cómo manejar un incidente. No brinda ajustes de fortalecimiento para un producto de base de datos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

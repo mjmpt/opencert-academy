@@ -1,0 +1,24 @@
+id: crisc-q-0036
+exam: crisc
+lang: es
+scenario: "El perfil de riesgo de un banco enumera ransomware como su riesgo principal con una puntuación de 16. El consejo pregunta cuál de sus objetivos de tres años amenaza la exposición a ransomware y cómo cambiaría la respuesta si se completara el nuevo sitio de respaldo."
+question: "¿Qué debe mejorar el equipo de riesgos en el perfil?"
+options:
+- id: a
+  text: "Informar la puntuación con dos decimales para que el consejo pueda seguir cambios pequeños."
+- id: b
+  text: "Reemplazar el perfil con una lista de cada control que atiende ransomware."
+- id: c
+  text: "Describir escenarios vinculados a objetivos con impacto, verosimilitud y efecto de los controles."
+- id: d
+  text: "Sacar ransomware del perfil y dejarlo en el registro de riesgos técnicos."
+explanation:
+  correct: "Una entrada del perfil debe permitir al consejo ver qué objetivo está expuesto y qué cambiaría la exposición. Expresar el riesgo como un escenario con impacto, verosimilitud y el efecto de los controles planificados responde directamente a la pregunta del consejo."
+  wrong:
+    a: "Más decimales añaden falsa precisión a una puntuación ordinal. El consejo preguntó por objetivos y un control planificado, no por pequeños movimientos de una calificación."
+    b: "Una lista de controles describe las defensas actuales, no la posición de riesgo. El consejo seguiría sin saber qué objetivo está amenazado ni cuánto ayudaría el sitio de respaldo."
+    d: "Sacar el riesgo principal del perfil deja una brecha en la visión empresarial. El registro es donde viven los detalles; el perfil sigue necesitando la exposición descrita en términos de negocio."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

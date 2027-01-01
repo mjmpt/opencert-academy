@@ -1,0 +1,24 @@
+id: crisc-q-0057
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de un fondo de pensiones tiene una entrada: ataque cibernético al portal de miembros, verosimilitud alta, impacto alto. El consejo pregunta por qué es alto y qué ocurriría a los miembros. El gerente de riesgos la reescribe como escenario."
+question: "¿Qué reescritura encaja mejor con un escenario de riesgo estructurado?"
+options:
+- id: a
+  text: "El portal puede ser atacado por criminales, lo que podría causar una interrupción grave, exponer datos de miembros y dañar la reputación del fondo durante el período anual de inscripción."
+- id: b
+  text: "Todos los sistemas de información enfrentan amenazas en evolución, y el portal es un activo crítico para los servicios a miembros."
+- id: c
+  text: "Un ataque exitoso sería un evento de riesgo alto y requeriría respuesta inmediata a incidentes y notificación."
+- id: d
+  text: "Un actor usa credenciales robadas de un miembro para acceder al portal, cambia datos bancarios de 200 cuentas y retrasa pagos durante dos semanas."
+explanation:
+  correct: "Un escenario estructurado nombra al actor, la ruta, el evento, el activo, la consecuencia de negocio y un período. Esta descripción se puede estimar, explicar al consejo y probar contra controles."
+  wrong:
+    a: "Esta frase nombra una causa posible y algunas consecuencias, pero no describe cómo ocurre el ataque ni qué proceso específico se ve afectado. Sigue estando cerca de una categoría."
+    b: "Esta es una declaración general sobre el entorno de amenazas. No nombra actor, ruta, evento ni consecuencia medible."
+    c: "Esto describe la calificación y la respuesta, no el escenario. Repite la etiqueta por la que el consejo ya pregunta."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

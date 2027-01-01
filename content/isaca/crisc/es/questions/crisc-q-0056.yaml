@@ -1,0 +1,24 @@
+id: crisc-q-0056
+exam: crisc
+lang: es
+scenario: "Una cadena minorista escanea sus tiendas cada semana. El tablero de vulnerabilidades muestra que el número total de hallazgos abiertos bajó un 12 por ciento este trimestre, y el CISO lo presenta como un éxito. El comité de riesgos pregunta qué oculta el número."
+question: "¿Qué medida adicional mostraría mejor si el programa está funcionando?"
+options:
+- id: a
+  text: "El número total de escaneos completados a tiempo durante el trimestre, comparado con el número de activos listados en la política de escaneo."
+- id: b
+  text: "El recuento de hallazgos cerrados como riesgo aceptado sin fecha de revisión."
+- id: c
+  text: "La proporción de hallazgos de gravedad alta pasados de su fecha de vencimiento de remediación, con hallazgos repetidos y tiempo medio de corrección."
+- id: d
+  text: "El número de proveedores que publicaron parches durante el trimestre comparado con el año pasado."
+explanation:
+  correct: "Una medida del programa debe mostrar si el riesgo se mueve. Los hallazgos de gravedad alta atrasados, los hallazgos repetidos y el tiempo medio de corrección revelan si la remediación es oportuna y duradera, no solo si bajó el recuento total."
+  wrong:
+    a: "La finalización de escaneos mide actividad. Un equipo puede completar cada escaneo y aún dejar abiertos hallazgos críticos o dejar de escanear una subred ruidosa."
+    b: "La aceptación sin fecha de revisión es un problema de gobernanza que vale la pena seguir, pero es una porción estrecha. No muestra si los hallazgos de gravedad alta se están corrigiendo a tiempo."
+    d: "Las publicaciones de parches de proveedores están fuera del control de la organización. No muestran si la organización aplicó los parches o los verificó."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

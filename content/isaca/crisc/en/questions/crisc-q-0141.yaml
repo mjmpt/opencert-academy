@@ -1,0 +1,43 @@
+id: crisc-q-0141
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A newly appointed CIO asks the architecture team for the organization's enterprise architecture. The team delivers a network diagram that shows routers, switches, and firewall zones, and says the document is complete."
+question: "What is the main gap in the team's deliverable?"
+options:
+- id: a
+  text: "The diagram omits the project budget, the delivery dates, and the funding gates for each planned initiative."
+- id: b
+  text: "The diagram should be replaced by a technology roadmap before it is presented."
+- id: c
+  text: "The architecture does not describe business processes, data, applications, and technology components or how they relate."
+- id: d
+  text: "The diagram must include every server and cable in the data center to be complete."
+answer:
+- c
+explanation:
+  correct: "The ISACA glossary defines enterprise architecture as a description of the fundamental underlying design of the business system components. A network diagram covers one technology view. An architecture also shows the business processes, data, applications, and technology layers and how they relate."
+  wrong:
+    a: "Budget and delivery dates belong to a roadmap or project plan. They are not the missing core of an architecture description."
+    b: "A roadmap sequences the transition from current to target state. It does not replace the architecture that describes the design."
+    d: "An architecture describes the design at a useful level of abstraction. An exhaustive inventory of every cable and server is not the definition or the goal."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology roadmaps and enterprise architecture (ea)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "enterprise architecture (ea) a description of the fundamental underlying design of the business system components"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

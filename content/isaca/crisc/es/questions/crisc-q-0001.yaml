@@ -1,0 +1,24 @@
+id: crisc-q-0001
+exam: crisc
+lang: es
+scenario: "Un director de riesgo recién nombrado en una aseguradora regional encuentra un registro de riesgos con 300 entradas puntuadas. La junta acaba de aprobar una meta de tres años para trasladar la mayor parte de la administración de pólizas a una plataforma en la nube, y ninguna entrada del registro menciona esa meta."
+question: "¿Qué debe hacer primero el equipo de riesgo para que el registro sea útil para la decisión de la junta?"
+options:
+- id: a
+  text: "Recalcular cada puntuación con una nueva matriz de cinco por cinco para que la clasificación sea consistente."
+- id: b
+  text: "Mover el registro a una herramienta de gobernanza que la junta pueda leer en un tablero."
+- id: c
+  text: "Rastrear los riesgos que podrían afectar la meta de migración a la nube y vincularlos con sus objetivos."
+- id: d
+  text: "Reducir el registro a las diez entradas de mayor puntuación y archivar el resto."
+explanation:
+  correct: "El registro debe mostrar cómo los riesgos afectan la meta de migración a la nube antes de que la junta pueda usarlo. Vincular cada riesgo con el objetivo y sus compromisos convierte una puntuación genérica en una decisión sobre la meta, que es la alineación que COBIT describe entre los objetivos de gobernanza y las prioridades de negocio."
+  wrong:
+    a: "Una matriz de puntuación distinta cambia los números, no su relevancia. El registro seguiría sin contener un vínculo con la meta que la junta acaba de aprobar."
+    b: "Un tablero cambia cómo se muestra el registro. Una herramienta no puede aportar la conexión faltante entre las entradas de riesgo y los objetivos de negocio."
+    d: "Recortar la lista a diez entradas elimina información sin preguntar qué riesgos amenazan la migración. La clasificación que produjo las diez es la misma que ignoró la meta."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

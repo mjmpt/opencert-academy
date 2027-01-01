@@ -1,0 +1,44 @@
+id: crisc-q-0009
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A risk analyst at a credit union learns that a vendor accessed member records without the required approval. The quarterly risk report is due tomorrow, and the analyst's manager suggests leaving the item out until the facts are confirmed."
+question: "What should the analyst do?"
+options:
+- id: a
+  text: "Leave the item out of the report and investigate quietly until every fact has been confirmed."
+- id: b
+  text: "Report the known facts to the appropriate parties and note what is still being confirmed."
+- id: c
+  text: "Raise the item with the vendor's account manager and let the vendor decide what to disclose."
+- id: d
+  text: "Wait for the next quarter so the report includes the complete investigation."
+answer:
+- b
+explanation:
+  correct: "The ISACA Code of Professional Ethics requires disclosure of all significant facts known to the practitioner and requires informing appropriate parties of the results of work performed. Reporting what is known, with the open questions stated, meets both obligations."
+  wrong:
+    a: "Leaving out a known fact distorts the report. Confirming the details does not excuse withholding what is already known."
+    c: "The vendor is not the appropriate party to decide what the credit union reports. The analyst's obligation runs to the organization's governance and the risk owner."
+    d: "A quarter is long enough for the exposure to persist unchecked. The code does not permit delay to complete an investigation before reporting a significant fact."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "disclosure of all significant facts known to them"
+  - "inform appropriate parties of the results of work performed"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

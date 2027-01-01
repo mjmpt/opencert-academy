@@ -1,0 +1,24 @@
+id: crisc-q-0117
+exam: crisc
+lang: es
+scenario: "Un informe mensual de riesgos muestra la exposición total un 20 por ciento abajo. El analista luego se entera de que una región cambió su método de calificación, dos regiones enviaron tarde y un incidente se contó dos veces."
+question: "¿Cómo debe tratar el analista la mejora informada?"
+options:
+- id: a
+  text: "Como no verificada hasta que los datos se reformulen con un método consistente, se concilien para completitud y se dedupliquen."
+- id: b
+  text: "Como válida porque el informe usó los envíos proporcionados por cada región sin ajuste, conciliación ni seguimiento."
+- id: c
+  text: "Como válida si la región que cambió su método se retira de la comparación para este período."
+- id: d
+  text: "Como un problema menor de datos que no afecta la decisión de la junta ni la dirección de la tendencia."
+explanation:
+  correct: "Un movimiento en un total informado solo tiene sentido cuando el método, el alcance y la población son consistentes. El analista debe reformular la región cambiada con un método común, dar seguimiento a los envíos faltantes, fusionar el incidente duplicado y luego recalcular. La conclusión puede cambiar en cualquier dirección."
+  wrong:
+    b: "Usar los envíos tal como se proporcionaron es la fuente del error. La validación existe para probar los envíos contra definiciones y registros de origen."
+    c: "Retirar la región elimina exposición real de la vista. Reformularla mantiene completa la comparación."
+    d: "Los problemas afectan la dirección y el tamaño del cambio, que es exactamente lo que se pide a la junta creer."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

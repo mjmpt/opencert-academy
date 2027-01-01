@@ -1,0 +1,43 @@
+id: crisc-q-0008
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "After a merger, a retailer discovers that three business units assign risk ownership differently. In one unit the IT director owns every risk; in another a committee owns them; in the third no owner is recorded for 40 percent of entries. The new chief risk officer must propose a single model."
+question: "Which action best establishes accountability across the merged organization?"
+options:
+- id: a
+  text: "Let each unit keep its current model and report the differences to the audit committee every quarter."
+- id: b
+  text: "Move all risk ownership to the central risk team until the units agree on a standard."
+- id: c
+  text: "Define decision rights, assign one owner for each risk, and validate the assignments with each unit."
+- id: d
+  text: "Adopt the unit with the fewest open risks as the standard and copy its register format."
+answer:
+- c
+explanation:
+  correct: "Accountability comes from decision rights and a named owner, validated with the people who hold the risk. The CRISC supporting task is to establish accountability by assigning and validating appropriate levels of risk and control ownership."
+  wrong:
+    a: "Reporting the differences documents the problem. It leaves two units with diffused accountability and one with no owner for many entries."
+    b: "Central ownership removes the business from the decision and creates a queue. The central team cannot accept risk it does not understand."
+    d: "A low count of open risks may reflect weak reporting, not better management. Copying a format does not transfer decision rights."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "disciplined, structured, and flexible process for managing security and privacy risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0067
+exam: crisc
+lang: es
+scenario: "Un gerente de admisiones dice que su departamento puede tolerar una interrupción de 24 horas porque el personal puede usar formularios en papel. El equipo de riesgos descubre que solo dos de catorce auxiliares han usado el proceso en papel y que los formularios se guardan junto al switch de red que falló."
+question: "¿Cómo debe tratar el equipo de riesgos la tolerancia de admisiones?"
+options:
+- id: a
+  text: "Tratar la tolerancia como no probada y probar el recurso alternativo antes de confiar en ella."
+- id: b
+  text: "Aceptar la estimación porque el dueño del proceso tiene la autoridad para la decisión."
+- id: c
+  text: "Eliminar la función del análisis hasta que el proceso en papel tenga personal completo."
+- id: d
+  text: "Bajar el objetivo de tiempo de recuperación para compensar al personal no capacitado."
+explanation:
+  correct: "La tolerancia depende de un recurso alternativo cuyas personas y materiales no están probados y están cerca del componente que falló. El análisis debe registrar la estimación como provisional, ejercitar el proceso en papel y tratar la brecha como un riesgo hasta que la prueba se apruebe."
+  wrong:
+    b: "El dueño del proceso posee la decisión de tolerancia, pero la propiedad no hace verdadero un supuesto no probado. El rol del profesional es poner la brecha de evidencia frente al dueño."
+    c: "Eliminar la función oculta la exposición. La función sigue existiendo y sigue necesitando una meta, aunque la estimación actual sea débil."
+    d: "Un objetivo de tiempo de recuperación es una meta de tecnología derivada de la tolerancia. Bajarlo no capacita a los auxiliares ni mueve los formularios."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

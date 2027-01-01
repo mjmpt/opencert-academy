@@ -1,0 +1,24 @@
+id: crisc-q-0046
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de una empresa de logística revisa los registros del último trimestre: un firewall mal configurado bloqueó declaraciones de aduana durante tres horas, un mensaje de phishing se bloqueó antes de que alguien hiciera clic y un mensajero perdió una computadora portátil con datos de envío cifrados. El equipo quiere clasificar estos como eventos de riesgo para análisis de tendencias."
+question: "¿Qué enfoque de clasificación apoya mejor ese análisis?"
+options:
+- id: a
+  text: "Registrar solo la interrupción del firewall porque causó una interrupción de negocio medible."
+- id: b
+  text: "Registrar los tres con tipo de evento, causa, evidencia de frecuencia e impacto, incluido el intento de phishing bloqueado."
+- id: c
+  text: "Registrar la interrupción y la pérdida de la computadora portátil como incidentes y mantener el intento de phishing bloqueado solo en el registro de la pasarela de correo, porque no hubo pérdida."
+- id: d
+  text: "Combinar los tres en una sola entrada de riesgo de disponibilidad porque cada uno implicó una falla de tecnología."
+explanation:
+  correct: "Los eventos de riesgo incluyen ocurrencias realizadas y potenciales. El mensaje de phishing bloqueado es un cuasi incidente que contiene información sobre con qué frecuencia un ataque llega a un usuario y si un control resiste. Registrar los tres con un conjunto común de campos permite al equipo agruparlos por tipo y causa y comparar frecuencia e impacto en el tiempo."
+  wrong:
+    a: "La interrupción del firewall no es el único evento con información de riesgo. La computadora portátil perdida es un evento materializado con una pregunta de exposición de datos, y el mensaje de phishing bloqueado es evidencia sobre un control."
+    c: "Mantener el intento de phishing en un registro de pasarela lo deja fuera del proceso de riesgos. La ausencia de pérdida muestra que un control funcionó, no que el intento sea irrelevante para la verosimilitud."
+    d: "La pérdida de datos y el phishing no son eventos de disponibilidad. Combinarlos en una entrada elimina el tipo de evento, la causa y el detalle de impacto que necesita el análisis de tendencias."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0043
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software vendor tells a customer that its ISO 27001 certificate proves it meets every clause in the customer's security contract. The customer's risk team reviews the claim."
+question: "What is the correct assessment of the vendor's claim?"
+options:
+- id: a
+  text: "The claim is correct because certification covers all security obligations."
+- id: b
+  text: "The claim is correct if the certificate was issued within the last year."
+- id: c
+  text: "Certification covers the management system, not each contract clause; map clauses to controls and evidence."
+- id: d
+  text: "The claim is correct only if the customer formally accepts the certificate in place of its audit rights."
+answer:
+- c
+explanation:
+  correct: "A certificate is an assurance about the management system against a standard at a point in time. Contract clauses can be more specific, so the customer should map each clause to a control and ask for evidence that the control operates."
+  wrong:
+    a: "Certification does not cover every security obligation. The standard's scope and the contract's clauses are different, and the customer may require controls the standard does not address."
+    b: "A recent certificate still speaks to the standard, not to the contract. The issue is scope, not the issue date."
+    d: "The customer can accept alternative evidence, but that does not make the vendor's claim accurate. Acceptance of a certificate is a decision the customer makes, not proof that all clauses are met."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "disciplined, structured, and flexible process for managing security and privacy risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

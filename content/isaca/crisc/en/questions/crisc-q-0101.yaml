@@ -1,0 +1,43 @@
+id: crisc-q-0101
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A company builds a spreadsheet that maps every NIST SP 800-53 control to a COBIT objective. The project lead tells the board that the completed mapping proves the company is compliant with its control requirements."
+question: "What is the main flaw in the project lead's claim?"
+options:
+- id: a
+  text: "COBIT applies only to cloud providers, so the mapping is out of scope."
+- id: b
+  text: "NIST SP 800-53 controls cannot be mapped to governance objectives at all."
+- id: c
+  text: "A mapping shows coverage, not evidence that controls are designed, implemented, and operating."
+- id: d
+  text: "The board must approve the mapping before any control can be tested."
+answer:
+- c
+explanation:
+  correct: "Mappings help find gaps and avoid duplicate work, but they are relationship tables, not assurance. Compliance needs evidence that the selected controls exist, work, and cover the defined scope."
+  wrong:
+    a: "COBIT is a governance framework for enterprises, not a cloud-specific standard. The flaw is in the claim about compliance, not the scope of COBIT."
+    b: "Mappings between frameworks are common and useful. The problem is treating the map as proof of implementation."
+    d: "Board approval may be part of adopting a framework, but it does not create evidence that controls are designed and operating."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0164
+exam: crisc
+lang: es
+scenario: "Un ejercicio de mesa sobre una interrupción de nómina revela que el plan de recuperación supone que el equipo de identidad está disponible los fines de semana, que la clave de cifrado de la copia de seguridad la tiene un ingeniero jubilado y que el tiempo de recuperación del proveedor de nómina no está en ningún contrato."
+question: "¿Qué debe recomendar primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Registrar las dependencias y brechas, asignar responsables y actualizar el plan y los contratos."
+- id: b
+  text: "Mover el próximo ciclo de nómina a un proceso manual hasta que se reescriba el plan."
+- id: c
+  text: "Quitar al equipo de identidad del plan y confiar en el soporte estándar del proveedor."
+- id: d
+  text: "Repetir el ejercicio con el equipo de identidad presente para que el resultado sea válido."
+explanation:
+  correct: "El ejercicio cumplió su función: encontró dependencias y brechas de respuesta que el plan no cubre. El siguiente paso es registrar cada brecha, darle un responsable y actualizar el plan y el contrato con el proveedor. Las brechas se convierten entonces en acciones rastreadas y pueden volver a probarse en el siguiente ejercicio."
+  wrong:
+    b: "Una ejecución manual de nómina puede ser una solución útil, pero cambiar el próximo ciclo es una decisión operativa tomada antes de comprender las brechas. La primera necesidad es un plan corregido y responsables asignados."
+    c: "Quitar al equipo de identidad del plan oculta una dependencia real. El servicio todavía necesita identidad, y el plan debe declarar cómo se obtiene ese soporte fuera del horario normal."
+    d: "Repetir el ejercicio sin corregir nada produce las mismas brechas. El resultado del primer ejercicio es válido como hallazgo, y una nueva prueba debe seguir a las acciones correctivas."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

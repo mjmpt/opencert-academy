@@ -1,0 +1,44 @@
+id: crisc-q-0057
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A pension fund's risk register has one entry: cyber attack on member portal, likelihood high, impact high. The board asks why it is high and what would happen to members. The risk manager rewrites it as a scenario."
+question: "Which rewrite best fits a structured risk scenario?"
+options:
+- id: a
+  text: "The portal may be attacked by criminals, which could cause a serious outage, expose member data and damage the fund's reputation during the annual enrollment period."
+- id: b
+  text: "All information systems face evolving threats, and the portal is a critical asset for member services."
+- id: c
+  text: "A successful attack would be a high risk event and would require immediate incident response and notification."
+- id: d
+  text: "An actor uses stolen member credentials to access the portal, changes bank details for 200 accounts, and delays payments for two weeks."
+answer:
+- d
+explanation:
+  correct: "A structured scenario names the actor, the path, the event, the asset, the business consequence, and a timeframe. This description can be estimated, explained to the board, and tested against controls."
+  wrong:
+    a: "This sentence names a possible cause and some consequences, but it does not describe how the attack happens or what specific process is affected. It is still close to a category."
+    b: "This is a general statement about the threat environment. It names no actor, path, event, or measurable consequence."
+    c: "This describes the rating and the response, not the scenario. It repeats the label the board is already asking about."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk scenario development and evaluation"
+  - "evaluate threats, vulnerabilities, and risk to create information system risk scenarios"
+- url: https://www.isaca.org/resources/it-risk
+  title: IT Risk Resources (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "the use of risk scenarios can enhance the risk management effort by helping the risk team understand and explain risk to business process owners and other stakeholders"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

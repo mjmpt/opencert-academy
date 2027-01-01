@@ -1,0 +1,24 @@
+id: crisc-q-0085
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de un minorista anota la respuesta 'mitigar' para una exposición de tarjetas de pago. La entrada no tiene descripción del control, dueño, fecha objetivo ni evidencia. Un auditor pide al profesional de riesgos mostrar que la respuesta se ejecutó."
+question: "¿Cuál es la evaluación más precisa de la entrada del registro?"
+options:
+- id: a
+  text: "La respuesta debe cambiarse a aceptación porque no se financió trabajo de mitigación."
+- id: b
+  text: "La puntuación de riesgo es demasiado alta para que una respuesta de mitigación sea creíble."
+- id: c
+  text: "La entrada tiene una etiqueta pero ninguna acción, dueño, fecha ni evidencia."
+- id: d
+  text: "La entrada pertenece al registro de problemas del equipo de auditoría y no al registro de riesgos."
+explanation:
+  correct: "Un registro de respuesta debe mostrar qué cambiará, quién posee el trabajo, cuándo se hará y qué evidencia lo probará. La palabra mitigar sola no registra ninguna decisión y no se puede probar."
+  wrong:
+    a: "Nada en la entrada muestra que el dueño eligió asumir el riesgo. La aceptación es una decisión separada con su propia aprobación y fecha de revisión."
+    b: "El tamaño de la puntuación no determina si una respuesta es válida. Una puntuación alta aún puede pedir mitigación si los controles y el financiamiento son reales."
+    d: "Un auditor puede levantar un hallazgo sobre el registro, pero el detalle de respuesta faltante es un problema de calidad del registro de riesgos. Mover la entrada no crea la decisión faltante."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

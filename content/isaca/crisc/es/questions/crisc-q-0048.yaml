@@ -1,0 +1,24 @@
+id: crisc-q-0048
+exam: crisc
+lang: es
+scenario: "Una empresa de energía quiere estimar la frecuencia anual de un interno que modifica el firmware de medidores. Tiene cuatro años de registros de incidentes, dos cuasi incidentes encontrados durante auditorías y un informe de la industria que describe la técnica pero no da una tasa. El equipo de riesgos propone usar el informe de la industria como estimación de frecuencia porque es la única fuente externa."
+question: "¿Cuál es la mejor crítica de esa propuesta?"
+options:
+- id: a
+  text: "El informe de la industria es aceptable porque la técnica se describe con suficiente detalle para construir un escenario, y las fuentes externas siempre se prefieren a los registros internos."
+- id: b
+  text: "Los registros de incidentes deben descartarse porque cuatro años es demasiado corto para mostrar una tendencia."
+- id: c
+  text: "Los cuasi incidentes deben excluirse de las estimaciones de frecuencia porque no hubo pérdida."
+- id: d
+  text: "El informe describe una técnica de amenaza, no una tasa; el equipo debe combinar sus propios datos de eventos y cuasi incidentes con incertidumbre explícita."
+explanation:
+  correct: "Una descripción de cómo funciona una técnica no estima con qué frecuencia ocurre. La frecuencia proviene de evidencia como registros de incidentes y cuasi incidentes, y la estimación debe declarar su incertidumbre y supuestos para que el responsable del riesgo pueda cuestionarla."
+  wrong:
+    a: "El detalle sobre una técnica ayuda a construir un escenario pero no aporta una frecuencia. Las fuentes externas no son automáticamente mejores que los registros propios de incidentes y cuasi incidentes de la organización."
+    b: "Cuatro años de registros internos y dos cuasi incidentes son la mejor evidencia que tiene la empresa. Descartarlos deja la estimación sin ninguna base local."
+    c: "Los cuasi incidentes llevan información sobre con qué frecuencia ocurre una condición y si un control resistió. Excluirlos subestima la evidencia de frecuencia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

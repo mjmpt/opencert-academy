@@ -1,0 +1,24 @@
+id: crisc-q-0076
+exam: crisc
+lang: es
+scenario: "Un modelo cuantitativo da a la junta una sola pérdida anual esperada de 2.1 millones de dólares para un escenario de subestación. La estimación vino de un experto, no usó rangos y nunca se comparó con datos de incidentes. La junta trata la cifra como un pronóstico preciso."
+question: "¿Qué mejora debe hacer primero el equipo de riesgos?"
+options:
+- id: a
+  text: "Agregar más decimales y presentar la cifra como pérdida anualizada."
+- id: b
+  text: "Reemplazar el modelo por un mapa de calor cualitativo que la junta pueda leer."
+- id: c
+  text: "Presentar un rango con los supuestos y calibrar las estimaciones contra evidencia."
+- id: d
+  text: "Aumentar la estimación con un porcentaje fijo de contingencia por incertidumbre."
+explanation:
+  correct: "Un solo número de un experto sin calibrar oculta la incertidumbre detrás. El equipo debe mostrar un rango, declarar los supuestos y comparar las estimaciones con evidencia de incidentes para que la junta vea qué tan firme es la cifra y qué la cambiaría."
+  wrong:
+    a: "Más decimales agregan falsa precisión. El problema es la falta de rango y evidencia, no el formato de presentación."
+    b: "Un mapa de calor eliminaría la comparación financiera que la junta necesita. El método debe conservar la estimación cuantitativa y mejorar sus entradas."
+    d: "Una contingencia fija es un ajuste arbitrario. No muestra qué supuestos impulsan el resultado ni prueba si la estimación del experto está calibrada."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

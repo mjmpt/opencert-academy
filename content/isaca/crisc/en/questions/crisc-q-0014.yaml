@@ -1,0 +1,43 @@
+id: crisc-q-0014
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company adopts the NIST SP 800-53 control catalog for its new freight portal. The project team asks whether it must implement every control exactly as written."
+question: "Which response best describes how the catalog should be applied?"
+options:
+- id: a
+  text: "Tailor the controls to the system's risk and record the reason for each selection or removal."
+- id: b
+  text: "Implement every control exactly as written so that the audit can compare against the catalog."
+- id: c
+  text: "Select controls only from the lowest baseline and add more only after an incident occurs."
+- id: d
+  text: "Replace the catalog with the vendor's security features so the controls match the product."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-53 states that the controls are flexible and customizable and are implemented as part of an organization-wide process to manage risk. Selection starts from a baseline, then adds or removes controls for the system's risk, with the reason recorded."
+  wrong:
+    b: "Implementing every control exactly as written ignores the tailoring that the catalog permits and that the risk process requires."
+    c: "A lowest baseline with additions only after incidents is reactive. Controls should follow the system's risk and categorization, not wait for a failure."
+    d: "Vendor features describe a product, not the control selection. The organization still has to choose controls that address its risks."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

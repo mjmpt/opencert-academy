@@ -1,0 +1,24 @@
+id: crisc-q-0054
+exam: crisc
+lang: es
+scenario: "El escáner de vulnerabilidades de un hospital reporta 4,000 hallazgos. El equipo de seguridad tiene dos ingenieros y una ventana de cambios mensual. El CISO pide un orden de remediación defendible."
+question: "¿Qué enfoque debe usar el equipo?"
+options:
+- id: a
+  text: "Remediar cada hallazgo con una puntuación CVSS superior a 7.0 en el orden en que el escáner los enumera, y pedir a los responsables de sistemas que confirmen cuándo se aplicó el parche."
+- id: b
+  text: "Parchear primero los hallazgos más antiguos para que la acumulación se reduzca de forma predecible cada mes."
+- id: c
+  text: "Enviar la lista completa a cada departamento y dejar que los responsables de sistemas elijan sus propias correcciones."
+- id: d
+  text: "Combinar gravedad, explotación conocida, criticidad del activo y exposición, y luego asignar responsables y fechas de vencimiento para los elementos más altos."
+explanation:
+  correct: "La gestión de vulnerabilidades prioriza con contexto. CVSS describe la gravedad técnica, pero el orden también debe reflejar si la debilidad se está explotando, qué tan crítico es el activo y si está expuesto. Los responsables y las fechas de vencimiento hacen la decisión accionable."
+  wrong:
+    a: "Un umbral de puntuación es un filtro inicial, no un orden de prioridad. Ignora si el activo soporta la atención de pacientes, si se observa explotación y si existe un control compensatorio."
+    b: "La antigüedad no es una medida de riesgo. Un hallazgo antiguo en un sistema aislado puede esperar detrás de un hallazgo más nuevo en un sistema crítico y expuesto."
+    c: "Enviar la lista sin criterios produce decisiones inconsistentes y ninguna forma de comparar riesgo entre departamentos. El equipo de seguridad sigue necesitando un método defendible."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

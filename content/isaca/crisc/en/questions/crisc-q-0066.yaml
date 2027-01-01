@@ -1,0 +1,48 @@
+id: crisc-q-0066
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital is evaluating a records platform. The vendor's reference architecture promises a four-hour recovery time objective, while the business impact analysis sets radiology's maximum tolerable outage at two hours."
+question: "What should the risk practitioner recommend before the contract is signed?"
+options:
+- id: a
+  text: "Accept the vendor's four-hour recovery time because it matches the reference architecture."
+- id: b
+  text: "Require a design or fallback that meets radiology's two-hour tolerance."
+- id: c
+  text: "Change the radiology tolerance to four hours so it matches the vendor contract."
+- id: d
+  text: "Record the difference as a minor issue and continue with the contract signature."
+answer:
+- b
+explanation:
+  correct: "The recovery target has to sit below the business tolerance, and the vendor's four-hour claim does not meet radiology's two-hour limit. The practitioner asks for a design change, a standby, or a tested manual fallback rather than accepting a technical claim as the requirement."
+  wrong:
+    a: "The reference architecture is a vendor claim, not evidence that the business tolerance can be met. Accepting it would leave radiology exposed beyond its limit."
+    c: "Changing the tolerance to fit the vendor reverses the decision. The process owner sets tolerance from business impact, and the technology choice is supposed to meet it."
+    d: "Recording the gap as minor hides a two-hour shortfall on the function with the shortest tolerance. The gap is a requirement for the design or a risk to escalate."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

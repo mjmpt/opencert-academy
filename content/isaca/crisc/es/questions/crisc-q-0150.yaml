@@ -1,0 +1,24 @@
+id: crisc-q-0150
+exam: crisc
+lang: es
+scenario: "Un gerente de proyecto informa al comité directivo que la prueba de penetración pasó, así que el proyecto ha completado su trabajo de seguridad para el ciclo de vida de desarrollo."
+question: "¿Qué declaración describe mejor el papel de la prueba de penetración?"
+options:
+- id: a
+  text: "Prueba que los requisitos de seguridad están completos y son correctos."
+- id: b
+  text: "Reemplaza la necesidad de un modelo de amenazas de diseño en proyectos pequeños."
+- id: c
+  text: "Confirma que la canalización de construcción sigue prácticas de desarrollo seguro."
+- id: d
+  text: "Muestrea el sistema en un punto, no el proceso."
+explanation:
+  correct: "Una prueba de penetración examina un sistema en un momento determinado. Puede encontrar fallas, pero no prueba que los requisitos estuvieran completos ni que el proceso de desarrollo produzca software seguro."
+  wrong:
+    a: "Una prueba solo puede verificar lo que examina. No puede probar que los requisitos cubrieran cada riesgo relevante ni que fueran correctos."
+    b: "Un modelo de amenazas examina las decisiones de diseño antes de la construcción. Una prueba de penetración al final no reemplaza ese trabajo de diseño, incluso en un proyecto pequeño."
+    c: "La canalización de construcción es un control de proceso. Una prueba de penetración observa el sistema resultante y no confirma cómo se construyó."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

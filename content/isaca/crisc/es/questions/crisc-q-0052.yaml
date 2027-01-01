@@ -1,0 +1,24 @@
+id: crisc-q-0052
+exam: crisc
+lang: es
+scenario: "La sesión informativa del panorama de amenazas de un fabricante enumera 30 nuevos informes de ataques del último trimestre. El CISO tiene una hora y pregunta al equipo de riesgos qué elementos deberían cambiar el perfil de riesgo de la empresa. La empresa opera un conjunto fijo de protocolos de tecnología operativa en tres plantas y no tiene aplicaciones web públicas."
+question: "¿Qué filtro debe aplicar primero el equipo?"
+options:
+- id: a
+  text: "Clasificar los informes por el número de víctimas nombradas y presentar los cinco primeros por recuento de víctimas, porque el impacto en otras organizaciones predice el impacto aquí."
+- id: b
+  text: "Seleccionar cada informe que mencione el sector de fabricación para que la sesión informativa esté completa."
+- id: c
+  text: "Agrupar los informes por producto de proveedor y reenviar la lista a compras para conversaciones de renovación."
+- id: d
+  text: "Mantener los informes que describen técnicas o exposiciones que coinciden con los protocolos, proveedores y controles actuales de la empresa, y luego evaluar su relevancia."
+explanation:
+  correct: "Una revisión del panorama de amenazas es un filtro. La organización debe leer los informes externos frente a su propia tecnología, proveedores, exposición y controles, y luego evaluar si la amenaza es plausible y material para su entorno."
+  wrong:
+    a: "El recuento de víctimas mide la atención en las noticias, no la relevancia para los protocolos de tecnología operativa de la empresa. Un incidente grande en una empresa web puede no tener ruta hacia las plantas."
+    b: "La mención del sector es demasiado amplia. Un informe de fabricación sobre aplicaciones web no aplica a una empresa sin aplicaciones web públicas."
+    c: "Reenviar una lista de proveedores a compras no es priorización de riesgos. Omite la pregunta de si la técnica o la exposición coincide con el entorno de la empresa."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

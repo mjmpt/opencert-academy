@@ -1,0 +1,45 @@
+id: crisc-q-0133
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A marketing team at a software company begins using a public generative AI service to summarize customer feedback. No incident has occurred and no policy covers the tool. The risk practitioner learns about the use from a help desk ticket."
+question: "What should the risk practitioner do first?"
+options:
+- id: a
+  text: "Record the use case on the emerging risk watch list with an owner and review date."
+- id: b
+  text: "Add a high residual risk score to the risk register based on a worst-case data breach."
+- id: c
+  text: "Wait for the first incident before reporting the tool to the risk committee."
+- id: d
+  text: "Ban the tool immediately and close the matter without further monitoring."
+answer:
+- a
+explanation:
+  correct: "A new technology in use with no loss history is an emerging risk. The outline asks practitioners to evaluate emerging technologies and changes to the environment, and a watch list entry with a named use case, an owner, and a review date gives the organization a way to monitor it. NIST AI RMF 1.0 is voluntary guidance that can help frame questions about the use, but the organization still owns the process."
+  wrong:
+    b: "A high residual score implies evidence the organization does not have yet. Scoring before the use case, data, and controls are understood creates false precision."
+    c: "Waiting for an incident leaves the exposure unmanaged and removes the chance to set an indicator before harm occurs."
+    d: "An immediate ban closes the issue without assessing the use, the data involved, or whether a controlled option exists."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+  - "evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities"
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "voluntary artificial intelligence risk management framework (ai rmf 1.0, or framework 1.0)"
+  - "manage risks associated with"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

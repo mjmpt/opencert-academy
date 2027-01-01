@@ -1,0 +1,24 @@
+id: crisc-q-0130
+exam: crisc
+lang: es
+scenario: "Dos unidades de negocio califican de forma distinta al mismo proveedor de pagos externo en el mapa de calor empresarial. Una unidad califica la probabilidad como media y el impacto como alto; la otra califica la probabilidad como baja y el impacto como medio. Cada unidad usa sus propias definiciones para los niveles de la escala."
+question: "¿Qué debe hacer el profesional de riesgos para corregir la comparación?"
+options:
+- id: a
+  text: "Promediar las dos calificaciones y publicar el resultado como la calificación empresarial del proveedor."
+- id: b
+  text: "Mantener ambas calificaciones en el mapa de calor y agregar una nota al pie que explique que las unidades usan métodos distintos."
+- id: c
+  text: "Publicar una sola escala de probabilidad e impacto, recalificar al proveedor con ella y conciliar la propiedad de la entrada."
+- id: d
+  text: "Mover el riesgo del proveedor al registro de riesgos empresarial y retirar ambas entradas de unidad del mapa de calor."
+explanation:
+  correct: "Un mapa de calor solo es comparable cuando cada unidad ubica el riesgo en la misma escala definida. El profesional debe publicar la escala, recalificar al proveedor con ella y resolver qué entrada posee el riesgo. NIST IR 8286C describe la integración de la información del registro en un registro de riesgos empresarial y un perfil de riesgo empresarial, lo que requiere datos consistentes."
+  wrong:
+    a: "Promediar dos puntuaciones construidas con definiciones distintas produce un número sin significado claro y oculta el desacuerdo."
+    b: "Una nota al pie explica la inconsistencia pero deja al comité comparando calificaciones que no son comparables."
+    d: "Mover la entrada sin recalificar ni conciliar propiedad elimina los registros locales y todavía deja el conflicto de escalas."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

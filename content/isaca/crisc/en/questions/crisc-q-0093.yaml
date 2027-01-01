@@ -1,0 +1,43 @@
+id: crisc-q-0093
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A utility completes its annual assessment of a control system vendor. Two weeks later the vendor announces that a new subcontractor will take over its software update pipeline next month. The contract has no clause requiring notice of subcontractor changes."
+question: "What is the best next step for the risk practitioner?"
+options:
+- id: a
+  text: "Accept the change because the annual assessment is still current."
+- id: b
+  text: "Terminate the contract immediately without assessing the new arrangement."
+- id: c
+  text: "Assess the new subcontractor and add a notice clause for future changes."
+- id: d
+  text: "Record the change in the vendor's risk register and close the utility's risk entry."
+answer:
+- c
+explanation:
+  correct: "The update pipeline is a path into the utility's environment. The new subcontractor needs to be assessed before it takes over, and the contract should require notice for future changes so the utility is not surprised again."
+  wrong:
+    a: "The annual assessment covered the vendor as it operated at the time. It did not examine the new subcontractor or its access to the update pipeline."
+    b: "Ending the contract may be an option if the risk cannot be managed, but it is premature before the utility knows what the subcontractor can access and what controls it has."
+    d: "A vendor's register does not remove the utility's exposure. Closing the internal entry would hide an active risk from the utility's own risk profile."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/ir/8272/final
+  title: NIST IR 8272, Impact Analysis Tool for Interdependent Cyber Supply Chain Risks
+  checked: '2027-01-01'
+  expect:
+  - "cyber supply chain risk management (c-scrm)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

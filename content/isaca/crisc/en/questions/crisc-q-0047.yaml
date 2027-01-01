@@ -1,0 +1,44 @@
+id: crisc-q-0047
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A specialty insurer has an event log with 900 entries for the year. The chief risk officer asks for a quarterly board summary that shows where risk is changing, not a list of every ticket."
+question: "Which summary best meets the request?"
+options:
+- id: a
+  text: "A count of all 900 entries by month, with the ten oldest still open."
+- id: b
+  text: "A list of the five largest incidents by cost, with the responsible team named."
+- id: c
+  text: "A table of event categories with counts, loss and near miss totals, repeat rates and movement against the prior quarter."
+- id: d
+  text: "A heatmap of the current risk register scores without any event counts, because the scores already reflect incidents from the previous year."
+answer:
+- c
+explanation:
+  correct: "A board summary should aggregate events into categories and show movement against a prior period. Counts, loss and near miss totals, and repeat rates let the reader see where frequency or impact is changing and which causes need a decision."
+  wrong:
+    a: "A monthly count and a list of the oldest open items show volume and age. They do not show which categories are changing or which causes repeat."
+    b: "The five largest incidents by cost show only realized losses. They omit near misses and frequency, and they cannot show whether a category is improving."
+    d: "Register scores are an estimate that may be stale. They do not replace event evidence, and a heatmap without event counts cannot show movement in frequency or near miss activity."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+  - "conduct aggregation, analysis, and validation of risk and control data"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0119
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A holding company combines control assessment results from four subsidiaries into one enterprise heatmap. One subsidiary scores likelihood on a five-point scale, another reports a percentage, and a third excludes low-impact findings from its reports."
+question: "What is the main risk in presenting the combined heatmap?"
+options:
+- id: a
+  text: "The heatmap uses too many colors and risk categories for the board to read during a short meeting."
+- id: b
+  text: "The aggregation hides differences in scales, methods, and scope, so the combined view may misstate risk."
+- id: c
+  text: "The subsidiaries provided too much detail for a single page and should summarize their findings more."
+- id: d
+  text: "The board should see only the subsidiary with the highest risk and ignore the rest."
+answer:
+- b
+explanation:
+  correct: "Aggregation assumes the inputs are comparable. When one unit uses a different scale, another a percentage, and a third omits findings, the combined position is built from different definitions of risk. The enterprise view can look calm while a unit carries exposure that its own reporting excluded. The fix is common definitions, documented mappings, and retained unit detail."
+  wrong:
+    a: "Color choice affects readability. It does not change the validity of the combined number."
+    c: "Detail is useful. The problem is the comparability of the data, not the volume."
+    d: "Showing only one subsidiary hides the others and removes the enterprise view the board needs."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0035
+exam: crisc
+lang: es
+scenario: "Un fabricante adquiere un competidor más pequeño. La empresa adquirida tiene su propio registro de riesgos, proveedores y contratos con clientes, y el perfil de riesgo empresarial no se ha actualizado."
+question: "¿Qué debe hacer primero el equipo de riesgos para incorporar la empresa adquirida al perfil?"
+options:
+- id: a
+  text: "Mantener el perfil actual hasta el próximo ciclo de planificación anual para que el trabajo de integración se programe sin interrupciones."
+- id: b
+  text: "Inventariar sus objetivos, activos, riesgos y obligaciones, y luego asignarlos al registro."
+- id: c
+  text: "Aplicar las puntuaciones de riesgo de la matriz a cada riesgo adquirido sin revisión."
+- id: d
+  text: "Eliminar el registro adquirido y confiar en las entradas existentes de la matriz."
+explanation:
+  correct: "Una adquisición cambia la posición de riesgo de la organización, así que el perfil necesita los objetivos, activos, riesgos y obligaciones adquiridos. Asignarlos al registro empresarial es como el perfil combinado refleja el nuevo alcance."
+  wrong:
+    a: "Esperar hasta el ciclo anual deja al consejo con un perfil incompleto durante meses. Un cambio material como una adquisición es un disparador para actualizar."
+    c: "Aplicar las puntuaciones de la matriz omite el análisis. Los riesgos adquiridos necesitan sus propios responsables, controles y calificaciones antes de poder compararse o agregarse."
+    d: "Eliminar el registro adquirido descarta información. Las entradas de la matriz no describen los proveedores, contratos o sistemas de la empresa adquirida."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

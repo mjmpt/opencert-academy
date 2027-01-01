@@ -1,0 +1,44 @@
+id: crisc-q-0163
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "After a regional outage, a payments company adds a second network path, writes a degraded-mode procedure that keeps card authorizations running, and changes its test plan after reviewing what failed. The board asks how to describe this work."
+question: "Which description best fits the work the company performed?"
+options:
+- id: a
+  text: "A business impact analysis that sets recovery time objectives for every payment service."
+- id: b
+  text: "A disaster recovery test that proves the primary data center can be rebuilt."
+- id: c
+  text: "A contingency plan that removes the need for a separate continuity plan."
+- id: d
+  text: "Cyber resiliency engineering that helps the service withstand, recover, and adapt."
+answer:
+- d
+explanation:
+  correct: "The company is changing the system so it can keep working under stress and learn from the event. NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as work that helps a system anticipate, withstand, recover from, and adapt to adverse conditions. A second path, a degraded mode, and a revised test plan fit that description."
+  wrong:
+    a: "A business impact analysis estimates the effect of losing a process and sets objectives. It does not add network paths or write operating procedures."
+    b: "A disaster recovery test exercises a plan at a point in time. The company changed the design and the test approach, which is broader than one test."
+    c: "A contingency plan is one component of the response. Resilience work adds capability and adaptation, and it does not remove the need for continuity planning."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final
+  title: NIST SP 800-160 Vol. 2 Rev. 1, Cyber Resiliency Engineering
+  checked: '2027-01-01'
+  expect:
+  - "cyber resiliency engineering"
+  - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

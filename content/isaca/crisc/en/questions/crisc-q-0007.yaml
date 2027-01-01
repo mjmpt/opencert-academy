@@ -1,0 +1,44 @@
+id: crisc-q-0007
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's payment team uses a third-party fraud scoring service. The fraud team's director accepts the business impact of a scoring error, while the head of platform engineering designs the reconciliation check that catches errors."
+question: "Which pairing of roles matches this situation?"
+options:
+- id: a
+  text: "The platform head is the risk owner and the fraud director is the control owner."
+- id: b
+  text: "The fraud director is the risk owner and the platform head is the control owner."
+- id: c
+  text: "Both are control owners, because each contributes to the fraud process."
+- id: d
+  text: "Both are risk owners, because each accepts part of the residual risk."
+answer:
+- b
+explanation:
+  correct: "The fraud director accepts the risk decision and the loss, which matches the risk owner. The platform head designs and maintains the reconciliation control, which matches the control owner."
+  wrong:
+    a: "The pairing is reversed. Designing the check is control work; accepting the impact is a risk decision."
+    c: "Contributing to the process does not make both people control owners. The control owner is accountable for the control, and the other role here is risk ownership."
+    d: "Only the fraud director accepts the residual risk. Two risk owners for one risk would recreate the accountability gap the roles exist to close."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

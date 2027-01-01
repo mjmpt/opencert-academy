@@ -1,0 +1,48 @@
+id: crisc-q-0076
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A quantitative model gives the board a single expected annual loss of 2.1 million dollars for a substation scenario. The estimate came from one expert, used no ranges, and was never compared with incident data. The board treats the figure as a precise forecast."
+question: "What improvement should the risk team make first?"
+options:
+- id: a
+  text: "Add more decimal places and present the figure as an annualized loss."
+- id: b
+  text: "Replace the model with a qualitative heat map that the board can read."
+- id: c
+  text: "Present a range with the assumptions and calibrate estimates against evidence."
+- id: d
+  text: "Raise the estimate by a fixed contingency percentage for uncertainty."
+answer:
+- c
+explanation:
+  correct: "A single number from one uncalibrated expert hides the uncertainty behind it. The team should show a range, state the assumptions, and compare the estimates with incident evidence so the board can see how firm the figure is and what would change it."
+  wrong:
+    a: "More decimal places add false precision. The problem is the missing range and evidence, not the display format."
+    b: "A heat map would remove the financial comparison the board needs. The method should keep the quantitative estimate and improve its inputs."
+    d: "A fixed contingency is an arbitrary adjustment. It does not show which assumptions drive the result or test whether the expert's estimate is calibrated."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - illustrate risk tolerance, risk appetite, and methods for determining risks in that context
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - conducting risk assessments of federal information systems and organizations
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

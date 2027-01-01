@@ -1,0 +1,43 @@
+id: crisc-q-0156
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A manufacturer receives a legal hold for records related to a supplier dispute. The automated retention job is due to delete all records older than seven years, including records covered by the hold."
+question: "What should the practitioner recommend?"
+options:
+- id: a
+  text: "Disable the deletion job for every record until the legal hold has ended."
+- id: b
+  text: "Exclude held records from deletion with a documented scope and review date."
+- id: c
+  text: "Copy the held records to a separate archive outside the retention system."
+- id: d
+  text: "Delete the records because the retention schedule takes priority over the hold."
+answer:
+- b
+explanation:
+  correct: "A legal hold suspends disposal for a defined set of records. The exception should be scoped to those records and reviewed on a date, so the hold is honored without stopping disposal everywhere else."
+  wrong:
+    a: "Disabling deletion for every record is broader than the hold and keeps data that should be disposed of. It also creates a backlog when the hold ends."
+    c: "Copying the records creates another uncontrolled copy. The hold applies to the records wherever they are, so a separate archive adds risk."
+    d: "A legal hold overrides the normal retention schedule for the records in scope. Deleting them could destroy evidence and breach an obligation."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "protecting the confidentiality of personally identifiable information (pii) in information systems"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

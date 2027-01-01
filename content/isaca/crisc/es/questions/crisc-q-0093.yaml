@@ -1,0 +1,24 @@
+id: crisc-q-0093
+exam: crisc
+lang: es
+scenario: "Una empresa de servicios públicos completa su evaluación anual de un proveedor de sistemas de control. Dos semanas después, el proveedor anuncia que un nuevo subcontratista asumirá su tubería de actualizaciones de software el próximo mes. El contrato no tiene cláusula que exija notificación de cambios de subcontratista."
+question: "¿Cuál es el mejor paso siguiente para el profesional de riesgos?"
+options:
+- id: a
+  text: "Aceptar el cambio porque la evaluación anual sigue vigente."
+- id: b
+  text: "Terminar el contrato de inmediato sin evaluar el nuevo arreglo."
+- id: c
+  text: "Evaluar al nuevo subcontratista y agregar una cláusula de notificación para cambios futuros."
+- id: d
+  text: "Registrar el cambio en el registro de riesgos del proveedor y cerrar la entrada de riesgo de la empresa."
+explanation:
+  correct: "La tubería de actualizaciones es una ruta hacia el entorno de la empresa. El nuevo subcontratista debe evaluarse antes de que asuma el control, y el contrato debe exigir notificación para cambios futuros para que la empresa no se sorprenda de nuevo."
+  wrong:
+    a: "La evaluación anual cubrió al proveedor tal como operaba en ese momento. No examinó al nuevo subcontratista ni su acceso a la tubería de actualizaciones."
+    b: "Terminar el contrato puede ser una opción si el riesgo no se puede gestionar, pero es prematuro antes de que la empresa sepa qué puede acceder el subcontratista y qué controles tiene."
+    d: "El registro del proveedor no elimina la exposición de la empresa. Cerrar la entrada interna ocultaría un riesgo activo del propio perfil de riesgo de la empresa."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0107
+exam: crisc
+lang: es
+scenario: "Un auditor interno debe probar si un control mensual de conciliación bancaria operó durante todo el año. El auditor tiene la política de conciliación, la descripción del control y acceso a los archivos de conciliación."
+question: "¿Qué procedimiento da la evidencia más sólida de eficacia operativa?"
+options:
+- id: a
+  text: "Inspeccionar una muestra de conciliaciones de todo el año y repetir el paso de emparejamiento."
+- id: b
+  text: "Leer la política de conciliación y confirmar que exige una conciliación mensual y una firma."
+- id: c
+  text: "Preguntar al supervisor de conciliación si el control se ejecutó cada mes y si se encontraron excepciones."
+- id: d
+  text: "Revisar la descripción del control en el registro de riesgos y confirmar que el dueño está asignado y capacitado."
+explanation:
+  correct: "La eficacia operativa se demuestra con evidencia del período de que el control se ejecutó como se describe. Una muestra extraída a lo largo del año, combinada con la repetición del paso de emparejamiento, prueba si el trabajo ocurrió y si produjo el resultado correcto. La inspección por sí sola puede ser débil, pero emparejada con la repetición prueba tanto el registro como la operación."
+  wrong:
+    b: "La política muestra qué debería ocurrir, no qué ocurrió durante el año."
+    c: "La consulta da la visión del supervisor. Es contexto útil pero no prueba que cada conciliación se ejecutó."
+    d: "La descripción del control y el dueño identifican el control y la responsabilidad. Ninguno es evidencia de operación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

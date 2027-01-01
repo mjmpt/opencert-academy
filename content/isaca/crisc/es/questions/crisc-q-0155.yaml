@@ -1,0 +1,24 @@
+id: crisc-q-0155
+exam: crisc
+lang: es
+scenario: "El aviso de privacidad de una minorista dice que los datos de lealtad se conservan durante 24 meses. La base de datos contiene registros de hace ocho años y nunca se programó un trabajo de eliminación."
+question: "¿Qué riesgo crea más directamente esta situación?"
+options:
+- id: a
+  text: "Riesgo de disponibilidad de datos por eliminar registros demasiado pronto."
+- id: b
+  text: "Riesgo de concentración de proveedores en la plataforma de lealtad."
+- id: c
+  text: "Riesgo de privacidad por conservar datos más tiempo del que declara el aviso."
+- id: d
+  text: "Riesgo de gestión de cambios por aprobaciones de despliegue faltantes en la plataforma."
+explanation:
+  correct: "La organización conserva datos personales más allá del periodo que divulgó y más allá de su propio calendario. Eso crea riesgo de privacidad y retención porque los datos existen cuando deberían haberse eliminado."
+  wrong:
+    a: "Los registros son demasiado antiguos, no demasiado nuevos. Eliminar datos vencidos es la acción prevista, no una amenaza a la disponibilidad."
+    b: "El escenario no dice nada sobre proveedores ni dependencia de un proveedor. El asunto es la antigüedad de los datos y el trabajo de eliminación faltante."
+    d: "Las aprobaciones de despliegue no tienen relación con una regla de retención que nunca se ejecutó. La brecha de control está en la gestión del ciclo de vida de los datos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

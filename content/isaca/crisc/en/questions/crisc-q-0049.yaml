@@ -1,0 +1,44 @@
+id: crisc-q-0049
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A water utility plans a customer portal that accepts meter readings and payment details. The security lead wants to start threat modeling before development begins."
+question: "What should the team define first?"
+options:
+- id: a
+  text: "The data flows, stores, entry points and trust boundaries of the portal and its supporting services."
+- id: b
+  text: "A complete list of every technique in an adversary knowledge base for the utility sector."
+- id: c
+  text: "The CVSS scores of the open-source components planned for the portal."
+- id: d
+  text: "The final control catalog and audit evidence that will be collected after launch."
+answer:
+- a
+explanation:
+  correct: "Threat modeling models the attack and defense sides of a particular logical entity. Defining the entity, its data flows, and its trust boundaries sets the scope for every later threat question."
+  wrong:
+    b: "A knowledge base of adversary techniques is a reference, not a scope. Listing every technique before the system is drawn produces a long list with no path through the architecture."
+    c: "CVSS scores describe the severity of known weaknesses in components. They do not show how data moves through the portal or where trust changes."
+    d: "Controls and audit evidence come after the model identifies threats and gaps. Starting with a control catalog makes the model a compliance exercise."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+- url: https://csrc.nist.gov/pubs/sp/800/154/ipd
+  title: NIST SP 800-154 (Draft), Guide to Data-Centric System Threat Modeling
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling is a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity"
+  - "data-centric system threat modeling"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

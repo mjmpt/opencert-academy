@@ -1,0 +1,44 @@
+id: crisc-q-0068
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A utility has two business impact analyses. One was built only to set recovery targets for continuity planning. The other extended the analysis to impact values and asset criticality for the enterprise risk process."
+question: "Which use is best supported by the extended analysis?"
+options:
+- id: a
+  text: "Using the recovery targets to set insurance limits and deductibles for both divisions."
+- id: b
+  text: "Using the function list to decide which vendor contracts should be renewed this year."
+- id: c
+  text: "Using the dependency map to assign control ownership across the shared platform team."
+- id: d
+  text: "Using impact values and asset criticality to prioritize risks in the enterprise register."
+answer:
+- d
+explanation:
+  correct: "An extended business impact analysis supplies impact values and asset categorization that feed risk prioritization, so the enterprise register can rank risks using the same view of what matters to the mission."
+  wrong:
+    a: "Recovery targets support continuity planning and insurance discussions, but they do not by themselves set limits or deductibles. That use needs loss estimates and a financial decision."
+    b: "A function list shows what the organization does, not which supplier relationships carry the most risk. Contract renewal needs vendor risk information."
+    c: "A dependency map shows what a function relies on. Assigning control ownership requires control design and role decisions, not impact data alone."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission
+  - business impact analysis (bia) has historically been used to determine availability requirements for business continuity
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

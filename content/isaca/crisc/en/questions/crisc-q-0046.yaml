@@ -1,0 +1,44 @@
+id: crisc-q-0046
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics firm's risk team reviews last quarter's records: a misconfigured firewall blocked customs filings for three hours, a phishing message was blocked before anyone clicked, and a courier lost a laptop with encrypted shipment data. The team wants to classify these as risk events for trend analysis."
+question: "Which classification approach best supports that analysis?"
+options:
+- id: a
+  text: "Record only the firewall outage because it caused a measurable business interruption."
+- id: b
+  text: "Record all three with event type, cause, frequency evidence and impact, including the blocked phishing attempt."
+- id: c
+  text: "Record the outage and the laptop loss as incidents and keep the blocked phishing attempt in the email gateway log only, because no loss occurred."
+- id: d
+  text: "Combine the three into one availability risk entry because each involved a technology failure."
+answer:
+- b
+explanation:
+  correct: "Risk events include realized and potential occurrences. The blocked phishing message is a near miss that carries information about how often an attack reaches a user and whether a control holds. Recording all three with a common set of fields lets the team group them by type and cause and compare frequency and impact over time."
+  wrong:
+    a: "The firewall outage is not the only event with risk information. The lost laptop is a realized event with a data exposure question, and the blocked phishing message is evidence about a control."
+    c: "Keeping the phishing attempt in a gateway log leaves it outside the risk process. The absence of a loss shows that a control worked, not that the attempt is irrelevant to likelihood."
+    d: "Data loss and phishing are not availability events. Combining them into one entry removes the event type, cause and impact detail that trend analysis needs."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "additional detail regarding risk guidance, identification, and analysis"
+  - "development of an enterprise risk register"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

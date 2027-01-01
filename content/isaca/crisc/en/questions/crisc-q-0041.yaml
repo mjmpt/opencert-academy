@@ -1,0 +1,43 @@
+id: crisc-q-0041
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A risk analyst is sorting the obligations that apply to a new payment service into legal, regulatory, contractual, and framework categories."
+question: "Which item is a contractual requirement rather than a law, regulation, or framework?"
+options:
+- id: a
+  text: "A customer agreement requiring breach notification within 24 hours and annual audit rights."
+- id: b
+  text: "A data protection statute that sets a 72-hour breach notification deadline for organizations in the jurisdiction."
+- id: c
+  text: "A risk management framework published by a standards body for voluntary adoption."
+- id: d
+  text: "An internal policy that adopts a control baseline for the payment platform."
+answer:
+- a
+explanation:
+  correct: "The obligation comes from an agreement with a customer, so it is contractual. A statute is legal or regulatory, a published framework is a framework, and an internal policy is the organization's own adopted requirement."
+  wrong:
+    b: "A data protection statute is a legal requirement imposed by a legislature. Its deadline applies regardless of what any customer contract says."
+    c: "A framework published by a standards body is voluntary unless adopted by law, regulation, or contract. It is not a contractual obligation by itself."
+    d: "An internal policy is the organization's own rule. It may reflect a framework, but it is not imposed by a customer agreement."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "describes the risk management framework (rmf)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

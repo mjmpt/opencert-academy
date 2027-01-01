@@ -1,0 +1,48 @@
+id: crisc-q-0058
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A city transit authority's risk team estimates a 1-in-5 chance per year that a ticketing system outage lasts more than 24 hours, with a business impact of 2 million per event. The chief executive asks for the annualized view."
+question: "What is the annualized loss estimate and how should it be presented?"
+options:
+- id: a
+  text: "400,000 per year, shown with the assumptions and a range because the estimate is uncertain."
+- id: b
+  text: "2 million per year, because the impact occurs in the year the outage happens."
+- id: c
+  text: "10 million per year, calculated by multiplying the 2 million impact by five years of exposure, because the event could happen in any year."
+- id: d
+  text: "No annualized figure should be given because a single event cannot be repeated."
+answer:
+- a
+explanation:
+  correct: "The annualized estimate multiplies likelihood by impact: 0.2 times 2 million is 400,000. The figure should be shown with its assumptions and a range so decision makers can see how sensitive it is."
+  wrong:
+    b: "2 million is the impact if the event occurs. It ignores the 1-in-5 annual likelihood and overstates the expected annual loss."
+    c: "Multiplying by five years of exposure is not an annualized calculation. The expected loss for one year is likelihood times impact."
+    d: "Annualized loss is a standard way to compare risks over a common period. A single event estimate can still be expressed as an expected annual value."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk scenario development and evaluation"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

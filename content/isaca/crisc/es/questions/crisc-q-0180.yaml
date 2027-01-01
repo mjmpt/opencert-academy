@@ -1,0 +1,24 @@
+id: crisc-q-0180
+exam: crisc
+lang: es
+scenario: "Una minorista quiere usar registros de compras de lealtad para inferir el ingreso del hogar y vender segmentos a anunciantes. Los clientes acordaron recibir ofertas, no que se vendieran sus perfiles. El conjunto de datos incluye nombres y direcciones de correo."
+question: "¿Qué debe recomendar primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Cifrar el conjunto de datos y avanzar porque los clientes ya acordaron recibir ofertas."
+- id: b
+  text: "Revisar el nuevo propósito, minimizar los datos y confirmar el aviso antes de cualquier intercambio."
+- id: c
+  text: "Agregar los registros y vender el resultado porque los agregados no son datos personales."
+- id: d
+  text: "Pedir al proveedor que elimine los nombres y conserve las direcciones de correo para la coincidencia."
+explanation:
+  correct: "El uso propuesto va más allá del propósito que los clientes acordaron. La guía de privacidad de NIST se centra en identificar y gestionar el riesgo de privacidad, y NIST SP 800-122 declara que la PII debe protegerse contra acceso, uso y divulgación inapropiados. El primer paso es examinar el nuevo propósito, limitar los datos a lo que requiere y confirmar que el aviso u otra base respalda el intercambio."
+  wrong:
+    a: "El cifrado protege los datos en almacenamiento o tránsito; no vuelve aceptable un nuevo propósito. El consentimiento para recibir ofertas no es consentimiento para vender perfiles."
+    c: "La agregación reduce el riesgo pero no resuelve la pregunta de propósito. Los grupos pequeños aún pueden reidentificarse, y vender perfiles es un nuevo uso que necesita una base."
+    d: "Las direcciones de correo siguen siendo datos personales y pueden identificar a un cliente. Eliminar los nombres no corrige el cambio de propósito ni la decisión de compartir."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

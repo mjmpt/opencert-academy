@@ -1,0 +1,43 @@
+id: crisc-q-0155
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A retailer's privacy notice says loyalty data is kept for 24 months. The database contains eight-year-old records, and no deletion job was ever scheduled."
+question: "Which risk does this situation create most directly?"
+options:
+- id: a
+  text: "Data availability risk from deleting records too early."
+- id: b
+  text: "Vendor concentration risk in the loyalty platform."
+- id: c
+  text: "Privacy risk from holding data longer than the notice states."
+- id: d
+  text: "Change management risk from missing deployment approvals on the platform."
+answer:
+- c
+explanation:
+  correct: "The organization holds personal data beyond the period it disclosed and beyond its own schedule. That creates privacy and retention risk because the data exists when it should have been deleted."
+  wrong:
+    a: "The records are too old, not too new. Deleting expired data is the intended action, not a threat to availability."
+    b: "The scenario says nothing about suppliers or dependence on one vendor. The issue is the age of the data and the missing deletion job."
+    d: "Deployment approvals are unrelated to a retention rule that was never executed. The control gap is in data lifecycle management."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://www.nist.gov/privacy-framework
+  title: NIST Privacy Framework
+  checked: '2027-01-01'
+  expect:
+  - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

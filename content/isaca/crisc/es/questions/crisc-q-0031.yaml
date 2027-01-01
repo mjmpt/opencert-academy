@@ -1,0 +1,24 @@
+id: crisc-q-0031
+exam: crisc
+lang: es
+scenario: "Un banco descubre que una pasarela de pagos ha omitido parches críticos durante tres semanas. El equipo de aplicaciones dice que plataforma aplica parches a los servidores. Plataforma dice que seguridad es dueña de la política. Seguridad dice que auditoría interna planteó la brecha el año pasado."
+question: "¿Quién debe rendir cuentas por el riesgo de que la pasarela no tenga parches?"
+options:
+- id: a
+  text: "El responsable del riesgo de pagos, con el líder de plataforma responsable del control de parches."
+- id: b
+  text: "El equipo de política de seguridad, porque escribió el estándar que la pasarela no cumplió."
+- id: c
+  text: "Auditoría interna, porque identificó la brecha en la revisión anterior."
+- id: d
+  text: "El proveedor de infraestructura, porque suministra los servidores y las imágenes de parches."
+explanation:
+  correct: "El responsable del riesgo del procesamiento de pagos rinde cuentas por la exposición, y el responsable del control rinde cuentas por hacer que el control de parches funcione. El glosario sitúa la autoridad y la responsabilidad en esos dos roles, no en el equipo de política ni en el auditor."
+  wrong:
+    b: "El equipo de política de seguridad es la segunda línea. Fija el estándar y cuestiona al negocio, pero escribir una política no lo hace responsable de una falla de control operativo."
+    c: "Auditoría interna es la tercera línea. Encontrar una brecha no transfiere la propiedad del riesgo ni del control al auditor."
+    d: "El proveedor puede suministrar los servidores y las imágenes de parches, pero el banco sigue operando la pasarela y aceptando el riesgo. El soporte contractual no elimina la responsabilidad del banco."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

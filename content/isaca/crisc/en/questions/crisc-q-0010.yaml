@@ -1,0 +1,43 @@
+id: crisc-q-0010
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software firm's risk team sends a survey and finds that staff know the escalation process. In the same month, two engineers say they were criticized in team meetings for raising concerns that turned out to be valid."
+question: "What does this pattern indicate about the firm's risk culture?"
+options:
+- id: a
+  text: "The escalation process is well designed, so the firm should focus on training new staff."
+- id: b
+  text: "The engineers should have used the anonymous channel instead of raising concerns in meetings."
+- id: c
+  text: "The response to concerns is weakening reporting, even though staff know the process."
+- id: d
+  text: "The survey results and the meetings are unrelated, because culture is measured by policy compliance."
+answer:
+- c
+explanation:
+  correct: "The ISACA glossary defines risk culture as shared values and beliefs that govern attitudes toward risk-taking. Staff who know the process but watch colleagues get criticized for raising concerns learn to stay quiet, so the culture weakens reporting."
+  wrong:
+    a: "Knowledge of the process is not the problem. Training does not change how leaders respond when someone raises a concern."
+    b: "Blaming the engineers ignores the leadership response that shaped the culture. Anonymous channels do not fix open criticism in meetings."
+    d: "Policy compliance describes what is written down. Culture shows up in how people are treated when they report, which is exactly what the meetings reveal."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk culture an organization's shared values and beliefs that govern attitudes toward risk-taking"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

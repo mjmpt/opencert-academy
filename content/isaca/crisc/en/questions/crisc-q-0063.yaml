@@ -1,0 +1,49 @@
+id: crisc-q-0063
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A government agency runs a risk assessment of a new benefits system. The program director wants to know how the assessment relates to the organization's overall risk program."
+question: "Which statement best reflects the NIST risk management hierarchy?"
+options:
+- id: a
+  text: "A system assessment replaces organization level risk work once the system is authorized."
+- id: b
+  text: "Risk assessments are performed only at the system level because that is where controls exist."
+- id: c
+  text: "Each tier uses the same detailed control checklist so results can be aggregated automatically into a single organization wide score for the board."
+- id: d
+  text: "Assessments can be carried out at organization, mission or business process, and information system tiers, and results should inform one another."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-30 places risk assessments at all three tiers in the risk management hierarchy. Organization, mission or business process, and information system assessments answer different questions and should inform one another."
+  wrong:
+    a: "A system authorization does not replace organization level risk work. The system result feeds the organization view, which continues to set appetite and priorities."
+    b: "Controls exist at every tier. System assessments are only one level of analysis, and they need the business process context to describe impact."
+    c: "The tiers use different questions and outputs, not one identical checklist. Aggregation requires judgment about dependencies and concentration."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk assessment concepts and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - "risk assessments, carried out at all three tiers in the risk management hierarchy"
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

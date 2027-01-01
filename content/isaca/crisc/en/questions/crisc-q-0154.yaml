@@ -1,0 +1,43 @@
+id: crisc-q-0154
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital retires laptops that held patient records. An IT technician runs a quick format on each disk and donates the laptops to a local school. No sanitization record is created."
+question: "What is the main weakness in this disposal approach?"
+options:
+- id: a
+  text: "The sanitization method and evidence do not match the data."
+- id: b
+  text: "The hospital should have kept the laptops and removed only the user profiles."
+- id: c
+  text: "The IT team should have asked the receiving school to sign a data protection agreement."
+- id: d
+  text: "The quick format should have been repeated on each disk to reach two passes."
+answer:
+- a
+explanation:
+  correct: "Patient data is sensitive, and a quick format may leave recoverable content. Sanitization has to be appropriate to the confidentiality of the data, and the organization needs a record that it happened."
+  wrong:
+    b: "Removing user profiles does not sanitize the media. The data remains on the disk, and retaining the devices would not fix the disposal method."
+    c: "An agreement with the school does not render the data inaccessible. The gap is the sanitization method and the missing record."
+    d: "Repeating a quick format is not a recognized sanitization method for patient data. The method must match the data and be recorded."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization
+  checked: '2027-01-01'
+  expect:
+  - "media sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

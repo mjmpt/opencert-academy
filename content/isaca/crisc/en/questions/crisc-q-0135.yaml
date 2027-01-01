@@ -1,0 +1,43 @@
+id: crisc-q-0135
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital's emerging risk watch list has grown to 45 items in a year. None has been closed or moved to the register, and the committee reviews the list only when a new item is added."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Add every item to the risk register so each one receives a score and an owner."
+- id: b
+  text: "Keep the list as it is but reduce the committee review to once a year so that meeting time is saved."
+- id: c
+  text: "Give each item an owner, a review date, and an outcome of promote, close, or merge."
+- id: d
+  text: "Replace the watch list with a dashboard of security incidents recorded in the last 12 months."
+answer:
+- c
+explanation:
+  correct: "A watch list without exits and review discipline turns into a second register with weak ownership. Each item needs an owner, a review date, and a decision at review: promote to the register, close, or merge with an existing risk. Reporting those outcomes keeps the list a live decision tool."
+  wrong:
+    a: "Moving 45 unassessed items into the register creates scores without evidence and does not fix the missing review discipline."
+    b: "Reducing review frequency makes the list less current and does not give any item an owner or an exit."
+    d: "A dashboard of past incidents is lagging data. It does not replace forward-looking monitoring of changes that have not yet produced incidents."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

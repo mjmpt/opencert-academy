@@ -1,0 +1,24 @@
+id: crisc-q-0003
+exam: crisc
+lang: es
+scenario: "El comité de gobernanza de un grupo hospitalario pregunta cómo el programa de riesgo de TI debe relacionarse con el plan estratégico de la organización. El programa actual solo informa sobre caídas de sistemas y hallazgos de auditoría."
+question: "¿Qué declaración describe mejor cómo el programa de riesgo debe conectarse con la estrategia?"
+options:
+- id: a
+  text: "Debe informar solo sobre los sistemas nombrados en el plan estratégico, porque los demás sistemas están fuera de alcance."
+- id: b
+  text: "Debe mantener un enfoque técnico y dejar la planificación de negocio a la oficina de estrategia."
+- id: c
+  text: "Debe reemplazar el plan estratégico por una declaración de apetito de riesgo que cubra cada departamento."
+- id: d
+  text: "Debe alinear sus prioridades y su informe con las prioridades de negocio fijadas en el plan estratégico."
+explanation:
+  correct: "COBIT vincula los objetivos de gobernanza con las prioridades de negocio. Un programa de riesgo se gana su lugar al alinear sus prioridades y su informe con las prioridades de negocio del plan estratégico, y luego mostrar cómo los riesgos de tecnología las afectan."
+  wrong:
+    a: "El plan estratégico nombra metas, no cada sistema de apoyo. Limitar el alcance a los sistemas nombrados dejaría fuera la infraestructura de la que dependen esas metas."
+    b: "Un enfoque técnico sin conexión de negocio produce una lista que los líderes no pueden usar. El programa debe traducir el riesgo técnico a términos de negocio."
+    c: "Una declaración de apetito de riesgo guía la toma de riesgos dentro de la estrategia. No reemplaza la estrategia ni cubre los objetivos de cada departamento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

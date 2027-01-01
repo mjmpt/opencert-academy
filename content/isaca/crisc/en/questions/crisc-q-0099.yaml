@@ -1,0 +1,43 @@
+id: crisc-q-0099
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A platform team is responsible for hardening a new database product before it enters production. The team already follows the company's governance model and wants product-specific configuration guidance it can apply and measure."
+question: "Which source is most appropriate for the team's task?"
+options:
+- id: a
+  text: "CIS Benchmarks for the database product."
+- id: b
+  text: "The NIST SP 800-53 control catalog as a complete configuration guide."
+- id: c
+  text: "The COBIT governance objectives for the enterprise."
+- id: d
+  text: "The company's incident response plan."
+answer:
+- a
+explanation:
+  correct: "CIS Benchmarks are product-focused configuration baselines built through a consensus of security experts. They give the platform team specific settings to apply and check for that database."
+  wrong:
+    b: "NIST SP 800-53 is a catalog of controls organized by family. It is flexible and customizable, but it is not a step-by-step configuration guide for a specific product."
+    c: "COBIT provides governance and management objectives. It helps direct and monitor technology, not configure a database."
+    d: "An incident response plan describes how to handle an incident. It does not provide hardening settings for a database product."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks
+  checked: '2027-01-01'
+  expect:
+  - "cis benchmarks"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0015
+exam: crisc
+lang: es
+scenario: "La política de una compañía de seguros exige que todos los cambios a los sistemas de producción reciban dos aprobaciones. El equipo de cambios propone una ruta de emergencia que omite la segunda aprobación durante una caída."
+question: "¿Cómo deben actualizarse la política y el estándar para manejar la ruta de emergencia?"
+options:
+- id: a
+  text: "Permitir que el equipo de cambios decida caso por caso y registre su razonamiento en el ticket de cambio."
+- id: b
+  text: "Quitar el requisito de dos aprobaciones para todos los cambios, porque las emergencias hacen impracticable la segunda aprobación."
+- id: c
+  text: "Definir una excepción de emergencia con límite de tiempo, una revisión compensatoria y un aprobador nombrado."
+- id: d
+  text: "Mantener el requisito sin cambios y tratar cualquier cambio de emergencia como una violación de política."
+explanation:
+  correct: "Una excepción debe declarar el requisito, la razón, el control compensatorio, el dueño del riesgo que acepta la exposición y un vencimiento. Una ruta de emergencia con límite de tiempo, un aprobador nombrado y una revisión posterior mantiene el objetivo de control y permite la respuesta."
+  wrong:
+    a: "Dejar que el equipo de cambios decida caso por caso no crea criterios consistentes ni una verificación independiente. La excepción pertenece al estándar, no a los tickets individuales."
+    b: "Quitar el requisito para cada cambio debilita el control tanto para el trabajo rutinario como para las emergencias."
+    d: "Una regla sin ruta de emergencia invita al personal a saltarse el proceso en silencio. La excepción documentada mantiene visible la decisión."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

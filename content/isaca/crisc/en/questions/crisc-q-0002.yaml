@@ -1,0 +1,43 @@
+id: crisc-q-0002
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company runs separate risk assessments for its warehouse systems, its fleet telematics platform, and its finance applications. Each team uses its own scale and reports to a different director. The audit committee cannot compare the results or tell which risks threaten the company's delivery-time goal."
+question: "Which change best moves the company toward an integrated risk management program?"
+options:
+- id: a
+  text: "Adopt one method for estimating risk and tie every assessment to the same business objectives."
+- id: b
+  text: "Require every department to use the same risk software and submit its register monthly."
+- id: c
+  text: "Centralize all risk decisions in the audit committee so that one group compares every entry."
+- id: d
+  text: "Ask each team to add a paragraph on the delivery-time goal to its existing report."
+answer:
+- a
+explanation:
+  correct: "An integrated program needs common methods and a shared link to mission and business objectives. NIST SP 800-39 describes an integrated, organization-wide program for managing information security risk, and that requires comparable estimates tied to the same goals."
+  wrong:
+    b: "Shared software standardizes the format, not the judgment. Teams could still use different scales and reach results that cannot be compared."
+    c: "Centralizing decisions in the audit committee removes ownership from the business and creates a queue. Integration connects levels; it does not move every decision to one group."
+    d: "Adding a paragraph leaves the underlying scales and methods separate. The committee still could not compare the assessments."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

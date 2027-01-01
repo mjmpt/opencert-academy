@@ -1,0 +1,43 @@
+id: crisc-q-0037
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A board member proposes that the company adopt a risk appetite of zero for all information security risk. The chief risk officer is asked to respond."
+question: "What is the main problem with a zero risk appetite statement?"
+options:
+- id: a
+  text: "It is really a risk tolerance and should be moved to the tolerance table."
+- id: b
+  text: "It is too low and should be raised to match the average appetite reported by peer organizations in the same industry."
+- id: c
+  text: "It treats appetite as zero risk, but appetite is the risk accepted in pursuit of value."
+- id: d
+  text: "It is acceptable as long as management reports the residual risk to the board."
+answer:
+- c
+explanation:
+  correct: "Appetite describes the types and amount of risk an organization is willing to accept in pursuit of value. A zero statement forbids every activity that carries uncertainty, which gives teams no way to make trade-offs and no measurable limit."
+  wrong:
+    a: "The statement is not a tolerance. A tolerance is a threshold for a specific risk; this is an attempt to set the broad appetite itself."
+    b: "Matching an industry average does not make an appetite valid. The right level depends on the organization's objectives, capacity, and strategy."
+    d: "Reporting residual risk does not fix an unworkable appetite. A zero limit cannot be met, so every activity would sit outside it and the reporting would lose meaning."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/glossary/term/risk_appetite
+  title: "NIST Glossary: risk appetite"
+  checked: '2027-01-01'
+  expect:
+  - "the types and amount of risk, on a broad level"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

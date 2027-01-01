@@ -1,0 +1,24 @@
+id: crisc-q-0114
+exam: crisc
+lang: es
+scenario: "Un hospital completa un plan de acción de riesgo desplegando nuevas reglas de firewall y una herramienta de monitoreo de red. El gerente de proyecto pide al profesional de riesgos cerrar la entrada de riesgo porque el proyecto terminó."
+question: "¿Qué debe hacer el profesional antes de cerrar la entrada?"
+options:
+- id: a
+  text: "Confirmar que las órdenes de compra del firewall y la herramienta de monitoreo se pagaron en su totalidad."
+- id: b
+  text: "Pedir al gerente de proyecto que confirme que todas las tareas del proyecto están completas y aprobadas."
+- id: c
+  text: "Verificar que la respuesta se ejecutó según el plan, probar el control y confirmar que el riesgo residual está dentro de la tolerancia."
+- id: d
+  text: "Cerrar la entrada al salir el proyecto a producción y reabrirla si ocurre un incidente durante el próximo período de auditoría."
+explanation:
+  correct: "El cierre depende de la reducción del riesgo, no de la finalización del proyecto. El profesional debe confirmar que las acciones planificadas ocurrieron, verificar que el control opera y volver a puntuar el riesgo residual frente a la tolerancia al riesgo. Si el riesgo residual sigue por encima de la tolerancia, el plan sigue abierto con otra respuesta o una decisión de aceptación documentada."
+  wrong:
+    a: "El pago muestra que se compró el equipo. No muestra que las reglas se configuraron ni que el riesgo cambió."
+    b: "La finalización de tareas es la visión del gerente de proyecto sobre la entrega. No es evidencia independiente de que el control funciona o de que el riesgo residual es aceptable."
+    d: "Cerrar al salir a producción deja el riesgo sin verificar hasta que un incidente prueba que el control falló. La validación va antes del cierre."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

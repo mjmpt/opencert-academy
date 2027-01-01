@@ -1,0 +1,43 @@
+id: crisc-q-0032
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A small credit union has one risk manager who writes the risk policy, runs the security operations team, and performs the internal control audits. The board believes this arrangement saves staff cost."
+question: "What governance concern should the board address first?"
+options:
+- id: a
+  text: "The risk manager has too many staff to manage and needs a larger team."
+- id: b
+  text: "The credit union needs a new risk tool to separate the policy and audit records."
+- id: c
+  text: "The first line should report to the risk manager so decisions are consistent."
+- id: d
+  text: "Second and third line duties are combined, so independent assurance is missing."
+answer:
+- d
+explanation:
+  correct: "The risk manager is performing second-line oversight, first-line security operations, and third-line assurance. Combining the oversight and audit roles in one person removes the independent check the board needs."
+  wrong:
+    a: "Staff size is not the governance issue. More people in the same combined role would still leave design, operation, and audit under one authority."
+    b: "A tool can separate records but not duties. The conflict comes from one person holding the roles, not from how the records are stored."
+    c: "Making the first line report to the risk manager deepens the conflict. It puts operational control and risk oversight in the same reporting line and leaves no independent assurance."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

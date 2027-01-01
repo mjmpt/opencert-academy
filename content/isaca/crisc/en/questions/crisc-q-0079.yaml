@@ -1,0 +1,48 @@
+id: crisc-q-0079
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "After a control is implemented, the residual risk for a customer data exposure remains above the board's tolerance. The business owner wants to accept the remaining risk and move on without further review."
+question: "What does the acceptance require?"
+options:
+- id: a
+  text: "A new control test to show the residual score is lower."
+- id: b
+  text: "An entry in the register with no further action until the next annual review."
+- id: c
+  text: "A transfer of the risk to a third party before any decision."
+- id: d
+  text: "A formal acceptance decision by the authority responsible for that tolerance."
+answer:
+- d
+explanation:
+  correct: "Acceptance is a decision made according to the risk appetite and tolerance set by senior management. When the residual estimate is above tolerance, the authority that owns the tolerance has to make or approve the acceptance, with the exposure stated."
+  wrong:
+    a: "A test can update the residual estimate, but the scenario already assumes the residual is above tolerance. Testing does not replace the acceptance decision."
+    b: "Recording the risk without action leaves an exposure above tolerance unmanaged. The register entry should show the decision and the date, not defer it."
+    c: "Transfer is one response option, not a prerequisite for acceptance. The owner cannot force a transfer before deciding whether to accept or treat the risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk acceptance a decision to accept a risk, made according to the risk appetite and risk tolerance set by senior management
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

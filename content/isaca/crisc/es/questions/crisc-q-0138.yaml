@@ -1,0 +1,24 @@
+id: crisc-q-0138
+exam: crisc
+lang: es
+scenario: "Un hospital permite al personal llegar a la base de datos de despacho, al recurso compartido de facturación y al planificador de mantenimiento mediante una red privada virtual. Después de que roban una computadora portátil de una clínica, los investigadores descubren que la sesión todavía tenía acceso amplio a los tres sistemas porque el dispositivo se había conectado desde dentro de la red."
+question: "¿Qué cambio de diseño refleja mejor el principio zero trust de NIST SP 800-207?"
+options:
+- id: a
+  text: "Exigir una contraseña más larga y rotarla cada 30 días antes de que empiece la sesión de red privada virtual."
+- id: b
+  text: "Dividir la red clínica en segmentos más pequeños y confiar en los dispositivos una vez que se conectan al segmento de red médica."
+- id: c
+  text: "Autorizar cada solicitud usando la identidad del usuario y la postura del dispositivo, y limitar el acceso al recurso específico necesario."
+- id: d
+  text: "Colocar la aplicación de despacho detrás de una pasarela web y mantener la confianza de red existente para los usuarios internos."
+explanation:
+  correct: "NIST SP 800-207 declara que zero trust no concede confianza implícita a activos ni cuentas según su ubicación o propiedad, y que la autenticación y la autorización del sujeto y del dispositivo ocurren antes de establecer una sesión a un recurso. La autorización por solicitud con postura del dispositivo y alcance por recurso aplica ese principio a la computadora robada."
+  wrong:
+    a: "La fortaleza y rotación de contraseñas no cambian el modelo de confianza. Un dispositivo robado con una sesión válida todavía llega a cada recurso que la red permite."
+    b: "La segmentación limita el movimiento lateral, pero confiar en un dispositivo una vez que se conecta sigue ligando el acceso a la ubicación de red en lugar del usuario, el dispositivo y la solicitud de recurso."
+    d: "Una pasarela puede agregar un punto de control, pero mantener la confianza de red para usuarios internos conserva la suposición de que la ubicación crea confianza. La computadora robada se conectó dentro de la red."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

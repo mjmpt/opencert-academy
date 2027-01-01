@@ -1,0 +1,48 @@
+id: crisc-q-0078
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A payment processor rates the inherent risk of fraudulent merchant onboarding as high. The new screening control has been tested and operates as designed, and the residual rating is now inside the board's tolerance."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Remove the risk from the register because the controls reduce it."
+- id: b
+  text: "Raise the inherent score to reflect the control test results."
+- id: c
+  text: "Accept the residual risk and continue monitoring the control."
+- id: d
+  text: "Transfer the residual risk to the vendor that supplies the control."
+answer:
+- c
+explanation:
+  correct: "With evidence that the control operates and a residual estimate inside tolerance, the risk owner can accept the remaining exposure and keep monitoring. The risk stays in the register with its owner, evidence, and review date."
+  wrong:
+    a: "A reduced risk is still a risk. Removing it from the register loses the record of the residual exposure and the evidence that supports the rating."
+    b: "The inherent score describes the exposure before the response. A control test is evidence about the response, so it informs the residual estimate rather than raising the inherent one."
+    d: "Transferring the risk would need a contractual arrangement and does not follow from a test result. The control is already reducing the exposure, and the residual is inside tolerance."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - residual risk the remaining risk after management has implemented a risk response
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

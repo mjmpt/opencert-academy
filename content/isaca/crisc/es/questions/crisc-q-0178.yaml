@@ -1,0 +1,24 @@
+id: crisc-q-0178
+exam: crisc
+lang: es
+scenario: "Una aseguradora de salud cifra su base de datos de miembros en reposo y restringe el acceso de red al centro de datos. Una analista de soporte con acceso legítimo envía por correo una hoja de cálculo con nombres de miembros y códigos de diagnóstico a una cuenta personal para trabajar desde casa."
+question: "¿Qué brecha de control expone más directamente este incidente?"
+options:
+- id: a
+  text: "El algoritmo de cifrado es demasiado débil para los datos en reposo."
+- id: b
+  text: "Las reglas de firewall de red permiten demasiado tráfico entrante."
+- id: c
+  text: "El calendario de copias de seguridad no captura cambios recientes."
+- id: d
+  text: "Los controles de manejo no impiden el mal uso por parte de un usuario autorizado."
+explanation:
+  correct: "NIST SP 800-122 declara que la información de identificación personal debe protegerse contra acceso, uso y divulgación inapropiados. El cifrado en reposo y las restricciones de red no cubren a un usuario autorizado que exporta datos por correo electrónico. La brecha está en controles de manejo como la prevención de pérdida de datos, las reglas de uso aceptable, la revisión de accesos y el monitoreo."
+  wrong:
+    a: "La analista podía leer los datos porque estaba autorizada a usar el sistema. La fortaleza del algoritmo no es el asunto en una exportación de una cuenta legítima."
+    b: "La analista envió datos hacia afuera desde dentro de la red. Las reglas de firewall entrantes no abordan una transferencia saliente de una empleada autorizada."
+    c: "Las copias de seguridad preservan copias de los datos. El incidente trata de una exportación en vivo a una cuenta personal, no de si los cambios recientes se capturaron en una copia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

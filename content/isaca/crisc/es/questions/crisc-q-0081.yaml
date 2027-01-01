@@ -1,0 +1,24 @@
+id: crisc-q-0081
+exam: crisc
+lang: es
+scenario: "El comité de riesgos de una empresa regional de paquetería revisa un riesgo de que una API de seguimiento de mensajeros no esté disponible unas pocas horas cada trimestre. Un recurso alternativo manual cubre la brecha, la exposición está por debajo de la tolerancia declarada y el comité registra una decisión de mantener el servicio como está con una revisión en seis meses."
+question: "¿Qué opción de respuesta al riesgo eligió el comité?"
+options:
+- id: a
+  text: "Evitación, porque el comité decidió no cambiar el servicio."
+- id: b
+  text: "Mitigación, porque existe un recurso alternativo manual para la interrupción."
+- id: c
+  text: "Aceptación, porque el comité eligió asumir la exposición por un período definido."
+- id: d
+  text: "Transferencia, porque el recurso alternativo traslada el riesgo del servicio al equipo de operaciones."
+explanation:
+  correct: "El comité tomó una decisión informada de convivir con el riesgo tal como está, dentro de la tolerancia, y fijó una fecha de revisión. Eso es aceptación, no la ausencia de una decisión."
+  wrong:
+    a: "La evitación elimina la actividad o el activo que crea el riesgo. La empresa mantuvo la API y el servicio, así que no se evitó nada."
+    b: "Un recurso alternativo es un respaldo para una interrupción, no un control nuevo que reduzca la probabilidad o el impacto de la interrupción. El comité no agregó ningún control."
+    d: "La transferencia mueve parte de la consecuencia financiera a otra parte mediante un seguro o un contrato. Asignar un recurso alternativo interno no transfiere el riesgo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

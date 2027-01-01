@@ -1,0 +1,24 @@
+id: crisc-q-0096
+exam: crisc
+lang: es
+scenario: "Una aplicación de nómina no puede eliminar registros históricos según el calendario de la política de retención. Legal confirma que una retención legal obliga a conservar los registros, y el dueño de la política acepta que el requisito de eliminación no aplica a este archivo. La decisión está documentada con una fecha de revisión."
+question: "¿Cómo se llama esta decisión?"
+options:
+- id: a
+  text: "Un control correctivo que restaura los registros al estado requerido."
+- id: b
+  text: "Una exención respaldada por análisis y aprobación."
+- id: c
+  text: "Una excepción con vencimiento corto para una desviación temporal."
+- id: d
+  text: "Un hallazgo de auditoría que requiere un plan de remediación."
+explanation:
+  correct: "El dueño de la política y legal decidieron que el requisito no aplica a este archivo por otra obligación. Eso es una exención, registrada con el análisis y una fecha de revisión."
+  wrong:
+    a: "No se restauró ni corrigió nada. Los registros se conservan porque una retención legal lo exige."
+    c: "Una excepción aprueba una desviación temporal mientras el requisito sigue aplicando. Aquí se determinó que el requisito no aplica."
+    d: "Un hallazgo reporta una brecha contra un requisito. La decisión documentada es que este requisito no rige el archivo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

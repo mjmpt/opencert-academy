@@ -1,0 +1,48 @@
+id: crisc-q-0034
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Two business units each rate a cloud outage as medium risk. When the enterprise profile is produced, the exposure is rated high because both units depend on the same provider and neither can operate without it."
+question: "What explains the higher enterprise rating?"
+options:
+- id: a
+  text: "Aggregation reveals a shared dependency hidden in the separate unit ratings."
+- id: b
+  text: "The business units both underrated their own risks and should be corrected."
+- id: c
+  text: "The enterprise team used a different scoring scale by mistake."
+- id: d
+  text: "The heatmap plotted the two entries in the wrong quadrant."
+answer:
+- a
+explanation:
+  correct: "The profile combines entries across units and looks for common dependencies. Two medium ratings that fail together create a larger enterprise exposure, which is the purpose of aggregating risk into an enterprise view."
+  wrong:
+    b: "The units may have rated their own exposure correctly. The higher rating comes from the combined dependency, not from an error in each unit's assessment."
+    c: "Nothing suggests a different scale. The change is explained by the shared provider and the loss of both units at once."
+    d: "Quadrant placement is a display issue. The rating changed because the enterprise view accounts for the dependency."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

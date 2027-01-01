@@ -1,0 +1,24 @@
+id: crisc-q-0007
+exam: crisc
+lang: es
+scenario: "El equipo de pagos de un banco usa un servicio externo de puntuación de fraude. El director del equipo de fraude acepta el impacto de negocio de un error de puntuación, mientras el jefe de ingeniería de plataforma diseña la verificación de conciliación que detecta errores."
+question: "¿Qué emparejamiento de roles coincide con esta situación?"
+options:
+- id: a
+  text: "El jefe de plataforma es el dueño del riesgo y el director de fraude es el dueño del control."
+- id: b
+  text: "El director de fraude es el dueño del riesgo y el jefe de plataforma es el dueño del control."
+- id: c
+  text: "Ambos son dueños del control, porque cada uno contribuye al proceso de fraude."
+- id: d
+  text: "Ambos son dueños del riesgo, porque cada uno acepta parte del riesgo residual."
+explanation:
+  correct: "El director de fraude acepta la decisión de riesgo y la pérdida, lo que coincide con el dueño del riesgo. El jefe de plataforma diseña y mantiene el control de conciliación, lo que coincide con el dueño del control."
+  wrong:
+    a: "El emparejamiento está invertido. Diseñar la verificación es trabajo de control; aceptar el impacto es una decisión de riesgo."
+    c: "Contribuir al proceso no convierte a ambas personas en dueñas del control. El dueño del control responde por el control, y el otro rol aquí es la propiedad del riesgo."
+    d: "Solo el director de fraude acepta el riesgo residual. Dos dueños del riesgo para un mismo riesgo recrearían la brecha de responsabilidad que los roles existen para cerrar."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

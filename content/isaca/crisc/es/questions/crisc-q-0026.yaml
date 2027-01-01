@@ -1,0 +1,24 @@
+id: crisc-q-0026
+exam: crisc
+lang: es
+scenario: "Una empresa de logística tiene registros de riesgo separados para operaciones de TI, seguridad y gestión de proveedores. El comité de riesgos ve la misma interrupción de nube listada tres veces con puntuaciones distintas y no puede decir qué calificación está vigente."
+question: "¿Qué debe hacer el equipo de riesgos para producir una visión empresarial confiable?"
+options:
+- id: a
+  text: "Usar una taxonomía y una escala comunes, eliminar duplicados y agregar en un registro empresarial."
+- id: b
+  text: "Mantener los tres registros separados e informar las tres calificaciones al comité cada trimestre."
+- id: c
+  text: "Mover los tres registros a una única plataforma de software sin cambiar los métodos de calificación."
+- id: d
+  text: "Dejar que cada función mantenga su propia escala pero promediar las puntuaciones para el informe empresarial."
+explanation:
+  correct: "Una taxonomía y una escala comunes hacen comparables las entradas, y eliminar duplicados antes de agregar evita que la misma exposición se cuente tres veces. El glosario de ISACA define la agregación de riesgos como el proceso de integrar evaluaciones de riesgo a nivel corporativo para obtener una visión completa del riesgo general."
+  wrong:
+    b: "Informar las tres calificaciones preserva el conflicto. El comité sigue sin poder decir qué exposición está vigente ni cómo se relacionan las calificaciones."
+    c: "Una sola plataforma almacena los datos pero no corrige definiciones inconsistentes ni entradas duplicadas. El problema es el método y el modelo de datos, no la herramienta."
+    d: "Promediar puntuaciones de escalas distintas produce un número sin significado. Las calificaciones ordinales de métodos distintos no se pueden promediar en una calificación empresarial válida."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

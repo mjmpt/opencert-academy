@@ -1,0 +1,24 @@
+id: crisc-q-0125
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de una empresa manufacturera se suscribe a una fuente comercial de vulnerabilidades y presenta la lista semanal de nuevas vulnerabilidades críticas al comité de riesgos como su informe de monitoreo continuo. El informe no contiene inventario de activos ni información sobre si los controles existentes están funcionando."
+question: "¿Cuál es la brecha principal de este enfoque de monitoreo?"
+options:
+- id: a
+  text: "La fuente debería reemplazarse por una prueba de penetración trimestral antes de que cualquier informe llegue al comité."
+- id: b
+  text: "El informe debería emitirse a diario en lugar de semanalmente para que el comité reaccione más rápido a nuevas vulnerabilidades."
+- id: c
+  text: "Cubre amenazas pero no los activos de la organización ni la eficacia de los controles desplegados."
+- id: d
+  text: "El equipo de riesgos debería descartar la fuente y depender de atestaciones de dueños de control para todos los datos de riesgo."
+explanation:
+  correct: "El monitoreo continuo debe dar visibilidad en tres áreas: activos organizativos, amenazas y vulnerabilidades, y eficacia de los controles desplegados. La fuente aborda solo la segunda área, así que el comité no puede ver si las vulnerabilidades están en activos críticos ni si los controles existentes reducen la exposición."
+  wrong:
+    a: "Una prueba de penetración es una evaluación puntual, no una vista continua, y tampoco aportaría un inventario de activos ni datos de eficacia de controles."
+    b: "La frecuencia no corrige la cobertura. Una lista diaria sin contexto de activos o controles sigue dejando la brecha principal."
+    d: "Las atestaciones no sustituyen la visibilidad de activos y controles, y eliminar la fuente de amenazas perdería el único área que el informe sí cubre."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

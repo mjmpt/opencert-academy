@@ -1,0 +1,24 @@
+id: crisc-q-0102
+exam: crisc
+lang: es
+scenario: "Un equipo de riesgos de un hospital aprobó un plan de tratamiento para reducir el acceso remoto no autorizado a su plataforma de imágenes. Un ingeniero de infraestructura propone comprar un nuevo dispositivo VPN y pide al profesional de riesgos firmar la solicitud de compra."
+question: "¿Qué debe hacer primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Aprobar la compra porque el plan de tratamiento ya autoriza el gasto."
+- id: b
+  text: "Programar una prueba de penetración para confirmar que el acceso remoto está expuesto actualmente."
+- id: c
+  text: "Definir el objetivo del control y luego seleccionar y adaptar un control que se ajuste al riesgo y al entorno de imágenes."
+- id: d
+  text: "Registrar el dispositivo VPN como control implementado en el registro de riesgos y cerrar la acción de tratamiento antes de la próxima auditoría."
+explanation:
+  correct: "Un control parte de un objetivo declarado: el resultado deseado que los procedimientos de control deben lograr. Con ese objetivo, el profesional puede comparar opciones como controles de red, autenticación o monitoreo y adaptar el control elegido a la plataforma de imágenes. NIST SP 800-53 señala que los controles son flexibles y personalizables, así que la elección debe ajustarse al riesgo y al entorno, no a una solicitud de producto."
+  wrong:
+    a: "Una decisión de tratamiento aprueba la dirección, no una compra específica. Firmar la solicitud omite el paso de selección y puede comprar un control que no aborda el objetivo."
+    b: "Una prueba de penetración produce evidencia sobre la exposición actual. No define qué debe lograr el control ni elige un control para el riesgo."
+    d: "Registrar un control como implementado antes de diseñarlo o desplegarlo declara mal el riesgo. La acción de tratamiento sigue abierta hasta que el control opera y se verifica."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0071
+exam: crisc
+lang: es
+scenario: "Dos unidades de negocio envían sus registros de riesgos para una consolidación empresarial. Una califica la probabilidad en una escala de tres puntos, la otra en una escala de cinco puntos, y cada una usa sus propias definiciones de impacto."
+question: "¿Qué debe hacer el profesional antes de agregar las entradas?"
+options:
+- id: a
+  text: "Sumar cada puntuación de riesgo de sistemas y reportar el total a la junta."
+- id: b
+  text: "Reportar solo la puntuación más alta de cada unidad de negocio en la consolidación."
+- id: c
+  text: "Mapear las entradas a criterios comunes de impacto y probabilidad antes de consolidar."
+- id: d
+  text: "Mover cada riesgo de sistemas al registro empresarial sin cambios."
+explanation:
+  correct: "La agregación necesita entradas que signifiquen lo mismo. Mapear cada entrada a una tabla de criterios permite a la vista empresarial comparar riesgos de ambas unidades y documentar cómo se llegó a la calificación agregada."
+  wrong:
+    a: "Sumar puntuaciones de escalas distintas produce un número sin significado. El resultado no se puede comparar ni defender."
+    b: "Tomar la puntuación más alta descarta las otras entradas y sigue comparando puntuaciones construidas en escalas distintas. También oculta riesgos que importan en combinación."
+    d: "Copiar entradas sin mapearlas preserva la discrepancia. El registro empresarial heredaría dos sistemas de calificación incompatibles."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

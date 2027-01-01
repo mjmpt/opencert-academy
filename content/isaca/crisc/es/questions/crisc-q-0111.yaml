@@ -1,0 +1,24 @@
+id: crisc-q-0111
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de un gobierno municipal indica que un sistema legado de permisos se migrará a una plataforma compatible. La entrada contiene la palabra mitigar y una puntuación de riesgo, pero ningún otro detalle."
+question: "¿Qué se debe agregar para convertir la entrada en un plan de acción de riesgo?"
+options:
+- id: a
+  text: "Una descripción más larga de cada amenaza que podría afectar al sistema legado de permisos, sus usuarios y su infraestructura de soporte."
+- id: b
+  text: "Acciones nombradas con dueños, fechas de vencimiento, dependencias y la evidencia que mostrará la finalización."
+- id: c
+  text: "Una declaración de que la gerencia acepta el riesgo si la migración falla o se retrasa más allá de su fecha."
+- id: d
+  text: "Una lista de cada control en el catálogo de productos del proveedor con una nota sobre cada uno."
+explanation:
+  correct: "Un plan de acción de riesgo convierte la respuesta seleccionada en compromisos que la organización puede ejecutar y seguir. Eso significa acciones específicas, un dueño para cada una, fechas, dependencias y la evidencia que probará la finalización. Sin esos campos, el registro anota una intención, no un plan."
+  wrong:
+    a: "El detalle de amenazas sustenta la evaluación de riesgos. No programa ni asigna el trabajo de migración."
+    c: "La aceptación del riesgo es una respuesta distinta. No puede sustituir un plan para implementar la mitigación ya seleccionada."
+    d: "Un catálogo de productos es un menú de controles posibles. No asigna trabajo, fechas ni evidencia para este riesgo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

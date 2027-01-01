@@ -1,0 +1,48 @@
+id: crisc-q-0134
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company is piloting a cloud contact center and a zero trust access model for remote agents. The risk committee asks for a report on both changes before the production cutover."
+question: "Which reporting approach best fits these emerging risks?"
+options:
+- id: a
+  text: "Assign each change a single numeric risk score from the existing loss table and report both on the standard heatmap."
+- id: b
+  text: "Report the use case, signal, assumptions, indicator watched, and trigger, with a stated confidence level."
+- id: c
+  text: "Report only the vendor security certification and the project budget, because no loss data exists yet."
+- id: d
+  text: "Defer the report until the pilot has run for a year and incident data can be collected."
+answer:
+- b
+explanation:
+  correct: "Emerging risk reporting has to make uncertainty useful. For each change, the committee needs the use case, the signal that prompted attention, the assumptions behind the view, the indicator being watched, the trigger that changes the response, and a plain confidence level. That is enough to decide whether to proceed, pause, or fund a review before cutover."
+  wrong:
+    a: "The existing loss table does not describe a cloud contact center or a zero trust model. Forcing a numeric score onto the heatmap presents a guess as a measured risk."
+    c: "A vendor certification and a budget describe supplier status and cost, not the risk created by the new service or the access model."
+    d: "Waiting a year leaves the cutover decision without a risk view. Emerging risk reporting exists to support decisions before incident data arrives."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: "NIST SP 800-207, Zero Trust Architecture"
+  checked: '2027-01-01'
+  expect:
+  - "zero trust (zt) is the term for an evolving set of cybersecurity paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources"
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: "NIST SP 800-145, The NIST Definition of Cloud Computing"
+  checked: '2027-01-01'
+  expect:
+  - "cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

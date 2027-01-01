@@ -1,0 +1,24 @@
+id: crisc-q-0051
+exam: crisc
+lang: es
+scenario: "El modelo de amenazas de una empresa de software para su servicio de facturación tiene seis meses. Desde entonces el equipo trasladó los registros de auditoría a un nuevo proveedor de SaaS y añadió una API de socio. El gerente de riesgos pregunta si el modelo sigue siendo válido."
+question: "¿Cuál es el mejor paso siguiente?"
+options:
+- id: a
+  text: "Mantener el modelo hasta la revisión anual porque el código de la aplicación no ha cambiado."
+- id: b
+  text: "Revisar los flujos de datos y límites de confianza para el nuevo proveedor y la API, actualizar las amenazas y registrar qué cambió."
+- id: c
+  text: "Ejecutar una nueva prueba de penetración y usar sus hallazgos como el modelo de amenazas actualizado."
+- id: d
+  text: "Archivar el modelo antiguo y empezar de nuevo desde un diagrama de flujo de datos en blanco sin referirse a él, para que el equipo no quede anclado por supuestos previos sobre el servicio de facturación."
+explanation:
+  correct: "Un modelo de amenazas describe una arquitectura en un momento dado. Un nuevo proveedor y una API de socio cambian los flujos de datos y los límites de confianza, así que el modelo debe revisarse y los cambios registrarse."
+  wrong:
+    a: "El código de la aplicación es solo un insumo. Nuevas conexiones externas y un nuevo almacén de datos cambian a dónde van los datos y quién puede alcanzarlos."
+    c: "Una prueba de penetración busca debilidades que existen ahora. Sus hallazgos son evidencia para el modelo, no un reemplazo de los flujos de datos y el análisis de amenazas."
+    d: "Empezar desde una página en blanco descarta historia útil sobre el servicio. El equipo debe actualizar el modelo existente y conservar un registro de lo que cambió."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

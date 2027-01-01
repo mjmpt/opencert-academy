@@ -1,0 +1,24 @@
+id: crisc-q-0129
+exam: crisc
+lang: es
+scenario: "La junta de un minorista pide una sola vista de los principales riesgos empresariales, su posición actual frente al apetito y cuáles se movieron desde la última reunión. El equipo de riesgos tiene un registro detallado con 300 entradas."
+question: "¿Qué técnica de informe satisface mejor la solicitud de la junta?"
+options:
+- id: a
+  text: "Enviar el extracto completo del registro de riesgos con las 300 entradas y sus planes de acción actuales."
+- id: b
+  text: "Proporcionar un mapa de calor del riesgo residual en una escala estable, con movimiento y una narrativa breve."
+- id: c
+  text: "Proporcionar un tablero operativo de disponibilidad del sistema y recuentos de incidentes del último mes."
+- id: d
+  text: "Proporcionar un cuadro de mando de cada indicador clave de desempeño de los equipos de tecnología y operaciones."
+explanation:
+  correct: "Un mapa de calor da a la junta una vista de posición frente al apetito, y una escala estable hace significativo el movimiento entre períodos. Emparejarlo con una narrativa breve y la decisión necesaria coincide con el objetivo de informar información de riesgo relevante a las partes interesadas para decisiones basadas en el riesgo."
+  wrong:
+    a: "Un registro de 300 entradas es un registro de trabajo, no un resumen de junta, y no muestra la posición frente al apetito de un vistazo."
+    c: "La disponibilidad y los recuentos de incidentes describen el desempeño operativo de un mes. No muestran la posición de riesgo empresarial ni el movimiento desde la última reunión."
+    d: "Un cuadro de mando de KPI de tecnología mide desempeño. No presenta los principales riesgos empresariales frente al apetito."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

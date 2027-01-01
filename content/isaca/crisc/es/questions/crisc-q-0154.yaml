@@ -1,0 +1,24 @@
+id: crisc-q-0154
+exam: crisc
+lang: es
+scenario: "Un hospital retira portátiles que contenían registros de pacientes. Un técnico de TI ejecuta un formato rápido en cada disco y dona los portátiles a una escuela local. No se crea ningún registro de saneamiento."
+question: "¿Cuál es la principal debilidad de este enfoque de eliminación?"
+options:
+- id: a
+  text: "El método de saneamiento y la evidencia no corresponden a los datos."
+- id: b
+  text: "El hospital debió conservar los portátiles y eliminar solo los perfiles de usuario."
+- id: c
+  text: "El equipo de TI debió pedir a la escuela receptora que firmara un acuerdo de protección de datos."
+- id: d
+  text: "El formato rápido debió repetirse en cada disco para alcanzar dos pasadas."
+explanation:
+  correct: "Los datos de pacientes son sensibles y un formato rápido puede dejar contenido recuperable. El saneamiento debe ser apropiado para la confidencialidad de los datos, y la organización necesita un registro de que ocurrió."
+  wrong:
+    b: "Eliminar los perfiles de usuario no sanea el medio. Los datos permanecen en el disco, y conservar los dispositivos no corregiría el método de eliminación."
+    c: "Un acuerdo con la escuela no vuelve inaccesibles los datos. La brecha es el método de saneamiento y el registro faltante."
+    d: "Repetir un formato rápido no es un método de saneamiento reconocido para datos de pacientes. El método debe corresponder a los datos y quedar registrado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

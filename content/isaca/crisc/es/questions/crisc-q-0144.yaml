@@ -1,0 +1,24 @@
+id: crisc-q-0144
+exam: crisc
+lang: es
+scenario: "La hoja de ruta de un grupo minorista contiene una línea, reemplazar el ERP antes del cuarto trimestre, sin inventario del estado actual, sin mapa de dependencias y sin puntos de control de riesgos. El CFO pide al profesional de riesgos aprobar la hoja de ruta para que se libere el financiamiento."
+question: "¿Cuál es la mejor respuesta?"
+options:
+- id: a
+  text: "Aprobar la hoja de ruta porque la junta ya aprobó la arquitectura objetivo."
+- id: b
+  text: "Exigir una línea base del estado actual, un mapa de dependencias y puntos de control de riesgos antes de aprobar este plan de transición."
+- id: c
+  text: "Convertir la hoja de ruta en un cronograma detallado de proyecto con tareas y asignar al proveedor del ERP como dueño responsable."
+- id: d
+  text: "Rechazar la hoja de ruta y pedir al equipo de arquitectura que reinicie el diseño del estado objetivo."
+explanation:
+  correct: "Una hoja de ruta gestiona la transición de un estado organizativo actual a uno deseado, así que necesita una línea base, dependencias y puertas de decisión. Sin ellos, la junta no puede ver qué se debe retirar o migrar, qué terceros están involucrados ni dónde se aceptará el riesgo. NIST SP 800-39 sustenta un enfoque estructurado pero flexible para gestionar el riesgo en toda la organización, que esta secuencia actualmente carece."
+  wrong:
+    a: "La aprobación de un estado objetivo no valida la secuencia, el costo ni las dependencias. Financiar una hoja de ruta de una línea deja los supuestos de transición sin probar."
+    c: "Un cronograma de proyecto es un detalle de entrega para un alcance definido. Convertir una hoja de ruta sin línea base en tareas y dar la propiedad al proveedor oculta las decisiones y el riesgo de la organización."
+    d: "El estado objetivo puede ser sólido. El defecto está en el plan de transición, así que reiniciar la arquitectura no corrige la línea base ni las puertas faltantes."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

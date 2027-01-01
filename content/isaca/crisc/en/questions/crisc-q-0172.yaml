@@ -1,0 +1,44 @@
+id: crisc-q-0172
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "An assessor reviews a manufacturing firm's access control. The policy is approved, the configuration matches the baseline, and managers sign a quarterly review. A sample of leavers shows that three accounts stayed active for weeks after termination because the review never checked the HR feed."
+question: "Which conclusion should the risk practitioner report?"
+options:
+- id: a
+  text: "The control is not designed because the policy omits termination procedures."
+- id: b
+  text: "The control is designed but not operating effectively; fix the review."
+- id: c
+  text: "The control is operating effectively because the quarterly review was signed."
+- id: d
+  text: "The control is not applicable because HR owns termination data."
+answer:
+- b
+explanation:
+  correct: "The policy, the baseline, and the review step exist, so the design is present. The sample shows the control did not produce the intended result in operation because the review did not use the HR feed. That is a failure of operating effectiveness, and the review process needs correction."
+  wrong:
+    a: "The policy and the review process are documented, so the design exists. The finding is that the process as executed missed terminated accounts, not that termination is absent from the policy."
+    c: "A signed review is evidence that the step happened, not that it worked. The sample shows three active accounts that the review failed to remove."
+    d: "HR supplies termination data, but the control owner is responsible for removing access and for designing a review that uses the data. Ownership of a source record does not make the access control inapplicable."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security concepts, frameworks, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+  - "analyzing assessment results"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

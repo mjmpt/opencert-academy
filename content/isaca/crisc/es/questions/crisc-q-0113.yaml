@@ -1,0 +1,24 @@
+id: crisc-q-0113
+exam: crisc
+lang: es
+scenario: "Un dueño del riesgo delega una acción de segmentación de red a un gerente de TI. Nueve meses después, el estado sigue en curso, el dueño del riesgo no lo ha revisado y ningún hito tiene fecha."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Fijar fechas de hitos con evidencia, informar retrasos al dueño del riesgo y escalar compromisos incumplidos."
+- id: b
+  text: "Transferir la acción a otro equipo y mantener el estado actual en el registro de riesgos."
+- id: c
+  text: "Aceptar el riesgo residual porque el trabajo está tardando más de lo esperado y el equipo está ocupado con otras prioridades."
+- id: d
+  text: "Esperar la revisión anual de riesgos para reevaluar la acción y fijar nuevas fechas en ese momento."
+explanation:
+  correct: "La delegación no transfiere la responsabilidad. El dueño del riesgo sigue siendo responsable de la decisión de riesgo, así que el plan necesita hitos con fecha, evidencia de avance y una ruta de informe que llegue al dueño cuando una fecha se retrasa. El escalamiento da al dueño la oportunidad de cambiar la respuesta, financiar ayuda o aceptar un riesgo residual documentado."
+  wrong:
+    b: "Mover la acción sin fechas ni informes recrea el mismo problema con otro equipo."
+    c: "La aceptación es una decisión que requiere el juicio documentado del dueño del riesgo frente al apetito y la tolerancia al riesgo. El retraso por sí solo no es aceptación."
+    d: "Esperar un año deja el riesgo sin gestionar y el plan sin seguimiento. El plan debe revisarse en su propio ciclo de hitos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

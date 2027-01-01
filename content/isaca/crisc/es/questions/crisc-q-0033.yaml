@@ -1,0 +1,24 @@
+id: crisc-q-0033
+exam: crisc
+lang: es
+scenario: "El consejo de una empresa de software pide el perfil de riesgo de la empresa. El director de seguridad de la información envía un mapa de calor con 200 entradas de riesgo trazadas por verosimilitud e impacto."
+question: "¿Cuál es la brecha principal del documento que recibió el consejo?"
+options:
+- id: a
+  text: "El mapa de calor usa muy pocos colores para distinguir niveles de riesgo."
+- id: b
+  text: "Las entradas no están ordenadas de la puntuación más alta a la más baja."
+- id: c
+  text: "El mapa de calor no muestra el nombre de cada responsable del riesgo junto al punto."
+- id: d
+  text: "Le faltan concentraciones, tendencias y posición frente al apetito."
+explanation:
+  correct: "Un perfil de riesgo describe la posición general de riesgo, incluidas dónde se agrupan las exposiciones, cómo se mueven y si caben dentro del apetito. Un mapa de calor muestra posiciones individuales pero no esos patrones."
+  wrong:
+    a: "La elección de colores afecta la legibilidad, no el contenido. Al consejo le falta la descripción agregada, no una mejor paleta."
+    b: "Ordenar cambia el orden de las entradas. El consejo necesita una visión de la cartera, no una lista clasificada más larga."
+    c: "Los nombres de los responsables ayudan a la rendición de cuentas, pero añadirlos a cada punto sigue omitiendo concentraciones, tendencia y comparación con el apetito."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

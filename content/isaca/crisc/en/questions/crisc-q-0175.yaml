@@ -1,0 +1,44 @@
+id: crisc-q-0175
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A payments processor runs a tabletop exercise for a ransomware scenario. The facilitator stops at the point where the team must decide whether to notify regulators and asks who owns the decision and what evidence they need."
+question: "What is the primary value of the exercise described?"
+options:
+- id: a
+  text: "It proves the disaster recovery plan restores systems within the recovery time objective."
+- id: b
+  text: "It satisfies the annual audit requirement for control testing."
+- id: c
+  text: "It replaces the need for an incident response plan."
+- id: d
+  text: "It tests plans and reveals gaps in capabilities, decisions, and responses."
+answer:
+- d
+explanation:
+  correct: "A tabletop exercise is a discussion-based event that puts the team through a scenario and asks it to make decisions. NIST SP 800-84 describes test, training, and exercise programs as a way to exercise IT plans and prepare personnel. The exercise also supports the CRISC task of facilitating tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses."
+  wrong:
+    a: "A tabletop discussion does not restore systems or measure elapsed recovery time. Proving the recovery time objective requires a restore or failover test against the actual capability."
+    b: "The exercise can produce useful evidence, but it is not a substitute for control testing. An audit requirement is met by the specific test or evidence the control owner defines."
+    c: "The exercise tests the incident response plan; it does not replace it. A plan is still needed for the roles, steps, and contacts that the exercise evaluates."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "facilitate tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses"
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: NIST SP 800-84, Guide to Test, Training, and Exercise Programs
+  checked: '2027-01-01'
+  expect:
+  - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
+  - "exercise it plans"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

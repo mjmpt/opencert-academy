@@ -1,0 +1,24 @@
+id: crisc-q-0050
+exam: crisc
+lang: es
+scenario: "El modelo de amenazas de un banco minorista muestra que la recuperación de cuentas depende de que un agente de centro de llamadas restablezca una contraseña después de pedir los últimos cuatro dígitos de una tarjeta. El equipo quiere usar conocimiento de técnicas de adversarios para probar el diseño."
+question: "¿Cómo debe usar el equipo MITRE ATT&CK en este punto?"
+options:
+- id: a
+  text: "Tratar la matriz ATT&CK como el marco de controles, implementar cada mitigación listada para las tácticas mostradas y cerrar el modelo de amenazas cuando la lista esté completa."
+- id: b
+  text: "Reemplazar el modelo de amenazas con la matriz empresarial de ATT&CK porque cubre todas las técnicas conocidas."
+- id: c
+  text: "Asignar técnicas plausibles que atacan la recuperación de identidad al diseño, y luego comprobar si los controles o el monitoreo actuales las detectarían."
+- id: d
+  text: "Usar ATT&CK para asignar puntuaciones CVSS a los componentes del portal y así clasificar los riesgos."
+explanation:
+  correct: "ATT&CK es una base de conocimiento de tácticas y técnicas de adversarios basada en observaciones del mundo real. Se usa para probar un modelo contra rutas plausibles. Para la recuperación de identidad, el equipo debe elegir las técnicas que encajan con la ruta y preguntar si los controles o el monitoreo las detectarían."
+  wrong:
+    a: "ATT&CK no es un marco de controles. Sus entradas describen comportamiento de adversarios, y las mitigaciones son referencias, no un programa completo de controles que pueda cerrar un modelo."
+    b: "La matriz es amplia, pero no describe el proceso del centro de llamadas, los datos ni los límites de confianza de este banco. No puede reemplazar un modelo con alcance definido."
+    d: "CVSS califica la gravedad de una vulnerabilidad. ATT&CK describe técnicas, no la gravedad de componentes, así que es la herramienta equivocada para esa puntuación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

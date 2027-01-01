@@ -1,0 +1,24 @@
+id: crisc-q-0092
+exam: crisc
+lang: es
+scenario: "Un hospital está a punto de comprar una plataforma crítica de programación de pacientes. El equipo de seguridad quiere evidencia de que el proveedor construye y mantiene el producto de manera controlada, en lugar de una declaración de que el producto es seguro."
+question: "¿Qué solicitud da al hospital la evidencia más útil?"
+options:
+- id: a
+  text: "Pedir al proveedor evidencia de sus prácticas de desarrollo y compilación seguros."
+- id: b
+  text: "Pedir el folleto de marketing del proveedor y una lista de sus mayores clientes."
+- id: c
+  text: "Pedir al proveedor que firme una declaración de que la versión actual no tiene vulnerabilidades."
+- id: d
+  text: "Pedir una copia de la póliza de seguro del proveedor y su horario de soporte."
+explanation:
+  correct: "Un marco de desarrollo seguro da al hospital un conjunto común de prácticas sobre las que preguntar, como cómo revisa el proveedor el código, protege el entorno de compilación y gestiona los componentes. La evidencia de esas prácticas es más útil que una declaración de aseguramiento."
+  wrong:
+    b: "El material de marketing y los nombres de clientes no describen cómo se construye el producto ni cómo se manejan defectos y dependencias."
+    c: "Ningún proveedor puede prometer que una versión no tiene vulnerabilidades. La declaración no mostraría cómo el proveedor las previene, las encuentra o las corrige."
+    d: "El seguro aborda parte de la pérdida financiera después de un evento. El horario de soporte describe cobertura de servicio, no controles de desarrollo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

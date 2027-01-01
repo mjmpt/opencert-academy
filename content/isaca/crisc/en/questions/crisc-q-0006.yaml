@@ -1,0 +1,43 @@
+id: crisc-q-0006
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A government agency follows the NIST Risk Management Framework for a new benefits system. The system owner wants to launch next month, and the chief information officer asks who formally accepts the remaining risk on behalf of the agency."
+question: "Which role should make that acceptance?"
+options:
+- id: a
+  text: "The control assessor, because the assessor has reviewed the security controls."
+- id: b
+  text: "The system owner, because the system owner built and operates the system."
+- id: c
+  text: "The risk executive function, because it sets risk tolerance and resolves conflicts across the portfolio."
+- id: d
+  text: "The authorizing official, because that role formally authorizes operation and accepts the risk."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-37 assigns the authorization decision to the authorizing official, who accepts the risk of operating the system on behalf of the organization. The system owner supports the decision with evidence but does not make the agency-level acceptance."
+  wrong:
+    a: "The assessor evaluates the controls and produces findings. Testing evidence does not carry authority to accept risk."
+    b: "The system owner prepares the system and may hold operational accountability, but the formal acceptance of agency risk sits with the authorizing official."
+    c: "The risk executive function coordinates portfolio risk and tolerance. It advises senior leaders and does not authorize an individual system."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "authorizing official"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

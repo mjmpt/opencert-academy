@@ -1,0 +1,48 @@
+id: crisc-q-0055
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software vendor publishes a patch for a vulnerability listed in the CISA Known Exploited Vulnerabilities Catalog. The patch cannot be applied to a production line controller until a scheduled outage in 30 days. The controller is isolated on a segmented network with no internet access."
+question: "What is the best interim action?"
+options:
+- id: a
+  text: "Record the constraint, apply compensating controls, set an expiry, and track the patch for the outage."
+- id: b
+  text: "Close the finding because the controller is isolated and cannot be reached from the internet."
+- id: c
+  text: "Wait until the outage and keep the finding open without any interim control or owner."
+- id: d
+  text: "Replace the controller immediately outside the change window to remove the vulnerability."
+answer:
+- a
+explanation:
+  correct: "When a patch cannot be applied in time, the organization should record the constraint and apply a compensating control, such as segmentation and monitoring, with an owner and an expiry. The patch stays tracked for the outage."
+  wrong:
+    b: "Isolation lowers exposure but does not prove that the vulnerability is unreachable. A controller can be reached through a vendor link, a removable medium, or a change that later removes the segmentation."
+    c: "Leaving the finding open with no control, owner, or review date removes the risk from active management. The exploitation evidence makes the wait more serious."
+    d: "Replacing a production controller outside the change window can cause an outage and bypasses the controls that protect the line. It is not a proportionate interim action."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vulnerability management"
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: CISA Known Exploited Vulnerabilities Catalog
+  checked: '2027-01-01'
+  expect:
+  - "known exploited vulnerabilities catalog"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "patching as a critical component of preventive maintenance for computing technologies"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

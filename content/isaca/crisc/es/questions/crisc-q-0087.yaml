@@ -1,0 +1,24 @@
+id: crisc-q-0087
+exam: crisc
+lang: es
+scenario: "Una startup en crecimiento nombra a su director de tecnología como dueño del riesgo para cada riesgo de tecnología. El CTO no puede aprobar gasto por encima de un límite pequeño y no puede detener el lanzamiento de un producto sin la aprobación del director ejecutivo. La junta toma ambas decisiones."
+question: "¿Cuál es la debilidad principal de la asignación de propiedad del riesgo?"
+options:
+- id: a
+  text: "El CTO no tiene un registro de riesgos para anotar las decisiones."
+- id: b
+  text: "Las calificaciones de riesgo asignadas a los riesgos de tecnología son demasiado bajas."
+- id: c
+  text: "Los dueños de control reportan al gerente equivocado en la organización."
+- id: d
+  text: "El CTO carece de la autoridad y el presupuesto que requiere el rol de dueño del riesgo."
+explanation:
+  correct: "Un dueño del riesgo necesita autoridad para cambiar o detener la actividad y acceso al presupuesto para la respuesta. Sin eso, el CTO puede registrar riesgo pero no puede tomar la decisión basada en riesgo que el rol requiere."
+  wrong:
+    a: "Un registro es una herramienta de documentación. La debilidad descrita es la falta de correspondencia entre el rol asignado y los derechos de decisión."
+    b: "El tamaño de las calificaciones no es el problema. Incluso una calificación baja necesita un dueño que pueda actuar cuando cambia la exposición."
+    c: "La línea de reporte de los dueños de control puede importar para la ejecución, pero el escenario describe la falta de autoridad del dueño del riesgo sobre gasto y lanzamientos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

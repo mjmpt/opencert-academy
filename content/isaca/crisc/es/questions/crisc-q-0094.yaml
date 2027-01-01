@@ -1,0 +1,24 @@
+id: crisc-q-0094
+exam: crisc
+lang: es
+scenario: "Una auditoría interna de una cooperativa de crédito encuentra 12 cuentas de empleados dados de baja que siguen activas. El equipo de TI deshabilita las cuentas, y el auditor vuelve a probar el almacén de identidad y confirma que las cuentas ya no existen."
+question: "¿Cómo se llama la observación inicial de las 12 cuentas activas?"
+options:
+- id: a
+  text: "Un hallazgo, seguido como problema hasta que se verifica la remediación."
+- id: b
+  text: "Una exención aprobada por el dueño de la política y registrada en el registro de excepciones."
+- id: c
+  text: "Una aceptación de riesgo firmada por el comité de auditoría y revisada cada trimestre."
+- id: d
+  text: "Un control compensatorio en el que se apoya el proceso de bajas para retirar accesos."
+explanation:
+  correct: "La auditoría produjo una observación de que un control no cumplía el requisito. Eso es un hallazgo. Una vez validado, se convierte en un problema con dueño, corrección y nueva prueba."
+  wrong:
+    b: "Una exención es una decisión formal de que un requisito no aplica o no se cumplirá. La cooperativa no está pidiendo saltarse el requisito."
+    c: "Una aceptación es una decisión de asumir un riesgo. Nadie eligió aceptar las cuentas activas; el equipo las corrigió."
+    d: "Un control compensatorio es una salvaguarda alternativa. Las cuentas activas de personas dadas de baja son una brecha en el control de bajas, no un control de reemplazo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

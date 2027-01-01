@@ -1,0 +1,44 @@
+id: crisc-q-0174
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital's security team runs the same annual slide deck for all 4,000 staff. Nurses report that the scenarios do not match their ward systems, contractors miss the session, and managers say the content is stale."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Build role-based content with a review cycle and behavior measures."
+- id: b
+  text: "Add a quiz at the end of the deck and require a passing score."
+- id: c
+  text: "Move the session online and track completion by department."
+- id: d
+  text: "Shorten the deck and add a phishing video once a year."
+answer:
+- a
+explanation:
+  correct: "The complaints point to three design problems: content that does not fit the audience, a delivery method that misses contractors, and a review cycle that lets material go stale. NIST guidance describes a life cycle approach to a learning program that manages awareness and training and evaluates whether behavior changes. Role-based content, a review cycle, and behavior measures address the reported gaps."
+  wrong:
+    b: "A quiz checks recall of the same deck. It does not make the scenarios relevant to nurses, reach contractors, or refresh stale content."
+    c: "Moving the deck online may help with scheduling, but the content still does not match the roles and the contractors still need an assignment path. Completion by department does not fix relevance."
+    d: "A shorter deck and one video a year change the format, not the design. The nurses still see scenarios from another part of the hospital, and the content still ages between reviews."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security/risk awareness and training"
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: NIST SP 800-50 Rev. 1, Cybersecurity and Privacy Learning Program
+  checked: '2027-01-01'
+  expect:
+  - "life cycle approach to building a cybersecurity and privacy learning program (cplp)"
+  - "manages awareness, training"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

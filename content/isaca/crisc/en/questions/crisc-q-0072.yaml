@@ -1,0 +1,48 @@
+id: crisc-q-0072
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "An audit finds that 300 of 400 register entries have passed their review date, many owners are team names rather than people, and the file keeps only the current score with no record of earlier values."
+question: "Which change best improves the register as risk information over time?"
+options:
+- id: a
+  text: "Assign named owners and record review decisions and changes to scores over time."
+- id: b
+  text: "Reduce the register to fifty entries so reviews can be completed each quarter."
+- id: c
+  text: "Replace the scoring matrix with a new five-by-five scale and rescore all entries."
+- id: d
+  text: "Add a field for the date each risk was first identified and sort by that date."
+answer:
+- a
+explanation:
+  correct: "A register should show what is known about risks over time and who is accountable for each decision. Named owners make review a commitment, and a history of decisions and score changes lets a reader see trends and challenge the current rating."
+  wrong:
+    b: "Cutting the list to fifty entries reduces workload without fixing ownership or history. The remaining entries still have no accountable person and no record of change."
+    c: "A new scale changes today's numbers and erases comparability with the old ones. It does not make reviews happen or create a history."
+    d: "A first-identified date is a single fact per row. Sorting by age does not show what changed, who decided, or whether the rating still holds."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a repository of risk information including the data understood about risks over time
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk register a repository of the key attributes of potential and known it risk issues
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

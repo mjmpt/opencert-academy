@@ -1,0 +1,48 @@
+id: crisc-q-0069
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A new analyst asks how the risk register differs from the incident log. The incident log records outages and security events that already occurred, each with a recovery date and a root cause."
+question: "What should the risk register hold instead?"
+options:
+- id: a
+  text: "Only risks that have already produced a loss, with the amount recovered from each."
+- id: b
+  text: "Current risks with their attributes, owners, and planned disposition."
+- id: c
+  text: "Every control in the environment and the date it was last tested."
+- id: d
+  text: "The organization's strategic objectives and the budget assigned to each one."
+answer:
+- b
+explanation:
+  correct: "A register is a record of current risks and the information needed to manage them, including attributes, ownership, and what the organization plans to do. It looks forward, while the incident log records what already happened."
+  wrong:
+    a: "Waiting for a loss turns the register into a history of events. A register includes potential risks before they produce a loss."
+    c: "Controls may be referenced in a risk entry, but a list of controls and test dates is a control inventory. It does not state the risk or its owner."
+    d: "Strategic objectives set context for risk, but the register does not hold the budget. A list of objectives is a planning document."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a central record of current risks, and related information, for a given scope or organization
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk register a repository of the key attributes of potential and known it risk issues
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

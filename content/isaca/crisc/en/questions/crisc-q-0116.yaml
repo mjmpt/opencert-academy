@@ -1,0 +1,43 @@
+id: crisc-q-0116
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Three business units submit monthly risk data. One rates likelihood on a five-point scale, one uses a ten-point scale, and one reports expected loss in currency. An analyst adds the three values into a single enterprise total."
+question: "What should the analyst do first?"
+options:
+- id: a
+  text: "Add the values and note in a footnote that the three business units use different units of measure."
+- id: b
+  text: "Average the three values so each business unit has equal weight in the enterprise total."
+- id: c
+  text: "Drop the unit that uses currency and report only the two numeric scores to the board."
+- id: d
+  text: "Map each source to a common scale with a documented method before aggregating."
+answer:
+- d
+explanation:
+  correct: "Risk aggregation requires comparable inputs. Adding a five-point score, a ten-point score, and a currency amount produces a number with no meaning. The analyst should define a common scale, document how each source maps to it, and keep the original values so the result can be traced and challenged."
+  wrong:
+    a: "A footnote admits the problem but does not fix it. The total still mixes incompatible units and will mislead the reader."
+    b: "Averaging different scales gives equal weight to values that do not measure the same thing and still produces an invalid total."
+    c: "Dropping the currency unit removes a region from the enterprise view and hides its risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0168
+exam: crisc
+lang: es
+scenario: "El equipo de innovación de una empresa de logística pide pilotar una red de sensores de Internet de las cosas en 40 almacenes. Los sensores funcionarán durante cinco años, se conectarán mediante una pasarela de un proveedor y reportarán datos de temperatura a una plataforma de nube. El equipo no tiene inventario de dispositivos ni proceso de parcheo."
+question: "¿Qué debe recomendar el profesional de riesgo?"
+options:
+- id: a
+  text: "Rechazar el piloto porque los dispositivos de larga vida no pueden asegurarse."
+- id: b
+  text: "Aprobar el piloto y agregar los sensores al alcance de la prueba anual de penetración."
+- id: c
+  text: "Aplazar hasta que un estándar de dispositivos cubra identidad, parcheo y salida."
+- id: d
+  text: "Aprobar el piloto si el proveedor confirma que la pasarela tiene una certificación."
+explanation:
+  correct: "La organización está evaluando un cambio en su entorno. Los dispositivos de larga vida necesitan un inventario, una forma de probar identidad, una ruta de parches y un plan de salida antes de convertirse en una dependencia. El equipo no tiene nada de eso, así que el piloto debe esperar hasta que exista un estándar de dispositivos que pueda aplicarse."
+  wrong:
+    a: "Los dispositivos de larga vida pueden gestionarse con controles de identidad, inventario y parcheo. Un rechazo general omite la evaluación de la oportunidad y de los controles que la harían segura."
+    b: "Una prueba anual de penetración muestrea el entorno. No crea un inventario de dispositivos, un esquema de identidad ni un proceso para aplicar parches a cuarenta sitios durante cinco años."
+    d: "Una certificación del proveedor es una pieza de evidencia sobre la pasarela. No responde quién es dueño de los sensores, cómo se les aplican parches ni cómo los retira la organización al final del contrato."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

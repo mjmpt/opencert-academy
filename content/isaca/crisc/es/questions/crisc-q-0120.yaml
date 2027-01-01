@@ -1,0 +1,24 @@
+id: crisc-q-0120
+exam: crisc
+lang: es
+scenario: "Un comité de riesgos quiere un indicador que dé alerta temprana de una brecha impulsada por phishing. El equipo de seguridad propone cuatro medidas."
+question: "¿Qué medida es el mejor indicador clave de riesgo para este escenario?"
+options:
+- id: a
+  text: "Porcentaje del personal que falla pruebas de phishing simuladas, con tendencia al alza."
+- id: b
+  text: "Número de tickets de la mesa de ayuda cerrados cada semana en todas las colas de soporte."
+- id: c
+  text: "Número de sesiones de concientización de seguridad impartidas al personal el último trimestre."
+- id: d
+  text: "Porcentaje de servidores parcheados dentro de la ventana de la política cada mes."
+explanation:
+  correct: "Un indicador clave de riesgo es una métrica usada para medir el riesgo, y uno bueno se mueve antes del evento que predice. La proporción del personal que falla simulaciones de phishing mide la susceptibilidad humana que impulsa el escenario, se puede seguir en el tiempo y puede activar cambios de capacitación o filtrado cuando sube."
+  wrong:
+    b: "El cierre de tickets mide el desempeño de la mesa de servicio. No indica la probabilidad o el impacto de una brecha de phishing."
+    c: "Las sesiones impartidas miden actividad de concientización, no si la susceptibilidad está cambiando. Los recuentos de actividad son medidas de desempeño."
+    d: "El cumplimiento de parches es una medida de control para el riesgo de vulnerabilidades. No está ligado al escenario de phishing."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

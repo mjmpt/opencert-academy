@@ -1,0 +1,43 @@
+id: crisc-q-0129
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A retail board asks for a single view of the top enterprise risks, their current position against appetite, and which ones moved since the last meeting. The risk team has a detailed register with 300 entries."
+question: "Which reporting technique best meets the board's request?"
+options:
+- id: a
+  text: "Send the full risk register extract with all 300 entries and their current action plans."
+- id: b
+  text: "Provide a heatmap of residual risk on a stable scale, with movement and a short narrative."
+- id: c
+  text: "Provide an operational dashboard of system uptime and incident counts for the last month."
+- id: d
+  text: "Provide a scorecard of every key performance indicator owned by the technology and operations teams."
+answer:
+- b
+explanation:
+  correct: "A heatmap gives the board a position view against appetite, and a stable scale makes movement between periods meaningful. Pairing it with a short narrative and the decision needed matches the objective to report relevant risk information to stakeholders for risk-based decisions."
+  wrong:
+    a: "A 300-entry register is a working record, not a board summary, and it does not show position against appetite at a glance."
+    c: "Uptime and incident counts describe operational performance for one month. They do not show enterprise risk position or movement since the last meeting."
+    d: "A scorecard of technology KPIs measures performance. It does not present top enterprise risks against appetite."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

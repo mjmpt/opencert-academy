@@ -1,0 +1,24 @@
+id: crisc-q-0162
+exam: crisc
+lang: es
+scenario: "Una prueba restaura una base de datos de reclamaciones desde una copia de seguridad en diez horas. El responsable de negocio fijó un objetivo de tiempo de recuperación de cuatro horas y un objetivo de punto de recuperación de treinta minutos. La copia de seguridad se ejecuta cada noche."
+question: "¿Cuál es la conclusión más exacta de la prueba?"
+options:
+- id: a
+  text: "El plan cumple el objetivo de punto de recuperación porque las copias se toman a diario."
+- id: b
+  text: "El objetivo de tiempo de recuperación debe cambiarse a diez horas para que coincida con el resultado de la prueba."
+- id: c
+  text: "Se incumplen ambos objetivos, así que la estrategia de recuperación necesita un rediseño."
+- id: d
+  text: "La copia de seguridad es adecuada porque la restauración se completó sin errores."
+explanation:
+  correct: "La restauración tardó diez horas frente a un objetivo de tiempo de recuperación de cuatro horas, y una copia nocturna puede perder hasta un día de datos frente a un objetivo de punto de recuperación de treinta minutos. Ambas brechas son hechos medidos de la prueba. El equipo necesita un diseño de recuperación distinto, como replicación o copias más frecuentes, y el responsable de negocio decide si los objetivos se mantienen."
+  wrong:
+    a: "Una copia nocturna deja una ventana de hasta veinticuatro horas desde la última copia. Eso no cumple un objetivo de punto de recuperación de treinta minutos."
+    b: "Bajar el objetivo para que coincida con la capacidad actual invierte la decisión de negocio. El responsable de negocio fijó el objetivo a partir del impacto del tiempo de inactividad, no del calendario de copias."
+    d: "Una restauración limpia prueba que la copia es utilizable. No muestra que el tiempo de restauración ni la pérdida de datos cumplan los objetivos que el negocio aceptó."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

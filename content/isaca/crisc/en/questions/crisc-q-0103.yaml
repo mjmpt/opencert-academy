@@ -1,0 +1,48 @@
+id: crisc-q-0103
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A manufacturer adopts a NIST SP 800-53 baseline for a cloud human resources system. The cloud provider supplies an attestation for its shared infrastructure, and the project team marks every baseline control as implemented, including controls the provider operates."
+question: "What gap should the risk practitioner address before accepting the control record?"
+options:
+- id: a
+  text: "Separate inherited common controls from system-specific controls and verify that the provider evidence covers each inherited control."
+- id: b
+  text: "Replace the baseline with a custom control set built only for the human resources system and its unique risks."
+- id: c
+  text: "Ask the provider to sign the manufacturer's risk register entry for every inherited control before the next audit cycle begins."
+- id: d
+  text: "Remove all inherited controls from the assessment scope because the provider owns and operates them."
+answer:
+- a
+explanation:
+  correct: "The risk management framework distinguishes controls the system inherits from common providers from controls the system implements itself. Inheritance is a claim that needs evidence. The practitioner should confirm which controls are common, which are hybrid, and which are system-specific, then check that the provider's attestation covers the inherited scope before marking them implemented."
+  wrong:
+    b: "A baseline is a starting point that can be tailored. Replacing it entirely discards decisions the organization already made and is not required to close the gap."
+    c: "A provider does not own the manufacturer's risk decision. A signature on the risk register does not prove that the inherited control operates for this system."
+    d: "Removing inherited controls from scope removes the need to verify them. The organization still relies on those controls, so the evidence must be checked."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

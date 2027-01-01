@@ -1,0 +1,48 @@
+id: crisc-q-0123
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A key risk indicator tracks unauthorized access attempts per month. The risk tolerance allows no more than 8 per month. The indicator records 9 last month and 12 this month, and the threshold is set at 20."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "No action until the count reaches the threshold of 20 set for the indicator."
+- id: b
+  text: "Raise the threshold to 12 so the indicator returns to green at the next meeting and no escalation is needed."
+- id: c
+  text: "Treat the breach of tolerance as a trigger for the defined response and review the threshold."
+- id: d
+  text: "Remove the indicator and replace it with an annual incident count reported to the board."
+answer:
+- c
+explanation:
+  correct: "A threshold should express the risk appetite or tolerance, not sit above the current value. If tolerance is 8 and the count is 12, the risk owner needs to know and the defined response should run. The practitioner should also correct the threshold so future reporting matches the tolerance."
+  wrong:
+    a: "Waiting for 20 allows the organization to operate well beyond the tolerance it set."
+    b: "Moving the threshold hides the breach and turns the indicator into a description of the current state."
+    d: "An annual count is lagging and less frequent. It cannot show whether the current exposure is within tolerance."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

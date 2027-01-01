@@ -1,0 +1,43 @@
+id: crisc-q-0029
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retail chain's store inventory application is run by the store operations team, with support from the platform team. A risk review asks which group is the first line for the availability of the application."
+question: "Which group is acting as the first line of defense for this risk?"
+options:
+- id: a
+  text: "Internal audit, because it independently tests whether the availability controls operate as designed and reports to the board."
+- id: b
+  text: "Store operations and the application team that run the process and its controls."
+- id: c
+  text: "The enterprise risk office, because it owns the risk framework and reporting."
+- id: d
+  text: "The external auditor, because it provides an independent opinion on controls."
+answer:
+- b
+explanation:
+  correct: "The first line is the part of the business that runs the process and takes the risk. Store operations owns the inventory process, and the application team operates the controls that keep it available, so they hold the first-line accountability described by the risk owner definition."
+  wrong:
+    a: "Internal audit is the third line. It provides independent assurance over controls; it does not run the inventory process or own its availability."
+    c: "The risk office is typically second line. It supplies frameworks, oversight, and aggregation, but it does not operate the store inventory process."
+    d: "An external auditor gives an independent opinion and sits outside the organization's lines. It cannot be the first line for an operational risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

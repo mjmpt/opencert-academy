@@ -1,0 +1,43 @@
+id: crisc-q-0146
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A change board approves a firewall rule for a logistics firm. The engineer deploys a broader rule than the ticket describes, and nobody updates the configuration baseline. A later incident traces back to the extra rule."
+question: "Which control gap contributed most to the incident?"
+options:
+- id: a
+  text: "The applied rule was not verified against the approved change or the baseline."
+- id: b
+  text: "The change board met too rarely to review every firewall request before the deployment window opened."
+- id: c
+  text: "The incident team restored the settlement service before diagnosing the cause."
+- id: d
+  text: "The firewall vendor released a firmware update without telling the network team."
+answer:
+- a
+explanation:
+  correct: "The approval covered one rule, and production received another. Verifying the deployed configuration against the approved change and recording it in the baseline would have caught the difference before the incident."
+  wrong:
+    b: "Board frequency is not the gap. The change was reviewed and approved; the problem was that the deployed rule did not match the approved one."
+    c: "Restoring service first is normal incident priority. The cause was still discoverable because the change record and baseline were available."
+    d: "No evidence points to a vendor update. The scenario describes a rule applied by the engineer and a baseline that was not updated."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: NIST SP 800-128, Security-Focused Configuration Management
+  checked: '2027-01-01'
+  expect:
+  - "configuration management concepts and principles"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0088
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An insurer assigns a risk owner and a control owner for card-not-present payment fraud. The risk owner works in claims operations, and the control owner leads fraud analytics. The audit team asks the two managers to describe their duties in one sentence each."
+question: "Which pair of responsibilities is correct?"
+options:
+- id: a
+  text: "The risk owner accepts residual fraud exposure; the control owner runs and tests the rules."
+- id: b
+  text: "The risk owner configures the monitoring rules; the control owner signs the fraud loss acceptance."
+- id: c
+  text: "The risk owner tests the firewall rules; the control owner reports to the audit committee."
+- id: d
+  text: "The risk owner approves the control budget; the control owner accepts the residual fraud risk."
+answer:
+- a
+explanation:
+  correct: "The risk owner decides whether the business can carry the remaining fraud exposure. The control owner is accountable for the control's design, operation, and evidence, which includes maintaining and testing the monitoring rules."
+  wrong:
+    b: "This swaps the roles. The risk owner makes the risk decision, while the control owner runs and proves the control."
+    c: "Testing the firewall is control work, not a risk ownership duty. Reporting to the audit committee does not define either role."
+    d: "Approving a budget may be part of a risk decision, but the control owner cannot accept the residual risk on behalf of the business."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control ownership"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

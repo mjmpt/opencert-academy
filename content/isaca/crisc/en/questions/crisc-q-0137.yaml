@@ -1,0 +1,43 @@
+id: crisc-q-0137
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A logistics firm's platform team calls its new environment a private cloud. The servers sit in a dedicated rack, capacity requests go through a ticket queue that takes three weeks, and the business pays a fixed annual fee regardless of use. Internal audit asks the risk practitioner whether the label is accurate."
+question: "Which response best evaluates the claim against the NIST cloud model?"
+options:
+- id: a
+  text: "Accept the label because the servers are dedicated to the firm and not shared with other tenants."
+- id: b
+  text: "Challenge the label because the service lacks on-demand self-service, rapid elasticity, and measured service."
+- id: c
+  text: "Accept the label because the environment uses virtualization and is managed by a provider."
+- id: d
+  text: "Challenge the label because cloud services must be billed by the user and hosted outside the firm's own premises."
+answer:
+- b
+explanation:
+  correct: "NIST SP 800-145 defines cloud computing around five essential characteristics, three service models, and four deployment models. Ticket-based capacity, a multi-week wait, and a fixed annual fee fail the tests for on-demand self-service, rapid elasticity, and measured service. A dedicated rack describes a deployment choice, not proof that the service meets the model."
+  wrong:
+    a: "Dedicated infrastructure can exist in several deployment models. It does not supply the self-service, elasticity, and measurement characteristics the claim depends on."
+    c: "Virtualization is common in hosted environments that do not offer self-service or elastic capacity. It is not enough to establish a cloud service model."
+    d: "Cloud computing does not require off-premises hosting or per-user billing. Measured service tracks consumption; it does not dictate who is billed or where the servers sit."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: NIST SP 800-145, The NIST Definition of Cloud Computing
+  checked: '2027-01-01'
+  expect:
+  - "five essential characteristics, three service models, and four deployment models"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

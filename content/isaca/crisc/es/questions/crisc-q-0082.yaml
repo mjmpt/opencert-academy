@@ -1,0 +1,24 @@
+id: crisc-q-0082
+exam: crisc
+lang: es
+scenario: "El servidor de imágenes de un hospital ejecuta una aplicación que no se puede parchear hasta que el proveedor publique una corrección el próximo trimestre. El equipo de seguridad propone colocar el servidor en un segmento aislado, bloquear el acceso a internet y permitir inicios de sesión solo mediante un host de salto mientras el servidor sigue en uso clínico."
+question: "¿Qué opción de respuesta al riesgo describe mejor el cambio propuesto?"
+options:
+- id: a
+  text: "Mitigación, porque los nuevos controles reducen la probabilidad de explotación."
+- id: b
+  text: "Evitación, porque aislar el servidor lo quita de la red principal."
+- id: c
+  text: "Transferencia, porque el equipo de red acepta la responsabilidad de la exposición restante."
+- id: d
+  text: "Aceptación, porque el servidor sigue en servicio sin el parche del proveedor."
+explanation:
+  correct: "El aislamiento, el acceso bloqueado a internet y los inicios de sesión restringidos son contramedidas que reducen la probabilidad de explotación mientras el servidor sigue en uso. Eso es mitigación, y el riesgo residual permanece."
+  wrong:
+    b: "La evitación retiraría el sistema o detendría la actividad que crea el riesgo. El servidor sigue brindando imágenes clínicas."
+    c: "La transferencia requiere que otra parte asuma parte de la consecuencia financiera, normalmente mediante un seguro o un contrato. Que un equipo interno acepte responsabilidad no es una transferencia."
+    d: "El equipo está agregando controles en lugar de elegir asumir la exposición sin cambios. Que el servidor siga en servicio no convierte la respuesta en aceptación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0062
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's risk team uses a qualitative scale for most assessments and a quantitative expected-loss model for fraud. The new chief risk officer asks whether mixing methods is acceptable."
+question: "What is the best response?"
+options:
+- id: a
+  text: "No, one method must be used for every risk so scores can be added across the bank, and the method should be chosen by the board once a year."
+- id: b
+  text: "Yes, if each method is fit for the decision, scales are defined, and results are not compared without conversion."
+- id: c
+  text: "Yes, because quantitative models are always more accurate and can replace qualitative scales."
+- id: d
+  text: "No, qualitative scales cannot support board reporting because they are subjective."
+answer:
+- b
+explanation:
+  correct: "The method should fit the decision and the available data. Qualitative and quantitative methods can coexist when their scales are defined and their outputs are not compared directly without a conversion."
+  wrong:
+    a: "A single method for every risk is not required. A fraud model and a first pass vendor review may need different methods, provided the results are reported with their context."
+    c: "Quantitative models depend on assumptions and data quality. They are not always more accurate, and they can be harder to explain for some decisions."
+    d: "Qualitative scales are widely used for prioritization and board discussion. They are valid when the definitions are written down and applied consistently."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk assessment concepts and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - "guidance for conducting risk assessments"
+  - "risk assessments, carried out at all three tiers in the risk management hierarchy"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0038
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retail bank's board wants to state how much downtime is acceptable for its payment application. Management proposes a threshold of four hours per event and 99.9 percent monthly availability."
+question: "What are these proposed limits best described as?"
+options:
+- id: a
+  text: "The bank's risk appetite for technology, because they cover payment services."
+- id: b
+  text: "The bank's risk capacity, because downtime creates financial loss."
+- id: c
+  text: "Key risk indicators, because they measure availability over time."
+- id: d
+  text: "Risk tolerance thresholds, because they set acceptable variation for one risk."
+answer:
+- d
+explanation:
+  correct: "Tolerance translates appetite into a specific acceptable level for a particular risk. Four hours per event and 99.9 percent monthly availability are thresholds for payment application downtime, not broad statements of what the bank will accept."
+  wrong:
+    a: "Appetite is the broad types and amount of risk accepted in pursuit of value. These numbers are specific limits derived from that appetite."
+    b: "Capacity is the outer boundary of loss the bank can bear. A four-hour downtime threshold is an operating limit, not a statement of survival capacity."
+    c: "The numbers can be monitored as indicators, but the proposed limits define acceptable variation. An indicator measures; a tolerance sets the limit the indicator is compared against."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/glossary/term/risk_tolerance
+  title: "NIST Glossary: risk tolerance"
+  checked: '2027-01-01'
+  expect:
+  - "the level of risk an entity is willing to assume in order to achieve a potential desired result"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

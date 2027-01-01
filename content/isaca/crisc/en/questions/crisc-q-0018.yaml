@@ -1,0 +1,44 @@
+id: crisc-q-0018
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A utility runs a tabletop exercise for its billing continuity plan. The scenario assumes the billing team can work from a branch office, but the branch network has no access to the billing system."
+question: "What should happen after the exercise?"
+options:
+- id: a
+  text: "Repeat the same tabletop next year to confirm that participants remember the plan."
+- id: b
+  text: "Update the plan to remove the branch office assumption and close the exercise."
+- id: c
+  text: "Treat the gap as a training issue and brief the billing team on the correct procedure."
+- id: d
+  text: "Record the gap, assign an action to a named owner, and update the plan and test."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-84 covers designing, developing, conducting, and evaluating test, training, and exercise events. Evaluation turns the gap into an assigned action, a plan update, and a retest so the capability changes."
+  wrong:
+    a: "Repeating the exercise without a fix confirms the same gap next year. Repetition is not the same as improvement."
+    b: "Editing the plan removes the assumption but not the gap in capability. Without an owner and a retest, nobody knows whether the workaround exists."
+    c: "The branch network cannot reach the system, so briefing the team cannot close the gap. This is a capability problem, not a knowledge problem."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: NIST SP 800-84, Guide to Test, Training, and Exercise Programs
+  checked: '2027-01-01'
+  expect:
+  - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
+  - "exercise it plans"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

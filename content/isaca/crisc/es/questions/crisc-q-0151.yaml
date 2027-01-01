@@ -1,0 +1,24 @@
+id: crisc-q-0151
+exam: crisc
+lang: es
+scenario: "Una agencia planea comprar un servicio de gestión de casos a un proveedor. El proveedor envía un cuestionario de seguridad solo después de firmar el contrato y no proporciona evidencia sobre cómo se desarrolla o se le aplican parches al producto."
+question: "¿Qué debe recomendar el profesional de riesgo antes de adjudicar el contrato?"
+options:
+- id: a
+  text: "Aceptar el cuestionario porque el proveedor es líder del mercado."
+- id: b
+  text: "Agregar una cláusula de derecho de auditoría y confiar en ella después del lanzamiento."
+- id: c
+  text: "Exigir evidencia de desarrollo seguro y términos de vulnerabilidades antes de la adjudicación."
+- id: d
+  text: "Planificar una prueba de penetración del SaaS después de la primera versión."
+explanation:
+  correct: "Un comprador puede pedir a un proveedor evidencia de desarrollo seguro y acordar cómo se manejarán las vulnerabilidades. Poner ambos en el proceso de adquisición da a la agencia una base para la aceptación antes de comprometerse."
+  wrong:
+    a: "La posición en el mercado no es evidencia de aseguramiento. El cuestionario llega después del compromiso y no muestra cómo se construye o se le aplican parches al producto."
+    b: "Un derecho de auditoría es útil, pero confiar en él después del lanzamiento deja a la agencia comprometida con un proveedor cuyas prácticas son desconocidas."
+    d: "Una prueba después de la primera versión encuentra problemas después de la aceptación. No fija expectativas para el desarrollo del proveedor ni para el manejo de vulnerabilidades."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

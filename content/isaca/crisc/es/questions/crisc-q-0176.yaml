@@ -1,0 +1,24 @@
+id: crisc-q-0176
+exam: crisc
+lang: es
+scenario: "Un director de seguridad de la información quiere un solo número para mostrar a la junta que el programa de concientización reduce el riesgo. El programa informa actualmente finalización, tasa de clics de phishing y volumen de tickets de la mesa de ayuda."
+question: "¿Qué enfoque responde mejor a la solicitud de la junta?"
+options:
+- id: a
+  text: "Informar la tasa de finalización porque cubre a la población más grande."
+- id: b
+  text: "Informar solo la tasa de clics porque las simulaciones miden el comportamiento directamente."
+- id: c
+  text: "Combinar medidas de entrega, comportamiento y resultados contra una línea base."
+- id: d
+  text: "Informar el volumen de tickets de la mesa de ayuda porque las preguntas muestran compromiso."
+explanation:
+  correct: "Ninguna medida única captura si un programa de aprendizaje reduce el riesgo. La guía de NIST sobre programas de aprendizaje incluye métricas y evaluación para que el programa pueda mejorarse con el tiempo. Una vista para la junta debe combinar entrega, como la finalización, con comportamiento, como el reporte y la verificación, y con tendencias de resultados, y luego compararlas con una línea base."
+  wrong:
+    a: "La finalización cubre a la población pero mide entrega. Una población grande que termina un módulo no muestra que el comportamiento o el riesgo cambiaron."
+    b: "Una tasa de clics de simulación es una señal de comportamiento. Puede omitir si las personas reportan mensajes sospechosos, verifican cambios o aplican la regla en el trabajo real."
+    d: "El volumen de tickets de la mesa de ayuda es ambiguo. Más preguntas pueden significar mejor reporte o más confusión, así que el número necesita contexto y una comparación a lo largo del tiempo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

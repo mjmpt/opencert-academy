@@ -1,0 +1,43 @@
+id: crisc-q-0125
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A manufacturing company's risk team subscribes to a commercial vulnerability feed and presents the weekly list of new critical vulnerabilities to the risk committee as its continuous monitoring report. The report contains no asset inventory and no information about whether existing controls are working."
+question: "What is the main gap in this monitoring approach?"
+options:
+- id: a
+  text: "The feed should be replaced by a quarterly penetration test before any report goes to the committee."
+- id: b
+  text: "The report should be issued daily instead of weekly so the committee can react faster to new vulnerabilities."
+- id: c
+  text: "It covers threats but not the organization's assets or the effectiveness of deployed controls."
+- id: d
+  text: "The risk team should drop the feed and rely on control owner attestations for all risk data."
+answer:
+- c
+explanation:
+  correct: "Continuous monitoring has to give visibility across three areas: organizational assets, threats and vulnerabilities, and the effectiveness of deployed controls. The feed addresses only the second area, so the committee cannot see whether the vulnerabilities sit on critical assets or whether existing controls reduce the exposure."
+  wrong:
+    a: "A penetration test is a point-in-time assessment, not a continuous view, and it still would not supply an asset inventory or control effectiveness data."
+    b: "Frequency does not fix coverage. A daily list with no asset or control context still leaves the main gap."
+    d: "Attestations are not a substitute for asset and control visibility, and removing the threat feed would lose the one area the report does cover."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

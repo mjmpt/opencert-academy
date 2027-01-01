@@ -1,0 +1,24 @@
+id: crisc-q-0159
+exam: crisc
+lang: es
+scenario: "Un programa tiene tres proyectos que dependen de la misma plataforma de identidad. El registro de riesgos de cada proyecto clasifica su propio riesgo como bajo. Una interrupción de la plataforma detendría los tres proyectos a la vez."
+question: "¿Qué riesgo ha dejado de capturar el programa?"
+options:
+- id: a
+  text: "Riesgo de cronograma del proyecto por cada equipo que estima su propio trabajo."
+- id: b
+  text: "Riesgo de dependencia y concentración del programa en la plataforma compartida."
+- id: c
+  text: "Riesgo de liquidez del portafolio por demasiados proveedores."
+- id: d
+  text: "Riesgo operativo por la rotación de guardias del equipo de la plataforma."
+explanation:
+  correct: "Cada proyecto solo ve su propio uso de la plataforma. A nivel de programa, la dependencia compartida es un punto único de falla para los tres, lo que es un riesgo de concentración que los registros separados de proyecto no muestran."
+  wrong:
+    a: "El escenario no describe la calidad de las estimaciones ni la variación del cronograma. El asunto es una dependencia compartida que solo aparece entre proyectos."
+    c: "No se describe ningún número de proveedores ni problema de financiamiento. El riesgo viene de una plataforma usada por tres proyectos, no de la diversidad de proveedores."
+    d: "La rotación de guardias afecta la respuesta a una interrupción. No explica por qué tres proyectos comparten un punto único de falla no registrado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0131
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk committee heatmap shows one cell for the finance division with a low residual rating. The underlying register shows 18 risks in that cell, including a payment fraud risk rated high by the fraud team. The cell displays the average score of its entries."
+question: "What is the main weakness in the heatmap?"
+options:
+- id: a
+  text: "Averaging hides the high fraud risk; the cell should show the highest risk or a count with drill-down."
+- id: b
+  text: "The heatmap should use inherent risk only so control effectiveness does not distort the position."
+- id: c
+  text: "The finance division should be split into more cells until each cell contains one risk."
+- id: d
+  text: "The heatmap should be replaced by a scorecard of fraud loss amounts reported in the last financial year."
+answer:
+- a
+explanation:
+  correct: "A single cell that averages 18 risks can make a severe exposure look low. Showing the highest-rated risk in the cell, or a count of risks with a way to open the list, preserves the signal the committee needs. Aggregation choices are part of the reporting method, not a formatting detail."
+  wrong:
+    b: "Inherent risk shows exposure before controls. Removing controls from the view does not fix the averaging problem and hides the effect of existing responses."
+    c: "Splitting the division into 18 cells would make the heatmap unreadable and still would not define how a cell summarizes more than one risk."
+    d: "Last year's fraud losses are a lagging financial measure. They do not show the current residual risk position the heatmap is meant to present."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

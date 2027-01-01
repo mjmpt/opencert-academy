@@ -1,0 +1,24 @@
+id: crisc-q-0143
+exam: crisc
+lang: es
+scenario: "Un equipo de arquitectura construye un estado objetivo y una hoja de ruta de cinco años sin aportes de la división de atención al cliente. Cuando la división ve la hoja de ruta, su director objeta que la renovación del portal de clientes se ha empujado detrás de una consolidación de centros de datos que no sirve a ningún objetivo de cara al cliente."
+question: "¿Qué debe hacer primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Aprobar el estado objetivo porque los principios de arquitectura prevalecen sobre las solicitudes de unidades de negocio individuales y sus directores."
+- id: b
+  text: "Retirar el portal de clientes de la hoja de ruta y agregarlo después de que termine la renovación de tecnología."
+- id: c
+  text: "Pedir al equipo de arquitectura que documente los estándares técnicos usados en el estado objetivo."
+- id: d
+  text: "Verificar la alineación con las prioridades de negocio y los objetivos, riesgos y necesidades de la organización, y luego plantear el conflicto al patrocinador."
+explanation:
+  correct: "COBIT describe una orientación de gobernanza que ayuda a una empresa a alinear los objetivos de gobernanza con las prioridades de negocio y a diseñar su sistema de gobernanza en torno a objetivos, riesgos y necesidades únicos. Una hoja de ruta que ignora una prioridad de cara al cliente es un problema de gobernanza, así que el profesional prueba la alineación y escala el conflicto al patrocinador que puede decidir."
+  wrong:
+    a: "Los principios de arquitectura existen para servir a las prioridades de negocio. Aprobar una hoja de ruta que choca con una prioridad de negocio sin revisión derrota ese propósito."
+    b: "Retirar unilateralmente una solicitud de negocio oculta el conflicto. El patrocinador debe decidir la secuencia con la compensación visible."
+    c: "Documentar estándares técnicos puede mejorar el registro de arquitectura, pero no aborda el desalineamiento entre la hoja de ruta y las prioridades de negocio."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

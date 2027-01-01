@@ -1,0 +1,43 @@
+id: crisc-q-0033
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A software company's board asks for the company's risk profile. The chief information security officer sends a heatmap with 200 risk entries plotted by likelihood and impact."
+question: "What is the main gap in the document the board received?"
+options:
+- id: a
+  text: "The heatmap uses too few colors to distinguish risk levels."
+- id: b
+  text: "The entries are not sorted from highest score to lowest score."
+- id: c
+  text: "The heatmap does not show each risk owner's name beside the dot."
+- id: d
+  text: "It lacks concentrations, trends, and position against appetite."
+answer:
+- d
+explanation:
+  correct: "A risk profile describes the overall risk position, including where exposures cluster, how they are moving, and whether they fit within appetite. A heatmap shows individual positions but not those patterns."
+  wrong:
+    a: "Color choice affects readability, not content. The board is missing the aggregate description, not a better palette."
+    b: "Sorting changes the order of entries. The board needs a view of the portfolio, not a longer ranked list."
+    c: "Owner names help accountability, but adding them to each dot still leaves out concentrations, trend, and appetite comparison."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

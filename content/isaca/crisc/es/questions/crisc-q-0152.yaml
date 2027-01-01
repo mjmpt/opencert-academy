@@ -1,0 +1,24 @@
+id: crisc-q-0152
+exam: crisc
+lang: es
+scenario: "El portal de clientes de una empresa de servicios públicos pasa cada caso de prueba y se lanza según el cronograma. Un mes después, un usuario descubre que la página de facturas muestra la factura de otro cliente. El requisito solo decía que los usuarios deben ver sus facturas, y la prueba solo verificó el registro del propio usuario."
+question: "¿Qué falla ilustra mejor esta situación?"
+options:
+- id: a
+  text: "Falla de validación, porque los requisitos no definieron los límites de acceso."
+- id: b
+  text: "Falla de verificación, porque el código no coincidía con el documento de diseño aprobado."
+- id: c
+  text: "Falla de construcción, porque los desarrolladores ignoraron los estándares de codificación segura."
+- id: d
+  text: "Falla de despliegue, porque la versión carecía de un plan de reversión."
+explanation:
+  correct: "El sistema hizo lo que el requisito y la prueba pedían. El requisito en sí estaba incompleto porque no definió quién puede ver qué registro. Esa es una brecha de validación: la especificación no satisfacía la necesidad."
+  wrong:
+    b: "El código y las pruebas coincidían con el requisito declarado. La falla no es una falta de coincidencia entre construcción y diseño, sino un límite de acceso faltante en el requisito."
+    c: "Nada en el escenario muestra que se ignoraran los estándares de codificación. El código pasó las pruebas escritas a partir de un requisito incompleto."
+    d: "Un plan de reversión afecta cómo se recupera una versión, no si un cliente puede ver la factura de otro. El defecto está en el requisito."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

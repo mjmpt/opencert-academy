@@ -1,0 +1,24 @@
+id: crisc-q-0074
+exam: crisc
+lang: es
+scenario: "Un equipo de riesgos compara dos escenarios. El escenario A tiene una frecuencia estimada de 0.2 eventos por año y una pérdida de 3 millones de dólares por evento. El escenario B tiene una frecuencia de 0.05 eventos por año y una pérdida de 15 millones de dólares por evento."
+question: "¿Qué muestra la comparación de pérdida anual esperada?"
+options:
+- id: a
+  text: "El escenario B tiene la pérdida anual esperada más alta, 750,000 frente a 600,000."
+- id: b
+  text: "El escenario A clasifica más alto porque su frecuencia es cuatro veces la de B."
+- id: c
+  text: "Los escenarios no se pueden comparar sin convertir ambos a un mapa de calor."
+- id: d
+  text: "El escenario B debe descartarse porque su baja frecuencia reduce su importancia."
+explanation:
+  correct: "La pérdida anual esperada es la frecuencia por la pérdida por evento. El escenario A da 0.2 por 3 millones, es decir 600,000. El escenario B da 0.05 por 15 millones, es decir 750,000, así que B lleva la pérdida esperada más alta aunque es menos frecuente."
+  wrong:
+    b: "La frecuencia por sí sola no clasifica los escenarios. A clasifica más bajo en pérdida esperada porque su pérdida por evento es mucho menor."
+    c: "Un mapa de calor es una forma de presentar calificaciones, no un requisito para comparar. Ambos escenarios tienen estimaciones de frecuencia y pérdida que se pueden multiplicar directamente."
+    d: "Una frecuencia baja reduce la pérdida esperada pero no elimina el escenario. La pérdida de 15 millones sigue produciendo la cifra anual esperada más alta."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0152
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A utility's customer portal passes every test case and launches on schedule. A month later a user discovers that the invoice page shows another customer's bill. The requirement said only that users must see their invoices, and the test checked only the user's own record."
+question: "Which failure does this best illustrate?"
+options:
+- id: a
+  text: "Validation failure, because the requirements did not define access boundaries."
+- id: b
+  text: "Verification failure, because the code did not match the approved design document."
+- id: c
+  text: "Build failure, because the developers ignored secure coding standards."
+- id: d
+  text: "Deployment failure, because the release lacked a rollback plan."
+answer:
+- a
+explanation:
+  correct: "The system did what the requirement and the test asked. The requirement itself was incomplete because it did not define who may see which record. That is a validation gap: the specification did not meet the need."
+  wrong:
+    b: "The code and tests matched the stated requirement. The failure is not a mismatch between build and design but a missing access boundary in the requirement."
+    c: "Nothing in the scenario shows that coding standards were ignored. The code passed the tests written from an incomplete requirement."
+    d: "A rollback plan affects how a release is recovered, not whether one customer can see another customer's bill. The defect is in the requirement."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/64/r2/final
+  title: NIST SP 800-64 Rev. 2, Security Considerations in the SDLC
+  checked: '2027-01-01'
+  expect:
+  - "information security components of the system development life cycle (sdlc)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

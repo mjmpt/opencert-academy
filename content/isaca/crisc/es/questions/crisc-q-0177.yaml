@@ -1,0 +1,24 @@
+id: crisc-q-0177
+exam: crisc
+lang: es
+scenario: "Una nueva líder de privacidad pregunta si el NIST Privacy Framework es una certificación que su minorista puede mostrar a los clientes. La junta quiere prueba de que la empresa gestiona el riesgo de privacidad."
+question: "¿Qué respuesta describe correctamente el NIST Privacy Framework?"
+options:
+- id: a
+  text: "Una herramienta voluntaria para identificar y gestionar el riesgo de privacidad."
+- id: b
+  text: "Una regulación obligatoria aplicada por autoridades nacionales de datos."
+- id: c
+  text: "Un esquema de certificación para responsables de privacidad y auditores."
+- id: d
+  text: "Un conjunto de estándares de cifrado para datos personales en reposo."
+explanation:
+  correct: "NIST describe el Privacy Framework como una herramienta voluntaria desarrollada con las partes interesadas para ayudar a las organizaciones a identificar y gestionar el riesgo de privacidad. Es una guía que una organización puede adoptar, no un certificado ni una regulación."
+  wrong:
+    b: "El marco es voluntario y no lo aplica un regulador. Las obligaciones legales provienen de las leyes y regulaciones de privacidad aplicables, no de este marco."
+    c: "El marco no certifica personas ni organizaciones. Ofrece una estructura para gestionar el riesgo de privacidad, y una certificación necesitaría un esquema separado con sus propias reglas."
+    d: "El marco es más amplio que el cifrado. Aborda cómo una organización comprende y gestiona el riesgo de privacidad en el procesamiento de datos, no solo cómo se almacenan."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

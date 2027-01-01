@@ -1,0 +1,43 @@
+id: crisc-q-0081
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A regional parcel carrier's risk committee reviews a risk that a courier tracking API may be unavailable for a few hours each quarter. A manual workaround covers the gap, the exposure sits below the stated tolerance, and the committee records a decision to keep the service as it is with a review in six months."
+question: "Which risk response option did the committee choose?"
+options:
+- id: a
+  text: "Avoidance, because the committee decided not to change the service."
+- id: b
+  text: "Mitigation, because a manual workaround exists for the outage."
+- id: c
+  text: "Acceptance, because the committee chose to bear the exposure for a set period."
+- id: d
+  text: "Transfer, because the workaround shifts the service risk to the operations team."
+answer:
+- c
+explanation:
+  correct: "The committee made an informed decision to live with the risk as it stands, within tolerance, and set a review date. That is acceptance, not the absence of a decision."
+  wrong:
+    a: "Avoidance removes the activity or asset that creates the risk. The carrier kept the API and the service, so nothing was avoided."
+    b: "A workaround is a fallback for an outage, not a new control that lowers the chance or impact of the outage. The committee added no control."
+    d: "Transfer moves part of the financial consequence to another party through insurance or contract. Assigning an internal workaround does not transfer risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://csrc.nist.gov/glossary/term/risk_response
+  title: "NIST Glossary: risk response"
+  checked: '2027-01-01'
+  expect:
+  - "accepting, avoiding, mitigating, sharing, or transferring risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

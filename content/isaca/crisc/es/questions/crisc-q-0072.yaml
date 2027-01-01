@@ -1,0 +1,24 @@
+id: crisc-q-0072
+exam: crisc
+lang: es
+scenario: "Una auditoría encuentra que 300 de 400 entradas del registro pasaron su fecha de revisión, muchos dueños son nombres de equipos en lugar de personas y el archivo guarda solo la puntuación actual sin registro de valores anteriores."
+question: "¿Qué cambio mejora mejor el registro como información de riesgo a lo largo del tiempo?"
+options:
+- id: a
+  text: "Asignar dueños nombrados y registrar decisiones de revisión y cambios de puntuación a lo largo del tiempo."
+- id: b
+  text: "Reducir el registro a cincuenta entradas para que las revisiones se completen cada trimestre."
+- id: c
+  text: "Reemplazar la matriz de puntuación por una nueva escala de cinco por cinco y recalificar todas las entradas."
+- id: d
+  text: "Agregar un campo con la fecha en que se identificó cada riesgo por primera vez y ordenar por esa fecha."
+explanation:
+  correct: "Un registro debe mostrar lo que se sabe sobre los riesgos a lo largo del tiempo y quién responde por cada decisión. Los dueños nombrados hacen de la revisión un compromiso, y un historial de decisiones y cambios de puntuación permite al lector ver tendencias y cuestionar la calificación actual."
+  wrong:
+    b: "Recortar la lista a cincuenta entradas reduce la carga de trabajo sin corregir la propiedad ni el historial. Las entradas restantes siguen sin una persona responsable y sin registro de cambio."
+    c: "Una nueva escala cambia los números de hoy y borra la comparabilidad con los anteriores. No hace que las revisiones ocurran ni crea un historial."
+    d: "Una fecha de primera identificación es un solo dato por fila. Ordenar por antigüedad no muestra qué cambió, quién decidió ni si la calificación sigue vigente."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

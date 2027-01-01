@@ -1,0 +1,44 @@
+id: crisc-q-0167
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank wants to replace its virtual private network with a zero trust design. The project sponsor proposes buying a gateway that checks device health at login and then allows the device to reach the whole internal network."
+question: "Which criticism of the proposal is most accurate?"
+options:
+- id: a
+  text: "It removes all remote access, which the bank still needs for remote work."
+- id: b
+  text: "It grants broad access after login instead of authorizing each session to a resource."
+- id: c
+  text: "It applies only to cloud services and not to internal networks."
+- id: d
+  text: "It relies on device checks that belong to endpoint management, not security."
+answer:
+- b
+explanation:
+  correct: "NIST SP 800-207 states that zero trust assumes no implicit trust is granted to assets or user accounts based on location or ownership. Authentication and authorization are separate functions performed before a session to a resource. A login check followed by broad network access still trusts the network path and does not limit each session to the resource the user needs."
+  wrong:
+    a: "Zero trust does not remove remote access. It changes how access is decided, moving from network location to identity, device state, and the specific resource."
+    c: "Zero trust focuses on protecting resources such as applications and data. It applies to internal and external access, not only to cloud services."
+    d: "Device health is a useful input to an access decision. The problem is not who owns the check; it is that one check at login grants broad access for every later session."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "emerging technologies"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+  - "zero trust (zt) is the term for an evolving set of cybersecurity paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

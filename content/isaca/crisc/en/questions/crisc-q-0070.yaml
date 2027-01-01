@@ -1,0 +1,48 @@
+id: crisc-q-0070
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "After an acquisition, a register contains three rows for the same event: warehouse fire, sprinkler failure during a fire, and stock destroyed by fire. Each row has a different score and a different team listed as owner."
+question: "What is the best way to resolve the three rows?"
+options:
+- id: a
+  text: "Keep all three rows so that no detail is lost and score each row separately."
+- id: b
+  text: "Delete the two older rows and keep the most recent entry unchanged."
+- id: c
+  text: "Combine the rows into one control gap and leave the owner blank until audit assigns one."
+- id: d
+  text: "Rewrite them as one risk with cause, event, and impact, then assign an owner."
+answer:
+- d
+explanation:
+  correct: "The three rows describe one event on one asset with related impacts. Rewriting them as a single statement with cause, event, and impact removes the duplication and gives the merged risk one accountable owner."
+  wrong:
+    a: "Keeping three scored rows for one event inflates the register and produces conflicting rankings. Detail can be preserved in the merged statement and its history."
+    b: "Deleting rows loses the record of what was known and does not fix the statement. The remaining row still mixes event and impact."
+    c: "A control gap is not a risk statement, and leaving the owner blank leaves the entry unmanaged. The merged risk needs an owner now, not after an audit."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a repository of risk information including the data understood about risks over time
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk register a repository of the key attributes of potential and known it risk issues
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

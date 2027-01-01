@@ -1,0 +1,24 @@
+id: crisc-q-0037
+exam: crisc
+lang: es
+scenario: "Un miembro del consejo propone que la empresa adopte un apetito de riesgo cero para todo el riesgo de seguridad de la información. Se pide al director de riesgos responder."
+question: "¿Cuál es el problema principal de una declaración de apetito de riesgo cero?"
+options:
+- id: a
+  text: "En realidad es una tolerancia al riesgo y debería trasladarse a la tabla de tolerancias."
+- id: b
+  text: "Es demasiado bajo y debería subirse para igualar el apetito promedio informado por organizaciones pares de la misma industria."
+- id: c
+  text: "Trata el apetito como riesgo cero, pero el apetito es el riesgo aceptado en busca de valor."
+- id: d
+  text: "Es aceptable siempre que la gerencia informe el riesgo residual al consejo."
+explanation:
+  correct: "El apetito describe los tipos y la cantidad de riesgo que una organización está dispuesta a aceptar en busca de valor. Una declaración de cero prohíbe toda actividad que conlleve incertidumbre, lo que no da a los equipos forma de hacer compensaciones ni un límite medible."
+  wrong:
+    a: "La declaración no es una tolerancia. Una tolerancia es un umbral para un riesgo específico; esto es un intento de fijar el apetito amplio en sí."
+    b: "Igualar un promedio de la industria no hace válido un apetito. El nivel correcto depende de los objetivos, la capacidad y la estrategia de la organización."
+    d: "Informar el riesgo residual no corrige un apetito inviable. Un límite cero no se puede cumplir, así que toda actividad quedaría fuera de él y el informe perdería significado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

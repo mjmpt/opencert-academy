@@ -1,0 +1,48 @@
+id: crisc-q-0102
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A hospital risk team has approved a treatment plan to reduce unauthorized remote access to its imaging platform. An infrastructure engineer proposes buying a new VPN appliance and asks the risk practitioner to sign the purchase request."
+question: "What should the risk practitioner do first?"
+options:
+- id: a
+  text: "Approve the purchase because the treatment plan already authorizes the spending."
+- id: b
+  text: "Schedule a penetration test to confirm that remote access is currently exposed."
+- id: c
+  text: "Define the control objective, then select and tailor a control that fits the risk and the imaging environment."
+- id: d
+  text: "Record the VPN appliance as an implemented control in the risk register and close the treatment action before the next audit."
+answer:
+- c
+explanation:
+  correct: "A control starts from a stated objective: the desired result that the control procedures must achieve. With that objective, the practitioner can compare options such as network controls, authentication, or monitoring and tailor the chosen control to the imaging platform. NIST SP 800-53 notes that controls are flexible and customizable, so the choice has to fit the risk and the environment rather than a product request."
+  wrong:
+    a: "A treatment decision approves the direction, not a specific purchase. Signing the request skips the selection step and may buy a control that does not address the objective."
+    b: "A penetration test produces evidence about current exposure. It does not define what the control must achieve or choose a control for the risk."
+    d: "Recording a control as implemented before it is designed or deployed misstates the risk. The treatment action stays open until the control operates and is verified."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

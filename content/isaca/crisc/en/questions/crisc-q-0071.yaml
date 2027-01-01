@@ -1,0 +1,48 @@
+id: crisc-q-0071
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Two business units submit their risk registers for an enterprise rollup. One scores likelihood on a three-point scale, the other on a five-point scale, and each uses its own impact definitions."
+question: "What should the practitioner do before aggregating the entries?"
+options:
+- id: a
+  text: "Sum every system risk score and report the total to the board."
+- id: b
+  text: "Report only the highest score from each business unit in the rollup."
+- id: c
+  text: "Map entries to common impact and likelihood criteria before rollup."
+- id: d
+  text: "Move every system risk into the enterprise register without change."
+answer:
+- c
+explanation:
+  correct: "Aggregation needs entries that mean the same thing. Mapping each entry to one criteria table lets the enterprise view compare risks from both units and document how the aggregate rating was reached."
+  wrong:
+    a: "Adding scores from different scales produces a number with no meaning. The result cannot be compared or defended."
+    b: "Taking the highest score discards the other entries and still compares scores built on different scales. It also hides risks that matter in combination."
+    d: "Copying entries without mapping preserves the mismatch. The enterprise register would inherit two incompatible rating systems."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - development of an enterprise risk register
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0050
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retail bank's threat model shows that account recovery relies on a call center agent resetting a password after asking for the last four digits of a card. The team wants to use adversary technique knowledge to test the design."
+question: "How should the team use MITRE ATT&CK at this point?"
+options:
+- id: a
+  text: "Treat the ATT&CK matrix as the control framework, implement every mitigation listed for the tactics shown, and close the threat model once the list is complete."
+- id: b
+  text: "Replace the threat model with the ATT&CK enterprise matrix because it covers all known techniques."
+- id: c
+  text: "Map plausible techniques that target identity recovery to the design, then check whether current controls or monitoring would detect them."
+- id: d
+  text: "Use ATT&CK to assign CVSS scores to the portal components so the risks can be ranked."
+answer:
+- c
+explanation:
+  correct: "ATT&CK is a knowledge base of adversary tactics and techniques based on real-world observations. It is used to test a model against plausible paths. For identity recovery, the team should pick the techniques that fit the path and ask whether controls or monitoring would detect them."
+  wrong:
+    a: "ATT&CK is not a control framework. Its entries describe adversary behavior, and the mitigations are references, not a complete control program that can close a model."
+    b: "The matrix is broad, but it does not describe this bank's call center process, data, or trust boundaries. It cannot replace a scoped model."
+    d: "CVSS scores the severity of a vulnerability. ATT&CK describes techniques, not component severity, so it is the wrong tool for that score."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: '2027-01-01'
+  expect:
+  - "adversary tactics and techniques based on real-world observations"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

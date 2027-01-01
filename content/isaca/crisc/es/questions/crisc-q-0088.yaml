@@ -1,0 +1,24 @@
+id: crisc-q-0088
+exam: crisc
+lang: es
+scenario: "Una aseguradora asigna un dueño de riesgo y un dueño de control para el fraude en pagos con tarjeta ausente. El dueño del riesgo trabaja en operaciones de siniestros y el dueño del control lidera analítica de fraude. El equipo de auditoría pide a los dos gerentes describir sus deberes en una frase cada uno."
+question: "¿Qué par de responsabilidades es correcto?"
+options:
+- id: a
+  text: "El dueño del riesgo acepta la exposición residual a fraude; el dueño del control opera y prueba las reglas."
+- id: b
+  text: "El dueño del riesgo configura las reglas de monitoreo; el dueño del control firma la aceptación de pérdida por fraude."
+- id: c
+  text: "El dueño del riesgo prueba las reglas del firewall; el dueño del control reporta al comité de auditoría."
+- id: d
+  text: "El dueño del riesgo aprueba el presupuesto del control; el dueño del control acepta el riesgo residual de fraude."
+explanation:
+  correct: "El dueño del riesgo decide si el negocio puede cargar la exposición restante a fraude. El dueño del control responde por el diseño, la operación y la evidencia del control, lo que incluye mantener y probar las reglas de monitoreo."
+  wrong:
+    b: "Esto intercambia los roles. El dueño del riesgo toma la decisión de riesgo, mientras que el dueño del control opera y prueba el control."
+    c: "Probar el firewall es trabajo de control, no un deber de propiedad del riesgo. Reportar al comité de auditoría no define ninguno de los dos roles."
+    d: "Aprobar un presupuesto puede ser parte de una decisión de riesgo, pero el dueño del control no puede aceptar el riesgo residual en nombre del negocio."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

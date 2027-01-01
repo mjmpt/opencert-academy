@@ -1,0 +1,44 @@
+id: crisc-q-0170
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A financial services firm copies 300 controls from a published catalog into its risk register. Internal audit finds that 180 of them have no linked risk, no owner, and no test evidence, and that several duplicate each other."
+question: "What should the risk practitioner do next?"
+options:
+- id: a
+  text: "Add owners and test dates to all 300 controls so the register is complete."
+- id: b
+  text: "Replace the catalog with a different framework and restart the mapping."
+- id: c
+  text: "Keep the 300 controls as a baseline and add a risk column later."
+- id: d
+  text: "Retire controls without a risk or obligation, then assign owners and test evidence."
+answer:
+- d
+explanation:
+  correct: "Controls should exist because a risk or an obligation requires them. A control with no risk or obligation link, no owner, and no evidence adds cost and hides the controls that matter. The team should remove the ones with no justification, then assign an owner and an evidence source to the rest."
+  wrong:
+    a: "Adding owners and dates to irrelevant controls preserves the sprawl. The register would look complete while most rows still have no reason to exist."
+    b: "Changing the framework repeats the same mistake with a different catalog. The missing step is selecting controls from risks and control objectives, not the choice of publication."
+    c: "A baseline with a risk column added later keeps the irrelevant controls in scope. The team already has evidence that many rows do not map to a risk, so the review should happen now."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security concepts, frameworks, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

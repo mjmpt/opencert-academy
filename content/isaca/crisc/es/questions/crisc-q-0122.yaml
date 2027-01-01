@@ -1,0 +1,24 @@
+id: crisc-q-0122
+exam: crisc
+lang: es
+scenario: "Un equipo de riesgos presenta 60 indicadores clave de riesgo a la junta cada trimestre. El paquete tiene 40 páginas, la mayoría de los indicadores están en verde y la junta rara vez discute alguno."
+question: "¿Cuál es la mejor mejora?"
+options:
+- id: a
+  text: "Agregar más indicadores para que la junta vea el perfil de riesgo completo y las tendencias detrás de él."
+- id: b
+  text: "Reducir el conjunto a medidas ligadas a los principales escenarios de riesgo, cada una con un umbral y una respuesta, e informar excepciones."
+- id: c
+  text: "Cambiar los colores del tablero para que los indicadores rojos destaquen durante la reunión."
+- id: d
+  text: "Informar solo recuentos rezagados de incidentes porque son más fáciles de entender y verificar."
+explanation:
+  correct: "Un conjunto de métricas gana atención cuando cada medida responde a una pregunta de decisión. Un conjunto más pequeño ligado a los principales escenarios, con umbrales y respuestas definidas, dice a la junta qué cambió y qué acción se necesita. Las excepciones centran la discusión donde el riesgo está fuera de tolerancia."
+  wrong:
+    a: "Más indicadores aumentan el volumen sin mejorar la conexión con las decisiones."
+    c: "Los cambios de color afectan la presentación. No corrigen la falta de umbrales, dueños y respuestas."
+    d: "Los recuentos rezagados llegan después del evento y no dan a la junta alerta temprana. Reemplazar indicadores anticipados con recuentos de incidentes reduce el valor del paquete."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

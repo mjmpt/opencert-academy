@@ -1,0 +1,24 @@
+id: crisc-q-0045
+exam: crisc
+lang: es
+scenario: "La mesa de servicio de TI de un hospital de 600 camas cierra 1,200 tickets al mes. El gerente de riesgos nota que el mismo error de interfaz de farmacia aparece en 40 tickets durante seis meses, cada vez corregido con un reinicio, y que no existe una entrada de riesgo para el patrón."
+question: "¿Qué debe hacer el gerente de riesgos con este patrón?"
+options:
+- id: a
+  text: "Registrar una entrada de evento de riesgo que describa la falla recurrente de la interfaz, su causa y su impacto potencial en los pedidos de medicamentos."
+- id: b
+  text: "Cerrar los tickets como resueltos y pedir a la mesa de servicio que deje de reabrir el mismo asunto después de un reinicio."
+- id: c
+  text: "Añadir la interfaz al alcance de la próxima prueba de penetración para que el proveedor confirme que la aplicación es segura."
+- id: d
+  text: "Subir la prioridad del ticket a crítica para que la mesa de servicio corrija cada ocurrencia más rápido."
+explanation:
+  correct: "La identificación de riesgos es el proceso para determinar y documentar el riesgo que enfrenta una empresa. Una falla repetitiva es evidencia de un evento de riesgo, y la entrada debe capturar la ocurrencia, la condición que lo permitió y el efecto en un proceso de negocio como el pedido de medicamentos."
+  wrong:
+    b: "Cerrar cada ticket trata el síntoma y oculta el patrón. La mesa de servicio ha resuelto la falla inmediata, pero la condición que la causa sigue desconocida para el proceso de riesgos."
+    c: "Una prueba de penetración busca debilidades en una aplicación. No convierte un patrón de seis meses de fallas operativas en un riesgo documentado con causa e impacto."
+    d: "La prioridad controla qué tan rápido trabaja la mesa de servicio un ticket. No registra el evento recurrente, la causa ni el efecto en los pedidos de medicamentos para el responsable del riesgo."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0073
+exam: crisc
+lang: es
+scenario: "Un equipo de riesgos de manufactura debe estimar la frecuencia y la magnitud de un escenario de ransomware para la red de una planta. La empresa no tiene datos internos de pérdida por ransomware, y el gerente de la planta vio dos informes del sector con cifras distintas."
+question: "¿Qué enfoque es más apropiado para el análisis?"
+options:
+- id: a
+  text: "Usar una sola calificación de severidad del proveedor para la familia de ransomware."
+- id: b
+  text: "Adoptar la cifra de pérdida publicada más alta del sector como impacto."
+- id: c
+  text: "Calificar el escenario como alto porque el ransomware es común en el sector."
+- id: d
+  text: "Construir un rango a partir de informes de amenazas, brechas de control y estimaciones de facilitadores."
+explanation:
+  correct: "Sin datos internos de pérdida, el equipo debe combinar los informes de amenazas disponibles con las brechas de control de la planta y estimaciones estructuradas de personas que conocen el entorno, y presentar el resultado como un rango con supuestos. Eso coincide con un análisis disciplinado de frecuencia y magnitud."
+  wrong:
+    a: "Una calificación de severidad del proveedor describe una familia de amenazas, no la frecuencia y la pérdida para esta planta. No puede sustentar una pérdida esperada ni una comparación de controles."
+    b: "La cifra publicada más alta es un valor extremo de otra organización. Adoptarla como impacto exagera la estimación e ignora las condiciones propias de la planta."
+    c: "Una etiqueta cualitativa registra un juicio pero no estima frecuencia ni magnitud. Tampoco da una base para comparar el escenario con otras inversiones."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

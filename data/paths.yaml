@@ -155,6 +155,7 @@ certs:
   # ISACA
   - { id: isaca-cisa, vendor: ISACA, code: CISA, name: "Certified Information Systems Auditor", level: 3, domains: [security, business], exam: cisa, url: "https://www.isaca.org/credentialing/cisa" }
   - { id: isaca-cism, vendor: ISACA, code: CISM, name: "Certified Information Security Manager", level: 3, domains: [security, business], exam: cism, url: "https://www.isaca.org/credentialing/cism" }
+  - { id: isaca-crisc, vendor: ISACA, code: CRISC, name: "Certified in Risk and Information Systems Control", level: 3, domains: [security, business], exam: crisc, url: "https://www.isaca.org/credentialing/crisc" }
 
   # ISC2
   - { id: isc2-cc, vendor: ISC2, code: CC, name: "Certified in Cybersecurity", level: 1, domains: [security], exam: isc2-cc, next: [isc2-sscp], url: "https://www.isc2.org/certifications" }

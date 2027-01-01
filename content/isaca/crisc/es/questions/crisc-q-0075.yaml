@@ -1,0 +1,24 @@
+id: crisc-q-0075
+exam: crisc
+lang: es
+scenario: "Una analista junior lee que el análisis de riesgo y la evaluación de riesgo son pasos separados. Ella pregunta cómo difieren en el glosario de ISACA."
+question: "¿Qué afirmación describe mejor la diferencia?"
+options:
+- id: a
+  text: "El análisis selecciona controles; la evaluación prueba si los controles operan."
+- id: b
+  text: "El análisis estima frecuencia y magnitud; la evaluación compara el resultado con criterios de riesgo."
+- id: c
+  text: "El análisis asigna dueños; la evaluación aprueba el presupuesto de respuesta al riesgo."
+- id: d
+  text: "El análisis reporta resultados a la junta; la evaluación los reporta al comité de auditoría."
+explanation:
+  correct: "El análisis de riesgo estima la frecuencia y la magnitud de los escenarios. La evaluación de riesgo compara esa estimación con criterios de riesgo dados para juzgar si el riesgo es significativo. El primero produce la estimación y la segunda la juzga contra criterios."
+  wrong:
+    a: "Seleccionar y probar controles pertenece al diseño y la evaluación de controles. Ninguno de los dos pasos define el análisis o la evaluación de riesgo."
+    c: "Asignar dueños es parte de la gobernanza de riesgos y del trabajo de respuesta. La evaluación es una comparación contra criterios, no una aprobación de presupuesto."
+    d: "El reporte es una actividad de comunicación que sigue al análisis y a la evaluación. Los dos términos describen pasos analíticos, no líneas de reporte."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

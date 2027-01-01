@@ -1,0 +1,49 @@
+id: crisc-q-0060
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A pharmaceutical company develops scenarios for its clinical trial data platform. The team drafts 120 scenarios by combining every threat with every asset. The review takes three weeks and produces 118 low ratings. The CISO wants a smaller, more useful set."
+question: "What should the team change first?"
+options:
+- id: a
+  text: "Raise the impact scores for the scenarios that touch clinical data so that more of them cross the reporting threshold and the board pays attention to the platform."
+- id: b
+  text: "Build scenarios around plausible attack paths and business processes, then keep the ones that could change a decision or exceed tolerance."
+- id: c
+  text: "Remove the low rated scenarios from the register so the board sees only high risks and the team can spend its review time on the items that matter most."
+- id: d
+  text: "Reduce the number of assets in scope until the scenario count matches the team's capacity."
+answer:
+- b
+explanation:
+  correct: "Scenarios are useful when they describe a plausible path and a business consequence that could change a decision. Building around attack paths and business processes reduces noise and keeps the scenarios that could exceed tolerance."
+  wrong:
+    a: "Raising scores to cross a threshold manipulates the assessment. The impact estimate should follow from the business consequence, not from a reporting target."
+    c: "Removing low rated scenarios hides evidence and loses the record of what was considered. The problem is how the set was built, not that low ratings exist."
+    d: "Scope should follow the risk question, not team capacity. Cutting assets until the count fits may remove the process that matters most."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk scenario development and evaluation"
+- url: https://www.isaca.org/resources/it-risk
+  title: IT Risk Resources (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "the risk it framework fills the gap between generic risk management concepts and detailed it risk management"
+  - "establish a consistent, disciplined, and integrated approach to risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

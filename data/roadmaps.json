@@ -137,7 +137,8 @@
         "isc2-cissp",
         "isc2-cgrc",
         "cisa",
-        "cism"
+        "cism",
+        "crisc"
       ],
       [
         "sc-100",
@@ -477,6 +478,10 @@
       "security",
       "governance",
       "leadership"
+    ],
+    "crisc": [
+      "governance",
+      "security"
     ],
     "cka": [
       "containers",

@@ -1,0 +1,44 @@
+id: crisc-q-0052
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A manufacturer's threat landscape briefing lists 30 new attack reports from the past quarter. The CISO has one hour and asks the risk team which items should change the company's risk profile. The company runs a fixed set of operational technology protocols at three plants and has no public web applications."
+question: "Which filter should the team apply first?"
+options:
+- id: a
+  text: "Rank the reports by the number of victims named and brief the top five by victim count, because impact on other organizations predicts impact here."
+- id: b
+  text: "Select every report that mentions the manufacturing sector so the briefing is complete."
+- id: c
+  text: "Group the reports by vendor product and forward the list to procurement for renewal talks."
+- id: d
+  text: "Keep reports that describe techniques or exposures that match the company's protocols, suppliers and current controls, then assess their relevance."
+answer:
+- d
+explanation:
+  correct: "A threat landscape review is a filter. The organization should read external reporting against its own technology, suppliers, exposure, and controls, then assess whether the threat is plausible and material for its environment."
+  wrong:
+    a: "Victim count measures attention in the news, not relevance to the company's operational technology protocols. A large incident at a web company may have no path into the plants."
+    b: "Sector mention is too broad. A manufacturing report about web applications does not apply to a company with no public web applications."
+    c: "Forwarding a vendor list to procurement is not risk prioritization. It skips the question of whether the technique or exposure matches the company's environment."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+  - "identify threats and vulnerabilities to the organization's people, processes, and technologies"
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: '2027-01-01'
+  expect:
+  - "adversary tactics and techniques based on real-world observations"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0173
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A software company reports 99 percent completion of its annual security awareness module. Six months later, an engineer pastes an API key into a public code repository after a colleague asks for help in a chat channel."
+question: "What does the completion rate tell the risk practitioner about this event?"
+options:
+- id: a
+  text: "The awareness program is effective because nearly all staff finished the module."
+- id: b
+  text: "Little about behavior, because completion measures delivery, not what staff do."
+- id: c
+  text: "The engineer needs a disciplinary process rather than more training."
+- id: d
+  text: "The module content was too short to cover API keys."
+answer:
+- b
+explanation:
+  correct: "Completion records show that staff received and finished the module. They do not show whether staff apply the behavior in their work. NIST guidance on learning programs treats behavior change as part of risk management and calls for evaluation, so the program needs behavior measures in addition to completion."
+  wrong:
+    a: "A high completion rate shows delivery, not effectiveness. The incident is a reminder that finishing a module and changing a decision are different outcomes."
+    c: "A disciplinary step may follow a policy breach, but it does not explain the program result. The question is what the completion number tells the risk practitioner about behavior, and the answer is very little."
+    d: "The length of the module is an assumption with no evidence here. Even a longer module would not show whether staff apply the rule when a colleague asks for help."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security/risk awareness and training"
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: NIST SP 800-50 Rev. 1, Cybersecurity and Privacy Learning Program
+  checked: '2027-01-01'
+  expect:
+  - "life cycle approach to building a cybersecurity and privacy learning program (cplp)"
+  - "manages awareness, training"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

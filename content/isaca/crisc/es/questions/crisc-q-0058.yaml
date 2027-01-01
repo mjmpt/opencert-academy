@@ -1,0 +1,24 @@
+id: crisc-q-0058
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de una autoridad de transporte de una ciudad estima una probabilidad de 1 en 5 por año de que una interrupción del sistema de boletos dure más de 24 horas, con un impacto de negocio de 2 millones por evento. El director ejecutivo pide la visión anualizada."
+question: "¿Cuál es la estimación de pérdida anualizada y cómo debe presentarse?"
+options:
+- id: a
+  text: "400,000 por año, mostrado con los supuestos y un rango porque la estimación es incierta."
+- id: b
+  text: "2 millones por año, porque el impacto ocurre en el año en que sucede la interrupción."
+- id: c
+  text: "10 millones por año, calculado multiplicando el impacto de 2 millones por cinco años de exposición, porque el evento podría ocurrir en cualquier año."
+- id: d
+  text: "No se debe dar ninguna cifra anualizada porque un evento único no se puede repetir."
+explanation:
+  correct: "La estimación anualizada multiplica la verosimilitud por el impacto: 0.2 por 2 millones es 400,000. La cifra debe mostrarse con sus supuestos y un rango para que quienes deciden vean cuán sensible es."
+  wrong:
+    b: "2 millones es el impacto si el evento ocurre. Ignora la verosimilitud anual de 1 en 5 y sobrestima la pérdida anual esperada."
+    c: "Multiplicar por cinco años de exposición no es un cálculo anualizado. La pérdida esperada para un año es verosimilitud por impacto."
+    d: "La pérdida anualizada es una forma estándar de comparar riesgos en un período común. Una estimación de evento único se puede expresar igualmente como un valor anual esperado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

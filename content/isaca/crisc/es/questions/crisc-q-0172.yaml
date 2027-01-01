@@ -1,0 +1,24 @@
+id: crisc-q-0172
+exam: crisc
+lang: es
+scenario: "Un evaluador revisa el control de acceso de una empresa manufacturera. La política está aprobada, la configuración coincide con la línea base y los gerentes firman una revisión trimestral. Una muestra de personas que dejaron la empresa muestra que tres cuentas siguieron activas durante semanas después de la terminación porque la revisión nunca verificó el flujo de recursos humanos."
+question: "¿Qué conclusión debe informar el profesional de riesgo?"
+options:
+- id: a
+  text: "El control no está diseñado porque la política omite los procedimientos de terminación."
+- id: b
+  text: "El control está diseñado pero no opera eficazmente; corregir la revisión."
+- id: c
+  text: "El control opera eficazmente porque la revisión trimestral está firmada."
+- id: d
+  text: "El control no es aplicable porque recursos humanos es dueño de los datos de terminación."
+explanation:
+  correct: "La política, la línea base y el paso de revisión existen, así que el diseño está presente. La muestra muestra que el control no produjo el resultado previsto en operación porque la revisión no usó el flujo de recursos humanos. Esa es una falla de eficacia operativa, y el proceso de revisión necesita corrección."
+  wrong:
+    a: "La política y el proceso de revisión están documentados, así que el diseño existe. El hallazgo es que el proceso tal como se ejecutó omitió cuentas de personas terminadas, no que la terminación esté ausente de la política."
+    c: "Una revisión firmada es evidencia de que el paso ocurrió, no de que funcionó. La muestra muestra tres cuentas activas que la revisión no eliminó."
+    d: "Recursos humanos suministra los datos de terminación, pero el responsable del control es responsable de retirar el acceso y de diseñar una revisión que use los datos. La propiedad de un registro fuente no vuelve inaplicable el control de acceso."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

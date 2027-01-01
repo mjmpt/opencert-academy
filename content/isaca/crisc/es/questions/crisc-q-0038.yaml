@@ -1,0 +1,24 @@
+id: crisc-q-0038
+exam: crisc
+lang: es
+scenario: "El consejo de un banco minorista quiere declarar cuánto tiempo de inactividad es aceptable para su aplicación de pagos. La gerencia propone un umbral de cuatro horas por evento y 99.9 por ciento de disponibilidad mensual."
+question: "¿Cómo se describen mejor estos límites propuestos?"
+options:
+- id: a
+  text: "El apetito de riesgo del banco para tecnología, porque cubren servicios de pago."
+- id: b
+  text: "La capacidad de riesgo del banco, porque la inactividad crea pérdida financiera."
+- id: c
+  text: "Indicadores clave de riesgo, porque miden la disponibilidad en el tiempo."
+- id: d
+  text: "Umbrales de tolerancia al riesgo, porque fijan la variación aceptable para un riesgo."
+explanation:
+  correct: "La tolerancia traduce el apetito en un nivel aceptable específico para un riesgo particular. Cuatro horas por evento y 99.9 por ciento de disponibilidad mensual son umbrales para la inactividad de la aplicación de pagos, no declaraciones amplias de lo que el banco aceptará."
+  wrong:
+    a: "El apetito es el tipo y la cantidad amplios de riesgo aceptados en busca de valor. Estos números son límites específicos derivados de ese apetito."
+    b: "La capacidad es el límite exterior de pérdida que el banco puede soportar. Un umbral de cuatro horas de inactividad es un límite operativo, no una declaración de capacidad de supervivencia."
+    c: "Los números se pueden monitorear como indicadores, pero los límites propuestos definen la variación aceptable. Un indicador mide; una tolerancia fija el límite contra el que se compara el indicador."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

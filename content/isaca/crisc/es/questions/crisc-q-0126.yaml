@@ -1,0 +1,24 @@
+id: crisc-q-0126
+exam: crisc
+lang: es
+scenario: "El indicador clave de control semanal de una empresa de servicios públicos para la eliminación de accesos ha informado un 100 por ciento de finalización durante nueve meses. En una semana cae al 55 por ciento. El gerente de identidad pregunta al profesional de riesgos si debe declarar una falla de control y abrir un incidente mayor."
+question: "¿Qué debe hacer primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Declarar una falla de control y abrir un incidente mayor porque se cruzó el umbral."
+- id: b
+  text: "Verificar la fuente de datos y el recuento de población para completitud antes de tratar la caída como una falla."
+- id: c
+  text: "Suspender el proceso de eliminación de accesos hasta que el indicador vuelva a su nivel anterior."
+- id: d
+  text: "Subir el umbral para que el indicador vuelva a verde y revisar la medida en la próxima prueba trimestral."
+explanation:
+  correct: "Un movimiento repentino en un indicador de control puede provenir de una falla de control, un problema de medición o un cambio en la población. El primer paso es verificar que la fuente y el denominador sean sólidos. Si los datos están completos, puede iniciarse el proceso de excepciones; si no, el indicador está obsoleto y el problema de datos es el hallazgo."
+  wrong:
+    a: "Un incumplimiento de umbral es una invitación a investigar, no prueba de falla de control. Abrir un incidente mayor con datos sin verificar puede desperdiciar esfuerzo de respuesta."
+    c: "Suspender un control operativo por un indicador sin verificar detiene el trabajo que el control debe proteger."
+    d: "Cambiar el umbral para poner el número en verde oculta la señal y retrasa la verificación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

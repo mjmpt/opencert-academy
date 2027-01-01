@@ -1,0 +1,43 @@
+id: crisc-q-0016
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An audit of a bank finds that a standard requires quarterly access reviews, but the team performing the reviews keeps no record of who approved the results. The standard was written three years ago and has no owner."
+question: "Which finding statement best identifies the root cause?"
+options:
+- id: a
+  text: "The team failed to follow the access review standard, so the finding should be recorded as an operating failure."
+- id: b
+  text: "The standard defines the review but not the evidence or ownership, so the control cannot be demonstrated."
+- id: c
+  text: "The access review tool is outdated, so the finding is a technology replacement project."
+- id: d
+  text: "The auditors sampled too few reviews, so the finding should be closed and retested next year."
+answer:
+- b
+explanation:
+  correct: "The standard requires an activity but not the evidence that shows who approved the result, and it has no owner. That is a design gap in the standard, which leaves the control unprovable even if reviews happened."
+  wrong:
+    a: "The team may have performed the reviews. The missing element is evidence and ownership in the requirement, so calling this only an operating failure misses the cause."
+    c: "The finding is about the standard's content, not the tool. Replacing software would not add an evidence requirement or an owner."
+    d: "The sample size does not explain why no approval records exist. Closing and retesting would repeat the same result."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

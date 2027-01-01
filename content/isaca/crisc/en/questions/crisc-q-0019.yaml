@@ -1,0 +1,43 @@
+id: crisc-q-0019
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A manufacturer's chief operating officer asks which document tells factory supervisors how to keep shipping orders while the warehouse system is down."
+question: "Which document should the risk manager point to?"
+options:
+- id: a
+  text: "The disaster recovery plan, because it describes how the warehouse system is restored from backups."
+- id: b
+  text: "The business continuity plan, because it covers disruption of critical business processes."
+- id: c
+  text: "The contingency plan, because it lists the backup site and restore steps."
+- id: d
+  text: "The configuration management plan, because it records the warehouse system baseline."
+answer:
+- b
+explanation:
+  correct: "The ISACA glossary defines a business continuity plan as a plan used by an enterprise to respond to the disruption of critical business processes. Keeping orders moving is a business process response, so the continuity plan is the right document."
+  wrong:
+    a: "The disaster recovery plan restores the technology service. It does not tell supervisors how to keep shipping while the system is unavailable."
+    c: "A system contingency plan covers the technology recovery. The supervisors need the business workaround."
+    d: "A configuration management plan describes the approved system state. It does not describe how to run the business without the system."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "business continuity plan (bcp) a plan used by an enterprise to respond to the disruption of critical business processes"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0022
+exam: crisc
+lang: es
+scenario: "El equipo de servidores de un hospital descubre que un ingeniero abrió un puerto de administración remota durante un incidente y nunca lo cerró. La línea base de configuración del servidor no enumera el puerto."
+question: "¿Qué práctica debe usar el equipo para prevenir esta situación?"
+options:
+- id: a
+  text: "Una prueba de penetración anual que verifique puertos de administración abiertos."
+- id: b
+  text: "Un comité de asesoramiento de cambios que revise cada regla de firewall una vez por trimestre."
+- id: c
+  text: "Un escaneo de descubrimiento de activos que compare la red con el inventario aprobado en un ciclo mensual."
+- id: d
+  text: "Una gestión de configuración enfocada en seguridad que detecte desviaciones de la línea base aprobada."
+explanation:
+  correct: "NIST SP 800-128 aborda la gestión de configuración enfocada en seguridad de los sistemas de información. Una línea base declara el estado aprobado, y la detección de desviaciones encuentra cambios como un puerto de administración adicional antes de que persistan."
+  wrong:
+    a: "Una prueba de penetración encuentra un puerto abierto en un momento dado. No mantiene la configuración aprobada ni impide que se abra el puerto."
+    b: "Una revisión trimestral es lenta y cubre reglas de firewall, no la configuración de servicios del servidor. El puerto quedó abierto porque nadie comparó el servidor con su línea base."
+    c: "El descubrimiento compara la red con el inventario de activos. El servidor ya era conocido; el asunto es su configuración cambiada, no su existencia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

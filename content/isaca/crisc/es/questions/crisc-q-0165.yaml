@@ -1,0 +1,24 @@
+id: crisc-q-0165
+exam: crisc
+lang: es
+scenario: "El director de tecnología de una startup describe su nuevo servicio como nube porque los clientes lo alcanzan por internet y el proveedor opera los servidores. Un miembro de la junta pregunta qué características convierten el servicio en un modelo de nube según la definición de NIST."
+question: "¿Qué respuesta coincide con la definición de computación en la nube de NIST?"
+options:
+- id: a
+  text: "Una red privada que conecta oficinas a un único centro de datos bajo un solo contrato de soporte."
+- id: b
+  text: "Cualquier aplicación que un proveedor aloja y factura mediante una suscripción mensual."
+- id: c
+  text: "Un centro de datos propiedad de la empresa que aloja solo aplicaciones internas."
+- id: d
+  text: "Acceso bajo demanda a un conjunto compartido de recursos con servicio medido."
+explanation:
+  correct: "NIST SP 800-145 describe la computación en la nube como un modelo para el acceso de red bajo demanda a un conjunto compartido de recursos de cómputo configurables que pueden aprovisionarse y liberarse con un esfuerzo mínimo. El modelo se compone de cinco características esenciales, tres modelos de servicio y cuatro modelos de despliegue."
+  wrong:
+    a: "Una red privada a un centro de datos describe un arreglo de conectividad. No establece el conjunto compartido, el aprovisionamiento bajo demanda ni las demás características del modelo de nube."
+    b: "El alojamiento por un proveedor y una factura mensual son características comunes, pero no definen el modelo. Una aplicación alojada puede carecer de las características de conjunto compartido y bajo demanda que exige la definición."
+    c: "La propiedad y el uso interno no deciden si un servicio es nube. Un modelo de despliegue puede ser privado, y la definición sigue dependiendo de que estén presentes las características esenciales."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

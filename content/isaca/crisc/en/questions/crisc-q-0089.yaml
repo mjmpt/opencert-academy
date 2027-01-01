@@ -1,0 +1,43 @@
+id: crisc-q-0089
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A control owner for a retail bank's web application firewall retires. No replacement is named. Six months later an auditor asks for evidence that the firewall rules were reviewed. The network team says the rules still work and no incident has occurred."
+question: "What is the best conclusion for the risk practitioner to record?"
+options:
+- id: a
+  text: "The control is effective because the firewall operated without an incident."
+- id: b
+  text: "The risk owner should have performed the firewall rule review."
+- id: c
+  text: "Ownership has lapsed, so no one is accountable for review or evidence."
+- id: d
+  text: "The control should be reclassified as preventive to remove the need for review."
+answer:
+- c
+explanation:
+  correct: "A control without an owner has no one accountable for tuning, reviewing, and signing evidence. Continued operation does not replace ownership, and the gap becomes visible when an assessment asks who made the control decisions."
+  wrong:
+    a: "No incident is not evidence that the control was reviewed or tuned. The auditor asked for the review record, not an outage history."
+    b: "The risk owner owns the risk decision. Performing the firewall rule review is control work and belongs to a control owner."
+    d: "Preventive and detective describe what a control does. Reclassifying it does not create an owner or produce the missing review evidence."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control ownership"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "risk executive function"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

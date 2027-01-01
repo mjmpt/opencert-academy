@@ -1,0 +1,24 @@
+id: crisc-q-0145
+exam: crisc
+lang: es
+scenario: "Una mesa de servicio cierra un incidente cuando se restaura la página de pago. La misma falla regresa tres veces en un mes y el registro de problema no tiene responsable."
+question: "¿Qué acción aborda mejor el riesgo subyacente?"
+options:
+- id: a
+  text: "Cerrar el registro de problema porque el servicio se restauró cada vez."
+- id: b
+  text: "Aumentar la prioridad del incidente para que los respondedores trabajen más rápido en la próxima interrupción."
+- id: c
+  text: "Asignar un responsable al registro de problema y financiar la corrección de la causa."
+- id: d
+  text: "Agregar el servicio al informe diario de disponibilidad para la junta."
+explanation:
+  correct: "Un incidente restaura el servicio, mientras que un problema elimina la causa. Tres repeticiones muestran que la causa sigue presente. Dar un responsable al registro de problema y financiar la corrección convierte el patrón en un riesgo tratado."
+  wrong:
+    a: "Cerrar el registro de problema elimina la evidencia de una causa recurrente. La restauración rápida no significa que el riesgo haya desaparecido."
+    b: "Una respuesta más rápida acorta cada interrupción. No evita la siguiente, porque la causa sigue sin financiamiento ni responsable."
+    d: "El reporte hace visible el servicio. No asigna a nadie para eliminar la causa ni decide cómo tratarla."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0020
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A bank's business impact analysis covers only system downtime. The board asks how a breach of customer loan data would affect the bank's mission and whether the current analysis can answer that question."
+question: "What should the risk team do next?"
+options:
+- id: a
+  text: "Extend the analysis to cover confidentiality, integrity, regulatory, and reputational losses."
+- id: b
+  text: "Commission a separate disaster recovery plan for the loan system to cover the missing analysis."
+- id: c
+  text: "Add a privacy control to the loan system and report the gap as closed."
+- id: d
+  text: "Leave the analysis as it is and answer the board with a qualitative privacy risk estimate."
+answer:
+- a
+explanation:
+  correct: "NIST IR 8286D notes that business impact analysis has historically been used to determine availability requirements, and that the process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission. The bank should extend the analysis to the other loss types."
+  wrong:
+    b: "A disaster recovery plan addresses technology recovery. It does not assess the mission impact of a data breach."
+    c: "Adding a control treats one symptom and leaves the analysis unable to answer the board's question about impact."
+    d: "A one-off estimate does not update the analysis or make it repeatable. The board asked whether the current analysis can answer the question, and it cannot."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis (bia) has historically been used to determine availability requirements for business continuity"
+  - "process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

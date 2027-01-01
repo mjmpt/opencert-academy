@@ -1,0 +1,48 @@
+id: crisc-q-0120
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A risk committee wants an indicator that gives early warning of a phishing-driven breach. The security team proposes four measures."
+question: "Which measure is the best key risk indicator for this scenario?"
+options:
+- id: a
+  text: "Percentage of staff who fail simulated phishing tests, trending upward."
+- id: b
+  text: "Number of help desk tickets closed each week across all support queues."
+- id: c
+  text: "Number of security awareness sessions delivered to staff last quarter."
+- id: d
+  text: "Percentage of servers patched within the policy window each month."
+answer:
+- a
+explanation:
+  correct: "A key risk indicator is a metric used to measure risk, and a good one moves before the event it predicts. The share of staff failing phishing simulations measures the human susceptibility that drives the scenario, can be tracked over time, and can trigger training or filtering changes when it rises."
+  wrong:
+    b: "Ticket closure measures service desk performance. It does not indicate the likelihood or impact of a phishing breach."
+    c: "Sessions delivered measures awareness activity, not whether susceptibility is changing. Activity counts are performance measures."
+    d: "Patch compliance is a control measure for vulnerability risk. It is not tied to the phishing scenario."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: "NIST Glossary: key risk indicator"
+  checked: '2027-01-01'
+  expect:
+  - "a metric used to measure risk"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

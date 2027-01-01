@@ -1,0 +1,24 @@
+id: crisc-q-0148
+exam: crisc
+lang: es
+scenario: "Un equipo de software despliega muchas veces al día mediante una canalización automatizada. Un ingeniero puede escribir, aprobar y desplegar un cambio. Existe una ruta de omisión de emergencia para correcciones urgentes, pero su uso no se registra ni se revisa."
+question: "¿Qué recomendación preserva mejor la velocidad de entrega mientras aborda ambas brechas?"
+options:
+- id: a
+  text: "Exigir que el comité asesor de cambios apruebe cada despliegue a producción antes de la versión."
+- id: b
+  text: "Registrar y revisar de forma independiente el uso de la omisión, y exigir un segundo aprobador para cambios de producción."
+- id: c
+  text: "Quitar el acceso a producción a todos los desarrolladores y mover los despliegues a un equipo separado."
+- id: d
+  text: "Confiar en la suite de pruebas automatizadas porque se ejecuta en cada confirmación."
+explanation:
+  correct: "La ruta de omisión puede saltar cada compuerta sin evidencia, y un ingeniero con derechos de escritura, aprobación y despliegue elimina la segunda verificación. Registrar y revisar cada uso de la omisión mantiene rápida la entrega normal, mientras que un segundo aprobador para cambios de producción restaura la separación de funciones."
+  wrong:
+    a: "Una revisión del comité para cada despliegue frenaría la canalización a un ritmo que el equipo no puede sostener, y la ruta de omisión seguiría existiendo."
+    c: "Mover todos los despliegues a otro equipo agrega traspasos y deja la ruta de omisión abierta. También quita la propiedad del desarrollador sobre la calidad de producción."
+    d: "Las pruebas verifican comportamiento, no si un cambio fue autorizado ni si se omitió una compuerta. Una suite de pruebas no crea una pista de auditoría para la excepción."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

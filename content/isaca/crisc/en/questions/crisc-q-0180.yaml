@@ -1,0 +1,48 @@
+id: crisc-q-0180
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A retailer wants to use loyalty purchase records to infer household income and sell segments to advertisers. Customers agreed to receive offers, not to have profiles sold. The dataset includes names and email addresses."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Encrypt the dataset and proceed because the customers already agreed to receive offers."
+- id: b
+  text: "Review the new purpose, minimize the data, and confirm notice before any sharing."
+- id: c
+  text: "Aggregate the records and sell the result because aggregates are not personal data."
+- id: d
+  text: "Ask the vendor to delete names and keep email addresses for matching."
+answer:
+- b
+explanation:
+  correct: "The proposed use goes beyond the purpose customers agreed to. NIST privacy guidance focuses on identifying and managing privacy risk, and NIST SP 800-122 states that PII should be protected from inappropriate access, use, and disclosure. The first step is to examine the new purpose, limit the data to what it requires, and confirm that notice or another basis supports the sharing."
+  wrong:
+    a: "Encryption protects data in storage or transit; it does not make a new purpose acceptable. Consent to receive offers is not consent to have profiles sold."
+    c: "Aggregation reduces risk but does not settle the purpose question. Small groups can still be re-identified, and selling profiles is a new use that needs a basis."
+    d: "Email addresses remain personal data and can identify a customer. Removing names does not fix the purpose change or the sharing decision."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "pii should be protected from inappropriate access, use, and disclosure"
+- url: https://www.nist.gov/privacy-framework
+  title: NIST Privacy Framework
+  checked: '2027-01-01'
+  expect:
+  - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

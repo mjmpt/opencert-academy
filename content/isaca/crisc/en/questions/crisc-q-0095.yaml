@@ -1,0 +1,43 @@
+id: crisc-q-0095
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A legacy warehouse terminal cannot support multifactor authentication, and the replacement is not funded. The chief information security officer approves keeping the terminal on an isolated network with daily log review for 90 days. The risk owner accepts the remaining exposure."
+question: "How should the approval be recorded?"
+options:
+- id: a
+  text: "As an exemption because the terminal will never meet the requirement."
+- id: b
+  text: "As a finding that can be closed once the isolation is configured."
+- id: c
+  text: "As a time-bound exception with compensating controls and a named risk owner."
+- id: d
+  text: "As a risk transfer to the network team that operates the terminal."
+answer:
+- c
+explanation:
+  correct: "The organization is allowing a temporary deviation from the requirement, with compensating controls, an end date, and an owner who accepts the residual exposure. That is an exception."
+  wrong:
+    a: "An exemption has no natural expiry and records that a requirement does not apply or will not be met. This approval is limited to 90 days and tied to a replacement."
+    b: "The underlying gap is not fixed by isolation. Closing a finding would hide the fact that the terminal still cannot meet the requirement."
+    d: "The network team operates the terminal, but internal assignment does not move the risk to another party through insurance or contract."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

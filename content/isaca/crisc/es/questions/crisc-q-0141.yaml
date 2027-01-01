@@ -1,0 +1,24 @@
+id: crisc-q-0141
+exam: crisc
+lang: es
+scenario: "Un CIO recién nombrado pide al equipo de arquitectura la arquitectura empresarial de la organización. El equipo entrega un diagrama de red que muestra routers, switches y zonas de firewall, y dice que el documento está completo."
+question: "¿Cuál es la brecha principal del entregable del equipo?"
+options:
+- id: a
+  text: "El diagrama omite el presupuesto del proyecto, las fechas de entrega y las puertas de financiamiento de cada iniciativa planificada."
+- id: b
+  text: "El diagrama debería reemplazarse por una hoja de ruta de tecnología antes de presentarse."
+- id: c
+  text: "La arquitectura no describe los procesos de negocio, los datos, las aplicaciones y los componentes de tecnología ni cómo se relacionan."
+- id: d
+  text: "El diagrama debe incluir cada servidor y cable del centro de datos para estar completo."
+explanation:
+  correct: "El glosario de ISACA define la arquitectura empresarial como una descripción del diseño fundamental subyacente de los componentes del sistema de negocio. Un diagrama de red cubre una vista de tecnología. Una arquitectura también muestra las capas de procesos de negocio, datos, aplicaciones y tecnología y cómo se relacionan."
+  wrong:
+    a: "El presupuesto y las fechas de entrega pertenecen a una hoja de ruta o plan de proyecto. No son el núcleo faltante de una descripción de arquitectura."
+    b: "Una hoja de ruta secuencia la transición del estado actual al objetivo. No reemplaza la arquitectura que describe el diseño."
+    d: "Una arquitectura describe el diseño a un nivel útil de abstracción. Un inventario exhaustivo de cada cable y servidor no es la definición ni la meta."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0109
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A control requires a weekly review of privileged accounts. The tester selects five weeks in December, finds no exceptions, and concludes that the control operated effectively for the year."
+question: "What is the most significant flaw in the conclusion?"
+options:
+- id: a
+  text: "Five weeks is too large a sample for a weekly control and adds unnecessary testing effort."
+- id: b
+  text: "The sample covers only one part of the period, so it cannot support a conclusion about the full year."
+- id: c
+  text: "Weekly controls do not need sample testing because they are automated and report exceptions directly to the control owner."
+- id: d
+  text: "The tester should have tested all 52 weeks instead of selecting any sample for the year."
+answer:
+- b
+explanation:
+  correct: "A sample supports a conclusion about the period it covers. Five weeks in December cannot show whether the review happened in February or July. The tester should spread the sample across the year or use data analysis to check the full population of weekly reviews before concluding."
+  wrong:
+    a: "The issue is coverage across the period, not the number of weeks selected."
+    c: "Nothing in the scenario says the control is automated, and even an automated control needs evidence that it ran."
+    d: "Testing all 52 weeks may be possible, but it is not required to make a sample valid. The flaw is the concentration of the sample, not the use of sampling."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "assessment procedures, executed at various phases of the system development life cycle"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0128
+exam: crisc
+lang: es
+scenario: "Durante dos años, el dueño del control de una aseguradora de salud ha firmado una atestación trimestral de que se completaron las revisiones de accesos de usuarios. Una nueva auditoría descubre que la herramienta de revisión dejó de importar registros de bajas hace ocho meses y ninguna revisión ha eliminado realmente accesos. La atestación no mostró excepciones."
+question: "¿Qué cambio de monitoreo reduciría mejor la probabilidad de que esta falla se repita?"
+options:
+- id: a
+  text: "Agregar una verificación de frescura en el flujo de bajas y un indicador de finalización del sistema con enrutamiento de excepciones."
+- id: b
+  text: "Exigir al dueño del control firmar la atestación mensualmente y declarar que la herramienta de revisión funciona correctamente."
+- id: c
+  text: "Reemplazar la atestación por una prueba anual de control que muestree 25 cuentas de la herramienta de revisión."
+- id: d
+  text: "Pedir al equipo de identidad que confirme por correo cada trimestre que el flujo de bajas se ha actualizado."
+explanation:
+  correct: "La atestación confirmó que existía un informe, no que los datos subyacentes estuvieran vigentes ni que se eliminó el acceso. Una medida de finalización generada por el sistema y ligada al objetivo, más una verificación de que el flujo entregó registros, habría señalado la integración obsoleta en días. El glosario de ISACA describe un indicador clave de control como una medida de eficacia de controles que puede señalar una falla o debilidad."
+  wrong:
+    b: "Firmas más frecuentes del mismo dueño no agregan evidencia independiente. El dueño ya firmaba sin datos para ver el flujo roto."
+    c: "Una muestra anual puede omitir un flujo que se rompió ocho meses antes y sigue dependiendo de los mismos datos incompletos de la herramienta de revisión."
+    d: "Una confirmación por correo es otra atestación. No prueba si el flujo entregó registros ni si se eliminó el acceso."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

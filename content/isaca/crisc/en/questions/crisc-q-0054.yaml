@@ -1,0 +1,49 @@
+id: crisc-q-0054
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital's vulnerability scanner reports 4,000 findings. The security team has two engineers and a monthly change window. The CISO asks for a defensible remediation order."
+question: "Which approach should the team use?"
+options:
+- id: a
+  text: "Remediate every finding with a CVSS score above 7.0 in the order the scanner lists them, and ask system owners to confirm when the patch was applied."
+- id: b
+  text: "Patch the oldest findings first so the backlog shrinks predictably each month."
+- id: c
+  text: "Send the full list to each department and let system owners choose their own fixes."
+- id: d
+  text: "Combine severity, known exploitation, asset criticality and exposure, then assign owners and due dates for the highest items."
+answer:
+- d
+explanation:
+  correct: "Vulnerability management prioritizes with context. CVSS describes technical severity, but the order should also reflect whether the weakness is being exploited, how critical the asset is, and whether it is exposed. Owners and due dates make the decision actionable."
+  wrong:
+    a: "A score threshold is a starting filter, not a priority order. It ignores whether the asset supports patient care, whether exploitation is observed, and whether a compensating control exists."
+    b: "Age is not a risk measure. An old finding on an isolated system can wait behind a newer finding on an exposed, critical system."
+    c: "Sending the list without criteria produces inconsistent decisions and no way to compare risk across departments. The security team still needs a defensible method."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vulnerability management"
+- url: https://www.first.org/cvss/
+  title: FIRST Common Vulnerability Scoring System (CVSS)
+  checked: '2027-01-01'
+  expect:
+  - "produce a numerical score reflecting its severity"
+  - "translated into a qualitative representation (such as low, medium, high, and critical)"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

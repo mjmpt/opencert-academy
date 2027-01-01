@@ -1,0 +1,24 @@
+id: crisc-q-0018
+exam: crisc
+lang: es
+scenario: "Una empresa de servicios públicos realiza un ejercicio de mesa redonda para su plan de continuidad de facturación. El escenario supone que el equipo de facturación puede trabajar desde una sucursal, pero la red de la sucursal no tiene acceso al sistema de facturación."
+question: "¿Qué debe ocurrir después del ejercicio?"
+options:
+- id: a
+  text: "Repetir la misma mesa redonda el próximo año para confirmar que los participantes recuerdan el plan."
+- id: b
+  text: "Actualizar el plan para quitar la suposición de la sucursal y cerrar el ejercicio."
+- id: c
+  text: "Tratar la brecha como un asunto de capacitación e informar al equipo de facturación sobre el procedimiento correcto."
+- id: d
+  text: "Registrar la brecha, asignar una acción a un dueño nombrado y actualizar el plan y la prueba."
+explanation:
+  correct: "NIST SP 800-84 cubre el diseño, desarrollo, realización y evaluación de eventos de prueba, capacitación y ejercicio. La evaluación convierte la brecha en una acción asignada, una actualización del plan y una nueva prueba para que la capacidad cambie."
+  wrong:
+    a: "Repetir el ejercicio sin una corrección confirma la misma brecha el próximo año. La repetición no es lo mismo que la mejora."
+    b: "Editar el plan quita la suposición pero no la brecha de capacidad. Sin un dueño y una nueva prueba, nadie sabe si existe la alternativa."
+    c: "La red de la sucursal no puede llegar al sistema, así que informar al equipo no puede cerrar la brecha. Es un problema de capacidad, no de conocimiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

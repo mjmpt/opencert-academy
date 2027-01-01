@@ -1,0 +1,24 @@
+id: crisc-q-0173
+exam: crisc
+lang: es
+scenario: "Una empresa de software informa un 99 por ciento de finalización de su módulo anual de concientización de seguridad. Seis meses después, un ingeniero pega una clave de API en un repositorio de código público después de que un colega pide ayuda en un canal de chat."
+question: "¿Qué dice la tasa de finalización al profesional de riesgo sobre este evento?"
+options:
+- id: a
+  text: "El programa de concientización es eficaz porque casi todo el personal terminó el módulo."
+- id: b
+  text: "Poco sobre el comportamiento, porque la finalización mide la entrega, no lo que hace el personal."
+- id: c
+  text: "El ingeniero necesita un proceso disciplinario en lugar de más capacitación."
+- id: d
+  text: "El contenido del módulo era demasiado corto para cubrir claves de API."
+explanation:
+  correct: "Los registros de finalización muestran que el personal recibió y terminó el módulo. No muestran si el personal aplica el comportamiento en su trabajo. La guía de NIST sobre programas de aprendizaje trata el cambio de comportamiento como parte de la gestión de riesgos y pide evaluación, así que el programa necesita medidas de comportamiento además de la finalización."
+  wrong:
+    a: "Una tasa de finalización alta muestra entrega, no eficacia. El incidente recuerda que terminar un módulo y cambiar una decisión son resultados distintos."
+    c: "Un paso disciplinario puede seguir a una infracción de política, pero no explica el resultado del programa. La pregunta es qué le dice el número de finalización al profesional sobre el comportamiento, y la respuesta es muy poco."
+    d: "La duración del módulo es una suposición sin evidencia aquí. Incluso un módulo más largo no mostraría si el personal aplica la regla cuando un colega pide ayuda."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

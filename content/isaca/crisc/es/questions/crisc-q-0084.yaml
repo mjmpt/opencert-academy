@@ -1,0 +1,24 @@
+id: crisc-q-0084
+exam: crisc
+lang: es
+scenario: "El dueño del riesgo de una empresa de servicios públicos aceptó una exposición de 90 días en un servidor de facturación sin parche porque un reemplazo debía llegar en 60 días. En el día 60 el reemplazo se retrasa seis meses. El dueño del riesgo pide al profesional cambiar la fecha de vencimiento en el registro para que coincida con el nuevo calendario."
+question: "¿Qué debe hacer primero el profesional?"
+options:
+- id: a
+  text: "Actualizar la fecha porque el dueño del riesgo tiene la autoridad para la decisión."
+- id: b
+  text: "Remitir el elemento al dueño y al aprobador para una nueva decisión sobre la exposición."
+- id: c
+  text: "Convertir la aceptación en una excepción de política y cerrar la entrada de riesgo."
+- id: d
+  text: "Reclasificar el riesgo como mitigado porque el control compensatorio sigue funcionando."
+explanation:
+  correct: "La base de la aceptación original cambió. Una extensión de seis meses es un nuevo período de exposición y necesita una decisión nueva del dueño y del aprobador, con el riesgo residual actual y las opciones disponibles registradas."
+  wrong:
+    a: "El dueño del riesgo puede decidir, pero una edición administrativa oculta el cambio de circunstancias. La aprobación original cubría 90 días bajo un supuesto específico, no una extensión abierta."
+    c: "Una excepción aprueba una desviación de un requisito, y cerrar la entrada quitaría de la vista una exposición activa. Ninguna acción aborda el riesgo cambiado."
+    d: "El control sigue funcionando, pero la mitigación describe contramedidas implementadas que reducen el riesgo. El servidor sigue sin parche y el período de exposición creció."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

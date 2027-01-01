@@ -1,0 +1,49 @@
+id: crisc-q-0064
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A board risk committee receives an assessment that rates a new payments platform medium risk overall. The underlying analysis shows one scenario with a low probability and a potential loss that would consume the bank's annual capital buffer. The committee asks why the overall rating does not reflect that scenario."
+question: "What weakness in the assessment should the risk team address?"
+options:
+- id: a
+  text: "Aggregation that averages or offsets a severe tail scenario against many minor ones, hiding concentration."
+- id: b
+  text: "The use of a medium rating instead of a five point scale with more granular labels, which would allow the committee to distinguish between low, moderate and severe scenarios."
+- id: c
+  text: "The lack of a penetration test to confirm the loss estimate for the tail scenario."
+- id: d
+  text: "The inclusion of a low probability scenario that should be excluded from board reporting."
+answer:
+- a
+explanation:
+  correct: "Risk aggregation should give a complete view of overall risk, not hide a severe low-probability scenario behind many minor ones. Averages and offsets can mask concentration and tail exposure that the committee needs to see."
+  wrong:
+    b: "Adding labels to the scale does not fix the aggregation. The issue is that a severe scenario is being diluted, not that the rating vocabulary is too small."
+    c: "A penetration test can test technical weaknesses, but the committee's question is about how the assessment combines results. The loss estimate can be reviewed without a test."
+    d: "A low probability scenario with a severe potential loss belongs in the report. Excluding it removes the very exposure the committee is asking about."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk assessment concepts and standards"
+  - "review the results of risk and/or control analysis to assess any gaps between current and desired states of the risk environment"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

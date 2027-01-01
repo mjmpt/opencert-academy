@@ -1,0 +1,24 @@
+id: crisc-q-0078
+exam: crisc
+lang: es
+scenario: "Un procesador de pagos califica el riesgo inherente de incorporar comercios fraudulentos como alto. El nuevo control de tamizaje se probó y opera según el diseño, y la calificación residual ahora está dentro de la tolerancia de la junta."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Eliminar el riesgo del registro porque los controles lo reducen."
+- id: b
+  text: "Subir la puntuación inherente para reflejar los resultados de la prueba del control."
+- id: c
+  text: "Aceptar el riesgo residual y continuar monitoreando el control."
+- id: d
+  text: "Transferir el riesgo residual al proveedor que suministra el control."
+explanation:
+  correct: "Con evidencia de que el control opera y una estimación residual dentro de la tolerancia, el dueño del riesgo puede aceptar la exposición restante y seguir monitoreando. El riesgo se queda en el registro con su dueño, evidencia y fecha de revisión."
+  wrong:
+    a: "Un riesgo reducido sigue siendo un riesgo. Eliminarlo del registro pierde el documento de la exposición residual y la evidencia que respalda la calificación."
+    b: "La puntuación inherente describe la exposición antes de la respuesta. Una prueba de control es evidencia sobre la respuesta, así que informa la estimación residual en lugar de subir la inherente."
+    d: "Transferir el riesgo necesitaría un arreglo contractual y no se deriva de un resultado de prueba. El control ya está reduciendo la exposición y el residual está dentro de la tolerancia."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

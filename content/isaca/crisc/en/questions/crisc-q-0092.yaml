@@ -1,0 +1,43 @@
+id: crisc-q-0092
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital is about to buy a critical patient scheduling platform. The security team wants evidence that the vendor builds and maintains the product in a controlled way, rather than a statement that the product is secure."
+question: "Which request gives the hospital the most useful evidence?"
+options:
+- id: a
+  text: "Ask the vendor for evidence of its secure development and build practices."
+- id: b
+  text: "Ask for the vendor's marketing brochure and a list of its largest customers."
+- id: c
+  text: "Ask the vendor to sign a statement that the current release has no vulnerabilities."
+- id: d
+  text: "Ask for a copy of the vendor's insurance policy and its support hours."
+answer:
+- a
+explanation:
+  correct: "A secure development framework gives the hospital a common set of practices to ask about, such as how the vendor reviews code, protects the build environment, and manages components. Evidence for those practices is more useful than an assurance statement."
+  wrong:
+    b: "Marketing material and customer names do not describe how the product is built or how defects and dependencies are handled."
+    c: "No vendor can promise that a release has no vulnerabilities. The statement would not show how the vendor prevents, finds, or fixes them."
+    d: "Insurance addresses part of the financial loss after an event. Support hours describe service coverage, not development controls."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

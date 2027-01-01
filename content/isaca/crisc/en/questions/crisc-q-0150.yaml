@@ -1,0 +1,43 @@
+id: crisc-q-0150
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A project manager tells the steering committee that the penetration test passed, so the project has completed its security work for the development life cycle."
+question: "Which statement best describes the role of the penetration test?"
+options:
+- id: a
+  text: "It proves that security requirements are complete and correct."
+- id: b
+  text: "It replaces the need for a design threat model on small projects."
+- id: c
+  text: "It confirms that the build pipeline follows secure development practices."
+- id: d
+  text: "It samples the system at one point, not the process."
+answer:
+- d
+explanation:
+  correct: "A penetration test examines a system at a moment in time. It can find flaws, but it does not prove that requirements were complete or that the development process produces secure software."
+  wrong:
+    a: "A test can only check what it examines. It cannot prove that the requirements covered every relevant risk or that they were correct."
+    b: "A threat model examines design choices before build. A penetration test at the end does not replace that design work, even on a small project."
+    c: "The build pipeline is a process control. A penetration test looks at the resulting system and does not confirm how it was built."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0097
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A bank marks a critical patch finding closed after the IT team confirms the patch was applied. Three months later a technical test finds the patch was rolled back during a maintenance window and never reapplied. The original ticket contains only the team's email confirmation."
+question: "Which practice was missing from the closure?"
+options:
+- id: a
+  text: "A risk acceptance signed by the risk owner for the patched server."
+- id: b
+  text: "A new exception approved by the policy owner for the maintenance window."
+- id: c
+  text: "A vendor assessment of the source of the patch."
+- id: d
+  text: "Independent verification or retest that the fix stayed closed."
+answer:
+- d
+explanation:
+  correct: "Closure needs evidence that the condition is fixed, ideally from someone who did not perform the work and using a retest or sample. An email confirmation from the team that applied the patch did not show that the patch remained installed."
+  wrong:
+    a: "An acceptance would record a decision to live with the unpatched state. The bank did not make that decision; it believed the server was patched."
+    b: "An exception approves a deviation from a requirement. The maintenance window does not justify leaving a critical patch uninstalled."
+    c: "The patch source is not the issue. The gap is the lack of verification that the fix was applied and stayed in place."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: '2027-01-01'
+  expect:
+  - "planning and conducting technical information security tests and examinations, analyzing findings, and developing mitigation strategies"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0179
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retailer's customer platform uses encryption at rest. One administrator creates all keys, stores them in the same backup as the database, and has never rotated them since the platform went live."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Move the database to a different data center with stronger physical security."
+- id: b
+  text: "Add a second administrator who can approve access requests."
+- id: c
+  text: "Set key inventory, separated duties, rotation, and recovery."
+- id: d
+  text: "Disable encryption because the keys are not managed securely."
+answer:
+- c
+explanation:
+  correct: "NIST SP 800-57 Part 1 Rev. 5 provides cryptographic key-management guidance and covers the management of cryptographic keying material. One administrator holding all keys, keys stored with the data, and no rotation are classic weaknesses. The fix is a key process with an inventory, separated duties, scheduled rotation, and a controlled recovery path."
+  wrong:
+    a: "Physical security of the data center does not address who holds the keys. The administrator could still use them from any location, and the keys would still sit in the same backup."
+    b: "A second approver adds a check but leaves the core problems: no key inventory, keys stored with the data, and no rotation or recovery procedure."
+    d: "Disabling encryption removes a protection instead of fixing its management. The data would then be readable to anyone who reaches the storage."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management
+  checked: '2027-01-01'
+  expect:
+  - "cryptographic key-management guidance"
+  - "management of cryptographic keying material"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

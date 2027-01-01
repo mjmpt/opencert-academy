@@ -1,0 +1,24 @@
+id: crisc-q-0174
+exam: crisc
+lang: es
+scenario: "El equipo de seguridad de un hospital usa la misma presentación anual para todo el personal de 4,000 personas. Las enfermeras informan que los escenarios no coinciden con los sistemas de su sala, los contratistas faltan a la sesión y los gerentes dicen que el contenido está desactualizado."
+question: "¿Qué debe recomendar el profesional de riesgo?"
+options:
+- id: a
+  text: "Construir contenido basado en roles con un ciclo de revisión y medidas de comportamiento."
+- id: b
+  text: "Agregar un cuestionario al final de la presentación y exigir una puntuación aprobatoria."
+- id: c
+  text: "Mover la sesión en línea y rastrear la finalización por departamento."
+- id: d
+  text: "Acortar la presentación y agregar un video de phishing una vez al año."
+explanation:
+  correct: "Las quejas señalan tres problemas de diseño: contenido que no se ajusta a la audiencia, un método de entrega que pierde a los contratistas y un ciclo de revisión que deja que el material se vuelva obsoleto. La guía de NIST describe un enfoque de ciclo de vida para un programa de aprendizaje que gestiona la concientización y la capacitación y evalúa si el comportamiento cambia. El contenido basado en roles, un ciclo de revisión y medidas de comportamiento abordan las brechas informadas."
+  wrong:
+    b: "Un cuestionario verifica el recuerdo de la misma presentación. No hace que los escenarios sean relevantes para las enfermeras, no llega a los contratistas ni actualiza contenido obsoleto."
+    c: "Mover la presentación en línea puede ayudar con la programación, pero el contenido todavía no coincide con los roles y los contratistas todavía necesitan una ruta de asignación. La finalización por departamento no corrige la relevancia."
+    d: "Una presentación más corta y un video al año cambian el formato, no el diseño. Las enfermeras siguen viendo escenarios de otra parte del hospital, y el contenido sigue envejeciendo entre revisiones."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

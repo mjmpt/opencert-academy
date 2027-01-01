@@ -1,0 +1,43 @@
+id: crisc-q-0151
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An agency plans to buy a case management service from a vendor. The vendor sends a security questionnaire only after the contract is signed and provides no evidence about how the product is developed or patched."
+question: "What should the risk practitioner recommend before contract award?"
+options:
+- id: a
+  text: "Accept the questionnaire because the vendor is a market leader."
+- id: b
+  text: "Add a right to audit clause and rely on it after launch."
+- id: c
+  text: "Require secure development evidence and vulnerability terms before award."
+- id: d
+  text: "Plan a penetration test of the SaaS after the first release."
+answer:
+- c
+explanation:
+  correct: "A buyer can ask a supplier for evidence of secure development and agree how vulnerabilities will be handled. Putting both into the acquisition process gives the agency a basis for acceptance before it is committed."
+  wrong:
+    a: "Market position is not assurance evidence. The questionnaire arrives after commitment and does not show how the product is built or patched."
+    b: "An audit right is useful, but relying on it after launch leaves the agency committed to a supplier whose practices are unknown."
+    d: "A test after the first release finds problems after acceptance. It does not set expectations for the supplier's development or vulnerability handling."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - "secure software development framework (ssdf)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

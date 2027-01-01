@@ -1,0 +1,48 @@
+id: crisc-q-0067
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An admissions manager says his department can tolerate a 24-hour outage because staff can use paper forms. The risk team finds that only two of fourteen clerks have used the paper process and that the forms are stored beside the network switch that failed."
+question: "How should the risk team treat the admissions tolerance?"
+options:
+- id: a
+  text: "Treat the tolerance as unproven and test the workaround before relying on it."
+- id: b
+  text: "Accept the estimate because the process owner holds the authority for the decision."
+- id: c
+  text: "Remove the function from the analysis until the paper process is fully staffed."
+- id: d
+  text: "Lower the recovery time objective to compensate for the untrained staff."
+answer:
+- a
+explanation:
+  correct: "The tolerance depends on a workaround whose people and materials are untested and sit near the failed component. The analysis should record the estimate as provisional, exercise the paper process, and treat the gap as a risk until the test passes."
+  wrong:
+    b: "The process owner owns the tolerance decision, but ownership does not make an untested assumption true. The practitioner's role is to put the evidence gap in front of the owner."
+    c: "Removing the function hides the exposure. The function still exists and still needs a target, even if the current estimate is weak."
+    d: "A recovery time objective is a technology target derived from the tolerance. Lowering it does not train the clerks or move the forms."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - purpose, process, and format of information system contingency planning development
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

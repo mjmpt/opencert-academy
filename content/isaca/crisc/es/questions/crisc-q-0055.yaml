@@ -1,0 +1,24 @@
+id: crisc-q-0055
+exam: crisc
+lang: es
+scenario: "Un proveedor de software publica un parche para una vulnerabilidad listada en el catálogo CISA Known Exploited Vulnerabilities. El parche no se puede aplicar a un controlador de línea de producción hasta una interrupción programada en 30 días. El controlador está aislado en una red segmentada sin acceso a internet."
+question: "¿Cuál es la mejor acción provisional?"
+options:
+- id: a
+  text: "Registrar la restricción, aplicar controles compensatorios, fijar un vencimiento y seguir el parche para la interrupción."
+- id: b
+  text: "Cerrar el hallazgo porque el controlador está aislado y no se puede alcanzar desde internet."
+- id: c
+  text: "Esperar hasta la interrupción y mantener el hallazgo abierto sin ningún control provisional ni responsable."
+- id: d
+  text: "Reemplazar el controlador de inmediato fuera de la ventana de cambio para eliminar la vulnerabilidad."
+explanation:
+  correct: "Cuando no se puede aplicar un parche a tiempo, la organización debe registrar la restricción y aplicar un control compensatorio, como segmentación y monitoreo, con un responsable y un vencimiento. El parche sigue rastreado para la interrupción."
+  wrong:
+    b: "El aislamiento reduce la exposición pero no prueba que la vulnerabilidad sea inalcanzable. Un controlador puede alcanzarse mediante un enlace de proveedor, un medio extraíble o un cambio que después elimine la segmentación."
+    c: "Dejar el hallazgo abierto sin control, responsable ni fecha de revisión saca el riesgo de la gestión activa. La evidencia de explotación hace más grave la espera."
+    d: "Reemplazar un controlador de producción fuera de la ventana de cambio puede causar una interrupción y evita los controles que protegen la línea. No es una acción provisional proporcionada."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

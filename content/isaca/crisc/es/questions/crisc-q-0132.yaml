@@ -1,0 +1,24 @@
+id: crisc-q-0132
+exam: crisc
+lang: es
+scenario: "Un banco construye un perfil de riesgo empresarial combinando su registro de riesgos de ciberseguridad, registros de unidades de negocio y registro de proveedores. El primer borrador muestra 640 riesgos, pero el equipo de riesgos descubre que 90 riesgos de proveedores aparecen en dos o tres registros con nombres distintos y que una unidad de negocio usa una escala de 1 a 3 mientras las demás usan 1 a 5."
+question: "¿Qué debe hacer el profesional de riesgos antes de presentar el perfil?"
+options:
+- id: a
+  text: "Presentar la cifra de 640 con una nota de que pueden existir duplicados y dejar que la junta decida sobre el recuento."
+- id: b
+  text: "Mantener la cifra de 640 pero informar solo la puntuación promedio de todos los registros para que la diferencia de escala se cancele."
+- id: c
+  text: "Retirar el registro de la unidad de negocio del perfil hasta que la unidad adopte la escala de 1 a 5, e informar el resto."
+- id: d
+  text: "Conciliar entradas duplicadas, mapear los registros a una taxonomía y escala y vincular cada elemento del perfil con su fuente."
+explanation:
+  correct: "NIST IR 8286C describe cómo se integra la información del registro de riesgos de ciberseguridad en una vista holística que sustenta un registro de riesgos empresarial y un perfil de riesgo empresarial. Ese roll-up necesita una taxonomía, una escala y un vínculo de cada elemento del perfil con el registro que posee el detalle. Presentar recuentos o promedios sin conciliar declararía mal la vista empresarial."
+  wrong:
+    a: "Pasar a la junta un recuento de duplicados conocido y escalas mezcladas le pide decidir sobre datos no confiables."
+    b: "Promediar escalas distintas no cancela la diferencia; produce una puntuación cuyo significado no se puede explicar."
+    c: "Eliminar el registro de una unidad crea un punto ciego en el perfil y retrasa la corrección en lugar de conciliar los datos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

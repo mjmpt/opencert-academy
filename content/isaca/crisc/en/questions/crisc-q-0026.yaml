@@ -1,0 +1,48 @@
+id: crisc-q-0026
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company has separate risk registers for IT operations, security, and vendor management. The risk committee sees the same cloud outage listed three times with different scores and cannot tell which rating is current."
+question: "What should the risk team do to produce a reliable enterprise view?"
+options:
+- id: a
+  text: "Use one taxonomy and scale, remove duplicates, and aggregate into an enterprise register."
+- id: b
+  text: "Keep the three registers separate and report all three ratings to the committee each quarter."
+- id: c
+  text: "Move all three registers into a single software platform without changing the rating methods."
+- id: d
+  text: "Let each function keep its own scale but average the scores for the enterprise report."
+answer:
+- a
+explanation:
+  correct: "A common taxonomy and scale make the entries comparable, and removing duplicates before aggregation prevents the same exposure from being counted three times. The ISACA glossary defines risk aggregation as integrating risk assessments at a corporate level to obtain a complete view of overall risk."
+  wrong:
+    b: "Reporting all three ratings preserves the conflict. The committee still cannot tell which exposure is current or how the ratings relate."
+    c: "A single platform stores the data but does not fix inconsistent definitions or duplicate entries. The problem is the method and the data model, not the tool."
+    d: "Averaging scores from different scales produces a number with no meaning. Ordinal ratings from different methods cannot be averaged into a valid enterprise rating."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)"
+  checked: '2027-01-01'
+  expect:
+  - "use of risk registers to set out cybersecurity risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0148
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A software team deploys many times a day through an automated pipeline. One engineer can write, approve, and deploy a change. An emergency bypass path exists for urgent fixes, but its use is not logged or reviewed."
+question: "Which recommendation best preserves delivery speed while addressing both gaps?"
+options:
+- id: a
+  text: "Require the change advisory board to approve every production deployment before release."
+- id: b
+  text: "Log and independently review bypass use, and require a second approver for production changes."
+- id: c
+  text: "Remove production access from all developers and move deployments to a separate team."
+- id: d
+  text: "Rely on the automated test suite because it runs on every commit."
+answer:
+- b
+explanation:
+  correct: "The bypass path can skip every gate without evidence, and one engineer holding write, approve, and deploy rights removes the second check. Logging and reviewing every bypass use keeps normal delivery fast, while a second approver for production changes restores separation of duties."
+  wrong:
+    a: "A board review for every deployment would slow the pipeline to a pace the team cannot sustain, and the bypass path would still exist."
+    c: "Moving all deployments to another team adds handoffs and still leaves the bypass path open. It also removes developer ownership of production quality."
+    d: "Tests check behavior, not whether a change was authorized or whether a gate was bypassed. A test suite does not create an audit trail for the exception."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: NIST SP 800-128, Security-Focused Configuration Management
+  checked: '2027-01-01'
+  expect:
+  - "security-focused configuration management of information systems"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

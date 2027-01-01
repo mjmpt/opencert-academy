@@ -1,0 +1,24 @@
+id: crisc-q-0010
+exam: crisc
+lang: es
+scenario: "El equipo de riesgo de una empresa de software envía una encuesta y descubre que el personal conoce el proceso de escalamiento. En el mismo mes, dos ingenieros dicen que fueron criticados en reuniones de equipo por plantear inquietudes que resultaron válidas."
+question: "¿Qué indica este patrón sobre la cultura de riesgo de la empresa?"
+options:
+- id: a
+  text: "El proceso de escalamiento está bien diseñado, así que la empresa debe enfocarse en capacitar al personal nuevo."
+- id: b
+  text: "Los ingenieros debieron usar el canal anónimo en lugar de plantear inquietudes en reuniones."
+- id: c
+  text: "La respuesta a las inquietudes está debilitando los informes, aunque el personal conozca el proceso."
+- id: d
+  text: "Los resultados de la encuesta y las reuniones no tienen relación, porque la cultura se mide por el cumplimiento de políticas."
+explanation:
+  correct: "El glosario de ISACA define la cultura de riesgo como los valores y creencias compartidos que gobiernan las actitudes hacia la toma de riesgos. El personal que conoce el proceso pero ve que sus colegas son criticados por plantear inquietudes aprende a callarse, así que la cultura debilita los informes."
+  wrong:
+    a: "El conocimiento del proceso no es el problema. La capacitación no cambia cómo responden los líderes cuando alguien plantea una inquietud."
+    b: "Culpar a los ingenieros ignora la respuesta de los líderes que formó la cultura. Los canales anónimos no corrigen la crítica abierta en reuniones."
+    d: "El cumplimiento de políticas describe lo que está escrito. La cultura se ve en cómo se trata a las personas cuando informan, que es exactamente lo que revelan las reuniones."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

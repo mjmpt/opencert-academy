@@ -1,0 +1,48 @@
+id: crisc-q-0124
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A risk report labels system uptime of 99.9 percent as the key risk indicator for ransomware. The uptime measure comes from the service management platform and is reported monthly."
+question: "What is the main problem with using uptime as the key risk indicator?"
+options:
+- id: a
+  text: "Uptime is not a measurable quantity for most services and cannot be compared over time."
+- id: b
+  text: "Uptime should be reported daily rather than monthly so the committee sees changes sooner."
+- id: c
+  text: "Uptime is a key control indicator rather than a risk measure and should be relabeled in the report."
+- id: d
+  text: "Uptime measures service performance, not the likelihood or impact of the ransomware scenario, so it gives no early warning."
+answer:
+- d
+explanation:
+  correct: "A key risk indicator has to measure a driver of the risk scenario. Ransomware likelihood depends on exposure, patch status, attack surface, and control weakness. Uptime is a performance measure of the service and typically falls after an incident, so it cannot give early warning or show whether the risk is increasing."
+  wrong:
+    a: "Uptime is measurable. The problem is what it measures, not whether it can be measured."
+    b: "Reporting frequency does not change the meaning of the measure. Daily uptime still describes service performance."
+    c: "Uptime is a performance measure, not a measure of control effectiveness. Relabeling it as a KCI would still leave the ransomware risk unmeasured."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key performance indicator (kpi) a type of performance measurement"
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: "NIST Glossary: key risk indicator"
+  checked: '2027-01-01'
+  expect:
+  - "a metric used to measure risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0171
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A board asks how the company should organize its cybersecurity program and compare its current state with a target state. A consultant proposes the NIST Cybersecurity Framework."
+question: "Which statement best describes what the framework offers the company?"
+options:
+- id: a
+  text: "A mandatory audit standard that produces a certificate for the board."
+- id: b
+  text: "A list of vendor products tested against common attack techniques."
+- id: c
+  text: "A structure for understanding and improving cybersecurity risk."
+- id: d
+  text: "A legal safe harbor that limits liability after a breach."
+answer:
+- c
+explanation:
+  correct: "NIST describes the Cybersecurity Framework as helping organizations to better understand and improve their management of cybersecurity risk. It provides a structure for organizing outcomes and priorities, and it is voluntary guidance rather than a certificate or a legal shield."
+  wrong:
+    a: "The framework is not a mandatory audit standard and does not issue a certificate. A certification audit would use a separate scheme with its own rules and assessor."
+    b: "The framework is not a product list and does not test vendors against attack techniques. It describes outcomes an organization can use to direct its program."
+    d: "The framework does not create a legal safe harbor. Liability depends on law, contracts, and the organization's conduct, not on using a voluntary framework."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security concepts, frameworks, and standards"
+- url: https://www.nist.gov/cyberframework
+  title: NIST Cybersecurity Framework
+  checked: '2027-01-01'
+  expect:
+  - "helping organizations to better understand and improve their management of cybersecurity risk"
+  - "csf 2.0 resource center"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

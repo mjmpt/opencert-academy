@@ -1,0 +1,24 @@
+id: crisc-q-0106
+exam: crisc
+lang: es
+scenario: "Un proyecto de migración de nómina selecciona un control de gestión de accesos privilegiados. La herramienta tiene licencia pero no está desplegada, y el dueño del riesgo pide al profesional marcar el control como implementado en el registro para que una próxima auditoría encuentre el riesgo tratado."
+question: "¿Cómo debe responder el profesional?"
+options:
+- id: a
+  text: "Marcar el control como implementado en el registro de riesgos y agregar una nota de que el despliegue sigue en curso."
+- id: b
+  text: "Reemplazar el control por otro distinto y dejar la evaluación de riesgos sin cambios."
+- id: c
+  text: "Mantener el control marcado como no implementado, mantener el riesgo abierto con un plan de acción y documentar cualquier medida provisional."
+- id: d
+  text: "Aceptar el riesgo sin documentación porque la auditoría es inminente y la herramienta ya tiene licencia para este trimestre."
+explanation:
+  correct: "Implementación significa que el control está operando, no que se haya comprado. El registro honesto es que el control aún no está implementado, que el riesgo sigue abierto y que un plan de acción con fecha cubre el trabajo restante. Cualquier medida provisional, como monitoreo temporal, se registra con sus límites para que el dueño del riesgo pueda decidir si el riesgo residual es tolerable."
+  wrong:
+    a: "Una nota no cambia el estado. Marcar un control no desplegado como implementado tergiversa el riesgo y la evidencia de auditoría."
+    b: "Cambiar el control seleccionado sin revisar la evaluación de riesgos rompe el vínculo entre el riesgo y su tratamiento."
+    d: "Aceptar un riesgo requiere una decisión documentada tomada según el apetito y la tolerancia al riesgo. La presión de tiempo no es una decisión de tratamiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

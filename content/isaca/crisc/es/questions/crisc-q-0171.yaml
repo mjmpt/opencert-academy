@@ -1,0 +1,24 @@
+id: crisc-q-0171
+exam: crisc
+lang: es
+scenario: "Una junta pregunta cómo debe organizar la empresa su programa de ciberseguridad y comparar su estado actual con un estado objetivo. Un consultor propone el NIST Cybersecurity Framework."
+question: "¿Qué declaración describe mejor lo que el marco ofrece a la empresa?"
+options:
+- id: a
+  text: "Un estándar de auditoría obligatorio que produce un certificado para la junta."
+- id: b
+  text: "Una lista de productos de proveedores probados contra técnicas de ataque comunes."
+- id: c
+  text: "Una estructura para comprender y mejorar el riesgo de ciberseguridad."
+- id: d
+  text: "Un puerto seguro legal que limita la responsabilidad después de una brecha."
+explanation:
+  correct: "NIST describe el Cybersecurity Framework como una ayuda para que las organizaciones comprendan mejor y mejoren su gestión del riesgo de ciberseguridad. Proporciona una estructura para organizar resultados y prioridades, y es una guía voluntaria en lugar de un certificado o un escudo legal."
+  wrong:
+    a: "El marco no es un estándar de auditoría obligatorio y no emite un certificado. Una auditoría de certificación usaría un esquema separado con sus propias reglas y evaluador."
+    b: "El marco no es una lista de productos y no prueba proveedores contra técnicas de ataque. Describe resultados que una organización puede usar para dirigir su programa."
+    d: "El marco no crea un puerto seguro legal. La responsabilidad depende de la ley, los contratos y la conducta de la organización, no de usar un marco voluntario."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

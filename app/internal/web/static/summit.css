@@ -482,6 +482,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-vmware-vvf-admin { --tint: #5c8ca7 }
 .scene-aws-security-specialty,
 .scene-cks,
+.scene-crisc,
 .scene-dp-600,
 .scene-dp-700,
 .scene-github-advanced-security,

@@ -1,0 +1,43 @@
+id: crisc-q-0056
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retail chain scans its stores weekly. The vulnerability dashboard shows the total number of open findings fell by 12 percent this quarter, and the CISO presents that as success. The risk committee asks what the number hides."
+question: "Which additional measure would best show whether the program is working?"
+options:
+- id: a
+  text: "The total number of scans completed on schedule during the quarter, compared with the number of assets listed in the scan policy."
+- id: b
+  text: "The count of findings that were closed as risk accepted without a review date."
+- id: c
+  text: "The share of high severity findings past their remediation due date, with repeat findings and median time to fix."
+- id: d
+  text: "The number of vendors that released patches during the quarter compared with last year."
+answer:
+- c
+explanation:
+  correct: "A measure of the program should show whether risk is moving. Overdue high severity findings, repeat findings, and median time to fix reveal whether remediation is timely and durable, not just whether the total count fell."
+  wrong:
+    a: "Scan completion measures activity. A team can complete every scan and still leave critical findings open or stop scanning a noisy subnet."
+    b: "Acceptance without a review date is a governance problem worth tracking, but it is one narrow slice. It does not show whether high severity findings are being fixed on time."
+    d: "Vendor patch releases are outside the organization's control. They do not show whether the organization applied the patches or verified them."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vulnerability management"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

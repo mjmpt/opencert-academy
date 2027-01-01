@@ -1,0 +1,43 @@
+id: crisc-q-0144
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A retail group's roadmap contains one line, replace the ERP by the fourth quarter, with no current-state inventory, no dependency map, and no risk checkpoints. The CFO asks the risk practitioner to approve the roadmap so funding can be released."
+question: "What is the best response?"
+options:
+- id: a
+  text: "Approve the roadmap because the board has already approved the target architecture."
+- id: b
+  text: "Require a current-state baseline, dependency map, and risk checkpoints before approving this transition plan."
+- id: c
+  text: "Convert the roadmap into a detailed project schedule with tasks and assign the ERP vendor as the accountable owner."
+- id: d
+  text: "Reject the roadmap and ask the architecture team to restart the target-state design."
+answer:
+- b
+explanation:
+  correct: "A roadmap manages the transition from a current to a desired organizational state, so it needs a baseline, dependencies, and decision gates. Without them, the board cannot see what must be retired or migrated, which third parties are involved, or where risk will be accepted. NIST SP 800-39 supports a structured, yet flexible approach for managing risk across the organization, which this sequence currently lacks."
+  wrong:
+    a: "Approval of a target state does not validate the sequence, cost, or dependencies. Funding a one-line roadmap leaves the transition assumptions untested."
+    c: "A project schedule is a delivery detail for a defined scope. Turning an unbaselined roadmap into tasks and giving the vendor ownership hides the organization's decisions and risk."
+    d: "The target state may be sound. The defect is in the transition plan, so restarting the architecture does not fix the missing baseline and gates."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology roadmaps and enterprise architecture (ea)"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0021
+exam: crisc
+lang: es
+scenario: "Al equipo de riesgo de un minorista le piden evaluar la exposición de su plataforma de comercio electrónico. El equipo descubre que nadie puede producir una lista completa de servidores, bases de datos y cuentas de nube que usa la plataforma."
+question: "¿Qué debe hacer el equipo primero?"
+options:
+- id: a
+  text: "Descubrir y registrar los activos, luego asignar un dueño y una criticidad a cada uno."
+- id: b
+  text: "Ejecutar un escaneo de vulnerabilidades en toda la red y clasificar los hallazgos por gravedad técnica."
+- id: c
+  text: "Revisar las reglas de firewall de la plataforma en busca de puertos abiertos innecesarios."
+- id: d
+  text: "Pedir al proveedor que confirme qué activos gestiona según el contrato."
+explanation:
+  correct: "NIST SP 800-137 describe el monitoreo continuo como una forma de dar visibilidad sobre los activos de la organización. Sin un registro completo y dueños, un escaneo o una revisión de reglas cubre una población desconocida, así que el descubrimiento y el registro van primero."
+  wrong:
+    b: "Un escaneo solo puede evaluar los hosts que encuentra, y el equipo no puede decir qué hallazgos afectan sistemas críticos sin un registro."
+    c: "Las reglas de firewall son un control en una ruta. No identifican los servidores, bases de datos y cuentas de nube que al equipo le pidieron evaluar."
+    d: "La lista del proveedor cubre solo los activos gestionados por el proveedor. La exposición de la plataforma incluye activos que el minorista posee y opera."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

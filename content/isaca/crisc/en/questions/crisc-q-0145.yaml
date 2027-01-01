@@ -1,0 +1,43 @@
+id: crisc-q-0145
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A service desk closes an incident when the payment page is restored. The same failure returns three times in a month, and the problem record has no owner."
+question: "Which action best addresses the underlying risk?"
+options:
+- id: a
+  text: "Close the problem record because service was restored each time."
+- id: b
+  text: "Increase the incident priority so responders work faster on the next outage."
+- id: c
+  text: "Assign the problem record an owner and fund the cause fix."
+- id: d
+  text: "Add the service to the daily availability report for the board."
+answer:
+- c
+explanation:
+  correct: "An incident restores service, while a problem removes the cause. Three repeats show the cause is still present. Giving the problem record an owner and funding the fix turns the pattern into a treated risk."
+  wrong:
+    a: "Closing the problem record removes the evidence of a recurring cause. Fast restoration does not mean the risk has gone away."
+    b: "Faster response shortens each outage. It does not prevent the next one, because the cause remains unfunded and unowned."
+    d: "Reporting makes the service visible. It does not assign anyone to remove the cause or decide how to treat it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
+  checked: '2027-01-01'
+  expect:
+  - "improve the efficiency and effectiveness of their incident detection, response, and recovery activities"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

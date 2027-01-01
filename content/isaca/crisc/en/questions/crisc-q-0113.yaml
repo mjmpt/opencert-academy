@@ -1,0 +1,48 @@
+id: crisc-q-0113
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk owner delegates a network segmentation action to an IT manager. Nine months later the status is still in progress, the risk owner has not reviewed it, and no milestone has a date."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Set milestone dates with evidence, report slippage to the risk owner, and escalate missed commitments."
+- id: b
+  text: "Transfer the action to another team and keep the current status in the risk register."
+- id: c
+  text: "Accept the residual risk because the work is taking longer than expected and the team is busy with other priorities."
+- id: d
+  text: "Wait for the annual risk review to reassess the action and set new dates at that point."
+answer:
+- a
+explanation:
+  correct: "Delegation does not transfer accountability. The risk owner remains accountable for the risk decision, so the plan needs dated milestones, evidence of progress, and a reporting path that reaches the owner when a date slips. Escalation gives the owner the chance to change the response, fund help, or accept a documented residual risk."
+  wrong:
+    b: "Moving the action without dates or reporting recreates the same problem with a different team."
+    c: "Acceptance is a decision that requires the risk owner's documented judgment against the risk appetite and tolerance. Delay alone is not acceptance."
+    d: "Waiting a year leaves the risk unmanaged and the plan untracked. The plan should be reviewed on its own milestone cycle."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0103
+exam: crisc
+lang: es
+scenario: "Un fabricante adopta una línea base de NIST SP 800-53 para un sistema de recursos humanos en la nube. El proveedor de nube entrega una atestación para su infraestructura compartida, y el equipo del proyecto marca cada control de la línea base como implementado, incluidos los controles que opera el proveedor."
+question: "¿Qué brecha debe abordar el profesional de riesgos antes de aceptar el registro de controles?"
+options:
+- id: a
+  text: "Separar los controles comunes heredados de los controles específicos del sistema y verificar que la evidencia del proveedor cubra cada control heredado."
+- id: b
+  text: "Reemplazar la línea base por un conjunto de controles personalizado construido solo para el sistema de recursos humanos y sus riesgos únicos."
+- id: c
+  text: "Pedir al proveedor que firme la entrada del registro de riesgos del fabricante para cada control heredado antes de que empiece el próximo ciclo de auditoría."
+- id: d
+  text: "Retirar todos los controles heredados del alcance de la evaluación porque el proveedor es dueño de ellos y los opera."
+explanation:
+  correct: "El marco de gestión de riesgos distingue los controles que el sistema hereda de proveedores comunes de los controles que el sistema implementa por sí mismo. La herencia es una afirmación que necesita evidencia. El profesional debe confirmar qué controles son comunes, cuáles son híbridos y cuáles son específicos del sistema, y luego verificar que la atestación del proveedor cubra el alcance heredado antes de marcarlos como implementados."
+  wrong:
+    b: "Una línea base es un punto de partida que se puede adaptar. Reemplazarla por completo descarta decisiones que la organización ya tomó y no es necesario para cerrar la brecha."
+    c: "Un proveedor no es dueño de la decisión de riesgo del fabricante. Una firma en el registro de riesgos no prueba que el control heredado opere para este sistema."
+    d: "Retirar los controles heredados del alcance elimina la necesidad de verificarlos. La organización sigue dependiendo de esos controles, así que la evidencia debe verificarse."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

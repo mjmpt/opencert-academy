@@ -1,0 +1,48 @@
+id: crisc-q-0040
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A healthcare software company has a low tolerance for exposure of patient data. A product team wants to launch a feature that sends scheduling data to a new AI vendor that stores data in another country."
+question: "What is the best next step for the risk practitioner?"
+options:
+- id: a
+  text: "Approve the launch because the feature improves patient scheduling and the vendor has a security certificate."
+- id: b
+  text: "Assess the scenario against the data protection tolerance and present options to the risk owner."
+- id: c
+  text: "Reject the vendor immediately because any cross-border transfer exceeds the company's appetite."
+- id: d
+  text: "Ask the vendor for a completed security questionnaire and close the review when it returns."
+answer:
+- b
+explanation:
+  correct: "The tolerance sets the limit, and the scenario needs a structured assessment of the data flow, the vendor's controls, and the residual exposure. The risk owner then decides whether the exposure fits within tolerance or requires treatment or rejection."
+  wrong:
+    a: "A certificate and a product benefit do not answer the tolerance question. The assessment must show how patient data would be protected and whether the residual exposure is acceptable."
+    c: "Cross-border transfer is not automatically outside appetite. The assessment may find controls that keep exposure within tolerance, or it may find the risk cannot be accepted; the decision belongs to the risk owner."
+    d: "A questionnaire is one input, not the whole review. Closing when it returns skips the analysis of the data flow, the tolerance comparison, and the decision."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: "NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM"
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+- url: https://csrc.nist.gov/glossary/term/risk_tolerance
+  title: "NIST Glossary: risk tolerance"
+  checked: '2027-01-01'
+  expect:
+  - "the level of risk an entity is willing to assume in order to achieve a potential desired result"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

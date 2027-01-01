@@ -1,0 +1,24 @@
+id: crisc-q-0061
+exam: crisc
+lang: es
+scenario: "Una analista de riesgos recién contratada lee una política que dice que la organización realiza una evaluación de riesgos anual. Pregunta qué distingue esa actividad del programa de auditoría interna."
+question: "¿Qué descripción encaja mejor con una evaluación de riesgos?"
+options:
+- id: a
+  text: "Una opinión independiente sobre si los controles están diseñados y operan como se describe, emitida al comité de auditoría después del trabajo de campo."
+- id: b
+  text: "Un escaneo que enumera parches faltantes y desviaciones de configuración en servidores."
+- id: c
+  text: "Un examen sistemático del riesgo mediante procesos, métodos y herramientas disciplinados para apoyar decisiones."
+- id: d
+  text: "Una comprobación de cumplimiento que confirma que cada regulación tiene un responsable nombrado."
+explanation:
+  correct: "NIST define la evaluación de riesgos como un examen sistemático del riesgo mediante procesos, métodos y herramientas disciplinados. Da a quienes deciden una visión estructurada del riesgo para que puedan priorizar y elegir una respuesta."
+  wrong:
+    a: "Eso describe una opinión de auditoría interna. Una auditoría puede alimentar una evaluación, pero su propósito es el aseguramiento independiente sobre el diseño y la operación de controles."
+    b: "Un escaneo reporta hallazgos técnicos contra firmas conocidas. Es un insumo para una evaluación, no el juicio sobre verosimilitud e impacto de negocio."
+    d: "Una comprobación de cumplimiento pregunta si se cumple un requisito y tiene responsable. No examina el riesgo en los procesos ni estima verosimilitud e impacto."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0169
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "An auditor tells a manufacturer that its new program must adopt NIST SP 800-53. The chief information security officer asks the risk practitioner what the publication actually provides."
+question: "Which description matches NIST SP 800-53 Rev. 5?"
+options:
+- id: a
+  text: "A catalog of controls that organizations tailor to their systems."
+- id: b
+  text: "A certification scheme with audit rules for cloud providers."
+- id: c
+  text: "A maturity model that scores governance processes from one to five."
+- id: d
+  text: "A set of legal requirements that replace national privacy law."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-53 Rev. 5 is a catalog of security and privacy controls for information systems and organizations. The publication describes the controls as flexible and customizable, applied through an organization-wide process to manage risk. The team still selects and tailors the controls for its own systems."
+  wrong:
+    b: "The publication is not a certification scheme and does not issue certificates. It is a control catalog that an organization uses inside its own risk management process."
+    c: "A maturity model scores process capability. NIST SP 800-53 lists controls and control enhancements; it does not assign maturity levels."
+    d: "The catalog is not a law and does not replace privacy legislation. It provides controls that can help meet requirements, and the legal obligations come from the applicable authorities."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security concepts, frameworks, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

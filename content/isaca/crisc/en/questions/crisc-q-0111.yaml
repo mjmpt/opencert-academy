@@ -1,0 +1,48 @@
+id: crisc-q-0111
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A city government's risk register records that a legacy permits system will be migrated to a supported platform. The entry contains the word mitigate and a risk score, but no other detail."
+question: "What must be added to turn the entry into a risk action plan?"
+options:
+- id: a
+  text: "A longer description of every threat that could affect the legacy permits system, its users, and its supporting infrastructure."
+- id: b
+  text: "Named actions with owners, due dates, dependencies, and the evidence that will show completion."
+- id: c
+  text: "A statement that management accepts the risk if the migration fails or slips past its date."
+- id: d
+  text: "A list of every control in the vendor's product catalog with a note on each one."
+answer:
+- b
+explanation:
+  correct: "A risk action plan converts the selected response into commitments the organization can execute and track. That means specific actions, an owner for each, dates, dependencies, and the evidence that will prove completion. Without those fields, the register records an intention rather than a plan."
+  wrong:
+    a: "Threat detail supports the risk assessment. It does not schedule or assign the migration work."
+    c: "Risk acceptance is a different response. It cannot substitute for a plan to implement the mitigation already selected."
+    d: "A product catalog is a menu of possible controls. It does not assign work, dates, or evidence for this risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk treatment the process of selection and implementation of measures to modify risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

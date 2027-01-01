@@ -1,0 +1,24 @@
+id: crisc-q-0086
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de un banco nombra a la jefa de operaciones de sucursales como dueña del riesgo de fraude en manejo de efectivo y a la gerente de operaciones de seguridad como dueña del control de monitoreo por cámaras. Después de un incidente, un auditor pregunta quién responde por si se probó el calendario de retención de cámaras."
+question: "¿Quién debe responder por la prueba del calendario de retención de cámaras?"
+options:
+- id: a
+  text: "La jefa de operaciones de sucursales, porque posee el riesgo de fraude."
+- id: b
+  text: "La gerente de operaciones de seguridad, porque posee el control."
+- id: c
+  text: "El comité de auditoría interna, porque revisa las pérdidas por fraude."
+- id: d
+  text: "El personal de sucursal, porque opera las cámaras todos los días."
+explanation:
+  correct: "El dueño del control responde por las decisiones relacionadas con controles, incluido si el control está implementado y operando. El calendario de retención de cámaras es un control, así que su prueba recae en la gerente de operaciones de seguridad."
+  wrong:
+    a: "La jefa de operaciones de sucursales posee el riesgo de fraude y la decisión de aceptar o tratar la exposición. No posee la operación y la prueba del control de cámaras."
+    c: "El comité de auditoría revisa resultados y cuestiona a la gerencia. No posee el control ni realiza su prueba."
+    d: "El personal de sucursal puede usar las cámaras, pero la operación diaria no lo hace responsable del calendario de retención ni de su evidencia de prueba."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

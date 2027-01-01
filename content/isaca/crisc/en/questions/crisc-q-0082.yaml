@@ -1,0 +1,43 @@
+id: crisc-q-0082
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital's imaging server runs an application that cannot be patched until the vendor releases a fix next quarter. The security team proposes placing the server on an isolated segment, blocking internet access, and allowing logins only through a jump host while the server stays in clinical use."
+question: "Which risk response option best describes the proposed change?"
+options:
+- id: a
+  text: "Mitigation, because the new controls lower the likelihood of exploitation."
+- id: b
+  text: "Avoidance, because isolating the server removes it from the main network."
+- id: c
+  text: "Transfer, because the network team accepts responsibility for the remaining exposure."
+- id: d
+  text: "Acceptance, because the server remains in service without the vendor patch."
+answer:
+- a
+explanation:
+  correct: "Isolation, blocked internet access, and restricted logins are countermeasures that reduce the chance of exploitation while the server stays in use. That is mitigation, and residual risk remains."
+  wrong:
+    b: "Avoidance would retire the system or stop the activity that creates the risk. The server continues to provide clinical imaging."
+    c: "Transfer requires another party to take on part of the financial consequence, usually through insurance or a contract. An internal team accepting responsibility is not a transfer."
+    d: "The team is adding controls rather than choosing to bear the exposure unchanged. The server staying in service does not make the response an acceptance."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk mitigation the management of risk through the use of countermeasures and controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

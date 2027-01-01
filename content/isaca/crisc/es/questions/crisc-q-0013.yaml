@@ -1,0 +1,24 @@
+id: crisc-q-0013
+exam: crisc
+lang: es
+scenario: "La política de seguridad de la información de un minorista dice que los datos de pago de clientes deben protegerse. A un nuevo gerente de seguridad le piden escribir un documento que declare qué métodos de cifrado son obligatorios para la plataforma de pagos."
+question: "¿Qué tipo de documento debe producir el gerente?"
+options:
+- id: a
+  text: "Un procedimiento que enumere los pasos para configurar la plataforma de pagos."
+- id: b
+  text: "Una guía que recomiende métodos de cifrado preferidos para los equipos."
+- id: c
+  text: "Un objetivo de control que describa el resultado deseado para proteger los datos de pago."
+- id: d
+  text: "Un estándar que fije los requisitos y valores de cifrado obligatorios."
+explanation:
+  correct: "Un estándar declara qué debe ser verdad en términos obligatorios, para que un sistema se pueda verificar contra él. El gerente necesita fijar los métodos y valores de cifrado requeridos."
+  wrong:
+    a: "Un procedimiento explica cómo una persona realiza un paso. Los pasos de configuración vienen después de elegir el requisito obligatorio."
+    b: "Una guía es una recomendación, no un requisito obligatorio. Los equipos podrían desviarse sin aprobación."
+    c: "Un objetivo de control declara el resultado o propósito deseado. Describe el resultado, no los métodos y valores específicos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0122
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk team presents 60 key risk indicators to the board each quarter. The pack is 40 pages, most indicators are green, and the board rarely discusses any of them."
+question: "What is the best improvement?"
+options:
+- id: a
+  text: "Add more indicators so the board can see the full risk profile and the trends behind it."
+- id: b
+  text: "Reduce the set to measures tied to the top risk scenarios, each with a threshold and a response, and report exceptions."
+- id: c
+  text: "Change the dashboard colors so the red indicators stand out during the meeting."
+- id: d
+  text: "Report only lagging incident counts because they are easier to understand and verify."
+answer:
+- b
+explanation:
+  correct: "A metric set earns attention when each measure answers a decision question. A smaller set tied to the top scenarios, with thresholds and defined responses, tells the board what changed and what action is needed. Exceptions focus the discussion where risk is outside tolerance."
+  wrong:
+    a: "More indicators increase the volume without improving the connection to decisions."
+    c: "Color changes affect presentation. They do not fix the lack of thresholds, owners, and responses."
+    d: "Lagging counts arrive after the event and do not give the board early warning. Replacing leading indicators with incident counts reduces the value of the pack."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: "NIST Glossary: key risk indicator"
+  checked: '2027-01-01'
+  expect:
+  - "a metric used to measure risk"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

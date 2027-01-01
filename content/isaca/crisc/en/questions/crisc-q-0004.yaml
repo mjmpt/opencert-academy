@@ -1,0 +1,43 @@
+id: crisc-q-0004
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A manufacturer's board approves a goal to double online sales in two years. The risk team finds that the e-commerce platform depends on a single payment provider whose contract expires in 14 months and whose outage last year lasted nine hours. The platform owner says the provider is cheap and switching is disruptive."
+question: "How should the risk team frame this issue for the board?"
+options:
+- id: a
+  text: "As a vendor performance problem, because the provider missed a service level and the platform owner already owns the relationship."
+- id: b
+  text: "As a risk to the online sales goal, with the outage history and contract date as evidence and a decision requested."
+- id: c
+  text: "As a procurement issue, because the contract expiry sits with the purchasing team and its renewal calendar."
+- id: d
+  text: "As a technical redundancy gap, because the platform lacks a second payment integration and failover test."
+answer:
+- b
+explanation:
+  correct: "The issue matters because it can move the online sales goal. Framing it that way gives the board the evidence, the outage history and the contract date, and a clear decision about a second provider. That is the connection NIST SP 800-39 draws between risk management and mission objectives."
+  wrong:
+    a: "Vendor performance is a fact, not the decision the board needs. Naming a responsible owner does not show how an outage would affect the sales goal."
+    c: "Contract expiry is a date, not a risk statement. The purchasing calendar does not capture the impact of a nine-hour outage on online sales."
+    d: "A missing second integration describes a technical gap. The board needs the business consequence and the decision, not only the architecture issue."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

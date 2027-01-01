@@ -1,0 +1,43 @@
+id: crisc-q-0177
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A new privacy lead asks whether the NIST Privacy Framework is a certification that her retailer can display to customers. The board wants proof that the company manages privacy risk."
+question: "Which answer correctly describes the NIST Privacy Framework?"
+options:
+- id: a
+  text: "A voluntary tool for identifying and managing privacy risk."
+- id: b
+  text: "A mandatory regulation enforced by national data authorities."
+- id: c
+  text: "A certification scheme for privacy officers and auditors."
+- id: d
+  text: "A set of encryption standards for personal data at rest."
+answer:
+- a
+explanation:
+  correct: "NIST describes the Privacy Framework as a voluntary tool developed with stakeholders to help organizations identify and manage privacy risk. It is guidance an organization can adopt, not a certificate or a regulation."
+  wrong:
+    b: "The framework is voluntary and is not enforced by a regulator. Legal obligations come from the applicable privacy laws and regulations, not from this framework."
+    c: "The framework does not certify people or organizations. It offers a structure for managing privacy risk, and a certification would need a separate scheme with its own rules."
+    d: "The framework is broader than encryption. It addresses how an organization understands and manages privacy risk across data processing, not only how data is stored."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://www.nist.gov/privacy-framework
+  title: NIST Privacy Framework
+  checked: '2027-01-01'
+  expect:
+  - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

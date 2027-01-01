@@ -1,0 +1,48 @@
+id: crisc-q-0114
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A hospital completes a risk action plan by deploying new firewall rules and a network monitoring tool. The project manager asks the risk practitioner to close the risk entry because the project is finished."
+question: "What should the practitioner do before closing the entry?"
+options:
+- id: a
+  text: "Confirm that the purchase orders for the firewall and monitoring tool were paid in full."
+- id: b
+  text: "Ask the project manager to confirm that all project tasks are complete and signed off."
+- id: c
+  text: "Verify that the response was executed as planned, test the control, and confirm residual risk is within tolerance."
+- id: d
+  text: "Close the entry at project go-live and reopen it if an incident occurs during the next audit period."
+answer:
+- c
+explanation:
+  correct: "Closure depends on risk reduction, not project completion. The practitioner should confirm the planned actions happened, check that the control operates, and re-score the residual risk against the risk tolerance. If the residual risk is still above tolerance, the plan stays open with a further response or a documented acceptance decision."
+  wrong:
+    a: "Payment shows that equipment was bought. It does not show that the rules were configured or that the risk changed."
+    b: "Task completion is the project manager's view of delivery. It is not independent evidence that the control works or that the residual risk is acceptable."
+    d: "Closing at go-live leaves the risk unverified until an incident proves the control failed. Validation belongs before closure."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "validate that risk responses have been executed according to risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "residual risk the remaining risk after management has implemented a risk response"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

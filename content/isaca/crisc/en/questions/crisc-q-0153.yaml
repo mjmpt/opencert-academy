@@ -1,0 +1,43 @@
+id: crisc-q-0153
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's marketing team keeps customer extracts with names and account numbers on a shared drive years after the retention period. The team says the files are convenient for campaign planning."
+question: "What is the most appropriate first step?"
+options:
+- id: a
+  text: "Encrypt the shared drive and leave the existing extracts in place."
+- id: b
+  text: "Ask the marketing team to delete the whole drive."
+- id: c
+  text: "Move the extracts to the data warehouse for safekeeping."
+- id: d
+  text: "Inventory the copies, name an owner, and apply retention."
+answer:
+- d
+explanation:
+  correct: "The risk starts with copies that nobody tracks and a retention rule that is not applied. Inventorying the copies, assigning an owner, and applying the retention schedule removes the data that should not be held."
+  wrong:
+    a: "Encryption reduces one exposure. It leaves records that are past retention in place, so the privacy and retention problem remains."
+    b: "Deleting the whole drive may destroy records that must be kept and does not address other copies. A retention decision needs scope, not a blanket deletion."
+    c: "Moving the data changes its location, not its age or purpose. The extracts would still be held beyond the retention period without an owner."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "pii should be protected from inappropriate access, use, and disclosure"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

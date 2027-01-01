@@ -1,0 +1,24 @@
+id: crisc-q-0100
+exam: crisc
+lang: es
+scenario: "Una empresa de logística quiere detectar cambios no autorizados en los binarios de sus servidores de almacén. El equipo de plataforma despliega una herramienta que alerta cuando cambia un binario monitoreado y envía la alerta a la cola de operaciones para revisión."
+question: "¿Qué tipo de control representa esta herramienta?"
+options:
+- id: a
+  text: "Preventivo, porque la alerta detiene el cambio antes de que surta efecto."
+- id: b
+  text: "Correctivo, porque la alerta restaura el binario a su versión aprobada."
+- id: c
+  text: "Directivo, porque la alerta dice al personal qué cambios están permitidos."
+- id: d
+  text: "Detectivo, porque la alerta identifica un cambio después de que ocurre."
+explanation:
+  correct: "La herramienta encuentra y reporta un cambio después de que ocurre. Identificar un evento o desviación para revisión es la función de un control detectivo."
+  wrong:
+    a: "Un control preventivo bloquea el cambio antes de que ocurra, como una compuerta de aprobación o un sistema de archivos de solo lectura. La alerta no detiene el cambio."
+    b: "Un control correctivo restaura el estado deseado, como reinstalar el binario aprobado. La herramienta solo alerta."
+    c: "Un control directivo fija la regla, como una política de cambios. La alerta reporta una condición; no declara la regla."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

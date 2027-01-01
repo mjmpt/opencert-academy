@@ -1,0 +1,24 @@
+id: crisc-q-0047
+exam: crisc
+lang: es
+scenario: "Una aseguradora especializada tiene un registro de eventos con 900 entradas para el año. El director de riesgos pide un resumen trimestral para el consejo que muestre dónde está cambiando el riesgo, no una lista de cada ticket."
+question: "¿Qué resumen cumple mejor la solicitud?"
+options:
+- id: a
+  text: "Un recuento de las 900 entradas por mes, con las diez más antiguas aún abiertas."
+- id: b
+  text: "Una lista de los cinco incidentes más grandes por costo, con el equipo responsable nombrado."
+- id: c
+  text: "Una tabla de categorías de eventos con recuentos, totales de pérdidas y cuasi incidentes, tasas de repetición y movimiento frente al trimestre anterior."
+- id: d
+  text: "Un mapa de calor de las puntuaciones actuales del registro de riesgos sin recuentos de eventos, porque las puntuaciones ya reflejan incidentes del año anterior."
+explanation:
+  correct: "Un resumen para el consejo debe agregar eventos en categorías y mostrar movimiento frente a un período anterior. Los recuentos, los totales de pérdidas y cuasi incidentes y las tasas de repetición permiten al lector ver dónde está cambiando la frecuencia o el impacto y qué causas necesitan una decisión."
+  wrong:
+    a: "Un recuento mensual y una lista de los elementos abiertos más antiguos muestran volumen y antigüedad. No muestran qué categorías están cambiando ni qué causas se repiten."
+    b: "Los cinco incidentes más grandes por costo muestran solo pérdidas realizadas. Omiten cuasi incidentes y frecuencia, y no pueden mostrar si una categoría está mejorando."
+    d: "Las puntuaciones del registro son una estimación que puede estar obsoleta. No reemplazan la evidencia de eventos, y un mapa de calor sin recuentos de eventos no puede mostrar movimiento en frecuencia o actividad de cuasi incidentes."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

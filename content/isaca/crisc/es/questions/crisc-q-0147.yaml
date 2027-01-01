@@ -1,0 +1,24 @@
+id: crisc-q-0147
+exam: crisc
+lang: es
+scenario: "El informe mensual de parches de un banco dice que el 96 por ciento de los servidores cumple. Las actualizaciones faltantes están en la pasarela de pago expuesta a internet, y la herramienta de parches muestra un despliegue exitoso mientras el servidor no se ha reiniciado."
+question: "¿Qué debe recomendar primero el profesional?"
+options:
+- id: a
+  text: "Aceptar el resultado del 96 por ciento porque supera el objetivo mensual de cumplimiento."
+- id: b
+  text: "Mover la pasarela a la red interna y cerrar el hallazgo."
+- id: c
+  text: "Comprar una nueva herramienta de gestión de parches con mejores informes."
+- id: d
+  text: "Informar la cobertura por nivel de activo y verificar los parches de la pasarela."
+explanation:
+  correct: "El riesgo de parches depende de qué activos carecen de actualizaciones y si la actualización está activa. Una pasarela que no se ha reiniciado puede seguir vulnerable. Informe la cobertura por nivel de activo y verifique la instalación en el host expuesto."
+  wrong:
+    a: "Un porcentaje agregado oculta los activos que más importan. Un objetivo cumplido en papel no muestra que la pasarela expuesta esté protegida."
+    b: "Mover el host no lo parchea, y un servicio expuesto a internet puede no ser movible sin romper el negocio. La exposición permanece."
+    c: "La herramienta ya informa un despliegue. El problema es de interpretación y verificación, no de una función de informes faltante."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0164
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A tabletop exercise for a payroll outage reveals that the recovery plan assumes the identity team is available on weekends, that the backup encryption key is held by one retired engineer, and that the payroll vendor's recovery time is not in any contract."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Record the dependencies and gaps, assign owners, and update the plan and contracts."
+- id: b
+  text: "Move the next payroll cycle to a manual process until the plan is rewritten."
+- id: c
+  text: "Remove the identity team from the plan and rely on the vendor's standard support."
+- id: d
+  text: "Repeat the exercise with the identity team present so the result is valid."
+answer:
+- a
+explanation:
+  correct: "The exercise did its job: it found dependencies and response gaps that the plan does not cover. The next step is to record each gap, give it an owner, and update the plan and the vendor contract. The gaps then become tracked actions and can be retested at the next exercise."
+  wrong:
+    b: "A manual payroll run may be a useful workaround, but switching the next cycle is an operational decision made before the gaps are understood. The first need is a corrected plan and assigned owners."
+    c: "Removing the identity team from the plan hides a real dependency. The service still needs identity, and the plan should state how that support is reached outside normal hours."
+    d: "Repeating the exercise without fixing anything produces the same gaps. The first exercise result is valid as a finding, and a retest should follow the corrective actions."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "facilitate tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - "contingency plan"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

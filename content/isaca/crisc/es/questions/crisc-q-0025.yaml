@@ -1,0 +1,24 @@
+id: crisc-q-0025
+exam: crisc
+lang: es
+scenario: "Un comité de riesgos de un consejo hospitalario recibe un registro trimestral de 60 vulnerabilidades técnicas con puntuaciones de gravedad y fechas de remediación. El presidente pregunta qué asuntos podrían detener el plan de tres años para trasladar la mitad de la atención ambulatoria al entorno en línea."
+question: "¿Qué debe aportar el equipo de riesgos para que el comité pueda usar el registro en su decisión?"
+options:
+- id: a
+  text: "Una única lista consolidada ordenada por puntuación de gravedad y agrupada por responsable del sistema."
+- id: b
+  text: "Una recomendación de que el director de seguridad de la información sea dueño de todas las decisiones de riesgo tecnológico."
+- id: c
+  text: "Una visión consolidada vinculada al objetivo de atención en línea, con concentraciones y decisiones."
+- id: d
+  text: "Una copia del informe de escaneo de vulnerabilidades con las fechas de remediación eliminadas."
+explanation:
+  correct: "El comité necesita una visión empresarial: riesgos consolidados desde el nivel de sistema, vinculados al objetivo de atención en línea y presentados con las decisiones que requieren. NIST IR 8286 describe la consolidación de medidas de riesgo al nivel empresarial y el uso de registros de riesgos para exponer el riesgo de ciberseguridad de modo que reciba atención en la ERM."
+  wrong:
+    a: "Una lista consolidada de gravedad sigue siendo un inventario técnico. Ordenar y agrupar no conecta las entradas con el objetivo ni muestra qué decisiones debe tomar el consejo."
+    b: "Asignar cada decisión tecnológica al CISO quita la propiedad a los líderes de negocio. La ERM mantiene la propiedad del riesgo en las personas responsables del objetivo."
+    d: "Eliminar las fechas hace la lista menos útil. El comité necesita el estado actual de remediación y el contexto de negocio, no un informe con campos clave eliminados."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

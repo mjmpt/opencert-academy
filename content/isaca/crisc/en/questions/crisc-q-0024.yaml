@@ -1,0 +1,43 @@
+id: crisc-q-0024
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A manufacturer's configuration management database lists 4,000 assets with model numbers and locations. The risk team cannot prioritize patching because the database does not say which assets support the company's order-to-cash process or who owns them."
+question: "Which improvement would best help the risk team prioritize?"
+options:
+- id: a
+  text: "Add a network discovery scan to find assets missing from the database."
+- id: b
+  text: "Link each asset to the business process it supports and assign an accountable owner."
+- id: c
+  text: "Increase the frequency of vulnerability scans from monthly to weekly across all network segments."
+- id: d
+  text: "Move the database to a cloud platform so that it can hold more attributes."
+answer:
+- b
+explanation:
+  correct: "Prioritization needs to know which assets support critical processes and who decides for them. The ISACA glossary describes enterprise architecture as a description of the fundamental underlying design of the business system components, and linking assets to processes and owners supplies that business context."
+  wrong:
+    a: "Discovery improves completeness. The database already has 4,000 assets; the missing element is business criticality and ownership."
+    c: "More frequent scans produce more findings. Without knowing which assets support order-to-cash, the team still cannot rank the work."
+    d: "A different platform stores the same attributes. The gap is the data model and ownership, not storage capacity."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

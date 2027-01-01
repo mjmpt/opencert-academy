@@ -1,0 +1,24 @@
+id: crisc-q-0095
+exam: crisc
+lang: es
+scenario: "Una terminal de almacén heredada no puede soportar autenticación multifactor y el reemplazo no está financiado. La directora de seguridad de la información aprueba mantener la terminal en una red aislada con revisión diaria de registros durante 90 días. El dueño del riesgo acepta la exposición restante."
+question: "¿Cómo debe registrarse la aprobación?"
+options:
+- id: a
+  text: "Como una exención porque la terminal nunca cumplirá el requisito."
+- id: b
+  text: "Como un hallazgo que se puede cerrar una vez configurado el aislamiento."
+- id: c
+  text: "Como una excepción con plazo, controles compensatorios y un dueño de riesgo nombrado."
+- id: d
+  text: "Como una transferencia de riesgo al equipo de red que opera la terminal."
+explanation:
+  correct: "La organización está permitiendo una desviación temporal del requisito, con controles compensatorios, una fecha de fin y un dueño que acepta la exposición residual. Eso es una excepción."
+  wrong:
+    a: "Una exención no tiene vencimiento natural y registra que un requisito no aplica o no se cumplirá. Esta aprobación se limita a 90 días y está ligada a un reemplazo."
+    b: "La brecha subyacente no se corrige con el aislamiento. Cerrar un hallazgo ocultaría que la terminal sigue sin poder cumplir el requisito."
+    d: "El equipo de red opera la terminal, pero una asignación interna no mueve el riesgo a otra parte mediante un seguro o un contrato."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

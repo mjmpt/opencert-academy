@@ -1,0 +1,48 @@
+id: crisc-q-0080
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A team assesses a new approval control as effective because its design document describes a mandatory second review. Later sampling finds that the second review was skipped in 30 percent of sampled cases. The team still uses the design assessment for its residual score."
+question: "What is the main problem with the residual score?"
+options:
+- id: a
+  text: "The inherent assessment was never approved by the control owner."
+- id: b
+  text: "Residual risk reflects control design, not evidence of operating effectiveness."
+- id: c
+  text: "The sample size was too small to support any conclusion about the control."
+- id: d
+  text: "The control should be classified as preventive rather than detective."
+answer:
+- b
+explanation:
+  correct: "Residual risk depends on how the response actually operates. The sampling shows the second review was skipped, so the design document alone cannot support the residual reduction claimed in the score."
+  wrong:
+    a: "Approval of the inherent assessment is a governance step. The scenario's issue is the gap between the design and what happened in practice."
+    c: "The sample found skipped reviews, which is evidence of an operating problem. The size of the sample does not make the design assessment a substitute for operating evidence."
+    d: "Changing the control category does not address the skipped reviews. Whether preventive or detective, the control has to operate as designed for the residual estimate to hold."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - conducting risk assessments of federal information systems and organizations
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

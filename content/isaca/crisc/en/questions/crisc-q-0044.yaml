@@ -1,0 +1,43 @@
+id: crisc-q-0044
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A multinational manufacturer finds that a new regulation requires controls its current framework baseline does not cover. The compliance team asks the risk practitioner to respond before the next audit."
+question: "What should the risk practitioner do first?"
+options:
+- id: a
+  text: "Update the policy to state that the company complies with the regulation and notify the board."
+- id: b
+  text: "Wait for the audit to confirm the gap before assigning any remediation work."
+- id: c
+  text: "Apply the framework baseline without change and document that the regulation is new."
+- id: d
+  text: "Assess the gap against the obligation, prioritize by risk, and plan remediation with owners and dates."
+answer:
+- d
+explanation:
+  correct: "The practitioner should compare current practice with the new obligation, assess the size of the gap, and turn it into a tracked plan with owners and dates. NIST SP 800-37 describes a plan of action and milestones for this kind of remediation tracking."
+  wrong:
+    a: "A policy statement does not create the controls. Claiming compliance before the gap is closed misleads the board and the auditor."
+    b: "Waiting for the audit delays treatment. The risk practitioner already knows there is a gap and should assess and plan before the audit confirms it."
+    c: "Keeping the old baseline leaves the new requirement unaddressed. The framework is a reference, and the regulation adds an obligation that must be mapped and treated."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "evaluate alignment of business practices with risk management frameworks, standards, and regulations"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

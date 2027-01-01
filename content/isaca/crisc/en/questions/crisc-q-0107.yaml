@@ -1,0 +1,48 @@
+id: crisc-q-0107
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "An internal auditor must test whether a monthly bank reconciliation control operated throughout the year. The auditor has the reconciliation policy, the control description, and access to the reconciliation files."
+question: "Which procedure gives the strongest evidence of operating effectiveness?"
+options:
+- id: a
+  text: "Inspect a sample of reconciliations from across the year and reperform the matching step."
+- id: b
+  text: "Read the reconciliation policy and confirm that it requires a monthly reconciliation and sign-off."
+- id: c
+  text: "Ask the reconciliation supervisor whether the control was performed each month and whether any exceptions were found."
+- id: d
+  text: "Review the control description in the risk register and confirm that the owner is assigned and trained."
+answer:
+- a
+explanation:
+  correct: "Operating effectiveness is shown by evidence from the period that the control ran as described. A sample drawn across the year, combined with reperformance of the matching step, tests whether the work happened and whether it produced the right result. Inspection alone can be weak, but paired with reperformance it tests both the record and the operation."
+  wrong:
+    b: "The policy shows what should happen, not what did happen during the year."
+    c: "Inquiry gives the supervisor's view. It is useful context but does not prove that each reconciliation was performed."
+    d: "The control description and owner identify the control and accountability. Neither is evidence of operation."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "assessment procedures, executed at various phases of the system development life cycle"
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: '2027-01-01'
+  expect:
+  - "planning and conducting technical information security tests and examinations, analyzing findings, and developing mitigation strategies"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0009
+exam: crisc
+lang: es
+scenario: "Una analista de riesgo en una cooperativa de crédito se entera de que un proveedor accedió a registros de socios sin la aprobación requerida. El informe trimestral de riesgo vence mañana, y el gerente de la analista sugiere dejar el asunto fuera hasta que se confirmen los hechos."
+question: "¿Qué debe hacer la analista?"
+options:
+- id: a
+  text: "Dejar el asunto fuera del informe e investigar en silencio hasta que se confirme cada hecho."
+- id: b
+  text: "Informar los hechos conocidos a las partes apropiadas y anotar qué se sigue confirmando."
+- id: c
+  text: "Plantear el asunto al gerente de cuenta del proveedor y dejar que el proveedor decida qué divulgar."
+- id: d
+  text: "Esperar al próximo trimestre para que el informe incluya la investigación completa."
+explanation:
+  correct: "El Código de Ética Profesional de ISACA exige revelar todos los hechos significativos conocidos por el profesional y exige informar a las partes apropiadas los resultados del trabajo realizado. Informar lo que se sabe, con las preguntas abiertas declaradas, cumple ambas obligaciones."
+  wrong:
+    a: "Dejar fuera un hecho conocido distorsiona el informe. Confirmar los detalles no excusa retener lo que ya se sabe."
+    c: "El proveedor no es la parte apropiada para decidir qué informa la cooperativa de crédito. La obligación de la analista corre hacia la gobernanza de la organización y el dueño del riesgo."
+    d: "Un trimestre es tiempo suficiente para que la exposición persista sin control. El código no permite retrasar el informe de un hecho significativo para completar una investigación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

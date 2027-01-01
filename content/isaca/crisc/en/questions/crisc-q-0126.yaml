@@ -1,0 +1,48 @@
+id: crisc-q-0126
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A utility's weekly key control indicator for access removal has reported 100 percent completion for nine months. In one week it falls to 55 percent. The identity manager asks the risk practitioner whether to declare a control failure and open a major incident."
+question: "What should the risk practitioner do first?"
+options:
+- id: a
+  text: "Declare a control failure and open a major incident because the threshold has been crossed."
+- id: b
+  text: "Check the data source and population count for completeness before treating the drop as a failure."
+- id: c
+  text: "Suspend the access removal process until the indicator returns to its previous level."
+- id: d
+  text: "Raise the threshold so the indicator returns to green and revisit the measure at the next quarterly test."
+answer:
+- b
+explanation:
+  correct: "A sudden move in a control indicator can come from a control failure, a measurement problem, or a change in the population. The first step is to verify that the feed and denominator are sound. If the data is complete, the exception process can start; if it is not, the indicator is stale and the data issue is the finding."
+  wrong:
+    a: "A threshold breach is a prompt to investigate, not proof of control failure. Opening a major incident on unverified data can waste response effort."
+    c: "Suspending an operating control on an unverified indicator stops the work the control is meant to protect."
+    d: "Changing the threshold to make the number green hides the signal and delays the check."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0085
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retailer's risk register records the response 'mitigate' for a payment card exposure. The entry has no control description, no owner, no target date, and no evidence. An auditor asks the risk practitioner to show that the response was executed."
+question: "What is the most accurate assessment of the register entry?"
+options:
+- id: a
+  text: "The response should be changed to acceptance because no mitigation work was funded."
+- id: b
+  text: "The risk score is too high for a mitigation response to be credible."
+- id: c
+  text: "The entry has a label but no action, owner, date, or evidence."
+- id: d
+  text: "The entry belongs in the audit team's issue log rather than the risk register."
+answer:
+- c
+explanation:
+  correct: "A response record has to show what will change, who owns the work, when it will be done, and what evidence will prove it. The word mitigate alone records no decision and cannot be tested."
+  wrong:
+    a: "Nothing in the entry shows that the owner chose to bear the risk. Acceptance is a separate decision with its own approval and review date."
+    b: "The size of the score does not determine whether a response is valid. A high score can still call for mitigation if the controls and funding are real."
+    d: "An auditor may raise a finding about the record, but the missing response detail is a risk register quality problem. Moving the entry does not create the missing decision."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk mitigation the management of risk through the use of countermeasures and controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

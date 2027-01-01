@@ -1,0 +1,43 @@
+id: crisc-q-0121
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A control requires a quarterly review of privileged access. The control owner wants a measure that shows whether the review is weakening between formal tests."
+question: "Which measure is the best key control indicator?"
+options:
+- id: a
+  text: "Number of employees who completed the annual security awareness training module before the deadline."
+- id: b
+  text: "Total number of privileged accounts in the directory and the systems they can access."
+- id: c
+  text: "Number of security incidents reported to the service desk during the quarter."
+- id: d
+  text: "Percentage of privileged access reviews completed by the due date with approver sign-off."
+answer:
+- d
+explanation:
+  correct: "A key control indicator measures the effectiveness of a control and can signal a failure or weakness. Timely completion with documented sign-off directly reflects whether the review control is operating. A drop in the percentage gives the control owner time to intervene before the next formal test."
+  wrong:
+    a: "Training completion measures an awareness activity. It does not show whether the access review control is working."
+    b: "The number of privileged accounts shows exposure size, not whether the review control operated."
+    c: "Incident counts are an outcome measure. They do not indicate the health of the access review control."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

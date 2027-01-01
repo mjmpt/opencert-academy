@@ -1,0 +1,44 @@
+id: crisc-q-0166
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A marketing team wants to send customer emails and purchase history to an external generative assistant so it can draft campaign copy. The vendor's standard terms allow it to use submitted content to improve its models."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Assess the data flow and set pilot limits and contract terms before sending data."
+- id: b
+  text: "Approve the pilot because the vendor is a well-known provider with a security page."
+- id: c
+  text: "Reject the use of generative assistants permanently for all marketing work."
+- id: d
+  text: "Ask the vendor to sign a confidentiality agreement and start the pilot immediately."
+answer:
+- a
+explanation:
+  correct: "An emerging technology review starts with the use case and the data flow. The practitioner should establish what data would leave, what the vendor may do with it, and which limits apply before any transfer. NIST guidance on artificial intelligence risk management is voluntary and helps organizations manage risks associated with these systems, which is the work this first step supports."
+  wrong:
+    b: "A known brand and a security page are not evidence about this use case. The vendor's terms still allow training on submitted content, which is the risk that needs a decision."
+    c: "A blanket rejection treats the technology as unassessable and ignores possible value. The organization can bound the pilot, limit the data, and test the use case before deciding."
+    d: "A confidentiality agreement helps, but it may not cover model training, retention, access, or deletion. Starting the pilot before those terms are settled leaves the data flow uncontrolled."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "emerging technologies"
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "manage risks associated with"
+  - "voluntary artificial intelligence risk management framework (ai rmf 1.0, or framework 1.0)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

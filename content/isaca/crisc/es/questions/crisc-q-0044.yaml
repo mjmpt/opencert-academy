@@ -1,0 +1,24 @@
+id: crisc-q-0044
+exam: crisc
+lang: es
+scenario: "Un fabricante multinacional descubre que una nueva regulación exige controles que su línea base actual de marco no cubre. El equipo de cumplimiento pide al profesional de riesgos responder antes de la próxima auditoría."
+question: "¿Qué debe hacer primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Actualizar la política para declarar que la empresa cumple la regulación y notificar al consejo."
+- id: b
+  text: "Esperar a que la auditoría confirme la brecha antes de asignar cualquier trabajo de remediación."
+- id: c
+  text: "Aplicar la línea base del marco sin cambios y documentar que la regulación es nueva."
+- id: d
+  text: "Evaluar la brecha frente a la obligación, priorizar por riesgo y planificar la remediación con responsables y fechas."
+explanation:
+  correct: "El profesional debe comparar la práctica actual con la nueva obligación, evaluar el tamaño de la brecha y convertirla en un plan rastreado con responsables y fechas. NIST SP 800-37 describe un plan de acción e hitos para este tipo de seguimiento de remediación."
+  wrong:
+    a: "Una declaración de política no crea los controles. Afirmar cumplimiento antes de cerrar la brecha engaña al consejo y al auditor."
+    b: "Esperar a la auditoría retrasa el tratamiento. El profesional de riesgos ya sabe que hay una brecha y debe evaluar y planificar antes de que la auditoría la confirme."
+    c: "Mantener la línea base antigua deja el nuevo requisito sin atender. El marco es una referencia, y la regulación añade una obligación que debe asignarse y tratarse."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

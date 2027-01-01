@@ -1,0 +1,48 @@
+id: crisc-q-0128
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "For two years, a health insurer's control owner has signed a quarterly attestation that user access reviews were completed. A new audit finds that the review tool stopped importing leaver records eight months ago and no review has actually removed access. The attestation showed no exceptions."
+question: "Which monitoring change would best reduce the chance of this failure recurring?"
+options:
+- id: a
+  text: "Add a freshness check on the leaver feed and a system completion indicator with exception routing."
+- id: b
+  text: "Require the control owner to sign the attestation monthly and state that the review tool is working properly."
+- id: c
+  text: "Replace the attestation with an annual control test that samples 25 accounts from the review tool."
+- id: d
+  text: "Ask the identity team to confirm by email each quarter that the leaver feed has been updated."
+answer:
+- a
+explanation:
+  correct: "The attestation confirmed that a report existed, not that the underlying data was current or that access was removed. A system-generated completion measure tied to the objective, plus a check that the feed delivered records, would have flagged the stale integration within days. The ISACA glossary describes a key control indicator as a measure of control effectiveness that can indicate a failure or weakness."
+  wrong:
+    b: "More frequent signatures from the same owner do not add independent evidence. The owner was already signing without the data to see the broken feed."
+    c: "An annual sample can miss a feed that broke eight months earlier and still relies on the same incomplete review tool data."
+    d: "An email confirmation is another attestation. It does not test whether the feed delivered records or whether access was removed."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0179
+exam: crisc
+lang: es
+scenario: "La plataforma de clientes de una minorista usa cifrado en reposo. Un administrador crea todas las claves, las almacena en la misma copia de seguridad que la base de datos y nunca las ha rotado desde que la plataforma entró en funcionamiento."
+question: "¿Qué debe recomendar el profesional de riesgo?"
+options:
+- id: a
+  text: "Mover la base de datos a un centro de datos distinto con seguridad física más fuerte."
+- id: b
+  text: "Agregar un segundo administrador que pueda aprobar solicitudes de acceso."
+- id: c
+  text: "Establecer inventario de claves, funciones separadas, rotación y recuperación."
+- id: d
+  text: "Deshabilitar el cifrado porque las claves no se gestionan de forma segura."
+explanation:
+  correct: "NIST SP 800-57 Part 1 Rev. 5 proporciona guía de gestión de claves criptográficas y cubre la gestión del material de clave criptográfica. Un administrador que tiene todas las claves, claves almacenadas con los datos y ninguna rotación son debilidades clásicas. La corrección es un proceso de claves con inventario, funciones separadas, rotación programada y una ruta de recuperación controlada."
+  wrong:
+    a: "La seguridad física del centro de datos no aborda quién tiene las claves. El administrador podría seguir usándolas desde cualquier ubicación, y las claves seguirían en la misma copia de seguridad."
+    b: "Un segundo aprobador agrega una verificación pero deja los problemas centrales: sin inventario de claves, claves almacenadas con los datos y sin procedimiento de rotación ni recuperación."
+    d: "Deshabilitar el cifrado elimina una protección en lugar de corregir su gestión. Los datos serían entonces legibles para cualquiera que llegue al almacenamiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

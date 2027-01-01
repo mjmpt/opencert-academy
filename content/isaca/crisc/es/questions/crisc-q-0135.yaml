@@ -1,0 +1,24 @@
+id: crisc-q-0135
+exam: crisc
+lang: es
+scenario: "La lista de vigilancia de riesgos emergentes de un hospital ha crecido a 45 elementos en un año. Ninguno se ha cerrado ni movido al registro, y el comité revisa la lista solo cuando se agrega un elemento nuevo."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Agregar cada elemento al registro de riesgos para que cada uno reciba una puntuación y un dueño."
+- id: b
+  text: "Mantener la lista como está pero reducir la revisión del comité a una vez al año para ahorrar tiempo de reunión."
+- id: c
+  text: "Dar a cada elemento un dueño, una fecha de revisión y un resultado de promover, cerrar o fusionar."
+- id: d
+  text: "Reemplazar la lista de vigilancia por un tablero de incidentes de seguridad registrados en los últimos 12 meses."
+explanation:
+  correct: "Una lista de vigilancia sin salidas y sin disciplina de revisión se convierte en un segundo registro con propiedad débil. Cada elemento necesita un dueño, una fecha de revisión y una decisión en la revisión: promover al registro, cerrar o fusionar con un riesgo existente. Informar esos resultados mantiene la lista como una herramienta de decisión viva."
+  wrong:
+    a: "Mover 45 elementos sin evaluar al registro crea puntuaciones sin evidencia y no corrige la disciplina de revisión faltante."
+    b: "Reducir la frecuencia de revisión hace la lista menos actual y no da a ningún elemento un dueño ni una salida."
+    d: "Un tablero de incidentes pasados es dato rezagado. No reemplaza el monitoreo prospectivo de cambios que aún no han producido incidentes."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0139
+exam: crisc
+lang: es
+scenario: "Un procesador de pagos sufre un ataque de ransomware que cifra su plataforma de liquidación. La junta pregunta qué inversión fortalecería mejor la capacidad de la organización para anticipar, resistir, recuperarse y adaptarse a un evento similar."
+question: "¿Qué inversión refleja mejor la ingeniería de resiliencia cibernética?"
+options:
+- id: a
+  text: "Un respaldo aislado, una ruta manual de liquidación ensayada y una revisión de diseño posterior al incidente que cambie controles."
+- id: b
+  text: "Un límite mayor de seguro cibernético que transfiera pérdidas después de una interrupción."
+- id: c
+  text: "Un firewall de perímetro adicional y una fuente de inteligencia de amenazas para bloquear ataques antes de que entren a la red corporativa."
+- id: d
+  text: "Un período de retención más largo para los registros de seguridad y una recertificación de accesos trimestral."
+explanation:
+  correct: "NIST SP 800-160 Vol. 2 describe la ingeniería de resiliencia cibernética como la capacidad de anticipar, resistir, recuperarse y adaptarse a condiciones, tensiones, ataques o compromisos adversos. Un respaldo aislado sustenta la recuperación, una ruta manual de liquidación sustenta la continuidad mientras los sistemas están caídos, y una revisión de diseño sustenta la adaptación después del evento."
+  wrong:
+    b: "El seguro transfiere parte de la pérdida financiera. No construye la capacidad de mantener la liquidación en marcha, restaurar el servicio ni cambiar el diseño después de un ataque."
+    c: "La prevención de perímetro puede reducir algunos ataques, pero no aborda la recuperación ni la adaptación, y no puede garantizar que ningún ataque entre."
+    d: "La retención de registros y la recertificación de accesos sustentan la detección y la higiene. No ofrecen una ruta de recuperación, continuidad para la liquidación ni un mecanismo para adaptar el diseño."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

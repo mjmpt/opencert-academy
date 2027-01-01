@@ -1,0 +1,44 @@
+id: crisc-q-0031
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank discovers that a payment gateway has missed critical patches for three weeks. The application team says platform patches the servers. Platform says security owns the policy. Security says internal audit raised the gap last year."
+question: "Who should be accountable for the risk that the gateway is unpatched?"
+options:
+- id: a
+  text: "The payments risk owner, with the platform lead accountable for the patching control."
+- id: b
+  text: "The security policy team, because it wrote the standard that the gateway failed to meet."
+- id: c
+  text: "Internal audit, because it identified the gap in the previous review."
+- id: d
+  text: "The infrastructure vendor, because it supplies the servers and the patch images."
+answer:
+- a
+explanation:
+  correct: "The risk owner for payment processing is accountable for the exposure, and the control owner is accountable for making the patching control work. The glossary places authority and accountability with those two roles, not with the policy team or the auditor."
+  wrong:
+    b: "The security policy team is second line. It sets the standard and challenges the business, but writing a policy does not make it accountable for an operational control failure."
+    c: "Internal audit is third line. Finding a gap does not transfer ownership of the risk or the control to the auditor."
+    d: "The vendor may supply the servers and patch images, but the bank still operates the gateway and accepts the risk. Contractual support does not remove the bank's accountability."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

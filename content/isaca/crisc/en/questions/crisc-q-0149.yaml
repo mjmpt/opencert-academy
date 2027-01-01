@@ -1,0 +1,43 @@
+id: crisc-q-0149
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An HR team builds an internal portal with no security requirements at the start. A penetration test in the week before launch finds an access control flaw that requires a redesign."
+question: "Which change would most reduce the chance of this outcome on the next project?"
+options:
+- id: a
+  text: "Schedule the penetration test earlier, in the week after the design has been signed off."
+- id: b
+  text: "Define testable security requirements and review the design before build begins."
+- id: c
+  text: "Add a second penetration test immediately before go-live."
+- id: d
+  text: "Run a second penetration test after launch and fix the findings then."
+answer:
+- b
+explanation:
+  correct: "The flaw came from a requirement that was never written and a design that was never reviewed for access control. Testable requirements and a design review move the control to the phase where the design can still change."
+  wrong:
+    a: "An earlier test helps, but it still arrives after the design is fixed. The missing requirement and design review would remain, so the same class of flaw could return."
+    c: "A second test at the same late point repeats the same view of a finished system. It adds cost without changing how the design was produced."
+    d: "A vendor certificate after launch does not address the agency's own requirements or design. It also arrives after the risk has been accepted by default."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/64/r2/final
+  title: NIST SP 800-64 Rev. 2, Security Considerations in the SDLC
+  checked: '2027-01-01'
+  expect:
+  - "building security into their it development processes"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

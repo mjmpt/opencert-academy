@@ -1,0 +1,24 @@
+id: crisc-q-0080
+exam: crisc
+lang: es
+scenario: "Un equipo evalúa un nuevo control de aprobación como efectivo porque su documento de diseño describe una segunda revisión obligatoria. Más tarde, el muestreo encuentra que la segunda revisión se omitió en el 30 por ciento de los casos muestreados. El equipo sigue usando la evaluación de diseño para su puntuación residual."
+question: "¿Cuál es el problema principal de la puntuación residual?"
+options:
+- id: a
+  text: "La evaluación inherente nunca fue aprobada por el dueño del control."
+- id: b
+  text: "El riesgo residual refleja el diseño del control, no evidencia de efectividad operativa."
+- id: c
+  text: "El tamaño de la muestra fue demasiado pequeño para sustentar cualquier conclusión sobre el control."
+- id: d
+  text: "El control debería clasificarse como preventivo en lugar de detectivo."
+explanation:
+  correct: "El riesgo residual depende de cómo opera realmente la respuesta. El muestreo muestra que se omitió la segunda revisión, así que el documento de diseño por sí solo no puede sustentar la reducción residual reclamada en la puntuación."
+  wrong:
+    a: "La aprobación de la evaluación inherente es un paso de gobernanza. El problema del escenario es la brecha entre el diseño y lo que ocurrió en la práctica."
+    c: "La muestra encontró revisiones omitidas, que es evidencia de un problema operativo. El tamaño de la muestra no hace que la evaluación de diseño sustituya la evidencia operativa."
+    d: "Cambiar la categoría del control no aborda las revisiones omitidas. Ya sea preventivo o detectivo, el control debe operar según el diseño para que la estimación residual se sostenga."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

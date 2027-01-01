@@ -1,0 +1,94 @@
+# Facts checked on ISACA's CRISC certification page, exam content outline and the 2026 candidate guide on 2027-01-01.
+# The 2025 job practice update applies to exams taken from 3 November 2025.
+exams:
+  - id: crisc
+    vendor: ISACA
+    name: "Certified in Risk and Information Systems Control"
+    code: CRISC
+    archetype: gov-mgmt
+    level: professional
+    version: "exam content outline effective 2025-11-03"
+    target_for_content: true
+    checked: 2027-01-01
+    version_notes: "ISACA's 2025 job practice update applies from 3 November 2025. The outline lists four domains weighted 26%, 22%, 32% and 20%."
+    exam_languages: [en, es, ja]
+    language_notes: "ISACA's CRISC certification page lists the exam in English, Spanish or Japanese. The Exam Languages table on page 6 of the 2026 candidate guide confirms English, Spanish and Japanese. No country limits are listed for these languages. Checked 2027-01-01."
+    question_count: 150
+    question_types: [multiple choice]
+    duration_minutes: 240
+    passing_score: "450 on a scale of 200 to 800"
+    aliases: ["Certified in Risk and Information Systems Control", "ISACA CRISC", "IT risk certification"]
+    practice: { questions: 150, minutes: 240, scale_min: 200, scale_max: 800, pass: 450, estimated: [], note: "The simulation follows the exam length and time limit. Its scaled score is an estimate. ISACA does not publish a raw percentage needed to pass." }
+    price_usd: "US$575 for ISACA members, US$760 for nonmembers"
+    retirement: not stated
+    test_delivery: "Authorized PSI testing centers or remote proctoring"
+    sources:
+      - https://www.isaca.org/credentialing/crisc
+      - https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+      - https://www.isaca.org/credentialing/crisc/get-crisc-certified
+      - https://www.isaca.org/credentialing/exam-candidate-guides
+      - https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf
+      - https://support.isaca.org/s/article/Exams-How-is-my-Certification-exam-scored-brief-version
+      - https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-updates-cdpse-and-crisc-exams-to-reflect-latest-risk-and-privacy-priorities
+    objectives_checked: 2027-01-01
+    domains:
+      - id: crisc-1
+        name: Governance
+        weight: "26%"
+        objectives:
+          - { id: crisc-1A1, name: "Strategy, Goals, and Objectives" }
+          - { id: crisc-1A2, name: "Organizational Structure, Roles, and Responsibilities" }
+          - { id: crisc-1A3, name: "Organizational Culture and Ethics" }
+          - { id: crisc-1A4, name: "Policies and Standards" }
+          - { id: crisc-1A5, name: "Business Processes and Resilience (e.g., DRP, BCP)" }
+          - { id: crisc-1A6, name: "Organizational Asset Management" }
+          - { id: crisc-1B1, name: "Enterprise Risk Management (ERM)" }
+          - { id: crisc-1B2, name: "Lines of Defense" }
+          - { id: crisc-1B3, name: "Risk Profile" }
+          - { id: crisc-1B4, name: "Risk Appetite and Risk Tolerance" }
+          - { id: crisc-1B5, name: "Risk Frameworks, Legal, Regulatory, and Contractual Requirements" }
+      - id: crisc-2
+        name: Risk Assessment
+        weight: "22%"
+        objectives:
+          - { id: crisc-2A1, name: "Risk Events" }
+          - { id: crisc-2A2, name: "Threat Modeling and Threat Landscape" }
+          - { id: crisc-2A3, name: "Vulnerability Management" }
+          - { id: crisc-2A4, name: "Risk Scenario Development and Evaluation" }
+          - { id: crisc-2B1, name: "Risk Assessment Concepts and Standards" }
+          - { id: crisc-2B2, name: "Business Impact Analysis (BIA)" }
+          - { id: crisc-2B3, name: "Risk Register" }
+          - { id: crisc-2B4, name: "Risk Analysis Methodologies" }
+          - { id: crisc-2B5, name: "Inherent and Residual Risk" }
+      - id: crisc-3
+        name: Risk Response and Reporting
+        weight: "32%"
+        objectives:
+          - { id: crisc-3A1, name: "Risk Response Options" }
+          - { id: crisc-3A2, name: "Risk and Control Ownership" }
+          - { id: crisc-3A3, name: "Vendor/Supply Chain Risk Management" }
+          - { id: crisc-3A4, name: "Issues, Findings, Exceptions and Exemptions Management" }
+          - { id: crisc-3B1, name: "Control Frameworks, Types, and Standards" }
+          - { id: crisc-3B2, name: "Control Design, Selection, Implementation, and Analysis" }
+          - { id: crisc-3B3, name: "Control Testing Methodologies" }
+          - { id: crisc-3C1, name: "Risk Action Plans" }
+          - { id: crisc-3C2, name: "Data Collection, Aggregation, Analysis, and Validation" }
+          - { id: crisc-3C3, name: "Risk and Control Metrics (e.g., KRIs, KCIs, KPIs)" }
+          - { id: crisc-3C4, name: "Risk and Control Monitoring Techniques" }
+          - { id: crisc-3C5, name: "Risk and Control Reporting Techniques (e.g., Heatmap, Scorecards, Dashboards)" }
+          - { id: crisc-3C6, name: "Monitoring and Reporting of Emerging Risks" }
+      - id: crisc-4
+        name: Technology and Security
+        weight: "20%"
+        objectives:
+          - { id: crisc-4A1, name: "Technology Principles" }
+          - { id: crisc-4A2, name: "Technology Roadmaps and Enterprise Architecture (EA)" }
+          - { id: crisc-4A3, name: "Operations Management (e.g., Change Management, Assets, DevOps, Problems, Incidents)" }
+          - { id: crisc-4A4, name: "System Development Life Cycle (SDLC)" }
+          - { id: crisc-4A5, name: "Data Lifecycle Management" }
+          - { id: crisc-4A6, name: "Portfolio and Project Management (e.g., Agile)" }
+          - { id: crisc-4A7, name: "Technology Resilience and Disaster Response/Recovery" }
+          - { id: crisc-4A8, name: "Emerging Technologies" }
+          - { id: crisc-4B1, name: "Security Concepts, Frameworks, and Standards" }
+          - { id: crisc-4B2, name: "Security/Risk Awareness and Training" }
+          - { id: crisc-4B3, name: "Data Privacy and Data Protection Principles" }

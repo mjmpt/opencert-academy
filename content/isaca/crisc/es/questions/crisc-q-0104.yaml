@@ -1,0 +1,24 @@
+id: crisc-q-0104
+exam: crisc
+lang: es
+scenario: "La revisión trimestral de accesos de un minorista exige que los gerentes aprueben cada cuenta activa. El revisor recibe una hoja de cálculo con nombres de cuentas y nada más, aprueba las 240 cuentas en menos de diez minutos y la devuelve cada trimestre."
+question: "¿Qué debilidad de diseño es más probable que haga ineficaz este control?"
+options:
+- id: a
+  text: "La revisión se realiza con demasiada frecuencia para el riesgo que aborda."
+- id: b
+  text: "El control es preventivo cuando debería ser correctivo porque la eliminación del acceso ocurre solo después del hecho."
+- id: c
+  text: "La revisión es manual cuando debería estar totalmente automatizada mediante la plataforma de identidad."
+- id: d
+  text: "El revisor no tiene datos de rol, último uso ni propiedad para juzgar si cada cuenta debe seguir activa."
+explanation:
+  correct: "Un diseño de control debe dar a la persona que lo ejecuta la información necesaria para tomar una decisión. Los nombres de cuentas por sí solos no muestran si una cuenta sigue siendo necesaria, tiene privilegios excesivos o está inactiva. Sin contexto de rol, último uso y dueño, la revisión se convierte en una firma por lotes y no puede reducir el riesgo de acceso inapropiado."
+  wrong:
+    a: "La revisión trimestral es una frecuencia común para accesos. El problema es la calidad de la decisión, no el intervalo."
+    b: "Una revisión de accesos suele ser detective, y cambiar su tipo no da al revisor la información que falta al diseño."
+    c: "La automatización puede ayudar, pero una revisión manual puede ser eficaz cuando el revisor ve los datos correctos. El contexto faltante es la brecha de diseño."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

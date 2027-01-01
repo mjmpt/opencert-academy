@@ -1,0 +1,44 @@
+id: crisc-q-0059
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Two business units submit risk scenarios for the same ERP platform. Unit A rates a vendor outage as medium likelihood and medium impact. Unit B rates the same outage as high likelihood and low impact. The risk committee cannot compare the two."
+question: "What is the most likely cause of the mismatch?"
+options:
+- id: a
+  text: "The units used different ERP modules, so their scenarios describe different risks and the committee should assess each one separately at the next quarterly meeting."
+- id: b
+  text: "The committee lacks a heatmap tool that can normalize the two ratings."
+- id: c
+  text: "The units applied undefined likelihood and impact scales, so the ratings are not comparable without agreed criteria."
+- id: d
+  text: "Unit B is wrong because a vendor outage always has high impact for an ERP platform."
+answer:
+- c
+explanation:
+  correct: "Risk evaluation compares an estimated risk with given criteria. If the likelihood and impact scales are not defined and shared, two teams can use the same words to mean different things and their ratings cannot be compared."
+  wrong:
+    a: "The scenario describes the same vendor outage on the same platform. Nothing in the situation suggests the units assessed different modules."
+    b: "A heatmap displays ratings. It cannot fix ratings that were produced from different definitions of likelihood and impact."
+    d: "Impact depends on the business process and the workaround. A vendor outage can have a low impact for one unit and a high impact for another; the problem is the undefined scale."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk scenario development and evaluation"
+  - "risk assessment concepts and standards"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk evaluation the process of comparing estimated risk against given risk criteria to determine the significance of the risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

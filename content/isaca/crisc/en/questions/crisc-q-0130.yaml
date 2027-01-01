@@ -1,0 +1,44 @@
+id: crisc-q-0130
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Two business units rate the same third-party payment provider differently on the enterprise heatmap. One unit scores likelihood as medium and impact as high; the other scores likelihood as low and impact as medium. Each unit uses its own definitions for the scale levels."
+question: "What should the risk practitioner do to fix the comparison?"
+options:
+- id: a
+  text: "Average the two ratings and publish the result as the enterprise rating for the vendor."
+- id: b
+  text: "Keep both ratings on the heatmap and add a footnote explaining that units use different methods."
+- id: c
+  text: "Publish one likelihood and impact scale, rescore the vendor on it, and reconcile ownership of the entry."
+- id: d
+  text: "Move the vendor risk to the enterprise risk register and remove both unit entries from the heatmap."
+answer:
+- c
+explanation:
+  correct: "A heatmap is only comparable when every unit places risk on the same defined scale. The practitioner should publish the scale, rescore the vendor against it, and settle which entry owns the risk. NIST IR 8286C describes integrating register information into an enterprise risk register and enterprise risk profile, which requires consistent data."
+  wrong:
+    a: "Averaging two scores built on different definitions produces a number with no clear meaning and hides the disagreement."
+    b: "A footnote explains the inconsistency but leaves the committee comparing ratings that are not comparable."
+    d: "Moving the entry without rescoring and reconciling ownership removes the local records and still leaves the scale conflict."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+  - "describes how information recorded in cybersecurity risk registers may be integrated as part of a holistic approach"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

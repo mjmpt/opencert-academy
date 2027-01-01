@@ -1,0 +1,24 @@
+id: crisc-q-0131
+exam: crisc
+lang: es
+scenario: "El mapa de calor de un comité de riesgos muestra una celda para la división de finanzas con una calificación residual baja. El registro subyacente muestra 18 riesgos en esa celda, incluido un riesgo de fraude de pagos calificado como alto por el equipo de fraude. La celda muestra la puntuación promedio de sus entradas."
+question: "¿Cuál es la debilidad principal del mapa de calor?"
+options:
+- id: a
+  text: "El promedio oculta el riesgo alto de fraude; la celda debería mostrar el riesgo más alto o un recuento con detalle."
+- id: b
+  text: "El mapa de calor debería usar solo riesgo inherente para que la eficacia de los controles no distorsione la posición."
+- id: c
+  text: "La división de finanzas debería dividirse en más celdas hasta que cada celda contenga un riesgo."
+- id: d
+  text: "El mapa de calor debería reemplazarse por un cuadro de mando de montos de pérdida por fraude informados en el último año financiero."
+explanation:
+  correct: "Una sola celda que promedia 18 riesgos puede hacer que una exposición severa parezca baja. Mostrar el riesgo de mayor calificación en la celda, o un recuento de riesgos con una forma de abrir la lista, preserva la señal que el comité necesita. Las decisiones de agregación son parte del método de informe, no un detalle de formato."
+  wrong:
+    b: "El riesgo inherente muestra la exposición antes de controles. Quitar los controles de la vista no corrige el problema del promedio y oculta el efecto de las respuestas existentes."
+    c: "Dividir la división en 18 celdas haría ilegible el mapa de calor y todavía no definiría cómo resume una celda más de un riesgo."
+    d: "Las pérdidas por fraude del año pasado son una medida financiera rezagada. No muestran la posición actual de riesgo residual que el mapa de calor debe presentar."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

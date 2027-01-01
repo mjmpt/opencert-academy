@@ -1,0 +1,43 @@
+id: crisc-q-0168
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A logistics company's innovation team asks to pilot an Internet of Things sensor network across 40 warehouses. The sensors will run for five years, connect through a vendor gateway, and report temperature data to a cloud platform. The team has no device inventory and no patching process."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Reject the pilot because long-lived devices cannot be secured."
+- id: b
+  text: "Approve the pilot and add the sensors to the annual penetration test scope."
+- id: c
+  text: "Defer until a device standard covers identity, patching, and exit."
+- id: d
+  text: "Approve the pilot if the vendor confirms the gateway has a certification."
+answer:
+- c
+explanation:
+  correct: "The organization is evaluating a change to its environment. Long-lived devices need an inventory, a way to prove identity, a patch path, and an exit plan before they become a dependency. The team has none of those, so the pilot should wait until a device standard exists and can be applied."
+  wrong:
+    a: "Long-lived devices can be managed with identity, inventory, and patching controls. A blanket rejection skips the evaluation of the opportunity and the controls that would make it safe."
+    b: "An annual penetration test samples the environment. It does not create a device inventory, an identity scheme, or a process for patching forty sites over five years."
+    d: "A vendor certification is one piece of evidence about the gateway. It does not answer who owns the sensors, how they are patched, or how the organization removes them at the end of the contract."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

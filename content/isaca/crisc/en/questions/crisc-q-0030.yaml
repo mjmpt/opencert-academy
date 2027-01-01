@@ -1,0 +1,43 @@
+id: crisc-q-0030
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "At a mid-size insurer, internal audit is asked to design a new privileged access review, operate it for two quarters, and then audit its effectiveness. The audit director is told this will save time."
+question: "What is the main problem with this arrangement?"
+options:
+- id: a
+  text: "The arrangement is acceptable if the audit workpapers document the dual role and the audit committee approves the plan."
+- id: b
+  text: "The arrangement is efficient because the same team can fix issues before the audit."
+- id: c
+  text: "Audit independence is impaired because it would design and operate the control it assesses."
+- id: d
+  text: "The arrangement fails only because internal audit lacks the budget to run access reviews."
+answer:
+- c
+explanation:
+  correct: "The third line must be independent of the control it tests. If internal audit designs and operates the access review, it cannot give the board an objective opinion on whether that review works."
+  wrong:
+    a: "Documenting the dual role does not restore independence. The same team still evaluates work it performed, so the assurance is self-referential."
+    b: "Fixing issues before the audit is exactly the conflict. The auditor would be able to shape the control and then report on its effectiveness."
+    d: "Budget is not the issue. Even with enough resources, internal audit should not take on the design and operation of a control it will audit."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0136
+exam: crisc
+lang: es
+scenario: "Un banco minorista está reemplazando su VPN de perímetro por un modelo de acceso zero trust para el personal remoto. El equipo de riesgos debe actualizar el monitoreo y el informe de los controles de acceso."
+question: "¿Qué afirmación refleja mejor los principios de zero trust contra los que debe informar el equipo de riesgos?"
+options:
+- id: a
+  text: "Los dispositivos dentro de la red corporativa reciben confianza implícita, así que el monitoreo puede centrarse en las conexiones externas."
+- id: b
+  text: "Zero trust es una certificación que elimina la necesidad de monitoreo continuo de accesos una vez que se logra."
+- id: c
+  text: "Zero trust se centra en proteger segmentos de red, así que los registros de firewall siguen siendo la evidencia principal del control de acceso."
+- id: d
+  text: "Zero trust no concede confianza implícita por ubicación o propiedad, y autentica a usuarios y dispositivos antes de una sesión."
+explanation:
+  correct: "NIST SP 800-207 describe zero trust como un conjunto evolutivo de paradigmas que trasladan las defensas desde perímetros estáticos basados en red hacia usuarios, activos y recursos. Supone que no se concede confianza implícita a activos ni cuentas de usuario según su ubicación o propiedad, y que la autenticación y la autorización son funciones discretas antes de establecer una sesión. El monitoreo y el informe deben seguir, por tanto, las decisiones de identidad y acceso, no solo los segmentos de red."
+  wrong:
+    a: "Zero trust elimina la confianza implícita para activos dentro de la red y fuera de ella. Limitar el monitoreo a conexiones externas omitiría la ruta interna que el modelo busca cerrar."
+    b: "Zero trust es un enfoque de arquitectura, no una certificación, y requiere monitoreo continuo de las decisiones de acceso."
+    c: "El modelo se centra en proteger recursos en lugar de segmentos de red. Los registros de firewall todavía pueden ser útiles, pero no son la evidencia principal de si cada decisión de acceso fue autorizada."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

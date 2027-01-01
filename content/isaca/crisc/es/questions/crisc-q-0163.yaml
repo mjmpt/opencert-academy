@@ -1,0 +1,24 @@
+id: crisc-q-0163
+exam: crisc
+lang: es
+scenario: "Después de una interrupción regional, una empresa de pagos agrega una segunda ruta de red, escribe un procedimiento de modo degradado que mantiene funcionando las autorizaciones de tarjeta y cambia su plan de pruebas tras revisar qué falló. La junta pregunta cómo describir este trabajo."
+question: "¿Qué descripción se ajusta mejor al trabajo que realizó la empresa?"
+options:
+- id: a
+  text: "Un análisis de impacto en el negocio que fija objetivos de tiempo de recuperación para cada servicio de pago."
+- id: b
+  text: "Una prueba de recuperación ante desastres que prueba que el centro de datos primario puede reconstruirse."
+- id: c
+  text: "Un plan de contingencia que elimina la necesidad de un plan de continuidad separado."
+- id: d
+  text: "Ingeniería de resiliencia cibernética que ayuda al servicio a resistir, recuperarse y adaptarse."
+explanation:
+  correct: "La empresa está cambiando el sistema para que pueda seguir funcionando bajo tensión y aprender del evento. NIST SP 800-160 Vol. 2 describe la ingeniería de resiliencia cibernética como el trabajo que ayuda a un sistema a anticipar, resistir, recuperarse y adaptarse a condiciones adversas. Una segunda ruta, un modo degradado y un plan de pruebas revisado encajan en esa descripción."
+  wrong:
+    a: "Un análisis de impacto en el negocio estima el efecto de perder un proceso y fija objetivos. No agrega rutas de red ni escribe procedimientos operativos."
+    b: "Una prueba de recuperación ante desastres ejercita un plan en un momento determinado. La empresa cambió el diseño y el enfoque de pruebas, lo que es más amplio que una prueba."
+    c: "Un plan de contingencia es un componente de la respuesta. El trabajo de resiliencia agrega capacidad y adaptación, y no elimina la necesidad de la planificación de continuidad."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

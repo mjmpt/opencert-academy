@@ -1,0 +1,24 @@
+id: crisc-q-0133
+exam: crisc
+lang: es
+scenario: "Un equipo de marketing de una empresa de software comienza a usar un servicio público de IA generativa para resumir comentarios de clientes. No ha ocurrido ningún incidente y ninguna política cubre la herramienta. El profesional de riesgos se entera del uso por un ticket de la mesa de ayuda."
+question: "¿Qué debe hacer primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Registrar el caso de uso en la lista de vigilancia de riesgos emergentes con un dueño y una fecha de revisión."
+- id: b
+  text: "Agregar una puntuación alta de riesgo residual al registro de riesgos basada en una brecha de datos en el peor caso."
+- id: c
+  text: "Esperar el primer incidente antes de informar la herramienta al comité de riesgos."
+- id: d
+  text: "Prohibir la herramienta de inmediato y cerrar el asunto sin más monitoreo."
+explanation:
+  correct: "Una tecnología nueva en uso sin historial de pérdidas es un riesgo emergente. El temario pide a los profesionales evaluar tecnologías emergentes y cambios en el entorno, y una entrada en la lista de vigilancia con un caso de uso nombrado, un dueño y una fecha de revisión da a la organización una forma de monitorearlo. NIST AI RMF 1.0 es una guía voluntaria que puede ayudar a enmarcar preguntas sobre el uso, pero la organización sigue siendo dueña del proceso."
+  wrong:
+    b: "Una puntuación residual alta implica evidencia que la organización todavía no tiene. Puntuar antes de entender el caso de uso, los datos y los controles crea una falsa precisión."
+    c: "Esperar un incidente deja la exposición sin gestionar y elimina la oportunidad de fijar un indicador antes de que ocurra daño."
+    d: "Una prohibición inmediata cierra el asunto sin evaluar el uso, los datos involucrados ni si existe una opción controlada."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

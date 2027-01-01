@@ -1,0 +1,24 @@
+id: crisc-q-0043
+exam: crisc
+lang: es
+scenario: "Un proveedor de software dice a un cliente que su certificado ISO 27001 prueba que cumple cada cláusula del contrato de seguridad del cliente. El equipo de riesgos del cliente revisa la afirmación."
+question: "¿Cuál es la evaluación correcta de la afirmación del proveedor?"
+options:
+- id: a
+  text: "La afirmación es correcta porque la certificación cubre todas las obligaciones de seguridad."
+- id: b
+  text: "La afirmación es correcta si el certificado se emitió en el último año."
+- id: c
+  text: "La certificación cubre el sistema de gestión, no cada cláusula contractual; asigne cláusulas a controles y evidencia."
+- id: d
+  text: "La afirmación es correcta solo si el cliente acepta formalmente el certificado en lugar de sus derechos de auditoría."
+explanation:
+  correct: "Un certificado es un aseguramiento sobre el sistema de gestión frente a un estándar en un momento dado. Las cláusulas contractuales pueden ser más específicas, así que el cliente debe asignar cada cláusula a un control y pedir evidencia de que el control opera."
+  wrong:
+    a: "La certificación no cubre cada obligación de seguridad. El alcance del estándar y las cláusulas del contrato son distintos, y el cliente puede exigir controles que el estándar no aborda."
+    b: "Un certificado reciente sigue hablando del estándar, no del contrato. El asunto es el alcance, no la fecha de emisión."
+    d: "El cliente puede aceptar evidencia alternativa, pero eso no hace exacta la afirmación del proveedor. Aceptar un certificado es una decisión del cliente, no prueba de que se cumplan todas las cláusulas."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

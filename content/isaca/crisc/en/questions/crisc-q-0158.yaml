@@ -1,0 +1,43 @@
+id: crisc-q-0158
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An agile team's definition of done has no security criteria. Security tasks live in a separate tracker, and the product owner signs a risk acceptance at the end of each sprint."
+question: "Which change best integrates risk work into delivery?"
+options:
+- id: a
+  text: "Require change advisory board approval for every sprint release before deployment."
+- id: b
+  text: "Move security tasks to a separate team's backlog and report monthly."
+- id: c
+  text: "Add security criteria to the definition of done and track risk in backlog."
+- id: d
+  text: "Ask the product owner to sign a separate risk acceptance for every sprint review."
+answer:
+- c
+explanation:
+  correct: "Putting security criteria in the definition of done makes control work part of each story, and keeping risk items in the same backlog gives them an owner, priority, and review date alongside delivery work."
+  wrong:
+    a: "A board review for every sprint release slows the cadence and treats agile as a waterfall process. It does not make security criteria part of the work."
+    b: "A separate backlog keeps risk work invisible to the team that delivers the product. Monthly reporting arrives after the sprint decisions are made."
+    d: "Signing an acceptance each sprint documents the gap rather than closing it. It also assumes the product owner owns risk that may belong elsewhere."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "portfolio and project management (e.g. agile)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "agile with scrum"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

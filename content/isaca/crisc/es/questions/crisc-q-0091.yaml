@@ -1,0 +1,24 @@
+id: crisc-q-0091
+exam: crisc
+lang: es
+scenario: "Un grupo minorista firma un contrato de software con una cláusula que hace al proveedor responsable de los costos de una brecha. El líder de compras dice al comité de riesgos que la cláusula transfiere todo el riesgo y que el equipo de seguridad interno puede dejar de monitorear el producto."
+question: "¿Qué debe explicar el profesional de riesgos al comité?"
+options:
+- id: a
+  text: "La cláusula elimina la necesidad de monitoreo una vez firmado el contrato."
+- id: b
+  text: "El contrato desplaza parte del costo, pero la organización sigue respondiendo por sus datos."
+- id: c
+  text: "La cláusula convierte al proveedor en dueño del riesgo de los deberes regulatorios del minorista."
+- id: d
+  text: "La cláusula convierte la exposición en evitación porque el proveedor carga el costo."
+explanation:
+  correct: "Un contrato puede desplazar parte de la consecuencia financiera y fijar obligaciones, pero no mueve la responsabilidad del minorista ante clientes, reguladores o su propia junta. El monitoreo y los controles siguen siendo necesarios."
+  wrong:
+    a: "La cláusula trata sobre quién paga parte de una pérdida. No brinda visibilidad sobre los riesgos cambiantes del proveedor, así que el monitoreo sigue teniendo un propósito."
+    c: "El proveedor puede aceptar deberes contractuales, pero los requisitos de un regulador y la responsabilidad del minorista ante sus clientes no se transfieren por un contrato privado."
+    d: "La evitación elimina la actividad que crea el riesgo. El minorista sigue usando el producto y conservando los datos."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

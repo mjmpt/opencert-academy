@@ -1,0 +1,48 @@
+id: crisc-q-0127
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's change management process allows firewall rule changes every day. Risk tolerance for exposing a customer-facing service is low. The control owner proposes replacing daily automated configuration checks with an annual sample test to reduce tooling cost."
+question: "Which response best matches the monitoring need?"
+options:
+- id: a
+  text: "Accept the annual test because a sample of firewall rules provides enough evidence of control design."
+- id: b
+  text: "Keep only a monthly attestation from the network manager that no unauthorized rules exist."
+- id: c
+  text: "Move the configuration check to the annual audit and add a quarterly tabletop exercise."
+- id: d
+  text: "Keep an automated check after each change and review failures against the risk tolerance."
+answer:
+- d
+explanation:
+  correct: "Monitoring frequency follows risk tolerance and the speed at which a failure can cause harm. A firewall rule change can expose a service in minutes, so the check belongs in the change path and its failures should be compared with the stated tolerance. NIST SP 800-137 links continuous monitoring to organizational risk tolerance."
+  wrong:
+    a: "An annual sample is too slow for a daily change process and tests design and operation after the exposure window has passed."
+    b: "A monthly attestation is weaker than a system check and gives no evidence for the individual changes made between signatures."
+    c: "An annual audit and a tabletop exercise do not observe the daily configuration state and cannot catch a bad rule when it is added."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

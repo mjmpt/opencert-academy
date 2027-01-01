@@ -1,0 +1,43 @@
+id: crisc-q-0042
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A payment processor operates in two countries. Its customer contract requires breach notification within 24 hours, while the local regulation requires notification to the authority within 72 hours."
+question: "How should the risk program handle the two deadlines?"
+options:
+- id: a
+  text: "Use the 72-hour deadline for all notifications because the regulation takes priority over any customer contract term."
+- id: b
+  text: "Apply the 24-hour deadline to the customer and track the regulatory clock separately."
+- id: c
+  text: "Use whichever deadline is easier to meet for each incident."
+- id: d
+  text: "Ignore the contract deadline because the regulator is the only body that can impose a penalty."
+answer:
+- b
+explanation:
+  correct: "The two deadlines serve different recipients and both apply. The customer notice follows the contract, and the authority notice follows the regulation. Recording both obligations keeps the stricter customer deadline visible without losing the regulatory requirement."
+  wrong:
+    a: "Regulation does not cancel the contract promise. The processor still owes the customer notice within the contract deadline."
+    c: "Choosing the easier deadline based on the incident creates inconsistent handling. The obligation is set by the source, not by convenience."
+    d: "A regulator's penalty is not the only consequence. Missing the contract deadline can breach the agreement, damage the customer relationship, and trigger contractual remedies."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

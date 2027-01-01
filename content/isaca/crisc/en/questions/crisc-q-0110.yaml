@@ -1,0 +1,48 @@
+id: crisc-q-0110
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A penetration test of a retailer's e-commerce platform finds no exploitable vulnerabilities. The security manager proposes closing the annual test of the patch management control as effective because the external test found nothing."
+question: "What is the best response from the risk practitioner?"
+options:
+- id: a
+  text: "Accept the penetration test as proof that the patch management control operated effectively throughout the year across all hosts."
+- id: b
+  text: "Cancel the patch management test for this year and rely on the next external penetration test."
+- id: c
+  text: "Use the penetration test as supporting evidence, but test whether patch management operated consistently across the period."
+- id: d
+  text: "Replace the patch management test with a vulnerability scan of the same external hosts and network range."
+answer:
+- c
+explanation:
+  correct: "A penetration test examines the environment at a point in time and looks for paths an attacker could use. It does not show whether patches were applied within policy all year. The test of the patch management control needs its own evidence, such as patch records, ticket timestamps, and a sample of hosts, while the penetration test adds context about the resulting exposure."
+  wrong:
+    a: "A clean external test at one moment does not cover the control's operation over the year and may miss hosts outside the tested scope."
+    b: "Cancelling the control test leaves the control's operating effectiveness unexamined. The next penetration test will still be a point-in-time check."
+    d: "A vulnerability scan can provide useful data about current exposure, but it is another point-in-time technical check, not a test of the patch process."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: '2027-01-01'
+  expect:
+  - "finding vulnerabilities in a system or network and verifying compliance with a policy or other requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

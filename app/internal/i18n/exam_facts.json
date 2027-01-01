@@ -597,5 +597,16 @@
   "validated against Oracle Cloud Infrastructure 2026": {
     "pt-br": "validado para Oracle Cloud Infrastructure 2026",
     "ja": "Oracle Cloud Infrastructure 2026 準拠"
+  },
+  "exam content outline effective 2025-11-03": {
+    "*": "2025-11-03"
+  },
+  "450 on a scale of 200 to 800": {
+    "es": "450 en una escala de 200 a 800",
+    "ja": "200～800 の換算スコアで 450 点"
+  },
+  "US$575 for ISACA members, US$760 for nonmembers": {
+    "es": "US$575 para miembros de ISACA, US$760 para no miembros",
+    "ja": "ISACA 会員 US$575、非会員 US$760"
   }
 }

@@ -1,0 +1,24 @@
+id: crisc-q-0118
+exam: crisc
+lang: es
+scenario: "Un analista de riesgos cuenta incidentes de seguridad del sistema de tickets de la mesa de servicio. El personal a veces informa incidentes por correo electrónico al buzón de seguridad, y esos mensajes no siempre se ingresan como tickets."
+question: "¿Qué paso de validación aborda mejor la completitud del recuento de incidentes?"
+options:
+- id: a
+  text: "Usar solo datos de tickets porque es el sistema oficial de registro de incidentes de seguridad."
+- id: b
+  text: "Aumentar el número de informes resumen de incidentes enviados al comité de riesgos cada mes."
+- id: c
+  text: "Conciliar la extracción de tickets contra el buzón de seguridad y otros registros de admisión, y documentar cualquier brecha."
+- id: d
+  text: "Redondear el recuento de incidentes a la decena más cercana para reducir el ruido en el informe mensual."
+explanation:
+  correct: "La completitud se prueba comparando una fuente con otra fuente independiente para el mismo período. La extracción de tickets y el buzón de seguridad deben describir los mismos incidentes, así que las diferencias revelan entradas omitidas. Documentar las brechas dice al lector qué tan completo es el recuento y sustenta una acción de seguimiento."
+  wrong:
+    a: "El sistema oficial está incompleto si el personal informa por otro canal. Usar solo el recuento de tickets subestima los incidentes."
+    b: "Más informes no corrigen el proceso de admisión ni revelan qué omite el recuento actual."
+    d: "El redondeo cambia la presentación, no la completitud de los datos subyacentes."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

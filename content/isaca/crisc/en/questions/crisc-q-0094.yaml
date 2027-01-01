@@ -1,0 +1,43 @@
+id: crisc-q-0094
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "An internal audit of a credit union finds 12 terminated employee accounts that are still active. The IT team disables the accounts, and the auditor retests the identity store and confirms the accounts are gone."
+question: "What is the initial observation of the 12 active accounts called?"
+options:
+- id: a
+  text: "A finding, tracked as an issue until remediation is verified."
+- id: b
+  text: "An exemption approved by the policy owner and recorded in the exception register."
+- id: c
+  text: "A risk acceptance signed by the audit committee and reviewed each quarter."
+- id: d
+  text: "A compensating control that the leaver process relies on for access removal."
+answer:
+- a
+explanation:
+  correct: "The audit produced an observation that a control did not meet the requirement. That is a finding. Once validated, it becomes an issue with an owner, a fix, and a retest."
+  wrong:
+    b: "An exemption is a formal decision that a requirement does not apply or will not be met. The credit union is not asking to skip the requirement."
+    c: "An acceptance is a decision to bear a risk. No one chose to accept the active accounts; the team fixed them."
+    d: "A compensating control is an alternative safeguard. Active terminated accounts are a gap in the leaver control, not a replacement control."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

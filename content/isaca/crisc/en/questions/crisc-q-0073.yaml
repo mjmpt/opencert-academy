@@ -1,0 +1,48 @@
+id: crisc-q-0073
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A manufacturing risk team must estimate the frequency and magnitude of a ransomware scenario for a plant network. The company has no internal loss data for ransomware, and the plant manager has seen two industry reports with different figures."
+question: "Which approach is most appropriate for the analysis?"
+options:
+- id: a
+  text: "Use a single vendor severity rating for the ransomware family."
+- id: b
+  text: "Adopt the highest published industry loss figure for the sector as the impact."
+- id: c
+  text: "Score the scenario as high because ransomware is common in the sector."
+- id: d
+  text: "Build a range from threat reports, control gaps, and facilitator estimates."
+answer:
+- d
+explanation:
+  correct: "With no internal loss data, the team should combine available threat reporting with the plant's control gaps and structured estimates from people who know the environment, and present the result as a range with assumptions. That matches a disciplined analysis of frequency and magnitude."
+  wrong:
+    a: "A vendor severity rating describes a threat family, not the frequency and loss for this plant. It cannot support an expected loss or a control comparison."
+    b: "The highest published figure is an extreme value from another organization. Adopting it as the impact overstates the estimate and ignores the plant's own conditions."
+    c: "A qualitative label records a judgment but does not estimate frequency or magnitude. It also gives no basis for comparing the scenario with other investments."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - guidance for conducting risk assessments
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

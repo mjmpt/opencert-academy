@@ -1,0 +1,48 @@
+id: crisc-q-0077
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A project team tells the audit committee that residual risk is low because a firewall has been deployed. An auditor asks the team to define what the residual figure represents."
+question: "Which description should the team give?"
+options:
+- id: a
+  text: "The risk remaining after the planned response is implemented and operating."
+- id: b
+  text: "The risk that existed before any controls were selected or funded."
+- id: c
+  text: "The maximum loss the organization could bear without becoming insolvent."
+- id: d
+  text: "The portion of risk transferred to an insurer under the current policy."
+answer:
+- a
+explanation:
+  correct: "Residual risk is what remains after management has implemented a risk response. The definition points to the risk still carried once the response is in place, which is why evidence that the control operates matters to the figure."
+  wrong:
+    b: "The exposure before controls are selected is the inherent risk. Residual risk is measured after the response, not before it."
+    c: "The loss the organization can bear is a capacity question, not the definition of residual risk. It sets a limit for tolerance rather than describing what remains."
+    d: "Transferred risk is one response option. Residual risk is what remains after all parts of the response, including any transfer, have been applied."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - residual risk the remaining risk after management has implemented a risk response
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

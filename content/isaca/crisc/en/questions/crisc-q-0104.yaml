@@ -1,0 +1,48 @@
+id: crisc-q-0104
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retailer's quarterly access review requires managers to approve every active account. The reviewer receives a spreadsheet with account names and nothing else, approves all 240 accounts in under ten minutes, and returns it each quarter."
+question: "Which design weakness is most likely to make this control ineffective?"
+options:
+- id: a
+  text: "The review is performed too often for the risk it addresses."
+- id: b
+  text: "The control is preventive when it should be corrective because access removal happens only after the fact."
+- id: c
+  text: "The review is manual when it should be fully automated through the identity platform."
+- id: d
+  text: "The reviewer has no role, last-use, or ownership data to judge whether each account should remain active."
+answer:
+- d
+explanation:
+  correct: "A control design must give the person performing it the information needed to make a decision. Account names alone do not show whether an account is still needed, over-privileged, or dormant. Without role, last use, and owner context, the review becomes a batch signature and cannot reduce the risk of inappropriate access."
+  wrong:
+    a: "Quarterly review is a common frequency for access. The problem is the quality of the decision, not the interval."
+    b: "An access review is usually detective, and changing its type does not give the reviewer the information the design lacks."
+    c: "Automation can help, but a manual review can be effective when the reviewer sees the right data. The missing context is the design gap."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0176
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A chief information security officer wants one number to show the board that the awareness program reduces risk. The program currently reports completion, phishing click rate, and helpdesk ticket volume."
+question: "Which approach best answers the board's request?"
+options:
+- id: a
+  text: "Report the completion rate because it covers the largest population."
+- id: b
+  text: "Report the click rate alone because simulations measure behavior directly."
+- id: c
+  text: "Combine delivery, behavior, and outcome measures against a baseline."
+- id: d
+  text: "Report the helpdesk ticket volume because questions show engagement."
+answer:
+- c
+explanation:
+  correct: "No single measure captures whether a learning program reduces risk. NIST guidance on learning programs includes metrics and evaluation so the program can be improved over time. A board view should combine delivery, such as completion, with behavior, such as reporting and verification, and with outcome trends, then compare them with a baseline."
+  wrong:
+    a: "Completion covers the population but measures delivery. A large population finishing a module does not show that behavior or risk changed."
+    b: "A simulation click rate is one behavior signal. It can miss whether people report suspicious messages, verify changes, or apply the rule in real work."
+    d: "Helpdesk ticket volume is ambiguous. More questions can mean better reporting or more confusion, so the number needs context and a comparison over time."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security/risk awareness and training"
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: NIST SP 800-50 Rev. 1, Cybersecurity and Privacy Learning Program
+  checked: '2027-01-01'
+  expect:
+  - "life cycle approach to building a cybersecurity and privacy learning program (cplp)"
+  - "manages awareness, training"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

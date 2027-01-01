@@ -1,0 +1,24 @@
+id: crisc-q-0042
+exam: crisc
+lang: es
+scenario: "Un procesador de pagos opera en dos países. Su contrato de cliente exige notificación de brechas en 24 horas, mientras la regulación local exige notificación a la autoridad en 72 horas."
+question: "¿Cómo debe manejar el programa de riesgos los dos plazos?"
+options:
+- id: a
+  text: "Usar el plazo de 72 horas para todas las notificaciones porque la regulación tiene prioridad sobre cualquier término de contrato de cliente."
+- id: b
+  text: "Aplicar el plazo de 24 horas al cliente y seguir el reloj regulatorio por separado."
+- id: c
+  text: "Usar el plazo que sea más fácil de cumplir para cada incidente."
+- id: d
+  text: "Ignorar el plazo del contrato porque el regulador es el único organismo que puede imponer una penalización."
+explanation:
+  correct: "Los dos plazos atienden a destinatarios distintos y ambos aplican. El aviso al cliente sigue el contrato, y el aviso a la autoridad sigue la regulación. Registrar ambas obligaciones mantiene visible el plazo más estricto del cliente sin perder el requisito regulatorio."
+  wrong:
+    a: "La regulación no cancela la promesa contractual. El procesador sigue debiendo el aviso al cliente dentro del plazo del contrato."
+    c: "Elegir el plazo más fácil según el incidente crea un manejo inconsistente. La obligación la fija la fuente, no la conveniencia."
+    d: "La penalización del regulador no es la única consecuencia. Incumplir el plazo del contrato puede romper el acuerdo, dañar la relación con el cliente y activar remedios contractuales."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

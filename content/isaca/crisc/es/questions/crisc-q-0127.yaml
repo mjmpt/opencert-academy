@@ -1,0 +1,24 @@
+id: crisc-q-0127
+exam: crisc
+lang: es
+scenario: "El proceso de gestión de cambios de un banco permite cambios en reglas de firewall todos los días. La tolerancia al riesgo de exponer un servicio de cara al cliente es baja. El dueño del control propone reemplazar las verificaciones automatizadas diarias de configuración por una prueba anual por muestreo para reducir el costo de herramientas."
+question: "¿Qué respuesta coincide mejor con la necesidad de monitoreo?"
+options:
+- id: a
+  text: "Aceptar la prueba anual porque una muestra de reglas de firewall da suficiente evidencia del diseño del control."
+- id: b
+  text: "Mantener solo una atestación mensual del gerente de red de que no existen reglas no autorizadas."
+- id: c
+  text: "Mover la verificación de configuración a la auditoría anual y agregar un ejercicio de mesa trimestral."
+- id: d
+  text: "Mantener una verificación automatizada después de cada cambio y revisar las fallas frente a la tolerancia al riesgo."
+explanation:
+  correct: "La frecuencia de monitoreo sigue la tolerancia al riesgo y la velocidad a la que una falla puede causar daño. Un cambio de regla de firewall puede exponer un servicio en minutos, así que la verificación pertenece a la ruta de cambio y sus fallas deben compararse con la tolerancia declarada. NIST SP 800-137 vincula el monitoreo continuo con la tolerancia al riesgo de la organización."
+  wrong:
+    a: "Una muestra anual es demasiado lenta para un proceso de cambio diario y prueba diseño y operación después de que pasó la ventana de exposición."
+    b: "Una atestación mensual es más débil que una verificación del sistema y no da evidencia de los cambios individuales hechos entre firmas."
+    c: "Una auditoría anual y un ejercicio de mesa no observan el estado diario de configuración y no pueden detectar una regla mala cuando se agrega."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

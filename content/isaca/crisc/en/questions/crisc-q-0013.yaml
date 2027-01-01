@@ -1,0 +1,43 @@
+id: crisc-q-0013
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A retailer's information security policy says that customer payment data must be protected. A new security manager is asked to write a document that states which encryption methods are mandatory for the payment platform."
+question: "Which type of document should the manager produce?"
+options:
+- id: a
+  text: "A procedure that lists the steps for configuring the payment platform."
+- id: b
+  text: "A guideline that recommends preferred encryption methods for teams."
+- id: c
+  text: "A control objective that describes the desired outcome for protecting payment data."
+- id: d
+  text: "A standard that sets the mandatory encryption requirements and values."
+answer:
+- d
+explanation:
+  correct: "A standard states what must be true in mandatory terms, so a system can be checked against it. The manager needs to set the required encryption methods and values."
+  wrong:
+    a: "A procedure explains how a person performs a step. Configuration steps come after the mandatory requirement is chosen."
+    b: "A guideline is a recommendation, not a mandatory requirement. Teams could deviate without approval."
+    c: "A control objective states the desired result or purpose. It describes the outcome, not the specific methods and values."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

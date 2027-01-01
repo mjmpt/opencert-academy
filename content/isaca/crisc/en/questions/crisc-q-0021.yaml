@@ -1,0 +1,43 @@
+id: crisc-q-0021
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retailer's risk team is asked to assess the exposure of its e-commerce platform. The team finds that no one can produce a complete list of servers, databases, and cloud accounts used by the platform."
+question: "What should the team do first?"
+options:
+- id: a
+  text: "Discover and register the assets, then assign an owner and criticality to each one."
+- id: b
+  text: "Run a vulnerability scan across the network and rank the findings by technical severity."
+- id: c
+  text: "Review the platform's firewall rules for unnecessary open ports."
+- id: d
+  text: "Ask the vendor to confirm which assets it manages under the contract."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-137 describes continuous monitoring as providing visibility into organizational assets. Without a complete register and owners, a scan or a rule review covers an unknown population, so discovery and registration come first."
+  wrong:
+    b: "A scan can only assess the hosts it finds, and the team cannot tell which findings affect critical systems without a register."
+    c: "Firewall rules are one control on one path. They do not identify the servers, databases, and cloud accounts the team was asked to assess."
+    d: "The vendor's list covers only vendor-managed assets. The platform's exposure includes assets the retailer owns and operates."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

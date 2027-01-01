@@ -1,0 +1,24 @@
+id: crisc-q-0024
+exam: crisc
+lang: es
+scenario: "La base de datos de gestión de configuración de un fabricante enumera 4,000 activos con números de modelo y ubicaciones. El equipo de riesgo no puede priorizar los parches porque la base de datos no dice qué activos respaldan el proceso de pedido a cobro de la empresa ni quién es su dueño."
+question: "¿Qué mejora ayudaría mejor al equipo de riesgo a priorizar?"
+options:
+- id: a
+  text: "Agregar un escaneo de descubrimiento de red para encontrar activos que faltan en la base de datos."
+- id: b
+  text: "Vincular cada activo con el proceso de negocio que respalda y asignar un dueño responsable."
+- id: c
+  text: "Aumentar la frecuencia de los escaneos de vulnerabilidades de mensual a semanal en todos los segmentos de red."
+- id: d
+  text: "Mover la base de datos a una plataforma en la nube para que pueda contener más atributos."
+explanation:
+  correct: "La priorización necesita saber qué activos respaldan procesos críticos y quién decide por ellos. El glosario de ISACA describe la arquitectura empresarial como una descripción del diseño fundamental subyacente de los componentes del sistema de negocio, y vincular activos con procesos y dueños aporta ese contexto de negocio."
+  wrong:
+    a: "El descubrimiento mejora la completitud. La base de datos ya tiene 4,000 activos; el elemento faltante es la criticidad de negocio y la propiedad."
+    c: "Escaneos más frecuentes producen más hallazgos. Sin saber qué activos respaldan pedido a cobro, el equipo sigue sin poder clasificar el trabajo."
+    d: "Una plataforma distinta almacena los mismos atributos. La brecha es el modelo de datos y la propiedad, no la capacidad de almacenamiento."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

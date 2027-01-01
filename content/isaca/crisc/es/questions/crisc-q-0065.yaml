@@ -1,0 +1,24 @@
+id: crisc-q-0065
+exam: crisc
+lang: es
+scenario: "A la dueña de la farmacia de una clínica se le pregunta cuánto tiempo podría operar la función de dispensación sin la plataforma de prescripción electrónica. Ella responde que la función debe restaurarse en ocho horas y que el personal puede usar un proceso manual de etiquetas mientras tanto."
+question: "¿Qué está fijando la dueña de la farmacia cuando nombra el límite de ocho horas?"
+options:
+- id: a
+  text: "El calendario de copias de seguridad que el equipo de plataforma seguirá para el sistema de farmacia."
+- id: b
+  text: "La cantidad de datos de recetas que el negocio puede permitirse perder."
+- id: c
+  text: "La interrupción más larga que la función puede absorber antes de que el daño se vuelva inaceptable."
+- id: d
+  text: "El número de personas de farmacia necesarias para operar el proceso manual de dispensación."
+explanation:
+  correct: "La interrupción máxima tolerable es una decisión de negocio sobre cuánto tiempo puede estar una función no disponible antes de que el impacto sea inaceptable. La dueña fija el límite a partir del efecto en la farmacia, y el equipo de recuperación diseña después una capacidad para cumplirlo por debajo de ese límite."
+  wrong:
+    a: "Un calendario de copias es una elección técnica que se deriva de la meta. La dueña está declarando una tolerancia de negocio, no seleccionando el método de copia."
+    b: "La cantidad de pérdida de datos que el negocio puede aceptar es el objetivo de punto de recuperación. El escenario describe cuánto tiempo puede estar caída la función, que es una tolerancia de tiempo."
+    d: "Dotar de personal al recurso alternativo manual es una dependencia que apoya la meta. El límite de ocho horas describe la interrupción tolerable, no el número de personas necesarias."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0112
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A plan of action and milestones for a failed database encryption control lists one milestone, deploy encryption, due in six months. It has no resource estimate, no interim measure, and no named owner beyond the IT department."
+question: "What improvement should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Remove the due date from the milestone until the budget is approved and the resources are assigned."
+- id: b
+  text: "Close the milestone and move the risk to the accepted category in the risk register."
+- id: c
+  text: "Change the response from mitigation to risk transfer through an insurance policy for the database."
+- id: d
+  text: "Add an accountable owner, resources, dependencies, an interim control, and milestones with evidence."
+answer:
+- d
+explanation:
+  correct: "A plan of action and milestones needs enough detail to be executed and tracked: an accountable owner, the resources and dependencies, interim measures while the fix is pending, and milestones that can be verified. Those additions let the risk owner see whether the plan is credible and whether the risk is tolerable in the meantime."
+  wrong:
+    a: "Removing the date removes the commitment. The resource gap is a reason to resolve funding, not to drop the schedule."
+    b: "Closing the milestone without implementing the control would misstate the risk. Acceptance is a decision for the risk owner under the risk appetite and tolerance."
+    c: "Changing the response to transfer may be considered later, but it does not fix the plan's missing ownership, resources, and milestones."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

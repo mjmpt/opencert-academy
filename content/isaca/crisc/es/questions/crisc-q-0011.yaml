@@ -1,0 +1,24 @@
+id: crisc-q-0011
+exam: crisc
+lang: es
+scenario: "Un consultor que realiza una revisión de controles para un hospital encuentra que un proveedor de dispositivos médicos tiene una gestión de contraseñas débil. El cónyuge del consultor trabaja en ventas para un proveedor de dispositivos competidor."
+question: "¿Qué acción es coherente con el Código de Ética Profesional de ISACA?"
+options:
+- id: a
+  text: "Mantener el hallazgo confidencial e informarlo solo por el proceso de revisión del hospital."
+- id: b
+  text: "Compartir el hallazgo con el cónyuge como ejemplo de mala práctica, sin nombrar al proveedor."
+- id: c
+  text: "Sugerir que el equipo de compras del hospital evalúe al empleador del cónyuge como reemplazo."
+- id: d
+  text: "Publicar el hallazgo en un artículo profesional después de quitar el nombre del hospital."
+explanation:
+  correct: "El código exige a los profesionales mantener la privacidad y la confidencialidad de la información obtenida en el curso de sus actividades y establece que esa información no se usará para beneficio personal ni se divulgará a partes inapropiadas. Informar solo por el proceso de revisión cumple ambas reglas."
+  wrong:
+    b: "Compartir el hallazgo en casa es divulgarlo a una parte inapropiada. Un proveedor competidor tiene interés comercial en la información aunque no haya un nombre."
+    c: "Recomendar al empleador del cónyuge usa el hallazgo para beneficio personal y crea un conflicto de interés."
+    d: "Publicar un hallazgo de un encargo con un cliente divulga información sin autorización. Quitar el nombre del hospital no hace apropiada la divulgación."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

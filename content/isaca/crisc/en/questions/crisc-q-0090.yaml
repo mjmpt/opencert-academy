@@ -1,0 +1,43 @@
+id: crisc-q-0090
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A manufacturer's security review finds that a production planning product contains an unpatched open-source library and that the vendor's build server is run by a subcontractor the vendor never disclosed. The contract names only the vendor."
+question: "Which type of risk does this situation illustrate?"
+options:
+- id: a
+  text: "A contract pricing dispute between the manufacturer and the vendor."
+- id: b
+  text: "A configuration benchmark gap on the manufacturer's own servers."
+- id: c
+  text: "A data retention violation inside the manufacturer's records team."
+- id: d
+  text: "Supply chain risk from dependencies and limited visibility."
+answer:
+- d
+explanation:
+  correct: "The exposure runs through a component and a subcontractor beyond the direct vendor. That is supply chain risk, made worse by limited visibility into how the product was developed and integrated."
+  wrong:
+    a: "The issue is not the price or the terms of the deal. The manufacturer lacks information about a party that touches the product's build process."
+    b: "A benchmark gap describes a configuration weakness in the manufacturer's own technology. The finding concerns the vendor's product and build chain."
+    c: "The scenario says nothing about records retention. The concern is the unpatched library and the undisclosed build subcontractor."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - "risks associated with products and services that may potentially contain malicious functionality, are counterfeit, or are vulnerable"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

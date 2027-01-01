@@ -1,0 +1,24 @@
+id: crisc-q-0169
+exam: crisc
+lang: es
+scenario: "Un auditor dice a un fabricante que su nuevo programa debe adoptar NIST SP 800-53. El director de seguridad de la información pregunta al profesional de riesgo qué proporciona realmente la publicación."
+question: "¿Qué descripción coincide con NIST SP 800-53 Rev. 5?"
+options:
+- id: a
+  text: "Un catálogo de controles que las organizaciones adaptan a sus sistemas."
+- id: b
+  text: "Un esquema de certificación con reglas de auditoría para proveedores de nube."
+- id: c
+  text: "Un modelo de madurez que puntúa procesos de gobernanza de uno a cinco."
+- id: d
+  text: "Un conjunto de requisitos legales que reemplaza la ley nacional de privacidad."
+explanation:
+  correct: "NIST SP 800-53 Rev. 5 es un catálogo de controles de seguridad y privacidad para sistemas de información y organizaciones. La publicación describe los controles como flexibles y personalizables, aplicados mediante un proceso de toda la organización para gestionar el riesgo. El equipo todavía selecciona y adapta los controles para sus propios sistemas."
+  wrong:
+    b: "La publicación no es un esquema de certificación y no emite certificados. Es un catálogo de controles que una organización usa dentro de su propio proceso de gestión de riesgos."
+    c: "Un modelo de madurez puntúa la capacidad de un proceso. NIST SP 800-53 enumera controles y mejoras de controles; no asigna niveles de madurez."
+    d: "El catálogo no es una ley y no reemplaza la legislación de privacidad. Proporciona controles que pueden ayudar a cumplir requisitos, y las obligaciones legales provienen de las autoridades aplicables."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0011
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A consultant performing a control review for a hospital finds that a medical device supplier has weak password management. The consultant's spouse works in sales for a competing device supplier."
+question: "Which action is consistent with the ISACA Code of Professional Ethics?"
+options:
+- id: a
+  text: "Keep the finding confidential and report it only through the hospital's review process."
+- id: b
+  text: "Share the finding with the spouse as an example of poor practice, without naming the supplier."
+- id: c
+  text: "Suggest the hospital's procurement team evaluate the spouse's employer as a replacement."
+- id: d
+  text: "Publish the finding in a professional article after removing the hospital's name."
+answer:
+- a
+explanation:
+  correct: "The code requires practitioners to maintain the privacy and confidentiality of information obtained in the course of their activities and states that such information shall not be used for personal benefit or released to inappropriate parties. Reporting only through the review process meets both rules."
+  wrong:
+    b: "Sharing the finding at home is release to an inappropriate party. A competing supplier has a commercial interest in the information even without a name."
+    c: "Recommending the spouse's employer uses the finding for personal benefit and creates a conflict of interest."
+    d: "Publishing a finding from a client engagement releases information without authorization. Removing the hospital's name does not make the disclosure appropriate."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "maintain the privacy and confidentiality of information obtained in the course of their activities unless disclosure is required by legal authority"
+  - "such information shall not be used for personal benefit or released to inappropriate parties"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

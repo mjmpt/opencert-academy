@@ -1,0 +1,24 @@
+id: crisc-q-0059
+exam: crisc
+lang: es
+scenario: "Dos unidades de negocio presentan escenarios de riesgo para la misma plataforma ERP. La unidad A califica una interrupción de proveedor como verosimilitud media e impacto medio. La unidad B califica la misma interrupción como verosimilitud alta e impacto bajo. El comité de riesgos no puede comparar las dos."
+question: "¿Cuál es la causa más probable de la discrepancia?"
+options:
+- id: a
+  text: "Las unidades usaron módulos ERP distintos, así que sus escenarios describen riesgos diferentes y el comité debe evaluar cada uno por separado en la próxima reunión trimestral."
+- id: b
+  text: "Al comité le falta una herramienta de mapa de calor que pueda normalizar las dos calificaciones."
+- id: c
+  text: "Las unidades aplicaron escalas de verosimilitud e impacto no definidas, así que las calificaciones no son comparables sin criterios acordados."
+- id: d
+  text: "La unidad B está equivocada porque una interrupción de proveedor siempre tiene impacto alto para una plataforma ERP."
+explanation:
+  correct: "La evaluación de riesgos compara un riesgo estimado con criterios dados. Si las escalas de verosimilitud e impacto no están definidas y compartidas, dos equipos pueden usar las mismas palabras con significados distintos y sus calificaciones no se pueden comparar."
+  wrong:
+    a: "El escenario describe la misma interrupción de proveedor en la misma plataforma. Nada en la situación sugiere que las unidades evaluaran módulos distintos."
+    b: "Un mapa de calor muestra calificaciones. No puede corregir calificaciones producidas con definiciones distintas de verosimilitud e impacto."
+    d: "El impacto depende del proceso de negocio y del recurso alternativo. Una interrupción de proveedor puede tener impacto bajo para una unidad y alto para otra; el problema es la escala no definida."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

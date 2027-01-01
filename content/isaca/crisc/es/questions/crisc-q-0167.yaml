@@ -1,0 +1,24 @@
+id: crisc-q-0167
+exam: crisc
+lang: es
+scenario: "Un banco quiere reemplazar su red privada virtual con un diseño de zero trust. El patrocinador del proyecto propone comprar una pasarela que verifica la salud del dispositivo al iniciar sesión y luego permite que el dispositivo alcance toda la red interna."
+question: "¿Cuál crítica de la propuesta es más exacta?"
+options:
+- id: a
+  text: "Elimina todo el acceso remoto, que el banco todavía necesita para el trabajo remoto."
+- id: b
+  text: "Otorga acceso amplio después del inicio de sesión en lugar de autorizar cada sesión a un recurso."
+- id: c
+  text: "Se aplica solo a servicios de nube y no a redes internas."
+- id: d
+  text: "Depende de verificaciones de dispositivos que pertenecen a la gestión de endpoints, no a seguridad."
+explanation:
+  correct: "NIST SP 800-207 declara que zero trust supone que no se otorga confianza implícita a activos o cuentas de usuario por la ubicación o propiedad. La autenticación y la autorización son funciones separadas que se realizan antes de una sesión a un recurso. Una verificación de inicio de sesión seguida de acceso amplio a la red todavía confía en la ruta de red y no limita cada sesión al recurso que el usuario necesita."
+  wrong:
+    a: "Zero trust no elimina el acceso remoto. Cambia cómo se decide el acceso, pasando de la ubicación de red a la identidad, el estado del dispositivo y el recurso específico."
+    c: "Zero trust se centra en proteger recursos como aplicaciones y datos. Se aplica al acceso interno y externo, no solo a servicios de nube."
+    d: "La salud del dispositivo es una entrada útil para una decisión de acceso. El problema no es quién es dueño de la verificación, sino que una verificación al iniciar sesión otorga acceso amplio para cada sesión posterior."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published

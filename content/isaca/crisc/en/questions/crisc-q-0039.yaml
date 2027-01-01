@@ -1,0 +1,43 @@
+id: crisc-q-0039
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A business unit manager wants to accept a vendor risk that is above the unit's delegated tolerance. The manager plans to record the decision in the risk register and continue the contract."
+question: "What should happen next?"
+options:
+- id: a
+  text: "Escalate the decision to the risk owner with authority to accept risk at that level."
+- id: b
+  text: "Record the acceptance as an exception and continue without further approval."
+- id: c
+  text: "Lower the vendor's risk score so the exposure falls within the tolerance."
+- id: d
+  text: "Ask the vendor to sign a liability clause and treat the risk as transferred."
+answer:
+- a
+explanation:
+  correct: "Risk acceptance must follow the appetite and tolerance set by senior management and stay within delegated authority. An exposure above the unit's tolerance needs a decision from the risk owner who holds that authority."
+  wrong:
+    b: "An exception is a record of an approved decision, not a way to bypass approval. Continuing without escalation leaves an unauthorized acceptance in the register."
+    c: "Changing the score to fit the limit hides the exposure. Ratings must reflect the evidence, not the outcome someone wants."
+    d: "A liability clause may shift some financial loss, but it does not transfer the operational or contractual risk. The decision still needs approval at the right level."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk acceptance a decision to accept a risk, made according to the risk appetite and risk tolerance set by senior management"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

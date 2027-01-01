@@ -1,0 +1,24 @@
+id: crisc-q-0016
+exam: crisc
+lang: es
+scenario: "Una auditoría de un banco encuentra que un estándar exige revisiones de acceso trimestrales, pero el equipo que realiza las revisiones no conserva registro de quién aprobó los resultados. El estándar se escribió hace tres años y no tiene dueño."
+question: "¿Qué declaración de hallazgo identifica mejor la causa raíz?"
+options:
+- id: a
+  text: "El equipo no siguió el estándar de revisión de acceso, así que el hallazgo debe registrarse como una falla de operación."
+- id: b
+  text: "El estándar define la revisión pero no la evidencia ni la propiedad, así que el control no se puede demostrar."
+- id: c
+  text: "La herramienta de revisión de acceso está desactualizada, así que el hallazgo es un proyecto de reemplazo tecnológico."
+- id: d
+  text: "Los auditores muestrearon muy pocas revisiones, así que el hallazgo debe cerrarse y volver a probarse el próximo año."
+explanation:
+  correct: "El estándar exige una actividad pero no la evidencia que muestra quién aprobó el resultado, y no tiene dueño. Esa es una brecha de diseño en el estándar, que deja el control sin posibilidad de prueba aunque las revisiones hayan ocurrido."
+  wrong:
+    a: "El equipo pudo haber realizado las revisiones. El elemento faltante es la evidencia y la propiedad en el requisito, así que llamarlo solo una falla de operación omite la causa."
+    c: "El hallazgo trata del contenido del estándar, no de la herramienta. Reemplazar el software no agregaría un requisito de evidencia ni un dueño."
+    d: "El tamaño de la muestra no explica por qué no existen registros de aprobación. Cerrar y volver a probar repetiría el mismo resultado."
+review:
+  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+status: published
