@@ -91,3 +91,15 @@ func TestLessonPlayerAndProgress(t *testing.T) {
 		t.Errorf("unknown lesson done: %d", resp.StatusCode)
 	}
 }
+
+func TestQuickCheckBetweenCheckpoints(t *testing.T) {
+	e := newEnv(t, false)
+	anon := e.client()
+	for _, path := range []string{"az-900/lessons/az900-l-1.1/", "az-104/lessons/az104-l-1.1/"} {
+		_, body := anon.get("/en/exams/" + path)
+		if !strings.Contains(body, "quick-check") || strings.Count(body, "data-qitem") != 1 ||
+			!strings.Contains(body, "Next checkpoint quiz") || !strings.Contains(body, "data-reveal") {
+			t.Errorf("%s should have one optional self-check and keep the next checkpoint", path)
+		}
+	}
+}

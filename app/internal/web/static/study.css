@@ -353,3 +353,72 @@ body.summit-reading { padding-inline-start: 0; }
   .quiz.paged .opt::before, .quiz.paged .kq label::before { min-width: 1.65rem; height: 1.65rem; }
   .study-session .quiz .timer { white-space: normal; }
 }
+
+/* Orient learners before the first activity. */
+.course-top .course-brief {
+  padding-inline-start: 14px; border-inline-start: 3px solid var(--brand);
+  margin-block: 0 22px; color: var(--ink-2); font: 460 .91rem/1.53 var(--font);
+}
+.course-brief :is(.audience,.intro-goal) { color: inherit; margin: 0 0 7px; font: inherit; }
+.course-brief .textlink { display: inline; white-space: normal; font-size: .9rem; }
+.lesson .guide-label { font: 660 .94rem/1.5 var(--font); margin-block: 20px 4px; color: var(--link); }
+.lesson .guide-label + .lsum { margin-top: 0; }
+.guide-skills { font-size: .91rem; margin-block: 10px; }
+.guide-skills summary, .score-help summary { color: var(--muted); cursor: pointer; }
+.guide-jumps { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-block: 12px; font: 600 .9rem/1.6 var(--font); }
+.lesson :is(#scenario,#takeaways,#kc-h) { scroll-margin-block-start: 96px; }
+.quick-check :is(.qbar,.qnav,[data-prev]) { display: none; }
+.quick-check .qctl { justify-content: start; }
+.quick-check .qctl:not(:has([data-check]:not([hidden]))) { display: none; }
+
+.lesson .oca-walkthrough { overflow: clip; }
+.oca-walkthrough .oca-wctl {
+  margin: 0; position: sticky; inset-block-start: 66px; padding-block: 8px; z-index: 3;
+  background: var(--surface); gap: 6px;
+}
+.oca-walkthrough .oca-wctl .btn { min-height: 38px; padding: 7px 10px; font-size: .85rem; }
+.oca-walkthrough .oca-spills { margin-top: 12px; }
+.oca-walkthrough .oca-spill { overflow-wrap: anywhere; min-height: 35px; }
+.oca-walkthrough .oca-wnote-label { display: block; margin-bottom: 4px; }
+.walk-view {
+  width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0;
+  background: var(--paper); color: var(--ink); padding: 0; overscroll-behavior: contain;
+}
+.walk-view .oca-stage { max-width: 1240px; margin: auto; padding-block: 0 24px; }
+.walk-view .oca-wctl { inset-block-start: 0; background: var(--paper); }
+html:has(.walk-view[open]) { overflow: hidden; }
+@media (max-width: 650px) {
+  .oca-walkthrough .oca-stage { padding: 6px 10px 12px; }
+  .oca-walkthrough .oca-wctl { inset-block-start: 59px; }
+  .walk-view .oca-wctl { inset-block-start: 0; }
+  .oca-walkthrough .oca-fgrid { flex-direction: column; align-items: stretch; }
+  .oca-walkthrough .oca-fnode { flex-basis: auto; }
+  .oca-walkthrough .oca-farrow-sym { font-size: 0; }
+  .oca-walkthrough .oca-farrow-sym::before { content: "↓"; font-size: 1.1rem; }
+  .walk-view .oca-screen { overflow-x: auto; }
+  .walk-view .oca-screen-wrap { min-width: 700px; }
+}
+
+.exam-ready, .study-recommendations {
+  border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 36px); margin-block: 18px; overflow-wrap: anywhere;
+}
+.exam-ready { border-block-start: 4px solid var(--brand); }
+.exam-ready p { max-width: 62ch; }
+.exam-ready .exam-limits { color: var(--link); font-weight: 650; }
+.exam-ready .btn { margin: 8px 0; margin-inline-end: 10px; white-space: normal; }
+.score-help { margin-block: 16px; font-size: .91rem; }
+.study-recommendations { padding-block: 18px; }
+.study-recommendations h2 { font-size: 1.12rem; margin: 0 0 6px; }
+.study-recommendations a.textlink { display: flex; align-items: baseline; padding-block: 7px; white-space: normal; }
+.study-recommendations .i { flex: none; }
+.course-brief .intro-goal { background: none; padding: 0; }
+.course-brief .textlink .i { margin-inline-end: 6px; }
+.oca-walkthrough .oca-wnote { margin-bottom: 12px; }
+.oca-walkthrough .oca-wcount { flex: 0 0 auto; white-space: nowrap; }
+.oca-walkthrough .oca-wctl .btn:last-child { margin-inline-start: auto; }
+@media (max-width: 760px) {
+  .course-top { --art-height: clamp(86px, 23vw, 124px); }
+  .course-top .chips { margin-block: 12px; }
+  .course-top .course-brief { padding-inline-start: 10px; margin-block-end: 14px; }
+}

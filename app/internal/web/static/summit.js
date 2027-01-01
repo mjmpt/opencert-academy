@@ -50,6 +50,28 @@
   window.addEventListener("pageshow", restore);
   restore();
 
+  // Count each answered question once. A generated question list includes
+  // blanks. Older builds even recorded those blanks as failed reviews.
+  function answeredQuestions(p) {
+    const answered = new Set(), skipped = new Map();
+    for (const a of p.att) {
+      if (!a.fin) continue;
+      for (const id of a.ids || []) {
+        const key = a.e + "/" + id;
+        if (a.ans?.[id]?.length || a.typed?.includes(id)) answered.add(key);
+        else if (a.ans) skipped.set(key, Math.max(skipped.get(key) || 0, a.fin));
+      }
+    }
+    // Preserve review history after the 40-attempt window rolls over.
+    for (const [exam, rows] of Object.entries(p.review || {})) {
+      for (const [id, row] of Object.entries(rows)) {
+        const key = exam + "/" + id;
+        if (row[2] || skipped.get(key) !== row[0]) answered.add(key);
+      }
+    }
+    return answered;
+  }
+
   // Browser progress stays in static.js. These views consume its v1 record.
   window.ocaSummit = function ({ progress, index, el, icon, canSave, edit }) {
     const T = window.ocaText;
@@ -66,7 +88,7 @@
     const localDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
 
     function stats(p) {
-      const days = new Set(), reviewed = new Set();
+      const days = new Set(), reviewed = answeredQuestions(p);
       const add = ts => { if (ts) days.add(localDay(new Date(ts))); };
       let lessons = 0, labs = 0, projects = 0;
       for (const bucket of Object.values(p.done)) {
@@ -79,17 +101,11 @@
         else labs++;
         add(ts);
       }
-      for (const [exam, rows] of Object.entries(p.review || {})) {
-        for (const [id, row] of Object.entries(rows)) {
-          reviewed.add(exam + "/" + id);
-          add(row[0]);
-        }
+      for (const rows of Object.values(p.review || {})) {
+        for (const row of Object.values(rows)) add(row[0]);
       }
-      // Older records may only have full attempts. Count each question once.
       for (const a of p.att) {
-        if (!a.fin) continue;
-        add(a.fin);
-        for (const id of a.ids || []) reviewed.add(a.e + "/" + id);
+        if (a.fin && (a.typed?.length || a.ids.some(id => a.ans?.[id]?.length))) add(a.fin);
       }
       let day = localDay(new Date()), run = 0;
       if (!days.has(day)) day--;

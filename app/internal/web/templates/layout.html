@@ -32,7 +32,7 @@
 {{end}}{{if $study}}<script src="{{asset "study.js"}}" defer></script>{{end}}
 {{if $my}}<script src="{{asset "dashboard.js"}}" defer></script>{{end}}
 </head>
-<body data-view="{{.View}}"{{if .Static}} data-icons="{{asset "icons.svg"}}"{{end}}>
+<body data-view="{{.View}}"{{if and (not .Static) .D.lesson .D.lesson.HasInteractive}} data-player="{{.JSONT "guide.play" "guide.pause" "guide.replay" "guide.text" "guide.speed" "guide.expand" "quiz.prev" "quiz.next" "support.close"}}"{{end}}{{if .Static}} data-icons="{{asset "icons.svg"}}"{{end}}>
 <a class="skip" href="#main">{{.T "site.skip"}}</a>
 {{if .Private}}<div class="preview">{{template "icon" "lock"}}<span>{{.T "site.private"}}</span></div>{{end}}
 <input type="checkbox" class="rail-state sr-only" id="navtoggle" aria-controls="summit-nav" aria-label="{{.T "nav.menu"}}">

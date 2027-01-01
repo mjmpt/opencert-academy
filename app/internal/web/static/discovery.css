@@ -356,3 +356,10 @@
   [data-planner] { display: block; }
   #roadmaps [data-planner] > *, #roadmaps .adapt-field, #roadmaps .road-rec, #roadmaps [data-planner] > p { margin-block: 10px; }
 }
+
+.welcome-copy .guide-benefits {
+  display: flex; align-items: baseline; gap: 7px; margin: 17px 0 0;
+  color: var(--ink-2); font: 520 .89rem/1.55 var(--font);
+}
+.guide-benefits .i { flex: none; align-self: center; color: var(--link); }
+.welcome-cover .hero-actions .btn { white-space: normal; }

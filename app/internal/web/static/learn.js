@@ -9,7 +9,7 @@
 
   var doc = document;
   var base = doc.documentElement.getAttribute("data-base") || "";
-  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var words = window.ocaText || JSON.parse(doc.body.dataset.player || "{}");
   var LAB_KEY = "oca:labs";
 
   var loadLabs = function () {
@@ -64,7 +64,7 @@
     }
   };
 
-  // ---------- 1. Auto-playing walkthroughs (screen, portal, flow) ----------
+  // ---------- 1. Learner-controlled walkthroughs (screen, portal, flow) ----------
   var initWalkthrough = function (root, spec) {
     var stage = root.querySelector("[data-oca-stage]");
     if (!stage || !Array.isArray(spec.steps) || !spec.steps.length) return;
@@ -75,7 +75,8 @@
     var speeds = [1, 1.5, 0.75];
     var speedIdx = 0;
     var timer = null;
-    var autoStarted = false;
+    var transcript = root.querySelector(".oca-steps-text");
+    if (transcript) transcript.querySelector("summary").textContent = words["guide.text"];
 
     var pills = el("div", "oca-spills");
     var pillBtns = [];
@@ -96,13 +97,13 @@
     noteBox.appendChild(noteText);
 
     var bar = el("div", "oca-wctl");
-    var btnPlay = el("button", "btn small", "Play");
+    var btnPlay = el("button", "btn small", words["guide.play"]);
     btnPlay.type = "button";
-    var btnPrev = el("button", "btn ghost small", "Prev");
+    var btnPrev = el("button", "btn ghost small", words["quiz.prev"]);
     btnPrev.type = "button";
-    var btnNext = el("button", "btn ghost small", "Next");
+    var btnNext = el("button", "btn ghost small", words["quiz.next"]);
     btnNext.type = "button";
-    var btnReplay = el("button", "btn ghost small", "Replay");
+    var btnReplay = el("button", "btn ghost small", words["guide.replay"]);
     btnReplay.type = "button";
     var btnSpeed = el("button", "btn ghost small", "1x");
     btnSpeed.type = "button";
@@ -118,11 +119,14 @@
     bar.appendChild(btnSpeed);
     bar.appendChild(counter);
 
-    stage.appendChild(pills);
-    stage.appendChild(frame);
+    noteBox.setAttribute("aria-live", "polite");
+    btnSpeed.setAttribute("aria-label", words["guide.speed"] + " 1x");
+    counter.dir = "ltr";
+    stage.appendChild(bar);
     stage.appendChild(prog);
     stage.appendChild(noteBox);
-    stage.appendChild(bar);
+    stage.appendChild(frame);
+    stage.appendChild(pills);
 
     // Preload real screenshots for zero-flicker step transitions
     if (spec.mode === "screen") {
@@ -318,10 +322,14 @@
       noteText.textContent = st.note || "";
       prog.value = idx + 1;
       counter.textContent = (idx + 1) + " / " + steps.length;
-      pillBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
+      pillBtns.forEach(function (b, i) {
+        b.classList.toggle("is-active", i === idx);
+        b.setAttribute("aria-pressed", String(i === idx));
+      });
+      prog.setAttribute("aria-label", spec.title);
       btnPrev.disabled = idx === 0;
       btnNext.disabled = idx === steps.length - 1;
-      btnPlay.textContent = playing ? "Pause" : "Play";
+      btnPlay.textContent = playing ? words["guide.pause"] : words["guide.play"];
     };
 
     var stop = function () {
@@ -356,23 +364,42 @@
     btnSpeed.addEventListener("click", function () {
       speedIdx = (speedIdx + 1) % speeds.length;
       btnSpeed.textContent = speeds[speedIdx] + "x";
-      if (playing) { stop(); start(); }
+      btnSpeed.setAttribute("aria-label", words["guide.speed"] + " " + btnSpeed.textContent);
+      if (playing) { stop(); if (idx < steps.length - 1) start(); }
     });
 
     render();
 
-    if (!reducedMotion && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (ent) {
-          if (ent.isIntersecting && !autoStarted) {
-            autoStarted = true;
-            start();
-          } else if (!ent.isIntersecting && playing) {
-            stop();
-          }
-        });
-      }, { threshold: 0.4 });
-      io.observe(root);
+    // Playback is opt-in. A full-viewport dialog also works in browsers
+    // without the Fullscreen API, including mobile Safari and offline mode.
+    var dialog = el("dialog", "walk-view");
+    if (typeof dialog.showModal === "function") {
+      var expand = el("button", "btn ghost small", words["guide.expand"]);
+      expand.type = "button";
+      bar.appendChild(expand);
+      dialog.setAttribute("aria-label", spec.title);
+      root.appendChild(dialog);
+      expand.addEventListener("click", function () {
+        if (dialog.open) { dialog.close(); return; }
+        dialog.appendChild(stage);
+        expand.textContent = words["support.close"];
+        dialog.showModal();
+        expand.focus({ preventScroll: true });
+      });
+      dialog.addEventListener("close", function () {
+        stop();
+        root.insertBefore(stage, transcript);
+        expand.textContent = words["guide.expand"];
+        expand.focus({ preventScroll: true });
+      });
+    }
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.hidden && playing) stop();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting && playing) stop();
+      }).observe(stage);
     }
   };
 

@@ -230,6 +230,7 @@
       P.att.push({
         id: String(a.id), e: String(a.e), m: a.m === "learn" ? "learn" : "exam", ql: typeof a.ql === "string" && good(a.ql) ? a.ql : "en",
         focus: a.m === "learn" && reviewKinds.includes(a.focus) ? a.focus : undefined,
+        typed: ids(a.typed).filter(function (id) { return questions.includes(id); }),
         unsure: ids(a.unsure).filter(function (id) { return questions.includes(id); }),
         s: num(a.s), dl: num(a.dl), min: num(a.min), ids: questions, ord: lists(a.ord), ans: lists(a.ans), c: Math.min(num(a.c), questions.length), fin: num(a.fin), late: a.late === true
       });
@@ -789,7 +790,7 @@
     } else {
       var labels = mode === "tests" ? [fmt(MT["home.questions"], c.coverage.questions)]
         : mode === "labs" ? [T["quality.lab"] + " " + (c.labs || []).length, T["work.title"] + " " + c.coverage.projects]
-        : [fmt(MT["home.lessons"], c.l.length), fmt(T["course.min"], c.minutes)];
+        : [fmt(MT["home.lessons"], c.l.length), fmt(T["course.total_min"], c.minutes)];
       body.appendChild(el("p", "study-card-meta", labels.join(" · ")));
     }
     li.append(cover, body);
@@ -852,6 +853,7 @@
     function renderCourses() {
       var list = my.querySelector("[data-my-list]");
       var cards = order.length ? order : ["az-900", "clf-c02", "secplus-v8"].filter(function (id) { return idx[id]; });
+      if (order.length) host.querySelector("#courses").hidden = false;
       host.querySelector("#courses h2").textContent = t(order.length ? "dash.all" : "home.catalog");
       list.replaceChildren(...cards.map(function (id) { return dashboardCard(id, idx[id], order.length ? "course" : "start"); }));
       my.querySelector("[data-my-empty]").hidden = order.length > 0;
@@ -880,9 +882,14 @@
         var query = tool ? chosen : id;
         a.href = a.href.split(/[?#]/)[0] + (query ? "?course=" + encodeURIComponent(query) : "") + location.hash;
       });
+      // Hide duplicate starter cards until the learner selects My courses.
+      host.querySelector("#courses").hidden = !!id && !order.length && section !== "courses";
       // In-page links leave any unfinished edits in the schedule intact.
       var view = tool ? section + ":" + chosen : "dashboard:" + id;
-      if (view === currentView) return;
+      if (view === currentView) {
+        if (section === "courses") host.querySelector("#courses").scrollIntoView();
+        return;
+      }
       currentView = view;
       var current = ++revision;
       host.hidden = tool;
@@ -950,10 +957,20 @@
     if (next) title.append(fmt(t("lesson.pos"), c.l.indexOf(next) + 1, c.l.length) + " · ", el("bdi", null, next[1]));
     else title.textContent = t("course.all_done");
     var actions = el("div", "study-actions");
-    var go = linkTo(t(next ? summary.read ? "course.continue" : "course.start" : "adapt.title"), next ? next[2] : c.h + "practice/", "btn");
+    var go = linkTo(t(next ? summary.read ? "course.continue" : "course.start" : "adapt.title"), next ? next[2] : c.h + "practice/?mode=review", "btn");
+    if (summary.open) {
+      label.lastChild.textContent = t("dash.resume");
+      title.textContent = t(summary.open.focus ? "adapt." + summary.open.focus : summary.open.m === "learn" ? "sim.mode_learn" : "sim.mode_exam");
+      go = linkTo(t("dash.resume"), c.h + "practice/?a=" + encodeURIComponent(summary.open.id), "btn");
+    } else if (summary.due) {
+      label.lastChild.textContent = t("adapt.due");
+      title.textContent = t("dash.review") + " · " + summary.due;
+      go = linkTo(t("dash.review"), c.h + "practice/?mode=review&due=" + Math.min(summary.due, 10) + "#session", "btn");
+    }
     go.prepend(icon("play"));
     actions.append(go, linkTo(t("course.content"), c.h));
-    body.append(label, header, title, dashboardProgress(summary.read, c.l.length), actions);
+    var progress = dashboardProgress(summary.read, c.l.length);
+    body.append(label, header, title, el("p", "study-completion", fmt(t("course.done_of"), summary.read, c.l.length)), progress, actions);
     hero.appendChild(body);
     showCover(hero, c);
     if (order.length > 1 && order.includes(id)) {
@@ -1127,7 +1144,7 @@
       } else if (summary.lab && budget > 0) {
         task("dash.lab", summary.lab.title, summary.lab.url + "#lab-" + encodeURIComponent(summary.lab.id));
       }
-      task("adapt.title", "", practice + "?mode=review");
+      if (!summary.open && !summary.due) task("adapt.title", "", practice + "?mode=review");
     }
     form.addEventListener("input", function () { status.textContent = ""; });
     form.addEventListener("submit", function (event) {
@@ -1889,9 +1906,12 @@
   // build picks the questions of a new attempt, like sim.Build: domains by
   // vendor weight, objectives in turn, questions seen least in the last ten
   // attempts first, final order shuffled.
+  function sessionSize(F) {
+    var ex = F.exam, size = Math.min(ex.size, F.questions.length);
+    return { size: size, minutes: size < ex.size ? Math.max(5, Math.ceil(ex.minutes * size / ex.size)) : ex.minutes };
+  }
   function build(F, mode, ql) {
-    var ex = F.exam, pool = F.questions, size = ex.size, full = pool.length >= size, minutes = ex.minutes;
-    if (!full) size = pool.length;
+    var ex = F.exam, pool = F.questions, session = sessionSize(F), size = session.size;
     var seen = {};
     P.att.filter(function (a) { return a.e === ex.id; }).slice(-10).forEach(function (a) {
       a.ids.forEach(function (id) { seen[id] = (seen[id] || 0) + 1; });
@@ -1928,8 +1948,7 @@
     if (picked.length < size) take("", size - picked.length);
     if (picked.length < size) Object.keys(groups).sort().forEach(function (d) { take(d, size - picked.length); });
     shuffle(picked);
-    if (!full) minutes = Math.max(5, Math.ceil(minutes * picked.length / ex.size));
-    return makeAttempt(ex, mode, ql, picked, minutes, pool);
+    return makeAttempt(ex, mode, ql, picked, session.minutes, pool);
   }
 
   function makeAttempt(ex, mode, ql, picked, minutes, pool) {
@@ -1968,7 +1987,9 @@
     }).sort(function (a, b) { return a.fin - b.fin; }).forEach(function (a) {
       a.ids.forEach(function (id) {
         var q = known.get(id), prev = out[id];
-        if (!q || (prev && prev[0] >= a.fin)) return;
+        // An omission still costs a mark, but is not a study event. Keep
+        // earlier review intervals and legacy records without answer data.
+        if (!q || (prev && prev[0] >= a.fin) || (a.ans && !a.ans[id]?.length && !a.typed?.includes(id))) return;
         var correct = sameSet((a.ans || {})[id], q.a);
         var outcome = !correct ? 0 : (a.unsure || []).includes(id) ? 1 : 2;
         var stage = outcome;
@@ -2242,7 +2263,30 @@
           });
           return;
         }
-        begin(build(F, qs.get("mode") === "learn" ? "learn" : "exam", ql));
+        if (qs.get("mode") === "learn") {
+          begin(build(F, "learn", ql));
+          return;
+        }
+        // Visiting, reloading or translating this screen costs no time or
+        // history slots. Only the explicit start button creates a deadline.
+        setLanguageLinks("?mode=exam");
+        var limits = sessionSize(F), ready = el("section", "exam-ready");
+        var start = el("button", "btn", t("guide.start"));
+        start.type = "button";
+        start.prepend(icon("timer"));
+        start.addEventListener("click", function () {
+          start.disabled = true;
+          begin(build(F, "exam", ql));
+          var heading = body.querySelector("h1");
+          heading.tabIndex = -1;
+          heading.focus();
+          window.scrollTo(0, 0);
+        }, { once: true });
+        ready.append(el("p", "eyebrow", F.exam.name), el("h1", null, t("guide.ready")),
+          el("p", "exam-limits", fmt(t("home.questions"), limits.size) + " · " + fmt(t("exam.minutes"), limits.minutes)),
+          el("p", null, t("sim.mode_exam_p")), el("p", null, t("guide.rules")),
+          start, linkTo(t("sim.start_learn"), "?mode=learn", "btn ghost"));
+        body.replaceChildren(ready, aidNode());
         return;
       }
       display(A);
@@ -2312,8 +2356,7 @@
       }
       var learn = A.m === "learn", total = A.ids.length;
       body.textContent = "";
-      body.appendChild(head(A, F, t(learn ? "sim.learn_title" : "sim.title"), learn ? t("sim.learn_p") : fmt(t("sim.ends"), A.min)));
-      body.appendChild(aidNode());
+      body.appendChild(head(A, F, t(learn ? "sim.learn_title" : "sim.title"), learn ? t("sim.learn_p") : ""));
       var form = el("form", "quiz");
       form.id = "simform";
       form.action = "#";
@@ -2464,7 +2507,7 @@
         if (ev.defaultPrevented) return;
         ev.preventDefault();
         if (!refreshAttempt()) return;
-        var ans = {}, c = 0;
+        var ans = {}, typed = [], c = 0;
         A.ids.forEach(function (id) {
           var v = [];
           form.querySelectorAll('input[name="q_' + id + '"]:checked').forEach(function (x) { v.push(x.value); });
@@ -2474,11 +2517,14 @@
             var q = byId[id], norm = function (s) { s = String(s).trim().split(/\s+/).join(" "); return q.fc ? s.toLowerCase() : s; };
             var tv = norm(ti.value);
             if (tv && (q.acc || []).some(function (a) { return norm(a) === tv; })) v = q.a.slice(0, 1);
+            // Credit a real typed attempt, without storing arbitrary input.
+            else if (tv) typed.push(id);
           }
           if (v.length) ans[id] = v;
           if (sameSet(v, byId[id].a)) c++;
         });
         A.ans = ans;
+        if (typed.length) A.typed = typed;
         A.c = c;
         A.fin = Date.now();
         A.late = !!(A.dl && A.fin > A.dl + 60e3);
@@ -2491,7 +2537,10 @@
         }
         showResult(F, byId, A);
         if (!saved) body.prepend(el("p", "notice err", t("static.nostore_h")));
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        var resultTitle = body.querySelector("h1");
+        resultTitle.tabIndex = -1;
+        resultTitle.focus({ preventScroll: true });
       });
     }
 
@@ -2520,16 +2569,42 @@
         tg.appendChild(doc.createTextNode(" " + fmt(t(ex.pct ? "result.target_pct" : "result.target"), ex.target)));
         if (score >= ex.target) { tg.appendChild(doc.createTextNode(" ")); tg.appendChild(el("b", null, t("result.target_met"))); }
         right.appendChild(tg);
-        right.appendChild(el("p", "muted small", t("result.target_why")));
+        right.appendChild(el("p", "muted small", t(c === total ? "adapt.note" : "guide.score")));
         sec.appendChild(right);
         body.appendChild(sec);
         if (A.late) body.appendChild(el("p", "notice warn", t("result.late")));
-        body.appendChild(el("p", "muted", t("result.note") + " " + t("result.scale_note")));
+        var scoring = el("details", "score-help");
+        scoring.append(el("summary", null, t("exam.sim_pass")), el("p", null, t("result.target_why") + " " + t("result.scale_note")));
+        body.appendChild(scoring);
+      }
+      function related(q) {
+        if (!F.lessons) return;
+        return (q.oids || []).map(function (oid) { return F.lessons[oid]; }).find(Boolean) || F.lessons[q.o];
+      }
+      // Prioritize actual mistakes over blanks, then the most frequent gaps.
+      var gaps = new Map();
+      A.ids.forEach(function (id) {
+        var q = byId[id], lesson = related(q);
+        if (!lesson || sameSet(ans[id], q.a)) return;
+        var gap = gaps.get(lesson[1]) || { lesson: lesson, misses: 0, count: 0 };
+        gap.count++;
+        if (ans[id]?.length || A.typed?.includes(id)) gap.misses++;
+        gaps.set(lesson[1], gap);
+      });
+      if (gaps.size) {
+        var links = el("section", "study-recommendations");
+        links.appendChild(el("h2", null, t("adapt.lesson")));
+        Array.from(gaps.values()).sort(function (a, b) { return b.misses - a.misses || b.count - a.count; })
+          .slice(0, 3).forEach(function (gap) {
+            var link = linkTo(gap.lesson[0], gap.lesson[1], "textlink");
+            link.prepend(icon("book"));
+            links.appendChild(link);
+          });
+        body.appendChild(links);
       }
       var reviewLink = el("a", "btn", t(A.focus ? "adapt.again" : "adapt.title"));
       reviewLink.href = "?mode=review";
       body.appendChild(reviewLink);
-      body.appendChild(aidNode());
 
       body.appendChild(el("h2", null, t("result.by_domain")));
       var tbl = el("table", "domains"), tb = el("tbody"), per = {};
@@ -2609,7 +2684,7 @@
           ul.appendChild(li);
         });
         art.appendChild(ul);
-        if (!picked.length) art.appendChild(el("p", "muted", t("result.your_answer") + ": " + t("result.none")));
+        if (!picked.length && !A.typed?.includes(id)) art.appendChild(el("p", "muted", t("result.your_answer") + ": " + t("result.none")));
         var exp = el("div", "explain");
         exp.appendChild(tagLang(el("p", null, q.ec), q.lang));
         if (q.ew) {
@@ -2618,8 +2693,9 @@
           q.opts.forEach(function (o) { if (q.ew[o[0]]) wl.appendChild(el("li", null, o[1] + ": " + q.ew[o[0]])); });
           exp.appendChild(wl);
         }
-        if (!ok && F.lessons && F.lessons[q.o]) {
-          var lesson = F.lessons[q.o], link = el("a", "textlink", t("adapt.lesson") + " · " + lesson[0]);
+        var lesson = !ok && related(q);
+        if (lesson) {
+          var link = el("a", "textlink", t("adapt.lesson") + " · " + lesson[0]);
           link.href = lesson[1];
           exp.appendChild(link);
         }

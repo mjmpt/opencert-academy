@@ -32,6 +32,19 @@
   const reading = "summit-reading";
   const bar = focus.closest(".player-bar");
   const article = document.querySelector(".lesson");
+  // Link to authored content without changing heading IDs or the table of contents.
+  const jumps = article.querySelector(".guide-jumps");
+  if (jumps) {
+    const prose = article.querySelector(".prose");
+    for (const [id, selector] of [["scenario", ".callout-scenario, .oca-widget"], ["takeaways", ".callout-exam"]]) {
+      const target = prose.querySelector(selector) || (id === "takeaways" && Array.from(prose.querySelectorAll("h2")).pop());
+      const link = jumps.querySelector('a[href="#' + id + '"]');
+      if (!target) link.remove();
+      else if (target.id) link.hash = target.id;
+      else target.id = id;
+    }
+    jumps.hidden = jumps.children.length < 2;
+  }
   const changeFocus = on => {
     // Track the paragraph at the top of the reading area while the column reflows.
     const edge = bar.getBoundingClientRect().bottom;

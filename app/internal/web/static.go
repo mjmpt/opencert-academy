@@ -109,11 +109,14 @@ func (p *Page) StaticCSP() string { return staticCSP }
 
 // staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
+	"guide.play", "guide.pause", "guide.replay", "guide.expand", "guide.text", "guide.speed",
+	"quiz.prev", "quiz.next", "support.close", "course.total_min", "guide.ready", "guide.start",
+	"home.questions", "exam.sim_pass", "sim.mode_exam_p", "guide.rules", "guide.score", "exam.minutes",
 	"summit.dashboard", "summit.welcome", "summit.start", "summit.activity",
 	"summit.tests", "summit.labs", "summit.bookmarks", "summit.bookmark", "summit.unmark",
 	"summit.notes", "summit.achievements", "summit.streak", "summit.empty", "summit.points",
 	"summit.tools", "summit.insights", "summit.help", "summit.focus",
-	"home.level_label", "prefs.save", "prefs.saved", "support.close", "nav.my", "nav.catalog", "nav.paths", "static.progress",
+	"home.level_label", "prefs.save", "prefs.saved", "nav.my", "nav.catalog", "nav.paths", "static.progress",
 	"nav.exams", "quality.title", "quality.checked", "quality.review", "quality.last",
 	"quality.reviewNote", "quality.match", "quality.languages", "quality.official",
 	"quality.unknown", "quality.retire", "quality.lesson", "quality.question",
@@ -353,10 +356,12 @@ func objectiveLessonLinks(lib *content.Library, exam, lang, base string) map[str
 			if objective == "" {
 				objective = id
 			}
-			if _, exists := links[objective]; exists {
-				continue
+			// Prefer a skill-level match for feedback, keeping the module fallback.
+			for _, key := range []string{id, objective} {
+				if _, exists := links[key]; !exists {
+					links[key] = [2]string{lesson.Title, base + "/" + lesson.Lang + "/exams/" + exam + "/lessons/" + lesson.ID + "/"}
+				}
 			}
-			links[objective] = [2]string{lesson.Title, base + "/" + lesson.Lang + "/exams/" + exam + "/lessons/" + lesson.ID + "/"}
 		}
 	}
 	return links

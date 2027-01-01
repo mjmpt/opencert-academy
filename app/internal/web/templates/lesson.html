@@ -47,23 +47,28 @@
         <span>{{template "decor" "book"}}{{.T "lesson.pos" .D.pos $total}}</span>
         <span>{{template "decor" "clock"}}{{.T "lesson.read" $l.Minutes}}</span>
         {{with $l.Labs}}<a class="textlink" href="#lab-{{(index . 0).ID}}" data-study-lab hidden>{{template "decor" "code"}}{{$.T "dash.lab"}}</a>{{end}}
-        {{if .D.checks}}<span>{{template "decor" "check"}}{{.T "lesson.kc_count" (len .D.checks)}}</span>{{end}}
+        {{if and .D.checks (not .D.quick)}}<span>{{template "decor" "check"}}{{.T "lesson.kc_count" (len .D.checks)}}</span>{{end}}
         {{if index $done $l.ID}}<span class="tag ok">{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
         {{if .Static}}<span class="tag ok" data-done-tag hidden>{{template "decor" "check"}}{{.T "lesson.completed"}}</span>{{end}}
       </div>
-      {{if $l.Summary}}<p class="lsum"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Summary}}</p>{{end}}
+      {{if $l.Summary}}<h2 class="guide-label">{{.T "course.learn_h"}}</h2><p class="lsum"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Summary}}</p>{{end}}
     </header>
     {{if .D.fallback}}<p class="notice">{{.T "lesson.fallback"}}</p>{{end}}
-    <ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li>{{if and $local $m}}<a class="oid" href="{{$.L (print "/exams/" $e.ID "/")}}#obj-{{$m.ID}}">{{.}}</a>{{else}}<span class="oid">{{.}}</span>{{objName .}}{{end}}</li>{{end}}</ul>
+    <details class="guide-skills"><summary>{{.T "lesson.objectives"}}</summary><ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li>{{if and $local $m}}<a class="oid" href="{{$.L (print "/exams/" $e.ID "/")}}#obj-{{$m.ID}}">{{.}}</a>{{else}}<span class="oid">{{.}}</span>{{objName .}}{{end}}</li>{{end}}</ul></details>
     {{/* Filled by app.js from the lesson's section headings. */}}
     <nav class="ltoc" data-ltoc hidden aria-labelledby="ltoc-h"><details><summary class="ltoc-h" id="ltoc-h">{{.T "lesson.toc"}}</summary><ol></ol></details></nav>
 
+    <nav class="guide-jumps" aria-label="{{.T "lesson.nav"}}" hidden>
+      <a href="#scenario">{{.T "guide.example"}}</a>
+      <a href="#takeaways">{{.T "guide.recap"}}</a>
+      {{if .D.checks}}<a href="#kc-h">{{if .D.quick}}{{.T "guide.quick"}}{{else}}{{.T "lesson.kc_title"}}{{end}}</a>{{end}}
+    </nav>
     <div class="prose"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.HTML}}</div>
 
     {{if .D.checks}}
-    <section class="kc" aria-labelledby="kc-h">
-      <h2 id="kc-h">{{template "decor" "check"}}{{.T "lesson.kc_title"}}</h2>
-      <p>{{.T "lesson.kc_intro"}}</p>
+    <section class="kc{{if .D.quick}} quick-check{{end}}" aria-labelledby="kc-h">
+      <h2 id="kc-h">{{template "decor" "check"}}{{if .D.quick}}{{.T "guide.quick"}}{{else}}{{.T "lesson.kc_title"}}{{end}}</h2>
+      {{if not .D.quick}}<p>{{.T "lesson.kc_intro"}}</p>{{end}}
       {{if gt (len .D.covers) 1}}<p class="muted">{{.T "lesson.kc_covers"}}</p>
       <ol class="kc-covers">{{range .D.covers}}<li><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</a></li>{{end}}</ol>{{end}}
       <div class="quiz kcquiz" data-pager data-mode="check" data-t-qn="{{.T "sim.question"}}" data-t-right="{{.T "result.right"}}" data-t-wrong="{{.T "result.wrong"}}">
@@ -95,7 +100,8 @@
       {{if .Static}}<template data-ui="checkpoint"></template>{{else}}{{template "quizctl" (dict2 . "kc")}}{{end}}
       </div>
     </section>
-    {{else if .D.nextCheck}}
+    {{end}}
+    {{if .D.nextCheck}}
     <p class="kc-next">{{template "decor" "check"}}{{.T "lesson.kc_next" .D.nextCheck}}</p>
     {{end}}
 

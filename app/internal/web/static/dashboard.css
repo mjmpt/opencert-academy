@@ -286,3 +286,7 @@
 @media (prefers-reduced-motion: reduce) {
   .study-home .mycourses li:hover { transform: none; transition: none; }
 }
+
+.study-summary .study-completion { font: 530 .89rem/1.5 var(--font); color: var(--ink-2); margin: 15px 0 0; }
+.study-summary .study-completion + .study-progress { margin-block-start: 3px; }
+.dash-today .dash-task:first-of-type { background: var(--brand-soft); border-radius: var(--r-sm); padding-inline: 10px; }

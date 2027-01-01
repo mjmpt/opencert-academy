@@ -11,13 +11,18 @@
         <div>
           <p class="eyebrow">{{$e.Vendor}} · {{$info.Level}}{{if known $e.Code}} · <bdi>{{$e.Code}}</bdi>{{end}}</p>
           <h1>{{$e.Name}}</h1>
-          <p class="lead"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Summary}}</p>
+          {{if not (and $info.Intro $info.Intro.Goal)}}<p class="lead"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Summary}}</p>{{end}}
           <ul class="chips">
             {{if $total}}<li>{{template "decor" "layers"}}{{.TN "course.modules" $c.ModuleCount}}</li>
             <li>{{template "decor" "book"}}{{.TN "home.lessons" $total}}</li>
             <li>{{template "decor" "clock"}}{{.T "course.total_min" $c.Minutes}}</li>{{end}}
             {{if .D.pool}}<li>{{template "decor" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
           </ul>
+          <div class="course-brief">
+            {{if $info.Audience}}<p class="muted audience"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Audience}}</p>{{end}}
+            {{with .D.info.Intro}}{{if .Goal}}<p class="intro-goal"><b>{{$.T "intro.goal"}}</b> <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Goal}}</span></p>{{end}}{{end}}
+            {{if and .Static .D.pathCert}}<a href="#projects" class="textlink">{{template "decor" "layers"}}{{.T "work.title"}}{{with .D.exampleProject}} · <span lang="{{htmllang $.D.exampleLang}}" dir="{{langdir $.D.exampleLang}}">{{.}}</span>{{end}}</a>{{end}}
+          </div>
           <div class="course-actions">
             {{with .D.continue}}
             <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "decor" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
@@ -49,7 +54,6 @@
         <a class="textlink" href="#content">{{template "decor" "list"}}{{.T "course.content"}}</a>
         {{if .Static}}
         <a class="textlink" data-dashboard-link href="{{.L "/my/"}}?course={{$e.ID}}">{{template "decor" "target"}}{{.T "dash.title"}}</a>
-        {{if .D.pathCert}}<a class="textlink" href="#projects">{{template "decor" "layers"}}{{.T "work.title"}}</a>{{end}}
         <p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "decor" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
         {{end}}
       </nav>
@@ -67,11 +71,10 @@
 
 <div class="wrap course-body">
   <div>
-    {{if $info.Audience}}<p class="muted audience"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Audience}}</p>{{end}}
     {{with .D.info.Intro}}{{$in := .}}
     <details class="intro-box" id="intro">
       <summary><h2>{{$.T "intro.h"}}</h2></summary>
-      {{if .Goal}}<p class="intro-goal"><b>{{$.T "intro.goal"}}</b> <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Goal}}</span></p>{{end}}
+      {{if .Goal}}<p class="lead" lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}">{{$info.Summary}}</p>{{end}}
       {{if .HTML}}<h3>{{$.T "intro.expect"}}</h3><div class="prose"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.HTML}}</div>{{end}}
       {{if .Topics}}<h3>{{$.T "intro.topics"}}</h3><ul class="intro-topics"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{range .Topics}}<li>{{template "decor" "check"}}<span>{{.}}</span></li>{{end}}</ul>{{end}}
       {{if .Sources}}<p class="muted small">{{$.T "intro.source"}} {{range $i, $s := .Sources}}{{if $i}} · {{end}}<a href="{{$s.URL}}" rel="noopener noreferrer" target="_blank"{{if ne $in.Lang $.Lang}} lang="{{htmllang $in.Lang}}" dir="{{langdir $in.Lang}}"{{end}}>{{$s.Title}}</a>{{end}}</p>{{end}}
@@ -139,7 +142,7 @@
         </dl>
         {{if $sf.Estimated}}<p class="muted small">{{.T "exam.sim_estimate_note"}}</p>{{end}}
         {{if .D.short}}<p class="muted small">{{.T "exam.short_pool"}}</p>{{end}}
-        {{template "studyaid" .}}
+        {{if not .Static}}{{template "studyaid" .}}{{end}}
         {{if or .User .Static}}
         {{if .Static}}<form method="get" action="{{.L (print "/exams/" $e.ID "/practice/")}}" class="modes">
         {{else}}<form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="modes">

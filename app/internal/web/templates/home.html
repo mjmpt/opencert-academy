@@ -10,8 +10,9 @@
         <p class="hero-intro">{{.T "home.h1b"}}</p>
         <div class="hero-actions">
           <a class="btn" href="#catalog">{{.T "home.cta_explore"}} {{template "icon" "arrow"}}</a>
-          <a class="btn ghost" href="{{.L "/paths/"}}">{{template "icon" "route"}} {{.T "home.paths_eyebrow"}}</a>
+          <a class="btn ghost" data-guide href="{{.L "/paths/"}}{{if .Static}}#roadmaps{{end}}">{{template "icon" "route"}} {{.T "guide.choose"}}</a>
         </div>
+        {{if .Static}}<p class="guide-benefits">{{template "icon" "check"}} {{.T "guide.free"}}</p>{{end}}
       </div>
       {{if or .D.resume .Static}}
       <div class="resume"{{if .Static}} data-resume hidden{{end}}>
@@ -294,7 +295,8 @@
   <div class="ix-facts">
     <span>{{$p.TN "home.lessons" $x.Lessons}}</span>
     {{if $x.Questions}}<span>{{$p.T "home.questions" $x.Questions}}</span>{{end}}
-    {{if $x.Exam.DurationMinutes.Int}}<span>{{$p.T "exam.minutes" $x.Exam.DurationMinutes.Int}}</span>{{end}}
+    {{if $x.Minutes}}<span>{{$p.T "course.total_min" $x.Minutes}}</span>{{end}}
+    {{if $x.Exam.DurationMinutes.Int}}<span>{{$p.T "course.exam_time" $x.Exam.DurationMinutes.Int}}</span>{{end}}
     {{if $x.Langs}}<span class="langpill" title="{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}{{langname $l}}{{end}}"><b>{{if has $x.Langs $p.Lang}}{{langshort $p.Lang}}{{else}}{{langshort (index $x.Langs 0)}}{{end}}</b>{{if gt (len $x.Langs) 1}} +{{sub (len $x.Langs) 1}} {{$p.T "home.langs_word"}}{{end}}</span>{{end}}
   </div>
   {{if $p.Static}}<div class="inprog" data-cardprog="{{$x.Exam.ID}}" data-total="{{$x.Lessons}}" data-t-pct="{{$p.T "home.card_pct"}}" hidden><span class="pbar"><i></i></span><small></small></div>{{end}}

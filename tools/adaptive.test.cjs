@@ -73,3 +73,26 @@ assert.deepEqual(ids(reviewPool(extra, unsure, 'weak', 'd2', '', time)), []);
 assert.deepEqual(ids(reviewPool(extra, unsure, 'diagnostic', '', 'o1', time)).slice(0, 1), ['q5']);
 assert.deepEqual(ids(reviewPool(F, unsure, 'smart', '', 'o1', time)), []);
 console.log('adaptive engine tests passed');
+
+// Submitting a partly answered exam must not generate reviews for blanks,
+// overwrite earlier study intervals, or grant XP for the whole question set.
+const partial = {e:'exam-1',fin:2000,ids:['q1','q2','q3','q4'],ans:{q1:['x'],q3:[]}};
+const initial = {review:{'exam-1':{q2:[1000,1,2]}},att:[partial]};
+const afterPartial = reviewState(F,initial);
+assert.deepEqual(Object.keys(afterPartial).sort(),['q1','q2']);
+assert.deepEqual(afterPartial.q2,[1000,1,2]);
+const typed = {...partial,typed:['q4']};
+assert.equal(reviewState(F,{att:[typed]}).q4[2],0);
+
+const summit = fs.readFileSync(path.join(root,'app/internal/web/static/summit.js'),'utf8');
+vm.runInContext(summit.slice(summit.indexOf('  function answeredQuestions('),summit.indexOf('  // Browser progress stays')),context);
+const credited = p => Array.from(context.answeredQuestions(p)).sort();
+assert.deepEqual(credited({att:[partial]}),['exam-1/q1']);
+assert.deepEqual(credited({att:[{...partial,ans:{}}]}),[]);
+assert.deepEqual(credited({att:[{...partial,fin:0}]}),[]);
+assert.deepEqual(credited({att:[partial,typed,partial]}),['exam-1/q1','exam-1/q4']);
+assert.deepEqual(credited({att:[partial],review:{'exam-1':{q1:[2000,0,0],q2:[2000,0,0],q3:[2000,0,0],q4:[2000,0,0]}}}),['exam-1/q1']);
+assert.deepEqual(credited(initial),['exam-1/q1','exam-1/q2']);
+assert.deepEqual(credited({att:[],review:initial.review}),['exam-1/q2']);
+assert.deepEqual(credited({att:[partial,{...partial,e:'other'}]}),['exam-1/q1','other/q1']);
+console.log('practice XP and partial review tests passed');

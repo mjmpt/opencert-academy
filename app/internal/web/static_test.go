@@ -343,6 +343,11 @@ func TestBrowserControlSharing(t *testing.T) {
 			t.Fatalf("%s practice controls are not shared", lang)
 		}
 		_, script := c.get(path)
+		for _, key := range []string{"exam.sim_pass", "home.questions", "exam.minutes", "guide.ready", "guide.start", "guide.play", "guide.score"} {
+			if !strings.Contains(script, "\""+key+"\":") {
+				t.Errorf("%s missing learner guidance text %s", lang, key)
+			}
+		}
 		_, args, ok := strings.Cut(script, "(document, window.ocaText, ")
 		var parts map[string]string
 		if !ok || json.Unmarshal([]byte(strings.TrimSuffix(args, ");\n")), &parts) != nil {

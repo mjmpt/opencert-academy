@@ -252,6 +252,21 @@ func (s *Server) examPage(w http.ResponseWriter, r *http.Request) {
 	p.D["sim"] = simFacts{Questions: size, Minutes: e.SimMinutes(), Min: lo, Max: hi, Pass: pass, Percent: percent,
 		Target: sim.ScaleResult(e, 0, 0).Target, Estimated: e.Practice.Estimated, Note: e.Practice.Note}
 	s.addPathNext(p, e.ID)
+	if p.Static && p.D["pathCert"] != nil {
+		// Preview a real project without downloading the question bank.
+		projects, err := s.lib.ProjectSet(e.ID, "en", nil)
+		lang := "en"
+		if err == nil && p.Lang != "en" && slices.Contains(s.lib.CourseLangs(e.ID), p.Lang) {
+			lang = p.Lang
+			projects, err = s.lib.ProjectSet(e.ID, lang, projects)
+		}
+		if err != nil {
+			s.serverError(w, r, err)
+			return
+		}
+		p.D["exampleProject"] = projects[0].Title
+		p.D["exampleLang"] = lang
+	}
 	s.render(w, http.StatusOK, "exam", p)
 }
 
@@ -371,7 +386,33 @@ func (s *Server) lessonPage(w http.ResponseWriter, r *http.Request) {
 	// Checkpoint quiz: only on every third lesson of a section (and on the
 	// section's last lesson). It covers the lessons of that block.
 	covers, nextAt := c.Checkpoint(l.ID)
-	p.D["checks"] = s.checkpointQuestions(c, covers, lang)
+	checks := s.checkpointQuestions(c, covers, lang)
+	if len(covers) == 0 {
+		// Prefer a skill-level question. For lessons mapped to a whole
+		// objective, include questions on its children. The stable order
+		// keeps self-checks identical across offline and live exports.
+		for _, oid := range l.ObjectiveIDs {
+			pool := s.lib.QuestionsForObjective(e.ID, oid, s.cfg.AllowDrafts)
+			if len(pool) == 0 {
+				continue
+			}
+			slices.SortFunc(pool, func(a, b *content.Question) int { return strings.Compare(a.ID, b.ID) })
+			pos := c.Index(l.ID)
+			if pos < 0 {
+				break
+			}
+			q := s.lib.Question(pool[pos%len(pool)].ID, lang)
+			if q != nil {
+				options := slices.Clone(q.Options)
+				order := rand.New(rand.NewPCG(uint64(pos)+1, uint64(len(pool)))) // #nosec G404 -- presentation order only
+				order.Shuffle(len(options), func(i, j int) { options[i], options[j] = options[j], options[i] })
+				checks = []checkItem{{Q: q, Options: options, N: 1}}
+				p.D["quick"] = true
+				break
+			}
+		}
+	}
+	p.D["checks"] = checks
 	p.D["covers"] = covers
 	p.D["nextCheck"] = nextAt
 	s.render(w, http.StatusOK, "lesson", p)
