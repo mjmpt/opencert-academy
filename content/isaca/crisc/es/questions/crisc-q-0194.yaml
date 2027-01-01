@@ -1,0 +1,24 @@
+id: crisc-q-0194
+exam: crisc
+lang: es
+scenario: "El estándar de Wexley Medical exige cifrado de disco completo en cada portátil. Una auditoría encuentra 30 portátiles creados por el equipo de imágenes médicas sin cifrado. El procedimiento de imágenes no tiene paso de cifrado, y el personal dice que el estándar nunca se compartió con ellos."
+question: "¿Qué conclusión respalda mejor la evidencia?"
+options:
+- id: a
+  text: "La directriz era asesora, así que no se necesitaba una excepción."
+- id: b
+  text: "La intención de la política es poco clara y debe reescribirse."
+- id: c
+  text: "El estándar es demasiado vago para probarlo y necesita valores específicos para cada modelo de portátil y equipo."
+- id: d
+  text: "El procedimiento y su comunicación no lograron implementar el estándar."
+explanation:
+  correct: "El estándar declara un requisito obligatorio claro, así que la falla está por debajo de él. El procedimiento de imágenes omite el paso de cifrado y al personal no se le informó del requisito, lo que apunta al diseño del procedimiento y a la comunicación, no al estándar en sí."
+  wrong:
+    a: "No se menciona ninguna directriz, y el cifrado de disco completo es obligatorio. La falla está en cómo el requisito llegó al equipo de imágenes médicas."
+    b: "La política y el estándar expresan un requisito claro. Reescribir la intención no agregaría el paso faltante al proceso de imágenes."
+    c: "El estándar nombra el cifrado de disco completo, que es lo bastante específico para probarlo. La auditoría encontró la brecha al probar contra él."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

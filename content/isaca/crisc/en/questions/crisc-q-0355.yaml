@@ -1,0 +1,43 @@
+id: crisc-q-0355
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Mica Ridge Engineering approved its project risk register nine months ago. The 65 entries still carry the same likelihood and impact scores, the project manager reports no change, and the register has not been opened since charter approval."
+question: "Which weakness most limits this register?"
+options:
+- id: a
+  text: "It uses a scoring matrix that the project sponsor did not approve before the register was baselined."
+- id: b
+  text: "It mixes technical risks with commercial risks in one list."
+- id: c
+  text: "It has not been reviewed since approval, so it cannot show current exposure."
+- id: d
+  text: "It lists too many risks for a project of this size and duration."
+answer:
+- c
+explanation:
+  correct: "A risk register is a management record, not a charter attachment. Nine months without review means new threats, dependencies, and changes are absent, and the unchanged scores are unlikely to reflect current conditions. The project needs a review cadence that matches its pace and a record of each reassessment."
+  wrong:
+    a: "The scenario does not say the matrix is unapproved. The visible failure is that the register has not been reassessed since approval."
+    b: "Mixing risk types is not inherently wrong. The problem is that no review has updated the entries as the project moved forward."
+    d: "The size of the list is not the main issue. Even a short register fails if nobody revisits the entries after the project changes."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "portfolio and project management (e.g. agile)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "project management"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

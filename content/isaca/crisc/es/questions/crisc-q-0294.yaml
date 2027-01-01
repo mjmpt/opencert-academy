@@ -1,0 +1,24 @@
+id: crisc-q-0294
+exam: crisc
+lang: es
+scenario: "Strathmore Composites da de baja 60 unidades de estado sólido de un laboratorio de investigación. El asesor legal ha puesto una retención legal sobre una unidad que contenía datos de prueba de un producto bajo disputa de patente. TI planea una pasada de sobrescritura en las 60 unidades y luego enviarlas a un reciclador que puede revender hardware utilizable."
+question: "¿Qué debe indicar el profesional de riesgo antes de que alguna unidad salga del sitio?"
+options:
+- id: a
+  text: "Sanear todas las unidades de la misma forma y luego decir al asesor qué número de serie estaba retenido."
+- id: b
+  text: "Mantener la unidad retenida sin sanear hasta que asesoría legal levante la retención, y sanear las demás según el programa aprobado de sanitización de medios."
+- id: c
+  text: "Mantener las 60 unidades en almacenamiento indefinidamente porque una está bajo retención legal."
+- id: d
+  text: "Enviar la unidad retenida al reciclador bajo una cláusula de confidencialidad y borrar las demás con una pasada."
+explanation:
+  correct: "Una retención legal suspende la eliminación de los registros que abarca. Hay que conservar la unidad en disputa hasta que asesoría legal levante la retención. Para las demás unidades, se debe seguir el programa aprobado de sanitización de medios y validar el resultado antes de reutilizarlas o revenderlas."
+  wrong:
+    a: "Sanear primero destruye la evidencia que la retención busca proteger. La retención debe aplicarse antes de que empiece cualquier borrado."
+    c: "Mantener cada unidad indefinidamente ignora el deber de disposición de las otras 59 y agrega riesgo innecesario de almacenamiento. La retención es específica de la unidad en disputa."
+    d: "Enviar una unidad retenida a un reciclador la expone a un tercero y frustra el deber de preservación. Una cláusula de confidencialidad no suspende una retención legal."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

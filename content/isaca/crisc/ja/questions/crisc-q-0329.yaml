@@ -1,0 +1,24 @@
+id: crisc-q-0329
+exam: crisc
+lang: ja
+scenario: "Fenbrook Paymentsはカード会員データ環境をマネージドKubernetesに移す。ガバナンスモデルと統制カタログは既にある。初回リリース前にエンジニアが適用して測定できる、合意形成を経たクラスター設定のチェックリストが必要である。"
+question: "どの資料が最適か？"
+options:
+- id: a
+  text: "自社のインシデント対応計画。"
+- id: b
+  text: "Kubernetes向けCIS Benchmark。"
+- id: c
+  text: "全社向けのCOBITガバナンス目標。"
+- id: d
+  text: "クラスター設定の手順書としてのNIST SP 800-53統制カタログ。"
+explanation:
+  correct: "CIS Benchmarksは関係者の合意を基に製品ごとの推奨設定を定めている。具体的なクラスター設定を実装し検証する目的に合う。"
+  wrong:
+    a: "インシデント発生時の対処を定める計画である。"
+    c: "ガバナンスとマネジメントの目標から製品別の設定値は得られない。"
+    d: "NIST SP 800-53は統制を体系化したカタログで、個別製品の設定手順書ではない。"
+review:
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0225
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Marlbrook Council's vulnerability dashboard reports 96 percent of findings closed within the service target. All findings with approved exceptions are removed from the denominator, and 38 exceptions have passed their expiry date without review."
+question: "Which measure would expose the risk the dashboard hides?"
+options:
+- id: a
+  text: "The share of critical findings closed within the service target by department."
+- id: b
+  text: "The number and age of exceptions that are past their expiry date."
+- id: c
+  text: "The percentage of scheduled scans that completed without errors each month."
+- id: d
+  text: "The number of repeat findings on the same host within 30 days of closure."
+answer:
+- b
+explanation:
+  correct: "Removing exceptions from the denominator hides risks that were accepted and never revisited. Counting how many exceptions exist and how long they sit past their expiry date shows whether the program is carrying untreated exposure."
+  wrong:
+    a: "Closure within the target repeats the dashboard's own view and still excludes the exception population."
+    c: "Scan completion measures whether jobs ran. It says nothing about exceptions that stayed open past their review date."
+    d: "Repeat findings point to a failed fix. They do not show whether accepted exceptions were reviewed."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vulnerability management
+  - organizational asset management
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

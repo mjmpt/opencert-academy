@@ -1,0 +1,24 @@
+id: crisc-q-0272
+exam: crisc
+lang: es
+scenario: "El informe mensual de parches de Copperline Retail afirma que el 94 por ciento de los servidores está al día. El analista descubre que el agente de informes dejó de enviar datos de 120 servidores hace seis semanas, y esos servidores se incluyen en el conteo de conformes."
+question: "¿Cómo debe el analista corregir el informe?"
+options:
+- id: a
+  text: "Quitar los servidores silenciosos tanto del numerador como del denominador y publicar 94 por ciento."
+- id: b
+  text: "Contar los servidores silenciosos como desconocidos, verificar su estado de parches e informar la cobertura junto con la tasa."
+- id: c
+  text: "Tratar los servidores silenciosos como conformes hasta que un incidente muestre que no están parcheados."
+- id: d
+  text: "Cambiar el informe de un porcentaje de parches a un conteo de parches desplegados en el mes y dejar los servidores silenciosos fuera del alcance."
+explanation:
+  correct: "La telemetría faltante no es evidencia de que un servidor esté parcheado. El analista debe marcar los servidores silenciosos como desconocidos, confirmar su estado y mostrar la brecha de cobertura junto a la tasa para que el comité pueda juzgar la cifra."
+  wrong:
+    a: "Excluir los servidores silenciosos oculta la brecha de cobertura y presenta la población restante como toda la flota."
+    c: "Contar los servidores silenciosos como conformes trata la ausencia de datos como aprobación. Su estado de parches está sin verificar hasta que alguien lo compruebe."
+    d: "Cambiar la medida a un conteo de parches no aborda el estado desconocido de los servidores silenciosos ni repara el denominador."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -30,8 +30,8 @@ sources:
       - "patching as a critical component of preventive maintenance for computing technologies"
       - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -54,7 +54,7 @@ NIST SP 800-61 Revision 3 places incident response inside cybersecurity risk man
 
 Every change record answers two questions: what will change, and who agreed to it. A mature process answers four more: what could go wrong, how the change was tested, how it will be reversed, and who verified the result.
 
-The common failure is a policy that stops at approval. A board approves a firewall rule, the engineer applies a slightly different rule because the ticket was vague, and nobody updates the baseline. Three weeks later a batch job fails and the incident team spends a day finding a problem the change record already describes.
+The common failure is a policy that stops at approval. A board approves a firewall rule, the engineer applies a slightly different rule because the ticket was vague, and nobody updates the baseline. Two weeks later a batch job fails and the incident team spends six hours finding a problem the change record already describes.
 
 Emergency changes bypass the normal path by design. The risk is that an emergency change never returns to the normal path: no retrospective review, no test evidence, no baseline update, and no time limit on the temporary fix. Every emergency change should create a follow-up task with an owner and a date. The task closes only when the permanent configuration is recorded and verified.
 
@@ -84,7 +84,7 @@ An incident is an event that interrupts or reduces the quality of a service. The
 
 An incident can close in two hours when service returns. The problem may stay open for months because the fix needs money, a vendor change, or a redesign. That open problem is a risk record waiting to be written. When the same service fails five times in a quarter, the organization is paying for an unfunded cause. Ask three questions of every recurring incident: what is the common cause, what control would prevent it, and what decision is needed to fund that control. If the answer is "the team is aware", the risk is being accepted by default. Default acceptance is still acceptance, but nobody signed it.
 
-:::predict A payment service has 11 incidents in six months. Each is closed within two hours, and the monthly availability report shows 99.9 percent. The problem record has no owner. Is the operational risk under control?
+:::predict A payment service has 11 incidents in six months. Each is closed within two hours, and the monthly availability report shows 99.5 percent. The problem record has no owner. Is the operational risk under control?
 
 No. Fast restoration measures one capability, not the risk. The repeated incidents show a cause that is still present, and no owner is funded to remove it. The next incident may arrive during a peak period when two hours is too long. Record the cause, assign an owner, and ask for a treatment decision.
 
@@ -92,7 +92,7 @@ No. Fast restoration measures one capability, not the risk. The repeated inciden
 
 ## Patching and DevOps: preventive maintenance at delivery speed
 
-NIST SP 800-40 Revision 4 describes enterprise patch management as identifying, prioritizing, acquiring, installing, and verifying updates across the organization. It treats patching as a critical component of preventive maintenance for computing technologies, not as a separate security project.
+NIST SP 800-40 Revision 4 describes enterprise patch management as identifying, prioritizing, acquiring, installing, and verifying updates across the organization. It treats patching as a central piece of routine preventive care for computing technology, not as a standalone security project.
 
 The risk question is not whether every patch was installed by a date. It is which vulnerabilities remain on which assets, what an attacker could do with them, and what compensating control exists in the meantime. A critical patch on an isolated test server is less urgent than a medium patch on an internet-facing payment gateway. A patch that failed because the server has not rebooted is still missing, even if the patch tool reports success. An exception without an expiry becomes a permanent gap with a polite explanation.
 
@@ -102,11 +102,11 @@ In a DevOps pipeline, the change record is the pipeline log. Automated tests, de
 
 The practitioner builds a timeline. Fourteen incidents in five months, eleven within 48 hours of a firewall change. Nine changes were emergency changes, and none had a recorded rollback test. The gateway baseline had not been updated since the previous quarter. The patch report showed 38 percent of internet-facing servers missing a critical update, and two problem records were more than 120 days old.
 
-| Finding | Risk statement | Owner | Treatment |
-|---|---|---|---|
-| Emergency firewall changes bypass review | An untested rule can block settlement traffic | Network manager | Add peer review and a baseline update within one business day |
-| Baseline not updated after changes | Production differs from the approved state | Platform lead | Automate baseline capture and drift alert |
-| Critical patches missing on internet-facing hosts | A known vulnerability can be exploited before the next patch window | Infrastructure manager | Tier the hosts, shorten the window, and record exceptions with expiry |
+| Finding | Risk statement | Owner | Treatment | Review date |
+|---|---|---|---|---|
+| Emergency firewall changes bypass review | An untested rule can block settlement traffic | Network manager | Add peer review and a baseline update within one business day | 30 days |
+| Baseline not updated after changes | Production differs from the approved state | Platform lead | Automate baseline capture and drift alert | 90 days |
+| Critical patches missing on internet-facing hosts | A known vulnerability can be exploited before the next patch window | Infrastructure manager | Tier the hosts, shorten the window, and record exceptions with expiry | 30 days |
 
 Each treatment has an owner and a review date.
 

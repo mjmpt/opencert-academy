@@ -1,0 +1,24 @@
+id: crisc-q-0292
+exam: crisc
+lang: es
+scenario: "El nuevo proyecto del portal de facturación de Juniper Health Group planea omitir el modelado de amenazas. El líder dice que las bibliotecas de seguridad del marco cubren los ataques conocidos y que la prueba de penetración antes del lanzamiento detectará los defectos de diseño. El diseño agrega una conexión a un sistema de laboratorio externo."
+question: "¿Qué debe aconsejar el profesional de riesgo sobre el plan?"
+options:
+- id: a
+  text: "Adelantar la prueba de penetración y usarla en lugar de la revisión de diseño."
+- id: b
+  text: "Pedir al proveedor que certifique que el marco no tiene vulnerabilidades conocidas en su versión actual."
+- id: c
+  text: "Ejecutar un modelo de amenazas en el diseño para examinar los límites de confianza y las amenazas mientras los cambios son baratos."
+- id: d
+  text: "Aceptar el plan porque las bibliotecas de seguridad eliminan la necesidad del análisis de diseño."
+explanation:
+  correct: "Un modelo de amenazas en el diseño enumera los activos, los puntos de entrada, los límites de confianza y las acciones de amenaza plausibles antes de que empiece la construcción. Las bibliotecas de seguridad cubren patrones de implementación pero no este diseño, y una prueba de penetración posterior verifica un sistema ya construido en lugar de elegir sus controles."
+  wrong:
+    a: "Una prueba de penetración necesita un sistema construido para probar. Adelantarla no reemplaza las decisiones de diseño que un modelo de amenazas sacaría a la luz."
+    b: "Ningún proveedor puede certificar que un marco esté libre de vulnerabilidades. La cuestión es cómo este diseño lo usa y dónde quedan los límites de confianza."
+    d: "Las bibliotecas reducen defectos comunes de programación. No analizan cómo este portal se conecta al sistema de laboratorio ni qué controles necesita el diseño."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

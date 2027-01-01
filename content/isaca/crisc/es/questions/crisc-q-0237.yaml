@@ -1,0 +1,24 @@
+id: crisc-q-0237
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos empresariales de Wexmoor Health Trust pide a su analista de impacto en el negocio que agregue una puntuación de probabilidad para cada función clínica para que el registro pueda clasificarlas. El análisis registra el impacto de la interrupción a lo largo del tiempo, la interrupción máxima tolerable y los objetivos de recuperación, y no contiene datos de amenazas ni de incidentes."
+question: "¿Cómo debe responder el analista a la solicitud?"
+options:
+- id: a
+  text: "Promediar las calificaciones de impacto para producir una puntuación de probabilidad para el registro."
+- id: b
+  text: "Agregar la probabilidad pidiendo a cada dueño clínico que clasifique las funciones."
+- id: c
+  text: "Suministra impacto y objetivos; la probabilidad proviene del análisis de amenazas y vulnerabilidades."
+- id: d
+  text: "Usar el objetivo de recuperación más corto como puntuación de probabilidad para cada función en el registro."
+explanation:
+  correct: "Un análisis de impacto en el negocio responde qué ocurre si una función se detiene, con qué rapidez y cuánto. La probabilidad es un juicio separado sobre amenazas y debilidades, así que el equipo de riesgos empresariales debe combinar los objetivos de impacto con el análisis de amenazas en lugar de pedir al BIA que suministre una probabilidad."
+  wrong:
+    a: "Promediar las calificaciones de impacto produce otra cifra de impacto. No dice nada sobre la probabilidad del evento."
+    b: "Los dueños clínicos pueden fijar impacto y tolerancia. Su clasificación seguiría sin suministrar la evidencia de amenazas y vulnerabilidades que la probabilidad necesita."
+    d: "Un objetivo de recuperación expresa cuánto puede esperar el negocio. Un objetivo corto no significa que la interrupción sea probable o improbable."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0248
+exam: crisc
+lang: es
+scenario: "El registro de Cawthorne Mutual Insurance tiene una entrada para la exposición de datos de clientes en su portal de reclamaciones y en la API de estado de reclamaciones de socios. La gerente de producto del portal es la dueña del riesgo designada. En una entrevista de validación, ella describe en detalle las pantallas del portal y las revisiones de acceso, pero dice que la API de socios pertenece a otro equipo y que no puede describir sus flujos de datos ni sus controles."
+question: "¿Qué debe recomendar el profesional después de la entrevista?"
+options:
+- id: a
+  text: "Reasignar toda la entrada al gerente de cuenta del proveedor de la API de socios."
+- id: b
+  text: "Mover la parte de la API al dueño del control y cerrar la entrada del portal."
+- id: c
+  text: "Dividir la entrada o ampliar su propiedad para que cada ruta de datos tenga un dueño designado."
+- id: d
+  text: "Aceptar la entrevista como validación porque ella describió el portal en detalle."
+explanation:
+  correct: "La validación comprueba si el dueño designado entiende toda la exposición de la entrada. Su relato cubre solo el portal, así que la API de socios es una parte sin dueño del riesgo registrado; el alcance debe dividirse o su rol ampliarse, con la aceptación del dueño de cada parte."
+  wrong:
+    a: "El gerente de cuenta de un proveedor no puede ser dueño de la decisión de riesgo de la aseguradora ni aceptar su pérdida. Se sigue necesitando un dueño interno."
+    b: "El dueño del control responde por los controles, no por aceptar el riesgo de negocio. Cerrar la entrada del portal también dejaría la exposición de la API sin dueño."
+    d: "Un relato detallado de una ruta de datos no valida toda la entrada. La entrevista expuso una brecha de alcance."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

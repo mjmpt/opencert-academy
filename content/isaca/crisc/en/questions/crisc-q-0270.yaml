@@ -1,0 +1,43 @@
+id: crisc-q-0270
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Sable Pass Credit Union's action plan depends on its core banking vendor certifying an interface patch before the credit union can test it. Certification is due 10 March and testing is due 24 March."
+question: "How should the plan record the vendor certification?"
+options:
+- id: a
+  text: "A single milestone for the project, owned by the vendor account manager."
+- id: b
+  text: "A dependency and a dated milestone with an owner, ahead of the testing milestone."
+- id: c
+  text: "Only the final go-live date, because interim dates change too often to track."
+- id: d
+  text: "The testing date only, because the vendor is responsible for its own certification."
+answer:
+- b
+explanation:
+  correct: "The certification is a prerequisite for the credit union's own test. Recording it as a dated milestone and a dependency makes the sequence visible and shows who is accountable if it slips."
+  wrong:
+    a: "A single project milestone loses the sequence between certification and testing. The vendor account manager also cannot own the credit union's testing step."
+    c: "A final date hides the dependency. If certification slips, the testing date and go-live date are at risk and the plan gives no early warning."
+    d: "The vendor's responsibility does not remove the need to track the certification. The credit union cannot test until it receives the certification."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

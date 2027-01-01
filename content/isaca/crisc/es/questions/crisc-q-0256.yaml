@@ -1,0 +1,24 @@
+id: crisc-q-0256
+exam: crisc
+lang: es
+scenario: "La política de riesgos de Stonebridge Hospital exige que toda solicitud de exención incluya un análisis documentado, la aprobación del dueño de la política o del comité de riesgos y una fecha de revisión. El director de TI firma un memorando de una página que dice que el sistema de farmacia no necesita cumplir el requisito de registro de auditoría porque el proveedor no lo admite. El memorando no contiene análisis ni fecha de revisión, y ni el dueño de la política ni el comité de riesgos lo aprobaron."
+question: "¿Cuál es el defecto principal en esta decisión?"
+options:
+- id: a
+  text: "Al memorando le faltan el análisis, la aprobación del dueño de la política y la fecha de revisión que exige la política del hospital."
+- id: b
+  text: "La decisión debió ser una excepción con fecha de fin de 90 días porque la brecha es temporal."
+- id: c
+  text: "El sistema de farmacia debe quitarse del alcance de auditoría hasta que el proveedor agregue registro."
+- id: d
+  text: "El director de TI puede decidir porque la limitación del producto del proveedor es un hecho técnico."
+explanation:
+  correct: "La política del hospital establece esos pasos como condiciones para conceder una exención. El memorando no contiene análisis ni fecha de revisión, y no fue aprobado por el dueño de la política ni por el comité de riesgos."
+  wrong:
+    b: "Una excepción tiene un plazo y mantiene vigente el requisito. El memorando afirma que el requisito no aplica, así que debe evaluarse como exención conforme a la política del hospital, no como una excepción de 90 días."
+    c: "Quitar el sistema del alcance de auditoría evitaría el requisito sin cumplir las condiciones de análisis y aprobación que la política exige para una exención. El requisito sigue aplicando hasta que se apruebe la exención."
+    d: "La limitación del proveedor es un dato para el análisis, no una autorización para omitir el requisito. La política del hospital exige la aprobación del dueño de la política o del comité de riesgos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

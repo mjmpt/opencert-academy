@@ -1,0 +1,43 @@
+id: crisc-q-0266
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Juniper Retail Group installs a tool that should lock idle administrator sessions on its point-of-sale console. The vendor says the default settings meet policy, and the project manager asks to mark the control implemented."
+question: "What evidence should the practitioner require before recording the control as implemented?"
+options:
+- id: a
+  text: "That the invoice is paid and the license count matches the number of stores."
+- id: b
+  text: "That the project manager has closed the installation ticket and notified store managers of completion."
+- id: c
+  text: "That the configuration matches the required setting and a test shows the session actually times out."
+- id: d
+  text: "That the vendor datasheet lists session timeout as a supported feature."
+answer:
+- c
+explanation:
+  correct: "Implementation means the control exists in the environment as designed, not that the product was purchased or installed. The practitioner should inspect the configured timeout and test that an idle session is locked."
+  wrong:
+    a: "Payment and licensing confirm a purchase. They say nothing about whether the timeout setting is enabled or works on the console."
+    b: "A closed ticket records that work was requested and completed. It does not show the setting or its effect."
+    d: "A datasheet describes product capability. It does not prove the feature was configured or operates in the retailer's environment."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

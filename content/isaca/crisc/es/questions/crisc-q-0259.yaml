@@ -1,0 +1,24 @@
+id: crisc-q-0259
+exam: crisc
+lang: es
+scenario: "Un hallazgo de auditoría de un banco informa que las bases de datos de clientes no están cifradas en reposo. El equipo habilita el cifrado en la base de datos primaria y pide cerrar el hallazgo. Dos réplicas de lectura tienen los mismos datos y quedaron fuera de la muestra original."
+question: "¿Cómo debe responder el profesional a la solicitud de cierre?"
+options:
+- id: a
+  text: "Cerrar el hallazgo y agregar las réplicas al próximo plan de auditoría anual."
+- id: b
+  text: "Cerrar el hallazgo porque la base de datos primaria ya cumple el requisito del control."
+- id: c
+  text: "Reabrir el alcance a las réplicas y verificar el cifrado en toda la población."
+- id: d
+  text: "Registrar las réplicas como una nueva excepción y cerrar el hallazgo original."
+explanation:
+  correct: "Un hallazgo describe una condición en toda una población. Cifrar un sistema deja la misma exposición en dos réplicas, así que el cierre necesita evidencia de que la corrección cubre cada sistema del alcance."
+  wrong:
+    a: "Diferir las réplicas a la próxima auditoría deja la exposición abierta con el hallazgo marcado como cerrado. El registro del asunto debe reflejar el riesgo restante ahora."
+    b: "La base de datos primaria es una instancia de la condición. Cerrar con una corrección parcial deja los datos de clientes en las réplicas sin protección."
+    d: "Una excepción exige una aprobación y controles compensatorios por un período definido. Las réplicas son instancias del hallazgo no atendidas, no una desviación justificada."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

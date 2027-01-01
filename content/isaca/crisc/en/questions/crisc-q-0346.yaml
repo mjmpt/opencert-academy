@@ -1,0 +1,43 @@
+id: crisc-q-0346
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Tarnwater Hospital's platform team changes a database listener to accept remote connections for a vendor migration under an approved emergency change. The change record is closed without updating the configuration baseline. Six months later a discovery scan finds the listener still accepting remote connections, while the baseline lists remote access as disabled."
+question: "Which control gap does this finding show?"
+options:
+- id: a
+  text: "The discovery scan ran too late and should run weekly rather than every six months."
+- id: b
+  text: "The database team should not be allowed to change listener settings without the security team."
+- id: c
+  text: "The hospital should replace the database listener with an application gateway to reduce exposure."
+- id: d
+  text: "The baseline was not updated to match the deployed change, so drift and its approval trail were lost."
+answer:
+- d
+explanation:
+  correct: "Configuration management records the approved state and compares it with what production runs. When a change closes without a baseline update, the approved state no longer describes reality, and drift cannot be told apart from an unauthorized change. The fix is to update the baseline as part of change closure and reconcile deployed settings against it."
+  wrong:
+    a: "Scan frequency affects how quickly drift is found. It does not explain why the approved record and the deployed setting disagreed."
+    b: "Restricting who may make the change does not address the missing baseline record. The change was approved; the record was not maintained."
+    c: "Replacing the listener is a design choice. It does not fix the configuration management gap that hid the deployed state."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: NIST SP 800-128, Security-Focused Configuration Management
+  checked: '2027-01-01'
+  expect:
+  - "configuration management concepts and principles"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

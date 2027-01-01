@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "NIST SP 800-145 describes cloud computing as a model for on-demand network access to a shared pool of configurable computing resources that can be provisioned and released with minimal effort. The model is composed of five essential characteristics, three service models, and four deployment models."
+  correct: "NIST SP 800-145 describes cloud computing as a model for on-demand network access to a pool of shared and configurable computing resources that can be provisioned and released with minimal effort. The model has five essential traits, three service models, and four deployment arrangements."
   wrong:
     a: "A private network to one data center describes a connectivity arrangement. It does not establish the shared pool, on-demand provisioning, or the other characteristics of the cloud model."
     b: "Vendor hosting and a monthly bill are common features, but they do not define the model. A hosted application can lack the on-demand, shared-pool characteristics the definition requires."
@@ -39,6 +39,6 @@ sources:
   - "cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources"
   - "five essential characteristics, three service models, and four deployment models"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

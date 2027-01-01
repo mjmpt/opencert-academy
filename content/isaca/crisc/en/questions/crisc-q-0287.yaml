@@ -1,0 +1,43 @@
+id: crisc-q-0287
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A county library system's new chief technology officer finds a 2019 architecture diagram, a list of 40 planned IT projects, and a vendor proposal for a new catalogue platform. She asks the risk practitioner which documents describe the target state and how the library will move from today's systems to that state."
+question: "Which pair of artifacts should the practitioner point to?"
+options:
+- id: a
+  text: "The enterprise architecture and a technology roadmap that sequences the transition."
+- id: b
+  text: "The 2019 diagram and the project list, because they show what exists today."
+- id: c
+  text: "The vendor proposal and the 2019 diagram, because they cover the catalogue platform."
+- id: d
+  text: "The project list and the vendor proposal, because they carry dates and costs."
+answer:
+- a
+explanation:
+  correct: "The enterprise architecture describes the underlying design of the business system components, and the roadmap orders the changes needed to move from the current state to the target. Together they answer both parts of the question."
+  wrong:
+    b: "A 2019 diagram and a project list may show old and planned work, but neither sets out the target architecture."
+    c: "A vendor proposal covers one platform, and an old diagram does not describe the intended future state."
+    d: "A project list and a vendor proposal show spending and a product offer, not the target design or the transition logic."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "technology roadmaps and enterprise architecture (ea)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise architecture (ea) a description of the fundamental underlying design of the business system components"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

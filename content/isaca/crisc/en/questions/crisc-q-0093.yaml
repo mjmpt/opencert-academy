@@ -4,6 +4,7 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-3A3
+saved_attempts_only: true
 type: single
 difficulty_target: hard
 origin: ai-draft
@@ -32,12 +33,12 @@ sources:
   checked: '2027-01-01'
   expect:
   - "vendor/supply chain risk management"
-- url: https://csrc.nist.gov/pubs/ir/8272/final
-  title: NIST IR 8272, Impact Analysis Tool for Interdependent Cyber Supply Chain Risks
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: "NIST SP 800-161 Rev. 1 Update 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations"
   checked: '2027-01-01'
   expect:
-  - "cyber supply chain risk management (c-scrm)"
+  - "decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -24,7 +24,7 @@ explanation:
   correct: "The committee made an informed decision to live with the risk as it stands, within tolerance, and set a review date. That is acceptance, not the absence of a decision."
   wrong:
     a: "Avoidance removes the activity or asset that creates the risk. The carrier kept the API and the service, so nothing was avoided."
-    b: "A workaround is a fallback for an outage, not a new control that lowers the chance or impact of the outage. The committee added no control."
+    b: "The committee added no control and chose to keep the service as it is. A workaround can reduce the impact of an outage, but the recorded decision here is to bear the existing exposure within tolerance, which is acceptance."
     d: "Transfer moves part of the financial consequence to another party through insurance or contract. Assigning an internal workaround does not transfer risk."
 sources:
 - url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
@@ -38,6 +38,6 @@ sources:
   expect:
   - "accepting, avoiding, mitigating, sharing, or transferring risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

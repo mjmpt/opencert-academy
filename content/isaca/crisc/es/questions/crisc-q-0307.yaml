@@ -1,0 +1,24 @@
+id: crisc-q-0307
+exam: crisc
+lang: es
+scenario: "Wynbrook Payments firma un contrato con un cliente minorista que exige remediar en 15 días las vulnerabilidades críticas de los sistemas expuestos a internet. El estándar interno de Wynbrook permite 30 días. Un escaneo del día 22 muestra dos hallazgos críticos todavía abiertos en el portal orientado al cliente."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Tratar los dos hallazgos como incumplimiento contractual, escalar y fijar un plan de remediación con fecha."
+- id: b
+  text: "Pedir al cliente que apruebe una excepción de 30 días porque el estándar interno es práctica del sector."
+- id: c
+  text: "Volver a escanear el portal y esperar el siguiente informe mensual antes de notificar a nadie."
+- id: d
+  text: "Cerrar los hallazgos bajo el estándar interno de 30 días y anotar la cláusula del cliente en la renovación."
+explanation:
+  correct: "La cláusula del contrato crea una obligación con un plazo de 15 días, y el estándar interno no puede relajarla. En el día 22 el control ha fallado frente al compromiso con el cliente, así que el profesional debe escalar la brecha, fijar un plan de remediación con fecha y notificar al cliente como exige el contrato."
+  wrong:
+    b: "Una excepción es una decisión que el cliente puede conceder o no. El profesional no debe asumirla, y la práctica interna no prevalece sobre un término firmado."
+    c: "Esperar el informe mensual retrasa la remediación y cualquier aviso requerido. El escaneo ya muestra dos hallazgos críticos fuera del plazo contractual."
+    d: "El estándar interno es la línea base de la propia empresa. Una cláusula más estricta del cliente prevalece, y esperar hasta la renovación deja el incumplimiento abierto."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

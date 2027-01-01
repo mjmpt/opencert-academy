@@ -1,0 +1,48 @@
+id: crisc-q-0367
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "An assessment of a payment approval control at Brindlewood Credit Union samples 40 transactions. Three lack evidence of approval. The control description requires approval before release, and the standard requires additional sampling below a 90 percent pass rate. All exceptions require investigation at any rate. The business owner argues the control is effective because 37 of 40 passed."
+question: "What is the best conclusion for the risk practitioner to record?"
+options:
+- id: a
+  text: "Operating effectiveness is not demonstrated; analyze the exceptions and record a deficiency if the control did not operate as designed."
+- id: b
+  text: "The control design is ineffective because a threshold that permits three failures in 40 transactions is too weak."
+- id: c
+  text: "The exceptions are sampling noise from a small sample and can be closed without further analysis or a change to the control."
+- id: d
+  text: "The control is effective because 37 of 40 transactions passed, which is above the 90 percent threshold set for this control, so no further analysis is needed."
+answer:
+- a
+explanation:
+  correct: "A pass rate is not the conclusion. Even above the 90 percent threshold, the assessor has to analyze the three exceptions: were approvals missing, stored elsewhere, or performed after release? If the control did not operate as designed, the result is an operating deficiency, and the risk practitioner records it with the effect on the risk. The assessment guidance treats analyzing assessment results as part of the method, not an optional step."
+  wrong:
+    b: "The design states a clear requirement, approval before release, which addresses the risk. The threshold sets tolerance for exceptions in operation; it does not show the design is wrong."
+    c: "Exceptions in a payment approval control deserve analysis. Dismissing them without cause leaves the assessment conclusion unsupported."
+    d: "The threshold is met, but meeting it does not establish that the control operated for every transaction. A payment approval control that released three transactions without evidence of approval needs the exceptions analyzed before any effectiveness conclusion."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

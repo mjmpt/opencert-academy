@@ -1,0 +1,48 @@
+id: crisc-q-0222
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: Larkspur Credit Union's threat briefing includes a report on an exploit chain against a managed file transfer product. The credit union does not run that product, so the CISO wants to mark the item not applicable. The payroll provider that receives member data each fortnight uses the same product.
+question: What action should the analyst take before closing the report as not applicable?
+options:
+- id: a
+  text: Ask the payroll provider to confirm whether it uses the affected version and how it is protected.
+- id: b
+  text: Record the CISO's decision as an accepted risk and note that the product is absent from the estate.
+- id: c
+  text: Add the product to the internal scan scope and wait for the next monthly vulnerability report.
+- id: d
+  text: Send the report to all staff as an awareness example and close the item after the message is delivered.
+answer:
+- a
+explanation:
+  correct: The briefing is relevant because a supplier with access to member data runs the affected product. The analyst should confirm the provider's exposure and protection before treating the threat as out of scope, which is how a threat landscape review is filtered against technologies and suppliers in use.
+  wrong:
+    b: The product is absent from the credit union's estate but not from its supply chain. An acceptance recorded on that premise misses the actual path.
+    c: Scanning internal systems cannot find a product the credit union does not operate. The exposure sits with the provider that handles the data.
+    d: Awareness material does not establish whether member data is exposed through the provider. Closing the item would rest on an unverified assumption.
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - threat modeling and threat landscape
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: '2027-01-01'
+  expect:
+  - adversary tactics and techniques based on real-world observations
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

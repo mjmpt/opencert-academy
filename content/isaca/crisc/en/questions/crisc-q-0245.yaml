@@ -1,0 +1,48 @@
+id: crisc-q-0245
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A ticket resale platform stops selling tickets for events in a country where new rules require holding customer funds in escrow. The board approves closing that line of business next quarter, and the associated fraud and licensing risks leave the register."
+question: "Which risk response option does the closure represent?"
+options:
+- id: a
+  text: "Avoidance, because the activity that created the exposure is being removed."
+- id: b
+  text: "Transfer, because the escrow requirement moves the funds risk to a bank."
+- id: c
+  text: "Acceptance, because the board approved the decision to stop the service."
+- id: d
+  text: "Mitigation, because closing the business lowers the number of transactions at risk."
+answer:
+- a
+explanation:
+  correct: "Avoidance removes the activity or asset that creates the risk. Closing the business line takes the fraud and licensing exposure out of the organization's operations rather than reducing its likelihood or shifting its cost."
+  wrong:
+    b: "An escrow requirement is a regulatory condition, not a transfer of the organization's exposure. No insurer or contract partner takes over the risk in this decision."
+    c: "The board approved ending the activity, not bearing the exposure. Acceptance would keep the service running and record a decision to live with the risk."
+    d: "Mitigation adds or changes controls while the activity continues. Here the activity itself ends, so the exposure is removed rather than lowered."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk response options
+- url: https://csrc.nist.gov/glossary/term/risk_response
+  title: 'NIST Glossary: risk response'
+  checked: '2027-01-01'
+  expect:
+  - accepting, avoiding, mitigating, sharing, or transferring risk
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk avoidance the process for systematically avoiding risk, constituting one approach to managing risk
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

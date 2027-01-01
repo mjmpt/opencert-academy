@@ -1,0 +1,24 @@
+id: crisc-q-0352
+exam: crisc
+lang: es
+scenario: "Larkfield Fitness registra la ubicación precisa cada 30 segundos de cada miembro, incluso cuando no hay un entrenamiento activo. Su aviso de privacidad dice que la ubicación se usa solo para trazar rutas de carrera."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Limitar la recopilación a entrenamientos activos y confirmar que el aviso coincide con el uso."
+- id: b
+  text: "Eliminar cuentas de más de dos años y seguir recopilando datos de ubicación."
+- id: c
+  text: "Divulgar la práctica en un nuevo aviso y continuar recopilando los datos."
+- id: d
+  text: "Cifrar el almacén de ubicaciones y mantener la frecuencia de recopilación actual."
+explanation:
+  correct: "La aplicación recopila datos de ubicación más precisos y más continuos de lo que exige el propósito declarado. La minimización de datos exige limitar la recopilación a entrenamientos activos, confirmar que el aviso describe el uso real y revisar si el historial de ubicaciones antiguo debería conservarse."
+  wrong:
+    b: "Eliminar cuentas antiguas cambia cuánto tiempo se conservan los datos, no por qué se recopilan. La recopilación continua fuera del propósito declarado permanece."
+    c: "Un aviso puede mejorar la transparencia, pero no reduce la recopilación que la función no necesita. El riesgo de privacidad viene de recopilar y usar más de lo que exige el propósito."
+    d: "El cifrado protege los datos en reposo pero no hace apropiada la recopilación innecesaria. El miembro sigue siendo rastreado cuando no hay un entrenamiento activo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

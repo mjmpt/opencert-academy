@@ -1,0 +1,43 @@
+id: crisc-q-0326
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Alderhurst Research Institute's laboratory instrument controller cannot enforce the policy's 15-minute session lock. The vendor will release a firmware update in five months. The security committee approves a 60-day exception that restricts the controller to one subnet and requires the lab manager to review session logs weekly. The risk owner accepts the residual exposure. The policy calls an approved temporary deviation an exception and reserves exemptions for inapplicable requirements."
+question: "How should the approval be recorded?"
+options:
+- id: a
+  text: "As a risk transfer to the lab manager who reviews the session logs."
+- id: b
+  text: "As a time-bound exception with compensating controls, an end date, and an owner."
+- id: c
+  text: "As an exemption because the controller will never meet the requirement."
+- id: d
+  text: "As a finding that can be closed once the subnet restriction is configured."
+answer:
+- b
+explanation:
+  correct: "Under the policy a temporary approved deviation from the requirement, with compensating measures, an end date, and an owner who accepts the residual exposure, is recorded as an exception."
+  wrong:
+    a: "The lab manager reviews logs, but internal assignment does not move the risk to another party through insurance or contract."
+    c: "An exemption records that a requirement does not apply or will not be met, and it has no natural expiry. This approval is limited to 60 days and tied to a firmware fix."
+    d: "The subnet restriction reduces exposure but does not fix the missing session lock. Closing a finding would hide that the controller still cannot meet the requirement."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0231
+exam: crisc
+lang: es
+scenario: "Wrenfield Telecom está adoptando el Marco de Gestión de Riesgos de NIST para un nuevo sistema de facturación. El gerente de proyecto pregunta al profesional de riesgo qué puntuación de riesgo producirá el marco una vez que el sistema esté categorizado, para que el equipo pueda omitir una evaluación separada."
+question: "¿Cómo debe explicar el profesional el papel del marco?"
+options:
+- id: a
+  text: "Calcula una calificación a partir de la categoría del sistema y las brechas de control, así que el equipo solo aporta los detalles del sistema."
+- id: b
+  text: "Establece umbrales de probabilidad e impacto que se asignan directamente al apetito de riesgo de la empresa."
+- id: c
+  text: "Reemplaza la evaluación de riesgos local una vez que el sistema se ha categorizado y se han seleccionado los controles."
+- id: d
+  text: "Proporciona un proceso y pasos de control; la empresa sigue fijando las escalas y produciendo la calificación."
+explanation:
+  correct: "NIST SP 800-37 describe un proceso disciplinado para gestionar el riesgo de seguridad y privacidad, que cubre categorización, selección de controles, evaluación, autorización y monitoreo continuo. Ese proceso dice al equipo qué hacer a continuación; no suministra las escalas de probabilidad e impacto de la empresa ni calcula una calificación para el sistema."
+  wrong:
+    a: "El marco no calcula una calificación. La categorización y la selección de controles son pasos del proceso, no una fórmula de puntuación."
+    b: "Los umbrales de apetito provienen del gobierno de la organización, no del marco. El marco no tiene vista de la tolerancia de la empresa."
+    c: "La categorización y la selección de controles son pasos dentro del proceso de evaluación y autorización, no un sustituto para juzgar probabilidad e impacto."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

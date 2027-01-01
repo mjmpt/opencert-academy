@@ -1,0 +1,48 @@
+id: crisc-q-0259
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A bank's audit finding reports that customer databases are unencrypted at rest. The team enables encryption on the primary database and asks to close the finding. Two read replicas hold the same data and were outside the original sample."
+question: "How should the practitioner respond to the closure request?"
+options:
+- id: a
+  text: "Close the finding and add the replicas to the next annual audit plan."
+- id: b
+  text: "Close the finding because the primary database now meets the control requirement."
+- id: c
+  text: "Reopen the scope to the replicas and verify encryption across the full population."
+- id: d
+  text: "Record the replicas as a new exception and close the original finding."
+answer:
+- c
+explanation:
+  correct: "A finding describes a condition across a population. Encrypting one system leaves the same exposure on two replicas, so closure needs evidence that the fix covers every system in scope."
+  wrong:
+    a: "Deferring the replicas to the next audit leaves the exposure open with the finding marked closed. The issue record should reflect the remaining risk now."
+    b: "The primary database is one instance of the condition. Closing on a partial fix leaves customer data on the replicas unprotected."
+    d: "An exception requires an approval and compensating controls for a defined period. The replicas are unaddressed instances of the finding, not a justified deviation."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - issues, findings, exceptions and exemptions management
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - analyzing assessment results
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - plan of action and milestones
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

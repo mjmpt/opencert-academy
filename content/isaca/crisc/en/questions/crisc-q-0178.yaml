@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "NIST SP 800-122 states that personally identifiable information should be protected from inappropriate access, use, and disclosure. Encryption at rest and network restrictions do not cover an authorized user exporting data through email. The gap is in handling controls such as data loss prevention, acceptable use rules, access review, and monitoring."
+  correct: "NIST SP 800-122 states that personally identifiable information needs protection from access, use, or disclosure that is inappropriate. Encryption at rest and network restrictions do not cover an authorized user exporting data through email. The gap is in handling controls such as data loss prevention, acceptable use rules, access review, and monitoring."
   wrong:
     a: "The data was readable to the analyst because she was authorized to use the system. The algorithm strength is not the issue in an export by a legitimate account."
     b: "The analyst sent data out from inside the network. Inbound firewall rules do not address an outbound transfer by an authorized employee."
@@ -39,6 +39,6 @@ sources:
   - "pii should be protected from inappropriate access, use, and disclosure"
   - "protecting the confidentiality of personally identifiable information (pii) in information systems"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

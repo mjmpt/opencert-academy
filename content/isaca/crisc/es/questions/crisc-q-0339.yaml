@@ -1,0 +1,24 @@
+id: crisc-q-0339
+exam: crisc
+lang: es
+scenario: "El comité de riesgos de Harrowmere Bank revisa riesgos ordenados por una sola puntuación, probabilidad por impacto. Un riesgo de interrupción de nube con una puntuación de 12 se ubica por encima de un riesgo de fraude de pagos con una puntuación de 10. El riesgo de fraude podría exceder la tolerancia de pérdidas de la junta en un solo evento, mientras que la interrupción se espera que sea breve."
+question: "¿Qué debe recomendar el profesional para mejorar la vista del comité?"
+options:
+- id: a
+  text: "Mover ambos riesgos a la misma celda del mapa de calor para que el comité los compare lado a lado."
+- id: b
+  text: "Reemplazar las puntuaciones por el número de incidentes que cada riesgo ha causado en los últimos tres años en toda la empresa."
+- id: c
+  text: "Ordenar los riesgos solo por probabilidad, porque un evento frecuente merece más atención que uno raro."
+- id: d
+  text: "Mostrar cada riesgo frente a la tolerancia de impacto además de su puntuación combinada, para que los eventos severos sigan visibles."
+explanation:
+  correct: "Una puntuación de producto único puede ubicar un evento frecuente y moderado por encima de un evento raro que supera la tolerancia de pérdidas de la junta. El informe debe mostrar la posición frente a la tolerancia de impacto y la banda de apetito, no solo el rango combinado, para que el comité vea ambas dimensiones. El método de puntuación existe para apoyar ese juicio."
+  wrong:
+    a: "Colocar ambos en una celda oculta la diferencia de impacto y no da al comité una base para compararlos."
+    b: "Los recuentos históricos de incidentes son rezagados y pueden ser cero para un riesgo que nunca ha ocurrido. No muestran la exposición actual frente a la tolerancia."
+    c: "La probabilidad sola ignora el impacto. Un evento raro que podría exceder la tolerancia de pérdidas sigue necesitando atención."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

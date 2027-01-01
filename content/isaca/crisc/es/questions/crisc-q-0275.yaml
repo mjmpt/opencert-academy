@@ -1,0 +1,24 @@
+id: crisc-q-0275
+exam: crisc
+lang: es
+scenario: "El panel del proveedor de Windrose Logistics muestra a un corredor de aduanas crítico en riesgo bajo. El profesional descubre que la última evaluación tiene 18 meses, el flujo que importa calificaciones de seguridad falló hace 7 meses y un aviso de brecha reciente nunca se registró."
+question: "¿Qué debe hacer el profesional con la calificación del panel?"
+options:
+- id: a
+  text: "Quitar al proveedor del registro de riesgos hasta el próximo ciclo de evaluación anual."
+- id: b
+  text: "Informar la calificación como precisa porque la última evaluación registrada ubicó al proveedor en riesgo bajo para el período revisado."
+- id: c
+  text: "Registrar solo el aviso de brecha y dejar el resto del panel sin cambios."
+- id: d
+  text: "Dejar de usar el panel para tomar decisiones sobre este proveedor, obtener evidencia actual, reparar el flujo y actualizar la calificación."
+explanation:
+  correct: "La calificación se basa en datos obsoletos y un flujo interrumpido, por lo que ya no refleja la situación del proveedor. El profesional debe dejar de basarse en ella para tomar decisiones, reunir evidencia actual, corregir la falla de recolección y actualizar el registro."
+  wrong:
+    a: "Quitar al proveedor oculta la exposición en lugar de gestionarla. El registro debe mostrar una calificación corregida y la acción necesaria, no una fila vacía."
+    b: "Una evaluación de hace 18 meses no describe al proveedor hoy, y el aviso de brecha omitido contradice la calificación de riesgo bajo."
+    c: "Agregar un aviso deja la evaluación obsoleta y el flujo fallido en su lugar. La calificación seguiría presentándose como actual cuando no lo es."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

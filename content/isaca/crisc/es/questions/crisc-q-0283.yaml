@@ -1,0 +1,24 @@
+id: crisc-q-0283
+exam: crisc
+lang: es
+scenario: "La lista de vigilancia de Alder Creek Grain Exporters ha seguido durante un año un proyecto de norma aduanera, con un disparador fijado en la publicación final de la norma. Ahora el regulador publica la norma final, que entra en vigor en 90 días y exige nuevas declaraciones de exportación. La entrada tiene un dueño pero no una evaluación en el registro."
+question: "¿Qué debe hacer ahora el profesional de riesgo, una vez ocurrido el disparador?"
+options:
+- id: a
+  text: "Dejarlo en la lista de vigilancia hasta que la norma entre en vigor y cause un problema operativo."
+- id: b
+  text: "Cerrar el elemento porque una norma publicada es un asunto de cumplimiento y no un riesgo."
+- id: c
+  text: "Registrarlo como un incidente y notificar a los socios comerciales que ocurrió una violación de datos."
+- id: d
+  text: "Pasar el elemento al registro de riesgos con un dueño, una evaluación y un plan de tratamiento."
+explanation:
+  correct: "La lista de vigilancia es para elementos cuyo impacto aún es incierto. El disparador era una norma final con una fecha de entrada en vigor conocida, así que el elemento ya tiene suficiente sustancia para convertirse en un riesgo registrado con una evaluación, un dueño y un plan de tratamiento antes del plazo."
+  wrong:
+    a: "El disparador ya se activó. Dejar el elemento en la lista de vigilancia retrasa la evaluación hasta que el nuevo proceso de declaraciones esté casi por vencer."
+    b: "Una obligación de cumplimiento con un plazo fijo crea riesgo operativo y financiero. Llamarla asunto de cumplimiento no elimina la necesidad de evaluarla y tratarla."
+    c: "No ha ocurrido ningún incidente ni violación de datos. Un registro de incidente presentaría mal el evento y distraería del cambio regulatorio."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

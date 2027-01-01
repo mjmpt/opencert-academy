@@ -5,8 +5,8 @@ lang: es
 title: "Informes de riesgo y control: mapas de calor, cuadros de mando y tableros que sustentan decisiones"
 summary: "Muestra cómo seleccionar técnicas de informe para cada audiencia, mantener consistentes las escalas y la agregación del mapa de calor, y presentar información de riesgo y control que sustenta una decisión."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -33,7 +33,7 @@ Los mapas de calor, los cuadros de mando y los tableros responden preguntas dist
 | Mapa de calor | ¿Dónde están los riesgos respecto del apetito? | Vista del comité del riesgo inherente y residual por banda | Las escalas cambian entre períodos o unidades |
 | Cuadro de mando | ¿Cómo se desempeña cada objetivo, riesgo o control? | Comparación periódica de dueños y metas | Demasiadas medidas sin umbral |
 | Tablero | ¿Cuál es el estado actual de las operaciones y los controles? | Monitoreo operativo frecuente y alertas de excepciones | No se muestra la frescura de los datos |
-| Extracto del registro | ¿Cuáles son los detalles, dueños y acciones? | Registro de trabajo para dueños de riesgo y control | Se presenta a ejecutivos sin resumen |
+| Extracto del registro | ¿Cuáles son los detalles, dueños y acciones? | Registro de trabajo para dueños del riesgo y control | Se presenta a ejecutivos sin resumen |
 | Informe narrativo | ¿Qué cambió, por qué y qué decisión se necesita? | Comentario para la junta y el comité | Repite las cifras sin análisis |
 
 NIST SP 800-137 enmarca el monitoreo continuo en torno a tres tipos de visibilidad: los activos de la organización, las amenazas y vulnerabilidades, y qué tan bien funcionan los controles desplegados. Esa es la materia prima para informar. Un tablero que muestra solo uno de esos tres flujos da al lector una vista parcial.

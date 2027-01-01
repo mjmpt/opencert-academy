@@ -5,14 +5,14 @@ lang: es
 title: "Datos de riesgo: recopilar, combinar y cuestionar las cifras"
 summary: "Muestra cómo recopilar datos de riesgo y control para una decisión, agregarlos entre unidades sin perder el significado, validarlos contra los registros de origen y analizarlos con sus límites declarados."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
 :::brief El sorprendente paquete de riesgos de Continental Rail
 
-El paquete mensual de riesgos empresariales de Continental Rail informa que la exposición total cayó un 20 por ciento en marzo. La junta recibe la noticia con agrado hasta que un director pregunta qué regiones mejoraron. El paquete combina puntuaciones de tres regiones: una califica los riesgos en una escala de cinco puntos, otra usa una escala de diez puntos y otra informa la pérdida esperada en moneda local. Dos regiones enviaron datos tarde, un incidente aparece dos veces con números de referencia distintos y una región cambió su método de puntuación en febrero sin avisar al equipo de riesgos. El jefe de riesgos tiene cinco días para explicar qué significa la cifra.
+El paquete mensual de riesgos empresariales de Continental Rail informa que la exposición total cayó un 20 por ciento en marzo. La junta recibe la noticia con agrado hasta que un director pregunta qué regiones mejoraron. El paquete combina puntuaciones de tres regiones: una califica los riesgos en una escala de cinco puntos de probabilidad por impacto, otra usa una evaluación puntuada de diez puntos y otra informa la pérdida anual esperada en dólares después de que finanzas cambiara su escala en febrero sin avisar al equipo de riesgos. Dos regiones enviaron datos tarde y un incidente aparece dos veces con números de referencia distintos. El jefe de riesgos tiene cinco días para explicar qué significa la cifra.
 
 :::
 
@@ -40,18 +40,20 @@ NIST SP 800-53A incluye orientación sobre el análisis de los resultados de eva
 
 El glosario de ISACA define la agregación de riesgos como el proceso de integrar evaluaciones de riesgo a nivel corporativo para obtener una vista completa del riesgo general de la empresa. Integración es la palabra clave. Sumar cifras de escalas distintas no es integración; es aritmética con unidades incompatibles.
 
-La tabla siguiente muestra los envíos de marzo antes y después de la normalización.
+Para este ejemplo, el equipo de riesgos documenta un mapeo de informe que coloca los valores presentados dentro de un rango de 0.0 a 5.0. El rango solo aplica a este informe. Las medidas de origen conservan sus propios límites inferiores, así que un 0.0 presentado no representa un mínimo compartido y los valores convertidos no son mediciones de riesgo con intervalos iguales.
 
-| Región | Método local | Valor informado | Puntuación normalizada de 1 a 5 | Nota |
-|---|---|---|---|---|
-| Norte | Probabilidad por impacto en cinco puntos | 12 | 2.4 | Método estable desde enero |
-| Sur | Puntuación de riesgo en diez puntos | 74 | 3.7 | Convertida con un mapeo documentado |
-| Oeste | Pérdida anual esperada en moneda local | 2.4 millones | 4.2 | Convertida con bandas de pérdida de finanzas |
-| Oeste (método de febrero) | Puntuación en cinco puntos | 3.1 | 3.1 | Método anterior, no comparable |
+La tabla siguiente muestra los envíos de ambos meses con los límites y la regla de conversión de cada medida.
 
-Dos lecciones están en la tabla. Primero, la aparente mejora o deterioro de la región Oeste depende del cambio de método, no de un cambio real en el riesgo. Segundo, el total empresarial se puede calcular solo después de que cada fuente se mapea a una escala común con el mapeo escrito. Aun así, promediar puntuaciones ordinales pierde información. Una región con un riesgo severo y nueve riesgos bajos puede tener el mismo promedio que una región con diez riesgos moderados, y las dos necesitan respuestas distintas.
+| Región | Medida y límites | Febrero | Marzo | Valor informado en febrero | Valor informado en marzo | Regla de conversión |
+|---|---|---|---|---|---|---|
+| Norte | Probabilidad por impacto, 1 a 25 | 12 | 12 | 2.4 | 2.4 | Dividir entre 5; rango convertido de 0.2 a 5.0 |
+| Sur | Evaluación puntuada, 10 a 100 | 74 | 74 | 3.7 | 3.7 | Dividir entre 20; rango convertido de 0.5 a 5.0 |
+| Oeste | Puntuación en cinco puntos, 1 a 5 (retirada en febrero) | 2.6 | no se usa | 2.6 | no se usa | Método retirado, no comparable |
+| Oeste | Pérdida anual esperada, de $0 a $3.0 millones | $1.86 millones | $2.52 millones | 3.1 | 4.2 | Dividir entre $0.6 millones; tope en 5.0 |
 
-Una buena agregación conserva el detalle a nivel de unidad junto a la vista empresarial. La junta ve la comparación normalizada, y el equipo de riesgos puede profundizar en la puntuación original, el registro de origen y el mapeo. Si la vista empresarial no se puede rastrear hasta un registro regional, es una presentación, no una agregación.
+Dos lecciones están en la tabla. Primero, las filas del Oeste son comparables solo después de colocar la pérdida esperada de febrero en la misma regla de finanzas que marzo; la puntuación retirada de cinco puntos no se puede comparar con ninguno de los valores convertidos. Segundo, un rango de presentación no vuelve equivalentes medidas distintas. Los límites inferiores difieren y las conversiones no establecen intervalos iguales. Incluso un promedio de los valores presentados pierde información. Una región con un riesgo severo y nueve riesgos bajos puede tener el mismo promedio que una región con diez riesgos moderados, y las dos necesitan respuestas distintas.
+
+Una buena agregación conserva el detalle a nivel de unidad junto a la vista empresarial. La junta ve los valores mapeados del informe, y el equipo de riesgos puede profundizar en la medida original, el registro de origen y el mapeo. Si la vista empresarial no se puede rastrear hasta un registro regional, es una presentación, no una agregación.
 
 ## Validación: completitud, exactitud y puntualidad
 
@@ -66,7 +68,7 @@ La validación pregunta si los datos son aptos para la decisión. Cuatro verific
 
 La completitud suele ser la primera falla. Una región omite un riesgo porque el dueño no respondió, y el total cae sin que nadie lo note. El validador compara el envío con el período anterior y con el registro de riesgos, y luego da seguimiento a cada elemento faltante. La exactitud se verifica trazando una muestra de cifras hasta el registro de origen, como un auditor traza una transacción hasta un libro mayor. La consistencia se verifica leyendo las notas de método, no solo las cifras. La puntualidad se verifica por la fecha de extracción, porque un informe armado con tres semanas distintas puede mezclar un riesgo resuelto con uno nuevo.
 
-Los dos incidentes duplicados en el paquete de Continental Rail ilustran una falla relacionada: la deduplicación. El mismo evento registrado con dos números de referencia infla los recuentos de frecuencia y puede contar dos veces el impacto. Una regla de coincidencia por fecha, ubicación y descripción captura la mayoría de los duplicados, pero alguien debe revisar las coincidencias antes de publicar el informe.
+El incidente registrado dos veces en el paquete de Continental Rail ilustra una falla relacionada: la deduplicación. El mismo evento registrado con dos números de referencia infla los recuentos de frecuencia y puede contar dos veces el impacto. Una regla de coincidencia por fecha, ubicación y descripción captura la mayoría de los duplicados, pero alguien debe revisar las coincidencias antes de publicar el informe.
 
 ## Análisis: tendencias, segmentos y límites
 
@@ -78,9 +80,9 @@ Segundo, segmente antes de resumir. Los totales empresariales ocultan la concent
 
 Tercero, declare el límite de los datos. Una puntuación de riesgo es una estimación construida con supuestos. Puede decir a la junta que la exposición se concentra en los sistemas de señalización; no puede probar que ocurrirá una falla el próximo trimestre. NIST SP 800-137 enmarca el monitoreo continuo como una garantía continua de que los controles de seguridad planificados e implementados están alineados con la tolerancia al riesgo de la organización. El juicio de alineación necesita la evidencia y los supuestos, no solo la puntuación.
 
-:::predict El paquete de marzo de Continental Rail muestra la exposición total un 20 por ciento abajo, impulsada sobre todo porque la región Oeste pasó de 3.1 a 4.2 después de cambiar su método de puntuación. ¿Debe la junta aceptar que la exposición mejoró?
+:::predict El paquete de marzo de Continental Rail muestra la exposición total un 20 por ciento abajo, con la región Oeste en 4.2 después de que finanzas cambiara su escala en febrero. ¿Debe la junta aceptar que la exposición mejoró?
 
-No. El cambio del Oeste es un cambio de medición, no evidencia de reducción del riesgo. La junta debe pedir que los riesgos del Oeste se reformulen con el método anterior o que el método nuevo se aplique al período anterior, y luego comparar. Si la vista reformulada todavía muestra mejora, la mejora es real. Si no, el paquete describe un cambio en los informes, no un cambio en el riesgo.
+No. El titular compara una vista de febrero construida con escalas mezcladas con una vista de marzo en una nueva escala de finanzas, y nunca muestra un total reformulado. Con la regla común, la pérdida de febrero del Oeste de 1.86 millones de dólares se convierte en 3.1 y la de marzo de 2.52 millones en 4.2; Norte y Sur no se movieron (2.4 y 3.7). El promedio sin ponderar de los tres valores presentados pasa de 3.07 a 3.43, alrededor del 12 por ciento. Trate esa cifra como una estadística de esta vista de informes, no como una tendencia válida de exposición: las escalas convertidas tienen mínimos distintos y no establecen intervalos iguales. El incidente duplicado cambia el recuento de incidentes, no las puntuaciones. La junta debe preguntar por qué subió la pérdida esperada del Oeste y pedir evidencia comparable y completa antes de afirmar una tendencia empresarial.
 
 :::
 
@@ -90,11 +92,11 @@ El equipo de riesgos reconstruye el paquete en cinco pasos.
 
 1. Enumerar las decisiones que el paquete sustenta: supervisión de la junta sobre los diez riesgos principales, desempeño regional e incumplimientos de tolerancia.
 2. Reducir el envío a los campos que esas decisiones necesitan: referencia de riesgo, región, dueño, puntuación, método, fecha de origen y estado de la acción.
-3. Mapear la puntuación de cada región a la escala común de cinco puntos y publicar el mapeo junto con el paquete.
-4. Validar la completitud contra el registro de riesgos, trazar cinco cifras por región hasta los registros de origen y fusionar los incidentes duplicados haciendo coincidir fecha, ubicación y descripción.
-5. Presentar la vista empresarial con el detalle regional y una línea separada para los cambios de método, de modo que la junta vea qué se movió y por qué.
+3. Documentar y aplicar las reglas de mapeo del informe: dividir el producto de Norte entre 5, la evaluación de Sur entre 20 y la pérdida esperada del Oeste en millones entre 0.6 con tope en 5.0. Comprobar que cada valor convertido cabe en el rango de 0.0 a 5.0.
+4. Validar la completitud contra el registro de riesgos (los dos envíos tardíos se siguieron antes de cerrar el paquete), trazar cinco cifras por región hasta los registros de origen y eliminar el incidente duplicado, que cambia el recuento de incidentes en uno y deja las puntuaciones iguales.
+5. Presentar la vista empresarial con el detalle regional, ambos meses con la misma regla y el cambio de método en una línea separada, de modo que la junta vea qué se movió y por qué.
 
-El paquete reconstruido muestra que el cambio real de febrero a marzo es un aumento del 4 por ciento en la exposición, no una disminución del 20 por ciento. La diferencia proviene de reformular la región Oeste con un método consistente y eliminar un incidente duplicado. La decisión de la junta cambia de reconocer una mejora a financiar el control del sistema de señalización.
+El paquete reconstruido no respalda una disminución del 20 por ciento. Norte y Sur no cambiaron (2.4 y 3.7 en ambos meses), mientras que la pérdida anual esperada del Oeste subió de $1.86 millones en febrero a $2.52 millones en marzo, y pasó de 3.1 a 4.2 con la regla de finanzas. El promedio sin ponderar de los tres valores presentados sube de 3.07 a 3.43, alrededor del 12 por ciento, pero esa estadística del informe no mide válidamente la exposición general porque las conversiones no establecen intervalos iguales. Quitar el duplicado reduce el recuento de incidentes en uno y no cambia las puntuaciones. La junta debe preguntar por qué subió la pérdida esperada del Oeste y pedir evidencia comparable y completa antes de afirmar una tendencia empresarial.
 
 :::exam-lens Convertir datos de riesgo sin procesar en una vista validada
 

@@ -32,12 +32,12 @@ sources:
   checked: '2027-01-01'
   expect:
   - "data lifecycle management"
-- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
-  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization
+- url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+  title: NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization
   checked: '2027-01-01'
   expect:
   - "media sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,49 @@
+id: crisc-q-0197
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Kingsport Terminal's business impact analysis lists only its servers and network links. During an exercise, the manual container release process fails because no trained gate supervisor is on shift and the paper forms are locked in an office."
+question: "What gap in the analysis does the exercise reveal?"
+options:
+- id: a
+  text: "It relied on a disaster recovery plan instead of a continuity plan."
+- id: b
+  text: "It covered supplier contracts but not the terminal's customers."
+- id: c
+  text: "It omitted dependencies on trained staff and physical supplies."
+- id: d
+  text: "It set the recovery time objective too low for the servers."
+answer:
+- c
+explanation:
+  correct: "A business impact analysis has to identify the resources a process needs, not only its systems. The failed workaround shows that trained supervisors and paper forms were critical dependencies missing from the analysis."
+  wrong:
+    a: "The gap is in what the analysis covered, not which plan was used. The exercise tested the workaround and found missing resources."
+    b: "The scenario does not mention supplier contracts or customers. The missing dependencies are the people and forms the workaround requires."
+    d: "The scenario does not describe a server recovery target. The failure happened in the manual process that runs while systems are down."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+  - "business impact analysis (bia)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis (bia) the process of evaluating the criticality and sensitivity of information assets by determining the impact of losing the support of any resource to an enterprise"
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis (bia) has historically been used to determine availability requirements for business continuity"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

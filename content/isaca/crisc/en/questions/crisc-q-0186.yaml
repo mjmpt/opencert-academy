@@ -1,0 +1,44 @@
+id: crisc-q-0186
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Meadowbrook Water names its customer service director as risk owner for a billing system outage. She has budget authority and can escalate to the chief executive, but her monthly report gives only a count of outages with no duration, affected customers, or cause."
+question: "What should the risk analyst validate about this assignment?"
+options:
+- id: a
+  text: "Whether the owner receives evidence detailed enough to judge the risk."
+- id: b
+  text: "Whether the outage count exceeds the board reporting threshold each month."
+- id: c
+  text: "Whether the billing team performs daily reconciliations."
+- id: d
+  text: "Whether the owner has signed the current risk register."
+answer:
+- a
+explanation:
+  correct: "Validating an owner includes checking that the person can see the exposure in enough detail to make a risk decision. A monthly count without duration, customer impact, or cause does not let the director challenge the assessment or choose a response."
+  wrong:
+    b: "A reporting threshold decides who hears about the risk. It does not show whether the named owner can understand and act on it."
+    c: "Daily reconciliations are an operational control question. The gap here is the evidence the risk owner receives, not who runs the control."
+    d: "A signature records the assignment. Validation asks whether the owner has the information and authority behind it, not whether a form is signed."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+  - "establish accountability by assigning and validating appropriate levels of risk and control ownership"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The code requires practitioners to maintain the privacy and confidentiality of information obtained in the course of their activities and states that such information shall not be used for personal benefit or released to inappropriate parties. Reporting only through the review process meets both rules."
+  correct: "The code requires practitioners to keep private and confidential any information they receive while doing their work, and it says that the same information must not be used for personal gain or passed to inappropriate parties. Reporting only through the review process meets both rules."
   wrong:
     b: "Sharing the finding at home is release to an inappropriate party. A competing supplier has a commercial interest in the information even without a name."
     c: "Recommending the spouse's employer uses the finding for personal benefit and creates a conflict of interest."
@@ -39,6 +39,6 @@ sources:
   - "maintain the privacy and confidentiality of information obtained in the course of their activities unless disclosure is required by legal authority"
   - "such information shall not be used for personal benefit or released to inappropriate parties"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

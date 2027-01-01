@@ -5,8 +5,8 @@ lang: es
 title: "Incorporar seguridad en cada fase del SDLC, no solo en la última"
 summary: "Muestra cómo ubicar el trabajo de riesgo y control en cada fase del ciclo de vida del desarrollo de sistemas, desde requisitos comprobables y modelos de amenazas de diseño hasta evidencia de construcción, pruebas y términos de desarrollo con proveedores."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -20,7 +20,7 @@ Una agencia pública planea lanzar un portal de solicitudes de beneficios en och
 
 El trabajo de seguridad suele aterrizar al final porque las fases de desarrollo se tratan como una secuencia de entrega con la seguridad como paso de verificación. Los requisitos vienen del negocio, el diseño de los arquitectos, el código de los desarrolladores, y la seguridad llega en las pruebas, cuando el cambio es más costoso.
 
-NIST SP 800-64 Revisión 2 describe los componentes de seguridad de la información del ciclo de vida del desarrollo de sistemas y explica cómo incorporar la seguridad en los procesos de desarrollo de TI. Su propósito es ayudar a las organizaciones a identificar, desarrollar y probar controles de una manera rentable y adecuada al riesgo. El trabajo de control temprano encaja en el diseño. El trabajo de control tardío es una adaptación posterior.
+NIST SP 800-160 Vol. 1 Rev. 1 establece principios, conceptos, actividades y tareas de ingeniería de seguridad de sistemas para diseñar sistemas confiables. Aplique esa perspectiva del ciclo de vida cuando el equipo defina las necesidades de seguridad, revise el diseño, verifique controles y registre decisiones. El trabajo temprano de control todavía puede influir en el diseño. El trabajo tardío de control es una adaptación posterior.
 
 NIST SP 800-218 proporciona el Secure Software Development Framework (SSDF), un conjunto central de prácticas de desarrollo seguro de software de alto nivel que pueden integrarse en cada implementación del SDLC. Señala que pocos modelos abordan la seguridad del software en detalle y da a compradores y proveedores un vocabulario común para las expectativas de desarrollo seguro.
 
@@ -48,7 +48,7 @@ Dos fuentes son fáciles de pasar por alto. Los datos que el sistema almacenará
 
 Un modelo de amenazas en la fase de diseño es más barato que una prueba de penetración al final. El equipo enumera los activos, los puntos de entrada, los límites de confianza y las acciones de amenaza plausibles, y luego elige controles. El resultado puede ser un documento breve y un diagrama. El valor es que obliga a tomar una decisión mientras el diseño aún puede cambiar.
 
-NIST SP 800-64 ubica los roles y responsabilidades de seguridad dentro del proceso de desarrollo. El profesional de riesgo debe confirmar que alguien con autoridad revisó el diseño, que la revisión cubrió los flujos de datos y los límites de confianza, y que las decisiones están registradas. Una revisión sin registro de decisiones es una reunión, no evidencia.
+La ingeniería de seguridad de sistemas depende de actividades y responsabilidades definidas durante el ciclo de vida del sistema. El profesional de riesgo debe confirmar que alguien con autoridad revisó el diseño, que la revisión cubrió los flujos de datos y los límites de confianza, y que las decisiones están registradas. Una revisión sin registro de decisiones es una reunión, no evidencia.
 
 ## Construcción y pruebas: la verificación tiene dos significados
 
@@ -72,7 +72,7 @@ El equipo compara tres rutas:
 
 | Opción | Qué requiere | Riesgo que queda después del cambio |
 |---|---|---|
-| Lanzar a tiempo y aceptar el hallazgo | Documentar el riesgo, restringir las cargas por regla de red, agregar monitoreo | Un usuario decidido aún puede cargar un archivo malicioso; el responsable del riesgo debe aceptarlo por escrito |
+| Lanzar a tiempo y aceptar el hallazgo | Documentar el riesgo, restringir las cargas por regla de red, agregar monitoreo | Un usuario decidido aún puede cargar un archivo malicioso; el dueño del riesgo debe aceptarlo por escrito |
 | Retrasar cuatro semanas y corregir el flujo | Rediseñar la carga, agregar escaneo, volver a probar, actualizar requisitos | La falla se elimina y cambian el cronograma y el costo |
 | Lanzar con las cargas deshabilitadas | Quitar la función y agregarla después del lanzamiento | El negocio pierde un servicio prometido; el riesgo pasa a la adopción |
 

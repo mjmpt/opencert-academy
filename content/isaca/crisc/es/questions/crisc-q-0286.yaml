@@ -1,0 +1,24 @@
+id: crisc-q-0286
+exam: crisc
+lang: es
+scenario: "Una aseguradora de propiedades quiere que el personal remoto de siniestros acceda a su sistema de siniestros sin VPN. El equipo de diseño propone una pasarela que verifica la postura del dispositivo y la identidad del usuario en cada sesión y luego concede acceso a la aplicación de siniestros específica. Los gerentes preguntan si la red de la oficina debe conservar el acceso directo al sistema de finanzas por comodidad."
+question: "¿Qué principio debe aplicar el profesional al asesorar sobre la excepción de la red de la oficina?"
+options:
+- id: a
+  text: "Eliminar la confianza implícita de la red de la oficina y evaluar cada solicitud según la identidad y el contexto del dispositivo."
+- id: b
+  text: "Mantener la ruta de la oficina y agregar un segundo firewall entre la oficina y el sistema de finanzas como control compensatorio."
+- id: c
+  text: "Confiar en el tráfico de la red de la oficina porque el firewall perimetral ha sido auditado."
+- id: d
+  text: "Limitar la excepción al personal de finanzas y revisarla una vez al año."
+explanation:
+  correct: "La confianza cero considera que la ubicación en la red no es razón para conceder acceso. Una conexión de oficina debe evaluarse con el mismo contexto de usuario, dispositivo y solicitud que una sesión remota, así que la excepción no debe mantenerse solo porque el tráfico se origina dentro del edificio."
+  wrong:
+    b: "Un segundo firewall agrega un límite pero mantiene la suposición de que el tráfico de la ruta de la oficina merece acceso."
+    c: "Un firewall auditado demuestra que el perímetro fue revisado; no vuelve automáticamente confiable al tráfico de la oficina."
+    d: "Restringir la excepción a un grupo más pequeño y revisarla anualmente sigue concediendo acceso basado en la ubicación en la red."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0280
+exam: crisc
+lang: es
+scenario: "Thornbury Analytics depende de un proveedor de SaaS de nómina. El proveedor envía un informe SOC 2 anual, pero el contrato no tiene requisito de aviso para cambios de controles y no se solicita evidencia intermedia. El equipo de riesgo quiere aseguración continua sobre los controles de acceso."
+question: "¿Qué debe recomendar el profesional para la aseguración entre auditorías?"
+options:
+- id: a
+  text: "Mover el servicio de nómina internamente para que el monitoreo de terceros ya no sea necesario."
+- id: b
+  text: "Aceptar el informe anual como aseguración continua porque una firma independiente audita al proveedor bajo un marco reconocido."
+- id: c
+  text: "Exigir aviso contractual de cambios de controles y obtener evidencia periódica de revisión de accesos y de configuración entre auditorías."
+- id: d
+  text: "Pedir al proveedor que dé a los auditores de la firma acceso completo a producción cada mes."
+explanation:
+  correct: "Un informe anual es una opinión de un punto en el tiempo, no monitoreo continuo. La firma necesita notificación contractual de cambios más evidencia periódica de que los controles de acceso siguen operando como se espera entre informes."
+  wrong:
+    a: "Mover el servicio internamente traslada el riesgo y puede estar fuera de la autoridad del equipo. Tampoco responde cómo monitorear a un proveedor que la firma conserva."
+    b: "La auditoría cubre los controles del proveedor para un período pasado. No dice a la firma si los controles cambiaron o se debilitaron desde la fecha del informe."
+    d: "El acceso completo mensual a producción para los auditores de la firma es poco práctico y no define qué evidencia se necesita. El requisito es aseguración oportuna, no acceso sin restricciones."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

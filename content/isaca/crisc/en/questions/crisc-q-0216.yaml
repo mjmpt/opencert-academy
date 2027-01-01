@@ -1,0 +1,43 @@
+id: crisc-q-0216
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A property management company's accounts payable team receives an email that appears to come from its chief executive, asking for an urgent wire transfer to a new supplier. The clerk follows the call-back rule, reaches the executive, and confirms the request is fraudulent. No money is sent. The team leader says there is nothing to record because no loss occurred."
+question: "What advice should the practitioner give the team leader?"
+options:
+- id: a
+  text: "File the attempt under fraud losses so it appears in the annual loss report."
+- id: b
+  text: "Record the near miss with cause and control outcome, then review similar requests."
+- id: c
+  text: "Close the matter because the call-back control worked and no money was sent."
+- id: d
+  text: "Report the email to the police and leave the event out of the risk records."
+answer:
+- b
+explanation:
+  correct: "A blocked attempt is a potential event, often called a near miss, and it belongs in the event record with the same fields as a realized event. The call-back control held once; recording the cause and outcome gives the risk team evidence about how often such requests arrive and whether other staff would catch them."
+  wrong:
+    a: "No money was lost, so recording the attempt as a fraud loss misstates the impact. It is a near miss, not a realized loss."
+    c: "The control working is the outcome to record, not a reason to omit the event. One blocked attempt does not show the risk is low."
+    d: "A police report is a response action. It does not feed the risk record or help the company see how often such requests arrive."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk identification the process for determining and documenting the risk an enterprise faces"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0331
+exam: crisc
+lang: es
+scenario: "El conjunto de controles de Cinderwick Bank para transferencias bancarias salientes consiste en aprobación doble, acceso basado en roles y cifrado de la consola de transferencias. Los tres controles son preventivos. El comité de auditoría pregunta al profesional de riesgos cómo puede el banco mostrar que estos controles realmente funcionan en la operación diaria. El banco no ha revisado los registros de operación ni ha probado estos controles."
+question: "¿Qué brecha debe señalar primero el profesional?"
+options:
+- id: a
+  text: "Informar los controles como eficaces porque cada uno se seleccionó de un catálogo de controles reconocido."
+- id: b
+  text: "Falta revisar las operaciones o probar si los controles funcionaron en las transferencias reales."
+- id: c
+  text: "Reemplazar los controles preventivos por controles detectivos, ya que la prevención no se puede probar directamente."
+- id: d
+  text: "Agregar más controles preventivos, como una segunda verificación de contraseña, para que el comité pueda confiar en el conjunto."
+explanation:
+  correct: "La lista describe el diseño. Para evaluar el funcionamiento, tome una muestra y compruebe que las aprobaciones precedieron al envío. Los controles preventivos pueden generar evidencia que el banco aún no ha evaluado."
+  wrong:
+    a: "Un catálogo da lenguaje y cobertura. Elegir controles de él no muestra que estén implementados o funcionando en el entorno del banco."
+    c: "Los controles preventivos se pueden probar, por ejemplo muestreando aprobaciones. Eliminarlos dejaría el riesgo de transferencia sin barrera; la brecha es la evidencia, no la prevención en sí."
+    d: "Más controles del mismo tipo agregan capas de prevención pero siguen sin dar señal cuando uno falla. El comité necesita evidencia de operación."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

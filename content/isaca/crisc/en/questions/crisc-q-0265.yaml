@@ -1,0 +1,43 @@
+id: crisc-q-0265
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Cobalt Metals wants to reduce the risk of unauthorized firmware changes on plant controllers. One option is an allowlist tool that blocks unsigned firmware; the other is a monthly manual review of change logs. The plant manager asks how to choose."
+question: "What should guide the choice between the two options?"
+options:
+- id: a
+  text: "Choose the monthly review because it costs less and the plant already keeps change logs that can be sampled each quarter."
+- id: b
+  text: "Choose the allowlist because newer technology is generally harder for attackers to bypass."
+- id: c
+  text: "Defer the decision until the next audit raises a finding about firmware changes."
+- id: d
+  text: "Compare each option's risk reduction with its cost and operating fit, then select the control that treats the risk."
+answer:
+- d
+explanation:
+  correct: "Control selection starts from the risk and the control objective, then weighs how much each option reduces exposure against cost, feasibility, and impact on operations. NIST SP 800-37 treats control selection and implementation as part of a structured risk management process, not a product preference."
+  wrong:
+    a: "Lower cost is one input, not the decision. A cheap review that leaves a long window for unsigned firmware may not treat the risk at all."
+    b: "Novelty is not evidence of effectiveness. The allowlist should be chosen only if it fits the plant environment and reduces the risk more than the alternative."
+    c: "Waiting for an audit leaves a known risk untreated. The risk practitioner should support a decision now, using the risk assessment and the control objective."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "disciplined, structured, and flexible process for managing security and privacy risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0283
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Alder Creek Grain Exporters' watch list has tracked a draft customs rule for a year, with a trigger set to the rule's final publication. The regulator now publishes the final rule, which takes effect in 90 days and requires new export declarations. The entry has an owner but no register assessment."
+question: "What should the risk practitioner do now that the trigger has occurred?"
+options:
+- id: a
+  text: "Leave it on the watch list until the rule takes effect and causes an operational problem."
+- id: b
+  text: "Close the item because a published rule is a compliance matter rather than a risk."
+- id: c
+  text: "Record it as an incident and notify trading partners that a data breach occurred."
+- id: d
+  text: "Move the item into the risk register with an owner, assessment, and treatment plan."
+answer:
+- d
+explanation:
+  correct: "The watch list is for items whose impact is still uncertain. The trigger was a final rule with a known effective date, so the item now has enough substance to become a registered risk with an assessment, an owner, and a treatment plan before the deadline."
+  wrong:
+    a: "The trigger has already fired. Leaving the item on the watch list delays the assessment until the new declaration process is nearly due."
+    b: "A compliance obligation with a fixed deadline creates operational and financial risk. Calling it a compliance matter does not remove the need to assess and treat it."
+    c: "No incident or data breach has occurred. An incident record would misstate the event and distract from the regulatory change."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments"
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0343
+exam: crisc
+lang: es
+scenario: "Ockleford Wealth Management traslada su aplicación de informes para clientes a una oferta de plataforma como servicio. El contrato establece que el proveedor aplica parches al sistema operativo y al entorno de ejecución. Una revisión de seguridad encuentra que una biblioteca de registro incluida en el paquete de la aplicación de la empresa tiene una falla crítica conocida, y el equipo de entrega dice que ahora aplicar parches es tarea del proveedor."
+question: "¿Cómo debe evaluar el profesional de riesgos la responsabilidad?"
+options:
+- id: a
+  text: "No se necesita acción hasta que el proveedor confirme que su parche de entorno de ejecución cubre la biblioteca en su próxima versión."
+- id: b
+  text: "El proveedor es dueño de cada parche porque la aplicación se ejecuta en su plataforma."
+- id: c
+  text: "La empresa debe aplicar el parche a la biblioteca incluida, porque el código de la aplicación y sus dependencias siguen siendo su responsabilidad."
+- id: d
+  text: "El deber de parchear el sistema operativo debe volver a la empresa porque escribió la aplicación."
+explanation:
+  correct: "En un modelo de plataforma como servicio, el proveedor opera el alojamiento, el entorno de ejecución y el middleware, mientras el cliente sigue siendo dueño del código de la aplicación, sus dependencias, la configuración, las identidades y los datos. Una biblioteca incluida en el paquete de la empresa está por encima del límite de la plataforma, así que el equipo de entrega debe aplicarle el parche. La matriz de responsabilidades del contrato es el lugar para confirmar y registrar esa división."
+  wrong:
+    a: "Un parche del entorno de ejecución no actualiza una biblioteca empaquetada dentro de la aplicación. Esperar la confirmación deja la falla en la aplicación entregada."
+    b: "El deber de parcheo del proveedor cubre las capas de la plataforma que opera, no el código que la empresa construye e incluye. Suponer cobertura total deja la falla de la biblioteca sin gestionar."
+    d: "El proveedor opera el sistema operativo en este modelo. Mover ese deber de vuelta no es necesario para corregir la biblioteca incluida, que es código propio de la empresa."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

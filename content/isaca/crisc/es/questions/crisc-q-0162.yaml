@@ -1,7 +1,7 @@
 id: crisc-q-0162
 exam: crisc
 lang: es
-scenario: "Una prueba restaura una base de datos de reclamaciones desde una copia de seguridad en diez horas. El responsable de negocio fijó un objetivo de tiempo de recuperación de cuatro horas y un objetivo de punto de recuperación de treinta minutos. La copia de seguridad se ejecuta cada noche."
+scenario: "Una prueba restaura una base de datos de reclamaciones desde una copia de seguridad en diez horas. El responsable de negocio fijó un objetivo de tiempo de recuperación de cuatro horas y un objetivo de punto de recuperación de treinta minutos. La copia de seguridad se ejecuta cada noche. La última transacción recuperable era de catorce horas antes del fallo simulado."
 question: "¿Cuál es la conclusión más exacta de la prueba?"
 options:
 - id: a
@@ -13,12 +13,12 @@ options:
 - id: d
   text: "La copia de seguridad es adecuada porque la restauración se completó sin errores."
 explanation:
-  correct: "La restauración tardó diez horas frente a un objetivo de tiempo de recuperación de cuatro horas, y una copia nocturna puede perder hasta un día de datos frente a un objetivo de punto de recuperación de treinta minutos. Ambas brechas son hechos medidos de la prueba. El equipo necesita un diseño de recuperación distinto, como replicación o copias más frecuentes, y el responsable de negocio decide si los objetivos se mantienen."
+  correct: "La restauración tardó diez horas frente al límite de cuatro. La última transacción tenía catorce horas de antigüedad frente al máximo de treinta minutos. Se incumplieron ambos objetivos. Pruebe una recuperación más rápida y copias o réplicas más frecuentes."
   wrong:
-    a: "Una copia nocturna deja una ventana de hasta veinticuatro horas desde la última copia. Eso no cumple un objetivo de punto de recuperación de treinta minutos."
-    b: "Bajar el objetivo para que coincida con la capacidad actual invierte la decisión de negocio. El responsable de negocio fijó el objetivo a partir del impacto del tiempo de inactividad, no del calendario de copias."
+    a: "Los datos recuperados tenían catorce horas de antigüedad. La copia diaria no cumplió el límite de treinta minutos."
+    b: "Ampliar el objetivo a diez horas para igualar el resultado ignora el impacto en el negocio."
     d: "Una restauración limpia prueba que la copia es utilizable. No muestra que el tiempo de restauración ni la pérdida de datos cumplan los objetivos que el negocio aceptó."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

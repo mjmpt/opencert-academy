@@ -5,8 +5,8 @@ lang: es
 title: "KRI, KCI y KPI: medidas que activan una decisión"
 summary: "Explica cómo distinguir los indicadores de riesgo, los indicadores de control y las medidas de desempeño, cómo diseñar indicadores anticipados con umbrales ligados a la tolerancia y cómo conectar cada medida con una respuesta."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -20,7 +20,7 @@ El comité de riesgos de Aster Bio revisa un tablero mensual con 140 indicadores
 
 Un programa de métricas de riesgo y control falla de manera predecible: mide todo e informa una pared de verde. La solución es separar las preguntas que responden las medidas.
 
-El glosario de ISACA define el indicador clave de riesgo como un subconjunto de indicadores de riesgo que son muy relevantes y tienen alta probabilidad de predecir o señalar un riesgo importante. NIST define el indicador clave de riesgo de forma más breve como una métrica usada para medir el riesgo. Un indicador clave de control es una medida de la eficacia de los controles para señalar una falla o debilidad que puede resultar en mayor probabilidad o impacto de eventos de riesgo. Un indicador clave de desempeño es un tipo de medición de desempeño.
+El glosario de ISACA define el indicador clave de riesgo como una selección estrecha de medidas de riesgo que importan mucho y tienen alta probabilidad de señalar o pronosticar un riesgo significativo. NIST define el indicador clave de riesgo de forma más breve como una métrica usada para medir el riesgo. Un indicador clave de control mide qué tan bien funciona un control y señala una falla o debilidad que podría elevar la probabilidad o el impacto de un evento de riesgo. Un indicador clave de desempeño es un tipo de medición de desempeño.
 
 Esas definiciones corresponden a tres preguntas distintas. La tabla siguiente muestra la diferencia.
 
@@ -38,7 +38,7 @@ Un indicador anticipado se mueve antes del evento de riesgo. Un indicador rezaga
 
 Un KRI debe ser anticipado cuando sea posible. La acumulación de parches, las tasas de inicios de sesión fallidos, las vulnerabilidades críticas abiertas, las atestaciones vencidas de proveedores y las excepciones a la revisión de accesos se mueven antes de un incidente. La prueba no es si la cifra es fácil de recopilar. La prueba es si un cambio en la cifra da al dueño del riesgo tiempo para actuar.
 
-NIST SP 800-137 describe el monitoreo continuo como una garantía continua de que los controles de seguridad planificados e implementados están alineados con la tolerancia al riesgo de la organización. Un buen conjunto de indicadores ofrece esa garantía de forma continua, no una vez al año. Si la única evidencia de que un riesgo está bajo control es una auditoría anual, la organización gestiona con indicadores rezagados.
+NIST SP 800-137 describe el monitoreo continuo como dar confianza duradera de que los controles de seguridad que la organización planificó y construyó siguen coincidiendo con su tolerancia al riesgo. Un buen conjunto de indicadores ofrece esa garantía de forma continua, no una vez al año. Si la única evidencia de que un riesgo está bajo control es una auditoría anual, la organización gestiona con indicadores rezagados.
 
 ## Diseñar un KRI que se gane su nombre
 
@@ -54,13 +54,14 @@ Una métrica que falla la quinta prueba es decoración. Si un indicador rojo no 
 
 ## Umbrales, apetito y respuesta
 
-Los umbrales convierten una cifra en una decisión. Un umbral debe provenir del apetito y la tolerancia al riesgo que la organización ha fijado, no del promedio del año pasado. Si el dueño del riesgo ha dicho que no más del 5 por ciento de los hosts expuestos a internet puede estar sin parchar, el umbral del KRI es del 5 por ciento, y la zona ámbar se fija por debajo para dar tiempo a actuar.
+Los umbrales convierten una cifra en una decisión. Un umbral debe provenir del apetito y la tolerancia al riesgo que la organización ha fijado, no del promedio del año pasado. Si el dueño del riesgo ha dicho que no más del 5 por ciento de los hosts expuestos a internet puede estar sin parchar, ese límite es la tolerancia. La línea roja se sitúa justo por encima, y la zona ámbar por debajo da tiempo para actuar. Una lectura de exactamente 5 por ciento cumple el límite y no es un incumplimiento; el dueño del control aún confirma la cifra antes de que el comité trate la lectura como saludable.
 
-El diseño de umbrales tiene tres reglas prácticas:
+El diseño de umbrales tiene cuatro reglas prácticas:
 
 - Use dos niveles, ámbar y rojo, para que la organización pueda actuar antes de cruzar el límite.
 - Defina la respuesta para cada nivel, incluido quién recibe aviso y para cuándo.
 - Revise el umbral cuando cambie el riesgo o el entorno, no cuando la métrica sea incómoda.
+- Indique si el rojo marca un incumplimiento o una advertencia temprana. En la tabla siguiente, el ámbar es la advertencia temprana y el rojo es el incumplimiento.
 
 Una falla común es fijar el umbral justo por encima del valor actual para que el indicador siga en verde. Eso convierte la métrica en una descripción del statu quo. El umbral debe expresar lo que la organización está dispuesta a tolerar, y el valor actual debe informarse contra él con honestidad.
 
@@ -90,11 +91,13 @@ El equipo de riesgos parte de los cinco escenarios de riesgo principales y traba
 
 | Escenario de riesgo | KRI | KCI | Umbral y respuesta |
 |---|---|---|---|
-| Ransomware por acceso remoto sin parchar | Hosts expuestos a internet sin parchar | Parche completado dentro de la ventana de la política | Rojo al 5 por ciento sin parchar: congelar nuevos cambios de acceso remoto y escalar al dueño del riesgo |
+| Ransomware por acceso remoto sin parchar | Hosts expuestos a internet sin parchar | Parche completado dentro de la ventana de la política | Ámbar desde el 3 por ciento hasta el 5 por ciento, inclusive: el dueño del control valida y planifica; rojo por encima del 5 por ciento: congelar nuevos cambios de acceso remoto y escalar al dueño del riesgo |
 | Brecha de datos de un proveedor | Proveedores sin atestación de seguridad vigente | Revisiones de proveedores completadas según el calendario | Ámbar al 10 por ciento vencido: el gerente de proveedores contacta; rojo al 20 por ciento: revisión de riesgo |
 | Uso indebido de acceso privilegiado | Cuentas privilegiadas sin revisión reciente | Tasa de finalización de revisiones de accesos | Rojo ante cualquier cuenta vencida por 30 días: suspender el acceso y notificar al dueño del control |
 | Pérdida de respaldos | Pruebas de restauración fallidas en el último ciclo | Tasa de éxito de trabajos de respaldo | Rojo ante cualquier restauración fallida: revisión del incidente y nueva prueba en 10 días |
 | Error en informes regulatorios | Envíos regulatorios tardíos o corregidos | Excepciones de conciliación | Ámbar con dos excepciones: revisión de calidad; rojo con cinco: escalamiento |
+
+La primera fila prueba el límite. El ámbar aplica desde el 3 por ciento hasta el 5 por ciento, incluido exactamente el 5 por ciento. Con 5 por ciento se cumple el máximo declarado, así que el ámbar es una advertencia temprana y no un incumplimiento. Una lectura por encima del 5 por ciento es roja e incumple el límite. Una lectura verde justifica validar el recuento y el umbral antes de que el comité confíe en ella; el verde por sí solo no prueba ni salud ni defecto.
 
 El equipo retira 130 métricas que no responden a ninguna pregunta de decisión. Algunas permanecen como KPI operativos para los equipos de servicio; salen del paquete del comité de riesgos. El comité ahora revisa 10 medidas con dueños nombrados, umbrales y respuestas definidas. En la siguiente reunión, el indicador de hosts sin parchar está en ámbar y el comité financia un sprint de remediación. El incidente que motivó la revisión no se repite en el año siguiente.
 

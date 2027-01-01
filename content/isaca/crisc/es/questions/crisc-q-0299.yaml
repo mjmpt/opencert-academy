@@ -1,0 +1,24 @@
+id: crisc-q-0299
+exam: crisc
+lang: es
+scenario: "El proveedor de Loxley Trust Bank dice que su asistente de IA generativa está certificado según el Marco de Gestión de Riesgos de IA de NIST y pide al banco que omita su propia revisión antes de una prueba piloto de cara al cliente. El asistente redactaría respuestas a consultas de cuentas usando registros de clientes."
+question: "¿Cómo debe tratar el profesional de riesgo la afirmación del proveedor?"
+options:
+- id: a
+  text: "Aceptar la afirmación porque la certificación prueba que el modelo se ajusta al apetito de riesgo del banco y a las obligaciones sobre datos de clientes."
+- id: b
+  text: "Rechazar la prueba piloto porque los servicios de IA no pueden usarse para consultas de clientes."
+- id: c
+  text: "Pedir una cláusula de confidencialidad y aprobar la prueba piloto de inmediato."
+- id: d
+  text: "Tratar la alineación con el marco como orientación, no como certificación, y evaluar el caso de uso y los controles."
+explanation:
+  correct: "El Marco de Gestión de Riesgos de IA de NIST es orientación voluntaria, no un esquema de certificación, así que la afirmación del proveedor no prueba que el asistente se ajuste a este caso de uso. El banco aún necesita evaluar el flujo de datos, la revisión humana, el manejo de salidas y los criterios de salida antes de una prueba piloto acotada."
+  wrong:
+    a: "Un marco voluntario no certifica un producto ni demuestra que coincida con el apetito de riesgo del banco y las obligaciones sobre datos de clientes."
+    b: "Los bancos pueden probar servicios de IA cuando los riesgos se gestionan. Un rechazo general renuncia a la oportunidad sin examinar los controles."
+    c: "Una cláusula de confidencialidad cubre un solo término del contrato y deja sin definir el uso de datos, la revisión de salidas y las condiciones de detención."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0213
+exam: crisc
+lang: es
+scenario: "El Instituto de Investigación Caldermoor ejecuta un ensayo clínico bajo un contrato de patrocinador que exige eliminar los datos de los participantes dentro de 30 días del cierre del estudio. Una ley nacional de biobancos exige conservar los mismos registros durante diez años. El gerente de datos propone conservar los registros y marcar la cláusula del contrato como cumplida."
+question: "¿Cómo debe manejar el profesional de riesgo estas obligaciones en conflicto?"
+options:
+- id: a
+  text: "Seguir el contrato porque un acuerdo con el patrocinador es más específico que una ley."
+- id: b
+  text: "Seguir la ley de biobancos porque la retención legal prevalece sobre cualquier contrato."
+- id: c
+  text: "Documentar el conflicto y las opciones y escalar a legal y al dueño del riesgo."
+- id: d
+  text: "Registrar una excepción y conservar los registros hasta la próxima renovación del contrato."
+explanation:
+  correct: "Dos obligaciones que no pueden cumplirse a la vez son un conflicto legal, no una elección técnica de control. El profesional documenta el conflicto, las opciones y las consecuencias, y luego envía la decisión a legal y al dueño del riesgo."
+  wrong:
+    a: "Un contrato no prevalece sobre una ley. Elegir el plazo del patrocinador deja al instituto expuesto a acciones de cumplimiento."
+    b: "Una ley de retención no cancela una promesa contractual. Seguir simplemente un lado ignora el incumplimiento y la cuestión legal."
+    d: "Una excepción registra una decisión de alguien con autoridad. No resuelve un conflicto entre dos obligaciones externas, y la renovación no es una base legal para ignorar la ley."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

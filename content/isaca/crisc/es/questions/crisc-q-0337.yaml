@@ -1,0 +1,24 @@
+id: crisc-q-0337
+exam: crisc
+lang: es
+scenario: "El tablero de respaldo de Amberdene Pension Trust ha informado un 99.7 por ciento de trabajos nocturnos exitosos durante un año. Un ejercicio de recuperación para el portal de miembros falla porque la última restauración verificada tiene 11 meses y el equipo de operaciones nunca ha ejecutado el manual de restauración. El director de tecnología pregunta por qué el monitoreo no detectó esto."
+question: "¿Qué cambio de monitoreo prevendría mejor esta brecha?"
+options:
+- id: a
+  text: "Agregar un informe semanal de la duración de los trabajos de respaldo y el crecimiento del almacenamiento al tablero de operaciones."
+- id: b
+  text: "Rastrear los resultados de las pruebas de restauración contra el objetivo de recuperación e informarlos junto al éxito de los trabajos."
+- id: c
+  text: "Mover los trabajos de respaldo a un segundo proveedor para que un trabajo fallido no pase desapercibido."
+- id: d
+  text: "Pedir al proveedor de respaldo que confirme por escrito cada mes que los trabajos se completaron."
+explanation:
+  correct: "La finalización de trabajos mide actividad, no el objetivo del control, que es que el servicio se pueda recuperar. El monitoreo debe probar el resultado de la restauración con una cadencia fijada por la tolerancia al riesgo e informar esos resultados junto a las estadísticas de trabajos. Un indicador clave de control ligado al objetivo de recuperación habría mostrado que no se había ejecutado una restauración verificada durante 11 meses."
+  wrong:
+    a: "La duración y el crecimiento del almacenamiento describen operaciones de respaldo. No muestran si una restauración funciona ni si el manual se ha usado."
+    c: "Un segundo proveedor duplica trabajos pero no la verificación. El fideicomiso seguiría sin saber si el portal se podría restaurar."
+    d: "Una confirmación mensual del proveedor repite la estadística del trabajo. Es una atestación sobre la finalización, no evidencia de que una restauración tenga éxito."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

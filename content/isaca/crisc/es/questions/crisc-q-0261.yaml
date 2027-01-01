@@ -1,0 +1,24 @@
+id: crisc-q-0261
+exam: crisc
+lang: es
+scenario: "En Kestrel Freight, el sistema de facturación rechaza cualquier cambio de banco de un proveedor cuando el mismo usuario ingresó el cambio y lo aprobaría. El rechazo ocurre antes de que el cambio pueda guardarse, y el sistema registra el intento para el contralor."
+question: "¿Qué tipo de control representa el rechazo?"
+options:
+- id: a
+  text: "Detectivo, porque el sistema registra el intento para que el contralor pueda revisarlo después."
+- id: b
+  text: "Correctivo, porque el sistema revierte la entrada después de que el aprobador rechaza el cambio."
+- id: c
+  text: "Preventivo, porque el sistema bloquea la entrada en conflicto antes de que surta efecto."
+- id: d
+  text: "Directivo, porque el sistema indica al personal qué cambios de proveedor están permitidos."
+explanation:
+  correct: "La regla detiene una entrada en conflicto en el punto de envío, por lo que el evento de pérdida no puede ocurrir. Esa acción de bloqueo es el rasgo definitorio de un control preventivo, aunque el intento también se registra para seguimiento."
+  wrong:
+    a: "Un control detectivo encontraría el conflicto después de que el cambio se hubiera guardado. El registro aquí es secundario; el rechazo ya detuvo el cambio."
+    b: "Nada se revierte porque nada se registró. Un control correctivo restaura una condición después de un evento, que no es lo que ocurre en el envío."
+    d: "Un control directivo establece el comportamiento requerido, como una política o un procedimiento. Esta regla aplica la condición en la aplicación en lugar de solo instruir al personal."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

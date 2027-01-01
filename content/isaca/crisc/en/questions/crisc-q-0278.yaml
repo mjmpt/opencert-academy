@@ -1,0 +1,48 @@
+id: crisc-q-0278
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Vireo Health Plans wants early warning of insider data exfiltration. Its current indicator is the number of confirmed data loss incidents per quarter. The team proposes four replacements."
+question: "Which replacement is the best leading key risk indicator?"
+options:
+- id: a
+  text: "Accounts with access to sensitive data that have not been reviewed in the past 90 days."
+- id: b
+  text: "Confirmed data loss incidents reported to regulators in the past year."
+- id: c
+  text: "Percentage of staff who completed annual privacy training on time."
+- id: d
+  text: "Total count of help desk tickets closed by the security team each month, grouped by priority."
+answer:
+- a
+explanation:
+  correct: "Unreviewed access to sensitive data accumulates before a loss occurs, so it can warn the team while there is time to act. It is tied to the exfiltration scenario and measures a condition that raises likelihood."
+  wrong:
+    b: "Confirmed incidents are a lagging count. They record losses after they happened and are the measure the team is trying to replace."
+    c: "Training completion describes an awareness program. It does not show whether access to sensitive data is excessive or stale."
+    d: "Ticket volume measures workload in the security team. It has no clear connection to the chance or size of an insider exfiltration."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: "NIST Glossary: key risk indicator"
+  checked: '2027-01-01'
+  expect:
+  - "a metric used to measure risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

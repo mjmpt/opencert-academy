@@ -1,0 +1,48 @@
+id: crisc-q-0235
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Ellery Bay Stevedoring's business impact analysis gives customs clearance and vessel scheduling each a four-hour recovery target. Both functions depend on the same two database administrators and one restoration environment, and the analysis records the targets separately with no note of that shared resource. A test leaves both teams waiting for the same administrator."
+question: "What gap should the practitioner address in the analysis?"
+options:
+- id: a
+  text: "The analysis needs a longer list of technology assets and software licenses for both functions."
+- id: b
+  text: "The functions should be combined because they share one platform."
+- id: c
+  text: "The shared recovery dependency and the sequencing conflict behind the two targets."
+- id: d
+  text: "The two targets should be averaged into one target for the terminal."
+answer:
+- c
+explanation:
+  correct: "A recovery target assumes the people and systems needed to restore the function are available. When two functions count on the same administrators and environment, the targets cannot both be met at once unless the analysis records the shared dependency and sets a recovery order."
+  wrong:
+    a: "More asset rows would not show that the same people restore both functions. The gap is the shared recovery resource."
+    b: "The functions use different processes. Combining them would blur their separate tolerances and owners."
+    d: "Averaging hides the conflict. The shortest target still belongs to the function that cannot wait."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - purpose, process, and format of information system contingency planning development
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

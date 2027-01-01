@@ -28,8 +28,8 @@ sources:
       - "secure software development framework (ssdf)"
       - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -42,7 +42,7 @@ A hospital network buys a software component that reads lab analyzer results int
 
 ## Supply chain risk is wider than a vendor review
 
-A vendor review usually asks whether a supplier can meet the organization's requirements at the point of purchase. Supply chain risk asks a larger question: what else has to work, or can fail, for the product or service to be trustworthy across its life? NIST SP 800-161 frames the concern around products and services that may contain malicious functionality, be counterfeit, or be vulnerable because of poor manufacturing and development practices. It also names the core difficulty: organizations often have decreased visibility into how the technology they acquire is developed, integrated, and deployed.
+A vendor review usually asks whether a supplier can meet the organization's requirements at the point of purchase. Supply chain risk asks a larger question: what else has to work, or can fail, for the product or service to be trustworthy across its life? NIST SP 800-161 frames the concern around products and services that may contain malicious functionality, be counterfeit, or be vulnerable because of poor manufacturing and development practices. It also names the core difficulty: organizations often cannot see clearly how the technology they buy is built, integrated, and operated.
 
 That definition matters for the hospital. The vendor is one node. The library maintainer, the build platform subcontractor, the hosting provider, and the shipping or update channel are other nodes. A questionnaire answered by the vendor describes the vendor's controls at a point in time. It does not describe the subcontractor's access to the build server, the library's patch history, or the path by which an update reaches the hospital.
 
@@ -75,7 +75,7 @@ The team then asks a different question for each tier. For the direct supplier, 
 
 Due diligence should match the access and criticality of the product. A component that reads lab results and writes to the patient record deserves more than a standard questionnaire. Ask for evidence, not assertions: a recent independent assessment, a component inventory, the vendor's vulnerability disclosure process, its patch timeline for critical defects, and the list of subcontractors that handle data or code.
 
-NIST SP 800-218 provides a common vocabulary for secure software development. Its secure software development framework is a core set of high-level practices that can be integrated into each software development life cycle, and NIST notes that purchasers can use the framework to communicate expectations to suppliers during acquisition. For the hospital, that means asking the vendor to describe how it reviews code, manages dependencies, protects the build environment, and produces evidence for each practice. The framework does not certify the vendor. It gives both sides the same list of questions.
+NIST SP 800-218 supplies shared terminology for building software securely. Its secure software development framework is a core set of high-level practices that can be integrated into each software development life cycle, and NIST notes that purchasers can use the framework to communicate expectations to suppliers during acquisition. For the hospital, that means asking the vendor to describe how it reviews code, manages dependencies, protects the build environment, and produces evidence for each practice. The framework does not certify the vendor. It gives both sides the same list of questions.
 
 The output of due diligence is a decision with conditions. The hospital may sign, sign with a remediation plan, or decline. It should record which requirements are met by evidence, which are met by contract, and which remain open risks accepted by a named owner. A questionnaire score without that split tells the risk committee very little.
 

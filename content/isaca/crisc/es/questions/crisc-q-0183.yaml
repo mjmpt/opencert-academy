@@ -1,0 +1,24 @@
+id: crisc-q-0183
+exam: crisc
+lang: es
+scenario: "Calder Valley Water inició una actualización de su plataforma de facturación para apoyar una expansión planificada a un distrito vecino. El regulador ahora rechazó esa expansión, pero el contrato de la actualización está firmado y el equipo pregunta si debe continuar. La junta fijó en cambio una nueva meta de reducir los tiempos de reparación de fugas."
+question: "¿Qué debe recomendar el profesional de riesgo a la junta?"
+options:
+- id: a
+  text: "Continuar la actualización porque el contrato no se puede cambiar."
+- id: b
+  text: "Reevaluar el caso de negocio frente a las metas actuales antes de continuar."
+- id: c
+  text: "Mantener el proyecto y agregar la meta de fugas a su carta."
+- id: d
+  text: "Cerrar el registro de riesgos hasta el siguiente ciclo de planificación anual."
+explanation:
+  correct: "Un tratamiento aprobado bajo un objetivo antiguo puede perder su justificación cuando el objetivo cambia. La junta debe ver si la actualización todavía apoya una meta actual, como la de reparación de fugas, antes de comprometer más dinero."
+  wrong:
+    a: "Un contrato firmado es una restricción, no una razón. La junta todavía necesita saber si el gasto restante sirve a un objetivo actual."
+    c: "Agregar una nueva etiqueta a la carta no hace que la plataforma sea relevante para la reparación de fugas. La falta de correspondencia entre el proyecto y la meta permanece."
+    d: "Congelar el registro deja otros riesgos sin gestionar. La pregunta es si este proyecto todavía merece su financiamiento, no si el trabajo de riesgo debe detenerse."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

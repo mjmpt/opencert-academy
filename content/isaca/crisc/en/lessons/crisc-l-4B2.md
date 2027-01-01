@@ -24,8 +24,8 @@ sources:
       - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
       - "exercise it plans"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -40,7 +40,7 @@ Harbor Bank reports 98 percent completion of its annual phishing awareness modul
 
 A completion rate measures whether people opened and finished a module. It does not measure whether they report a suspicious email, verify a bank detail change, or challenge a request that feels wrong. Those are behaviors, and they are what the risk register cares about.
 
-NIST SP 800-50 Rev. 1 describes a life cycle approach to building a cybersecurity and privacy learning program and covers how an organization manages awareness, training, and education. The publication states that the program should encourage behavior change as part of risk management and help develop a security and privacy culture. That purpose sets the measure. If the program cannot show a behavior change tied to a risk, it has delivered content, not learning.
+NIST SP 800-50 Rev. 1 describes a cyclical method for constructing a learning program that covers cybersecurity and privacy, and it covers how an organization manages awareness, training, and education. The publication states that the program should promote shifts in behavior as one element of managing risk, and should help build a culture of security and privacy. That purpose sets the measure. If the program cannot show a behavior change tied to a risk, it has delivered content, not learning.
 
 Harbor Bank's 98 percent number is still useful. It shows that the delivery channel works and that almost everyone has a record. It is a starting point for questions about behavior, not the answer to the board's question.
 
@@ -77,9 +77,9 @@ The same pattern works after any incident. Ask which decision allowed the event,
 
 ## Exercises test the response and teach the team
 
-NIST SP 800-84 covers designing, developing, conducting, and evaluating test, training, and exercise events. Its purpose is to help personnel prepare for adverse situations, exercise IT plans, and test systems so the organization can prepare for, respond to, manage, and recover from disruptions.
+NIST SP 800-84 covers the full cycle of planning, building, running, and assessing test, training, and exercise events. Its purpose is to help personnel get ready for adverse situations, exercise IT plans, and test systems so the organization can prepare for, respond to, handle, and recover from disruptions.
 
-A tabletop exercise is a low-cost way to do three things at once. It trains the people in the room, it tests whether the plan matches the current environment, and it reveals gaps in capabilities and responses. The outline for this domain also asks the practitioner to facilitate tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses.
+A tabletop exercise is a low-cost way to do three things at once. It trains the people in the room, it tests whether the plan matches the current environment, and it reveals gaps in capabilities and responses. The outline for this domain also asks the practitioner to run tabletop exercises that check and surface shortfalls in risk scenarios, capabilities, and responses.
 
 Run the exercise with a scenario, a facilitator, and a clock. Record the decisions people make, the information they cannot find, and the points where the plan is silent. Close with an after-action review. Every gap gets an owner and a date. Track the gaps to closure and use the next exercise to test the fix.
 

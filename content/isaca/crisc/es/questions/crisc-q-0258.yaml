@@ -1,0 +1,24 @@
+id: crisc-q-0258
+exam: crisc
+lang: es
+scenario: "Una revisión trimestral de accesos de una minorista encuentra 60 cuentas de servicio sin dueño registrado. TI deshabilita 20 cuentas inactivas y marca el hallazgo como cerrado. El proceso de aprovisionamiento todavía crea cuentas de servicio sin un campo de dueño."
+question: "¿Qué falla debe señalar el profesional en el cierre?"
+options:
+- id: a
+  text: "Deshabilitar cuentas trata el síntoma; el proceso de aprovisionamiento sigue recreando la condición."
+- id: b
+  text: "El hallazgo debió registrarse como una excepción hasta que se eliminara cada cuenta de servicio inactiva."
+- id: c
+  text: "La muestra de la revisión era demasiado pequeña para justificar el cierre del hallazgo."
+- id: d
+  text: "Las cuentas de servicio deben asignarse al equipo de TI como dueño grupal."
+explanation:
+  correct: "Limpiar las cuentas actuales no impide que lleguen nuevas sin dueño. La causa raíz está en el proceso de aprovisionamiento, así que el asunto permanece abierto hasta que ese proceso asigne un dueño y la próxima revisión lo confirme."
+  wrong:
+    b: "Una excepción aprueba una desviación temporal con medidas compensatorias. El hallazgo es una brecha de control real, y reetiquetarlo no corregiría el proceso."
+    c: "La muestra encontró 60 cuentas sin dueño, lo que basta para confirmar la condición. El problema es la falta de corrección del proceso, no el tamaño de la muestra."
+    d: "Un buzón de grupo o el nombre de un equipo no es un dueño responsable. Asignar un grupo oculta la brecha en lugar de hacer que alguien responda por cada cuenta."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

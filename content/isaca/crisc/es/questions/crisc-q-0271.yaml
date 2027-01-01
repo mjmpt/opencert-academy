@@ -1,0 +1,24 @@
+id: crisc-q-0271
+exam: crisc
+lang: es
+scenario: "El plan de remediación de Tamarack Energy informa que las 60 subestaciones recibieron una nueva configuración de firewall. Una verificación puntual de 8 sitios encuentra 2 que aún ejecutan el conjunto de reglas antiguo. El gerente de proyecto señala el panel del proveedor que muestra 100 por ciento completado."
+question: "¿Qué debe hacer el profesional de riesgo a continuación?"
+options:
+- id: a
+  text: "Tratar la afirmación como no verificada, probar más sitios y mantener el plan abierto con acciones correctivas."
+- id: b
+  text: "Reducir la finalización informada a 58 de 60 y cerrar el plan porque la mayoría de los sitios está terminada."
+- id: c
+  text: "Aceptar el panel como sistema de registro y marcar el plan como completo."
+- id: d
+  text: "Pedir al proveedor que corrija los dos sitios y cerrar el plan después de que el proveedor lo confirme por escrito."
+explanation:
+  correct: "Un total de panel es un informe, no evidencia de que cada sitio cambió. La verificación puntual fallida muestra que la finalización informada no es confiable, así que el profesional debe ampliar las pruebas, cuantificar la brecha y mantener la acción abierta hasta validar la finalización."
+  wrong:
+    b: "Cerrar el plan mientras la mayoría de los sitios puede seguir sin cambios acepta un riesgo residual no verificado. La brecha debe medirse antes de cerrar el plan."
+    c: "El panel entra en conflicto con evidencia directa de los sitios. Aceptarlo registraría una finalización que la verificación puntual ya refutó."
+    d: "Corregir dos sitios conocidos deja el resto de la población sin probar. La confirmación del proveedor no es evidencia independiente de que toda la población se actualizó."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

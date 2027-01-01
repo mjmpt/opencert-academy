@@ -13,12 +13,12 @@ options:
 - id: d
   text: "定義された期間に統制が失敗した場合に予想される金銭損失。"
 explanation:
-  correct: "NISTは脆弱性を、脅威源によって悪用または誘発され得る、情報システム、システムセキュリティ手順、内部統制、実装の弱点と定義する。定義はソフトウェアの欠陥だけでなく、プロセスと統制の弱点を含む。"
+  correct: "NISTの定義では、脅威源が悪用したり引き起こしたりできる弱点が脆弱性に当たる。ソフトウェアの欠陥に限らず、手順にレビューが抜けていたり、統制の実装に不備があったりする場合も該当する。"
   wrong:
     a: "すでに起きた損失はインシデントまたは顕在化した事象である。脆弱性を明らかにするかもしれないが、事象自体は弱点ではない。"
     c: "敵対者グループは脅威源である。グループは弱点を悪用するかもしれないが、弱点ではない。"
     d: "期待される金銭損失はリスクまたは影響を記述する。脆弱性は脅威が悪用し得る条件であり、財務上の見積もりではない。"
 review:
-  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

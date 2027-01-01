@@ -1,0 +1,43 @@
+id: crisc-q-0358
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Wexcombe County wants to replace its virtual private network with a zero trust access service for 200 building inspectors who use personal tablets in the field. The vendor proposes a single cutover for all users and the contract has no exit terms."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Ask the vendor to confirm that the service has a security certification."
+- id: b
+  text: "Defer the service until every inspector is issued a county-managed laptop."
+- id: c
+  text: "Run a limited pilot with one group, a VPN fallback, and exit criteria."
+- id: d
+  text: "Approve the cutover because per-session access is stronger than a VPN."
+answer:
+- c
+explanation:
+  correct: "The proposal moves 200 personal devices onto a new access model in one step, with no exit terms. A bounded pilot with one group, a fallback path, and written exit criteria tests whether identity, device posture, and per-session access work before the county depends on the service."
+  wrong:
+    a: "A certification is one piece of assurance about the product. It does not show how the county will enroll personal tablets, support users, or leave the service if the contract ends."
+    b: "Managed laptops are one way to reduce device risk, but the decision is premature. The county can test the access model with a smaller group before changing its device policy."
+    d: "Per-session access may be stronger in design, but a single cutover with personal tablets and no exit terms concentrates delivery and vendor risk. The claim needs evidence from a bounded test."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

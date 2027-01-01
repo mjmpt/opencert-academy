@@ -1,0 +1,24 @@
+id: crisc-q-0368
+exam: crisc
+lang: es
+scenario: "Una prueba restaura la base de datos de reclamaciones desde la última copia nocturna en doce horas. La última transacción recuperable era de veintiséis horas antes del fallo simulado. El responsable del negocio fijó un objetivo de tiempo de recuperación de ocho horas y un objetivo de punto de recuperación de veinte minutos."
+question: "¿Cuál es la conclusión más exacta de la prueba?"
+options:
+- id: a
+  text: "La copia de seguridad es adecuada porque la restauración se completó sin errores."
+- id: b
+  text: "El plan cumple el objetivo de punto de recuperación porque las copias se toman a diario."
+- id: c
+  text: "El objetivo de tiempo de recuperación debe cambiarse a doce horas para que coincida con el resultado de la prueba."
+- id: d
+  text: "Se incumplen ambos objetivos, así que la estrategia de recuperación necesita un rediseño."
+explanation:
+  correct: "La restauración tardó doce horas frente a un objetivo de tiempo de recuperación de ocho horas, y la última copia recuperable tenía veintiséis horas de antigüedad en el punto de falla frente a un objetivo de punto de recuperación de veinte minutos. Ambas brechas se midieron en la prueba. El equipo necesita un diseño de recuperación distinto, como replicación o copias más frecuentes, y el dueño del negocio decide si los objetivos se mantienen."
+  wrong:
+    a: "Una restauración limpia prueba que la copia es utilizable. No muestra que el tiempo de restauración ni la pérdida de datos cumplan los objetivos que el negocio aceptó."
+    b: "Una copia nocturna dejó la última copia con veintiséis horas de antigüedad en el punto de falla. Eso no cumple un objetivo de punto de recuperación de veinte minutos."
+    c: "Ampliar el objetivo para ajustarlo al rendimiento actual invierte la decisión del negocio. El responsable fijó el objetivo según el impacto de la interrupción."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

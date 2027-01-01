@@ -1,8 +1,8 @@
 id: crisc-q-0032
 exam: crisc
 lang: es
-scenario: "Una pequeña cooperativa de crédito tiene un solo gerente de riesgos que escribe la política de riesgos, dirige el equipo de operaciones de seguridad y realiza las auditorías de controles internos. El consejo cree que este acuerdo ahorra costo de personal."
-question: "¿Qué preocupación de gobernanza debe abordar primero el consejo?"
+scenario: "Una pequeña cooperativa de crédito tiene un solo gerente de riesgos que escribe la política de riesgos, dirige el equipo de operaciones de seguridad y realiza las auditorías de controles internos. La junta cree que este acuerdo ahorra costo de personal."
+question: "¿Qué preocupación de gobernanza debe abordar primero la junta?"
 options:
 - id: a
   text: "El gerente de riesgos tiene demasiado personal a cargo y necesita un equipo más grande."
@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Las funciones de segunda y tercera línea están combinadas, así que falta aseguramiento independiente."
 explanation:
-  correct: "El gerente de riesgos realiza supervisión de segunda línea, operaciones de seguridad de primera línea y aseguramiento de tercera línea. Combinar las funciones de supervisión y auditoría en una persona elimina la comprobación independiente que necesita el consejo."
+  correct: "El gerente de riesgos realiza supervisión de segunda línea, operaciones de seguridad de primera línea y aseguramiento de tercera línea. Combinar las funciones de supervisión y auditoría en una persona elimina la comprobación independiente que necesita la junta."
   wrong:
     a: "El tamaño del personal no es el problema de gobernanza. Más personas en el mismo rol combinado seguirían dejando diseño, operación y auditoría bajo una sola autoridad."
     b: "Una herramienta puede separar registros pero no funciones. El conflicto viene de que una persona ocupa los roles, no de cómo se almacenan los registros."
     c: "Hacer que la primera línea informe al gerente de riesgos profundiza el conflicto. Pone el control operativo y la supervisión de riesgos en la misma línea de reporte y deja sin aseguramiento independiente."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

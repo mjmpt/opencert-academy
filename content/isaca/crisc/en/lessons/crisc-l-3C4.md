@@ -32,8 +32,8 @@ sources:
       - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
       - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -48,13 +48,13 @@ Meridian Health operates a claims portal for 40 clinics. During last year's audi
 
 A control test is a photograph. It shows the control working on the day the tester looked, with the sample the tester chose. That evidence is useful, and it expires quickly. The Meridian access review passed in January and was hollow by April.
 
-The ISACA glossary defines a control objective as a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process. The objective for Meridian is not "run a quarterly review". It is "portal access matches current employment". Once you write the objective that way, the review becomes one evidence source and the broken HR feed becomes the real problem.
+The ISACA glossary defines a control objective as the result or purpose a process aims to reach by putting control procedures in place. The objective for Meridian is not "run a quarterly review". It is "portal access matches current employment". Once you write the objective that way, the review becomes one evidence source and the broken HR feed becomes the real problem.
 
 Monitoring is the set of techniques that keeps asking whether the objective still holds. It does not replace testing. It tells you when to test, what to test, and when a control has stopped doing what its design says.
 
 ## What continuous monitoring has to see
 
-NIST SP 800-137 describes the development of a continuous monitoring strategy and the implementation of a continuous monitoring program. Its purpose covers three kinds of visibility: organizational assets, threats and vulnerabilities, and the effectiveness of deployed security controls. It also provides ongoing assurance that planned and implemented controls stay aligned with the organization's risk tolerance.
+NIST SP 800-137 describes how an organization builds a continuous monitoring strategy and then carries out a continuous monitoring program. Its purpose covers three kinds of visibility: organizational assets, threats and vulnerabilities, and the effectiveness of deployed security controls. It also provides ongoing assurance that planned and implemented controls stay aligned with the organization's risk tolerance.
 
 Turn those three targets into questions a control owner can answer:
 
@@ -86,7 +86,7 @@ Meridian's risk team rebuilds monitoring for the access review objective in six 
 1. State the control objective in measurable terms: access for leavers is removed within five working days of their last working day.
 2. List the evidence that proves the objective: the HR leaver feed, the review tool's account list and the removal tickets.
 3. Define a key control indicator: the percentage of leavers removed within the target window, reviewed each week. The ISACA glossary describes a key control indicator as a measure of the effectiveness of controls that can indicate a failure or weakness.
-4. Set a threshold and an owner. The team sets the expected level at 95 percent or higher and treats two consecutive weeks below 90 percent as an exception for the identity manager.
+4. Set a threshold and an owner. The team sets the expected level at 95 percent or higher. One week from 80 percent up to 95 percent is a watch. Two consecutive weeks below 90 percent, or any single week below 80 percent, is an exception for the identity manager.
 5. Add a data freshness check. If the HR feed has not delivered a file in 48 hours, the indicator is marked stale rather than reported as complete.
 6. Route the exception to the control owner with a due date, and require a re-test after the fix.
 
@@ -96,7 +96,7 @@ The design matters more than the tool. Steps 3 and 5 are what the old review lac
 
 ## Assessment procedures are the deep check, not the daily watch
 
-NIST SP 800-53A provides a methodology and set of procedures for conducting assessments of security and privacy controls. Its assessment procedures are executed at various phases of the system development life cycle, and the publication gives guidance on analyzing assessment results.
+NIST SP 800-53A supplies a method and a collection of procedures for assessing security and privacy controls. Its assessment procedures run at various points in the system development life cycle, and the publication gives guidance on analyzing assessment results.
 
 Use assessment for depth and monitoring for timeliness. An assessment can trace a sample through the process, interview staff, inspect configurations and judge whether the control design fits the risk. That work is too slow to run daily and too narrow to cover every account. Monitoring can watch every transaction in a feed but cannot tell you whether the procedure makes sense.
 

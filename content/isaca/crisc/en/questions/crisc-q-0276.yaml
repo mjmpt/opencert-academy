@@ -1,0 +1,48 @@
+id: crisc-q-0276
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Fennimore Merchant Bank's risk report presents the share of privileged sessions recorded and reviewed within 24 hours as its key risk indicator for insider fraud. The share is 97 percent and the committee calls the risk controlled. No measure of how many staff can read payment data is reported."
+question: "How should the risk practitioner correct the report?"
+options:
+- id: a
+  text: "Replace it with a key performance indicator for the security operations ticket queue."
+- id: b
+  text: "Remove the measure because control data does not belong in a committee report."
+- id: c
+  text: "Reclassify the measure as a key control indicator and add a KRI for insider fraud exposure."
+- id: d
+  text: "Keep it as the key risk indicator and lower the threshold so the committee acts sooner."
+answer:
+- c
+explanation:
+  correct: "The measure shows whether a logging review control is operating, which makes it a key control indicator. The committee still needs a risk measure that tracks how many staff can reach payment data, so the report should carry both."
+  wrong:
+    a: "Ticket queue volume measures security operations workload. It has no direct link to the chance or impact of insider fraud on payment data."
+    b: "Control evidence can inform a risk committee when it shows whether safeguards work. Removing it leaves the risk view with neither control nor exposure data."
+    d: "Lowering the threshold would make a control measure look like a risk measure. It still would not show whether exposure to insider fraud is rising or falling."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

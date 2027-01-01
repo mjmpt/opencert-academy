@@ -17,8 +17,8 @@ explanation:
   wrong:
     a: "No se exige un único método para cada riesgo. Un modelo de fraude y una primera revisión de proveedores pueden necesitar métodos distintos, siempre que los resultados se informen con su contexto."
     c: "Los modelos cuantitativos dependen de supuestos y de la calidad de los datos. No siempre son más precisos, y pueden ser más difíciles de explicar para algunas decisiones."
-    d: "Las escalas cualitativas se usan ampliamente para priorizar y para la discusión del consejo. Son válidas cuando las definiciones están escritas y se aplican de forma consistente."
+    d: "Las escalas cualitativas se usan ampliamente para priorizar y para la discusión de la junta. Son válidas cuando las definiciones están escritas y se aplican de forma consistente."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -16,6 +16,8 @@ These rules are not negotiable. A pull request that breaks one is closed.
 
 ## Reviewing content
 
+Start with the [course review checklist](docs/course-review.md) and [release workflow](docs/content-workflow.md). Include workshops and linked questions in every affected language.
+
 Each lesson and question carries its review state in its front matter (`origin`, `status`, `review.expert`, `review.second`). The full flow and the item schema are in `docs/content-accuracy.md`. To review:
 
 1. Open an issue named after the item ID (for example `az900-q-0042`) or a batch (`AZ-900 domain 2`).

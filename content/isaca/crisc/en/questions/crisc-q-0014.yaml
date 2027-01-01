@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "NIST SP 800-53 states that the controls are flexible and customizable and are implemented as part of an organization-wide process to manage risk. Selection starts from a baseline, then adds or removes controls for the system's risk, with the reason recorded."
+  correct: "NIST SP 800-53 states that the controls are flexible and customizable and that organizations implement them within a broader process for managing risk. Selection starts from a baseline, then adds or removes controls for the system's risk, with the reason recorded."
   wrong:
     b: "Implementing every control exactly as written ignores the tailoring that the catalog permits and that the risk process requires."
     c: "A lowest baseline with additions only after incidents is reactive. Controls should follow the system's risk and categorization, not wait for a failure."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "controls are flexible and customizable"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

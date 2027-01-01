@@ -1,0 +1,48 @@
+id: crisc-q-0198
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Elmhurst Clinic's new IT recovery lead asks which document lists the restore order for the patient records system, the backup locations, and the steps to validate the restored data after a data center flood."
+question: "Which document should the risk manager point to?"
+options:
+- id: a
+  text: "The risk register entry for the data center."
+- id: b
+  text: "The disaster recovery plan for the patient records system."
+- id: c
+  text: "The business continuity plan for the clinic's clinical processes."
+- id: d
+  text: "The business impact analysis for the patient records process."
+answer:
+- b
+explanation:
+  correct: "The disaster recovery plan covers how the technology service and its data are restored, including restore order, backups, and validation. The continuity plan covers how clinical staff keep working while the system is down."
+  wrong:
+    a: "A risk register entry records and rates the risk. It is not a recovery procedure."
+    c: "The business continuity plan covers the process and its people. It does not hold the technical restore sequence for the system."
+    d: "The business impact analysis sets targets and impact. It does not list backup locations or restore steps."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "business continuity plan (bcp) a plan used by an enterprise to respond to the disruption of critical business processes"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - "contingency plan"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

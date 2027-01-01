@@ -1,0 +1,24 @@
+id: crisc-q-0313
+exam: crisc
+lang: es
+scenario: "El análisis de impacto en el negocio de Dunmere Housing Association fija una interrupción máxima tolerable de seis horas para el cobro de alquileres. El equipo de la plataforma escribe el objetivo de tiempo de recuperación como seis horas porque coincide con el requisito de negocio, y planifica una sola prueba anual de restauración sin margen para un primer intento fallido."
+question: "¿Qué debe aconsejar el profesional de riesgos?"
+options:
+- id: a
+  text: "Mantener el objetivo de recuperación de seis horas porque coincide con el requisito de negocio aprobado."
+- id: b
+  text: "Fijar el objetivo de recuperación por debajo de seis horas para que un reintento o retraso no incumpla la tolerancia."
+- id: c
+  text: "Cambiar la interrupción máxima tolerable para que coincida con el objetivo de recuperación que la plataforma puede cumplir."
+- id: d
+  text: "Reemplazar el objetivo de recuperación por un objetivo de punto de recuperación de seis horas para los registros de alquiler."
+explanation:
+  correct: "El objetivo de tiempo de recuperación es la meta que el equipo se compromete a cumplir y debe situarse por debajo de la interrupción máxima tolerable con margen. Fijarlo igual a la tolerancia no deja espacio para una restauración fallida o un reintento retrasado antes de incumplir el límite de negocio."
+  wrong:
+    a: "Igualar la tolerancia exactamente no da margen. Un solo intento fallido empujaría la recuperación más allá del límite de seis horas que fijó el negocio."
+    c: "La tolerancia proviene del impacto de perder el cobro de alquileres, no de lo que la plataforma puede lograr actualmente. Bajarla para ajustarla al diseño invierte el requisito."
+    d: "Un objetivo de punto de recuperación mide la pérdida aceptable de datos en el tiempo. No reemplaza la meta de tiempo de recuperación para restaurar el servicio."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

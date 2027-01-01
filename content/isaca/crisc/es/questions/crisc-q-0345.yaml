@@ -1,0 +1,24 @@
+id: crisc-q-0345
+exam: crisc
+lang: es
+scenario: "Quenby Air programa dos cambios de red para la misma ventana de mantenimiento: un equipo renueva el certificado de un balanceador de carga y otro edita una tabla de rutas. Cada cambio se aprueba en su propio ticket, ningún ticket menciona al otro, y el sitio de reservas se cae durante una hora cuando ambos se ejecutan."
+question: "¿Qué brecha de control contribuyó más a la interrupción?"
+options:
+- id: a
+  text: "La renovación del certificado debió programarse fuera de la ventana de mantenimiento nocturno."
+- id: b
+  text: "El equipo de rutas no probó su cambio en un laboratorio antes de que se abriera la ventana de mantenimiento."
+- id: c
+  text: "Ambos equipos debieron usar la vía de cambio de emergencia para saltar al comité y actuar más rápido."
+- id: d
+  text: "Las solicitudes de cambio se aprobaron por separado sin verificar trabajo en conflicto en la misma ventana."
+explanation:
+  correct: "La aprobación no es lo mismo que el control. Dos cambios que interactúan pueden pasar la revisión cada uno por su lado y aun así entrar en conflicto en producción. Un proceso de cambios necesita un calendario futuro y una verificación de conflictos entre equipos antes de que se abra la ventana, más un plan de reversión para cada cambio."
+  wrong:
+    a: "El momento de la renovación del certificado no es la brecha. La interrupción vino de dos cambios que interactuaron en la misma ventana, no de la hora elegida."
+    b: "Ninguna evidencia apunta a una prueba de laboratorio faltante. Cada cambio pudo ser sólido por separado; la falla fue que nadie los comparó antes del despliegue."
+    c: "La vía de emergencia salta la revisión por diseño y no crearía la verificación de conflictos que faltaba. Ambas solicitudes pasaron por la aprobación normal."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -28,8 +28,8 @@ sources:
     expect:
       - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -55,7 +55,7 @@ A policy that says "data must be encrypted" leaves the standard to choose algori
 
 ## Control objectives and why they come before controls
 
-A control objective is a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process. It describes the outcome, not the mechanism. "Only authorized changes reach production" is an objective. A change ticket with two approvals is one control that may achieve it.
+A control objective states the result or purpose a particular process should reach once control procedures are in place. It describes the outcome, not the mechanism. "Only authorized changes reach production" is an objective. A change ticket with two approvals is one control that may achieve it.
 
 Starting from objectives prevents a common failure: copying a control from another organization because it looked thorough. If the objective is clear, the control owner can compare options, choose the cheapest one that meets the objective, and explain why it is enough.
 
@@ -75,9 +75,9 @@ The plant historian now has a specific problem rather than a vague one. Its prot
 
 ## Tailoring a control catalog without weakening it
 
-NIST SP 800-53 is a catalog of security and privacy controls for information systems and organizations, and it states that the controls are flexible and customizable. That flexibility is useful, but it comes with a discipline.
+NIST SP 800-53 gathers security and privacy controls into one catalog for information systems and organizations, and it states that the controls are flexible and customizable. That flexibility is useful, but it comes with a discipline.
 
-NIST SP 800-37 describes a process that includes categorization, control selection, implementation, assessment, system and common control authorizations, and continuous monitoring. The selection step is where tailoring happens. You start from a baseline, remove controls that do not apply, add controls for specific risks, and record the reason for each change.
+NIST SP 800-37 lays out a process covering categorization, control selection, implementation, assessment, authorization of systems and common controls, and continuous monitoring. The selection step is where tailoring happens. You start from a baseline, remove controls that do not apply, add controls for specific risks, and record the reason for each change.
 
 The record matters as much as the result. An assessor who sees a missing control needs to know whether it was removed by a documented decision or forgotten. Write the justification beside the control, not in a separate email.
 

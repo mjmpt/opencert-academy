@@ -1,0 +1,43 @@
+id: crisc-q-0190
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "At Ironbridge Logistics, directors approve their own urgent changes outside the change process and tell staff to be patient. Team leaders say the process is only for junior staff, and change bypasses have doubled this year."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Require directors' changes to follow the same review and approval route."
+- id: b
+  text: "Add a policy sentence stating that senior staff set the tone and expect the same rules to apply."
+- id: c
+  text: "Give directors a separate fast-track process with no review."
+- id: d
+  text: "Train junior staff on the change procedure again."
+answer:
+- a
+explanation:
+  correct: "Risk culture is learned from what leaders do, not from what the policy says. When directors bypass the change process, staff read that the rules do not apply at the top; requiring the same route for their changes corrects the signal."
+  wrong:
+    b: "A policy sentence states an intention. The behavior staff see every week will still teach them that senior changes skip review."
+    c: "A separate unreviewed path makes the exception permanent and widens the gap. Directors' changes should meet the same control."
+    d: "Training addresses knowledge, but the staff already know the process. The problem is the example set by leadership."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk culture an organization's shared values and beliefs that govern attitudes toward risk-taking"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

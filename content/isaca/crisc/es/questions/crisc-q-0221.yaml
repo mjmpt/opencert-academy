@@ -1,0 +1,24 @@
+id: crisc-q-0221
+exam: crisc
+lang: es
+scenario: "Dunmarrow Maritime planea conectar su sistema de turnos de tripulación a un SaaS de nómina de terceros. El proveedor ofrece su propio modelo de amenazas que cubre toda la plataforma de nómina. El líder de seguridad interno pregunta qué debe cubrir el modelo de amenazas propio de la empresa."
+question: "¿Qué alcance debe tener el modelo de amenazas interno?"
+options:
+- id: a
+  text: "Toda la plataforma de nómina del proveedor, incluidos sus otros inquilinos y servicios."
+- id: b
+  text: "La integración de la empresa, sus flujos de datos y el límite de confianza con el proveedor."
+- id: c
+  text: "La red corporativa y cada servidor conectado a ella, para no pasar por alto ninguna ruta."
+- id: d
+  text: "Las reglas de firewall de la puerta de enlace de API, porque enumeran cada punto de entrada a la nómina."
+explanation:
+  correct: "La organización puede modelar la entidad lógica que controla y de la que depende: la integración, los datos de tripulación que la atraviesan y el límite de confianza con el proveedor. El modelo del proveedor para toda su plataforma es demasiado amplio y no describe los flujos de esta empresa."
+  wrong:
+    a: "El modelo de plataforma del proveedor cubre muchos inquilinos y servicios. No puede reemplazar un modelo de la integración y los flujos de datos propios de la empresa."
+    c: "Un modelo de toda la empresa es demasiado amplio para cuestionarlo o mantenerlo y difumina el límite alrededor de la integración."
+    d: "Las reglas de firewall describen solo rutas de red. No muestran cómo se mueven los datos de tripulación por la integración ni dónde cambia la confianza."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

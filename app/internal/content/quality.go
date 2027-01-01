@@ -92,7 +92,7 @@ func CourseQuality(lib *Library, exam, lang string) Quality {
 		}
 	}
 	for _, q := range lib.Questions {
-		if q.Exam != exam || q.Status == "retired" || q.Status == "needs-recheck" {
+		if q.Exam != exam || q.SavedAttemptsOnly || q.Status == "retired" || q.Status == "needs-recheck" {
 			continue
 		}
 		langs[q.Lang] = true

@@ -1,7 +1,7 @@
 id: crisc-q-0096
 exam: crisc
 lang: es
-scenario: "Una aplicación de nómina no puede eliminar registros históricos según el calendario de la política de retención. Legal confirma que una retención legal obliga a conservar los registros, y el dueño de la política acepta que el requisito de eliminación no aplica a este archivo. La decisión está documentada con una fecha de revisión."
+scenario: "Una aplicación de nómina no puede eliminar registros históricos según el calendario de la política de retención. Legal confirma que una retención legal obliga a conservar los registros, y el dueño de la política acepta que el requisito de eliminación no aplica a este archivo. La decisión está documentada con una fecha de revisión. La política interna distingue las excepciones temporales de las exenciones por requisitos no aplicables."
 question: "¿Cómo se llama esta decisión?"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     c: "Una excepción aprueba una desviación temporal mientras el requisito sigue aplicando. Aquí se determinó que el requisito no aplica."
     d: "Un hallazgo reporta una brecha contra un requisito. La decisión documentada es que este requisito no rige el archivo."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0249
+exam: crisc
+lang: es
+scenario: "Rushford Health firma un contrato de cinco años para un archivo de imágenes en la nube. La directora de infraestructura de TI es designada dueña del servicio del archivo. El proveedor realiza cada rotación de claves de cifrado, y ni el contrato ni el registro nombran un dueño del control interno. La directora dice que no tiene acceso a la consola de claves del proveedor y que solo recibe un informe de disponibilidad."
+question: "¿Qué debe recomendar el profesional para el control de rotación de claves?"
+options:
+- id: a
+  text: "Nombrar un dueño del control interno que pueda obtener los registros de rotación y actuar ante fallas."
+- id: b
+  text: "Registrar a la directora como dueña del control porque es la dueña del servicio."
+- id: c
+  text: "Aceptar el informe de disponibilidad del proveedor como evidencia de que la rotación de claves está controlada."
+- id: d
+  text: "Mover el riesgo de cifrado al registro del proveedor y cerrar la entrada del hospital."
+explanation:
+  correct: "La propiedad del control sigue al control, no al contrato de servicio. El personal del proveedor realiza la rotación, pero el hospital sigue necesitando una persona interna responsable del control que pueda obtener los registros, cuestionar excepciones y cambiar la configuración o el contrato cuando la rotación falla."
+  wrong:
+    b: "La dueña del servicio responde por el servicio en conjunto. Ese título no le da acceso a la consola de claves ni a la evidencia de rotación que el control necesita."
+    c: "Un informe de disponibilidad dice que el archivo era accesible. No muestra quién rotó las claves, si la rotación ocurrió ni qué excepciones se dieron."
+    d: "Subcontratar el trabajo no transfiere la responsabilidad del hospital sobre sus datos de imágenes. Cerrar la entrada dejaría sin dueño interno."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

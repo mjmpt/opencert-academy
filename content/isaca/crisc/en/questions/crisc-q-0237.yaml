@@ -1,0 +1,48 @@
+id: crisc-q-0237
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Wexmoor Health Trust's enterprise risk team asks its business impact analyst to add a likelihood score for each clinical function so the register can rank them. The analysis records outage impact over time, maximum tolerable outage, and recovery targets, and holds no threat or incident data."
+question: "How should the analyst respond to the request?"
+options:
+- id: a
+  text: "Average the impact ratings to produce a likelihood score for the register."
+- id: b
+  text: "Add likelihood by asking each clinical owner to rank the functions."
+- id: c
+  text: "It supplies impact and targets; likelihood comes from threat and vulnerability analysis."
+- id: d
+  text: "Use the shortest recovery target as the likelihood score for each function in the register."
+answer:
+- c
+explanation:
+  correct: "A business impact analysis answers what happens if a function stops, how fast, and how much. Likelihood is a separate judgment about threats and weaknesses, so the enterprise risk team should combine the impact targets with threat analysis rather than asking the BIA to supply a probability."
+  wrong:
+    a: "Averaging impact ratings produces another impact figure. It says nothing about the chance of the event."
+    b: "Clinical owners can set impact and tolerance. Their ranking would still not supply the threat and vulnerability evidence that likelihood needs."
+    d: "A recovery target expresses how long the business can wait. A short target does not mean the disruption is likely or unlikely."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia) the process of evaluating the criticality and sensitivity of information assets by determining the impact of losing the support of any resource to an enterprise
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

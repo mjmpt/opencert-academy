@@ -13,7 +13,7 @@ options:
 - id: a
   text: "The inherent assessment was never approved by the control owner."
 - id: b
-  text: "Residual risk reflects control design, not evidence of operating effectiveness."
+  text: "The team scored the control on its design alone despite evidence of skipped reviews."
 - id: c
   text: "The sample size was too small to support any conclusion about the control."
 - id: d
@@ -43,6 +43,6 @@ sources:
   expect:
   - key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

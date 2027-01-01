@@ -1,0 +1,43 @@
+id: crisc-q-0291
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Cedar County Revenue Office selects a vendor's tax collection platform. The draft contract is silent on vulnerability handling, and the vendor's standard terms say it addresses security defects as resources permit and will not share advisories or patch timelines."
+question: "What should the risk practitioner recommend before the contract is signed?"
+options:
+- id: a
+  text: "Request the names and certifications of the developers who will maintain the platform."
+- id: b
+  text: "Ask for the vendor's latest penetration test report and accept the standard terms."
+- id: c
+  text: "Require a vulnerability handling process with severity timelines and notice in the contract."
+- id: d
+  text: "Add a clause letting the county audit the vendor after any security breach occurs."
+answer:
+- c
+explanation:
+  correct: "Buying a platform means relying on how the supplier finds, discloses, and fixes flaws. Without contractual commitments for notification and severity-based patch times, the county learns about vulnerabilities late and cannot plan its response, so those terms belong in the contract and acceptance process."
+  wrong:
+    a: "Developer names and certificates describe individuals, not the supplier's process for handling vulnerabilities across releases."
+    b: "A point-in-time test report says nothing about how the vendor handles the next flaw. Accepting the standard terms leaves the county without notice or patch commitments."
+    d: "An audit right after a breach is late and reactive. It does not give the county advance notice or a patch timeline."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: "NIST SP 800-218, Secure Software Development Framework (SSDF)"
+  checked: '2027-01-01'
+  expect:
+  - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

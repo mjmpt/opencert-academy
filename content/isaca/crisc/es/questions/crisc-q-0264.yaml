@@ -1,0 +1,24 @@
+id: crisc-q-0264
+exam: crisc
+lang: es
+scenario: "Ravenwood Research Institute da a cada firma contratista una cuenta compartida para que su personal cargue datos de estudio. La contraseña está en una bóveda de equipo compartida, y el instituto no puede saber qué persona del contratista descargó un archivo."
+question: "¿Qué cambio de diseño aborda mejor esta debilidad?"
+options:
+- id: a
+  text: "Cambiar la contraseña compartida cada 30 días y registrar quién solicitó cada cambio."
+- id: b
+  text: "Agregar una cláusula contractual que exija a los contratistas seguir la política de acceso del instituto."
+- id: c
+  text: "Mover la cuenta compartida detrás de la VPN del instituto y alargar su frase de paso."
+- id: d
+  text: "Exigir que cada contratista use una cuenta individual asignada a su persona, con credenciales únicas."
+explanation:
+  correct: "Una cuenta compartida no permite saber qué persona realizó una acción, y revocar el acceso de un contratista implica cambiar la contraseña de toda la empresa. Las cuentas individuales asignadas a cada persona permiten atribuir las acciones y retirar el acceso de forma individual."
+  wrong:
+    a: "Rotar la contraseña limita cuánto tiempo funciona una credencial filtrada. Aún deja a todos los contratistas usando la misma identidad, así que las descargas siguen sin atribución."
+    b: "Una cláusula de política establece una expectativa. No cambia el diseño de la cuenta ni crea un registro de qué persona accedió a los datos."
+    c: "Los controles de red y de frase de paso endurecen la cuenta compartida. No separan a los usuarios ni muestran quién descargó un archivo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

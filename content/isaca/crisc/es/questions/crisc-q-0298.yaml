@@ -1,0 +1,24 @@
+id: crisc-q-0298
+exam: crisc
+lang: es
+scenario: "El plan de recuperación ante desastres de Bramblewood Logistics se ha revisado cada año durante tres años en una sesión de mesa de dos horas. No se ha restaurado ningún respaldo ni se ha intentado una conmutación por error. El CIO cita las sesiones como evidencia de que la meta de recuperación de cuatro horas es alcanzable."
+question: "¿Qué debe decir el profesional de riesgo sobre la evidencia?"
+options:
+- id: a
+  text: "Las sesiones son suficientes si los asistentes firman un registro que confirme sus roles."
+- id: b
+  text: "Las sesiones de mesa prueban roles y decisiones, pero no la capacidad de restauración ni la meta de cuatro horas."
+- id: c
+  text: "Las sesiones prueban que el plan está vigente porque el personal revisó cada paso anualmente y confirmó sus roles."
+- id: d
+  text: "La meta de cuatro horas debe ampliarse hasta que una caída real muestre el tiempo verdadero."
+explanation:
+  correct: "Un ejercicio de mesa recorre el plan y saca a la luz decisiones, pero nunca ejecuta una restauración ni una conmutación por error. Hasta que se cronometren una restauración de componentes y una conmutación por error completa, la empresa no tiene evidencia de que la meta de cuatro horas sea alcanzable, solo evidencia de que los pasos se pueden comentar."
+  wrong:
+    a: "Los registros firmados de asistencia muestran quién participó. No prueban si la recuperación puede completarse en cuatro horas."
+    c: "Leer y comentar el plan cada año no demuestra que los pasos funcionen ni que el respaldo actual pueda restaurarse."
+    d: "Esperar una caída real para fijar la meta es reactivo y confunde la capacidad medida con el requisito del negocio."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

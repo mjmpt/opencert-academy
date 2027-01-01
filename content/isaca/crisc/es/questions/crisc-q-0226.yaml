@@ -1,0 +1,24 @@
+id: crisc-q-0226
+exam: crisc
+lang: es
+scenario: "En Merrowvale Credit Union, la cuenta de soporte remoto de un contratista sigue activa durante 90 días después de que termina el contrato porque la lista de verificación de baja no tiene un paso para eliminarla. El escaneo mensual no informa hallazgos críticos en el servidor, y la auditoría interna plantea la cuenta como una inquietud."
+question: "¿Cómo debe tratar el programa de gestión de vulnerabilidades la cuenta del contratista?"
+options:
+- id: a
+  text: "Registrarla como un evento de amenaza y esperar evidencia de que se haya usado indebidamente."
+- id: b
+  text: "Tratarla como riesgo aceptado porque la cuenta pertenece a un ex contratista."
+- id: c
+  text: "Registrarla como una vulnerabilidad, asignar un dueño y rastrear la eliminación de la cuenta."
+- id: d
+  text: "Rechazarla porque el escaneo mensual no encontró ninguna falla de software en el servidor."
+explanation:
+  correct: "Una vulnerabilidad es cualquier debilidad en un sistema, sus procedimientos o sus controles internos que una fuente de amenaza podría explotar. El paso de eliminación faltante y la cuenta inactiva encajan en esa definición, y el escaneo no puede verlos porque prueba software en lugar de la práctica de baja."
+  wrong:
+    a: "No ha ocurrido ningún uso indebido. La cuenta inactiva es la condición que eleva la probabilidad de un evento, no el evento en sí."
+    b: "El riesgo residual sigue a una respuesta elegida. Nadie ha aceptado ni tratado todavía la brecha de baja."
+    d: "Un escaneo limpio solo muestra que la herramienta no encontró ninguna debilidad de software. No elimina la brecha de procedimiento."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

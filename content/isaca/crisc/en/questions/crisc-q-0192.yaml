@@ -1,0 +1,43 @@
+id: crisc-q-0192
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Vantage Telecom pays field managers a bonus when network availability stays above 99 percent. Staff restart failing equipment to clear alarms and leave the outages out of the incident log so the monthly figure holds."
+question: "Which change would most improve the risk information leadership receives?"
+options:
+- id: a
+  text: "Move incident logging to a system that managers cannot edit."
+- id: b
+  text: "Base the bonus on accurate outage reporting and completed repairs."
+- id: c
+  text: "Raise the availability target to 99.9 percent for every region."
+- id: d
+  text: "Require managers to submit a weekly narrative on network status."
+answer:
+- b
+explanation:
+  correct: "The bonus rewards a clean availability number, so staff hide outages to protect it. Changing the measure to reward accurate reporting and completed repairs removes the reason to conceal failures and gives leadership a true picture."
+  wrong:
+    a: "Locking the logging system may block one route to concealment, but the bonus still rewards silence. The incentive has to change with the control."
+    c: "A higher target increases pressure on the same number. Staff would have more reason to clear alarms and suppress records."
+    d: "A weekly narrative is another report. Without changing what is rewarded, managers can describe the same hidden outages."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk culture an organization's shared values and beliefs that govern attitudes toward risk-taking"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

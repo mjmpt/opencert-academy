@@ -4,10 +4,11 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-4B1
+saved_attempts_only: true
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A financial services firm copies 300 controls from a published catalog into its risk register. Internal audit finds that 180 of them have no linked risk, no owner, and no test evidence, and that several duplicate each other."
+scenario: "A financial services firm copies 300 controls from a published catalog into its risk register. Internal audit finds that 180 of them have no linked risk, no owner, and no test evidence, and that several duplicate each other. A joint review with legal and the process owners confirms which entries serve neither a risk nor a mandatory obligation."
 question: "What should the risk practitioner do next?"
 options:
 - id: a
@@ -39,6 +40,6 @@ sources:
   - "controls are flexible and customizable"
   - "catalog of security and privacy controls for information systems and organizations"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0240
+exam: crisc
+lang: es
+scenario: "Glenmara Housing Partnership tiene 70 entradas del registro marcadas como cerradas. Un auditor muestrea 15 y no encuentra resultado de prueba, registro de aceptación ni motivo de cierre. Algunas se cerraron cuando terminó el proyecto dueño de la respuesta, otras cuando se fue un gerente. El comité de auditoría pregunta qué control agregar."
+question: "¿Qué debe recomendar el profesional para cerrar entradas?"
+options:
+- id: a
+  text: "Restringir el cierre al equipo de riesgos para que las unidades de negocio no puedan cerrar filas."
+- id: b
+  text: "Reabrir cada entrada cerrada y volver a puntuarla con los criterios actuales."
+- id: c
+  text: "Definir criterios de salida para cada estado y exigir evidencia antes del cierre."
+- id: d
+  text: "Eliminar las entradas cerradas después de un año para que el registro siga corto."
+explanation:
+  correct: "Un cambio de estado es una decisión que debe basarse en evidencia. Sin criterios de salida y un registro como un resultado de prueba, una aceptación o una referencia de fusión, el registro no puede mostrar por qué una entrada salió de la lista activa ni quién lo decidió."
+  wrong:
+    a: "Centralizar el cierre impediría que las unidades de negocio oculten filas, pero no crearía la evidencia ni los criterios que el auditor encontró faltantes."
+    b: "Reabrir cada entrada trata todos los cierres como incorrectos. Algunos pueden ser válidos; el control consiste en exigir evidencia para cada uno."
+    d: "Eliminar por antigüedad quita el rastro de decisiones y puede descartar riesgos que siguen abiertos. La brecha es cómo se cierran las entradas, no su antigüedad."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

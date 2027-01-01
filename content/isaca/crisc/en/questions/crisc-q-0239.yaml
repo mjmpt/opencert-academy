@@ -1,0 +1,48 @@
+id: crisc-q-0239
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Fernhollow Insurance's risk register has 130 rows with ratings, owners, and review dates, but no links between entries. After a cloud provider outage, the board asks which entries depend on that provider. Analysts spend two days rebuilding the list from emails and contracts."
+question: "Which improvement should the practitioner recommend for the register?"
+options:
+- id: a
+  text: "Record related entries and shared dependencies on each row."
+- id: b
+  text: "Add a numeric score to every row and sort the register by value."
+- id: c
+  text: "Move all provider risks into a separate file outside the register."
+- id: d
+  text: "Sort the register by review date so the oldest entries appear first."
+answer:
+- a
+explanation:
+  correct: "A register should answer questions a reader brings to it, including which risks depend on the same supplier or platform. Linking related entries lets a reader query which risks share a provider after an outage, instead of rebuilding the list by hand."
+  wrong:
+    b: "A numeric score does not show which entries share a provider. Sorting by value would not answer the board's question."
+    c: "Moving provider risks out of the register removes them from the enterprise view and still leaves no links to other entries."
+    d: "Sorting by review date changes the order. It does not show the dependency the board asked about."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a central record of current risks, and related information, for a given scope or organization
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk register a repository of the key attributes of potential and known it risk issues
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

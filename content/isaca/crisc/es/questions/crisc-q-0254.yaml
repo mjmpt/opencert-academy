@@ -1,0 +1,24 @@
+id: crisc-q-0254
+exam: crisc
+lang: es
+scenario: "Una aerolínea regional almacena datos de programación de tripulación con un proveedor de software que entra en administración concursal. El contrato no tiene cláusula de devolución de datos, ni acuerdo de depósito, ni plan de salida. El equipo de la aerolínea se entera de la insolvencia por un artículo de noticias."
+question: "¿Qué brecha merece la primera atención del profesional?"
+options:
+- id: a
+  text: "El cuestionario anual de seguridad del proveedor se completó demasiado tarde."
+- id: b
+  text: "La aerolínea debería haber comprado un seguro cibernético para la insolvencia de proveedores."
+- id: c
+  text: "Los subcontratistas del proveedor nunca se listaron en el expediente de riesgo de adquisiciones de la aerolínea."
+- id: d
+  text: "El contrato carece de términos de salida, devolución de datos y continuidad para el servicio."
+explanation:
+  correct: "La aerolínea depende de un servicio que puede terminar sin aviso. Los términos de salida y devolución de datos, un arreglo de continuidad y un plan para recuperar o reconstruir los datos son las protecciones faltantes cuando un proveedor falla."
+  wrong:
+    a: "El cuestionario mide los controles del proveedor, no lo que pasa cuando la empresa quiebra. La insolvencia expone una brecha de contrato y planificación."
+    b: "El seguro cubre pérdidas financieras definidas. No devuelve los datos, no mantiene en marcha el servicio de programación ni reemplaza un plan de salida."
+    c: "Una lista de subcontratistas mejora la visibilidad, pero no resolvería la incapacidad de la aerolínea de recuperar sus datos y seguir programando."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0324
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Wexley Transit Agency is buying an automated fare collection back office from a vendor. The procurement team holds the vendor's signed security questionnaire and a marketing brochure. The risk lead wants evidence about how the product's components are maintained and how defects are fixed, not a general assurance statement."
+question: "Which request would give the agency the most useful evidence?"
+options:
+- id: a
+  text: "Ask for the software bill of materials, vulnerability disclosure policy, and critical patch timeline."
+- id: b
+  text: "Ask the vendor to complete a longer questionnaire with more detail on each control."
+- id: c
+  text: "Ask the vendor to sign a statement that the current release contains no known vulnerabilities or defects."
+- id: d
+  text: "Ask the vendor to confirm in writing that it follows all applicable security regulations."
+answer:
+- a
+explanation:
+  correct: "A component inventory, a disclosure process, and patch timelines are evidence of how the product is built and maintained. They show the agency how defects and dependencies are handled, which an assurance statement or longer questionnaire cannot."
+  wrong:
+    b: "A longer questionnaire still produces self-reported answers. It does not show how components are tracked or how quickly critical defects are fixed."
+    c: "No vendor can promise that a release has no vulnerabilities. The statement would not show how the vendor finds or fixes them."
+    d: "A compliance confirmation describes the vendor's legal position. It does not show how the product's components are maintained."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

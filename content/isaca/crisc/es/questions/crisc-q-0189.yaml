@@ -1,0 +1,24 @@
+id: crisc-q-0189
+exam: crisc
+lang: es
+scenario: "A una analista de riesgo de Briarcliff Securities se le pide firmar la atestación trimestral de un control de copias de seguridad. Ella estuvo de licencia durante la mayor parte del trimestre y no ha visto los resultados de las pruebas de restauración. Su gerente dice que el equipo siempre aprueba y que la atestación vence hoy."
+question: "¿Qué debe hacer la analista?"
+options:
+- id: a
+  text: "Firmar la atestación porque el gerente confirma que el control pasó."
+- id: b
+  text: "Revisar la evidencia y firmar solo si respalda la atestación."
+- id: c
+  text: "Firmarla y agregar una nota de que estuvo de licencia."
+- id: d
+  text: "Pedir al operador de copias de seguridad que firme en su lugar."
+explanation:
+  correct: "El Código de Ética Profesional de ISACA exige objetividad, diligencia debida y cuidado profesional. Firmar una atestación sin revisar la evidencia distorsionaría su base, así que debe revisar los resultados de restauración y firmar solo si respaldan la declaración."
+  wrong:
+    a: "La garantía de un gerente no es evidencia. La firma de la analista afirmaría que realizó la revisión, cosa que no hizo."
+    c: "Una nota no corrige la base falsa de la firma. La atestación seguiría afirmando una conclusión que ella no puede respaldar."
+    d: "El operador de copias de seguridad puede estar involucrado en el control y no es independiente. El deber de la propia analista es revisar la evidencia o negarse a firmar."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

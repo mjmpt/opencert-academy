@@ -1,0 +1,43 @@
+id: crisc-q-0327
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Barrowfield University's learning platform cannot remove inactive student accounts after the 12-month schedule in the identity policy. The state audit office requires enrolment records to be kept for five years, and legal confirms the conflict. The policy owner and legal record that the deletion requirement does not apply to these accounts, with the analysis and an annual review date. These disabled account records are the official enrolment records. University policy calls documented nonapplicability an exemption."
+question: "How should this decision be recorded?"
+options:
+- id: a
+  text: "An audit finding that requires a remediation plan."
+- id: b
+  text: "An exemption supported by the documented analysis and approval."
+- id: c
+  text: "An exception with a short expiry for a temporary deviation."
+- id: d
+  text: "A corrective control that restores the accounts to the required state."
+answer:
+- b
+explanation:
+  correct: "The policy owner and legal found that the deletion requirement does not govern these accounts because another obligation requires retention. With the analysis and a review date recorded, the decision is an exemption."
+  wrong:
+    a: "A finding reports a gap against a requirement. The documented decision is that this requirement does not govern these accounts."
+    c: "An exception approves a time-bound deviation while the requirement still applies. Here the policy owner and legal recorded that the requirement does not apply."
+    d: "Nothing was restored or corrected. The accounts are kept because the state audit office requires the enrolment records."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "analyzing assessment results"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

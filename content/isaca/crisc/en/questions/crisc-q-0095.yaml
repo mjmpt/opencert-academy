@@ -4,10 +4,11 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-3A4
+saved_attempts_only: true
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A legacy warehouse terminal cannot support multifactor authentication, and the replacement is not funded. The chief information security officer approves keeping the terminal on an isolated network with daily log review for 90 days. The risk owner accepts the remaining exposure."
+scenario: "A legacy warehouse terminal cannot support multifactor authentication, and the replacement is not funded. The chief information security officer approves keeping the terminal on an isolated network with daily log review for 90 days. The risk owner accepts the remaining exposure. Local policy distinguishes temporary exceptions from exemptions for requirements that do not apply."
 question: "How should the approval be recorded?"
 options:
 - id: a
@@ -38,6 +39,6 @@ sources:
   expect:
   - "plan of action and milestones"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

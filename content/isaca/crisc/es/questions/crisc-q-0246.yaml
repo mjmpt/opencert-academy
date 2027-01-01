@@ -1,0 +1,24 @@
+id: crisc-q-0246
+exam: crisc
+lang: es
+scenario: "Un operador de almacenamiento en frío instala generadores de respaldo y un contrato de suministro de combustible para que un corte en la subestación ya no estropee su inventario. La probabilidad de un corte no cambia, y la calificación de impacto en el registro de riesgos baja de alta a baja."
+question: "¿Cómo debe documentar el registro esta respuesta?"
+options:
+- id: a
+  text: "Evitación, porque el operador ya no depende de la red eléctrica durante un corte."
+- id: b
+  text: "Aceptación, porque se esperan cortes y la pérdida ahora es menor."
+- id: c
+  text: "Transferencia, porque el proveedor de combustible asume el costo financiero de un corte según el contrato."
+- id: d
+  text: "Mitigación, porque un control redujo el impacto de un evento que aún puede ocurrir."
+explanation:
+  correct: "Los generadores cambian la consecuencia de un corte sin prevenir el corte. Eso es mitigación dirigida al impacto, y el registro debe mostrar el control, su dueño y la evidencia de que arranca cuando se necesita."
+  wrong:
+    a: "La evitación terminaría por completo con la dependencia de la red eléctrica o eliminaría la actividad. El operador sigue dependiendo de la red y sigue esperando cortes."
+    b: "La aceptación registra la decisión de asumir el riesgo tal como está. Instalar equipo y cambiar la calificación de impacto es un tratamiento, no una decisión de convivir con la exposición original."
+    c: "Un contrato de combustible mantiene los generadores en marcha. No traslada al proveedor la consecuencia financiera de un evento de deterioro, y el operador sigue siendo dueño de la exposición."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

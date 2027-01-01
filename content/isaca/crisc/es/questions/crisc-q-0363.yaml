@@ -1,0 +1,24 @@
+id: crisc-q-0363
+exam: crisc
+lang: es
+scenario: "Northgate Storage tiene cuatro arreglos de discos con copias cifradas de archivos de clientes cuyo período de retención venció. El dueño de los datos aprobó su eliminación y confirmó que no se necesita ninguna restauración. Operaciones planea conservar las claves de descifrado antiguas en la bóveda durante siete años mientras guarda las unidades, por si alguien solicita una restauración. El dueño de los datos pide al profesional de riesgos revisar el plan."
+question: "¿Qué acción de gestión de claves debe recomendar el profesional?"
+options:
+- id: a
+  text: "Rotar las claves cada trimestre mientras las unidades permanecen en almacenamiento."
+- id: b
+  text: "Copiar las claves a una caja fuerte sin conexión y conservarlas con las unidades retiradas durante siete años."
+- id: c
+  text: "Compartir las claves con el proveedor de almacenamiento para que pueda verificar el borrado."
+- id: d
+  text: "Destruir las claves cuando se retiran los archivos para que los datos no se puedan recuperar."
+explanation:
+  correct: "NIST SP 800-57 Part 1 Revisión 5 cubre el ciclo de vida completo de las claves criptográficas, incluida la destrucción. El período de retención venció y el dueño de los datos aprobó la eliminación sin necesidad de restauración. Las claves deben destruirse como parte de la eliminación de las copias cifradas de origen para que esos archivos no se puedan recuperar."
+  wrong:
+    a: "Rotar no equivale a destruir la clave antigua. El texto cifrado archivado se puede recuperar mientras se conserve su clave de descifrado original."
+    b: "Conservar las claves junto con las unidades contradiría la eliminación aprobada. Quien obtuviera ambas cosas podría recuperar los archivos cifrados."
+    c: "El proveedor de almacenamiento no necesita acceso a las claves para verificar un borrado. Compartirlas amplía la exposición y debilita la custodia."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

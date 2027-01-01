@@ -1,0 +1,24 @@
+id: crisc-q-0200
+exam: crisc
+lang: es
+scenario: "El análisis de impacto en el negocio de Waverly Pension Trust indica que el proceso de pago de pensiones puede estar no disponible durante dos horas si el personal usa la cola manual, pero perder más de diez minutos de datos de transacciones es inaceptable."
+question: "¿Qué metas fija esto para el proceso de pagos?"
+options:
+- id: a
+  text: "Un objetivo de punto de recuperación de dos horas y un objetivo de tiempo de recuperación de diez minutos."
+- id: b
+  text: "Una interrupción máxima aceptable de dos horas y ningún objetivo de punto de recuperación."
+- id: c
+  text: "Un objetivo de tiempo de recuperación de dos horas y un objetivo de punto de recuperación de diez minutos."
+- id: d
+  text: "Un objetivo de tiempo de recuperación de diez minutos y un objetivo de punto de recuperación de dos horas."
+explanation:
+  correct: "El objetivo de tiempo de recuperación es cuánto tiempo puede estar no disponible el proceso, que el análisis fija en dos horas con la cola manual. El objetivo de punto de recuperación es cuánta pérdida de datos es tolerable, que fija en diez minutos."
+  wrong:
+    a: "Esto también intercambia las metas. El límite de interrupción es de dos horas y el límite de pérdida de datos es de diez minutos."
+    b: "El análisis declara un límite de pérdida de datos de diez minutos, así que existe un objetivo de punto de recuperación. Omitirlo ignoraría parte del análisis."
+    d: "Esto intercambia las dos metas. Diez minutos es la pérdida de datos tolerable, no la interrupción permitida, y dos horas es la interrupción permitida."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

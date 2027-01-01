@@ -13,12 +13,12 @@ options:
 - id: d
   text: "El catálogo final de controles y la evidencia de auditoría que se recogerá después del lanzamiento."
 explanation:
-  correct: "El modelado de amenazas modela los lados de ataque y defensa de una entidad lógica particular. Definir la entidad, sus flujos de datos y sus límites de confianza fija el alcance de cada pregunta de amenaza posterior."
+  correct: "El modelado de amenazas examina cómo actúan atacantes y defensores en torno a una entidad lógica específica. Definir la entidad, sus flujos de datos y sus límites de confianza fija el alcance de cada pregunta de amenaza posterior."
   wrong:
     b: "Una base de conocimiento de técnicas de adversarios es una referencia, no un alcance. Enumerar cada técnica antes de dibujar el sistema produce una lista larga sin ruta por la arquitectura."
     c: "Las puntuaciones CVSS describen la gravedad de debilidades conocidas en componentes. No muestran cómo se mueven los datos por el portal ni dónde cambia la confianza."
     d: "Los controles y la evidencia de auditoría vienen después de que el modelo identifica amenazas y brechas. Empezar con un catálogo de controles convierte el modelo en un ejercicio de cumplimiento."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

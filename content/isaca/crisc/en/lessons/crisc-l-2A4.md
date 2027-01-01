@@ -32,15 +32,15 @@ sources:
       - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
       - "additional detail regarding risk guidance, identification, and analysis"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
 
 :::brief Cedar Ridge University's payroll scenario
 
-Cedar Ridge University pays 3,200 staff fortnightly through a managed payroll service. The risk register carries one entry for the service: "ransomware, high, high." When the audit committee asks what the rating means, the CIO reads the entry aloud and nothing else is written down. The committee asks which staff would miss a pay run, how long the university could operate, and what a response would cost. The risk manager rebuilds the entry as a scenario before the next meeting.
+Cedar Ridge University pays 3,200 staff fortnightly through a managed payroll service. The risk register carries one entry for the service: "payroll payment fraud, high, high." When the audit committee asks what the rating means, the CIO reads the entry aloud and nothing else is written down. The committee asks which staff would miss a pay run, how long the university could operate, and what a response would cost. The risk manager rebuilds the entry as a scenario before the next meeting.
 
 :::
 
@@ -50,7 +50,7 @@ A risk scenario is a structured description of how a threat could act on an asse
 
 A useful scenario answers six questions: who or what initiates the event, which condition or weakness allows it, what asset or business process is affected, what the immediate event is, what business consequence follows, and over what timeframe. Add an estimate of likelihood and impact after the description is clear. If the description is vague, the estimate will be vague too.
 
-Scenarios also give the risk team a shared language with business owners. ISACA's IT risk resources describe risk scenarios as a way to help the risk team understand and explain risk to business process owners and other stakeholders. The practical test is whether the payroll manager can read the scenario and recognize her process, her staff, and her deadline.
+Scenarios also give the risk team a shared language with business owners. ISACA's IT risk resources say that scenarios strengthen the risk effort because they give the risk team a way to make risk clear to owners of business processes and to other stakeholders. The practical test is whether the payroll manager can read the scenario and recognize her process, her staff, and her deadline.
 
 ## From a weak entry to a decision-ready scenario
 
@@ -59,8 +59,8 @@ Cedar Ridge's original entry fails the six questions. Here is a rebuild step by 
 1. Actor and method: a financially motivated criminal group obtains a payroll administrator's credentials through a phishing message.
 2. Condition: the administrator account can approve payment changes without a second approver, and the service provider's support account is not restricted by source address.
 3. Event: the actor signs in, changes 40 bank account records, and submits a pay run change before the deadline.
-4. Business consequence: 3,200 staff receive late or missing pay, the university faces a labor complaint and remediation costs, and the payroll team spends two weeks restoring records, putting the following fortnightly pay run at risk.
-5. Timeframe: the next pay run, which is four days away.
+4. Business consequence: 3,200 staff miss the pay run, the university faces a labor complaint and remediation costs, and the payroll team spends two weeks restoring records, so the following fortnightly run is missed as well.
+5. Timeframe: the next pay run is four days away, and two weeks of recovery covers the run after it.
 6. Evidence: the service provider reports two similar incidents in the sector and the university's own access review found shared credentials.
 
 The table compares the old entry with the rebuilt one.
@@ -77,7 +77,7 @@ The rebuilt scenario is a description, not a prediction. It gives the committee 
 
 ## Estimating likelihood and impact
 
-Likelihood and impact need defined scales. Without them, two teams use "high" to mean different things and the scores cannot be compared. A simple frequency scale might define rare as less than once in ten years, unlikely as once in three to ten years, possible as once in one to three years, likely as once or twice a year, and almost certain as more than twice a year. The labels are less important than the definitions and the consistent use.
+Likelihood and impact need defined scales. Without them, two teams use "high" to mean different things and the scores cannot be compared. A simple frequency scale might define rare as less than once in ten years; unlikely as at least once in ten years but less than once in three; possible as at least once in three years but less than once a year; likely as at least once but less than three times a year; and almost certain as three or more times a year. The labels are less important than the definitions and the consistent use.
 
 Impact should be expressed in business terms. For a university, the scale might combine hours of a critical service outage, number of people affected, dollar cost, regulatory or contractual exposure, and reputational effect. Write the thresholds down. "High" means little until it says that a pay run missed for more than one cycle reaches the high band.
 
@@ -85,7 +85,7 @@ Then estimate a range, not a single point. For Cedar Ridge, the team estimates a
 
 ## Evaluating scenarios against criteria
 
-Risk evaluation is the process of comparing estimated risk with given risk criteria to determine its significance. That comparison is where a scenario becomes a decision. Cedar Ridge has a risk appetite statement that puts payroll continuity in the highest category and sets a tolerance of no more than one missed pay cycle. The scenario's potential consequence exceeds that tolerance, so it cannot be accepted without treatment.
+Risk evaluation is the process of comparing estimated risk with given risk criteria to determine its significance. That comparison is where a scenario becomes a decision. Cedar Ridge has a risk appetite statement that puts payroll continuity in the highest category and sets a tolerance of no more than one missed pay cycle. In this scenario the run four days away is missed and the following run is missed too, so the consequence exceeds that tolerance and cannot be accepted without treatment.
 
 Evaluation should also consider velocity. A slow-moving risk gives the organization time to respond. A scenario that moves from credential theft to changed bank details in four days leaves little time for detection. Velocity is not a separate score in every framework, but it belongs in the narrative and in the treatment decision.
 
@@ -93,7 +93,7 @@ When several scenarios are compared, do not average away concentration. Three me
 
 ## Where scenario programs fail
 
-The first failure is a label instead of a story. "Ransomware, high" cannot be evaluated, monitored, or treated. If a business owner cannot describe what would happen, the scenario is not finished.
+The first failure is a label instead of a story. "Payment fraud, high" cannot be evaluated, monitored, or treated. If a business owner cannot describe what would happen, the scenario is not finished.
 
 The second failure is worst-case only. A scenario that assumes every control fails and every loss is maximal gives the committee no way to compare options. Use a plausible path with stated assumptions.
 

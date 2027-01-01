@@ -1,0 +1,44 @@
+id: crisc-q-0356
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Cobblestone Retail Group's disaster recovery plan for its order system was approved four years ago. The system has since moved to a cloud provider, the plan still lists a tape library that no longer exists, and no one can name the plan owner."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Archive the plan and rely on the cloud provider's recovery certification."
+- id: b
+  text: "Rewrite the plan to promise recovery within the provider's published time."
+- id: c
+  text: "Assign a plan owner and review the plan against the current architecture."
+- id: d
+  text: "Run a full failover test to confirm whether the old steps still work."
+answer:
+- c
+explanation:
+  correct: "A recovery plan that predates a major architecture change and has no owner is not maintained. Before testing or rewriting targets, the organization should assign an owner and review the plan against the current environment, including cloud dependencies and vendor contacts."
+  wrong:
+    a: "A provider certification covers the provider's service, not the retailer's order system, dependencies, or recovery decisions. The plan still needs an owner and a review."
+    b: "A published provider time is not a recovery objective for the business. Copying it into the plan skips the review of the retailer's actual dependencies and needs."
+    d: "A failover test is useful after the plan reflects the current environment. Testing an obsolete tape procedure spends effort on steps the organization no longer uses."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis"
+  - "purpose, process, and format of information system contingency planning development"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

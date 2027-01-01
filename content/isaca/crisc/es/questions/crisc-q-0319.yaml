@@ -1,0 +1,24 @@
+id: crisc-q-0319
+exam: crisc
+lang: es
+scenario: "Brackwell Veterinary Group opera un sistema de gestión de consultorios que está al final de su soporte y no se puede actualizar hasta la próxima primavera. El equipo de seguridad propone exigir al personal iniciar sesión mediante el proveedor de identidad con claves resistentes al phishing, limitar las conexiones salientes del servidor a dos hosts de actualización aprobados y registrar cada exportación de registros."
+question: "¿Qué opción de respuesta al riesgo describe mejor el cambio propuesto?"
+options:
+- id: a
+  text: "Transferencia, porque el proveedor de identidad ahora autentica al personal."
+- id: b
+  text: "Aceptación, porque el sistema sigue sin soporte hasta la próxima primavera."
+- id: c
+  text: "Mitigación, porque los controles reducen la probabilidad de uso indebido mientras el sistema sigue en uso."
+- id: d
+  text: "Evitación, porque limitar las conexiones salientes quita el servidor de internet y evita cualquier exposición externa."
+explanation:
+  correct: "El inicio de sesión resistente al phishing, las conexiones salientes restringidas y el registro de exportaciones son contramedidas que reducen la probabilidad de uso indebido y mejoran la detección mientras el sistema sigue en servicio. Eso es mitigación, y el riesgo residual permanece."
+  wrong:
+    a: "La transferencia requiere que otra parte asuma parte de la consecuencia financiera mediante un seguro o un contrato. El proveedor de identidad suministra un control, no asume el riesgo."
+    b: "El equipo está agregando controles en lugar de elegir asumir la exposición sin cambios. Mantener el sistema en servicio no convierte la respuesta en aceptación."
+    d: "La evitación retiraría el sistema o detendría la actividad clínica. El sistema de gestión de consultorios sigue en uso."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

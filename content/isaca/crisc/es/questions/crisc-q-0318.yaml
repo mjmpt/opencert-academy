@@ -1,0 +1,24 @@
+id: crisc-q-0318
+exam: crisc
+lang: es
+scenario: "Marchwater Bank califica como alto el riesgo inherente de solicitudes fraudulentas de préstamos para pequeñas empresas. Un nuevo servicio de verificación de documentos está en funcionamiento y se probó con 80 casos de fraude conocidos, que encontraron seis excepciones. El equipo del proyecto usa el resultado de la prueba para informar el riesgo residual como bajo y dentro de la tolerancia."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Aceptar la calificación residual baja porque el servicio funcionó según el diseño en la mayoría de los casos de prueba."
+- id: b
+  text: "Registrar la estimación residual como provisional, investigar las excepciones y ampliar la base de evidencia."
+- id: c
+  text: "Subir la calificación inherente para reflejar las excepciones encontradas durante la prueba del control."
+- id: d
+  text: "Eliminar el riesgo del registro porque el servicio de verificación ya está en funcionamiento."
+explanation:
+  correct: "Seis excepciones en una muestra de prueba significan que la evidencia operativa del control está incompleta. La estimación residual debe permanecer provisional hasta que se entiendan las excepciones, con el riesgo mantenido en el registro bajo un dueño y una fecha de revisión."
+  wrong:
+    a: "Una prueba mayormente exitosa no justifica una calificación residual baja mientras las excepciones sigan sin explicación. La calificación necesita evidencia de toda la operación real del control."
+    c: "La calificación inherente describe la exposición antes de la respuesta. Las excepciones de la prueba informan la estimación residual, no la puntuación inherente."
+    d: "Un control en funcionamiento reduce el riesgo pero no lo elimina. Cerrar la entrada pierde la exposición residual y la evidencia detrás de la calificación."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

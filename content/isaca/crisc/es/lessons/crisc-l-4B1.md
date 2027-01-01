@@ -5,8 +5,8 @@ lang: es
 title: "Elegir controles de un marco sin tratar el catálogo como una lista de verificación"
 summary: "Separa los conceptos de seguridad, los marcos, los estándares y los catálogos de controles, y muestra cómo seleccionar y probar controles a partir de objetivos de riesgo y control."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -20,7 +20,7 @@ Calder Manufacturing se prepara para una auditoría de certificación en diez se
 
 Un concepto de seguridad es una idea sobre cómo funciona la protección. Confidencialidad, integridad y disponibilidad son conceptos. Privilegio mínimo, defensa en profundidad y separación de funciones son conceptos. Guían el diseño y no le dicen qué producto comprar ni qué control probar.
 
-Un marco organiza el trabajo. Se describe el NIST Cybersecurity Framework como una ayuda para que las organizaciones comprendan mejor y mejoren su gestión del riesgo de ciberseguridad. Da una estructura común para resultados, perfiles y prioridades. Un marco no es una certificación y no reemplaza las decisiones de riesgo de la propia organización.
+Un marco organiza el trabajo. Se describe el NIST Cybersecurity Framework como una forma para que las organizaciones afinen su comprensión del riesgo de ciberseguridad y fortalezcan cómo lo manejan. Da una estructura común para resultados, perfiles y prioridades. Un marco no es una certificación y no reemplaza las decisiones de riesgo de la propia organización.
 
 Un estándar declara un requisito. Una línea base de configuración, una regla de contraseñas o un perfil de cifrado es un estándar. Los estándares son donde los conceptos se vuelven comprobables. Un control es el mecanismo que implementa el requisito: un ajuste de configuración, una revisión, un registro, una copia de seguridad, un módulo de capacitación o una barrera física.
 
@@ -30,7 +30,7 @@ La hoja de cálculo de Calder redujo los cuatro a una sola lista. Por eso las fi
 
 El NIST Cybersecurity Framework tiene un centro de recursos para la versión 2.0 y se construye en torno a resultados que una organización puede mapear a sus propios riesgos. Un equipo puede usarlo para estructurar un programa, comparar el estado actual y el objetivo y presentar un informe a la junta. No le dice al equipo que un control particular sea suficiente para un sistema particular.
 
-NIST SP 800-53 Rev. 5 es un catálogo de controles de seguridad y privacidad para sistemas de información y organizaciones. La publicación declara que sus controles son flexibles y personalizables y se implementan como parte de un proceso de toda la organización para gestionar el riesgo. Esa frase es la clave para usarlo bien. El catálogo ofrece opciones. La organización aporta el contexto de riesgo, la adaptación y la evidencia.
+NIST SP 800-53 Rev. 5 es una colección de controles para seguridad y privacidad, escrita para sistemas de información y las organizaciones que los operan. La publicación declara que sus controles se pueden ajustar y adaptar, y que las organizaciones los aplican mediante un proceso de gestión de riesgos que cubre toda la empresa. Esa frase es la clave para usarlo bien. El catálogo ofrece opciones. La organización aporta el contexto de riesgo, la adaptación y la evidencia.
 
 Adaptar significa decidir qué controles aplican, cuáles se heredan de un proveedor común, cuáles no son aplicables y cuáles necesitan una medida compensatoria. Cada decisión necesita una razón y un responsable. Un control marcado como no aplicable sin una razón es un hallazgo, no una decisión.
 
@@ -44,7 +44,7 @@ Una secuencia simple mantiene visible la lógica:
 2. Escriba el objetivo de control como el resultado deseado.
 3. Enumere controles candidatos, incluidas opciones preventivas, detectivas y correctivas.
 4. Elija el diseño que se ajuste al riesgo y al entorno operativo.
-5. Asigne un responsable del control y registre la evidencia que producirá el responsable.
+5. Asigne un dueño del control y registre la evidencia que producirá el responsable.
 6. Decida cómo y cuándo se probará el control.
 
 Los controles preventivos detienen un evento. Los controles detectivos lo encuentran. Los controles correctivos reducen el efecto después de que ocurre. Una selección madura suele combinarlos. Un proceso de cambio de pagos podría requerir verificación por devolución de llamada (preventiva), revisión de registros de cambios (detectiva) y un procedimiento de reversión (correctiva). Un solo control rara vez cubre todo el riesgo.
@@ -53,22 +53,22 @@ Los controles comunes merecen atención especial. Si un servicio central de iden
 
 ## Ejemplo trabajado: reconstruir la matriz de Calder
 
-El equipo de riesgo elige una unidad de negocio y reconstruye su vista de controles a partir de cuatro riesgos. La tabla muestra cómo cada fila conecta un riesgo con un objetivo, un control, un responsable y evidencia.
+El equipo de riesgos elige una unidad de negocio y reconstruye su vista de controles a partir de cuatro riesgos. La tabla conecta cada riesgo con un objetivo, un control y evidencia. El dueño del control se nombra en el registro para cada fila.
 
 | Riesgo | Objetivo de control | Control seleccionado | Tipo | Evidencia |
 |---|---|---|---|---|
 | El acceso remoto de proveedores no se revisa | El acceso se concede solo a proveedores aprobados en ventanas aprobadas | Acceso remoto con tiempo limitado y ticket de aprobación | Preventivo | Muestra de tickets y registro de acceso |
 | Cambio no autorizado en producción | Los cambios llegan a producción solo después de aprobación y pruebas | Registro de cambio con revisión por pares y plan de reversión | Preventivo y detectivo | Registros de cambio y resultados de pruebas |
-| La copia de seguridad no se puede restaurar | La recuperación cumple el objetivo acordado | Prueba de restauración trimestral con tiempo medido | Detectivo y correctivo | Informe de prueba con tiempo transcurrido |
-| Cuenta de administrador compartida | Las acciones son atribuibles a una persona | Cuentas con nombre y registro de sesiones privilegiadas | Detectivo | Registros de sesión y revisión de accesos |
+| La copia de seguridad no se puede restaurar | La recuperación cumple el objetivo acordado | Prueba de restauración trimestral con tiempo medido | Detectivo | Informe de prueba con tiempo transcurrido |
+| Cuenta de administrador compartida | Las acciones son atribuibles a una persona | Cuentas con nombre y registro de sesiones privilegiadas | Preventivo y detectivo | Registros de sesión y revisión de accesos |
 
-La tabla hace más que enumerar controles. Da al auditor una ruta del riesgo al objetivo, al mecanismo y a la evidencia. También muestra dónde un control cubre varios riesgos. El registro de cambio respalda tanto el riesgo de cambio en producción como la pista de auditoría del sistema de facturación.
+La tabla hace más que enumerar controles. Da al auditor una ruta del riesgo al objetivo, al mecanismo y a la evidencia. En la fila de cambio en producción, el registro de cambios y los resultados de las pruebas permiten al evaluador comprobar si hubo aprobación y pruebas.
 
 El equipo luego revisa las filas restantes. Una fila que no puede nombrar un riesgo es un requisito legal o contractual, que debe etiquetarse como tal, o es ruido. El ruido no es inofensivo. Consume la atención de los responsables, infla la solicitud de evidencia y oculta los controles que importan.
 
 ## Zero trust como concepto de diseño para controles de acceso
 
-Zero trust es un ejemplo útil de un concepto que cambia la selección de controles. NIST SP 800-207 declara que zero trust supone que no se otorga confianza implícita a activos o cuentas de usuario solo por la ubicación o propiedad de la red. El acceso se decide por sesión, según la identidad, el estado del dispositivo y el recurso al que se llega.
+Zero trust es un ejemplo útil de un concepto que cambia la selección de controles. NIST SP 800-207 declara que bajo zero trust un activo o una cuenta no recibe confianza automática solo por dónde está o de quién es. El acceso se decide por sesión, según la identidad, el estado del dispositivo y el recurso al que se llega.
 
 Para Calder, ese concepto convierte un control de red en un problema de identidad y registro. En lugar de confiar en cada dispositivo de la red de la planta, el equipo pregunta qué usuarios y dispositivos necesitan qué aplicación, qué prueba que la solicitud es legítima y qué registro se conserva. Una regla de firewall puede seguir existiendo, pero ya no es el único punto de decisión.
 
@@ -80,7 +80,7 @@ Un control existe en papel cuando está documentado. Está implementado cuando e
 
 La evidencia debe ser producida por el control como parte normal de su operación. Un ticket de cambio, un informe de restauración, una revisión de accesos o una extracción de registro es más sólido que una narrativa escrita para la auditoría. La selección de la muestra y los resultados de las pruebas deben mostrar quién probó, qué se examinó y qué se encontró.
 
-Los mapeos entre marcos son útiles para planificar, pero no son prueba de equivalencia. NIST advierte que los mapeos y las tablas de correspondencia no siempre son uno a uno y que el análisis de relaciones puede ser subjetivo. Un equipo que trata una tabla de mapeo como garantía exagerará su cobertura.
+Los mapeos entre marcos son útiles para planificar, pero no son prueba de equivalencia. NIST advierte que un mapeo o una tabla de correspondencia rara vez coincide exactamente, y que juzgar la relación puede implicar llamadas subjetivas. Un equipo que trata una tabla de mapeo como garantía exagerará su cobertura.
 
 :::warning Un catálogo de controles no es un entorno de control
 

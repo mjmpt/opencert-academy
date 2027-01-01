@@ -5,8 +5,8 @@ lang: es
 title: "Monitorear controles para que la evidencia llegue antes que la auditoría"
 summary: "Muestra cómo elegir técnicas de monitoreo de riesgos y controles, fijar la cadencia según la tolerancia al riesgo y combinar indicadores continuos con evaluaciones periódicas de controles."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -20,15 +20,15 @@ Meridian Health opera un portal de reclamaciones para 40 clínicas. En la audito
 
 Una prueba de control es una fotografía. Muestra el control funcionando el día que el probador miró, con la muestra que el probador eligió. Esa evidencia es útil y vence rápido. La revisión de accesos de Meridian aprobó en enero y estaba vacía en abril.
 
-El glosario de ISACA define el objetivo de control como una declaración del resultado o propósito deseado que se debe lograr al implementar procedimientos de control en un proceso determinado. El objetivo para Meridian no es "ejecutar una revisión trimestral". Es "el acceso al portal coincide con el empleo actual". Una vez que se escribe el objetivo así, la revisión se convierte en una fuente de evidencia y el flujo roto de recursos humanos se convierte en el problema real.
+El glosario de ISACA define el objetivo de control como el resultado o propósito que un proceso pretende alcanzar al poner en marcha procedimientos de control. El objetivo para Meridian no es "ejecutar una revisión trimestral". Es "el acceso al portal coincide con el empleo actual". Una vez que se escribe el objetivo así, la revisión se convierte en una fuente de evidencia y el flujo roto de recursos humanos se convierte en el problema real.
 
 El monitoreo es el conjunto de técnicas que sigue preguntando si el objetivo aún se cumple. No reemplaza las pruebas. Indica cuándo probar, qué probar y cuándo un control ha dejado de hacer lo que dice su diseño.
 
 ## Qué debe ver el monitoreo continuo
 
-NIST SP 800-137 describe el desarrollo de una estrategia de monitoreo continuo y la implementación de un programa de monitoreo continuo. Su propósito cubre tres tipos de visibilidad: los activos organizativos, las amenazas y vulnerabilidades, y la eficacia de los controles de seguridad desplegados. También ofrece una garantía continua de que los controles planificados e implementados siguen alineados con la tolerancia al riesgo de la organización.
+NIST SP 800-137 describe cómo una organización construye una estrategia de monitoreo continuo y luego lleva a cabo un programa de monitoreo continuo. Su propósito cubre tres tipos de visibilidad: los activos organizativos, las amenazas y vulnerabilidades, y la eficacia de los controles de seguridad desplegados. También ofrece una garantía continua de que los controles planificados e implementados siguen alineados con la tolerancia al riesgo de la organización.
 
-Convierta esos tres objetivos en preguntas que un dueño de control puede responder:
+Convierta esos tres objetivos en preguntas que un dueño del control puede responder:
 
 1. ¿Qué tenemos y ha cambiado? Eso cubre activos, cuentas, servicios y flujos de datos.
 2. ¿Qué está cambiando a nuestro alrededor? Eso cubre nuevas vulnerabilidades, actividad de amenazas, avisos de proveedores y regulaciones.
@@ -58,7 +58,7 @@ El equipo de riesgos de Meridian reconstruye el monitoreo para el objetivo de re
 1. Formular el objetivo de control en términos medibles: el acceso de las bajas se elimina dentro de cinco días hábiles desde su último día de trabajo.
 2. Enumerar la evidencia que demuestra el objetivo: el flujo de bajas de recursos humanos, la lista de cuentas de la herramienta de revisión y los tickets de eliminación.
 3. Definir un indicador clave de control: el porcentaje de bajas eliminadas dentro de la ventana objetivo, revisado cada semana. El glosario de ISACA describe un indicador clave de control como una medida de la eficacia de los controles que puede señalar una falla o debilidad.
-4. Fijar un umbral y un dueño. El equipo fija el nivel esperado en 95 por ciento o más y trata dos semanas consecutivas por debajo del 90 por ciento como una excepción para el gerente de identidad.
+4. Fijar un umbral y un dueño. El equipo fija el nivel esperado en 95 por ciento o más. Una semana desde 80 por ciento hasta menos de 95 por ciento es una observación. Dos semanas consecutivas por debajo del 90 por ciento, o cualquier semana por debajo del 80 por ciento, es una excepción para el gerente de identidad.
 5. Agregar una verificación de frescura de datos. Si el flujo de recursos humanos no ha entregado un archivo en 48 horas, el indicador se marca como obsoleto en lugar de informarse como completo.
 6. Dirigir la excepción al dueño del control con una fecha de vencimiento y exigir una nueva prueba después de la corrección.
 
@@ -68,7 +68,7 @@ El diseño importa más que la herramienta. Los pasos 3 y 5 son lo que le faltab
 
 ## Los procedimientos de evaluación son la verificación profunda, no la vigilancia diaria
 
-NIST SP 800-53A ofrece una metodología y un conjunto de procedimientos para realizar evaluaciones de controles de seguridad y privacidad. Sus procedimientos de evaluación se ejecutan en varias fases del ciclo de vida del desarrollo de sistemas, y la publicación ofrece orientación sobre el análisis de los resultados de evaluación.
+NIST SP 800-53A suministra un método y una colección de procedimientos para evaluar controles de seguridad y privacidad. Sus procedimientos de evaluación se ejecutan en varios puntos del ciclo de vida del desarrollo de sistemas, y la publicación ofrece orientación sobre el análisis de los resultados de evaluación.
 
 Use la evaluación para la profundidad y el monitoreo para la oportunidad. Una evaluación puede trazar una muestra por el proceso, entrevistar al personal, inspeccionar configuraciones y juzgar si el diseño del control se ajusta al riesgo. Ese trabajo es demasiado lento para ejecutarlo a diario y demasiado estrecho para cubrir cada cuenta. El monitoreo puede vigilar cada transacción en un flujo pero no puede decir si el procedimiento tiene sentido.
 

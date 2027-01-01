@@ -1,0 +1,48 @@
+id: crisc-q-0305
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Winterbourne Hotels' board asks how much confidence to place in the risk profile, which was built from 12 unit registers. The document lists ratings and owners but does not say which entries lack recent control tests, which registers were left out, or what the ratings assume."
+question: "Which addition would most improve the profile's usefulness to the board?"
+options:
+- id: a
+  text: "A note that the profile is final and will not change until the annual review."
+- id: b
+  text: "A statement of assumptions, evidence gaps, and control confidence behind the ratings."
+- id: c
+  text: "A longer appendix listing every risk in the source registers in register order."
+- id: d
+  text: "A single combined score that adds the ratings of all high risks."
+answer:
+- b
+explanation:
+  correct: "The profile integrates assessments from across the enterprise, so it should state what it does not know and how much assurance supports each rating. Recording assumptions, evidence gaps, and control confidence lets the board judge how far to rely on the profile and where to direct assurance work."
+  wrong:
+    a: "Calling the profile final contradicts its purpose. The profile reflects a moment in time and should be refreshed when material changes occur."
+    c: "An appendix preserves detail but adds no analysis. The board asked how much confidence to place in the ratings, not for a longer list."
+    d: "Adding ordinal scores from separate entries produces a number with no valid meaning. The combined total would hide the evidence gaps the board is asking about."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

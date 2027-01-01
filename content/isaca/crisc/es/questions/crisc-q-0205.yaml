@@ -1,0 +1,24 @@
+id: crisc-q-0205
+exam: crisc
+lang: es
+scenario: "Linden Cross Insurance consolida las entradas de riesgo de cuatro subsidiarias en una nueva plataforma de ERM. El jefe de cada subsidiaria puede aceptar riesgo residual de cualquier tamaño sin revisión del grupo, y la plataforma registra la aceptación como cerrada. La junta del grupo ve un tablero sin riesgos altos abiertos y pregunta por qué sus mayores exposiciones nunca aparecen."
+question: "¿Qué brecha de gobierno explica el punto ciego de la junta?"
+options:
+- id: a
+  text: "La plataforma calcula puntajes con fórmulas predeterminadas que la junta nunca aprobó."
+- id: b
+  text: "La autoridad local de aceptación permite a las subsidiarias cerrar exposiciones por encima de los límites del grupo."
+- id: c
+  text: "Un registro de riesgos separado para cada subsidiaria oculta el detalle operativo local."
+- id: d
+  text: "El flujo del escáner de vulnerabilidades no asigna los hallazgos a los objetivos de las subsidiarias."
+explanation:
+  correct: "La aceptación de riesgo es una decisión que corresponde a la autoridad delegada y debe informarse por encima de ella. Cuando los jefes de las subsidiarias pueden aceptar cualquier exposición localmente y la plataforma la cierra, la junta pierde de vista los riesgos que superan los límites del grupo."
+  wrong:
+    a: "La fórmula de puntaje no es la razón por la que desaparecen las exposiciones. Las entradas se eliminan de la vista de la junta porque un gerente local las aceptó."
+    c: "Los registros locales pueden conservar el detalle, pero el elemento que falta es la autoridad para aceptar riesgo por encima de un límite del grupo, no el número de registros."
+    d: "Un flujo de escáner agregaría hallazgos técnicos. No explica por qué las exposiciones altas aceptadas están ausentes del tablero del grupo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

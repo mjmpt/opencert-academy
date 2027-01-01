@@ -1,0 +1,24 @@
+id: crisc-q-0324
+exam: crisc
+lang: es
+scenario: "La Agencia de Tránsito de Wexley está comprando a un proveedor una oficina central de recaudo automatizado de tarifas. El equipo de compras tiene el cuestionario de seguridad firmado del proveedor y un folleto de marketing. El líder de riesgos quiere evidencia sobre cómo se mantienen los componentes del producto y cómo se corrigen los defectos, no una declaración general de aseguramiento."
+question: "¿Qué solicitud daría a la agencia la evidencia más útil?"
+options:
+- id: a
+  text: "Solicitar la lista de materiales de software, la política de divulgación de vulnerabilidades y el cronograma de parches críticos."
+- id: b
+  text: "Pedir al proveedor que complete un cuestionario más largo con más detalle sobre cada control."
+- id: c
+  text: "Pedir al proveedor que firme una declaración de que la versión actual no contiene vulnerabilidades conocidas ni defectos."
+- id: d
+  text: "Pedir al proveedor que confirme por escrito que cumple todas las regulaciones de seguridad aplicables."
+explanation:
+  correct: "Un inventario de componentes, un proceso de divulgación y cronogramas de parches son evidencia de cómo se construye y mantiene el producto. Muestran a la agencia cómo se manejan los defectos y las dependencias, algo que una declaración de aseguramiento o un cuestionario más largo no pueden hacer."
+  wrong:
+    b: "Un cuestionario más largo sigue produciendo respuestas autoinformadas. No muestra cómo se rastrean los componentes ni con qué rapidez se corrigen los defectos críticos."
+    c: "Ningún proveedor puede prometer que una versión no tiene vulnerabilidades. La declaración no mostraría cómo el proveedor las encuentra o las corrige."
+    d: "Una confirmación de cumplimiento describe la posición legal del proveedor. No muestra cómo se mantienen los componentes del producto."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

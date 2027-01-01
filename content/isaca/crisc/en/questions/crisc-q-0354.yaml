@@ -1,0 +1,43 @@
+id: crisc-q-0354
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Tallow Creek Construction's ERP upgrade risk register lists 22 threats to schedule and budget. A design change moves payroll data to a hosting vendor, and no entry describes the security or privacy exposure it creates."
+question: "What gap should the risk practitioner address?"
+options:
+- id: a
+  text: "The hosting vendor should be added to the schedule risk list."
+- id: b
+  text: "The register omits threats to the control environment from project decisions."
+- id: c
+  text: "The register has too many entries for the project sponsor to review weekly."
+- id: d
+  text: "The project needs a larger contingency budget for schedule overruns."
+answer:
+- b
+explanation:
+  correct: "A project risk register should cover threats to the control environment as well as threats to schedule and cost. The hosting change creates security and privacy exposure that no entry records, so the register needs a risk statement, an owner, and a response for that decision."
+  wrong:
+    a: "Adding the vendor as a schedule risk keeps the focus on delivery dates. The missing entry is the control risk created by the hosting change."
+    c: "The number of entries is not the problem. The register is missing a class of risk that the project decision created."
+    d: "Contingency for schedule overruns does not address the security and privacy exposure from moving payroll data to the vendor."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "portfolio and project management (e.g. agile)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "it risk register a repository of the key attributes of potential and known it risk issues. attributes may include name, description, owner, expected/actual frequency, potential/actual magnitude, potential/actual business impact and disposition"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

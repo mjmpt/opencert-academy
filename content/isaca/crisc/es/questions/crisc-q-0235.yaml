@@ -1,0 +1,24 @@
+id: crisc-q-0235
+exam: crisc
+lang: es
+scenario: "El análisis de impacto en el negocio de Ellery Bay Stevedoring da a la autorización aduanera y a la programación de buques un objetivo de recuperación de cuatro horas a cada una. Ambas funciones dependen de los mismos dos administradores de bases de datos y de un entorno de restauración, y el análisis registra los objetivos por separado sin nota de ese recurso compartido. Una prueba deja a ambos equipos esperando al mismo administrador."
+question: "¿Qué brecha debe abordar el profesional en el análisis?"
+options:
+- id: a
+  text: "El análisis necesita una lista más larga de activos tecnológicos y licencias de software para ambas funciones."
+- id: b
+  text: "Las funciones deben combinarse porque comparten una plataforma."
+- id: c
+  text: "La dependencia compartida de recuperación y el conflicto de secuenciación detrás de los dos objetivos."
+- id: d
+  text: "Los dos objetivos deben promediarse en un solo objetivo para la terminal."
+explanation:
+  correct: "Un objetivo de recuperación supone que las personas y los sistemas necesarios para restaurar la función están disponibles. Cuando dos funciones dependen de los mismos administradores y del mismo entorno, los objetivos no pueden cumplirse a la vez a menos que el análisis registre la dependencia compartida y fije un orden de recuperación."
+  wrong:
+    a: "Más filas de activos no mostrarían que las mismas personas restauran ambas funciones. La brecha es el recurso compartido de recuperación."
+    b: "Las funciones usan procesos diferentes. Combinarlas difuminaría sus tolerancias y dueños separados."
+    d: "Promediar oculta el conflicto. El objetivo más corto sigue perteneciendo a la función que no puede esperar."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

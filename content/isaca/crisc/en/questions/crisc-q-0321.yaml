@@ -1,0 +1,44 @@
+id: crisc-q-0321
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Mowbray Logistics assigns a risk owner and a control owner for cargo theft at its regional depots. The risk owner is the director of warehouse operations, and the control owner manages security systems. The audit team asks the two managers to describe their duties in one sentence each."
+question: "Which pair of responsibilities is correct?"
+options:
+- id: a
+  text: "The risk owner accepts residual theft exposure; the control owner maintains and tests the cameras and badge readers."
+- id: b
+  text: "The risk owner configures the camera retention settings; the control owner signs the theft loss acceptance and reports both to the audit committee."
+- id: c
+  text: "The risk owner tests the badge reader rules; the control owner reports to the audit committee."
+- id: d
+  text: "The risk owner approves the security budget; the control owner accepts the residual theft risk."
+answer:
+- a
+explanation:
+  correct: "The risk owner decides whether the business can carry the remaining theft exposure. The control owner is accountable for the control's design, operation, and evidence, which includes maintaining and testing the cameras and badge readers."
+  wrong:
+    b: "This swaps the roles. The risk owner makes the risk decision, while the control owner runs and proves the control."
+    c: "Testing badge reader rules is control work, not a risk ownership duty. Reporting to the audit committee does not define either role."
+    d: "Approving a budget may be part of a risk decision, but the control owner cannot accept the residual risk on behalf of the business."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control ownership"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

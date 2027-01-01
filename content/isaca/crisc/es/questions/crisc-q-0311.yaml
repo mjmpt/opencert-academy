@@ -1,0 +1,24 @@
+id: crisc-q-0311
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de Marlbrook General Hospital escribe un escenario para su sistema de pedidos de medicamentos: un atacante usa una cuenta robada de un clínico para cambiar dosis de un grupo de pacientes. El escenario nombra al actor, la ruta, el activo y el daño, pero el comité no puede saber qué tan rápido se desarrollaría ni cuándo alguien lo notaría. El gerente de riesgos pregunta qué añadir."
+question: "¿Qué elemento completaría mejor el escenario para el comité?"
+options:
+- id: a
+  text: "Una lista de cada grupo de actores de amenaza conocido que ataca hospitales."
+- id: b
+  text: "El nombre del proveedor que suministra el sistema de pedidos."
+- id: c
+  text: "El marco temporal del cambio y el punto en que se detectaría."
+- id: d
+  text: "Una sola etiqueta de verosimilitud sin justificación ni evidencia de respaldo."
+explanation:
+  correct: "Un escenario necesita un marco temporal y una consecuencia que el comité pueda imaginar. Declarar qué tan rápido ocurrirían los cambios de dosis y cuándo la monitorización emitiría una alerta permite al comité juzgar la velocidad y decidir si la detección actual es suficientemente rápida."
+  wrong:
+    a: "Una lista de grupos de actores añade contexto pero ninguna ruta, momento o consecuencia para este sistema. Alargaría el escenario sin hacerlo comprobable."
+    b: "El nombre del proveedor identifica a un suministrador. No describe el evento, su velocidad ni la probabilidad de notarlo."
+    d: "Una etiqueta de verosimilitud es una estimación puesta sobre el escenario. No dice al comité qué tan rápido se mueve el evento ni cuándo se vuelve visible."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

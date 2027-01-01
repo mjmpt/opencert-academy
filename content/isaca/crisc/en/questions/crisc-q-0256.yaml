@@ -1,0 +1,48 @@
+id: crisc-q-0256
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Stonebridge Hospital's risk policy requires any exemption request to include a documented analysis, approval from the policy owner or risk committee, and a review date. The IT director signs a one-page memo saying the pharmacy system does not need to meet the audit log requirement because the vendor does not support it. The memo has no analysis or review date, and neither the policy owner nor the risk committee approved it."
+question: "What is the main defect in this decision?"
+options:
+- id: a
+  text: "The memo lacks the analysis, policy-owner approval, and review date required by hospital policy."
+- id: b
+  text: "The decision should have been an exception with a 90-day end date because the gap is temporary."
+- id: c
+  text: "The pharmacy system should be removed from the audit scope until the vendor adds logging."
+- id: d
+  text: "The IT director can decide because the vendor's product limitation is a technical fact."
+answer:
+- a
+explanation:
+  correct: "Hospital policy makes those steps conditions for an exemption. The memo has no analysis or review date, and neither the policy owner nor the risk committee approved it."
+  wrong:
+    b: "An exception is time-bound and keeps the requirement in force. The memo says the requirement does not apply, so it needs review as an exemption under hospital policy, not a 90-day exception."
+    c: "Removing the system from audit scope would avoid the requirement without meeting the policy's analysis and approval conditions for an exemption. The requirement still applies until an exemption is approved."
+    d: "The vendor limitation is an input to the analysis, not authority to waive the requirement. Hospital policy requires approval from the policy owner or risk committee."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - issues, findings, exceptions and exemptions management
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - analyzing assessment results
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: '2027-01-01'
+  expect:
+  - planning and conducting technical information security tests and examinations, analyzing findings, and developing mitigation strategies
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0353
+exam: crisc
+lang: es
+scenario: "En Cormorant Insurance, el propietario del producto de un equipo ágil firma una aceptación para una brecha de control en la aplicación de siniestros. La brecha afecta un riesgo cuyo dueño es el director de siniestros y necesita gasto por encima del límite del propietario del producto."
+question: "¿Qué debe exigir el profesional de riesgos antes de que la aceptación sea válida?"
+options:
+- id: a
+  text: "Dejar que el propietario del producto acepte porque los equipos ágiles son dueños del riesgo de su entrega."
+- id: b
+  text: "Congelar todas las versiones hasta que el director de siniestros se una a la próxima revisión de sprint."
+- id: c
+  text: "Mover la brecha de control al backlog de seguridad e informarla mensualmente."
+- id: d
+  text: "Enrutar la aceptación al dueño del riesgo con autoridad y registrar la decisión."
+explanation:
+  correct: "Agile cambia la cadencia de entrega, no quién es dueño del riesgo. Un propietario del producto puede aceptar riesgo de entrega dentro de la autoridad delegada, pero esta brecha pertenece al director de siniestros y necesita financiamiento por encima del límite del equipo, así que la aceptación debe ir al dueño con autoridad y registrarse."
+  wrong:
+    a: "Un propietario del producto puede aceptar riesgos dentro de la autoridad delegada. Esta brecha afecta el riesgo de otro dueño y excede el límite de gasto del propietario del producto, así que su firma no lo resuelve."
+    b: "Una congelación y una reunión no transfieren la aceptación al dueño correcto. El asunto es la autoridad, no la asistencia a la próxima revisión."
+    c: "Mover la brecha a un backlog o informarla mensualmente documenta el trabajo pero deja la aceptación en alguien que no puede autorizarla."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

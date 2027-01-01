@@ -1,0 +1,43 @@
+id: crisc-q-0282
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A pension fund's board pack includes a dashboard of 14 control indicators. The operations director adds a footnote that two indicators are self-reported by the teams being measured, one has no threshold, and none has been compared with the control test results from last quarter. The board asks whether the green status is reliable."
+question: "What should the practitioner recommend to make the dashboard trustworthy?"
+options:
+- id: a
+  text: "Add a disclaimer that the dashboard is indicative and not for board decisions."
+- id: b
+  text: "Tie each indicator to its source, set thresholds, and reconcile it with control test evidence."
+- id: c
+  text: "Remove the two self-reported indicators and keep the remaining twelve as they are."
+- id: d
+  text: "Change all fourteen indicators to red until an external audit has verified each one and publish the audit report to the board."
+answer:
+- b
+explanation:
+  correct: "Control indicators are only useful when their source, threshold, and supporting evidence can be examined. Linking each indicator to its data source, setting a threshold, and reconciling it with test results turns a self-reported color into evidence the board can rely on."
+  wrong:
+    a: "A disclaimer limits use of the dashboard instead of correcting the data quality problems behind it."
+    c: "Removing two indicators leaves the missing threshold and the unreconciled test results in place."
+    d: "Turning every indicator red misstates the control environment and reacts to a reporting weakness with an unverified status."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

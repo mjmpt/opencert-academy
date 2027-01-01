@@ -1,0 +1,24 @@
+id: crisc-q-0357
+exam: crisc
+lang: es
+scenario: "El equipo de seguridad de Havenmoor Bank propone un programa de zero trust basado en segmentación de red. El plan divide el centro de datos en zonas pero mantiene una cuenta de administrador compartida con acceso a cada zona y sin registro por sesión."
+question: "¿Cuál crítica de la propuesta es más exacta?"
+options:
+- id: a
+  text: "Zero trust exige eliminar todas las zonas de red internas y confiar solo en la identidad."
+- id: b
+  text: "El registro por sesión pertenece al equipo de monitoreo y está fuera del diseño de acceso."
+- id: c
+  text: "La segmentación no tiene papel en zero trust porque el modelo aplica solo a servicios de nube y al acceso remoto."
+- id: d
+  text: "Las credenciales compartidas y los derechos amplios de administrador dejan confianza implícita que la segmentación sola no elimina."
+explanation:
+  correct: "NIST SP 800-207 describe zero trust como trasladar la protección desde límites de red estáticos hacia usuarios, activos y recursos, sin confianza implícita basada en ubicación o propiedad. La segmentación puede limitar el movimiento, pero una cuenta compartida con acceso amplio y sin registro de sesión mantiene la confianza implícita y elimina la rendición de cuentas."
+  wrong:
+    a: "Zero trust no exige eliminar todas las zonas internas. Exige decisiones de acceso basadas en identidad, estado del dispositivo y el recurso, no solo en la ubicación de red."
+    b: "El registro es parte de cómo se verifican y revisan las decisiones de acceso. Dejarlo fuera del diseño dificulta detectar el uso indebido de la cuenta de administrador compartida."
+    c: "Zero trust aplica a recursos dentro y fuera de la organización. La segmentación es un componente, no todo el diseño, así que el modelo no se limita a servicios de nube."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

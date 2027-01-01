@@ -1,0 +1,24 @@
+id: crisc-q-0291
+exam: crisc
+lang: es
+scenario: "La Oficina de Rentas del Condado de Cedar selecciona la plataforma de recaudación de impuestos de un proveedor. El borrador del contrato guarda silencio sobre el manejo de vulnerabilidades, y los términos estándar del proveedor dicen que atiende los defectos de seguridad según lo permitan los recursos y que no compartirá avisos ni plazos de parches."
+question: "¿Qué debe recomendar el profesional de riesgo antes de firmar el contrato?"
+options:
+- id: a
+  text: "Solicitar los nombres y certificaciones de los desarrolladores que mantendrán la plataforma."
+- id: b
+  text: "Pedir el informe más reciente de pruebas de penetración del proveedor y aceptar los términos estándar."
+- id: c
+  text: "Exigir en el contrato un proceso de manejo de vulnerabilidades con plazos por severidad y notificación."
+- id: d
+  text: "Agregar una cláusula que permita al condado auditar al proveedor después de que ocurra cualquier brecha de seguridad."
+explanation:
+  correct: "Comprar una plataforma implica depender de cómo el proveedor encuentra, divulga y corrige los defectos. Sin compromisos contractuales de notificación y plazos de parche según la severidad, el condado se entera tarde de las vulnerabilidades y no puede planificar su respuesta, así que esos términos pertenecen al contrato y al proceso de aceptación."
+  wrong:
+    a: "Los nombres y certificados de los desarrolladores describen a personas, no el proceso del proveedor para manejar vulnerabilidades en todas las versiones."
+    b: "Un informe de pruebas de un momento dado no dice nada sobre cómo el proveedor manejará el próximo defecto. Aceptar los términos estándar deja al condado sin compromisos de notificación ni de parches."
+    d: "Un derecho de auditoría después de una brecha llega tarde y es reactivo. No da al condado aviso previo ni un plazo de parches."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

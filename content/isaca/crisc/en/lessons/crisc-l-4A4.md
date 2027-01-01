@@ -17,15 +17,14 @@ sources:
     expect:
       - "secure software development framework (ssdf)"
       - "core set of high-level secure software development practices that can be integrated into each sdlc implementation"
-  - url: https://csrc.nist.gov/pubs/sp/800/64/r2/final
-    title: "NIST SP 800-64 Rev. 2, Security Considerations in the SDLC"
+  - url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
     checked: 2027-01-01
     expect:
-      - "building security into their it development processes"
-      - "information security components of the system development life cycle (sdlc)"
+      - "principles, concepts, activities, and tasks for engineering trustworthy secure systems"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -40,9 +39,9 @@ A public agency plans to launch a benefits application portal in eight weeks. Th
 
 Security work often lands at the end because development phases are treated as a delivery sequence with security as a verification step. Requirements come from the business, design from architects, code from developers, and security arrives at test, when change is most expensive.
 
-NIST SP 800-64 Revision 2 describes the information security components of the system development life cycle and explains how to build security into IT development processes. Its purpose is to help organizations identify, develop, and test controls in a way that is cost-effective and appropriate to the risk. Early control work fits the design. Late control work is a retrofit.
+NIST SP 800-160 Vol. 1 Rev. 1 sets out systems security engineering principles, concepts, activities, and tasks for engineering trustworthy secure systems. Apply that lifecycle perspective when the team defines security needs, reviews the design, verifies controls, and records decisions. Early control work can still shape the design. Late control work is a retrofit.
 
-NIST SP 800-218 provides the Secure Software Development Framework, a core set of high-level secure software development practices that can be integrated into each SDLC implementation. It notes that few models address software security in detail and gives buyers and suppliers a common vocabulary for secure development expectations.
+NIST SP 800-218 provides the Secure Software Development Framework, a compact collection of high-level secure development practices that teams can fold into any life cycle model they follow. It notes that few models address software security in detail and gives buyers and suppliers a common vocabulary for secure development expectations.
 
 ## The phases and the risk questions they answer
 
@@ -68,7 +67,7 @@ Two sources are easy to miss. The data the system will hold brings obligations t
 
 A threat model at design time is cheaper than a penetration test at the end. The team lists the assets, the entry points, the trust boundaries, and the plausible threat actions, then chooses controls. The output can be a short document and a diagram. The value is that it forces a decision while the design can still change.
 
-NIST SP 800-64 places security roles and responsibilities inside the development process. The risk practitioner should confirm that someone with authority reviewed the design, that the review covered data flows and trust boundaries, and that decisions are recorded. A review without a decision log is a meeting, not evidence.
+Systems security engineering depends on defined activities and responsibilities across the system life cycle. The risk practitioner should confirm that someone with authority reviewed the design, that the review covered data flows and trust boundaries, and that decisions are recorded. A review without a decision log is a meeting, not evidence.
 
 ## Build and test: verification has two meanings
 

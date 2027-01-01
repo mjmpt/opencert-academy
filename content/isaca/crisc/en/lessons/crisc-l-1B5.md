@@ -28,8 +28,8 @@ sources:
     expect:
       - "catalog of security and privacy controls for information systems and organizations"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -56,7 +56,7 @@ The CRISC outline puts frameworks, legal, regulatory, and contractual requiremen
 
 ## What frameworks provide and what they cannot
 
-NIST SP 800-39 describes a structured, yet flexible approach for managing information security risk. It provides a way to organize the program across the organization, define roles, and connect risk decisions at different levels. NIST SP 800-37 describes the risk management framework, a disciplined process that includes categorization, control selection, implementation, and assessment, authorization of systems and common controls, and continuous monitoring. NIST SP 800-53 provides a catalog of security and privacy controls for information systems and organizations, with the explicit note that controls are flexible and customizable.
+NIST SP 800-39 sets out an approach to information security risk management that is structured yet flexible. It provides a way to organize the program across the organization, define roles, and connect risk decisions at different levels. NIST SP 800-37 describes the risk management framework, a disciplined process that includes categorization, control selection, implementation, and assessment, authorization of systems and common controls, and continuous monitoring. NIST SP 800-53 collects security and privacy controls into a catalog that covers information systems and organizations, with the explicit note that controls are flexible and customizable.
 
 Those qualities are strengths, and they are also limits. A framework gives you a structure and a vocabulary. It does not tell you which law applies to your new office, what a specific customer contract says, or whether your evidence would satisfy a regulator. It also does not make a decision for you. A control catalog lists options; the organization still has to choose, implement, and test them in its own context.
 

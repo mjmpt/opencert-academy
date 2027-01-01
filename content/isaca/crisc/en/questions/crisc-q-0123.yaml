@@ -4,6 +4,7 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-3C3
+saved_attempts_only: true
 type: single
 difficulty_target: medium
 origin: ai-draft
@@ -13,7 +14,7 @@ options:
 - id: a
   text: "No action until the count reaches the threshold of 20 set for the indicator."
 - id: b
-  text: "Raise the threshold to 12 so the indicator returns to green at the next meeting and no escalation is needed."
+  text: "Set the alert at 12 and treat the current count as acceptable without escalating it."
 - id: c
   text: "Treat the breach of tolerance as a trigger for the defined response and review the threshold."
 - id: d
@@ -21,10 +22,10 @@ options:
 answer:
 - c
 explanation:
-  correct: "A threshold should express the risk appetite or tolerance, not sit above the current value. If tolerance is 8 and the count is 12, the risk owner needs to know and the defined response should run. The practitioner should also correct the threshold so future reporting matches the tolerance."
+  correct: "Twelve attempts exceed the approved maximum of eight even though the alert at 20 has not fired. Trigger the response now and configure the alert to flag any count above eight."
   wrong:
     a: "Waiting for 20 allows the organization to operate well beyond the tolerance it set."
-    b: "Moving the threshold hides the breach and turns the indicator into a description of the current state."
+    b: "Setting the alert to match this month’s reading cannot authorize an increase in the approved tolerance."
     d: "An annual count is lagging and less frequent. It cannot show whether the current exposure is within tolerance."
 sources:
 - url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
@@ -43,6 +44,6 @@ sources:
   expect:
   - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

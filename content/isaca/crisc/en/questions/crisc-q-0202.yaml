@@ -1,0 +1,43 @@
+id: crisc-q-0202
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Hollinwood Logistics discovers about 20 new cloud instances each month through network scanning. The asset register is updated quarterly, and the risk manager doubts that every discovered host has someone accountable for it. She wants one measure for the next risk committee meeting."
+question: "Which measure best shows whether discovered assets are owned and rated?"
+options:
+- id: a
+  text: "The percentage of existing records that passed a field quality check."
+- id: b
+  text: "The total number of asset records held in the register at quarter end."
+- id: c
+  text: "The share of discovered hosts with a named owner and a criticality rating."
+- id: d
+  text: "The count of cloud instances requested through the provisioning portal."
+answer:
+- c
+explanation:
+  correct: "Completeness of ownership is the gap. Counting records or checking field quality on records that already exist says nothing about discovered hosts that never received an owner or a criticality rating."
+  wrong:
+    a: "Field quality checks test records already in the register. They do not find discovered hosts missing an owner or rating."
+    b: "A total count can rise while discovered hosts remain unowned. It does not measure coverage of the discovered estate."
+    d: "Provisioning requests capture only one route to production. Instances built by templates or contractors bypass that portal."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

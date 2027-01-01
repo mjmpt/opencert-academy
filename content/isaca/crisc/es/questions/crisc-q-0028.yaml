@@ -2,7 +2,7 @@ id: crisc-q-0028
 exam: crisc
 lang: es
 scenario: "Un equipo de riesgos empresariales recibe evaluaciones de tres unidades de negocio. Cada unidad califica una interrupción de un proveedor de nube compartido como media, pero las tres unidades dependen del mismo proveedor para servicios orientados al cliente. Una suma simple de las tres calificaciones sugiere que la exposición es moderada."
-question: "¿Qué debe considerar la agregación empresarial antes de que el consejo vea una calificación combinada?"
+question: "¿Qué debe considerar la agregación empresarial antes de que la junta vea una calificación combinada?"
 options:
 - id: a
   text: "La calificación más alta de cualquier unidad de negocio individual, aplicada a toda la empresa."
@@ -19,6 +19,6 @@ explanation:
     c: "Un promedio oculta la concentración. Trata tres exposiciones correlacionadas como si fueran independientes y produce un número moderado para un riesgo combinado mayor."
     d: "Contar entradas mide la actividad del registro, no la exposición. Ponderar por el tamaño de la unidad de negocio no captura que el mismo proveedor soporta las tres unidades."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -22,8 +22,8 @@ sources:
       - "risk mitigation the management of risk through the use of countermeasures and controls"
       - "residual risk the remaining risk after management has implemented a risk response"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -59,12 +59,12 @@ Read the last column as a set of tests. If a response does not produce evidence 
 
 A payroll team runs an application on a server that loses vendor support in 60 days. The application holds bank account details for 4,200 staff. The team lists four candidate responses and prices them.
 
-1. Replace the server operating system and keep the application. Cost is 90 days of engineering effort, and the vendor confirms the application runs on the newer platform.
+1. Replace the server operating system and keep the application. Cost is 90 days of engineering effort, so it would finish about a month after support ends even if work starts now; the vendor confirms the application runs on the newer platform.
 2. Isolate the server on a management segment with no internet access and restrict logins to a jump host. Cost is two weeks of network work plus ongoing monitoring.
 3. Move payroll processing to a managed service provider that accepts the platform risk in its contract. Cost is a 22 percent increase in annual fees.
 4. Accept the risk for the 60 days until the replacement project delivers, with daily backups and a manual payroll fallback.
 
-The team compares the options on three questions: does the option change likelihood or impact, what does it cost, and what residual risk remains. Option 2 lowers likelihood but leaves the unpatched code in place, so the residual risk is lower, not zero. Option 3 transfers some contractual liability, yet the hospital still needs to verify the provider's controls and keep its own data-quality checks. Option 1 removes the unsupported platform, but it lands after the support date unless work starts now. Option 4 is an acceptance with a date, a compensating backup, and a fallback process. That is a legitimate option only if the risk owner signs it and the committee accepts the exposure for a defined window.
+The team compares the options on three questions: does the option change likelihood or impact, what does it cost, and what residual risk remains. Option 2 lowers likelihood but leaves the unpatched code in place, so the residual risk is lower, not zero. Option 3 transfers some contractual liability, yet the hospital still needs to verify the provider's controls and keep its own data-quality checks. Option 1 removes the unsupported platform, but it lands after the support date even if work starts now. Option 4 is an acceptance with a date, a compensating backup, and a fallback process. That is a legitimate option only if the risk owner signs it and the committee accepts the exposure for a defined window.
 
 A simple expected-loss comparison can help a committee see the trade-off. If the annualized loss exposure is estimated at 180,000 and the mitigation costs 60,000 with an expected residual exposure of 50,000, the mitigation looks attractive on cost alone. The numbers are estimates, not facts, so record the assumptions beside them. The decision is still a judgment about appetite, service continuity, and the credibility of the estimates.
 

@@ -1,0 +1,24 @@
+id: crisc-q-0270
+exam: crisc
+lang: es
+scenario: "El plan de acción de Sable Pass Credit Union depende de que su proveedor de banca central certifique un parche de interfaz antes de que la cooperativa pueda probarlo. La certificación vence el 10 de marzo y las pruebas vencen el 24 de marzo."
+question: "¿Cómo debe el plan registrar la certificación del proveedor?"
+options:
+- id: a
+  text: "Un único hito para el proyecto, a cargo del gerente de cuenta del proveedor."
+- id: b
+  text: "Una dependencia y un hito con fecha y responsable, antes del hito de pruebas."
+- id: c
+  text: "Solo la fecha final de puesta en marcha, porque las fechas intermedias cambian demasiado para seguirlas."
+- id: d
+  text: "Solo la fecha de pruebas, porque el proveedor es responsable de su propia certificación."
+explanation:
+  correct: "La certificación es un requisito previo para la prueba propia de la cooperativa. Registrarla como un hito con fecha y una dependencia hace visible la secuencia y muestra quién responde si se retrasa."
+  wrong:
+    a: "Un único hito de proyecto pierde la secuencia entre certificación y pruebas. El gerente de cuenta del proveedor tampoco puede ser responsable del paso de pruebas de la cooperativa."
+    c: "Una fecha final oculta la dependencia. Si la certificación se retrasa, la fecha de pruebas y la de puesta en marcha están en riesgo y el plan no da aviso temprano."
+    d: "La responsabilidad del proveedor no elimina la necesidad de seguir la certificación. La cooperativa no puede probar hasta recibir la certificación."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

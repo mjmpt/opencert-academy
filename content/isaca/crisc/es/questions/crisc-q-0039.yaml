@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Pedir al proveedor que firme una cláusula de responsabilidad y tratar el riesgo como transferido."
 explanation:
-  correct: "La aceptación de riesgo debe seguir el apetito y la tolerancia fijados por la alta gerencia y mantenerse dentro de la autoridad delegada. Una exposición por encima de la tolerancia de la unidad necesita una decisión del responsable del riesgo que tiene esa autoridad."
+  correct: "La aceptación de riesgo debe seguir el apetito y la tolerancia fijados por la alta gerencia y mantenerse dentro de la autoridad delegada. Una exposición por encima de la tolerancia de la unidad necesita una decisión del dueño del riesgo que tiene esa autoridad."
   wrong:
     b: "Una excepción es el registro de una decisión aprobada, no una forma de saltar la aprobación. Continuar sin escalar deja una aceptación no autorizada en el registro."
     c: "Cambiar la puntuación para ajustarla al límite oculta la exposición. Las calificaciones deben reflejar la evidencia, no el resultado que alguien desea."
     d: "Una cláusula de responsabilidad puede desplazar parte de la pérdida financiera, pero no transfiere el riesgo operativo o contractual. La decisión sigue necesitando aprobación en el nivel correcto."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

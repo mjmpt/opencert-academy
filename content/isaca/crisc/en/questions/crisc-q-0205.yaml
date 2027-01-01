@@ -1,0 +1,44 @@
+id: crisc-q-0205
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Linden Cross Insurance consolidates risk entries from four subsidiaries into a new ERM platform. Each subsidiary head may accept residual risk of any size without group review, and the platform records the acceptance as closed. The group board sees a dashboard with no open high risks and asks why its largest exposures never appear."
+question: "What governance gap explains the board's blind spot?"
+options:
+- id: a
+  text: "The platform calculates scores from default formulas that the board never approved."
+- id: b
+  text: "Local acceptance authority lets subsidiaries close exposures above group limits."
+- id: c
+  text: "A separate risk register for each subsidiary hides local operating detail."
+- id: d
+  text: "The vulnerability scanner feed does not map findings to subsidiary objectives."
+answer:
+- b
+explanation:
+  correct: "Risk acceptance is a decision that belongs within delegated authority and must be reported above it. When subsidiary heads can accept any exposure locally and the platform closes it, the board loses sight of risks that exceed group limits."
+  wrong:
+    a: "The scoring formula is not the reason the exposures vanish. The entries are removed from the board view because a local manager accepted them."
+    c: "Local registers can preserve detail, but the missing item is the authority to accept risk above a group limit, not the number of registers."
+    d: "A scanner feed would add technical findings. It does not explain why accepted high exposures are absent from the group dashboard."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)
+  checked: '2027-01-01'
+  expect:
+  - "cybersecurity risk is receiving appropriate attention within their enterprise risk management (erm) programs"
+  - "use of risk registers to set out cybersecurity risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

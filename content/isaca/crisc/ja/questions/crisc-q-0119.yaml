@@ -1,7 +1,7 @@
 id: crisc-q-0119
 exam: crisc
 lang: ja
-scenario: "持株会社が4つの子会社の統制評価結果を1つの全社ヒートマップにまとめる。1つの子会社は発生可能性を5段階で評価し、別は割合を報告し、3つ目は低影響の指摘をレポートから除く。"
+scenario: "Hollowmere Holdingsは3社の統制評価を全社ヒートマップに統合する。ある子会社は発生可能性を5段階で評価し、別の会社は割合で報告し、3社目は影響の小さい指摘を報告から除外している。"
 question: "統合ヒートマップの提示における主なリスクは何か？"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     c: "詳細は有用である。問題はデータの比較可能性であり、量ではない。"
     d: "1つの子会社だけを示すと他を隠し、取締役会が必要とする全社の見方を取り除く。"
 review:
-  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

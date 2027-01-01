@@ -1,0 +1,24 @@
+id: crisc-q-0190
+exam: crisc
+lang: es
+scenario: "En Ironbridge Logistics, los directores aprueban sus propios cambios urgentes fuera del proceso de cambios y dicen al personal que tenga paciencia. Los líderes de equipo dicen que el proceso es solo para personal subalterno, y las omisiones del proceso de cambios se duplicaron este año."
+question: "¿Qué debe recomendar primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Exigir que los cambios de los directores sigan la misma ruta de revisión y aprobación."
+- id: b
+  text: "Agregar una frase a la política que diga que el personal sénior marca el tono y espera que se apliquen las mismas reglas."
+- id: c
+  text: "Dar a los directores un proceso aparte de vía rápida sin revisión."
+- id: d
+  text: "Capacitar de nuevo al personal subalterno en el procedimiento de cambios."
+explanation:
+  correct: "La cultura de riesgo se aprende de lo que hacen los líderes, no de lo que dice la política. Cuando los directores saltan el proceso de cambios, el personal entiende que las reglas no aplican en la cima; exigir la misma ruta para sus cambios corrige la señal."
+  wrong:
+    b: "Una frase de política declara una intención. El comportamiento que el personal ve cada semana seguirá enseñándoles que los cambios de los altos cargos omiten la revisión."
+    c: "Una ruta separada sin revisión vuelve permanente la excepción y amplía la brecha. Los cambios de los directores deben cumplir el mismo control."
+    d: "La capacitación aborda el conocimiento, pero el personal ya conoce el proceso. El problema es el ejemplo que fija el liderazgo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

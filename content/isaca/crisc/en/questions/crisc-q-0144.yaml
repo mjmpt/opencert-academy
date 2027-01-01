@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "A roadmap manages the transition from a current to a desired organizational state, so it needs a baseline, dependencies, and decision gates. Without them, the board cannot see what must be retired or migrated, which third parties are involved, or where risk will be accepted. NIST SP 800-39 supports a structured, yet flexible approach for managing risk across the organization, which this sequence currently lacks."
+  correct: "A roadmap steers an organization from its present position to the state it wants to reach, so it needs a baseline, dependencies, and decision gates. Without them, the board cannot see what must be retired or migrated, which third parties are involved, or where risk will be accepted. NIST SP 800-39 supports a structured, yet flexible approach for managing risk across the organization, which this sequence currently lacks."
   wrong:
     a: "Approval of a target state does not validate the sequence, cost, or dependencies. Funding a one-line roadmap leaves the transition assumptions untested."
     c: "A project schedule is a delivery detail for a defined scope. Turning an unbaselined roadmap into tasks and giving the vendor ownership hides the organization's decisions and risk."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "structured, yet flexible approach for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

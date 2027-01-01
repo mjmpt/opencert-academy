@@ -1,0 +1,24 @@
+id: crisc-q-0349
+exam: crisc
+lang: es
+scenario: "La Autoridad Portuaria de Brackenford adjudicará un contrato para una nueva plataforma de despacho aduanero. El licitador preferido ofrece un informe de prueba de penetración fechado hace tres años para un producto diferente, y el borrador de contrato no tiene criterios de aceptación de seguridad."
+question: "¿Qué debe recomendar el profesional de riesgos antes de la adjudicación?"
+options:
+- id: a
+  text: "Pedir al licitador que complete un cuestionario de seguridad después de firmar el contrato."
+- id: b
+  text: "Aceptar el informe antiguo porque una firma independiente realizó la prueba."
+- id: c
+  text: "Fijar criterios de aceptación de seguridad y exigir evidencia para la versión que se compra."
+- id: d
+  text: "Agregar una cláusula de notificación de brechas y diferir toda evidencia de seguridad hasta la puesta en marcha."
+explanation:
+  correct: "Un informe de prueba para un producto diferente y una fecha anterior dice poco sobre la versión que el puerto operará. El comprador debe definir criterios de aceptación de seguridad verificables en el contrato y exigir evidencia actual, como un informe de prueba reciente y registros de parches, antes de comprometerse."
+  wrong:
+    a: "Un cuestionario después de la firma es un registro, no un punto de decisión. El puerto ya estaría obligado antes de saber cómo se desarrolla, prueba o parchea el producto."
+    b: "Una prueba independiente es evidencia útil, pero cubre otro producto y una versión antigua. No muestra cómo la plataforma que se compra maneja la seguridad hoy."
+    d: "La notificación de brechas es una cláusula útil, pero diferir toda evidencia hasta la puesta en marcha deja al puerto comprometido antes de saber si el proveedor cumple sus requisitos de seguridad."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

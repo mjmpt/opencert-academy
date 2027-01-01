@@ -1,0 +1,43 @@
+id: crisc-q-0349
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Brackenford Port Authority will award a contract for a new customs clearance platform. The preferred bidder offers a penetration test report dated three years ago for a different product, and the draft contract has no security acceptance criteria."
+question: "What should the risk practitioner recommend before award?"
+options:
+- id: a
+  text: "Ask the bidder to complete a security questionnaire after the contract is signed."
+- id: b
+  text: "Accept the old report because an independent firm performed the test."
+- id: c
+  text: "Set security acceptance criteria and require evidence for the version being bought."
+- id: d
+  text: "Add a breach notification clause and defer all security evidence to go-live."
+answer:
+- c
+explanation:
+  correct: "A test report for a different product and an earlier date says little about the release the port will operate. The buyer should define testable security acceptance criteria in the contract and require current evidence, such as a recent test report and patch records, before committing."
+  wrong:
+    a: "A questionnaire after signature is a record, not a decision point. The port would already be bound before it learns how the product is developed, tested, or patched."
+    b: "An independent test is useful evidence, but it covers another product and an old release. It does not show how the platform being purchased handles security today."
+    d: "Breach notification is a useful clause, but deferring all evidence to go-live leaves the port committed before it knows whether the supplier meets its security requirements."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - "secure software development framework (ssdf)"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

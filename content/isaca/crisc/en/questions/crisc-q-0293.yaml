@@ -1,0 +1,43 @@
+id: crisc-q-0293
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software team at Tessellate Systems copies a production claims table into a test environment to reproduce a defect. The copy holds names, addresses, and medical details, sits on an unencrypted test server, and has no deletion date. Testers share one login."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Encrypt the test server and keep the copy available for future defect work."
+- id: b
+  text: "Restrict the shared login to testers who have signed a confidentiality statement."
+- id: c
+  text: "Move the copy into the production backup system until the defect is closed."
+- id: d
+  text: "Replace the production copy with masked or synthetic data and remove the unmasked copy."
+answer:
+- d
+explanation:
+  correct: "Test environments need realistic data, but identifiable production records should not be copied into them. Masking or synthesizing the data removes the exposure, and the unmasked copy should be purged, with a deletion date and individual accounts applied to the test environment."
+  wrong:
+    a: "Encryption reduces one exposure but leaves unnecessary personal data on the test server with no retention limit. The copy should not exist in that form."
+    b: "A confidentiality statement does not fix shared credentials or the presence of identifiable medical data in an unprotected test system."
+    c: "Moving the copy to backups spreads the data further and keeps it beyond its purpose. It does not reduce the exposure."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "data life cycle the sequence of steps that data go through"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

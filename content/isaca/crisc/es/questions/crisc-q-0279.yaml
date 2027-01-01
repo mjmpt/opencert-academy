@@ -1,0 +1,24 @@
+id: crisc-q-0279
+exam: crisc
+lang: es
+scenario: "Copper Beech Retail monitorea sus servidores de centro de datos con un agente y ejecuta un escaneo mensual de vulnerabilidades. Los desarrolladores crean cuentas en la nube y depósitos de almacenamiento mediante autoservicio y no están obligados a etiquetarlos ni registrarlos."
+question: "¿Cuál es la brecha principal en este enfoque de monitoreo?"
+options:
+- id: a
+  text: "El comité de riesgo debe recibir la salida bruta del escaneo en lugar de un resumen."
+- id: b
+  text: "La frecuencia de escaneo es demasiado baja para sistemas expuestos a internet."
+- id: c
+  text: "El software del agente debe reemplazarse por escaneo de red en todos los hosts y cuentas en la nube."
+- id: d
+  text: "Los servidores conocidos se monitorean, pero los activos en la nube sin seguimiento pueden crear exposición no vista."
+explanation:
+  correct: "El monitoreo continuo debe ver los activos de la organización. El agente y el escaneo cubren el inventario del centro de datos, mientras que los recursos en la nube de autoservicio quedan fuera, así que un nuevo depósito o cuenta puede quedar expuesto sin aparecer en ningún informe."
+  wrong:
+    a: "La salida bruta aumentaría el volumen, no la cobertura. El comité seguiría sin enterarse de activos que nunca se descubrieron."
+    b: "La cadencia de escaneo es una cuestión de ajuste. Incluso un escaneo diario omitiría activos en la nube que nunca se agregan al alcance del escaneo."
+    c: "Cambiar el método de escaneo no corrige la brecha de inventario. El escaneo de red tampoco puede ver activos para los que no tiene alcance o credenciales."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

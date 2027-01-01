@@ -1,0 +1,24 @@
+id: crisc-q-0340
+exam: crisc
+lang: es
+scenario: "El equipo de siniestros de Jarrowmere Title Insurance usa una herramienta de redacción con IA generativa bajo un piloto aprobado por el director de operaciones. El piloto lleva cuatro meses, la herramienta tiene una política de uso, pero nadie es dueño del riesgo, y dos borradores enviados a clientes contenían cláusulas de póliza inventadas."
+question: "¿Qué debe recomendar primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Pedir al proveedor que confirme por escrito que el modelo no inventa cláusulas de póliza."
+- id: b
+  text: "Asignar un dueño del riesgo nombrado, registrar el piloto y los incidentes en el registro y fijar una fecha de revisión."
+- id: c
+  text: "Cerrar el piloto porque la política de uso ya define el comportamiento aceptable de los empleados, así que los dos incidentes no necesitan más acción."
+- id: d
+  text: "Esperar una pérdida financiera antes de informar la herramienta al comité de riesgos."
+explanation:
+  correct: "El piloto ha pasado de ser una señal: hay una política, uso real y dos incidentes con impacto en clientes. Una herramienta aprobada sin dueño del riesgo es una exposición sin gestión. Nombrar un dueño, registrar el riesgo con la evidencia de incidentes y fijar una fecha de revisión da a alguien la responsabilidad de decidir si continuar, agregar controles o detener."
+  wrong:
+    a: "Una declaración del proveedor no da a la empresa un dueño interno ni una decisión sobre si el piloto debe continuar."
+    c: "Una política de uso fija reglas para el personal pero no asigna responsabilidad ni exige que alguien actúe sobre los dos incidentes."
+    d: "Esperar una pérdida financiera deja una falla conocida sin gestionar. Las dos cláusulas inventadas ya son evidencia de impacto en clientes."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

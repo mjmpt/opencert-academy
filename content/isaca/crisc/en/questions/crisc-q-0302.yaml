@@ -1,0 +1,48 @@
+id: crisc-q-0302
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Elmsworth College keeps separate risk registers for IT, the registrar, and student services. All three list the same flaw in the student records platform: IT rates outage risk high, the registrar rates exam result errors high, and student services rates privacy exposure medium. The audit committee asks whether the college faces three risks or one. College policy groups consequences of a single failure under one accountable owner."
+question: "How should the enterprise risk team present this to the committee?"
+options:
+- id: a
+  text: "As three separate risks because each office sees a different impact."
+- id: b
+  text: "As the average of the three ratings rounded to the nearest whole point."
+- id: c
+  text: "As one risk entry with a common cause, combined consequences, and one owner."
+- id: d
+  text: "As the highest rating only, with the other two offices removed from the register."
+answer:
+- c
+explanation:
+  correct: "The three registers describe different consequences of one platform flaw, so the enterprise view is a single risk entry with a shared cause, the combined effect on students, and one accountable owner. Presenting it once prevents the committee from counting the same exposure three times while keeping the three perspectives."
+  wrong:
+    a: "Keeping three entries splits one exposure across offices. The committee would see three treatment plans for a single flaw and no owner for the whole risk."
+    b: "Averaging ordinal ratings produces a number with no defined meaning. The combined consequence and the shared cause matter more than a calculated midpoint."
+    d: "A single rating drops the distinct consequences for other offices. The entry must retain all three effects under one owner."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)"
+  checked: '2027-01-01'
+  expect:
+  - "use of risk registers to set out cybersecurity risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -5,8 +5,8 @@ lang: es
 title: "Asignar propiedad de riesgos y controles que se sostenga"
 summary: "Separa al dueño del riesgo del dueño del control, muestra cómo asignar y validar ambos roles y explica cómo los registros de propiedad apoyan las decisiones de riesgo y el aseguramiento de controles."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -24,11 +24,11 @@ La distinción importa más cuando algo sale mal. Si ocurre una pérdida por fra
 
 El esquema de CRISC ubica la propiedad de riesgos y controles dentro de la respuesta al riesgo, junto al riesgo de proveedores y la gestión de problemas. Esa posición es deliberada. La propiedad es cómo una respuesta se vuelve real. Un comité puede aprobar un plan de tratamiento, pero hasta que una persona nombrada acepta el riesgo y otra acepta el trabajo del control, el plan no tiene dueño en el modelo operativo.
 
-## Qué decide un dueño de riesgo
+## Qué decide un dueño del riesgo
 
-Un dueño de riesgo decide qué nivel de riesgo puede cargar el proceso de negocio dentro del apetito y la tolerancia fijados por la alta gerencia. Eso incluye proponer una respuesta, financiarla, aceptar un nivel residual cuando está autorizado y traer la decisión de vuelta cuando cambian las condiciones. El rol pertenece cerca del resultado de negocio, no automáticamente al equipo de tecnología. La jefa de siniestros posee el fraude en pagos porque posee el proceso de siniestros y la promesa al cliente. El equipo de infraestructura puede poseer los sistemas que procesan pagos, pero no posee la pérdida de negocio por un siniestro fraudulento.
+Un dueño del riesgo decide qué nivel de riesgo puede cargar el proceso de negocio dentro del apetito y la tolerancia fijados por la alta gerencia. Eso incluye proponer una respuesta, financiarla, aceptar un nivel residual cuando está autorizado y traer la decisión de vuelta cuando cambian las condiciones. El rol pertenece cerca del resultado de negocio, no automáticamente al equipo de tecnología. La jefa de siniestros posee el fraude en pagos porque posee el proceso de siniestros y la promesa al cliente. El equipo de infraestructura puede poseer los sistemas que procesan pagos, pero no posee la pérdida de negocio por un siniestro fraudulento.
 
-Un dueño de riesgo necesita tres cosas para hacer el trabajo: autoridad para cambiar o detener la actividad, acceso al presupuesto que requiere la respuesta y una vista clara de la exposición en términos de negocio. Si falta una de las tres, la asignación está incompleta. Una falla común es nombrar a un gerente como dueño del riesgo mientras el presupuesto y el diseño del servicio están en otra división. El gerente se convierte entonces en un registrador de riesgos y no en quien decide.
+Un dueño del riesgo necesita tres cosas para hacer el trabajo: autoridad para cambiar o detener la actividad, acceso al presupuesto que requiere la respuesta y una vista clara de la exposición en términos de negocio. Si falta una de las tres, la asignación está incompleta. Una falla común es nombrar a un gerente como dueño del riesgo mientras el presupuesto y el diseño del servicio están en otra división. El gerente se convierte entonces en un registrador de riesgos y no en quien decide.
 
 ## Qué entrega un dueño de control
 
@@ -38,7 +38,7 @@ La propiedad del control sigue al control, no al organigrama. Un control que cor
 
 ## Un ejemplo trabajado: mapear un riesgo a sus controles
 
-El riesgo de fraude en pagos de la aseguradora tiene un dueño de riesgo y varios dueños de control. La tabla muestra cómo el registro los separa.
+El riesgo de fraude en pagos de la aseguradora tiene un dueño del riesgo y varios dueños de control. La tabla muestra cómo el registro los separa.
 
 | Elemento | Dueño | Decisión o entregable | Evidencia |
 |---|---|---|---|

@@ -5,19 +5,19 @@ lang: es
 title: "Conceptos de evaluación de riesgos y los estándares que los respaldan"
 summary: "Define la evaluación de riesgos, la separa de actividades relacionadas y muestra cómo los métodos de evaluación, los criterios y los informes encajan en toda una organización."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 :::brief Las tres puntuaciones de riesgo de Solstice Bank
 
-El comité de riesgos del consejo de Solstice Bank recibe tres documentos sobre la nueva plataforma de préstamos en línea. Auditoría interna califica el riesgo de la plataforma como medio, un cuestionario de proveedor devuelve una puntuación alta y la revisión técnica del equipo de seguridad la califica como baja porque la mayoría de los controles están configurados. El comité pregunta cuál número es correcto. El director de riesgos descubre que los tres equipos usaron definiciones de probabilidad, escalas de impacto y supuestos de alcance distintos.
+El comité de riesgos de la junta de Solstice Bank recibe tres documentos sobre la nueva plataforma de préstamos en línea. Auditoría interna califica el riesgo de la plataforma como medio, un cuestionario de proveedor devuelve una puntuación alta y la revisión técnica del equipo de seguridad la califica como baja porque la mayoría de los controles están configurados. El comité pregunta cuál número es correcto. El director de riesgos descubre que los tres equipos usaron definiciones de probabilidad, escalas de impacto y supuestos de alcance distintos.
 
 :::
 
 ## Qué es la evaluación de riesgos y qué no es
 
-El glosario de NIST define la evaluación de riesgos como un examen sistemático del riesgo mediante procesos, métodos y herramientas disciplinados. La definición es deliberadamente amplia sobre el método y estrecha sobre el propósito. Una evaluación existe para dar a quienes deciden una visión estructurada del riesgo que les permita priorizar y elegir una respuesta.
+El glosario de NIST llama a la evaluación de riesgos una mirada sistemática al riesgo que se apoya en procesos, métodos y herramientas disciplinados. La definición es deliberadamente amplia sobre el método y estrecha sobre el propósito. Una evaluación existe para dar a quienes deciden una visión estructurada del riesgo que les permita priorizar y elegir una respuesta.
 
 No es una auditoría, un escaneo ni una lista de verificación de cumplimiento. Una auditoría da una opinión independiente sobre el diseño y la operación de controles, un escáner reporta hallazgos técnicos y una revisión de cumplimiento pregunta si se cumple un requisito. Cada una puede alimentar una evaluación, y ninguna reemplaza el juicio sobre probabilidad, impacto y consecuencia de negocio.
 
@@ -25,15 +25,15 @@ La distinción importa cuando el comité pregunta cuál número es correcto. Los
 
 ## Los tres niveles de evaluación
 
-NIST SP 800-30 sitúa las evaluaciones de riesgos en los tres niveles de la jerarquía de gestión de riesgos. Los niveles no son una línea de reporte. Son niveles de análisis, y cada nivel responde a una pregunta distinta.
+NIST SP 800-30 sitúa las evaluaciones de riesgos en cada uno de los tres niveles de la jerarquía de gestión de riesgos. Los niveles no son una línea de reporte. Son niveles de análisis, y cada nivel responde a una pregunta distinta.
 
 | Nivel | Pregunta central | Responsable típico | Resultado |
 |---|---|---|---|
-| Organización | ¿Cómo se compara la cartera de riesgos con la estrategia y el apetito? | Consejo, director de riesgos, función de riesgos | Perfil de riesgo, visión agregada, decisiones de apetito |
+| Organización | ¿Cómo se compara la cartera de riesgos con la estrategia y el apetito? | Junta, director de riesgos, función de riesgos | Perfil de riesgo, visión agregada, decisiones de apetito |
 | Misión o proceso de negocio | ¿Qué procesos dependen de qué sistemas y qué ocurre si fallan? | Responsable del proceso de negocio | Evaluación de riesgo del proceso, visión de impacto y dependencia |
 | Sistema de información | ¿Cómo podría comprometerse este sistema y qué controles reducen el riesgo? | Responsable del sistema, equipo de seguridad | Evaluación de riesgo del sistema, recomendaciones de controles, insumo de autorización |
 
-Una evaluación de sistema que nunca llega al nivel de proceso de negocio describe debilidades técnicas sin una consecuencia de negocio. Una evaluación de proceso que nunca llega al nivel de sistema describe una dependencia sin una decisión de control. NIST SP 800-30 enmarca el resultado como información que los líderes senior pueden usar para determinar cursos de acción apropiados frente a los riesgos identificados.
+Una evaluación de sistema que nunca llega al nivel de proceso de negocio describe debilidades técnicas sin una consecuencia de negocio. Una evaluación de proceso que nunca llega al nivel de sistema describe una dependencia sin una decisión de control. NIST SP 800-30 enmarca el resultado como información que los líderes senior pueden usar para elegir qué hacer frente a los riesgos que han identificado.
 
 ## Métodos cualitativos, cuantitativos y semicuantitativos
 
@@ -63,11 +63,11 @@ Los tres métodos llevan a la misma prioridad: tratar el riesgo antes del lanzam
 
 ## Qué aportan los estándares y los marcos
 
-NIST SP 800-30 aporta orientación para realizar evaluaciones de riesgos. NIST SP 800-37 describe el Marco de Gestión de Riesgos, un proceso disciplinado, estructurado y flexible para gestionar el riesgo de seguridad y privacidad, con pasos que incluyen categorización, selección, implementación y evaluación de controles, autorizaciones de sistemas y controles comunes, y monitoreo continuo. NIST SP 800-39 enmarca el trabajo como un programa integrado y de toda la organización para gestionar el riesgo de seguridad de la información.
+NIST SP 800-30 da orientación sobre cómo realizar evaluaciones de riesgos. NIST SP 800-37 expone el Marco de Gestión de Riesgos, un proceso repetible pero adaptable con una estructura clara para manejar el riesgo de seguridad y privacidad. Sus pasos van desde categorizar sistemas hasta elegir, aplicar y evaluar controles, autorizar sistemas y controles compartidos, y monitorear de forma continua. NIST SP 800-39 trata el trabajo como un solo programa que abarca toda la organización y gobierna el riesgo de seguridad de la información.
 
 Estos documentos no producen una puntuación. Dan un vocabulario, una secuencia y expectativas sobre roles; el método todavía debe calibrarse localmente. Un marco indica categorizar un sistema y seleccionar controles, no si la probabilidad de un escenario de fraude es de 10 o 30 por ciento.
 
-Los marcos difieren en énfasis. El Marco de Gestión de Riesgos de NIST está ligado a la autorización y el monitoreo continuo. El marco Risk IT de ISACA llena la brecha entre conceptos genéricos de gestión de riesgos y la gestión detallada del riesgo de TI. Lo que importa es que la asignación entre marcos esté documentada para que un control seleccionado en uno se pueda rastrear hasta un objetivo en otro.
+Los marcos difieren en énfasis. El Marco de Gestión de Riesgos de NIST está ligado a la autorización y el monitoreo continuo. El marco Risk IT de ISACA tiende un puente entre las ideas amplias de gestión de riesgos y los detalles de la gestión del riesgo de TI. Lo que importa es que la asignación entre marcos esté documentada para que un control seleccionado en uno se pueda rastrear hasta un objetivo en otro.
 
 ## Conceptos que tropiezan a equipos experimentados
 

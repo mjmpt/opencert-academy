@@ -1,0 +1,43 @@
+id: crisc-q-0252
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Harborview Credit Union buys an endpoint protection product through a regional reseller. The reseller answers the security questionnaire and signs the contract, but a separate firm builds and updates the product and the reseller will not name it. The contract gives Harborview audit rights over the reseller only."
+question: "What should the risk practitioner recommend before the renewal?"
+options:
+- id: a
+  text: "Identify the firm that builds the product and obtain evidence or flow-down audit rights."
+- id: b
+  text: "Ask the reseller to move the product's update servers into Harborview's country."
+- id: c
+  text: "Replace the questionnaire with a penetration test of the reseller's office network."
+- id: d
+  text: "Accept the reseller's answers because the contract holds the reseller accountable."
+answer:
+- a
+explanation:
+  correct: "The reseller is only the direct supplier. A different firm builds and updates the product, and the audit rights stop at the reseller, so the credit union needs to know that firm and hold evidence or flow-down terms that reach it."
+  wrong:
+    b: "Moving update servers changes location but not who builds the code or who can be audited. The missing visibility is into the developer."
+    c: "A penetration test of the reseller's office network says nothing about the product's build and update pipeline or the firm behind it."
+    d: "The contract makes the reseller accountable for its own answers. It does not cover the firm that builds and updates the product, which the reseller will not name."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vendor/supply chain risk management
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

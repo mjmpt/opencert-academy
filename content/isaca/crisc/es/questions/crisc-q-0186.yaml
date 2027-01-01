@@ -1,0 +1,24 @@
+id: crisc-q-0186
+exam: crisc
+lang: es
+scenario: "Meadowbrook Water designa a su directora de servicio al cliente como dueña del riesgo de una interrupción del sistema de facturación. Ella tiene autoridad presupuestaria y puede escalar al director ejecutivo, pero su informe mensual solo da un recuento de interrupciones sin duración, clientes afectados ni causa."
+question: "¿Qué debe validar el analista de riesgo sobre esta asignación?"
+options:
+- id: a
+  text: "Si la dueña recibe evidencia con el detalle suficiente para juzgar el riesgo."
+- id: b
+  text: "Si el recuento de interrupciones supera el umbral de reporte a la junta cada mes."
+- id: c
+  text: "Si el equipo de facturación realiza conciliaciones diarias."
+- id: d
+  text: "Si la dueña ha firmado el registro de riesgos actual."
+explanation:
+  correct: "Validar a un dueño incluye comprobar que la persona puede ver la exposición con suficiente detalle para tomar una decisión de riesgo. Un recuento mensual sin duración, impacto en clientes ni causa no permite a la directora cuestionar la evaluación ni elegir una respuesta."
+  wrong:
+    b: "Un umbral de reporte decide quién se entera del riesgo. No muestra si la dueña designada puede entenderlo y actuar sobre él."
+    c: "Las conciliaciones diarias son una cuestión de control operativo. La brecha aquí es la evidencia que recibe la dueña del riesgo, no quién ejecuta el control."
+    d: "Una firma registra la asignación. La validación pregunta si la dueña tiene la información y la autoridad detrás de ella, no si un formulario está firmado."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

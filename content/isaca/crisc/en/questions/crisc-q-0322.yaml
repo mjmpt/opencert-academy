@@ -1,0 +1,43 @@
+id: crisc-q-0322
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "After a reorganization, Cranleigh Water Authority names its new billing operations manager as risk owner for meter data tampering. The manager can change billing procedures and approve budget, but no one has walked through the risk with her. In her first review she cannot describe the threat path, the current controls, or the last test result."
+question: "What should the risk practitioner do next?"
+options:
+- id: a
+  text: "Close the risk entry until the manager completes a security certification."
+- id: b
+  text: "Record the assignment as complete because the manager holds the needed authority and budget."
+- id: c
+  text: "Validate the assignment through a walkthrough and confirm her acceptance in writing."
+- id: d
+  text: "Move the risk to the chief information officer because the manager lacks understanding."
+answer:
+- c
+explanation:
+  correct: "A name on the register is not validation. The practitioner should walk the manager through the exposure, controls, and evidence, confirm she accepts the role in writing, and revisit the assignment as the process changes."
+  wrong:
+    a: "A certification is not the test of ownership. The test is whether the named person understands the risk and can act on it."
+    b: "Authority and budget are necessary, but the assignment is not validated until the owner can describe the exposure and the controls she is accountable for."
+    d: "Moving the risk avoids the gap instead of fixing it. The first step is to validate the assignment and clarify the delegation if it fails."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control ownership"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "risk executive function"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

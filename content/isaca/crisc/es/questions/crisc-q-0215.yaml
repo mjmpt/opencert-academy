@@ -1,0 +1,24 @@
+id: crisc-q-0215
+exam: crisc
+lang: es
+scenario: "Un analista de riesgo en Saltmere Marine revisa un escaneo que encuentra un dispositivo VPN sin parche. El analista abre una entrada de evento de riesgo titulada parche de VPN faltante y registra la fecha del escaneo como la fecha del evento. La entrada declara que no ha ocurrido intrusión ni interrupción."
+question: "¿Por qué la entrada está mal clasificada como evento de riesgo?"
+options:
+- id: a
+  text: "La entrada debe registrar solo intrusiones materializadas porque los eventos potenciales no son eventos de riesgo."
+- id: b
+  text: "El evento debe dividirse en una entrada por cada identificador de vulnerabilidad del escaneo."
+- id: c
+  text: "La entrada debe nombrar al proveedor de VPN como dueño del riesgo antes de describir el evento."
+- id: d
+  text: "El parche faltante es una vulnerabilidad, mientras que el evento es la intrusión o interrupción que podría habilitar."
+explanation:
+  correct: "Una vulnerabilidad es una debilidad que una amenaza podría explotar. El evento de riesgo es lo que podría suceder a causa de ella, como acceso no autorizado por la VPN o una interrupción del servicio, así que la brecha de parche pertenece al campo de causa."
+  wrong:
+    a: "Los eventos de riesgo incluyen ocurrencias materializadas y potenciales. Excluir los eventos potenciales elimina información de alerta temprana del registro."
+    b: "Dividir por identificador crea ruido. La entrada debe describir el tipo de evento, la causa y el impacto, con los identificadores como evidencia."
+    c: "Asignar un dueño es parte de una entrada de registro, pero la descripción sigue etiquetando una debilidad como el evento. El proveedor no es automáticamente el dueño del riesgo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

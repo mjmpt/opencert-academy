@@ -1,0 +1,43 @@
+id: crisc-q-0329
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Fenbrook Payments is moving its cardholder data environment to a managed Kubernetes service. The platform engineers need a consensus-built checklist of cluster settings they can apply and measure before the first release, while the company's governance model and control catalog are already in place."
+question: "Which resource best fits the team's need?"
+options:
+- id: a
+  text: "The company's incident response plan."
+- id: b
+  text: "The CIS Benchmark for the Kubernetes platform."
+- id: c
+  text: "The COBIT governance objectives for the enterprise."
+- id: d
+  text: "The NIST SP 800-53 control catalog as a step-by-step cluster guide."
+answer:
+- b
+explanation:
+  correct: "CIS Benchmarks are product-focused configuration baselines built through consensus. They give the platform team specific cluster settings to apply and measure for Kubernetes."
+  wrong:
+    a: "An incident response plan describes how to handle an incident. It does not provide hardening settings for a cluster."
+    c: "COBIT provides governance and management objectives. It helps direct and monitor technology, not configure a Kubernetes cluster."
+    d: "NIST SP 800-53 is a catalog of controls organized by family. It is flexible and customizable, but not a step-by-step guide for a specific product."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks
+  checked: '2027-01-01'
+  expect:
+  - "cis benchmarks"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

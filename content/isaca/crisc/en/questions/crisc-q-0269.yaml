@@ -1,0 +1,48 @@
+id: crisc-q-0269
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Ridgeline Transit Authority's action plan to replace end-of-support fare gates will take 14 months. In the meantime the risk owner adds cameras and a daily inspection. The owner asks to close the risk entry because exposure is now lower."
+question: "What is the right response to the owner's request?"
+options:
+- id: a
+  text: "Close the risk entry because the interim controls reduce exposure below tolerance for the remaining term."
+- id: b
+  text: "Remove the replacement milestone and record the cameras as the permanent response."
+- id: c
+  text: "Transfer the risk to the gate vendor and cancel the remaining action plan."
+- id: d
+  text: "Keep the risk open, record the interim controls, and track the replacement plan and residual risk."
+answer:
+- d
+explanation:
+  correct: "Interim controls lower exposure while the planned treatment is still being implemented. The risk stays open until the response is complete and residual risk is shown to be within tolerance, with the interim measures recorded in the plan."
+  wrong:
+    a: "Lower exposure is not completion. Closing the entry would hide that the root cause, unsupported gates, remains and that the planned treatment is still running."
+    b: "Cameras and inspections are temporary measures, not the replacement of the unsupported gates. Removing the milestone drops the commitment that addresses the risk."
+    c: "The authority still owns the risk of its fare gates. A vendor contract does not remove the need to track the action plan and validate completion."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "residual risk the remaining risk after management has implemented a risk response"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -31,8 +31,8 @@ sources:
       - "risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated"
       - "risk evaluation the process of comparing estimated risk against given risk criteria to determine the significance of the risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -47,9 +47,9 @@ Northgrid Power plans to replace the remote terminal units on its transmission n
 
 A risk analysis method is a set of rules for turning uncertainty into a statement someone can act on. The method should match the decision. A team choosing between two office locations needs a quick comparison. A board approving a fifteen-year grid investment needs estimates that can be challenged and compared with financial figures. A regulator asking about a safety scenario needs the assumptions, sources, and range behind the answer.
 
-NIST SP 800-30 provides guidance for conducting risk assessments of federal information systems and organizations, and it places assessments at all three tiers of the risk management hierarchy. Its stated purpose is to give senior leaders and executives the information they need to choose a course of action in response to identified risks. That purpose is a useful test for any method: does the output tell a decision maker what changes if they choose one option over another?
+NIST SP 800-30 offers guidance on how to assess risk in federal information systems and organizations, and it places assessments at all three tiers of the risk management hierarchy. Its stated purpose is to give senior leaders and executives the information they need to choose a course of action in response to identified risks. That purpose is a useful test for any method: does the output tell a decision maker what changes if they choose one option over another?
 
-NIST also describes risk assessment as a systematic examination of risk using disciplined processes, methods, and tools. Systematic means the steps are repeatable and the assumptions are visible. A method that produces a different answer depending on who runs the workshop is not disciplined, even if the workshop is lively.
+NIST also calls risk assessment a systematic examination of risk that relies on disciplined processes, methods, and tools. Systematic means the steps are repeatable and the assumptions are visible. A method that produces a different answer depending on who runs the workshop is not disciplined, even if the workshop is lively.
 
 ## Three families of method
 
@@ -61,7 +61,7 @@ Most methods fit into three families, with hybrids in between. The table compare
 | Semi-quantitative | Scores built from ranked scales, often multiplied or weighted | Comparing risks across a portfolio with limited data | Scales imply precision they do not have if the anchors are vague |
 | Quantitative | Estimated frequency and loss, often as ranges and expected values | Major investments, insurance, regulatory questions | Needs data and calibrated estimates; false precision is a risk |
 
-The ISACA glossary defines risk analysis as a process that estimates the frequency and magnitude of IT risk scenarios. That definition applies to all three families. The difference is the form of the estimate: a label, a score, or a distribution. Whichever form you choose, the analysis should state what the frequency estimate means, events per year or a probability over a period, and what the magnitude covers, such as direct cost, downtime, regulatory penalty, or harm.
+The ISACA glossary defines risk analysis as a process for estimating how often IT risk scenarios occur and how large their effect would be. That definition applies to all three families. The difference is the form of the estimate: a label, a score, or a distribution. Whichever form you choose, the analysis should state what the frequency estimate means, events per year or a probability over a period, and what the magnitude covers, such as direct cost, downtime, regulatory penalty, or harm.
 
 ## Scenario analysis: describing frequency and magnitude
 

@@ -1,0 +1,24 @@
+id: crisc-q-0341
+exam: crisc
+lang: es
+scenario: "Mirefield Health Group está pilotando un asistente de triaje con IA para sus clínicas de atención urgente y trasladando su archivo de imágenes a una plataforma de software como servicio. El comité de riesgos pide un informe sobre ambos cambios antes de que se amplíe el piloto de la clínica y comience el corte del archivo."
+question: "¿Qué enfoque de informe encaja mejor con estos riesgos emergentes?"
+options:
+- id: a
+  text: "Posponer el informe hasta que el piloto haya funcionado un año y se puedan recopilar datos de incidentes."
+- id: b
+  text: "Asignar a cada cambio una sola puntuación numérica de riesgo de la tabla de pérdidas existente e informar ambos en el mapa de calor estándar."
+- id: c
+  text: "Informar el caso de uso, la señal, los supuestos, el indicador vigilado y el disparador, con un nivel de confianza declarado."
+- id: d
+  text: "Informar solo la certificación de seguridad del proveedor y el presupuesto del proyecto, porque todavía no existen datos de pérdidas."
+explanation:
+  correct: "El informe de riesgos emergentes debe hacer útil la incertidumbre. Para cada cambio, el comité necesita el caso de uso, la señal que motivó la atención, los supuestos detrás de la vista, el indicador que se vigila, el disparador que cambia la respuesta y un nivel de confianza en palabras sencillas. Eso basta para decidir si ampliar el piloto o pausar el corte."
+  wrong:
+    a: "Esperar un año deja las decisiones de ampliación y corte sin una vista de riesgo. El informe de riesgos emergentes existe para sustentar decisiones antes de que lleguen los datos de incidentes."
+    b: "La tabla de pérdidas existente no describe un asistente de triaje con IA ni una migración de archivo de imágenes. Forzar una puntuación numérica en el mapa de calor presenta una conjetura como riesgo medido."
+    d: "Una certificación de proveedor y un presupuesto describen el estado y el costo del proveedor, no el riesgo creado por la herramienta de triaje o la migración de datos."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

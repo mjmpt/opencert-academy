@@ -30,8 +30,8 @@ sources:
     expect:
       - "a form of risk assessment that models aspects of the attack and defense sides of a logical entity"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -44,7 +44,7 @@ Meridian Water Authority serves 380,000 households. It is launching a customer p
 
 ## Threat modeling begins with scope and boundaries
 
-NIST SP 800-154 defines threat modeling as a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity. The entity can be a piece of data, an application, a host, a system, or an environment. That list is a warning against modeling "the organization" in one sitting. Choose a boundary you can draw and defend.
+NIST SP 800-154 treats threat modeling as a kind of risk assessment. It looks at how attackers and defenders behave around one specific logical entity, whether the subject is a single data item, an application, a host machine, a system, or a wider environment. That list is a warning against modeling "the organization" in one sitting. Choose a boundary you can draw and defend.
 
 For Meridian, the logical entity is the portal and the data it touches: resident identity data, usage history, bank account details, and payment tokens. The model starts with a data flow diagram. Show where data enters, where it is stored, which services read it, and where it leaves for the billing platform. Mark each trust boundary where the level of control or trust changes.
 
@@ -55,7 +55,7 @@ Data-centric threat modeling starts from the data: ask which data would matter i
 Work through the portal in four steps.
 
 1. Draw the data flows and mark trust boundaries. Include the mobile app, the API gateway, the portal database, the billing adapter, the identity provider, and the payment processor.
-2. For each flow, ask what an attacker would try to do to the data. The common questions are spoofing, tampering, disclosure, denial, and repudiation.
+2. For each flow, ask what an attacker would try to do to the data. The common questions are spoofing, tampering, disclosure, denial, repudiation, and elevation of privilege.
 3. Record the controls that already exist on the flow, such as token validation, encryption, rate limiting, or logging.
 4. Turn each gap into a threat statement with an actor, a path, and a consequence, then decide whether to treat, monitor, or accept it.
 
@@ -71,7 +71,7 @@ The penetration test found two low issues in the user interface. The model found
 
 ## Using ATT&CK to test the model against real adversary behavior
 
-MITRE ATT&CK is a knowledge base of adversary tactics and techniques based on real-world observations. Its value to a threat model is not a longer checklist. It is a way to ask how a motivated actor would move through the paths already drawn. Start with the actor and the asset, then pick the techniques that fit the path. Do not start with every technique in the matrix.
+MITRE ATT&CK catalogs the tactics and techniques that adversaries use, drawn from observations of real activity. Its value to a threat model is not a longer checklist. It is a way to ask how a motivated actor would move through the paths already drawn. Start with the actor and the asset, then pick the techniques that fit the path. Do not start with every technique in the matrix.
 
 For Meridian, three paths deserve attention. An attacker could obtain a resident's credentials through a phishing page that copies the portal login. An attacker could use a valid API token to enumerate account numbers if the gateway does not limit requests. An attacker could move from a compromised vendor account into the billing adapter if the vendor has remote access. Each path maps to techniques in ATT&CK and produces a question about telemetry: would the organization see the login from a new device, the enumeration pattern, or the vendor session?
 
@@ -121,6 +121,6 @@ A threat model that tries to cover the whole enterprise produces a diagram that 
 
 ## Back to Meridian's launch review
 
-The threat model adds three items to the launch plan. The billing adapter must verify the caller identity and log each change. The gateway must limit account enumeration and alert on unusual patterns. The payment processor must provide tokenization evidence before the portal handles live card data.
+The launch plan has four actions. The gateway adds an anomaly check for sessions from new devices and for bank-detail changes. It also limits account enumeration and alerts on unusual patterns. The billing adapter validates signed requests and keeps an audit log. The payment processor must provide tokenization evidence before the portal handles live card data.
 
-The project board keeps the launch date and attaches the three conditions. The risk register entry names the model version, the gaps, and the owners who accepted them.
+The project board keeps the launch date only with these four conditions attached. The risk register names the model version, the gaps, and the owners responsible for addressing them.

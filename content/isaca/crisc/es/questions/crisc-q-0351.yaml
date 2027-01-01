@@ -1,0 +1,24 @@
+id: crisc-q-0351
+exam: crisc
+lang: es
+scenario: "Brightwater Software actualiza su entorno de pruebas con una copia de la base de datos de clientes de producción. Desarrolladores y contratistas consultan nombres, direcciones y notas de soporte reales libremente mientras construyen nuevas funciones."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Dar acceso de solo lectura a los desarrolladores y eliminar las cuentas de contratistas."
+- id: b
+  text: "Mover el entorno de pruebas a la misma red que producción."
+- id: c
+  text: "Cifrar la base de datos de pruebas y mantener los registros de producción en su lugar."
+- id: d
+  text: "Reemplazar los registros de producción en los datos de prueba con datos enmascarados o sintéticos."
+explanation:
+  correct: "Una copia de prueba de datos de producción sigue siendo información personal y conlleva la misma exposición. La organización debe usar registros enmascarados o sintéticos en entornos que no son de producción, conservar el mínimo de datos necesario para las pruebas y confirmar que las copias se actualizan y destruyen según el calendario de retención."
+  wrong:
+    a: "El acceso de solo lectura sigue exponiendo los registros a personas que no los necesitan para la prueba. Eliminar solo las cuentas de contratistas no corrige la copia de datos de producción."
+    b: "Colocar pruebas junto a producción aumenta el radio de impacto de un compromiso del entorno de pruebas. No aborda los datos personales innecesarios en la copia."
+    c: "El cifrado reduce una exposición, pero los registros reales de clientes siguen disponibles para un grupo amplio de desarrolladores y contratistas. El propósito y el acceso siguen incumpliendo la regla del ciclo de vida de los datos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

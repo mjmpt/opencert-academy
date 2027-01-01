@@ -25,15 +25,15 @@ sources:
       - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
       - "cyber resiliency engineering"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
 
 :::brief Meridian Health's three-day recovery
 
-A ransomware incident takes the scheduling and records portal of Meridian Health offline on a Friday night. The disaster recovery plan lists a four-hour recovery time objective for both services. The team spends Saturday rebuilding from backups and discovers that a restore takes nine hours, and that the identity provider used by the portal is not in the plan at all. Service returns on Monday morning. The board asks a simple question: the plan promised four hours, so why did patients wait three days? The risk practitioner is asked to explain the gap and to make sure the next incident has a credible answer.
+A ransomware incident takes the scheduling and records portals of Meridian Health offline on Friday night. The disaster recovery plan lists a four-hour recovery time objective for scheduling and an eight-hour objective for records. The team restores the records portal from backup in five hours and the scheduling portal in nine hours, but both portals depend on an identity provider that the plan never listed. Its recovery completes on Monday morning, so patients wait three days. The board asks a simple question: the plan promised hours, so why did patients wait three days? The risk practitioner is asked to explain the gap and to make sure the next incident has a credible answer.
 
 :::
 
@@ -47,7 +47,7 @@ Two terms carry most of the weight. The recovery time objective (RTO) is the max
 
 ## Contingency planning is a family of plans, not one document
 
-NIST SP 800-34 describes the purpose, process, and format of information system contingency planning and explains how that planning relates to other security and emergency management plans. The word "family" matters here. A disaster recovery plan addresses the restoration of technology. A business continuity plan describes how critical processes keep running while technology is down. An incident response plan covers detection, containment, and the early hours of an event. A contingency plan for a system ties its recovery steps and dependencies together.
+NIST SP 800-34 explains why information system contingency planning exists, how it is carried out, and how the resulting document is organized, and explains how that planning relates to other security and emergency management plans. The word "family" matters here. A disaster recovery plan addresses the restoration of technology. A business continuity plan describes how critical processes keep running while technology is down. An incident response plan covers detection, containment, and the early hours of an event. A contingency plan for a system ties its recovery steps and dependencies together.
 
 Meridian had one document labeled "DR plan" that mixed all three and owned none of them. The portal's identity provider, its network path, and its vendor support contract appeared nowhere. The team had a plan for the servers and no plan for the service.
 
@@ -55,7 +55,7 @@ Assign each plan an owner and a trigger. A useful trigger list includes a major 
 
 ## Resilience adds the ability to keep operating
 
-Recovery asks how quickly you return to normal. Resilience asks how much the service can absorb before it stops. NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as work that helps a system anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises. The four verbs make a useful review checklist.
+Recovery asks how quickly you return to normal. Resilience asks how much the service can absorb before it stops. NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as work that helps a system look ahead, hold out, come back, and adjust when conditions become adverse, whether the cause is stress, an attack, or a compromise. The four verbs make a useful review checklist.
 
 - Anticipate: what conditions would degrade this service, and what early signal shows them?
 - Withstand: what keeps the service usable while the event is in progress?
@@ -66,18 +66,18 @@ A hospital that runs a paper intake process during an outage is withstanding. A 
 
 ## Worked example: tiering Meridian's services
 
-Meridian's risk team rebuilds the recovery view service by service. The table records the business process, the agreed objectives, the capability the team actually has, and the decision that follows.
+Meridian's risk team rebuilds the recovery view service by service. The table records the RTO and RPO values under review, the capability the team actually has, and the decision that follows.
 
 | Service | Business process | RTO | RPO | Current capability | Decision |
 |---|---|---|---|---|---|
-| Scheduling portal | Outpatient appointments | 4 hours | 15 minutes | Backup restore takes 9 hours | Add warm standby and retest |
-| Records portal | Clinical notes access | 8 hours | 1 hour | Restore verified in 5 hours | Keep, fix identity dependency |
+| Scheduling portal | Outpatient appointments | 4 hours | 15 minutes | Backup restore takes 9 hours; sign-in waits on the identity provider until Monday | Add warm standby, fix identity dependency, retest |
+| Records portal | Clinical notes access | 8 hours | 1 hour | Restore 5 hours; sign-in waits on the identity provider until Monday | Fix identity dependency, add it to plan and test |
 | Payroll | Staff pay | 24 hours | 24 hours | Vendor hosted, daily export | Confirm vendor recovery terms |
 | Billing | Claims submission | 12 hours | 4 hours | Manual workaround exists | Document workaround and train |
 
-The scheduling row explains the board's question. The service had an RTO of four hours and a restore capability of nine hours. The gap is five hours, and no amount of practice on a laptop closes it. The team compares three options: build a warm standby, replicate data to a second site, or ask the business to accept a longer RTO. Each option has a cost and a residual risk. The business owner chooses the warm standby and signs the funding request.
+The scheduling row explains the five-hour restore gap; the identity dependency explains the rest of the wait. The service had an RTO of four hours and a restore capability of nine hours. The gap is five hours, and no amount of practice on a laptop closes it. Even a perfect restore would have left the portal unusable until the identity provider returned, because the plan never listed it as a dependency. The team compares three options: build a warm standby, replicate data to a second site, or ask the business to accept a longer RTO. Each option has a cost and a residual risk. The business owner chooses the warm standby and signs the funding request.
 
-The records row shows a different pattern. The restore itself met the objective, but the identity dependency would have added hours if it had not been discovered during the test. The fix is to add the dependency to the plan and to the test script, not to change the RTO.
+The records row shows a different pattern. The restore itself took five hours, inside its eight-hour objective, but the identity dependency kept the portal unusable until Monday, so the service missed the objective end to end. The fix is to add the dependency to the plan and the test script and to set a recovery objective for the identity provider, not to change the records RTO.
 
 ## Test the recovery path, not the plan document
 
@@ -101,6 +101,6 @@ Technology resilience and disaster recovery only make sense against business imp
 
 ## Back to Meridian's board question
 
-The risk practitioner returns to the board with a one-page view. The four-hour objective for scheduling was never agreed with the outpatient director and was not achievable with the current backup design. The nine-hour restore is measured, the identity dependency is documented, and the warm standby has an owner, a budget, and a retest date. Records can meet its objective once the dependency is added to the plan. Payroll and billing have workarounds that staff have practiced.
+The risk practitioner returns to the board with a one-page view. The outpatient director reviews and signs the four-hour scheduling RTO as the business objective; the restore evidence shows current capability is nine hours, and the identity dependency delays service until Monday. The warm standby has an owner, a budget, and a retest date to close that gap. The records owner confirms the eight-hour RTO, which the service missed end to end because of the identity dependency; the plan now includes that dependency and a recovery objective for it. Billing has a manual workaround that staff have practiced, and payroll is confirming vendor recovery terms against a tested daily export.
 
 The board does not get a promise that the next incident will take four hours. It gets something more useful: a measured recovery capability, a clear owner for the remaining gap, and evidence that the gap is being closed. That is what resilience looks like on a page a board can read.

@@ -1,0 +1,24 @@
+id: crisc-q-0333
+exam: crisc
+lang: es
+scenario: "Un informe trimestral de riesgos de terceros indica que los hallazgos críticos de proveedores disminuyeron un 30 por ciento. El analista luego se entera de que una región pasó de una escala de cinco puntos a una de tres, dos proveedores no han informado y un hallazgo aparece con dos identificadores de proveedor."
+question: "¿Cómo debe tratar el analista la mejora informada?"
+options:
+- id: a
+  text: "Como no verificada hasta que los datos se reformulen con un método consistente, se concilien para completitud y se dedupliquen."
+- id: b
+  text: "Como válida porque el informe usó los envíos proporcionados por cada región sin ajuste, conciliación ni seguimiento."
+- id: c
+  text: "Como válida si la región que cambió su método se retira de la comparación para este período."
+- id: d
+  text: "Como un problema menor de datos que no afecta la decisión de la junta ni la dirección de la tendencia."
+explanation:
+  correct: "Un movimiento en un total informado solo tiene sentido cuando el método, el alcance y la población son consistentes. El analista debe reformular la región cambiada con un método común, dar seguimiento a los envíos faltantes, fusionar el hallazgo duplicado y luego recalcular. La conclusión puede cambiar en cualquier dirección."
+  wrong:
+    b: "Usar los envíos tal como se proporcionaron es la fuente del error. La validación existe para probar los envíos contra definiciones y registros de origen."
+    c: "Retirar la región elimina exposición real de la vista. Reformularla mantiene completa la comparación."
+    d: "Los problemas afectan la dirección y el tamaño del cambio, que es exactamente lo que se pide a la junta creer."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

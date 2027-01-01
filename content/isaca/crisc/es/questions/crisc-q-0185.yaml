@@ -1,0 +1,24 @@
+id: crisc-q-0185
+exam: crisc
+lang: es
+scenario: "En Silverbrook Hospital, el líder de operaciones de TI ejecuta la copia de seguridad nocturna de los registros de pacientes y también firma la atestación trimestral de que el control de copias de seguridad funcionó de forma eficaz. La auditoría interna no encuentra una revisión independiente de las pruebas de restauración."
+question: "¿Qué debilidad debe informar el profesional de riesgo?"
+options:
+- id: a
+  text: "La atestación se firma demasiado pronto después del cierre del trimestre."
+- id: b
+  text: "La programación de copias de seguridad se ejecuta fuera de la ventana de cambios."
+- id: c
+  text: "La misma persona opera el control y da fe de él."
+- id: d
+  text: "El hospital usa una tecnología de copias de seguridad obsoleta."
+explanation:
+  correct: "Una atestación de control debe venir de alguien independiente del trabajo que se atestigua. Cuando el operador también firma la declaración de eficacia, el hospital no tiene una verificación separada de si las restauraciones se ejecutaron y tuvieron éxito."
+  wrong:
+    a: "El momento de la firma no crea la brecha. Incluso una atestación oportuna del operador carece de evidencia independiente."
+    b: "El escenario no dice nada sobre la ventana de cambios. El defecto es quién ejecuta y quién atestigua, no cuándo se ejecuta la tarea."
+    d: "La tecnología no se describe como obsoleta. El problema es el conflicto entre operar la copia de seguridad y juzgar su eficacia."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0241
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Quillford Insurance has estimated claims fraud at 0.6 events per year for three years. This year a new claims platform doubled transaction volume and removed a manual review step, but the analyst records 0.62 events per year because it is close to last year's figure. The committee asks whether the estimate reflects the new environment."
+question: "Which issue should the practitioner raise about the estimate?"
+options:
+- id: a
+  text: "It is anchored on last year's figure; build a fresh range from current data."
+- id: b
+  text: "It is properly conservative because it stays close to the proven baseline."
+- id: c
+  text: "It should be converted to a heatmap before the committee can judge it."
+- id: d
+  text: "It should be averaged with the vendor's published fraud rate."
+answer:
+- a
+explanation:
+  correct: "An estimate that starts from last year's number and moves only a little is anchored to the old environment. Doubling volume and removing a manual review changed the inputs, so the team should build an independent range from current evidence and compare it with past outcomes."
+  wrong:
+    b: "Staying near the baseline is not conservative when the underlying volume and controls changed. It repeats an old assumption."
+    c: "A heatmap is a presentation format. It cannot repair an estimate built from stale inputs."
+    d: "A vendor's published rate comes from a different population and control set. Averaging it with the old figure still avoids the current data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - guidance for conducting risk assessments
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

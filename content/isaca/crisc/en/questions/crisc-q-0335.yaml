@@ -1,0 +1,48 @@
+id: crisc-q-0335
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "At Vellacourt Insurance, the key risk indicator for customer data breach risk has been red for four consecutive months. Each monthly pack notes the red status, and the committee minutes record no decision, owner action, or request for funding. The chief risk officer asks the practitioner what to recommend."
+question: "What should the practitioner recommend?"
+options:
+- id: a
+  text: "Replace the indicator with an annual count of confirmed breaches, which is easier to act on."
+- id: b
+  text: "Escalate to the risk owner, require the agreed response and report any continued inaction."
+- id: c
+  text: "Ask the control owner to attest that the underlying data is accurate before the next meeting."
+- id: d
+  text: "Raise the threshold to the current reading so the report shows green while exposure is reviewed by the committee."
+answer:
+- b
+explanation:
+  correct: "A red indicator needs a decision. Ask the owner to document the response and deadline. Escalate unresolved breaches through the governance process so that the committee can address the exposure."
+  wrong:
+    a: "An annual incident count is lagging and less frequent. It cannot show whether current exposure is within tolerance."
+    c: "Attestation of data accuracy does not supply the missing decision. Even a perfect number with no response changes nothing."
+    d: "Raising the threshold to match the current reading hides the signal. The threshold should express tolerance, not describe the status quo."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

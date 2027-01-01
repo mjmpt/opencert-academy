@@ -1,0 +1,24 @@
+id: crisc-q-0361
+exam: crisc
+lang: es
+scenario: "Vellacott Power realiza un ejercicio de mesa para una interrupción de subestación. El facilitador se detiene en el punto donde el equipo debe decidir si notifica al regulador y pregunta quién es dueño de la decisión y qué evidencia necesita."
+question: "¿Qué brecha revela mejor este ejercicio?"
+options:
+- id: a
+  text: "El objetivo de tiempo de recuperación es inalcanzable con el sitio de respaldo actual."
+- id: b
+  text: "Los derechos de decisión y la evidencia para la notificación regulatoria no están claros."
+- id: c
+  text: "El plan de respuesta a incidentes carece de una lista de contactos actualizada del personal."
+- id: d
+  text: "El generador de respaldo no puede soportar la carga durante una interrupción prolongada."
+explanation:
+  correct: "Un ejercicio de mesa es un ejercicio basado en discusión que prueba el plan contra un escenario y expone dónde guarda silencio. Detenerse en la decisión de notificación muestra si el plan nombra quién decide y qué hechos necesita, que es una brecha que una prueba de restauración no encontraría."
+  wrong:
+    a: "Un ejercicio de discusión no restaura sistemas ni mide el tiempo de recuperación. Probar el objetivo contra el sitio de respaldo requiere una prueba de restauración o conmutación por error."
+    c: "El escenario no menciona una lista de contactos faltante. El facilitador está sondeando un punto de decisión, no verificando si los números de teléfono están actualizados."
+    d: "La capacidad del generador es una capacidad técnica que un ejercicio de mesa no mide. Se necesitaría una prueba de carga o un ejercicio de conmutación por error para evaluarla."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

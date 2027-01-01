@@ -1,0 +1,24 @@
+id: crisc-q-0350
+exam: crisc
+lang: es
+scenario: "La Autoridad de Tránsito de Fallowfield reemplaza su sistema de tarifas. El requisito escrito dice que el tope diario de tarifas se reinicia a la medianoche del calendario, y todas las pruebas pasan. Los pasajeros que viajan a las 00:30 después de un viaje nocturno son cobrados con un segundo tope, porque el negocio quería un período móvil de 24 horas."
+question: "¿Qué falla ilustra mejor esto?"
+options:
+- id: a
+  text: "Falla de validación, porque el requisito no expresó el período móvil necesario."
+- id: b
+  text: "Falla de verificación, porque el código no siguió el requisito aprobado."
+- id: c
+  text: "Falla de construcción, porque los desarrolladores ignoraron la política de tarifas en producción."
+- id: d
+  text: "Falla de despliegue, porque la versión carecía de un plan de reversión para cambios de tarifas."
+explanation:
+  correct: "El sistema cumplió el requisito escrito y pasó sus pruebas. La brecha está en el requisito mismo, que describía un reinicio por día calendario cuando el negocio necesitaba una ventana móvil de 24 horas. Eso es una falla de validación: la especificación no satisfacía la necesidad."
+  wrong:
+    b: "El código coincidía con el requisito aprobado y las pruebas lo confirmaron. La falla no es una falta de coincidencia entre construcción y diseño, sino un requisito que describía la regla equivocada."
+    c: "Nada muestra que los desarrolladores ignoraran la política. Implementaron la regla tal como estaba escrita, y las pruebas pasaron sobre esa base."
+    d: "Un plan de reversión afecta cómo se recupera una versión, no si la regla de tarifas coincide con la necesidad del negocio. El defecto está en el requisito."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

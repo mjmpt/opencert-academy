@@ -1,0 +1,24 @@
+id: crisc-q-0230
+exam: crisc
+lang: es
+scenario: "Tarnwick Utilities mantiene una sola entrada de registro para su plataforma de facturación: un ataque de ransomware o una actualización de software fallida deja la plataforma fuera de línea durante cinco días. El comité asigna una probabilidad y un impacto, y la respuesta propuesta cubre tanto copias de seguridad como pruebas de parches. Nadie puede decir qué causa impulsa la calificación."
+question: "¿Qué debe recomendar el profesional para esta entrada?"
+options:
+- id: a
+  text: "Eliminar la causa de actualización fallida porque no es un ataque malicioso."
+- id: b
+  text: "Promediar las dos causas en una sola calificación para que el comité vea una sola vista."
+- id: c
+  text: "Dividirla en dos escenarios, cada uno con su propia causa, ruta y respuesta."
+- id: d
+  text: "Mantener una sola entrada y calificarla con la más alta de las dos causas posibles."
+explanation:
+  correct: "Un escenario debe describir una ruta desde la causa hasta el evento y el impacto. El ransomware y una actualización fallida tienen probabilidades, controles y respuestas diferentes, así que una sola calificación mezcla dos preguntas que el comité no puede probar ni tratar."
+  wrong:
+    a: "Una actualización fallida es una causa plausible incluso sin un atacante. Eliminarla quita una ruta real del registro."
+    b: "Un promedio de dos causas diferentes no tiene significado. Las rutas necesitan estimaciones y respuestas separadas."
+    d: "Calificar con la causa más alta oculta la otra ruta y sus controles diferentes. El comité sigue sin poder ver qué impulsa la cifra."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

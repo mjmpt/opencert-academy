@@ -1,7 +1,7 @@
 id: crisc-q-0095
 exam: crisc
 lang: es
-scenario: "Una terminal de almacén heredada no puede soportar autenticación multifactor y el reemplazo no está financiado. La directora de seguridad de la información aprueba mantener la terminal en una red aislada con revisión diaria de registros durante 90 días. El dueño del riesgo acepta la exposición restante."
+scenario: "Una terminal de almacén heredada no puede soportar autenticación multifactor y el reemplazo no está financiado. La directora de seguridad de la información aprueba mantener la terminal en una red aislada con revisión diaria de registros durante 90 días. El dueño del riesgo acepta la exposición restante. La política interna distingue las excepciones temporales de las exenciones por requisitos no aplicables."
 question: "¿Cómo debe registrarse la aprobación?"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     b: "La brecha subyacente no se corrige con el aislamiento. Cerrar un hallazgo ocultaría que la terminal sigue sin poder cumplir el requisito."
     d: "El equipo de red opera la terminal, pero una asignación interna no mueve el riesgo a otra parte mediante un seguro o un contrato."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

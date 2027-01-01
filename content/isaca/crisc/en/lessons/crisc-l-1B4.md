@@ -27,8 +27,8 @@ sources:
     expect:
       - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -49,7 +49,7 @@ The words sound similar and are often used interchangeably in meetings. They ans
 | Risk tolerance | How much variation or exposure is acceptable for a specific risk? | Senior management, within appetite | Clinical scheduling availability must be at least 99.9 percent each month | A threshold, metric, and escalation point |
 | Risk capacity | How much loss can we bear before our continued existence is at risk? | Board, derived from capital and obligations | A loss above a stated amount would breach a lending covenant | The hard boundary no tolerance can cross |
 
-The NIST glossary describes risk appetite as the types and amount of risk, on a broad level, that an organization is willing to accept in its pursuit of value. Risk tolerance is the level of risk an entity is willing to assume in order to achieve a potential desired result. The ISACA glossary adds a useful operational detail: tolerance is the acceptable level of variation that management is willing to allow for a particular risk as the enterprise pursues its objectives. That is why tolerance is usually expressed as a threshold on a metric, not as a slogan.
+The NIST glossary describes risk appetite as the kinds and volume of risk, at a broad level, that an organization will take on in pursuing value. Risk tolerance is how much risk an entity will take on to reach a result it wants. The ISACA glossary adds a useful operational detail: tolerance is the amount of variation management will permit around a specific risk while the enterprise pursues its objectives. That is why tolerance is usually expressed as a threshold on a metric, not as a slogan.
 
 Capacity is the outer boundary. A company may be willing to accept a risk, and a business unit may have a tolerance for it, but if the potential loss would breach a loan covenant or a regulatory capital requirement, the organization cannot take it. Capacity is set by financial, legal, and contractual reality. Appetite is a choice within that boundary. Tolerance is the operating limit that translates the choice into daily decisions.
 
@@ -69,11 +69,11 @@ An appetite statement becomes useful when management converts it into metrics, t
 |---|---|---|---|---|
 | Clinical scheduling availability | Monthly uptime for the scheduling service | 99.9 percent or higher | Below 99.9 percent, or any outage over two hours | Chief technology officer |
 | Patient data confidentiality | Confirmed unauthorized disclosure of patient records | Zero confirmed disclosures | Any confirmed disclosure, or any control failure with record access | Chief privacy officer |
-| Critical vulnerability exposure | Time to patch a critical internet-facing vulnerability | 14 days or less | 15 to 30 days, or any asset past 30 days | Chief information security officer |
-| Vendor exit | Time to exit a critical vendor without service loss | 90 days or less | 91 to 180 days, or no tested exit plan | Chief operating officer |
-| Financial loss from incidents | Annual direct loss from information incidents | Within the approved annual amount | Any single event above the delegated limit | Chief financial officer |
+| Critical vulnerability exposure | Time to patch a critical internet-facing vulnerability | 14 days or less | 15 days or more | Chief information security officer |
+| Vendor exit | Time to exit a critical vendor without service loss | 90 days or less | 91 days or more, or no tested exit plan | Chief operating officer |
+| Financial loss from incidents | Annual direct loss from information incidents | At or below the approved annual amount and the single-event limit | Any single event above the delegated limit, or the annual total above the approved amount | Chief financial officer |
 
-The thresholds do two things that a slogan cannot. They tell a team when to act without waiting for a meeting, and they tell the risk committee when to escalate. The amber range is especially important. A threshold with only green and red gives teams no warning before a breach. A defined amber band creates time to treat the exposure before it becomes an accepted exception.
+The thresholds do two things that a slogan cannot. They tell a team when to act without waiting for a meeting, and they tell the risk committee when to escalate. The escalation line is especially important. A threshold with only a pass mark gives teams no warning before a breach, so the risk owner watches the trend before the trigger is crossed even though the agreed escalation value is what starts the report.
 
 The metrics also need definitions. "Uptime" must say whether it includes planned maintenance, which service, and how it is measured. "Confirmed disclosure" must say who confirms it and what evidence counts. A threshold with an ambiguous definition produces arguments about measurement instead of decisions about risk.
 
@@ -90,7 +90,7 @@ Delegation matters as well. The board may set the category appetite and the ente
 The outline includes a supporting task to determine whether risk exceeds appetite and tolerance thresholds and to recommend treatment options. The sequence below shows how Cobalt handles a breach of a threshold.
 
 1. Validate the measurement. Confirm the metric definition, the data source, and the period. A threshold breach based on a reporting error wastes an escalation.
-2. State the exposure against the threshold. For example, clinical scheduling availability was 99.6 percent last month against a 99.9 percent tolerance, caused by two outages on the same database cluster.
+2. State the exposure against the threshold. For example, clinical scheduling availability was 99.6 percent last month against a 99.9 percent tolerance, caused by two outages on the same database cluster that together took the service down for about two hours fifty minutes.
 3. Identify the cause and the existing controls. The database cluster has no automated failover, and the last failover test was over a year ago.
 4. List the response options. The team can mitigate with automated failover, avoid by moving the workload to a more resilient platform, transfer part of the loss through insurance, or accept the exposure if the risk owner has authority.
 5. Compare options on cost, time, residual risk, and effect on objectives. Automated failover reduces the risk within two quarters at a stated cost. Acceptance would leave the exposure above tolerance, so it requires an explicit exception from the risk owner and a dated plan.
@@ -105,7 +105,7 @@ The first mistake is a slogan instead of an appetite. "We take safety seriously"
 
 The fourth mistake is ignoring capacity. A tolerance that permits a loss larger than the organization can absorb is not a valid tolerance, no matter what the appetite statement says. The fifth is setting appetite once and never revisiting it. Strategy changes, and so should the limits. An acquisition that adds a regulated business may require a lower appetite in one category. A new market may justify a higher one.
 
-NIST IR 8286A notes that examples can illustrate risk tolerance, risk appetite, and methods for determining risks in a specific context. That word, context, is the point. The same numeric threshold can be appropriate for one service and reckless for another. Appetite and tolerance are management choices about a particular organization pursuing particular objectives, not universal constants.
+NIST IR 8286A notes that examples can show risk tolerance and risk appetite in action, and how risks are determined in a specific context. That word, context, is the point. The same numeric threshold can be appropriate for one service and reckless for another. Appetite and tolerance are management choices about a particular organization pursuing particular objectives, not universal constants.
 
 :::predict A business unit head accepts a vendor risk that is above the enterprise tolerance, arguing that the vendor contract has a liability clause. What is wrong with the decision?
 

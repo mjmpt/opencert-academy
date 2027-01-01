@@ -1,0 +1,48 @@
+id: crisc-q-0238
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Drayford Parcel Services approved its business impact analysis for the regional sortation hub when the site handled 35,000 parcels a night. A new retail contract has raised volume to 80,000 a night, and the manual fallback would now fill the yard in about three hours instead of the twelve hours recorded. The operations director says the analysis is current because no system changed."
+question: "What should the practitioner advise?"
+options:
+- id: a
+  text: "Refresh it, because the changed volume alters the loss curve and workaround limits."
+- id: b
+  text: "Keep the analysis and update only the recovery site name in the document."
+- id: c
+  text: "Wait for the next annual review because the platform itself or the supplier did not change."
+- id: d
+  text: "Ask the new customer to accept the targets already recorded for the hub."
+answer:
+- a
+explanation:
+  correct: "A business impact analysis rests on the volumes, people, and workarounds assumed at the time. Doubling the nightly load changes how fast the manual fallback fails and moves the loss curve, so the analysis needs a fresh pass even though no system or supplier changed."
+  wrong:
+    b: "The recovery site name is not the issue. The volume change has altered the loss and the workaround's capacity."
+    c: "An annual date does not make the assumptions current. The contract changed the operating conditions the analysis depends on."
+    d: "A customer cannot accept a target the provider has not shown it can meet. The analysis has to reflect the new load first."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia) has historically been used to determine availability requirements for business continuity
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0263
+exam: crisc
+lang: es
+scenario: "Los servidores de imágenes de Oakridge Clinic deben coincidir con un perfil de CIS Benchmark. Un trabajo nocturno compara cada servidor con el perfil; cuando encuentra una configuración cambiada, restablece la configuración y registra el evento. El líder del equipo llama al restablecimiento un control preventivo porque el servidor vuelve a la línea base antes de la mañana."
+question: "¿Cómo debe el profesional de riesgo clasificar la acción de restablecimiento?"
+options:
+- id: a
+  text: "Correctivo, porque restaura el estado aprobado después de encontrar una desviación."
+- id: b
+  text: "Preventivo, porque el servidor no puede mantener una configuración cambiada durante la noche."
+- id: c
+  text: "Detectivo, porque la comparación identifica qué configuraciones cambiaron."
+- id: d
+  text: "Compensatorio, porque el restablecimiento reemplaza una revisión manual de configuración del equipo."
+explanation:
+  correct: "La comparación es el paso detectivo. El restablecimiento actúa después de encontrar la desviación para restaurar la configuración aprobada, que es la función de un control correctivo. Volver a la línea base antes de la mañana no hace preventivo al restablecimiento."
+  wrong:
+    b: "La prevención detendría la configuración cambiada antes de que surtiera efecto. El restablecimiento se ejecuta después de que la comparación ya encontró la desviación."
+    c: "La detección es la comparación que encuentra la configuración cambiada. La pregunta se refiere al restablecimiento que la sigue."
+    d: "Un control compensatorio sustituye a una salvaguarda primaria que no se puede aplicar. El restablecimiento restaura la línea base y no reemplaza un control faltante."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0360
+exam: crisc
+lang: es
+scenario: "Trellis Software informa que el 95 por ciento del personal obtuvo al menos 80 por ciento en su cuestionario anual de seguridad. Cuatro meses después, un agente de mesa de ayuda restablece la contraseña de una persona que llama después de que esta solo dio un número de empleado y el nombre de un gerente."
+question: "¿Qué le dice el resultado del cuestionario al profesional de riesgos sobre este evento?"
+options:
+- id: a
+  text: "El programa de concientización funciona porque la mayoría del personal aprobó el cuestionario."
+- id: b
+  text: "Poco sobre el comportamiento, porque las puntuaciones miden recuerdo, no decisiones en el trabajo."
+- id: c
+  text: "El agente necesita un proceso disciplinario en lugar de más capacitación para la falla de restablecimiento de contraseña."
+- id: d
+  text: "El cuestionario era demasiado fácil para cubrir procedimientos de restablecimiento de contraseñas."
+explanation:
+  correct: "Una puntuación de cuestionario muestra que el personal pudo responder preguntas en el momento de la prueba. No muestra si verifica la identidad de quien llama durante un restablecimiento real. El programa necesita medidas de comportamiento, como revisar los tickets de restablecimiento contra el guion de verificación, junto a la puntuación."
+  wrong:
+    a: "Una tasa alta de aprobación muestra que el cuestionario se completó y respondió bien. No muestra que se siga el paso de verificación cuando quien llama presiona."
+    c: "Un paso disciplinario puede seguir a una infracción de política, pero no explica el resultado del programa. La pregunta es qué dice la puntuación sobre el comportamiento, y la respuesta es muy poco."
+    d: "La dificultad del cuestionario es una suposición sin evidencia aquí. Incluso un cuestionario más difícil no mostraría si el personal aplica la regla de restablecimiento durante una llamada real."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

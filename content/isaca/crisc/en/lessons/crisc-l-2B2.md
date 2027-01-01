@@ -28,9 +28,14 @@ sources:
     checked: 2027-01-01
     expect:
       - "process of analyzing operational functions and the effect that a disruption might have on them"
+  - url: https://www.isaca.org/resources/glossary
+    title: "ISACA Glossary"
+    checked: 2027-01-01
+    expect:
+      - "business impact analysis (bia) the process of evaluating the criticality and sensitivity of information assets by determining the impact of losing the support of any resource to an enterprise"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -43,7 +48,7 @@ Meridian Regional Health is preparing a business case for a new outpatient recor
 
 ## What the BIA is asked to answer
 
-A business impact analysis starts from a simple question: if this function or its supporting service stops, what happens, how fast, and how much? The ISACA glossary frames the exercise around the criticality and sensitivity of information assets and the effect of losing the support any resource provides. NIST describes it as an analysis of operational functions and the effect a disruption might have on them. Both definitions point away from the technology inventory and toward the work the organization does.
+A business impact analysis (BIA) starts from a simple question: if this function or its supporting service stops, what happens, how fast, and how much? The ISACA glossary frames the exercise around the criticality and sensitivity of information assets and the effect of losing the support any resource provides. NIST describes it as an analysis of operational functions and the effect a disruption might have on them. Both definitions point away from the technology inventory and toward the work the organization does.
 
 The output is a set of business decisions expressed as targets and priorities. For each function you should be able to state the maximum tolerable outage, the amount of data loss the business can absorb, the loss that grows with time, and the resources without which recovery cannot start. Those statements belong to the process owner, not to the infrastructure team.
 
@@ -83,7 +88,7 @@ Three terms carry most of the weight in the output. The maximum tolerable outage
 
 These are business targets, not engineering settings. A process owner who says two hours has made a decision about staffing, cost, and risk. The technology team then decides whether replication, backups, or a manual procedure can meet the target, and what it will cost. When the two sides disagree, the gap is a risk to record, not a number to average.
 
-NIST SP 800-34 places this work inside contingency planning. It describes the purpose, process, and format of information system contingency planning development, and it treats the BIA as the input that identifies which systems and operations need contingency plans and how urgent those plans are. The BIA template in that guidance is a reminder that the analysis produces documented decisions, not a conversation.
+NIST SP 800-34 places this work inside contingency planning. It covers why information system contingency plans are developed, how that work proceeds, and what the resulting document looks like, and it treats the BIA as the input that identifies which systems and operations need contingency plans and how urgent those plans are. The BIA template in that guidance is a reminder that the analysis produces documented decisions, not a conversation.
 
 ## Dependencies and the workarounds that fail
 

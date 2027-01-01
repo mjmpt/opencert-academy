@@ -1,0 +1,24 @@
+id: crisc-q-0233
+exam: crisc
+lang: es
+scenario: "Alderfield District Council completa su evaluación anual de riesgos departamento por departamento. El pago de beneficios de vivienda pasa por tres departamentos y un procesador de pagos externo, y cada departamento evalúa solo su propio paso. Ninguna entrada describe la falla de pago de extremo a extremo que ocurrió el invierno pasado."
+question: "¿Cuál es la debilidad principal en el alcance de la evaluación?"
+options:
+- id: a
+  text: "Su alcance siguió límites departamentales en lugar del proceso de pago de extremo a extremo."
+- id: b
+  text: "Usó un método cualitativo donde la junta esperaba cifras cuantitativas de pérdida."
+- id: c
+  text: "Informó vulnerabilidades en lugar de controles, que la junta no necesita revisar."
+- id: d
+  text: "Se realizó sin una segunda opinión de auditoría interna."
+explanation:
+  correct: "Una evaluación debe cubrir el proceso de negocio y las dependencias que llevan su riesgo. Dividir la cadena de pago por departamento deja las transferencias entre áreas y el procesador externo fuera de todo alcance, así que la falla que cruzó esos límites nunca entró al registro."
+  wrong:
+    b: "El método puede merecer revisión, pero la falla interdepartamental faltante es una brecha de cobertura que una escala diferente no cerraría."
+    c: "La junta preguntó por una falla de pago que nunca entró en la evaluación. Informar controles no pondría el proceso dentro del alcance."
+    d: "La auditoría puede dar seguridad, pero una segunda opinión seguiría examinando solo las porciones departamentales."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

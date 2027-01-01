@@ -1,0 +1,43 @@
+id: crisc-q-0221
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Dunmarrow Maritime plans to connect its crew rostering system to a third-party payroll SaaS. The vendor offers its own threat model covering the whole payroll platform. The internal security lead asks what the company's own threat model should cover."
+question: "Which scope should the internal threat model take?"
+options:
+- id: a
+  text: "The vendor's entire payroll platform, including its other tenants and services."
+- id: b
+  text: "The company's integration, its data flows, and the trust boundary with the provider."
+- id: c
+  text: "The corporate network and every server attached to it, so no path is missed."
+- id: d
+  text: "The API gateway firewall rules, because they list every entry point to payroll."
+answer:
+- b
+explanation:
+  correct: "The organization can model the logical entity it controls and depends on: the integration, the crew data that crosses it, and the trust boundary with the provider. The vendor's model for its whole platform is too broad and does not describe this company's flows."
+  wrong:
+    a: "The vendor's platform model covers many tenants and services. It cannot replace a model of the company's own integration and data flows."
+    c: "An enterprise-wide model is too broad to challenge or maintain and blurs the boundary around the integration."
+    d: "Firewall rules describe network paths only. They do not show how crew data moves through the integration or where trust changes."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - threat modeling and threat landscape
+- url: https://csrc.nist.gov/pubs/sp/800/154/ipd
+  title: NIST SP 800-154 (Draft), Guide to Data-Centric System Threat Modeling
+  checked: '2027-01-01'
+  expect:
+  - threat modeling is a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

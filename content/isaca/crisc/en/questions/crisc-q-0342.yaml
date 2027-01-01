@@ -1,0 +1,43 @@
+id: crisc-q-0342
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Netherby Port Authority's emerging risk watch list has grown to 60 entries over two years, many added after conference sessions. The risk committee spends most of its meeting reviewing each entry and has not decided on any treatment. The chair asks the practitioner how to make the list useful."
+question: "What should the practitioner recommend?"
+options:
+- id: a
+  text: "Admit items only when they name an objective, impact path, and indicator, then prune the list with that test."
+- id: b
+  text: "Add every item to the risk register so each one receives a score and an owner."
+- id: c
+  text: "Keep the list as it is but move the review to an annual meeting so that meeting time is saved."
+- id: d
+  text: "Replace the watch list with a dashboard of security incidents recorded in the last 12 months across all business units."
+answer:
+- a
+explanation:
+  correct: "A watch list is a screening tool, not an archive. An item earns a place when it connects to a business objective, has a plausible path to impact, and can be watched through a named indicator. Reviewing the 60 existing entries against those tests removes noise, and each remaining item still needs an owner, a review date, and an outcome at review so the list stays a decision tool."
+  wrong:
+    b: "Moving 60 unassessed entries into the register creates scores without evidence and does not fix how items are admitted."
+    c: "Less frequent review makes the list staler and leaves every entry without an exit."
+    d: "A dashboard of past incidents is lagging data. It does not replace forward-looking monitoring of changes that have not yet produced incidents."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

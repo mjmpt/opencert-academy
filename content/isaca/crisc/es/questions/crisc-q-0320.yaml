@@ -1,0 +1,24 @@
+id: crisc-q-0320
+exam: crisc
+lang: es
+scenario: "El dueño del riesgo de Quillgate Insurance aceptó una exposición de 120 días en un portal de reclamaciones heredado sin soporte del proveedor, confiando en una verificación manual de duplicados realizada por dos revisores. En el día 90 el volumen de reclamaciones se duplica después de una tormenta y un revisor se va. El dueño del riesgo pide al profesional extender la fecha de vencimiento del registro en 90 días."
+question: "¿Qué debe hacer primero el profesional?"
+options:
+- id: a
+  text: "Reclasificar el riesgo como mitigado porque la verificación manual de duplicados sigue operando."
+- id: b
+  text: "Extender la fecha de vencimiento porque el dueño del riesgo tiene la autoridad para aceptar la exposición."
+- id: c
+  text: "Decir al dueño que se necesita una nueva decisión y obtener la aprobación del aprobador original."
+- id: d
+  text: "Convertir la aceptación en una exención y cerrar la entrada de riesgo en el registro."
+explanation:
+  correct: "La aceptación original asumía dos revisores y un volumen normal de reclamaciones. Con un revisor menos y el volumen duplicado, la verificación compensatoria es más débil y el período de exposición es más largo, así que el dueño y el aprobador deben decidir de nuevo sobre la evidencia actual."
+  wrong:
+    a: "La verificación manual sigue funcionando, pero su capacidad se redujo a la mitad mientras el volumen se duplicó. Llamar mitigado al riesgo exageraría el efecto del control."
+    b: "El dueño del riesgo tiene autoridad, pero una edición administrativa oculta el cambio de circunstancias. La aprobación original cubría 120 días bajo supuestos que ya no se cumplen."
+    d: "Una exención registra que un requisito no aplica, y cerrar la entrada quita de la vista una exposición activa. Ninguna acción aborda las condiciones cambiadas."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

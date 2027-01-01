@@ -1,0 +1,43 @@
+id: crisc-q-0272
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Copperline Retail's monthly patch report claims 94 percent of servers are current. The analyst finds the reporting agent stopped sending data for 120 servers six weeks ago, and those servers are included in the compliant count."
+question: "How should the analyst correct the report?"
+options:
+- id: a
+  text: "Remove the silent servers from both numerator and denominator and publish 94 percent."
+- id: b
+  text: "Count the silent servers as unknown, verify their patch state, and report coverage with the rate."
+- id: c
+  text: "Treat the silent servers as compliant until an incident shows they are not patched."
+- id: d
+  text: "Switch the report from a patch percentage to a count of patches deployed in the month and leave the silent servers out of scope."
+answer:
+- b
+explanation:
+  correct: "Missing telemetry is not evidence that a server is patched. The analyst should mark the silent servers as unknown, confirm their state, and show the coverage gap beside the rate so the committee can judge the figure."
+  wrong:
+    a: "Excluding the silent servers hides the coverage gap and presents the remaining population as the whole fleet."
+    c: "Counting silent servers as compliant treats absence of data as a pass. Their patch state is unverified until someone checks it."
+    d: "Changing the measure to a patch count does not address the unknown state of the silent servers or repair the denominator."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

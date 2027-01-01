@@ -1,0 +1,24 @@
+id: crisc-q-0203
+exam: crisc
+lang: es
+scenario: "Pemberton Foods pide a una nueva analista que produzca un inventario de activos para su plataforma de gestión de pedidos. Ella exporta la lista de hosts que encontró el escáner de vulnerabilidades de red y la presenta como el inventario. El comité de riesgo señala que la lista no tiene dueños, no tiene procesos de negocio y no incluye entradas para los proveedores SaaS ni para las cuentas de servicio que usa la plataforma."
+question: "¿Por qué la exportación del escáner no basta como inventario de activos para el trabajo de riesgo?"
+options:
+- id: a
+  text: "Solo refleja hosts visibles en la red y carece de propiedad y contexto de negocio."
+- id: b
+  text: "Se produjo sin un escaneo de vulnerabilidades que confirmara los puertos abiertos en cada host."
+- id: c
+  text: "Mezcla servidores físicos con máquinas virtuales en una sola lista."
+- id: d
+  text: "Incluye demasiados hosts para que el comité los revise en una reunión."
+explanation:
+  correct: "Un escáner encuentra hosts que responden en la red. Un inventario de activos para el trabajo de riesgo también registra aplicaciones, datos, identidades y proveedores, con un dueño y criticidad para cada uno, de modo que la organización vea qué afectaría una pérdida."
+  wrong:
+    b: "Un escaneo ya produjo la lista. Repetirlo confirma hosts alcanzables, no propiedad, proceso de negocio ni dependencia de proveedores."
+    c: "Los servidores físicos y virtuales pueden compartir un inventario. El tipo de activo no es la brecha que identificó el comité."
+    d: "El tamaño es un problema de presentación. La falta de propiedad y contexto de negocio es lo que impide al comité usar la lista para decisiones de riesgo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0274
+exam: crisc
+lang: es
+scenario: "Northbrook Bank combina los resultados de las pruebas de controles de sus sucursales promediando la tasa de aprobación de cada una. Una sucursal aprobó 13 de 14 controles, o el 93 por ciento, mientras que otra aprobó 159 de 260, o el 61 por ciento. El promedio grupal de 77 por ciento se presenta al comité de auditoría."
+question: "¿Cuál es la debilidad principal de la puntuación grupal?"
+options:
+- id: a
+  text: "La puntuación debe mostrar la tasa más baja de sucursal para que el comité se enfoque en la unidad más débil."
+- id: b
+  text: "Las tasas de las sucursales deben convertirse a una escala de cinco puntos antes de promediar para normalizarlas."
+- id: c
+  text: "El promedio simple da a una sucursal de 14 controles el mismo peso que a una de 260 controles."
+- id: d
+  text: "El promedio no es válido porque los resultados de pruebas de controles son cualitativos y no se pueden combinar."
+explanation:
+  correct: "El resultado grupal trata las dos sucursales como unidades iguales aunque una tiene 14 controles y la otra 260. Al ponderar por cantidad de controles, hay 172 aprobados de 274, cerca del 63 por ciento; por eso, el promedio simple exagera la situación del banco."
+  wrong:
+    a: "Mostrar la tasa más baja no corrige cómo se calculó la cifra grupal. El comité necesita un total que refleje cuántos controles probó cada sucursal."
+    b: "Convertir ambas tasas a otra escala mantiene la ponderación igual. La distorsión proviene del denominador, no de la escala."
+    d: "La agregación es normal cuando los métodos coinciden. El defecto es el peso igual dado a poblaciones muy distintas, no el promedio en sí."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

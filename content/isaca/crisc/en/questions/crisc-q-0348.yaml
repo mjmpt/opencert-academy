@@ -1,0 +1,43 @@
+id: crisc-q-0348
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Woldmere Bank's treasury team proposes a new cash forecasting tool that will copy customer account balances into a third-party analytics service. The business case lists benefits and vendor cost only. The steering committee approves funding to start design next month."
+question: "What should the risk practitioner require before design starts?"
+options:
+- id: a
+  text: "A penetration test of the analytics service to confirm that its controls work."
+- id: b
+  text: "A signed vendor contract with breach notification terms before any design work."
+- id: c
+  text: "An estimate of the project schedule and budget so the committee can approve milestones and confirm the delivery timeline."
+- id: d
+  text: "A risk assessment that records the change to the risk profile and names an owner for the exposure."
+answer:
+- d
+explanation:
+  correct: "The initiation phase is where the project's effect on the risk profile and the accountable risk owner are recorded. Copying customer balances to a third-party service creates a new data exposure, and the business case does not name who owns it or what assessment supports the decision. A test, a contract clause, or a schedule estimate can follow; none answers whether the risk is understood and owned."
+  wrong:
+    a: "A penetration test examines a built service at a point in time. It is too early at initiation and does not decide whether the new data flow is acceptable."
+    b: "Contract terms matter before signature, but the question at initiation is whether the risk of the new data flow is assessed and owned. A clause alone does not answer that."
+    c: "Schedule and budget estimates describe delivery cost, not the change to the risk profile or who accepts the exposure."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
+  checked: '2027-01-01'
+  expect:
+  - "principles, concepts, activities, and tasks for engineering trustworthy secure systems"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

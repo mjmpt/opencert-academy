@@ -1,0 +1,44 @@
+id: crisc-q-0199
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Silverline Foods has run the same order system tabletop every year for four years. Each exercise finds no gaps and ends after two hours. Since the last exercise, the company moved order entry to a new cloud service and closed a distribution center."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Refresh the scenario to cover current dependencies and recent changes."
+- id: b
+  text: "Cancel the exercise program because the process is stable."
+- id: c
+  text: "Repeat the same scenario so results can be compared year to year."
+- id: d
+  text: "Replace the tabletop with a written staff survey."
+answer:
+- a
+explanation:
+  correct: "An exercise only tests the plan and capability as they exist now. A repeated scenario that predates a cloud move and a closed site can pass without touching current dependencies, so the scenario has to be refreshed before the next run."
+  wrong:
+    b: "Stability is not evidence of capability, and the operating environment has changed. Cancelling removes the check entirely."
+    c: "Comparable results are useful only if the scenario still reflects the environment. This one tests a process that no longer matches operations."
+    d: "A survey collects opinions, not decisions under pressure. It cannot show whether the plan works with current systems and sites."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+  - "facilitate tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses"
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: NIST SP 800-84, Guide to Test, Training, and Exercise Programs
+  checked: '2027-01-01'
+  expect:
+  - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

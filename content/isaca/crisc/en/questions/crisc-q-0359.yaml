@@ -1,0 +1,44 @@
+id: crisc-q-0359
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Pellham University's central IT team operates identity, backup, and network monitoring controls for five faculties. Each faculty register lists those controls as local, with no reference to the shared provider or the evidence it holds."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Remove the shared controls from each faculty register to avoid duplication."
+- id: b
+  text: "Record the inherited controls, the provider, and the local reliance on them."
+- id: c
+  text: "Ask each faculty to buy its own tools so the controls are clearly owned."
+- id: d
+  text: "Keep the registers unchanged and rely on the annual audit to test the controls."
+answer:
+- b
+explanation:
+  correct: "Common controls can support several risks, but the inheritance has to be documented. Each register should name the shared control, the provider that operates it, the evidence it produces, and how the faculty relies on it, so an assessor can trace the control from risk to test result."
+  wrong:
+    a: "Removing the shared controls hides the protection the faculties rely on. The register should show the inheritance, not erase it."
+    c: "Duplicating tools adds cost and creates inconsistent operation. The shared provider is not the problem; the missing documentation of reliance and evidence is."
+    d: "An audit tests evidence; it does not create the record. Without the inheritance documented, the faculties cannot show how the shared controls address their risks."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security concepts, frameworks, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

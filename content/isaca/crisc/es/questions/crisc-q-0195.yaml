@@ -1,0 +1,24 @@
+id: crisc-q-0195
+exam: crisc
+lang: es
+scenario: "La política de Trellis Software dice que los datos de clientes permanecen en el país. Su nuevo estándar de nube exige replicar los datos de analítica a una región fuera del país. El equipo del proyecto pregunta qué documento tiene precedencia."
+question: "¿Qué debe recomendar el profesional de riesgo?"
+options:
+- id: a
+  text: "Seguir el estándar porque es más reciente y específico."
+- id: b
+  text: "Escalar el conflicto al dueño de la política y alinear el estándar con la política."
+- id: c
+  text: "Dejar que el equipo del proyecto elija la opción que cumpla el plazo y documentar la elección."
+- id: d
+  text: "Ignorar ambos hasta que informe la próxima auditoría externa."
+explanation:
+  correct: "Un estándar no puede autorizar algo que la política prohíbe. Cuando los dos documentos se contradicen, el conflicto es un problema de gobierno para el dueño de la política, que debe corregir la política o el estándar antes de que el proyecto se apoye en cualquiera de los dos."
+  wrong:
+    a: "Ser más reciente no resuelve la autoridad. Un estándar está por debajo de la política y no puede ampliar su alcance por sí solo."
+    c: "El equipo del proyecto no es dueño de ninguno de los dos documentos. Dejarlo elegir deja la contradicción en su lugar y crea un precedente de omisión."
+    d: "Un hallazgo de auditoría solo confirmaría el conflicto más tarde. El órgano de gobierno debe resolverlo antes de que los datos se muevan."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

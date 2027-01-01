@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "NIST SP 800-84 covers designing, developing, conducting, and evaluating test, training, and exercise events. Evaluation turns the gap into an assigned action, a plan update, and a retest so the capability changes."
+  correct: "NIST SP 800-84 covers how to design, develop, run, and evaluate test, training, and exercise events. Evaluation turns the gap into an assigned action, a plan update, and a retest so the capability changes."
   wrong:
     a: "Repeating the exercise without a fix confirms the same gap next year. Repetition is not the same as improvement."
     b: "Editing the plan removes the assumption but not the gap in capability. Without an owner and a retest, nobody knows whether the workaround exists."
@@ -39,6 +39,6 @@ sources:
   - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
   - "exercise it plans"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

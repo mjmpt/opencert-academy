@@ -1,0 +1,24 @@
+id: crisc-q-0330
+exam: crisc
+lang: es
+scenario: "El sistema de citas de Thornwick Clinic está cifrado por ransomware un viernes por la noche. El equipo de recuperación restaura la base de datos desde una copia de seguridad sin conexión verificada, revisa una muestra de citas y devuelve el servicio el domingo por la mañana. La junta pregunta cómo clasificar el trabajo de restauración."
+question: "¿Qué tipo de control representa el trabajo de restauración?"
+options:
+- id: a
+  text: "Directivo, porque el plan de recuperación fija el orden de los pasos."
+- id: b
+  text: "Preventivo, porque la copia de seguridad se mantuvo sin conexión."
+- id: c
+  text: "Detectivo, porque el equipo revisó una muestra de citas después de la restauración."
+- id: d
+  text: "Correctivo, porque la restauración devuelve el sistema a su estado bueno."
+explanation:
+  correct: "Restaurar desde una copia de seguridad verificada después del evento devuelve el sistema a su estado aprobado. Esa es la función de un control correctivo, que limita el daño después de que ha ocurrido un incidente."
+  wrong:
+    a: "El plan de recuperación es un documento directivo que fija pasos y roles. El trabajo de restauración los ejecuta después del evento."
+    b: "Mantener una copia de seguridad sin conexión protege la copia antes de un incidente. La acción de restaurar ocurre después del cifrado y devuelve el servicio a operación."
+    c: "Muestrear citas comprueba el resultado de la restauración. La verificación respalda la acción correctiva pero no describe su tipo."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

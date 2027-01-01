@@ -1,0 +1,44 @@
+id: crisc-q-0363
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Northgate Storage has four disk arrays with encrypted customer archive copies whose retention period has expired. The data owner approved their disposal and confirmed that no restoration is needed. Operations plans to keep the old decryption keys in the vault for seven years while storing the drives, in case someone requests a restore. The data owner asks the risk practitioner to review the plan."
+question: "Which key management action should the practitioner recommend?"
+options:
+- id: a
+  text: "Rotate the keys every quarter while the drives remain in storage."
+- id: b
+  text: "Copy the keys to an offline safe and keep them with the retired drives for seven years."
+- id: c
+  text: "Share the keys with the storage vendor so it can verify the wipe."
+- id: d
+  text: "Destroy the keys when the archives are retired so the data cannot be recovered."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-57 Part 1 Revision 5 covers the full life cycle of cryptographic keys, including destruction. The retention period has expired and the data owner approved disposal with no restore need. Destroy the keys as part of disposing of the encrypted source copies so those archives cannot be recovered."
+  wrong:
+    a: "Rotation is not the same as destroying the old key. The archived ciphertext remains recoverable while its original decryption key is retained."
+    b: "Keeping the keys with the drives would defeat the approved disposal. Anyone who obtained both could recover the encrypted archives."
+    c: "The storage vendor does not need key access to verify a wipe. Sharing keys widens the exposure and weakens custody."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management
+  checked: '2027-01-01'
+  expect:
+  - "cryptographic key-management guidance"
+  - "management of cryptographic keying material"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

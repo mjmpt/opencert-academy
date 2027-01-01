@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "NIST describes the Privacy Framework as a voluntary tool developed with stakeholders to help organizations identify and manage privacy risk. It is guidance an organization can adopt, not a certificate or a regulation."
+  correct: "NIST describes the Privacy Framework as a voluntary tool built with stakeholders so that organizations can find and handle privacy risk. It is guidance an organization can adopt, not a certificate or a regulation."
   wrong:
     b: "The framework is voluntary and is not enforced by a regulator. Legal obligations come from the applicable privacy laws and regulations, not from this framework."
     c: "The framework does not certify people or organizations. It offers a structure for managing privacy risk, and a certification would need a separate scheme with its own rules."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

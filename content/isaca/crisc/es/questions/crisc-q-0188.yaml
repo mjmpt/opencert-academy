@@ -1,0 +1,24 @@
+id: crisc-q-0188
+exam: crisc
+lang: es
+scenario: "Marlowe Media fusiona tres unidades de noticias regionales. Un grupo de tecnología compartido suministrará la herramienta de revisión de accesos y un método común, pero los gerentes de cada unidad ejecutarán las revisiones de los sistemas de sus propias salas de redacción. La auditoría interna pregunta quién es dueño del control de revisión."
+question: "¿Qué asignación de dueño es la más clara?"
+options:
+- id: a
+  text: "Los tres gerentes de unidad son dueños conjuntos de una sola revisión combinada."
+- id: b
+  text: "Cada gerente de unidad es dueño de su revisión; el grupo compartido es dueño de la herramienta."
+- id: c
+  text: "El grupo compartido es dueño de todas las revisiones porque suministra la herramienta."
+- id: d
+  text: "La auditoría interna es dueña de las revisiones hasta que las unidades las ejecuten durante un año."
+explanation:
+  correct: "El dueño del control es la persona responsable de cómo se diseña y opera el control. Como los gerentes de unidad realizan las revisiones de sus propios sistemas, ellos son dueños de la revisión; el grupo compartido responde por la herramienta y el método que proporciona."
+  wrong:
+    a: "La propiedad conjunta entre tres gerentes vuelve confuso quién responde cuando se omite una revisión. Cada unidad debe ser dueña de su propia revisión."
+    c: "Suministrar una herramienta no es operar el control. Si el grupo compartido fuera dueño de las revisiones, necesitaría autoridad sobre trabajo que realizan los gerentes de unidad."
+    d: "La auditoría interna prueba controles e informa hallazgos. Asignar a auditoría la propiedad de la revisión eliminaría su verificación independiente."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0325
+exam: crisc
+lang: es
+scenario: "La oficina de proveedores de Fenmarsh Hospital Group presenta 40 evaluaciones a la junta, cada una marcada como riesgo bajo. El director de riesgos observa que el portal de pacientes, la pasarela de prescripción electrónica y el servicio de pagos dependen del mismo proveedor de identidad y de la misma región de nube, y ninguna entrada menciona esas dependencias."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Registrar el proveedor de identidad y la región de nube compartidos como un riesgo de concentración con un dueño y un plan de salida."
+- id: b
+  text: "Cerrar las tres evaluaciones de proveedores porque cada proveedor aprobó su propia revisión."
+- id: c
+  text: "Pedir a cada proveedor que complete un cuestionario más largo sobre su propio personal y sus controles."
+- id: d
+  text: "Mover los tres servicios a contratos separados sin cambiar la arquitectura compartida ni los proveedores subyacentes."
+explanation:
+  correct: "Cada evaluación cubre a un proveedor y pasa por alto la dependencia compartida. Una interrupción o un compromiso en el proveedor de identidad o en la región de nube podría interrumpir tres servicios críticos a la vez, así que la concentración necesita su propia entrada en el registro, un dueño y un plan de respaldo."
+  wrong:
+    b: "Las revisiones individuales se aprobaron, pero ninguna examinó la dependencia que comparten los tres servicios. Cerrarlas deja la concentración invisible."
+    c: "Un cuestionario más largo pregunta a cada proveedor sobre sus propios controles. No revela que tres servicios críticos dependen de un proveedor y de una región."
+    d: "Cambiar los contratos no cambia la arquitectura técnica. Los servicios seguirían compartiendo el mismo proveedor de identidad y la misma región."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

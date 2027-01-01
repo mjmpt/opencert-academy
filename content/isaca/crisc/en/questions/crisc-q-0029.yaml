@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The first line is the part of the business that runs the process and takes the risk. Store operations owns the inventory process, and the application team operates the controls that keep it available, so they hold the first-line accountability described by the risk owner definition."
+  correct: "The first line is the part of the business that runs the process and takes the risk. Store operations owns the inventory process, and the platform team operates the controls that keep it available, so they hold the first-line accountability described by the risk owner definition."
   wrong:
     a: "Internal audit is the third line. It provides independent assurance over controls; it does not run the inventory process or own its availability."
     c: "The risk office is typically second line. It supplies frameworks, oversight, and aggregation, but it does not operate the store inventory process."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0303
+exam: crisc
+lang: es
+scenario: "Kingsmere Building Society descubre que las copias de seguridad de su sistema de originación de hipotecas han fallado cada noche durante nueve días. El equipo de infraestructura dice que el equipo de bases de datos es dueño del trabajo de copia de seguridad. El equipo de bases de datos dice que ingeniería de resiliencia cambió el calendario. Resiliencia dice que auditoría interna señaló la prueba de restauración faltante el trimestre pasado. El registro de controles asigna la operación de las copias al responsable de bases de datos."
+question: "¿Quién debe rendir cuentas por el riesgo de que las copias de seguridad no se puedan restaurar?"
+options:
+- id: a
+  text: "El proveedor del software de copia de seguridad, porque suministra el programador y el agente."
+- id: b
+  text: "El dueño del riesgo de originación de hipotecas, con el líder de bases de datos responsable del control de copia de seguridad."
+- id: c
+  text: "El equipo de política de resiliencia, porque fijó el estándar para probar las copias de seguridad."
+- id: d
+  text: "Auditoría interna, porque informó la prueba faltante en la revisión anterior del trimestre pasado."
+explanation:
+  correct: "El dueño del riesgo de originación de hipotecas rinde cuentas por la exposición, y el dueño del control rinde cuentas por hacer que el control de copia de seguridad funcione. El glosario sitúa la autoridad y la responsabilidad en esos dos roles, no en el equipo de política ni en el auditor."
+  wrong:
+    a: "El proveedor puede suministrar el programador y el agente, pero la entidad sigue operando el sistema y aceptando el riesgo. El soporte contractual no elimina su responsabilidad."
+    c: "El equipo de política de resiliencia es la segunda línea. Fija el estándar y cuestiona al negocio, pero escribir un estándar no lo hace responsable de una falla de control operativo."
+    d: "Auditoría interna es la tercera línea. Encontrar una brecha no transfiere la propiedad del riesgo ni del control al auditor."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

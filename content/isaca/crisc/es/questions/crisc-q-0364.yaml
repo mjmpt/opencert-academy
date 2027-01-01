@@ -1,0 +1,24 @@
+id: crisc-q-0364
+exam: crisc
+lang: es
+scenario: "El equipo de marketing de Northfield Broadcasting conserva formularios de entrada de concursos de boletos en una base de datos. Los formularios contienen nombres, direcciones y números de teléfono de menores. Las campañas terminaron hace cuatro años, y el calendario de retención dice eliminar después de 90 días. El personal dice que las copias de seguridad no se pueden editar, así que conservan todos los registros."
+question: "¿Qué debe aconsejar el profesional de privacidad?"
+options:
+- id: a
+  text: "Conservar los registros porque las copias de seguridad están fuera del calendario de retención."
+- id: b
+  text: "Cifrar la base de datos y conservar los registros para futuras campañas."
+- id: c
+  text: "Quitar los números de teléfono y conservar los nombres y direcciones indefinidamente."
+- id: d
+  text: "Eliminar los registros activos e incluir las copias de seguridad en el plan de disposición."
+explanation:
+  correct: "NIST SP 800-122 trata la PII como información que necesita protección contra uso y divulgación inapropiados, y los límites de retención son parte de esa protección. Los registros superaron su período de retención, así que la base de datos activa y las copias de seguridad necesitan un paso de disposición definido."
+  wrong:
+    a: "Una copia de seguridad sigue siendo una copia de datos personales. Dejarla fuera del calendario conserva registros que la organización prometió eliminar."
+    b: "El cifrado reduce un tipo de daño. No hace aceptable la retención indefinida de datos de menores ni responde al calendario vencido."
+    c: "Los nombres y direcciones todavía identifican a una persona. Quitar un campo no corrige la violación de retención ni la recopilación de datos de menores."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0322
+exam: crisc
+lang: es
+scenario: "Después de una reorganización, Cranleigh Water Authority nombra a su nueva gerente de operaciones de facturación como dueña del riesgo de manipulación de datos de medidores. La gerente puede cambiar procedimientos de facturación y aprobar presupuesto, pero nadie ha revisado el riesgo con ella. En su primera revisión no puede describir la ruta de amenaza, los controles actuales ni el último resultado de prueba."
+question: "¿Qué debe hacer después el profesional de riesgos?"
+options:
+- id: a
+  text: "Cerrar la entrada de riesgo hasta que la gerente complete una certificación de seguridad."
+- id: b
+  text: "Registrar la asignación como completa porque la gerente tiene la autoridad y el presupuesto necesarios."
+- id: c
+  text: "Validar la asignación mediante un recorrido guiado y confirmar su aceptación por escrito."
+- id: d
+  text: "Mover el riesgo al director de información porque la gerente carece de comprensión."
+explanation:
+  correct: "Un nombre en el registro no es validación. El profesional debe recorrer con la gerente la exposición, los controles y la evidencia, confirmar que acepta el rol por escrito y revisar la asignación cuando cambie el proceso."
+  wrong:
+    a: "Una certificación no es la prueba de la propiedad. La prueba es si la persona nombrada entiende el riesgo y puede actuar sobre él."
+    b: "La autoridad y el presupuesto son necesarios, pero la asignación no está validada hasta que la dueña puede describir la exposición y los controles por los que responde."
+    d: "Mover el riesgo evita la brecha en lugar de corregirla. El primer paso es validar la asignación y aclarar la delegación si falla."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Dejar el análisis como está y responder a la junta con una estimación cualitativa de riesgo de privacidad."
 explanation:
-  correct: "NIST IR 8286D señala que el análisis de impacto en el negocio se ha usado históricamente para determinar requisitos de disponibilidad, y que el proceso se puede extender para dar una comprensión amplia de los impactos potenciales de cualquier tipo de pérdida en la misión de la empresa. El banco debe extender el análisis a los otros tipos de pérdida."
+  correct: "NIST IR 8286D señala que el análisis de impacto en el negocio ha servido tradicionalmente para fijar requisitos de disponibilidad y que también se puede ampliar para que la empresa entienda los posibles efectos de cualquier tipo de pérdida en su misión. El banco debe extender el análisis a los otros tipos de pérdida."
   wrong:
     b: "Un plan de recuperación de desastres atiende la recuperación de tecnología. No evalúa el impacto de misión de una brecha de datos."
     c: "Agregar un control trata un síntoma y deja el análisis incapaz de responder la pregunta de la junta sobre el impacto."
     d: "Una estimación única no actualiza el análisis ni lo hace repetible. La junta preguntó si el análisis actual puede responder la pregunta, y no puede."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

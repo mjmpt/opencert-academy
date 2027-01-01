@@ -28,8 +28,8 @@ sources:
       - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
       - "conducting risk assessments of federal information systems and organizations"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -44,7 +44,7 @@ Halden Payments is about to switch on a fraud screening service for its merchant
 
 Risk work uses two related numbers for one scenario. Inherent risk describes the exposure before the planned response is applied. Residual risk describes what remains after the response has been implemented. The pair tells a reader how much of the risk is being handled by the response and how much is still being carried by the organization.
 
-The ISACA glossary defines residual risk as the remaining risk after management has implemented a risk response. The NIST glossary describes it as the portion of risk remaining after security measures have been applied. Both definitions put the emphasis on what remains after action, not on the control that was chosen. That emphasis is the difference between a control inventory and a risk statement.
+The ISACA glossary defines residual risk as what is left after management puts a risk response in place. The NIST glossary describes it as the share of risk that stays once security measures are in place. Both definitions put the emphasis on what remains after action, not on the control that was chosen. That emphasis is the difference between a control inventory and a risk statement.
 
 The two numbers also serve different decisions. The inherent number helps compare risks and choose where to invest. The residual number helps decide whether the remaining exposure is acceptable and what monitoring is needed. A program that reports only one number loses either the comparison or the decision.
 
@@ -62,7 +62,7 @@ Residual risk is estimated after the response is selected and implemented. The r
 
 This is where many assessments go wrong. A team multiplies the inherent score by an effectiveness factor taken from the control design, and reports the result as residual risk. The number looks rigorous and rests on an assumption that the control works every time. A better approach uses evidence: test results, incident data, monitoring trends, and known exceptions. If the evidence is thin, the residual estimate should carry a wider range and a condition to gather evidence.
 
-The ISACA glossary also ties risk acceptance to appetite and tolerance. Acceptance is a decision made according to the risk appetite and tolerance set by senior management, where the enterprise can assume the risk and absorb any losses. That definition places residual risk at the center of governance: the residual estimate is what the acceptance decision is about.
+The ISACA glossary also ties risk acceptance to appetite and tolerance. Acceptance is a choice that follows the appetite and tolerance that senior management has set, taken when the enterprise is able to carry the risk and cover whatever losses follow. That definition places residual risk at the center of governance: the residual estimate is what the acceptance decision is about.
 
 ## A worked example at Halden
 
@@ -90,7 +90,7 @@ Testing supplies the evidence. A sample of applications, a replay of known fraud
 
 If the residual estimate is inside the board's tolerance, the risk owner can accept it and set monitoring. If it is above tolerance, the owner has a smaller set of choices: add or strengthen controls, change the process to avoid the exposure, transfer part of the loss, or seek an explicit acceptance from the authority that owns the tolerance. The last option is a decision with a name and a date, not a default.
 
-The ISACA glossary defines risk response as a combination of avoidance, acceptance, sharing or transfer, and mitigation that leads to a situation in which as much future residual risk as possible falls within risk appetite limits. The response options are accepting, avoiding, mitigating, sharing, or transferring risk. In each case the test is the same: does the chosen response bring the residual estimate inside tolerance, and what evidence shows that it will?
+The ISACA glossary defines risk response as a mix of avoidance, acceptance, sharing or transfer, and mitigation whose aim is to bring as much of the future residual exposure as possible inside the risk appetite limits. The response options are accepting, avoiding, mitigating, sharing, or transferring risk. In each case the test is the same: does the chosen response bring the residual estimate inside tolerance, and what evidence shows that it will?
 
 :::warning Residual risk is not a promise
 

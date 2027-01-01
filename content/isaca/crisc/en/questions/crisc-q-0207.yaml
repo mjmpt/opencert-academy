@@ -1,0 +1,48 @@
+id: crisc-q-0207
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Kingsmere Bank's internal audit team leads the design and rollout of a new privileged access workflow because it has the strongest identity skills. The audit plan for next year lists the same workflow as a key control to test. The chief audit executive asks the risk practitioner whether the plan is sound."
+question: "What independence problem does this arrangement create?"
+options:
+- id: a
+  text: "The completion sample is too small to support an audit opinion on the workflow."
+- id: b
+  text: "Internal audit designed and helped operate the control it will now test."
+- id: c
+  text: "The board should approve the workflow design before audit tests it."
+- id: d
+  text: "The risk team lacks the authority to set the standard for privileged access."
+answer:
+- b
+explanation:
+  correct: "The third line must not design or operate the controls it audits. By leading the workflow design and rollout, internal audit has become a participant in the control and can no longer give independent assurance on it."
+  wrong:
+    a: "Sample size affects the strength of a conclusion, but the independence conflict exists before any sample is drawn."
+    c: "Board approval records governance oversight. It does not restore independence to an audit team that designed the control."
+    d: "The second line can set standards. The issue is that internal audit helped build the control it plans to audit."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

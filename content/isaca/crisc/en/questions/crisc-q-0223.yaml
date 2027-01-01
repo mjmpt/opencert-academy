@@ -1,0 +1,43 @@
+id: crisc-q-0223
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Saltford Foods' patch team confirms a fix by checking the package version on one server in each cluster. The other nodes sit behind a load balancer and were never checked. Three nodes in a cluster still run the vulnerable package after the finding was closed."
+question: "What verification defect allowed the gap?"
+options:
+- id: a
+  text: "The change advisory board approved the patch before the maintenance window."
+- id: b
+  text: "The scanner runs monthly instead of weekly, so failed updates are found late."
+- id: c
+  text: "The vendor advisory did not list the affected package version clearly."
+- id: d
+  text: "A sample of one host per cluster cannot confirm the patch on every node."
+answer:
+- d
+explanation:
+  correct: "Verification has to cover the population where the fix should apply. Checking one server per cluster leaves the other nodes unverified, so a partial rollout can be recorded as a completed fix."
+  wrong:
+    a: "Change approval records intent before installation. It is not the verification step that missed the unpatched nodes."
+    b: "Scan frequency affects when a failure is detected, but the finding was closed while three nodes still ran the vulnerable package."
+    c: "The vendor advisory describes the flaw. The team closed the finding without checking the installed package on each node."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vulnerability management
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

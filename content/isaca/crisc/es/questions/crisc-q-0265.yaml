@@ -1,0 +1,24 @@
+id: crisc-q-0265
+exam: crisc
+lang: es
+scenario: "Cobalt Metals quiere reducir el riesgo de cambios no autorizados de firmware en los controladores de la planta. Una opción es una herramienta de lista de permitidos que bloquea firmware sin firma; la otra es una revisión manual mensual de los registros de cambios. El gerente de la planta pregunta cómo elegir."
+question: "¿Qué debe guiar la elección entre las dos opciones?"
+options:
+- id: a
+  text: "Elegir la revisión mensual porque cuesta menos y la planta ya conserva registros de cambios que se pueden muestrear cada trimestre."
+- id: b
+  text: "Elegir la lista de permitidos porque la tecnología más nueva generalmente es más difícil de eludir para los atacantes."
+- id: c
+  text: "Aplazar la decisión hasta que la próxima auditoría plantee un hallazgo sobre cambios de firmware."
+- id: d
+  text: "Comparar la reducción de riesgo de cada opción con su costo y su ajuste operativo, y luego seleccionar el control que trata el riesgo."
+explanation:
+  correct: "La selección de controles parte del riesgo y del objetivo del control, y luego sopesa cuánto reduce cada opción la exposición frente al costo, la viabilidad y el impacto en las operaciones. NIST SP 800-37 trata la selección e implementación de controles como parte de un proceso estructurado de gestión de riesgos, no como una preferencia de producto."
+  wrong:
+    a: "El menor costo es un dato de entrada, no la decisión. Una revisión barata que deja una ventana larga para firmware sin firma puede no tratar el riesgo en absoluto."
+    b: "La novedad no es evidencia de eficacia. La lista de permitidos debe elegirse solo si se ajusta al entorno de la planta y reduce el riesgo más que la alternativa."
+    c: "Esperar una auditoría deja un riesgo conocido sin tratar. El profesional de riesgo debe apoyar una decisión ahora, usando la evaluación de riesgos y el objetivo del control."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

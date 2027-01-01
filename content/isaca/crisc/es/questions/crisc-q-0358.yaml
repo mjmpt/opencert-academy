@@ -1,0 +1,24 @@
+id: crisc-q-0358
+exam: crisc
+lang: es
+scenario: "El condado de Wexcombe quiere reemplazar su red privada virtual por un servicio de acceso zero trust para 200 inspectores de edificios que usan tabletas personales en el campo. El proveedor propone un corte único para todos los usuarios y el contrato no tiene términos de salida."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Pedir al proveedor que confirme que el servicio tiene una certificación de seguridad."
+- id: b
+  text: "Aplazar el servicio hasta que cada inspector reciba una computadora portátil administrada por el condado."
+- id: c
+  text: "Ejecutar un piloto limitado con un grupo, una alternativa de VPN y criterios de salida."
+- id: d
+  text: "Aprobar el corte porque el acceso por sesión es más fuerte que una VPN."
+explanation:
+  correct: "La propuesta traslada 200 dispositivos personales a un nuevo modelo de acceso en un solo paso, sin términos de salida. Un piloto acotado con un grupo, una ruta alternativa y criterios de salida por escrito prueba si la identidad, la postura del dispositivo y el acceso por sesión funcionan antes de que el condado dependa del servicio."
+  wrong:
+    a: "Una certificación es una pieza de aseguramiento sobre el producto. No muestra cómo el condado inscribirá tabletas personales, dará soporte a los usuarios ni saldrá del servicio si el contrato termina."
+    b: "Las computadoras portátiles administradas son una forma de reducir el riesgo del dispositivo, pero la decisión es prematura. El condado puede probar el modelo de acceso con un grupo más pequeño antes de cambiar su política de dispositivos."
+    d: "El acceso por sesión puede ser más fuerte en diseño, pero un corte único con tabletas personales y sin términos de salida concentra el riesgo de entrega y de proveedor. La afirmación necesita evidencia de una prueba acotada."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

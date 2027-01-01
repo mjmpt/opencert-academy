@@ -30,8 +30,8 @@ sources:
       - "five essential characteristics, three service models, and four deployment models"
       - "cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -44,7 +44,7 @@ Northline Freight wants a generative assistant to draft replies to customer serv
 
 ## Emerging technology is still a risk decision
 
-The word emerging describes how much is known about a technology, not whether it can be assessed. The outline for this domain asks the practitioner to evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities. The method is familiar: understand the use case, the data, the dependency, and the exit path, then compare the result with the organization's risk appetite.
+The word emerging describes how much is known about a technology, not whether it can be assessed. The outline for this domain asks the practitioner to weigh new technologies and shifts in the environment for threats, weaknesses, and opportunities. The method is familiar: understand the use case, the data, the dependency, and the exit path, then compare the result with the organization's risk appetite.
 
 Novelty changes the uncertainty, not the question. A team that has never run a model in production does not know how it fails. A team that has never exited a cloud service does not know how hard it is to leave. Treat the first review as an evidence-gathering exercise. Ask the vendor for documentation, ask the business for the decision the pilot supports, and write down what would make the organization stop.
 
@@ -52,7 +52,7 @@ The evaluation should cover opportunities as well as threats. A new service may 
 
 ## Cloud changes the boundary, not the accountability
 
-NIST SP 800-145 defines cloud computing as a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources. The same definition notes five essential characteristics, three service models, and four deployment models. Those categories are not trivia. The service model tells you which layer the provider operates and which layer your team still controls. The deployment model tells you who shares the infrastructure and where the data sits.
+NIST SP 800-145 defines cloud computing as a model that delivers network access, whenever and wherever it is wanted, to a pool of shared and configurable computing resources. The same definition notes five essential traits, three service models, and four deployment arrangements. Those categories are not trivia. The service model tells you which layer the provider operates and which layer your team still controls. The deployment model tells you who shares the infrastructure and where the data sits.
 
 For Northline, the assistant runs as software as a service. The provider operates the model and the application, and Northline still owns the data it sends, the identities that reach the service, and the decision to keep or delete the output. The risk team asks four questions before the pilot: what data leaves the organization, who can access it inside the provider, where it is stored, and how it is returned or deleted at exit.
 
@@ -60,7 +60,7 @@ Cloud does not remove accountability. It moves the control boundary. The contrac
 
 ## AI risk needs its own framing
 
-NIST published the voluntary artificial intelligence risk management framework (AI RMF 1.0, or framework 1.0) to help organizations manage risks associated with artificial intelligence. The framework is intended for voluntary use and focuses on building trustworthiness into design, development, use, and evaluation. It is guidance, not a certificate, and using it does not prove that a model is safe.
+NIST released a voluntary risk management framework for artificial intelligence (AI RMF 1.0, sometimes shortened to Framework 1.0) to help organizations handle the risks that come with artificial intelligence. The framework is intended for voluntary use and focuses on building trustworthiness into design, development, use, and evaluation. It is guidance, not a certificate, and using it does not prove that a model is safe.
 
 A practical review asks what the model is allowed to do, what data it learns from, who reviews its output, and how a wrong answer is detected. For Northline's email assistant, the answers shape the pilot. The assistant drafts replies, and a human sends them. The vendor may not train on Northline data unless the contract says so. Prompts and outputs are logged for a limited period. The pilot excludes account numbers and complaint records until the data handling is agreed.
 
@@ -68,7 +68,7 @@ Write the answers into the pilot terms. A framework that lives only in a slide d
 
 ## Zero trust is a design principle, not a product
 
-NIST SP 800-207 describes zero trust as a set of paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources. It states that zero trust assumes there is no implicit trust granted to assets or user accounts based solely on network location or ownership. Authentication and authorization are treated as separate functions performed before a session to a resource is established.
+NIST SP 800-207 describes zero trust as a set of approaches that shift protection away from fixed network boundaries and toward the people, the devices, and the services being used. It states that under zero trust, an asset or an account receives no automatic trust merely because of where it sits or who owns it. Authentication and authorization are treated as separate functions performed before a session to a resource is established.
 
 That definition changes the question Northline should ask. The question is not "which product says zero trust on the box" but "which resources does this session reach, and what proves the user and device should reach them". A vendor can sell a gateway, a posture check, or a micro-segmentation tool. The architecture is the set of decisions about identity, device state, resource sensitivity, and logging.
 

@@ -1,0 +1,43 @@
+id: crisc-q-0274
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Northbrook Bank combines branch control test results by averaging each branch's pass rate. One branch passed 13 of 14 controls, or 93 percent, while a branch with 260 controls passed 159, or 61 percent. The headline group score of 77 percent goes to the audit committee."
+question: "What is the main weakness in the group score?"
+options:
+- id: a
+  text: "The score should show the lower branch rate so the committee focuses on the weakest unit."
+- id: b
+  text: "The branch rates should be converted to a five-point scale before averaging to normalize them."
+- id: c
+  text: "The simple average gives a 14-control branch the same weight as a 260-control branch."
+- id: d
+  text: "Averaging is invalid because control test results are qualitative and cannot be combined."
+answer:
+- c
+explanation:
+  correct: "The group score treats two branches as equal units even though one has 14 controls and the other has 260. Weighting by control count gives 172 passes out of 274 controls, about 63 percent, so the simple average overstates the bank's position."
+  wrong:
+    a: "Showing the lower rate does not fix how the group figure was calculated. The committee needs a total that reflects how many controls each branch tested."
+    b: "Converting both rates to another scale keeps the equal weighting. The distortion comes from the denominator, not the scale."
+    d: "Aggregation is normal when the methods match. The defect is the equal weight given to very different populations, not averaging itself."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

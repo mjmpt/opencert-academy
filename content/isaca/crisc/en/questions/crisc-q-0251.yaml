@@ -1,0 +1,43 @@
+id: crisc-q-0251
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A clinical lab sells its toxicology business but keeps the laboratory information system that the sold unit used. The risk register still names the former toxicology director as owner of the patient data risk. The name is changed to the IT service desk manager, who has no budget and cannot change the system."
+question: "What is the main problem with the reassignment?"
+options:
+- id: a
+  text: "The service desk manager should own the control and the risk together."
+- id: b
+  text: "The risk should be closed because the sold unit carried the exposure with it in the sale agreement."
+- id: c
+  text: "The new owner lacks the authority and budget the role requires, so the assignment is not valid."
+- id: d
+  text: "The register should keep the former director until the sale has fully closed."
+answer:
+- c
+explanation:
+  correct: "A risk owner needs authority to change or stop the activity, access to the budget for the response, and a view of the exposure in business terms. Moving the name to someone without those things records a label while the decision stays unowned."
+  wrong:
+    a: "Holding both roles is possible in a small area, but it does not cure the missing authority and budget. The assignment still needs someone who can act on the risk."
+    b: "Selling a business unit does not move accountability for the system the lab still runs. The patient data risk stays with the organization operating the system."
+    d: "The former director has left the business that now carries the exposure. Keeping her name keeps a stale entry and delays a real assignment."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - establish accountability by assigning and validating appropriate levels of risk and control ownership
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

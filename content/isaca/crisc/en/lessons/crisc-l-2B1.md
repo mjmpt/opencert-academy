@@ -35,9 +35,14 @@ sources:
     checked: 2027-01-01
     expect:
       - "integrated, organization-wide program for managing information security risk"
+  - url: https://www.isaca.org/resources/it-risk
+    title: "ISACA IT Risk"
+    checked: 2027-01-01
+    expect:
+      - "the risk it framework fills the gap between generic risk management concepts and detailed it risk management"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -50,7 +55,7 @@ Solstice Bank's board risk committee receives three documents about the new onli
 
 ## What risk assessment is, and what it is not
 
-NIST's glossary defines risk assessment as a systematic examination of risk using disciplined processes, methods, and tools. The definition is deliberately broad about method and narrow about purpose. An assessment exists to give decision makers a structured view of risk so they can prioritize and choose a response.
+NIST's glossary calls risk assessment a systematic look at risk that relies on disciplined processes, methods, and tools. The definition is deliberately broad about method and narrow about purpose. An assessment exists to give decision makers a structured view of risk so they can prioritize and choose a response.
 
 It is not an audit, a scan, or a compliance checklist. An audit gives an independent opinion on control design and operation, a scanner reports technical findings, and a compliance review asks whether a requirement is met. Each can feed an assessment, and none replaces the judgment about likelihood, impact, and business consequence.
 
@@ -58,7 +63,7 @@ The distinction matters when the committee asks which number is correct. The num
 
 ## The three tiers of assessment
 
-NIST SP 800-30 places risk assessments at all three tiers in the risk management hierarchy. The tiers are not a reporting line. They are levels of analysis, and each level answers a different question.
+NIST SP 800-30 puts risk assessments at every one of the three levels in the risk management hierarchy. The tiers are not a reporting line. They are levels of analysis, and each level answers a different question.
 
 | Tier | Core question | Typical owner | Output |
 |---|---|---|---|
@@ -66,7 +71,7 @@ NIST SP 800-30 places risk assessments at all three tiers in the risk management
 | Mission or business process | Which processes depend on which systems, and what happens if they fail? | Business process owner | Process risk assessment, impact and dependency view |
 | Information system | How could this system be compromised, and what controls reduce the risk? | System owner, security team | System risk assessment, control recommendations, authorization input |
 
-A system assessment that never reaches the business process tier describes technical weaknesses without a business consequence. A process assessment that never reaches the system tier describes a dependency without a control decision. NIST SP 800-30 frames the output as information senior leaders can use to determine appropriate courses of action in response to identified risks.
+A system assessment that never reaches the business process tier describes technical weaknesses without a business consequence. A process assessment that never reaches the system tier describes a dependency without a control decision. NIST SP 800-30 frames the output as information senior leaders can use to choose what to do about the risks they have identified.
 
 ## Qualitative, quantitative, and semi-quantitative methods
 
@@ -96,11 +101,11 @@ All three methods lead to the same priority: treat the risk before launch. They 
 
 ## What standards and frameworks contribute
 
-NIST SP 800-30 provides guidance for conducting risk assessments. NIST SP 800-37 describes the Risk Management Framework, a disciplined, structured, and flexible process for managing security and privacy risk, with steps that include categorization, control selection, implementation, and assessment, system and common control authorizations, and continuous monitoring. NIST SP 800-39 frames the work as an integrated, organization-wide program for managing information security risk.
+NIST SP 800-30 gives guidance on how to conduct risk assessments. NIST SP 800-37 sets out the Risk Management Framework, a repeatable yet adaptable process with a clear structure for handling security and privacy risk. Its steps run from categorizing systems through choosing, applying, and assessing controls, authorizing systems and shared controls, to ongoing monitoring. NIST SP 800-39 treats the work as one program that spans the whole organization and governs information security risk.
 
 These documents do not produce a score. They give a vocabulary, a sequence, and expectations about roles; the method still has to be calibrated locally. A framework tells you to categorize a system and select controls, not whether the likelihood of a fraud scenario is 10 or 30 percent.
 
-Frameworks differ in emphasis. The NIST Risk Management Framework is tied to authorization and continuous monitoring. ISACA's Risk IT framework fills the gap between generic risk management concepts and detailed IT risk management. What matters is that the mapping between frameworks is documented so a control selected in one can be traced to an objective in another.
+Frameworks differ in emphasis. The NIST Risk Management Framework is tied to authorization and continuous monitoring. ISACA's Risk IT framework bridges the space between broad risk management ideas and the specifics of IT risk management. What matters is that the mapping between frameworks is documented so a control selected in one can be traced to an objective in another.
 
 ## Concepts that trip up experienced teams
 

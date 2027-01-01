@@ -1,0 +1,45 @@
+id: crisc-q-0340
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Jarrowmere Title Insurance's claims team uses a generative AI drafting tool under a pilot approved by the chief operating officer. The pilot has run for four months, the tool has a usage policy, but no one owns the risk, and two drafts sent to customers contained invented policy clauses."
+question: "What should the risk practitioner recommend first?"
+options:
+- id: a
+  text: "Ask the vendor to confirm in writing that the model does not invent policy clauses."
+- id: b
+  text: "Assign a named risk owner, record the pilot and incidents in the register, and set a review date."
+- id: c
+  text: "Close the pilot because the usage policy already defines acceptable employee behavior, so the two incidents need no further action."
+- id: d
+  text: "Wait for a financial loss before reporting the tool to the risk committee."
+answer:
+- b
+explanation:
+  correct: "The pilot has moved past a signal: there is a policy, real use, and two incidents with customer impact. An approved tool with no risk owner is an unmanaged exposure. Naming an owner, recording the risk with the incident evidence, and setting a review date gives someone accountability for deciding whether to continue, add controls, or stop."
+  wrong:
+    a: "A vendor statement does not give the company an internal owner or a decision on whether the pilot should continue."
+    c: "A usage policy sets rules for staff but does not assign accountability or require anyone to act on the two incidents."
+    d: "Waiting for a financial loss leaves a known failure unmanaged. The two invented clauses are already evidence of impact on customers."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+  - "evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities"
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "voluntary artificial intelligence risk management framework (ai rmf 1.0, or framework 1.0)"
+  - "manage risks associated with"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

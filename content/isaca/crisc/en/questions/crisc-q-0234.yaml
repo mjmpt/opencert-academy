@@ -1,0 +1,48 @@
+id: crisc-q-0234
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Cranmoor Savings Bank changed its likelihood scale last year, moving the top band from once in ten years to once in three years, and raised its impact thresholds. Prior-year scores were not restated. The board is told that overall risk fell from high to medium and asks whether the program improved."
+question: "What should the practitioner advise the board about the reported drop?"
+options:
+- id: a
+  text: "The drop proves that the new controls reduced risk across the assessed portfolio."
+- id: b
+  text: "The board should compare only the top ten entries from each year."
+- id: c
+  text: "The scale change means the bank needs a new assessment method before reporting."
+- id: d
+  text: "The years used different scale definitions, so the drop is not a valid trend."
+answer:
+- d
+explanation:
+  correct: "A trend compares results produced on the same criteria. Raising the impact thresholds and redefining the top likelihood band makes a medium score this year mean something different from a high score last year, so prior results must be restated before the board can read a change."
+  wrong:
+    a: "A lower label under changed definitions is not evidence of improvement. The controls may have changed, but the scale moved too."
+    b: "Looking at the top ten does not fix the scale change. The same word or score means different things in the two years."
+    c: "The bank does not need a new method. It needs to apply one consistent set of definitions or restate the earlier results on the current set."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk assessment concepts and standards
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk evaluation the process of comparing estimated risk against given risk criteria to determine the significance of the risk
+- url: https://csrc.nist.gov/glossary/term/risk_appetite
+  title: 'NIST Glossary: risk appetite'
+  checked: '2027-01-01'
+  expect:
+  - the types and amount of risk, on a broad level
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

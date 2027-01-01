@@ -1,0 +1,39 @@
+id: crisc-q-0262
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Pinecrest Community College publishes a rule that every staff laptop must use full-disk encryption and an approved VPN client. The rule describes the required state but does not configure or check any device."
+question: "Which control type is the published rule itself?"
+options:
+- id: a
+  text: "Detective, because it identifies laptops that do not follow the college rule."
+- id: b
+  text: "Corrective, because it restores a laptop to the approved encrypted configuration."
+- id: c
+  text: "Directive, because it states required behavior without enforcing it in the system."
+- id: d
+  text: "Preventive, because it removes the chance that an unencrypted laptop connects to campus systems."
+answer:
+- c
+explanation:
+  correct: "A directive control sets the expected behavior through policy, standard, or procedure. The rule tells staff what must be true but has no mechanism of its own to block, detect, or repair a device."
+  wrong:
+    a: "Detection requires monitoring or inspection that produces a finding. The published rule creates no test and produces no list of noncompliant laptops."
+    b: "Correction would restore a device after a deviation is found. The rule does not change or rebuild any laptop configuration."
+    d: "Prevention requires a mechanism that stops the connection. A written rule does not block an unencrypted laptop by itself; enforcement would need a separate technical control."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+  - "control frameworks, types, and standards"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

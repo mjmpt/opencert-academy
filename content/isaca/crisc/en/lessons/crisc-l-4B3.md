@@ -16,6 +16,11 @@ sources:
     checked: 2027-01-01
     expect:
       - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
+  - url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf
+    title: "NIST Privacy Framework 1.1"
+    checked: 2027-01-01
+    expect:
+      - "nist privacy framework 1.1"
   - url: https://csrc.nist.gov/pubs/sp/800/122/final
     title: "NIST SP 800-122, Guide to Protecting the Confidentiality of PII"
     checked: 2027-01-01
@@ -29,8 +34,8 @@ sources:
       - "cryptographic key-management guidance"
       - "management of cryptographic keying material"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -45,17 +50,17 @@ Alder Retail's marketing team wants to append third-party lifestyle data to cust
 
 Privacy risk concerns what happens to individuals when their information is collected, used, shared, or lost. It includes unwanted exposure, use for a purpose the person did not expect, inaccurate profiles, and loss of trust. Data protection is the set of controls that reduce those outcomes: access rules, encryption, retention, logging, and deletion.
 
-The NIST Privacy Framework is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk. It is organized around understanding the data an organization processes, the environment in which it operates, and the outcomes it wants for individuals. It is not a checklist of encryption settings.
+The NIST Privacy Framework is a voluntary tool developed with stakeholders to help organizations understand and manage privacy risk while protecting individuals' privacy. It treats privacy risk as a consequence of how an organization processes data, not only as a gap in security controls. NIST Privacy Framework 1.1 sets out three parts in its section 1. The Core comprises Functions, Categories, and Subcategories: five Functions, Identify-P, Govern-P, Control-P, Communicate-P, and Protect-P, describe outcomes for managing privacy risk from data processing. Organizational Profiles describe the privacy activities an organization currently runs and the target state it wants. Implementation Tiers reflect a progression from informal, reactive responses to approaches that are agile and risk informed. Use the framework as a set of analysis prompts: what data is processed, in what context, and what problems could individuals experience. It is not a checklist of encryption settings.
 
-NIST SP 800-122 addresses protecting the confidentiality of personally identifiable information (PII) in information systems and states that PII should be protected from inappropriate access, use, and disclosure. That wording is broader than a breach. A marketing use that exceeds what the customer agreed to is a privacy problem even if no attacker is involved.
+NIST SP 800-122 addresses how to keep personally identifiable information (PII) confidential inside information systems and says that PII needs protection from access, use, or disclosure that is inappropriate. That wording is broader than a breach. A marketing use that exceeds what the customer agreed to is a privacy problem even if no attacker is involved.
 
-A practical review therefore asks two sets of questions. The privacy questions are about purpose, consent, fairness, and individual expectations. The protection questions are about access, storage, transmission, retention, and deletion. Alder's request fails if either set is unanswered.
+A practical review therefore starts with three prompts from the framework: what data the organization processes, what context surrounds that processing, and what problems individuals could experience. It then asks two sets of questions. The privacy questions are about purpose, consent, fairness, and individual expectations. The protection questions are about access, storage, transmission, retention, and deletion. Alder's request fails if either set is unanswered.
 
 ## Know what counts as PII and how much protection it needs
 
 PII is information that can identify a person, directly or in combination with other data. A name and email address are obvious. A loyalty number, a device identifier, a purchase history, or a location trail can become identifying when joined to other records.
 
-NIST SP 800-122 provides context-based guidance for identifying PII and for deciding what level of protection is appropriate for each instance. That is an important nuance. Not every PII element needs the same control. A public mailing list needs less protection than a file that combines a name, a payment token, and a health-related purchase.
+NIST SP 800-122 provides context-based guidance for identifying PII and for deciding how much protection a given instance warrants. That is an important nuance. Not every PII element needs the same control. A public mailing list needs less protection than a file that combines a name, a payment token, and a health-related purchase.
 
 Build an inventory before deciding. For each dataset, record what is collected, why, who can access it, where it is stored, how long it is kept, and who it is shared with. The inventory turns a vague privacy review into a set of specific decisions.
 
@@ -71,7 +76,7 @@ Alder's marketing request involves a new purpose. Even if the vendor is careful,
 
 ## Key management and encryption are operational controls
 
-Encryption protects data only while the keys are protected. NIST SP 800-57 Part 1 Rev. 5 provides cryptographic key-management guidance and covers the management of cryptographic keying material, including the protection each key type needs and the functions involved in key management.
+Encryption protects data only while the keys are protected. NIST Special Publication 800-57 Part 1, Revision 5 provides cryptographic key-management guidance and covers how cryptographic keying material is managed, including the protection each key type needs and the functions involved in key management.
 
 Alder's single administrator model is a weak point. One person can read the keys, restore the data, and change the access rules without a second check. If that account is compromised, encryption at rest does not help. If the administrator leaves, the organization may not be able to recover the data.
 

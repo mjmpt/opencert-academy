@@ -1,0 +1,48 @@
+id: crisc-q-0264
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Ravenwood Research Institute gives each contracting firm one shared account for its staff to upload study data. The password sits in a shared team vault, and the institute cannot tell which contractor person downloaded a file."
+question: "Which design change best addresses this weakness?"
+options:
+- id: a
+  text: "Change the shared password every 30 days and log who requested each change."
+- id: b
+  text: "Add a contract clause requiring contractors to follow the institute's access policy."
+- id: c
+  text: "Move the shared account behind the institute VPN and lengthen its passphrase."
+- id: d
+  text: "Require each contractor to have a named individual account with unique credentials."
+answer:
+- d
+explanation:
+  correct: "A shared account cannot show which person took an action, and revoking one contractor's access means changing the password for the whole firm. Named individual accounts restore attribution and let access be removed person by person."
+  wrong:
+    a: "Rotating the password limits how long a leaked credential works. It still leaves every contractor using the same identity, so downloads remain unattributed."
+    b: "A policy clause states an expectation. It does not change the account design or create a record of which person accessed the data."
+    c: "Network and passphrase controls harden the shared account. They do not separate the users or show who downloaded a file."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control design, selection, implementation, and analysis"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

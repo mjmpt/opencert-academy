@@ -1,136 +1,163 @@
 [
   [
-    "Register rows that describe one event",
-    "After an acquisition, three register rows describe the same warehouse fire from different angles and each names a different owner. Repair the register entry.",
+    "One fire counted three times",
+    "After a merger, Harborline's register lists the same warehouse fire on three rows with three owners and three scores. The risk committee asks for a corrected entry before it reviews the top ten.",
     [
       [
-        "crisc-q-0070",
-        "Duplicate risk statement",
+        "crisc-q-0315",
+        "Register row",
         "Keep all three scored rows so no detail is lost",
-        "Rewrite them as one risk with cause, event, and impact, then assign an owner",
-        "Delete the two older rows and keep the latest entry unchanged",
-        "One event, one statement, one accountable owner.",
-        "The three rows describe one event on one asset. A single risk statement with cause, event, and impact removes the double counting and gives the merged risk one owner."
-      ]
-    ]
-  ],
-  [
-    "Recovery target with no business owner",
-    "A disaster recovery plan promises four-hour recovery for the scheduling system. Only the infrastructure manager set the target and no business owner agreed to it. Fix the first gap.",
-    [
-      [
-        "crisc-q-0161",
-        "Recovery time objective",
-        "Publish the four-hour target as an IT standard",
-        "Confirm the objective with the business owner and record who accepted it",
-        "Shorten the target to two hours to match the replication vendor",
-        "A recovery target is a business decision, not an infrastructure preference.",
-        "The business impact analysis sets acceptable downtime and the process owner accepts it. Confirm the objective and record the acceptance before choosing technology."
-      ]
-    ]
-  ],
-  [
-    "Legacy terminal exception with no end date",
-    "A warehouse terminal cannot support multifactor authentication and the replacement is not funded. The CISO approves isolation and daily log review for 90 days. Record the decision correctly.",
-    [
-      [
-        "crisc-q-0095",
-        "Exception record",
-        "Record a permanent exemption because the terminal will never meet the requirement",
-        "Record a time-bound exception with compensating controls and a named risk owner",
-        "Close the finding once the isolation is configured",
-        "A temporary deviation with an end date and an owner is an exception, not an exemption.",
-        "The approval allows a 90-day deviation with compensating controls and a named owner who accepts the residual exposure. That is a time-bound exception."
-      ]
-    ]
-  ],
-  [
-    "Vendor assessment that stops at the questionnaire",
-    "A hospital is buying a patient scheduling platform. The security team has a completed vendor questionnaire, and two weeks later the vendor announces a new subcontractor for its update pipeline. Repair the evidence request and the contract gap.",
-    [
-      [
-        "crisc-q-0092",
-        "Vendor evidence request",
-        "Accept the questionnaire score as proof that the product is secure",
-        "Ask the vendor for evidence of its secure development and build practices",
-        "Request the vendor's marketing brochure and largest customer list",
-        "Evidence of practice beats an assurance statement.",
-        "A secure development framework gives the hospital concrete practices to ask about, such as code review, build protection, and component management."
+        "Merge the three rows into one risk and give it one owner",
+        "Delete the two older rows and leave the newest entry as it is",
+        "One event, one row, one accountable owner.",
+        "The rows describe one event on one asset. A single statement with an owner removes the double count and makes the score usable."
       ],
       [
-        "crisc-q-0093",
-        "Subcontractor change notice",
-        "Accept the change because the annual assessment is still current",
-        "Assess the new subcontractor and add a notice clause for future changes",
-        "Terminate the contract immediately without assessing the new arrangement",
-        "The update pipeline is a path into the hospital environment.",
-        "The new subcontractor needs assessment before it takes over, and the contract should require notice of future changes."
+        "crisc-q-0069",
+        "Register contents",
+        "Every control in the environment and the date it was last tested",
+        "Open risks, each with a rating, an owner and a next step",
+        "Only losses already incurred, with the amount recovered on each",
+        "Which record tells the committee who will act next?",
+        "Link controls and incident history to the risk entry. The committee needs the current rating, the person accountable and the next action."
       ]
     ]
   ],
   [
-    "Indicator pack the board never discusses",
-    "A risk team presents 60 key risk indicators to the board each quarter. One indicator measures unauthorized access attempts against a tolerance of 8 per month, reports 12, and has a threshold of 20. Repair the metric set and the threshold.",
+    "Recovery plan that no longer fits",
+    "A retailer moved its order service to the cloud. The ownerless recovery plan still lists a dismantled tape library. A test restores orders in 12 hours from a copy 26 hours old at failure. The agreed limits are 8 hours of downtime and 20 minutes of lost data.",
     [
       [
-        "crisc-q-0122",
-        "KRI portfolio",
-        "Add more indicators so the board sees the full risk profile",
-        "Reduce the set to measures tied to the top risk scenarios, each with a threshold and a response, and report exceptions",
-        "Change dashboard colors so red indicators stand out",
-        "Each measure should answer a decision question.",
-        "A smaller set tied to top scenarios, with thresholds and defined responses, tells the board what changed and what action is needed."
+        "crisc-q-0356",
+        "Plan ownership and current architecture",
+        "Test the documented tape procedure before revising the plan",
+        "Name a plan owner to map cloud dependencies and update the steps",
+        "Replace the old plan with the provider’s service agreement",
+        "Assign an owner before testing or rewriting targets.",
+        "The plan predates a major architecture change and has no owner. Review it against the current environment, including cloud dependencies and vendor contacts, before testing or rewriting targets."
       ],
       [
-        "crisc-q-0123",
-        "Threshold against tolerance",
-        "Wait until the count reaches the threshold of 20",
-        "Treat the breach of tolerance as a trigger for the defined response and review the threshold",
-        "Raise the threshold to 12 so the indicator returns to green",
-        "A threshold should express tolerance, not sit above the current value.",
-        "Tolerance is 8 and the count is 12, so the defined response should run and the threshold should be corrected to match the tolerance."
+        "crisc-q-0368",
+        "Recovery test result",
+        "Report a time miss only because a daily backup was available",
+        "Revise and retest both restoration speed and data freshness",
+        "Adjust both limits to the observed results before reporting",
+        "Compare each measured result with its objective.",
+        "The restore took 12 hours against an 8-hour recovery time objective, and the latest recoverable copy was 26 hours old against a 20-minute recovery point objective. Both gaps were measured, so the team needs a different recovery design."
       ]
     ]
   ],
   [
-    "Access review finding across ownership, residual risk, and closure",
-    "An access review control fails at a software company: two teams share ownership, the residual score relies on the design document after sampling found 30 percent of reviews skipped, and the response plan is being closed because the project finished. Fix ownership, the residual assessment, the assessment conclusion, and the closure test.",
+    "Exception and closure evidence",
+    "A laboratory instrument controller cannot enforce the policy's 15-minute session lock. The vendor will release firmware in five months. The security committee approves a 60-day exception that restricts the controller to one subnet and requires weekly session-log review. Separately, a critical patch finding was closed after the IT team's confirmation, but a technical test later found that the patch had rolled back and was never reapplied. The risk owner accepts the residual exposure for those 60 days only.",
+    [
+      [
+        "crisc-q-0326",
+        "Decision record",
+        "Transfer the risk to the lab manager who reviews the logs",
+        "Log a 60-day exception with its owner and safeguards",
+        "Keep the exception open until the firmware arrives",
+        "Temporary approved deviations need a deadline and an owner.",
+        "This is a temporary approved deviation with compensating measures, a 60-day end date, and an owner who accepts residual exposure. Record it as an exception."
+      ],
+      [
+        "crisc-q-0097",
+        "Closure evidence",
+        "Obtain a signed report from the team that installed the patch",
+        "Reapply the patch and have a second team verify it persists",
+        "Close on the installation log from the original change window",
+        "An email from the team that applied the patch is not a retest.",
+        "Closure needs evidence that the condition is fixed, ideally from someone who did not perform the work. The patch rollback shows why the original email was insufficient."
+      ]
+    ]
+  ],
+  [
+    "Vendor evidence and shared dependencies",
+    "A hospital is buying scheduling software. The supplier scored 92% on a questionnaire. Procurement needs evidence of how the supplier handles component flaws. Scheduling, prescriptions and payments all depend on the same identity provider and cloud region.",
+    [
+      [
+        "crisc-q-0324",
+        "Product maintenance evidence",
+        "Accept an audit of staff access reviews and training records",
+        "Request a component list, disclosure rules and patch deadlines",
+        "Use the latest uptime report and service credit agreement",
+        "Request component, disclosure, and patch evidence.",
+        "A software bill of materials, vulnerability disclosure policy, and critical patch timeline show how product components and defects are handled. A general assurance statement cannot provide the same evidence."
+      ],
+      [
+        "crisc-q-0325",
+        "Shared dependency",
+        "Record each service outage separately using its own impact estimate",
+        "Log concentration risk, name an owner and test the exit plan",
+        "Accept the three service reports as evidence of independent recovery",
+        "Separate reviews can miss a shared dependency.",
+        "One outage or compromise at the shared identity provider or cloud region could interrupt several critical services. Give the concentration its own register entry, owner, and fallback plan."
+      ]
+    ]
+  ],
+  [
+    "Indicators without action",
+    "An airport dashboard shows 34 indicators without owners or response instructions. Unauthorized access attempts have been red for four months. This month there were 12. The approved maximum is 8, but the separate automated alert fires at 20. No action is recorded.",
+    [
+      [
+        "crisc-q-0334",
+        "Indicator design",
+        "Add historical trends and rank the indicators by monthly change",
+        "Use tolerance to set triggers, define actions and name owners",
+        "Show only indicators that have changed color since last month",
+        "A measure needs a threshold, owner, and response.",
+        "A number without a tolerance-based threshold or a named response cannot tell the committee what to decide. Keep the report tied to actions the owner can take."
+      ],
+      [
+        "crisc-q-0335",
+        "Persistent red indicator",
+        "Wait for the automated alert before requesting a formal response",
+        "Require action now, escalate delays and alert above 8",
+        "Lower the alert to 12 and defer action until the next report",
+        "Which approved limit should trigger action?",
+        "12 exceeds 8 even though the alert at 20 stayed silent. After four red months, escalate the delay, name a risk owner and require a response date. Alert from the ninth attempt."
+      ]
+    ]
+  ],
+  [
+    "Access control evidence and closure",
+    "Two teams each say the other owns the access review at a software company. For a separate payment approval control, 3 of 40 sampled transactions lack approval evidence. Approval must precede payment. A pass rate below 90% triggers extra sampling. Every exception requires investigation. Both remediation projects report completion. The audit committee wants evidence before closure.",
     [
       [
         "crisc-q-0005",
-        "Control ownership",
-        "Add a monthly meeting where both teams confirm the review",
-        "Assign one control owner with authority and accountability for the access review control",
-        "Move the control into the security team's budget",
-        "One accountable name ends the dispute.",
-        "The ISACA glossary defines a control owner as a person assigned authority and accountability for control-related decisions. One named owner makes the control testable."
+        "Access review owner",
+        "Add a monthly meeting where both teams confirm the review.",
+        "Put one named person in charge of the control.",
+        "Move the control into the security team's budget.",
+        "Shared accountability leaves a gap.",
+        "One named owner with authority and accountability makes the control testable and gives the auditor a person to ask."
       ],
       [
         "crisc-q-0080",
-        "Residual risk basis",
-        "Keep the design assessment as the residual score",
-        "Base the residual score on evidence of operating effectiveness",
-        "Classify the control as preventive instead of detective",
-        "Design documents do not show that a control operated.",
-        "Sampling found skipped reviews, so the design document alone cannot support the residual reduction."
+        "Residual payment risk",
+        "Keep the design assessment as the residual score.",
+        "Score residual risk from evidence the control operates.",
+        "Reclassify the control as preventive rather than detective.",
+        "A design document does not show that a control ran.",
+        "Missing evidence leaves approval uncertain. Verify what happened before crediting the control with reducing risk."
       ],
       [
-        "crisc-q-0105",
+        "crisc-q-0367",
         "Assessment conclusion",
-        "Record the control as effective because 37 of 40 transactions passed",
-        "Record that operating effectiveness is not demonstrated and analyze the exceptions",
-        "Close the exceptions as sampling noise",
-        "A pass rate is not a conclusion; analyze the exceptions.",
-        "The assessor has to analyze the exceptions and record an operating deficiency if the control did not operate as designed."
+        "Record the control as effective because 37 of 40 transactions passed, above the 90 percent threshold, so no further analysis is needed.",
+        "Investigate the three missing records and document any confirmed failures before concluding",
+        "State that the control design is ineffective because a 90 percent threshold permits too many failures.",
+        "A pass rate is not a conclusion.",
+        "Even though the sample exceeds the 90 percent threshold, the three exceptions need analysis. If the control did not operate as designed, record an operating deficiency and its effect on risk."
       ],
       [
         "crisc-q-0114",
-        "Closure evidence",
-        "Close the entry at project go-live",
-        "Verify that the response was executed, test the control, and confirm residual risk is within tolerance",
-        "Confirm that the purchase orders were paid in full",
-        "Closure depends on risk reduction, not project completion.",
-        "Confirm the planned actions happened, check that the control operates, and re-score the residual risk against tolerance before closing."
+        "Closure",
+        "Close on the project manager’s signed delivery report alone",
+        "Retest the change and compare the remaining exposure with tolerance",
+        "Confirm that the purchase orders were paid and close the entry.",
+        "Closure depends on risk reduction, not delivery.",
+        "Confirm the planned actions happened, test that the control operates, and compare residual risk with tolerance before closing the entry."
       ]
     ]
   ]

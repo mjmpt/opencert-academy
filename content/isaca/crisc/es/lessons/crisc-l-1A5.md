@@ -5,14 +5,14 @@ lang: es
 title: "Planificación de la resiliencia: impacto en el negocio, continuidad y recuperación"
 summary: "Conecta el análisis de impacto en el negocio, la continuidad de negocio, la recuperación de desastres y los programas de ejercicios en una sola cadena, y muestra cómo la evidencia de las pruebas cambia los objetivos de recuperación."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
 :::brief El cierre por tormenta de Harborline Port Authority
 
-Una tormenta costera cierra la puerta principal de Harborline Port Authority durante 14 horas. El sistema de reserva de contenedores sigue activo porque se ejecuta en un centro de datos alojado tierra adentro. El sistema de control de puertas está en el sitio y pierde energía, y el personal que normalmente opera la alternativa manual está en una charla de seguridad. El plan de continuidad de negocio del puerto nombra el proceso de puertas como crítico pero no dice quién autoriza la liberación manual de contenedores ni dónde se guardan los formularios en papel. El plan de recuperación del sistema de puertas tiene un objetivo de tiempo de recuperación documentado de cuatro horas, que nadie ha probado. La junta pregunta por qué un sistema con un objetivo de cuatro horas estuvo caído un día completo.
+Una tormenta costera cierra la puerta principal de Harborline Port Authority durante 14 horas. El sistema de reserva de contenedores sigue activo porque se ejecuta en un centro de datos alojado tierra adentro. El sistema de control de puertas está en el sitio y pierde energía, y el personal que normalmente opera la alternativa manual está en una charla de seguridad. El plan de continuidad de negocio del puerto nombra el proceso de puertas como crítico pero no dice quién autoriza la liberación manual de contenedores ni dónde se guardan los formularios en papel. El plan de recuperación del sistema de puertas tiene un objetivo de tiempo de recuperación documentado de cuatro horas que el negocio nunca aprobó. La junta pregunta por qué un sistema con un objetivo de cuatro horas estuvo caído un día completo.
 
 :::
 
@@ -25,11 +25,11 @@ La planificación de resiliencia vincula cuatro artefactos, y cada uno depende d
 3. El plan de recuperación de desastres y el plan de contingencia de sistemas establecen cómo se restauran la tecnología y los datos para respaldar el plan de continuidad.
 4. El programa de ejercicios prueba los tres y registra las brechas.
 
-Si falta cualquier eslabón, la cadena falla en un lugar predecible. Un plan de recuperación con un objetivo de cuatro horas y sin ejercicio es un deseo. Un plan de continuidad que nombra un proceso manual sin asignarle personal es un documento. Un análisis de impacto en el negocio que nunca llega al equipo de tecnología produce objetivos para los que nadie diseña.
+Si falta cualquier eslabón, la cadena falla en un lugar predecible. Un plan de recuperación con un objetivo de cuatro horas y una dependencia no probada es un deseo. Un plan de continuidad que nombra un proceso manual sin asignarle personal es un documento. Un análisis de impacto en el negocio que nunca llega al equipo de tecnología produce objetivos para los que nadie diseña.
 
 ## El análisis de impacto en el negocio fija los objetivos
 
-El glosario de ISACA describe el análisis de impacto en el negocio como el proceso de evaluar la criticidad y sensibilidad de los activos de información determinando el impacto de perder el soporte de cualquier recurso para una empresa. El resultado no es una lista de sistemas. Es un conjunto de objetivos basados en tiempo para los procesos de negocio.
+El glosario de ISACA describe el análisis de impacto en el negocio como una forma de juzgar cuán críticos y sensibles son los activos de información, calculando lo que significaría para la empresa perder el soporte de cualquier recurso. El resultado no es una lista de sistemas. Es un conjunto de objetivos basados en tiempo para los procesos de negocio.
 
 | Proceso | Costo de la caída | Objetivo de tiempo de recuperación | Objetivo de punto de recuperación | Dependencia crítica |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ El equipo escribe la decisión antes del evento, en el plan, para que la elecci�
 
 ## BCP y DRP: planes distintos, preguntas distintas
 
-El glosario define un plan de continuidad de negocio como un plan que una empresa usa para responder a la interrupción de procesos críticos de negocio. Depende del plan de contingencia para restaurar los sistemas críticos. Esa dependencia es la forma más limpia de separar los dos.
+El glosario define un plan de continuidad de negocio como el documento en el que una empresa se basa para responder a la interrupción de sus procesos críticos de negocio. Depende del plan de contingencia para restaurar los sistemas críticos. Esa dependencia es la forma más limpia de separar los dos.
 
 | Pregunta | Plan de continuidad de negocio | Plan de recuperación de desastres |
 |---|---|---|
@@ -67,7 +67,7 @@ Un plan que mezcla ambos se vuelve difícil de probar. Mantenga las decisiones d
 
 ## Practicar el plan es parte del plan
 
-NIST SP 800-84 cubre el diseño, desarrollo, realización y evaluación de eventos de prueba, capacitación y ejercicio, y su propósito incluye practicar los planes de TI. Un ejercicio no es una demostración. Es una forma controlada de encontrar brechas antes de que lo haga una interrupción real.
+NIST SP 800-84 cubre cómo diseñar, desarrollar, ejecutar y evaluar eventos de prueba, capacitación y ejercicio, y su propósito incluye practicar los planes de TI. Un ejercicio no es una demostración. Es una forma controlada de encontrar brechas antes de que lo haga una interrupción real.
 
 Tipos de ejercicio útiles, de menor a mayor interrupción:
 
@@ -82,7 +82,7 @@ La tormenta de Harborline es una versión real de la brecha que habría encontra
 
 ## Extender el análisis más allá de la disponibilidad
 
-NIST IR 8286D señala que el análisis de impacto en el negocio se ha usado históricamente para determinar requisitos de disponibilidad para la continuidad de negocio, y que el proceso se puede extender para dar una comprensión amplia de los impactos potenciales de cualquier tipo de pérdida en la misión de la empresa. Esa extensión es útil para el trabajo de riesgo.
+NIST IR 8286D señala que el análisis de impacto en el negocio ha servido tradicionalmente para fijar requisitos de disponibilidad para la continuidad de negocio, y que también se puede ampliar para que la empresa comprenda los posibles efectos de cualquier tipo de pérdida en su misión. Esa extensión es útil para el trabajo de riesgo.
 
 Pregunte qué haría la pérdida de confidencialidad o integridad al mismo proceso. Un error en el reporte aduanero puede no detener el puerto, pero una declaración falsa puede generar penalidades, auditorías y daño reputacional. Una filtración de datos de reservas de clientes puede no detener las operaciones, pero crea costos de notificación y reclamos contractuales.
 
@@ -102,6 +102,6 @@ Tres documentos tienen trabajos distintos aquí: el análisis de impacto en el n
 
 ## Volver a Harborline
 
-La junta recibe una respuesta breve y un plan más largo. El proceso de puertas sigue siendo crítico, y el objetivo de cuatro horas se mantiene porque el puerto puede aceptar cuatro horas con una alternativa manual, no porque el proveedor lo haya dicho. El procedimiento de liberación manual ahora nombra dos supervisores capacitados por turno y guarda los formularios en papel en un gabinete sellado en la puerta. El objetivo técnico de restauración se restablece al promedio medido de nueve horas, con un proyecto financiado para agregar un controlador en espera.
+La junta recibe una respuesta breve y un plan más largo. El proceso de puertas sigue siendo crítico, y el objetivo de cuatro horas de recuperación del negocio se mantiene porque el puerto puede aceptar cuatro horas con una alternativa manual, no porque el proveedor lo haya dicho. El procedimiento de liberación manual ahora nombra dos supervisores capacitados por turno y guarda los formularios en papel en un gabinete sellado en la puerta. El plan de recuperación técnico registra el tiempo de restauración medido de nueve horas en promedio y once horas en la peor prueba, y un proyecto financiado de controlador en espera busca cerrar la brecha hacia el objetivo de cuatro horas.
 
 El próximo ejercicio es una mesa redonda en cuatro semanas, con los supervisores de puerta, el enlace de aduanas y el proveedor del generador. El puerto no eliminó la tormenta. Acortó el tiempo que pasará adivinando cuando llegue la próxima.

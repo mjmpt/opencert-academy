@@ -30,8 +30,8 @@ sources:
       - "cis benchmarks"
       - "consensus-based effort of cybersecurity experts globally to help you protect your systems against threats"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -48,9 +48,9 @@ The word framework gets used for several different objects. That loose usage cau
 
 A governance framework describes how the organization directs and monitors technology. COBIT is the ISACA example. It sets out governance objectives and management objectives, and it is designed to align governance objectives with business priorities. It helps a board ask whether the right decisions are being made, who is accountable, and how performance is measured. It does not give a server administrator a list of settings.
 
-A control catalog is a library of safeguards with a common structure. NIST SP 800-53 is a catalog of security and privacy controls for information systems and organizations. Its controls are flexible and customizable and are organized into families such as access control, incident response, configuration management, and supply chain risk management. A catalog gives you language and coverage; it does not tell you which controls apply to your system or how to configure a specific product.
+A control catalog is a library of safeguards with a common structure. NIST SP 800-53 is a library of safeguards covering security and privacy for information systems and the organizations that run them. Its controls are flexible and customizable and are organized into families such as access control, incident response, configuration management, and supply chain risk management. A catalog gives you language and coverage; it does not tell you which controls apply to your system or how to configure a specific product.
 
-A configuration benchmark is a product-level baseline. CIS Benchmarks are a consensus-based effort of cybersecurity experts globally to help you protect your systems against threats, and they are organized around specific technologies and products. They answer a narrow question: how should this operating system or database be configured to reduce a known class of weakness? A benchmark is not a governance model, and it is not a complete control set for an organization.
+A configuration benchmark is a product-level baseline. CIS Benchmarks come from a shared effort by security practitioners worldwide to help organizations defend their systems against threats, and they are organized around specific technologies and products. They answer a narrow question: how should this operating system or database be configured to reduce a known class of weakness? A benchmark is not a governance model, and it is not a complete control set for an organization.
 
 A standard is a requirement that the organization has decided to follow. It may come from a regulator, a customer, an internal policy, or a recognized body. Standards tell you what must be true; frameworks, catalogs, and benchmarks help you organize and achieve it. The board's question, "are we compliant?", can only be answered against a named standard and a defined scope. Adopting three documents does not create compliance.
 
@@ -118,4 +118,4 @@ Downloading a catalog and mapping every control to a spreadsheet creates the app
 
 ## Back to the logistics board
 
-The CISO brings one page with three layers. COBIT gives the board the governance objectives and the accountability map. NIST SP 800-53 gives the security team a catalog from which it selects controls for each estate, with a short rationale for each selection. CIS Benchmarks give the platform teams configuration baselines, with approved deviations recorded. The internal standard names the adopted controls, the scope, and the test cycle. The board's question changes from "which framework do we adopt?" to "which risks are covered, who owns each control, and what evidence shows it works?"
+The CISO brings one page with four layers. COBIT gives the board the governance objectives and the accountability map. NIST SP 800-53 gives the security team a catalog from which it selects controls for each estate, with a short rationale for each selection. CIS Benchmarks give the platform teams configuration baselines, with approved deviations recorded. The internal standard names the adopted controls, the scope, and the test cycle. The board's question changes from "which framework do we adopt?" to "which risks are covered, who owns each control, and what evidence shows it works?"

@@ -1,7 +1,7 @@
 id: crisc-q-0119
 exam: crisc
 lang: es
-scenario: "Una sociedad de cartera combina resultados de evaluación de controles de cuatro subsidiarias en un solo mapa de calor empresarial. Una subsidiaria califica la probabilidad en una escala de cinco puntos, otra informa un porcentaje y una tercera excluye los hallazgos de bajo impacto de sus informes."
+scenario: "Hollowmere Holdings combina resultados de evaluación de controles de tres subsidiarias en un solo mapa de calor empresarial. Una subsidiaria califica la probabilidad en una escala de cinco puntos, otra informa un porcentaje y una tercera excluye los hallazgos de bajo impacto de sus informes."
 question: "¿Cuál es el riesgo principal al presentar el mapa de calor combinado?"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     c: "El detalle es útil. El problema es la comparabilidad de los datos, no el volumen."
     d: "Mostrar solo una subsidiaria oculta las demás y elimina la vista empresarial que la junta necesita."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

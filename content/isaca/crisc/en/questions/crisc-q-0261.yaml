@@ -1,0 +1,43 @@
+id: crisc-q-0261
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "At Kestrel Freight, the billing system rejects any vendor bank change when the same user entered the change and would approve it. The rejection occurs before the change can be saved, and the system logs the attempt for the controller."
+question: "Which control type does the rejection represent?"
+options:
+- id: a
+  text: "Detective, because the system records the attempt so the controller can review it later."
+- id: b
+  text: "Corrective, because the system reverses the entry after the approver rejects the change."
+- id: c
+  text: "Preventive, because the system blocks the conflicting entry before it takes effect."
+- id: d
+  text: "Directive, because the system tells staff which vendor changes are permitted."
+answer:
+- c
+explanation:
+  correct: "The rule stops a conflicting entry at the point of submission, so the loss event cannot occur. That blocking action is the defining trait of a preventive control, even though the attempt is also logged for follow-up."
+  wrong:
+    a: "A detective control would find the conflict after the change had been saved. Logging here is secondary; the rejection already stopped the change."
+    b: "Nothing is reversed because nothing was recorded. A corrective control restores a condition after an event, which is not what happens at submission."
+    d: "A directive control states required behavior, such as a policy or procedure. This rule enforces the condition in the application rather than only instructing staff."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

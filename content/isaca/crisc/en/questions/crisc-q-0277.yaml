@@ -1,0 +1,44 @@
+id: crisc-q-0277
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Quarry Hill College's IT service desk reports the number of lost or stolen laptops each month as a service performance measure. The risk team proposes to use the same count as a key risk indicator for unauthorized access to student records."
+question: "What should the risk practitioner advise about using the count for both purposes?"
+options:
+- id: a
+  text: "It should become a key risk indicator and be removed from the service desk performance report."
+- id: b
+  text: "Only one label applies, and the service desk owns the decision because it collects the data and reports it monthly."
+- id: c
+  text: "It can serve both if the risk use ties the count to the records scenario with a threshold and response."
+- id: d
+  text: "It must remain a key performance indicator because service desk counts do not measure risk."
+answer:
+- c
+explanation:
+  correct: "The same number can answer two questions. For the service desk it shows how often laptops go missing; for the risk owner it can signal changing exposure to record loss when it is linked to the scenario, with a threshold and a defined response."
+  wrong:
+    a: "Dropping it from the service report loses the operational view and does not establish the risk link or the response."
+    b: "The collection point does not decide the label. A count can be reported to two owners for two purposes when each states the question it answers."
+    d: "Service desks often hold data that becomes a leading risk indicator. Where the data sits does not determine whether it tracks risk."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "key performance indicator (kpi) a type of performance measurement"
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

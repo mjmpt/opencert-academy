@@ -1,0 +1,48 @@
+id: crisc-q-0247
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A wealth manager's risk action plan commits to enrolling all 900 privileged accounts in phishing-resistant authentication by 31 March. The project report marks the action complete. A sample on 2 April finds 380 accounts still using passwords and an unsigned pilot exception."
+question: "What conclusion should the practitioner report on the action plan?"
+options:
+- id: a
+  text: "The response should be recorded as accepted until the remaining accounts migrate."
+- id: b
+  text: "The response is not executed as planned, so the risk stays open with a dated corrective action."
+- id: c
+  text: "The response is complete because the project report closed on schedule."
+- id: d
+  text: "The response is complete for the enrolled accounts and closed for the rest of the privileged population."
+answer:
+- b
+explanation:
+  correct: "The plan named a population and a date. Sampling shows a large share of the population outside the control and an exception that was never approved, so the response has not been executed as planned and the risk remains open with a corrective action."
+  wrong:
+    a: "Acceptance is a decision by the risk owner with authority over the tolerance. It cannot be used as a holding label for work that was planned but not done."
+    c: "A project report records what the team believes it delivered. The sample contradicts the completion claim, so the report cannot close the action."
+    d: "Partial enrollment leaves the stated population exposed. A response plan covers the scope it names, and closing the rest would remove the item without evidence."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - validate that risk responses have been executed according to risk action plans
+- url: https://csrc.nist.gov/glossary/term/risk_response
+  title: 'NIST Glossary: risk response'
+  checked: '2027-01-01'
+  expect:
+  - accepting, avoiding, mitigating, sharing, or transferring risk
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk mitigation the management of risk through the use of countermeasures and controls
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0196
+exam: crisc
+lang: es
+scenario: "Un equipo de pagos de Merrow Payments redacta una descripción de sus salvaguardas para transferencias bancarias. El borrador enumera dos aprobaciones en cada transferencia bancaria y un informe diario de excepciones. El equipo pide al profesional de riesgo que declare el objetivo del control detrás de estos pasos."
+question: "¿Qué declaración es el objetivo del control?"
+options:
+- id: a
+  text: "El sistema de transferencias registra cada aprobación con una marca de tiempo."
+- id: b
+  text: "Dos gerentes aprueban cada transferencia bancaria antes de liberarla."
+- id: c
+  text: "Los gerentes revisan el informe de excepciones cada mañana."
+- id: d
+  text: "Las transferencias bancarias se liberan solo después de una aprobación autorizada."
+explanation:
+  correct: "Un objetivo del control declara el resultado que el proceso debe lograr, mientras que los controles son los pasos elegidos para alcanzarlo. La aprobación autorizada antes de liberar es el resultado; las dos aprobaciones, la revisión diaria y la marca de tiempo son mecanismos o evidencia."
+  wrong:
+    a: "Una marca de tiempo es un registro de lo que ocurrió. La evidencia ayuda a probar que el control se ejecutó, pero no es el objetivo del control."
+    b: "Dos aprobaciones describen un mecanismo. El objetivo es el resultado que ese mecanismo debe producir."
+    c: "Una revisión diaria es un paso operativo. Apoya el objetivo, pero no declara el resultado deseado."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

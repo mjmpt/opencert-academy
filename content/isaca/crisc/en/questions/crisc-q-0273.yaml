@@ -1,0 +1,43 @@
+id: crisc-q-0273
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Quarry Road Manufacturing's risk team asks every department to send all security-related spreadsheets so it can build an enterprise risk dashboard. The first collection includes 140 files with overlapping and undefined fields."
+question: "What should happen before the dashboard collection begins?"
+options:
+- id: a
+  text: "Define the decisions the dashboard must support and collect only fields that trace to those decisions."
+- id: b
+  text: "Build the dashboard from all 140 files and remove duplicate entries after the first review once the departments agree on field definitions."
+- id: c
+  text: "Ask departments to send only files smaller than ten megabytes to limit processing effort."
+- id: d
+  text: "Wait for the annual audit to list the data the board is likely to request."
+answer:
+- a
+explanation:
+  correct: "Collection should begin with the decision the data supports. Defining that decision narrows the fields, gives each one a meaning, and keeps the data set small enough to validate."
+  wrong:
+    b: "Collecting everything first multiplies the cleanup work and still leaves the team without a definition for each field. Volume does not create relevance."
+    c: "File size is unrelated to whether a field supports a risk decision. The filter removes some files but keeps the overlap and ambiguity."
+    d: "Waiting for an audit leaves the dashboard without a purpose. The risk team should be able to state the decision now and design collection around it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "development of a continuous monitoring strategy and the implementation of a continuous monitoring program"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

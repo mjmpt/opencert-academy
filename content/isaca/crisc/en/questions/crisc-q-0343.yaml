@@ -1,0 +1,43 @@
+id: crisc-q-0343
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Ockleford Wealth Management moves its client reporting application to a platform as a service offering. The contract states that the provider patches the operating system and runtime. A security review finds that a logging library bundled inside the firm's application package has a known critical flaw, and the delivery team says patching is now the provider's job."
+question: "How should the risk practitioner assess the responsibility?"
+options:
+- id: a
+  text: "No action is needed until the provider confirms that its runtime patch covers the library in its next release."
+- id: b
+  text: "The provider owns every patch because the application runs on its platform."
+- id: c
+  text: "The firm must patch the bundled library, because application code and dependencies stay its responsibility."
+- id: d
+  text: "The operating system patch duty should move back to the firm because it wrote the application."
+answer:
+- c
+explanation:
+  correct: "In a platform as a service model, the provider runs the hosting, runtime, and middleware, while the customer still owns the application code, its dependencies, configuration, identities, and data. A library bundled in the firm's package sits above the platform boundary, so the delivery team must patch it. The responsibility matrix in the contract is the place to confirm and record that split."
+  wrong:
+    a: "A runtime patch does not update a library packaged inside the application. Waiting for confirmation leaves the flaw in the delivered application."
+    b: "The provider's patch duty covers the platform layers it operates, not code the firm builds and bundles. Assuming full coverage leaves the library flaw unmanaged."
+    d: "The provider operates the operating system in this model. Moving that duty back is not required to fix the bundled library, which is the firm's own code."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: NIST SP 800-145, The NIST Definition of Cloud Computing
+  checked: '2027-01-01'
+  expect:
+  - "five essential characteristics, three service models, and four deployment models"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

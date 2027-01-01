@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A retail bank's board wants to state how much downtime is acceptable for its payment application. Management proposes a threshold of four hours per event and 99.9 percent monthly availability."
+scenario: "Redmarley Bank's board wants to state how much downtime is acceptable for its payment application. Management proposes a threshold of 30 minutes per event and 99.9 percent monthly availability."
 question: "What are these proposed limits best described as?"
 options:
 - id: a
@@ -21,10 +21,10 @@ options:
 answer:
 - d
 explanation:
-  correct: "Tolerance translates appetite into a specific acceptable level for a particular risk. Four hours per event and 99.9 percent monthly availability are thresholds for payment application downtime, not broad statements of what the bank will accept."
+  correct: "Tolerance translates appetite into a specific acceptable level for a particular risk. Thirty minutes per event and 99.9 percent monthly availability are thresholds for payment application downtime, and the per-event limit fits within the roughly 43 minutes that 99.9 percent allows in a 30-day month."
   wrong:
     a: "Appetite is the broad types and amount of risk accepted in pursuit of value. These numbers are specific limits derived from that appetite."
-    b: "Capacity is the outer boundary of loss the bank can bear. A four-hour downtime threshold is an operating limit, not a statement of survival capacity."
+    b: "Capacity is the outer boundary of loss the bank can bear. A 30-minute downtime threshold is an operating limit, not a statement of survival capacity."
     c: "The numbers can be monitored as indicators, but the proposed limits define acceptable variation. An indicator measures; a tolerance sets the limit the indicator is compared against."
 sources:
 - url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
@@ -38,6 +38,6 @@ sources:
   expect:
   - "the level of risk an entity is willing to assume in order to achieve a potential desired result"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -5,8 +5,8 @@ lang: es
 title: "Separar el riesgo de privacidad de los controles de protección de datos"
 summary: "Explica cómo el riesgo de privacidad, la información de identificación personal, la minimización de datos, la retención y la gestión de claves criptográficas encajan en una revisión de protección de datos."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -20,17 +20,17 @@ El equipo de marketing de Alder Retail quiere agregar datos de estilo de vida de
 
 El riesgo de privacidad se refiere a lo que ocurre a las personas cuando su información se recolecta, usa, comparte o pierde. Incluye exposición no deseada, uso para un propósito que la persona no esperaba, perfiles inexactos y pérdida de confianza. La protección de datos es el conjunto de controles que reducen esos resultados: reglas de acceso, cifrado, retención, registro y eliminación.
 
-El NIST Privacy Framework es una herramienta voluntaria desarrollada en colaboración con las partes interesadas para ayudar a las organizaciones a identificar y gestionar el riesgo de privacidad. Se organiza en torno a comprender los datos que procesa una organización, el entorno en el que opera y los resultados que desea para las personas. No es una lista de verificación de ajustes de cifrado.
+El NIST Privacy Framework es una herramienta voluntaria desarrollada con las partes interesadas para ayudar a las organizaciones a entender y manejar el riesgo de privacidad mientras protegen la privacidad de las personas. Trata el riesgo de privacidad como una consecuencia de cómo una organización procesa datos, no solo como una brecha en los controles de seguridad. NIST Privacy Framework 1.1 establece tres partes en su sección 1. El Core comprende Funciones, Categorías y Subcategorías: cinco Funciones, Identify-P, Govern-P, Control-P, Communicate-P y Protect-P, describen resultados para manejar el riesgo de privacidad del procesamiento de datos. Los Perfiles Organizacionales describen las actividades de privacidad que una organización ejecuta actualmente y el estado objetivo que quiere. Los Niveles de Implementación reflejan una progresión desde respuestas informales y reactivas hasta enfoques ágiles e informados por el riesgo. Use el marco como un conjunto de preguntas de análisis: qué datos se procesan, en qué contexto y qué problemas podrían experimentar las personas. No es una lista de verificación de ajustes de cifrado.
 
-NIST SP 800-122 aborda la protección de la confidencialidad de la información de identificación personal (PII) en los sistemas de información y declara que la PII debe protegerse contra acceso, uso y divulgación inapropiados. Esa redacción es más amplia que una brecha. Un uso de marketing que excede lo que el cliente acordó es un problema de privacidad aunque no haya un atacante involucrado.
+NIST SP 800-122 aborda cómo mantener confidencial la información de identificación personal (PII) dentro de los sistemas de información y dice que la PII necesita protección contra acceso, uso o divulgación inapropiados. Esa redacción es más amplia que una brecha. Un uso de marketing que excede lo que el cliente acordó es un problema de privacidad aunque no haya un atacante involucrado.
 
-Una revisión práctica, por lo tanto, formula dos conjuntos de preguntas. Las preguntas de privacidad son sobre propósito, consentimiento, equidad y expectativas individuales. Las preguntas de protección son sobre acceso, almacenamiento, transmisión, retención y eliminación. La solicitud de Alder falla si cualquiera de los dos conjuntos queda sin respuesta.
+Una revisión práctica, por lo tanto, comienza con tres preguntas del marco: qué datos procesa la organización, qué contexto rodea ese procesamiento y qué problemas podrían experimentar las personas. Luego formula dos conjuntos de preguntas. Las preguntas de privacidad son sobre propósito, consentimiento, equidad y expectativas individuales. Las preguntas de protección son sobre acceso, almacenamiento, transmisión, retención y eliminación. La solicitud de Alder falla si cualquiera de los dos conjuntos queda sin respuesta.
 
 ## Sepa qué cuenta como PII y cuánta protección necesita
 
 La PII es información que puede identificar a una persona, directamente o en combinación con otros datos. Un nombre y una dirección de correo son obvios. Un número de lealtad, un identificador de dispositivo, un historial de compras o un rastro de ubicación pueden volverse identificables cuando se unen con otros registros.
 
-NIST SP 800-122 proporciona guía basada en el contexto para identificar PII y para decidir qué nivel de protección es apropiado para cada instancia. Ese es un matiz importante. No todo elemento de PII necesita el mismo control. Una lista de correo pública necesita menos protección que un archivo que combina un nombre, un token de pago y una compra relacionada con la salud.
+NIST SP 800-122 proporciona guía basada en el contexto para identificar PII y para decidir cuánta protección merece una instancia dada. Ese es un matiz importante. No todo elemento de PII necesita el mismo control. Una lista de correo pública necesita menos protección que un archivo que combina un nombre, un token de pago y una compra relacionada con la salud.
 
 Construya un inventario antes de decidir. Para cada conjunto de datos, registre qué se recolecta, por qué, quién puede acceder, dónde se almacena, cuánto tiempo se conserva y con quién se comparte. El inventario convierte una revisión vaga de privacidad en un conjunto de decisiones específicas.
 
@@ -46,7 +46,7 @@ La solicitud de marketing de Alder implica un nuevo propósito. Aunque el provee
 
 ## La gestión de claves y el cifrado son controles operativos
 
-El cifrado protege los datos solo mientras las claves están protegidas. NIST SP 800-57 Part 1 Rev. 5 proporciona guía de gestión de claves criptográficas y cubre la gestión del material de clave criptográfica, incluida la protección que necesita cada tipo de clave y las funciones involucradas en la gestión de claves.
+El cifrado protege los datos solo mientras las claves están protegidas. NIST Special Publication 800-57 Part 1, Revision 5 proporciona guía de gestión de claves criptográficas y cubre cómo se gestiona el material de clave criptográfica, incluida la protección que necesita cada tipo de clave y las funciones involucradas en la gestión de claves.
 
 El modelo de administrador único de Alder es un punto débil. Una persona puede leer las claves, restaurar los datos y cambiar las reglas de acceso sin una segunda verificación. Si esa cuenta se ve comprometida, el cifrado en reposo no ayuda. Si el administrador se va, la organización puede no poder recuperar los datos.
 

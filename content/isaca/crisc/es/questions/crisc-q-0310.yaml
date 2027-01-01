@@ -1,0 +1,24 @@
+id: crisc-q-0310
+exam: crisc
+lang: es
+scenario: "El informe de vulnerabilidades de Larkmoor Freight muestra que los hallazgos abiertos bajaron de 2,400 a 1,600 en un trimestre después de que el equipo de seguridad acortó su ventana de escaneo. El director de riesgos pregunta si realmente se está reduciendo la acumulación o si los hallazgos se cierran antes de corregirlos."
+question: "¿Qué medida respondería mejor la pregunta del director de riesgos?"
+options:
+- id: a
+  text: "El número de escaneos completados cada semana comparado con el calendario de escaneo aprobado."
+- id: b
+  text: "La proporción de hallazgos críticos verificados como corregidos mediante nueva prueba y el recuento que se reabren en 90 días."
+- id: c
+  text: "El recuento total de hallazgos abiertos y cerrados durante el trimestre, comparado con el trimestre anterior."
+- id: d
+  text: "El número de analistas asignados a la cola de vulnerabilidades y las horas que dedican a ella."
+explanation:
+  correct: "Un recuento que baja puede venir de un cierre más rápido o de hallazgos que se descartan. La evidencia de una nueva prueba muestra si las debilidades críticas están realmente corregidas, y el recuento de reaperturas muestra si las correcciones duran, que es lo que pregunta el director de riesgos."
+  wrong:
+    a: "La finalización de escaneos mide actividad. Un equipo puede ejecutar cada escaneo según el calendario y aún cerrar hallazgos sin corregirlos."
+    c: "Los recuentos de abiertos y cerrados repiten la misma aritmética de acumulación. No muestran si los hallazgos cerrados se corrigieron o verificaron."
+    d: "La dotación de personal y las horas describen esfuerzo. Más esfuerzo no prueba que los hallazgos críticos se corrigieran ni que las correcciones duraran."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

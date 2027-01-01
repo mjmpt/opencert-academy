@@ -1,0 +1,24 @@
+id: crisc-q-0216
+exam: crisc
+lang: es
+scenario: "El equipo de cuentas por pagar de una empresa de administración de propiedades recibe un correo que parece venir de su director ejecutivo, en el que pide una transferencia urgente a un nuevo proveedor. La empleada sigue la regla de devolución de llamada, contacta al ejecutivo y confirma que la solicitud es fraudulenta. No se envía dinero. La líder del equipo dice que no hay nada que registrar porque no hubo pérdida."
+question: "¿Qué consejo debe dar el profesional a la líder del equipo?"
+options:
+- id: a
+  text: "Archivar el intento como pérdidas por fraude para que aparezca en el informe anual de pérdidas."
+- id: b
+  text: "Registrar el cuasi incidente con la causa y el resultado del control, y luego revisar solicitudes similares."
+- id: c
+  text: "Cerrar el asunto porque el control de devolución de llamada funcionó y no se envió dinero."
+- id: d
+  text: "Reportar el correo a la policía y dejar el evento fuera de los registros de riesgo."
+explanation:
+  correct: "Un intento bloqueado es un evento potencial, a menudo llamado cuasi incidente, y pertenece al registro de eventos con los mismos campos que un evento materializado. El control de devolución de llamada funcionó una vez; registrar la causa y el resultado da al equipo de riesgo evidencia sobre la frecuencia con que llegan esas solicitudes y si otro personal las detectaría."
+  wrong:
+    a: "No se perdió dinero, así que registrar el intento como pérdida por fraude declara mal el impacto. Es un cuasi incidente, no una pérdida materializada."
+    c: "Que el control funcionara es el resultado que se debe registrar, no una razón para omitir el evento. Un intento bloqueado no demuestra que el riesgo sea bajo."
+    d: "Un reporte a la policía es una acción de respuesta. No alimenta el registro de riesgo ni ayuda a la empresa a ver la frecuencia con que llegan esas solicitudes."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

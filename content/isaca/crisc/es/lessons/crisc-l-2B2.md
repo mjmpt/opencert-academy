@@ -5,8 +5,8 @@ lang: es
 title: "Análisis de impacto en el negocio: de la interrupción a objetivos de recuperación"
 summary: "Explica cómo un análisis de impacto en el negocio identifica las funciones críticas, cuantifica el efecto de la interrupción a lo largo del tiempo y produce los objetivos de recuperación de los que dependen las decisiones de continuidad y riesgo."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,7 +18,7 @@ Meridian Regional Health prepara un caso de negocio para una nueva plataforma de
 
 ## Qué se le pide responder al BIA
 
-Un análisis de impacto en el negocio parte de una pregunta simple: si esta función o su servicio de apoyo se detiene, qué ocurre, con qué rapidez y con qué magnitud. El glosario de ISACA enmarca el ejercicio en la criticidad y sensibilidad de los activos de información y en el efecto de perder el apoyo que brinda cualquier recurso. NIST lo describe como un análisis de las funciones operativas y del efecto que una interrupción podría tener sobre ellas. Ambas definiciones apartan la mirada del inventario tecnológico y la dirigen al trabajo que hace la organización.
+Un análisis de impacto en el negocio (BIA) parte de una pregunta simple: si esta función o su servicio de apoyo se detiene, qué ocurre, con qué rapidez y con qué magnitud. El glosario de ISACA enmarca el ejercicio en la criticidad y sensibilidad de los activos de información y en el efecto de perder el apoyo que brinda cualquier recurso. NIST lo describe como un análisis de las funciones operativas y del efecto que una interrupción podría tener sobre ellas. Ambas definiciones apartan la mirada del inventario tecnológico y la dirigen al trabajo que hace la organización.
 
 El resultado es un conjunto de decisiones de negocio expresadas como objetivos y prioridades. Para cada función usted debería poder indicar la interrupción máxima tolerable, la cantidad de pérdida de datos que el negocio puede absorber, la pérdida que crece con el tiempo y los recursos sin los cuales la recuperación no puede comenzar. Esas declaraciones pertenecen al dueño del proceso, no al equipo de infraestructura.
 
@@ -58,7 +58,7 @@ Tres términos cargan la mayor parte del peso en el resultado. La interrupción 
 
 Estos son objetivos de negocio, no ajustes de ingeniería. Un dueño de proceso que dice dos horas tomó una decisión sobre personal, costo y riesgo. El equipo de tecnología decide después si la replicación, las copias de seguridad o un procedimiento manual pueden cumplir la meta, y cuánto costará. Cuando las dos partes no coinciden, la brecha es un riesgo que registrar, no un número que promediar.
 
-NIST SP 800-34 ubica este trabajo dentro de la planificación de contingencia. Describe el propósito, el proceso y el formato del desarrollo de la planificación de contingencia de sistemas de información, y trata el BIA como la entrada que identifica qué sistemas y operaciones necesitan planes de contingencia y qué tan urgentes son esos planes. La plantilla de BIA en esa guía recuerda que el análisis produce decisiones documentadas, no una conversación.
+NIST SP 800-34 ubica este trabajo dentro de la planificación de contingencia. Cubre por qué se desarrollan los planes de contingencia de sistemas de información, cómo avanza ese trabajo y cómo se ve el documento resultante, y trata el BIA como la entrada que identifica qué sistemas y operaciones necesitan planes de contingencia y qué tan urgentes son esos planes. La plantilla de BIA en esa guía recuerda que el análisis produce decisiones documentadas, no una conversación.
 
 ## Dependencias y los recursos alternativos que fallan
 

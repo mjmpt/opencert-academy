@@ -4,10 +4,11 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-3B2
+saved_attempts_only: true
 type: single
 difficulty_target: hard
 origin: ai-draft
-scenario: "An assessment of a payment approval control samples 40 transactions. Three lack evidence of approval. The control description requires approval before release, and the business owner argues the control is effective because 37 of 40 passed."
+scenario: "An assessment of a payment approval control samples 40 transactions. Three lack evidence of approval. The control description requires approval before release, and the business owner argues the control is effective because 37 of 40 passed. The 90 percent screening threshold triggers extra sampling below that level and never waives investigation of exceptions."
 question: "What is the best conclusion for the risk practitioner to record?"
 options:
 - id: a
@@ -23,7 +24,7 @@ answer:
 explanation:
   correct: "A pass rate is not the conclusion. The assessor has to analyze the exceptions: were approvals missing, stored elsewhere, or performed after release? If the control did not operate as designed, the result is an operating deficiency, and the risk practitioner records it with the effect on the risk. The assessment guidance treats analyzing assessment results as part of the method, not an optional step."
   wrong:
-    a: "A high pass rate can still leave a material gap, especially for a payment control. The threshold for acceptable exceptions comes from the control's importance and risk tolerance, not from a round number."
+    a: "The sample cleared the threshold for additional sampling. That does not resolve the three missing approvals. Each exception still needs investigation."
     c: "The sample suggests the control may not have operated, which is an operating question. Storage location alone does not establish a design failure."
     d: "Exceptions in a payment approval control deserve analysis. Dismissing them without cause leaves the assessment conclusion unsupported."
 sources:
@@ -43,6 +44,6 @@ sources:
   expect:
   - "catalog of security and privacy controls for information systems and organizations"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

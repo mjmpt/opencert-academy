@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "NIST defines risk assessment as a systematic examination of risk using disciplined processes, methods, and tools. It gives decision makers a structured view of risk so they can prioritize and choose a response."
+  correct: "NIST defines risk assessment as a systematic examination of risk that relies on disciplined processes, methods, and tools. It gives decision makers a structured view of risk so they can prioritize and choose a response."
   wrong:
     a: "That describes an internal audit opinion. An audit can feed an assessment, but its purpose is independent assurance on control design and operation."
     b: "A scan reports technical findings against known signatures. It is one input to an assessment, not the judgment about likelihood and business impact."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "a systematic examination of risk using disciplined processes, methods, and tools"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0320
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Quillgate Insurance's risk owner accepted a 120-day exposure on a legacy claims portal without vendor support, relying on a manual duplicate check by two reviewers. On day 90 claims volume doubles after a storm and one reviewer leaves. The risk owner asks the practitioner to extend the expiry date in the register by 90 days."
+question: "What should the practitioner do first?"
+options:
+- id: a
+  text: "Reclassify the risk as mitigated because the manual duplicate check still operates."
+- id: b
+  text: "Extend the expiry date because the risk owner holds the authority to accept the exposure."
+- id: c
+  text: "Tell the owner a new decision is needed and obtain the original approver's approval."
+- id: d
+  text: "Convert the acceptance into an exemption and close the risk entry in the register."
+answer:
+- c
+explanation:
+  correct: "The original acceptance assumed two reviewers and normal claims volume. With one reviewer gone and volume doubled, the compensating check is weaker and the exposure period is longer, so the owner and the approver need to decide again on current evidence."
+  wrong:
+    a: "The manual check still runs, but its capacity has halved while volume doubled. Calling the risk mitigated would overstate the control's effect."
+    b: "The risk owner holds authority, but an administrative edit hides the change in circumstances. The original approval covered 120 days on assumptions that no longer hold."
+    d: "An exemption records that a requirement does not apply, and closing the entry removes an active exposure from view. Neither action addresses the changed conditions."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "residual risk the remaining risk after management has implemented a risk response"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

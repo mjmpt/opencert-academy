@@ -30,8 +30,8 @@ sources:
       - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
       - "cyber resiliency engineering"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -52,7 +52,7 @@ This lesson focuses on three principles that appear in most infrastructure decis
 
 ## Cloud is a model with five tests
 
-NIST SP 800-145 defines cloud computing as a model for enabling convenient, on-demand network access to a shared pool of configurable resources. The same definition says the model has five essential characteristics, three service models, and four deployment models. That structure matters because a vendor can use the word cloud while missing the characteristics that create the service's risk profile.
+NIST SP 800-145 defines cloud computing as a model that lets a customer reach a configurable pool of shared resources over the network, on demand and with little effort. The same definition says the model rests on five essential traits, offers three service models, and comes in four deployment arrangements. That structure matters because a vendor can use the word cloud while missing the characteristics that create the service's risk profile.
 
 The five characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity, and measured service. A platform that requires a ticket for every server, takes weeks to add capacity, and bills a fixed annual block fails several of these tests. It may be a well-run hosted environment, but the risk conversation changes when capacity is not elastic and consumption is not measured.
 
@@ -68,7 +68,7 @@ The table is a starting point. Real contracts split duties differently, so the r
 
 ## Zero trust replaces the perimeter assumption
 
-NIST SP 800-207 describes zero trust as a set of paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources. The core assumption is that no implicit trust is granted to an asset or account because of its location or ownership. Authentication and authorization of the subject and the device happen before a session to a resource is established.
+NIST SP 800-207 describes zero trust as a set of approaches that shift protection away from fixed network boundaries and toward the people, the devices, and the services being used. The core assumption is that no implicit trust is granted to an asset or account because of its location or ownership. Authentication and authorization of the subject and the device happen before a session to a resource is established.
 
 Consider Northwind's virtual private network proposal. Once a laptop connects, the network trusts it to reach the dispatch database, the billing share, and the maintenance scheduler. If an attacker steals a laptop or a session token, the perimeter does not help. A zero trust design asks a narrower question at each request: who is the user, what device is presenting the request, and should this resource be available now?
 
@@ -81,7 +81,7 @@ A design that authorizes each session against user identity and device posture, 
 
 ## Resilience is designed before the incident
 
-NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as the ability to anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises. The definition is useful because it names four capabilities, not one. Backups cover recovery. They do not cover anticipation, resistance during an attack, or adaptation after the event.
+NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as the capacity to look ahead, hold up under pressure, bounce back, and adjust when conditions turn adverse, whether from stress, attack, or compromise. The definition is useful because it names four capabilities, not one. Backups cover recovery. They do not cover anticipation, resistance during an attack, or adaptation after the event.
 
 For Northwind, resilience questions appear at several layers. Can dispatch continue on a manual board if the platform is unavailable? Are backups isolated from the account that runs production? Has a restore been tested with the dispatch team, not only by the storage team? Does the design change after an incident, or does it return to the same configuration that failed?
 

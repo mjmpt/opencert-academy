@@ -16,9 +16,9 @@ explanation:
   correct: "El comité tomó una decisión informada de convivir con el riesgo tal como está, dentro de la tolerancia, y fijó una fecha de revisión. Eso es aceptación, no la ausencia de una decisión."
   wrong:
     a: "La evitación elimina la actividad o el activo que crea el riesgo. La empresa mantuvo la API y el servicio, así que no se evitó nada."
-    b: "Un recurso alternativo es un respaldo para una interrupción, no un control nuevo que reduzca la probabilidad o el impacto de la interrupción. El comité no agregó ningún control."
+    b: "El comité no agregó ningún control y eligió mantener el servicio como está. Un recurso alternativo puede reducir el impacto de una interrupción, pero la decisión registrada aquí es asumir la exposición existente dentro de la tolerancia, que es aceptación."
     d: "La transferencia mueve parte de la consecuencia financiera a otra parte mediante un seguro o un contrato. Asignar un recurso alternativo interno no transfiere el riesgo."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

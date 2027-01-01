@@ -1,0 +1,48 @@
+id: crisc-q-0337
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Amberdene Pension Trust's backup dashboard has reported 99.7 percent successful nightly jobs for a year. A recovery exercise for the member portal fails because the last verified restore is 11 months old and the operations team has never run the restore runbook. The chief technology officer asks why monitoring did not surface this."
+question: "Which monitoring change would best prevent this gap?"
+options:
+- id: a
+  text: "Add a weekly report of backup job duration and storage growth to the operations dashboard."
+- id: b
+  text: "Track restore test results against the recovery objective and report them beside job success."
+- id: c
+  text: "Move the backup jobs to a second provider so a failed job cannot go unnoticed."
+- id: d
+  text: "Ask the backup vendor to confirm in writing each month that the jobs completed."
+answer:
+- b
+explanation:
+  correct: "Job completion measures activity, not the control objective, which is that the service can be recovered. Monitoring should test the restore outcome on a cadence set by risk tolerance and report those results beside the job statistics. A key control indicator tied to the recovery objective would have shown that no verified restore had been run for 11 months."
+  wrong:
+    a: "Duration and storage growth describe backup operations. They do not show whether a restore works or whether the runbook has been used."
+    c: "A second provider duplicates jobs but not the verification. The trust still would not know whether the portal could be restored."
+    d: "A monthly vendor confirmation repeats the job statistic. It is an attestation about completion, not evidence that a restore succeeds."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

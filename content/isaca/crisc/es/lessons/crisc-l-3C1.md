@@ -5,8 +5,8 @@ lang: es
 title: "Planes de acción de riesgo: de la respuesta aceptada a la evidencia con fecha"
 summary: "Muestra cómo convertir una respuesta de riesgo seleccionada en un plan accionable con dueños, hitos, dependencias y evidencia, y cómo validar el trabajo antes de cerrar el riesgo."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,11 +18,11 @@ El registro de riesgos de Lakeside Health Network indica que 400 bombas de infus
 
 ## Una decisión de respuesta todavía no es un plan
 
-El glosario de ISACA define el tratamiento del riesgo como el proceso de selección e implementación de medidas para modificar el riesgo. Muchos equipos se detienen después de la selección. Registran mitigar en el registro y dan el trabajo por hecho. La implementación es donde vive el plan, y un plan necesita más que un verbo.
+El glosario de ISACA define el tratamiento del riesgo como elegir y aplicar medidas que cambian el riesgo. Muchos equipos se detienen después de la selección. Registran mitigar en el registro y dan el trabajo por hecho. La implementación es donde vive el plan, y un plan necesita más que un verbo.
 
 Un plan de acción de riesgo traduce una respuesta elegida en una secuencia de compromisos: qué se hará, por quién, para cuándo, con qué recursos y cómo se verificará la finalización. Se sitúa entre la decisión de riesgo y el trabajo operativo. Sin él, el dueño del riesgo hizo una promesa que la organización no puede seguir, y el dueño del control tiene trabajo que nadie programó.
 
-Para Lakeside, la respuesta es la mitigación mediante una actualización compatible con el proveedor y una red segmentada para las bombas restantes. Esa decisión es razonable. El plan debe responder las preguntas que el regulador realmente formula: cuántas bombas están en alcance, cuál es la secuencia, quién es dueño de cada paso, cuándo llega cada hito y qué evidencia mostrará que el riesgo bajó.
+Para Lakeside, la respuesta es la mitigación mediante una actualización con soporte del proveedor y una red segmentada para las bombas restantes. Esa decisión es razonable. El plan debe responder las preguntas que el regulador realmente formula: cuántas bombas están en alcance, cuál es la secuencia, quién es dueño de cada paso, cuándo llega cada hito y qué evidencia mostrará que el riesgo bajó.
 
 ## Los campos que hacen accionable un plan
 
@@ -34,7 +34,7 @@ Un plan de acción de riesgo puede ser una página o un conjunto de registros vi
 | Respuesta y alcance | ¿Qué tratamiento se eligió y qué cubre? | Actualizar 280 bombas, segmentar 120 que no se pueden actualizar |
 | Acciones e hitos | ¿Qué pasos llevan al resultado? | Validación del proveedor, sala piloto, calendario clínico, segmentación de red |
 | Dueño por acción | ¿Quién responde por cada paso? | Ingeniería clínica para la actualización, equipo de red para la segmentación |
-| Fechas de vencimiento | ¿Cuándo vence cada hito? | Piloto en 30 días, actualización completa en 9 meses |
+| Fechas de vencimiento | ¿Cuándo vence cada hito? | Piloto en 90 días, actualización completa en 9 meses |
 | Dependencias | ¿Qué debe ocurrir primero? | Validación del proveedor, capacitación clínica, reserva de bombas de repuesto |
 | Recursos | ¿Qué presupuesto y personal están comprometidos? | Solicitud de capital y horas de enfermería de reemplazo |
 | Evidencia y criterios de cierre | ¿Cómo se demostrará la finalización? | Informe de inventario, registros de prueba, escaneo de segmentación |
@@ -49,19 +49,19 @@ No toda acción de riesgo es un plan de acción e hitos formal. Un plan de acci�
 
 El hito es la unidad que hace visible el progreso. Implementar MFA no es un hito; pilotar MFA en 40 cuentas privilegiadas antes del 15 de marzo, con un registro de prueba para cada cuenta, es un hito. Los buenos hitos son binarios y tienen evidencia. Están hechos o no están hechos, y alguien puede verificarlo. Un plan con diez acciones vagas no se puede informar, mientras que un plan con cuatro hitos claros puede mostrar exactamente dónde está atascado.
 
-Las dependencias merecen su propia línea porque son donde los planes se retrasan. La actualización de Lakeside depende de la validación del proveedor del modelo de bomba, la capacitación clínica del personal de sala y una reserva de bombas de repuesto para cubrir el tiempo de inactividad. Cada dependencia tiene una fecha y un dueño. Cuando la validación del proveedor se retrasa dos semanas, el plan muestra el efecto posterior en la fecha del piloto en lugar de descubrirlo el mismo día.
+Las dependencias merecen su propia línea porque son donde los planes se retrasan. La actualización de Lakeside depende de la validación del proveedor del modelo de bomba, la capacitación clínica del personal de sala y una reserva de bombas de repuesto para cubrir el tiempo de inactividad. Cada dependencia tiene una fecha y un dueño. Cuando la validación del proveedor se retrasa dos semanas, el plan muestra si la fecha del piloto se ve afectada en lugar de descubrirlo el mismo día.
 
 ## Propiedad: dueño del riesgo, dueño del control, dueño de la acción
 
-El glosario de ISACA define al dueño del riesgo como la persona en quien la organización ha invertido la autoridad y la responsabilidad de tomar decisiones basadas en el riesgo. Un dueño del control es la persona a quien se asigna autoridad y responsabilidad para las decisiones relacionadas con el control. Un dueño de la acción es la persona que realiza una tarea. Los tres roles pueden recaer en la misma persona en una organización pequeña, pero las distinciones importan cuando un plan cruza departamentos.
+El glosario de ISACA define al dueño del riesgo como la persona a la que la organización ha confiado la autoridad para tomar decisiones basadas en el riesgo y la responsabilidad por ellas. Un dueño del control es la persona a quien se asigna autoridad y responsabilidad para las decisiones relacionadas con el control. Un dueño de la acción es la persona que realiza una tarea. Los tres roles pueden recaer en la misma persona en una organización pequeña, pero las distinciones importan cuando un plan cruza departamentos.
 
 El dueño del riesgo posee la decisión y el riesgo residual. Para Lakeside, es el director médico de información, que puede decidir si acepta el riesgo restante en las 120 bombas que no se pueden actualizar. El dueño del control posee el control operativo, como la regla de segmentación de red o el paso de verificación de parches. El dueño de la acción posee el hito, como el líder de ingeniería clínica que programa el piloto.
 
-Un plan sin un dueño del riesgo nombrado es un huérfano. Cuando un hito se retrasa, no hay nadie con autoridad para cambiar la secuencia, financiar una solución alternativa o escalar la decisión. NIST SP 800-39 describe un programa integrado de toda la organización para gestionar el riesgo de seguridad de la información. Ese programa funciona cuando cada nivel sabe qué decisiones posee: el dueño del riesgo acepta o escala, el dueño del control opera y el dueño de la acción informa el progreso.
+Un plan sin un dueño del riesgo nombrado es un huérfano. Cuando un hito se retrasa, no hay nadie con autoridad para cambiar la secuencia, financiar una solución alternativa o escalar la decisión. NIST SP 800-39 describe un programa coordinado que abarca la organización y gobierna cómo se gestiona el riesgo de seguridad de la información. Ese programa funciona cuando cada nivel sabe qué decisiones posee: el dueño del riesgo acepta o escala, el dueño del control opera y el dueño de la acción informa el progreso.
 
 ## Validación y cierre
 
-El paso final es la validación. El temario de este dominio pide a los profesionales validar que las respuestas de riesgo se ejecutaron según los planes de acción de riesgo. La validación no es un informe de estado del dueño de la acción. Es una verificación de que la acción planificada ocurrió, de que existe la evidencia y de que el riesgo residual está dentro de la tolerancia.
+El paso final es la validación. El temario de este dominio pide a los profesionales confirmar que las respuestas de riesgo se llevaron a cabo como describen los planes de acción de riesgo. La validación no es un informe de estado del dueño de la acción. Es una verificación de que la acción planificada ocurrió, de que existe la evidencia y de que el riesgo residual está dentro de la tolerancia.
 
 Una prueba de cierre práctica tiene cuatro partes:
 
@@ -91,7 +91,7 @@ El equipo de riesgos reescribe la entrada de una línea en cuatro hitos y una pu
 
 El plan incluye una puerta de decisión a los 120 días. Si la validación del proveedor se retrasa o el piloto muestra riesgo clínico, el dueño del riesgo debe elegir entre extender el cronograma, aceptar el riesgo en un conjunto definido de bombas o evitar el riesgo reemplazando los modelos afectados. Esa puerta da al comité una decisión que tomar en lugar de una actualización de estado que recibir.
 
-En la puerta, la validación del proveedor llega dos semanas tarde y el piloto aprueba. El dueño del riesgo extiende la actualización completa un mes y mantiene el hito de segmentación en el cronograma. El riesgo residual se vuelve a puntuar después de la segmentación, y las 120 bombas pasan de alto a medio porque el control de red reduce la probabilidad de explotación. El riesgo restante sigue abierto hasta que se cierra la actualización completa.
+En la puerta del día 120, la validación del proveedor había llegado dos semanas tarde, en el día 59, y el piloto había pasado en el día 90. El dueño del riesgo extiende la actualización completa un mes y mantiene el hito de segmentación en el cronograma. El riesgo residual se vuelve a puntuar después de la segmentación, y las 120 bombas pasan de alto a medio porque el control de red reduce la probabilidad de explotación. El riesgo restante sigue abierto hasta que se cierra la actualización completa.
 
 :::exam-lens Convertir una respuesta de riesgo en un plan accionable
 

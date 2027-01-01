@@ -1,0 +1,24 @@
+id: crisc-q-0332
+exam: crisc
+lang: es
+scenario: "Quillhaven Stores cuenta incidentes de seguridad de las colas de tickets de las sucursales para su informe mensual de riesgos. Este mes el total es 214, frente a 180. Antes de publicar el informe, un analista descubre que una interrupción de un procesador de pagos se registró en tres sucursales con números de ticket distintos, y que una sucursal no ha enviado su registro."
+question: "¿Qué debe hacer el analista antes de publicar el informe?"
+options:
+- id: a
+  text: "Promediar los recuentos de las sucursales para que una sola sucursal no distorsione la cifra empresarial."
+- id: b
+  text: "Publicar el total con una nota al pie de que algunos tickets pueden ser duplicados y falta una sucursal."
+- id: c
+  text: "Deduplicar la interrupción repetida y dar seguimiento a la sucursal faltante antes de reformular el total."
+- id: d
+  text: "Informar 212 incidentes después de eliminar los duplicados y dejar la sucursal faltante para el próximo mes."
+explanation:
+  correct: "El recuento es una entrada para una decisión, así que primero debe ser completo y exacto. Los tres tickets describen un solo evento, y el registro faltante de la sucursal significa que la población está incompleta. Deduplique con una regla de coincidencia documentada, dé seguimiento al envío faltante y luego publique una cifra reformulada con el método anotado."
+  wrong:
+    a: "Un promedio de recuentos de sucursales no es un total empresarial válido y no corrige los duplicados ni el envío faltante."
+    b: "Una nota al pie admite dos defectos sin corregirlos. La junta seguiría viendo un recuento inflado e incompleto."
+    d: "Eliminar los duplicados ayuda, pero publicar mientras falta una sucursal sigue declarando mal el total. La brecha debe resolverse o mostrarse como una sección incompleta, no dejarse para el próximo mes."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

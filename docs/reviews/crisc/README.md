@@ -1,5 +1,7 @@
 # CRISC review, 2027-01-01
 
+See the [corrections and retests](corrections.md) for the revised course and the [follow-up audit](follow-up.md) for reopened findings and the full inventory. The release notes below describe the original review.
+
 The release adds the ISACA CRISC course (Certified in Risk and Information Systems Control) in English, Spanish and Japanese, built from the CRISC exam content outline effective 2025-11-03. The item records identify independent AI review roles. Human sign-off remains separate. The review covers the introduction, 44 lessons, 180 questions with their alternatives and explanations, and six projects in each language.
 
 - [Technical review of the English material](technical.tsv)

@@ -1,0 +1,24 @@
+id: crisc-q-0293
+exam: crisc
+lang: es
+scenario: "Un equipo de software de Tessellate Systems copia una tabla de siniestros de producción en un entorno de pruebas para reproducir un defecto. La copia contiene nombres, direcciones y datos médicos, está en un servidor de pruebas sin cifrar y no tiene fecha de eliminación. Los probadores comparten un solo inicio de sesión."
+question: "¿Qué debe recomendar primero el profesional de riesgo?"
+options:
+- id: a
+  text: "Cifrar el servidor de pruebas y mantener la copia disponible para trabajo futuro de defectos."
+- id: b
+  text: "Restringir el inicio de sesión compartido a los probadores que hayan firmado una declaración de confidencialidad."
+- id: c
+  text: "Mover la copia al sistema de respaldo de producción hasta que se cierre el defecto."
+- id: d
+  text: "Reemplazar la copia de producción con datos enmascarados o sintéticos y eliminar la copia sin enmascarar."
+explanation:
+  correct: "Los entornos de pruebas necesitan datos realistas, pero los registros de producción identificables no deben copiarse en ellos. Enmascarar o sintetizar los datos elimina la exposición, y la copia sin enmascarar debe purgarse, con una fecha de eliminación y cuentas individuales aplicadas al entorno de pruebas."
+  wrong:
+    a: "El cifrado reduce una exposición pero deja datos personales innecesarios en el servidor de pruebas sin límite de retención. La copia no debería existir en esa forma."
+    b: "Una declaración de confidencialidad no corrige las credenciales compartidas ni la presencia de datos médicos identificables en un sistema de pruebas sin protección."
+    c: "Mover la copia a los respaldos difunde más los datos y los conserva más allá de su propósito. No reduce la exposición."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

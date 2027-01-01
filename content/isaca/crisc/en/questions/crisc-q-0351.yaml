@@ -1,0 +1,43 @@
+id: crisc-q-0351
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Brightwater Software refreshes its staging environment with a copy of the production customer database. Developers and contractors query real names, addresses, and support notes freely while building new features."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Give developers read-only access and remove contractor accounts."
+- id: b
+  text: "Move the staging environment to the same network as production."
+- id: c
+  text: "Encrypt the staging database and keep the production records in place."
+- id: d
+  text: "Replace production records in test data with masked or synthetic data."
+answer:
+- d
+explanation:
+  correct: "A test copy of production data is still personal information and carries the same exposure. The organization should use masked or synthetic records in non-production environments, keep the minimum data needed for testing, and confirm that the copies are refreshed and destroyed under the retention schedule."
+  wrong:
+    a: "Read-only access still exposes the records to people who do not need them for the test. Removing contractor accounts alone does not fix the copy of production data."
+    b: "Colocating staging with production increases the blast radius of a test environment compromise. It does not address the unnecessary personal data in the copy."
+    c: "Encryption reduces one exposure, but real customer records remain available to a broad group of developers and contractors. The purpose and access still fail the data lifecycle rule."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "pii should be protected from inappropriate access, use, and disclosure"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

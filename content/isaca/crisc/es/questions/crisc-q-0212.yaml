@@ -1,0 +1,24 @@
+id: crisc-q-0212
+exam: crisc
+lang: es
+scenario: "Una unidad de negocio de Tarnbrook Mutual Insurance propone una tolerancia que permite hasta 6 millones de dólares de pérdida anual por fraude de reclamaciones. El director de finanzas señala que una sola pérdida superior a 3.8 millones de dólares llevaría a la aseguradora por debajo de su ratio de solvencia regulatorio. Se pide al equipo de riesgo revisar la propuesta."
+question: "¿Qué límite impone el requisito de solvencia a la tolerancia propuesta?"
+options:
+- id: a
+  text: "Convierte la tolerancia en un indicador clave de riesgo informado a la junta cada mes con un umbral de incumplimiento definido."
+- id: b
+  text: "No tiene efecto porque la tolerancia la fija la unidad que carga la exposición."
+- id: c
+  text: "Limita la tolerancia a la capacidad de riesgo, la pérdida que la empresa puede absorber antes de que se amenace su viabilidad."
+- id: d
+  text: "Establece una tolerancia más baja porque los reguladores definen el riesgo que la gestión debe aceptar."
+explanation:
+  correct: "La capacidad de riesgo es el límite exterior que fijan la realidad de capital, legal y contractual. Una tolerancia puede situarse por debajo de ese límite, pero no puede permitir una pérdida que incumpla el ratio de solvencia o amenace la operación continua."
+  wrong:
+    a: "Un indicador clave de riesgo mide el movimiento frente a un límite. El ratio de solvencia es la razón por la que el límite mismo no puede superar una pérdida declarada."
+    b: "Una unidad de negocio puede proponer un límite local más estricto dentro de la tolerancia empresarial. No puede autorizar exposición que incumpla la posición de capital de la aseguradora."
+    d: "Un ratio de solvencia es un límite financiero duro, no una preferencia por menos riesgo. No fija una tolerancia operativa para fraude; limita lo que cualquier tolerancia puede permitir."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -30,8 +30,8 @@ sources:
     expect:
       - "integrated, organization-wide program for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -77,7 +77,7 @@ Notice that the assessor does not design the repair and the operator does not cl
 
 ## The risk executive function and the authorizing official
 
-NIST SP 800-37 describes a disciplined, structured, and flexible process for managing security and privacy risk. Two roles in that framework are useful vocabulary even in organizations that do not follow the framework.
+NIST SP 800-37 lays out a disciplined, structured, and flexible way to handle security and privacy risk. Two roles in that framework are useful vocabulary even in organizations that do not follow the framework.
 
 The risk executive function looks across the portfolio. It helps set risk tolerance, resolves conflicts between system owners, and gives senior leaders a coherent view. It does not approve every system; it makes the aggregate picture visible.
 
@@ -87,7 +87,7 @@ When a program lacks either function, two failures repeat. System teams make loc
 
 ## Assigning and validating ownership
 
-The CRISC supporting task is to establish accountability by assigning and validating appropriate levels of risk and control ownership. Both verbs matter. Assigning is a management act. Validating is the check that the assignment is real.
+The CRISC supporting task asks the practitioner to make accountability real: assign the right level of ownership for each risk and control, then validate that the assignment holds. Both verbs matter. Assigning is a management act. Validating is the check that the assignment is real.
 
 A practical assignment record has six fields: the risk or control, the owner, the authority the owner has (budget, schedule, or policy exception), the evidence the owner will see, the escalation route, and the review date. If the owner cannot name the budget or the exception route, the assignment is a label, not an authority.
 

@@ -1,0 +1,44 @@
+id: crisc-q-0233
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Alderfield District Council completes its annual risk assessment department by department. The housing benefit payment runs through three departments and an external payment processor, and each department assesses only its own step. No entry describes the end-to-end payment failure that occurred last winter."
+question: "What is the main weakness in the assessment's scope?"
+options:
+- id: a
+  text: "Its scope followed departmental boundaries rather than the end-to-end payment process."
+- id: b
+  text: "It used a qualitative method where the board expected quantitative loss figures."
+- id: c
+  text: "It reported vulnerabilities instead of controls, which the board does not need to review."
+- id: d
+  text: "It was performed without a second opinion from internal audit."
+answer:
+- a
+explanation:
+  correct: "An assessment has to cover the business process and the dependencies that carry its risk. Splitting the payment chain by department leaves the handoffs and the external processor outside every scope, so the failure that crossed those boundaries never entered the register."
+  wrong:
+    b: "The method may deserve review, but the missing cross-department failure is a coverage gap that a different scale would not close."
+    c: "The board asked about a payment failure that never entered the assessment. Reporting controls would not bring the process into scope."
+    d: "Audit can give assurance, but a second opinion would still examine only the departmental slices."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk assessment concepts and standards
+  - collect, review, and evaluate existing information regarding the organization's business and information system environments
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - risk assessments, carried out at all three tiers in the risk management hierarchy
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

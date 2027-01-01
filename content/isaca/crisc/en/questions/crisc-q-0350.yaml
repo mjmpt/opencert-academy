@@ -1,0 +1,43 @@
+id: crisc-q-0350
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Fallowfield Transit Authority replaces its fare system. The written requirement says the daily fare cap resets at calendar midnight, and every test passes. Riders who travel at 00:30 after an evening trip are charged a second cap, because the business meant a rolling 24-hour period."
+question: "Which failure does this best illustrate?"
+options:
+- id: a
+  text: "Validation failure, because the requirement did not express the rolling period needed."
+- id: b
+  text: "Verification failure, because the code did not follow the approved requirement."
+- id: c
+  text: "Build failure, because developers ignored the fare policy in production."
+- id: d
+  text: "Deployment failure, because the release lacked a rollback plan for fare changes."
+answer:
+- a
+explanation:
+  correct: "The system met the written requirement and passed its tests. The gap sits in the requirement itself, which described a calendar-day reset when the business needed a rolling 24-hour window. That is a validation failure: the specification did not meet the need."
+  wrong:
+    b: "The code matched the approved requirement and the tests confirmed it. The failure is not a mismatch between build and design but a requirement that described the wrong rule."
+    c: "Nothing shows that developers ignored policy. They implemented the rule as written, and the tests passed on that basis."
+    d: "A rollback plan affects how a release is recovered, not whether the fare rule matches the business need. The defect is in the requirement."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
+  checked: '2027-01-01'
+  expect:
+  - "principles, concepts, activities, and tasks for engineering trustworthy secure systems"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

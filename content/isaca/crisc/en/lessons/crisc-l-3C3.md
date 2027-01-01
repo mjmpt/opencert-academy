@@ -29,8 +29,8 @@ sources:
       - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
       - "key performance indicator (kpi) a type of performance measurement"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -45,7 +45,7 @@ Aster Bio's risk committee reviews a monthly dashboard with 140 indicators, almo
 
 A risk and control metrics program fails in a predictable way: it measures everything and reports a wall of green. The fix is to separate the questions the measures answer.
 
-The ISACA glossary defines a key risk indicator as a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk. NIST defines a key risk indicator more briefly as a metric used to measure risk. A key control indicator is a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events. A key performance indicator is a type of performance measurement.
+The ISACA glossary defines a key risk indicator as a narrow selection of risk measures that matter greatly and are very likely to signal or forecast significant risk. NIST defines a key risk indicator more briefly as a metric used to measure risk. A key control indicator gauges how well a control is working and flags a breakdown or weakness that could raise the likelihood or impact of a risk event. A key performance indicator is a type of performance measurement.
 
 Those definitions map to three different questions. The table below shows the difference.
 
@@ -63,7 +63,7 @@ A leading indicator moves before the risk event. A lagging indicator records wha
 
 A KRI should be leading where possible. Patch backlog, failed login rates, open critical vulnerabilities, expired vendor attestations, and exceptions to access review all move before an incident. The test is not whether the number is easy to collect. The test is whether a change in the number gives the risk owner time to act.
 
-NIST SP 800-137 describes continuous monitoring as providing ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance. A good indicator set gives that assurance continuously, not once a year. If the only evidence that a risk is under control is an annual audit, the organization is managing by lagging indicator.
+NIST SP 800-137 describes continuous monitoring as giving lasting confidence that the security controls an organization planned and built still match its risk tolerance. A good indicator set gives that assurance continuously, not once a year. If the only evidence that a risk is under control is an annual audit, the organization is managing by lagging indicator.
 
 ## Designing a KRI that earns its name
 
@@ -79,13 +79,14 @@ A metric that fails the fifth test is decoration. If a red indicator produces no
 
 ## Thresholds, appetite, and the response
 
-Thresholds convert a number into a decision. A threshold should come from the risk appetite and tolerance the organization has set, not from last year's average. If the risk owner has said that no more than 5 percent of internet-facing hosts may be unpatched, the KRI threshold is 5 percent, and the amber zone is set below it to give time to act.
+Thresholds convert a number into a decision. A threshold should come from the risk appetite and tolerance the organization has set, not from last year's average. If the risk owner has said that no more than 5 percent of internet-facing hosts may be unpatched, that limit is the tolerance. The red line sits just above it, and the amber zone below it gives time to act. A reading of exactly 5 percent meets the limit and is not a breach; the control owner still confirms the figure before the committee treats the reading as healthy.
 
-Threshold design has three practical rules:
+Threshold design has four practical rules:
 
 - Use two levels, amber and red, so the organization can act before the limit is crossed.
 - Define the response for each level, including who is notified and by when.
 - Review the threshold when the risk or the environment changes, not when the metric is inconvenient.
+- Say whether red marks a breach or an early warning. In the table below, amber is the early warning and red is the breach.
 
 A common failure is to set the threshold just above the current value so the indicator stays green. That turns the metric into a description of the status quo. The threshold should express what the organization is willing to tolerate, and the current value should be reported against it honestly.
 
@@ -115,11 +116,13 @@ The risk team starts from the top five risk scenarios and works backward. For ea
 
 | Risk scenario | KRI | KCI | Threshold and response |
 |---|---|---|---|
-| Ransomware through unpatched remote access | Unpatched internet-facing hosts | Patch completed within policy window | Red at 5 percent unpatched: freeze new remote access changes and escalate to risk owner |
+| Ransomware through unpatched remote access | Unpatched internet-facing hosts | Patch completed within policy window | Amber from 3 percent through 5 percent, inclusive: control owner validates and plans; red above 5 percent: freeze new remote access changes and escalate to risk owner |
 | Vendor data breach | Vendors without current security attestation | Vendor reviews completed on schedule | Amber at 10 percent overdue: vendor manager contacts; red at 20 percent: risk review |
 | Privileged access misuse | Privileged accounts without recent review | Access review completion rate | Red at any account overdue 30 days: suspend access and notify control owner |
 | Backup loss | Failed restore tests in the last cycle | Backup job success rate | Red at any failed restore: incident review and re-test within 10 days |
 | Regulatory reporting error | Late or corrected regulatory submissions | Reconciliation exceptions | Amber at two exceptions: quality review; red at five: escalation |
+
+The first row tests the boundary. Amber applies from 3 percent through 5 percent, including exactly 5 percent. At 5 percent the stated maximum is met, so amber is an early warning, not a breach. A reading above 5 percent is red and breaches the limit. A green reading warrants validation of the count and the threshold before the committee relies on it; green alone proves neither health nor a defect.
 
 The team retires 130 metrics that answer no decision question. Some remain as operational KPIs for service teams; they leave the risk committee pack. The committee now reviews 10 measures with named owners, thresholds, and defined responses. At the next meeting, the unpatched host indicator is amber and the committee funds a remediation sprint. The incident that prompted the review does not repeat in the following year.
 

@@ -1,0 +1,24 @@
+id: crisc-q-0217
+exam: crisc
+lang: es
+scenario: "Las cuatro regiones de soporte de Cedarline Software clasifican los eventos de riesgo de forma distinta. Una región usa incidente de seguridad, otra usa problema de sistema, una tercera usa impacto al cliente y la cuarta registra solo eventos que causaron una pérdida financiera. El comité de riesgo pide una tendencia anual de todas las regiones."
+question: "¿Qué primer paso haría comparables los datos regionales de eventos?"
+options:
+- id: a
+  text: "Adoptar una taxonomía pequeña con campos de tipo, causa e impacto, y luego asignar las regiones a ella."
+- id: b
+  text: "Clasificar las regiones por número de entradas y pedir a las tres más bajas que aumenten el reporte."
+- id: c
+  text: "Pedir a cada región que conserve sus propias categorías e informe un único conteo total para el año."
+- id: d
+  text: "Combinar los cuatro registros regionales en un solo archivo y eliminar las entradas sin pérdida financiera."
+explanation:
+  correct: "Los datos de eventos se vuelven útiles para tendencias cuando las entradas comparten una taxonomía pequeña y estable con campos de causa e impacto. Asignar cada región a esa taxonomía permite al comité agrupar eventos por tipo y causa y comparar frecuencia e impacto entre regiones."
+  wrong:
+    b: "Clasificar por número de entradas premia el volumen y castiga el subregistro. El comité pidió una tendencia, no un concurso de reporte."
+    c: "Categorías separadas con un solo total ocultan qué tipo de eventos ocurrieron. Un total no puede mostrar qué causa o categoría está cambiando."
+    d: "Eliminar entradas no financieras descarta casi accidentes y eventos operativos que llevan información de frecuencia. Fusionar archivos no corrige categorías inconsistentes."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

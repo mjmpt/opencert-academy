@@ -1,0 +1,43 @@
+id: crisc-q-0253
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Ashcombe Housing Association has used a cloud rent platform for two years. Its vendor file still holds the original security questionnaire, an ISO 27001 certificate, and two reference notes. The vendor manager tells the audit committee that the file proves the platform's controls are working."
+question: "Which missing item best shows the file does not demonstrate that the controls work?"
+options:
+- id: a
+  text: "A copy of the vendor's disaster recovery marketing summary."
+- id: b
+  text: "A signed statement that the platform has no known vulnerabilities."
+- id: c
+  text: "A longer questionnaire that adds questions about the vendor's staff count."
+- id: d
+  text: "A sample of the vendor's access review and patch records for the past year."
+answer:
+- d
+explanation:
+  correct: "A certificate and a questionnaire show what the vendor had designed at a point in time. Whether the controls work needs evidence that they operated over the period, such as access reviews and patch records for the year."
+  wrong:
+    a: "A marketing summary describes intended capability. It is not a record that the vendor performed the control."
+    b: "A statement that the platform has no known vulnerabilities is an assertion. It does not show that access reviews or patching happened."
+    c: "Adding questions about staff count lengthens the questionnaire without producing evidence of operation."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vendor/supply chain risk management
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - risks associated with products and services that may potentially contain malicious functionality, are counterfeit, or are vulnerable
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

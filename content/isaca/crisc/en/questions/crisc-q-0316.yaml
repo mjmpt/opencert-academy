@@ -1,0 +1,48 @@
+id: crisc-q-0316
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Sunderleigh Holdings collects unit registers for its enterprise rollup. One unit reports inherent scores before its planned controls, another reports residual scores after controls are live, and a third reports only risks above its local threshold. An analyst plans to add the scores into one enterprise total."
+question: "What should the analyst do before building the enterprise total?"
+options:
+- id: a
+  text: "Ask each unit to raise its local threshold so fewer entries reach the enterprise view."
+- id: b
+  text: "Sum the scores and add a footnote that units report at different stages of the risk process."
+- id: c
+  text: "Map entries to one basis and criteria, apply a consistent threshold, and document the rollup."
+- id: d
+  text: "Use only the unit with residual scores because its numbers reflect controls in place."
+answer:
+- c
+explanation:
+  correct: "A total built from inherent scores, residual scores, and a filtered subset has no consistent basis. The analyst should put every entry on one basis and criteria table, apply the same threshold, and document how the aggregate rating was reached."
+  wrong:
+    a: "Raising thresholds removes entries without a risk decision and makes the view less complete. The rollup needs consistent scope, not fewer rows."
+    b: "A footnote admits the mismatch but leaves the total misleading. The reader still cannot compare or defend the aggregate."
+    d: "Using one unit's scores drops the other units from the enterprise view and still leaves one unit's local threshold in place."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - development of an enterprise risk register
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

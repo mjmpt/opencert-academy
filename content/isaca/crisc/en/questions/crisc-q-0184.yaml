@@ -1,0 +1,48 @@
+id: crisc-q-0184
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Pentland Rail has acquired a ferry company and wants one risk program. The central risk team proposes copying the rail division's risk categories, scoring matrix, and appetite limits onto the ferry business. The ferry unit serves island routes with different regulators and weather exposure."
+question: "How should the risk practitioner evaluate the proposal?"
+options:
+- id: a
+  text: "Delay any decision until the ferry systems are fully replaced."
+- id: b
+  text: "Reject it because the ferry business should keep its own program."
+- id: c
+  text: "Approve it because one matrix gives the board a single view."
+- id: d
+  text: "Use one method but map the ferry unit's own objectives and risks first."
+answer:
+- d
+explanation:
+  correct: "An integrated program shares methods so results can be compared, but COBIT notes that a governance system has to fit each organization's unique goals, risks, and needs. The ferry unit should be mapped to its own objectives and exposures before the rail taxonomy is applied."
+  wrong:
+    a: "Waiting for a system replacement leaves the acquired business outside the program for years. The risk structure can be adapted without that delay."
+    b: "Separate programs leave the board with no comparable view. The aim is one method that still reflects the ferry unit's objectives."
+    c: "A single matrix looks consistent but can misclassify island routes, weather, and maritime regulators. Consistency comes from the method, not identical categories."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "unique goals, risks and needs"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

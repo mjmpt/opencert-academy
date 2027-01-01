@@ -1,0 +1,24 @@
+id: crisc-q-0252
+exam: crisc
+lang: es
+scenario: "Harborview Credit Union compra un producto de protección de endpoints a través de un revendedor regional. El revendedor responde el cuestionario de seguridad y firma el contrato, pero una empresa separada construye y actualiza el producto y el revendedor no quiere nombrarla. El contrato da a Harborview derechos de auditoría solo sobre el revendedor."
+question: "¿Qué debe recomendar el profesional de riesgo antes de la renovación?"
+options:
+- id: a
+  text: "Identificar a la empresa que construye el producto y obtener evidencia o derechos de auditoría que se extiendan a esa empresa."
+- id: b
+  text: "Pedir al revendedor que mueva los servidores de actualización del producto al país de Harborview."
+- id: c
+  text: "Reemplazar el cuestionario por una prueba de penetración de la red de oficina del revendedor."
+- id: d
+  text: "Aceptar las respuestas del revendedor porque el contrato lo hace responsable."
+explanation:
+  correct: "El revendedor es solo el proveedor directo. Otra empresa construye y actualiza el producto, y los derechos de auditoría se detienen en el revendedor; por eso, la cooperativa de crédito necesita identificar a esa empresa y obtener evidencia o cláusulas de auditoría que la alcancen."
+  wrong:
+    b: "Mover los servidores de actualización cambia la ubicación pero no quién construye el código ni quién puede ser auditado. La visibilidad que falta es sobre el desarrollador."
+    c: "Una prueba de penetración de la red de oficina del revendedor no dice nada sobre la cadena de construcción y actualización del producto ni sobre la empresa detrás."
+    d: "El contrato hace al revendedor responsable de sus propias respuestas. No cubre a la empresa que construye y actualiza el producto, que el revendedor no quiere nombrar."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "NIST SP 800-53 Rev. 5 is a catalog of security and privacy controls for information systems and organizations. The publication describes the controls as flexible and customizable, applied through an organization-wide process to manage risk. The team still selects and tailors the controls for its own systems."
+  correct: "NIST SP 800-53 Rev. 5 is a collection of controls for security and privacy, written for information systems and the organizations that run them. The publication describes the controls as flexible and customizable, applied through a risk management process that spans the whole organization. The team still selects and tailors the controls for its own systems."
   wrong:
     b: "The publication is not a certification scheme and does not issue certificates. It is a control catalog that an organization uses inside its own risk management process."
     c: "A maturity model scores process capability. NIST SP 800-53 lists controls and control enhancements; it does not assign maturity levels."
@@ -39,6 +39,6 @@ sources:
   - "catalog of security and privacy controls for information systems and organizations"
   - "controls are flexible and customizable"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

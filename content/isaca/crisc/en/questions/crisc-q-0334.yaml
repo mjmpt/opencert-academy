@@ -1,0 +1,48 @@
+id: crisc-q-0334
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Sablebrook Airport Authority's risk committee receives a monthly table of 34 indicators. Each row shows the current value and the prior month, but no threshold, owner, or action. When a member asks what the amber color means, staff say it was chosen by the analyst who built the spreadsheet."
+question: "What is the best improvement to the report?"
+options:
+- id: a
+  text: "Define each indicator's threshold from risk tolerance, name an owner, and state the response when it is crossed."
+- id: b
+  text: "Reduce the table to the ten indicators that have never changed color so the committee can focus on stable measures."
+- id: c
+  text: "Replace the indicator table with the monthly incident log so the committee reviews events that actually occurred."
+- id: d
+  text: "Add a column with the prior-year value so the committee can judge whether each indicator is rising or falling."
+answer:
+- a
+explanation:
+  correct: "A number without a threshold or a named response cannot tell the committee what decision to take. The threshold should come from the risk tolerance set for the risk, the owner should be the person who can act, and the response should say who is notified and by when. A shorter set tied to the top risk scenarios keeps the report focused on decisions."
+  wrong:
+    b: "Indicators that never change color are more likely to be poorly calibrated than stable. Selecting them for attention would hide the measures that move."
+    c: "An incident log is lagging and shows what already happened. It does not replace forward-looking indicators with thresholds and responses."
+    d: "A prior-year value adds context but leaves the reader without a limit or an action. The committee still cannot tell whether a movement requires a decision."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control metrics (e.g., kris, kcis, kpis)"
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: "NIST Glossary: key risk indicator"
+  checked: '2027-01-01'
+  expect:
+  - "a metric used to measure risk"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key risk indicator (kri) a subset of risk indicators that are highly relevant and possess a high probability of predicting or indicating important risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

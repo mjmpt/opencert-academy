@@ -1,0 +1,48 @@
+id: crisc-q-0227
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Kelsmoor Forwarding's risk team scores a scenario in which an attacker exploits a scanner flaw on the yard management system to disable 40 handheld units and halt dispatch within an hour. The committee's scorecard lists only annual likelihood and expected loss, and it defers the scenario for nine months like a slow regulatory change."
+question: "Which evaluation factor is missing from the committee's review?"
+options:
+- id: a
+  text: "The average loss across all scenarios in the register."
+- id: b
+  text: "The number of open audit findings on the dispatch process."
+- id: c
+  text: "The speed at which the event can unfold and the time available to respond."
+- id: d
+  text: "The vendor's published frequency for scanner flaws in the sector and the average time between scanner patch releases."
+answer:
+- c
+explanation:
+  correct: "A scenario moves at a certain pace, and that pace decides how much time the organization has to detect and stop it. A scanner flaw that can halt dispatch within an hour cannot be evaluated only on annual likelihood and expected loss, because a slow review cycle gives the loss time to occur."
+  wrong:
+    a: "An average across the register hides the timing of this path. The committee needs the scenario's own speed and response window."
+    b: "Audit findings measure control gaps. They do not tell the committee how quickly this event could stop the dispatch process."
+    d: "A sector frequency is one input to likelihood. It says nothing about how fast this path moves from exploitation to a halted dispatch."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk scenario development and evaluation
+- url: https://www.isaca.org/resources/it-risk
+  title: IT Risk Resources (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - the use of risk scenarios can enhance the risk management effort by helping the risk team understand and explain risk to business process owners and other stakeholders
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

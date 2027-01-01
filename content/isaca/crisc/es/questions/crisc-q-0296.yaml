@@ -1,0 +1,24 @@
+id: crisc-q-0296
+exam: crisc
+lang: es
+scenario: "Hartwell Insurance Group exige una prueba de reversión satisfactoria de la versión exacta que se va a publicar. El equipo ágil probó la versión 41 el lunes. El martes añadió una migración de base de datos a la versión 42. Esta versión superó todas las pruebas funcionales y se desplegará esta noche."
+question: "¿Qué evidencia falta para el despliegue de esta noche?"
+options:
+- id: a
+  text: "Una copia firmada del informe de reversión satisfactoria de la versión 41."
+- id: b
+  text: "Una prueba de reversión satisfactoria de la versión 42 con la migración."
+- id: c
+  text: "Un registro de la aprobación de la historia de migración por el responsable del producto."
+- id: d
+  text: "Una lista de las pruebas funcionales superadas por la versión candidata."
+explanation:
+  correct: "La regla se aplica a la versión que se despliega. La migración podría afectar a la recuperación, por lo que hay que demostrar que la versión 42 se puede revertir."
+  wrong:
+    a: "El informe corresponde a una versión anterior a la migración. La firma no amplía el alcance de la prueba a la versión 42."
+    c: "La aprobación de la historia confirma el alcance. No demuestra que se pueda revertir la migración."
+    d: "Las pruebas funcionales comprueban el comportamiento tras el despliegue. La regla también exige comprobar la reversión."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

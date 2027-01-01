@@ -1,0 +1,24 @@
+id: crisc-q-0269
+exam: crisc
+lang: es
+scenario: "El plan de acción de Ridgeline Transit Authority para reemplazar las puertas de tarifa sin soporte tardará 14 meses. Mientras tanto, el dueño del riesgo agrega cámaras y una inspección diaria. El dueño pide cerrar la entrada de riesgo porque la exposición ahora es menor."
+question: "¿Cuál es la respuesta correcta a la solicitud del dueño?"
+options:
+- id: a
+  text: "Cerrar la entrada de riesgo porque los controles provisionales reducen la exposición por debajo de la tolerancia durante el plazo restante."
+- id: b
+  text: "Eliminar el hito de reemplazo y registrar las cámaras como la respuesta permanente."
+- id: c
+  text: "Transferir el riesgo al proveedor de las puertas y cancelar el plan de acción restante."
+- id: d
+  text: "Mantener el riesgo abierto, registrar los controles provisionales y seguir el plan de reemplazo y el riesgo residual."
+explanation:
+  correct: "Los controles provisionales reducen la exposición mientras el tratamiento planificado aún se implementa. El riesgo permanece abierto hasta que la respuesta esté completa y el riesgo residual se demuestre dentro de la tolerancia, con las medidas provisionales registradas en el plan."
+  wrong:
+    a: "Una exposición menor no es finalización. Cerrar la entrada ocultaría que la causa raíz, puertas sin soporte, permanece y que el tratamiento planificado sigue en marcha."
+    b: "Las cámaras y las inspecciones son medidas temporales, no el reemplazo de las puertas sin soporte. Eliminar el hito elimina el compromiso que aborda el riesgo."
+    c: "La autoridad sigue siendo dueña del riesgo de sus puertas de tarifa. Un contrato con el proveedor no elimina la necesidad de seguir el plan de acción y validar la finalización."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

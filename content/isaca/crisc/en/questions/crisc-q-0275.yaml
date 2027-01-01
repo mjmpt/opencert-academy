@@ -1,0 +1,43 @@
+id: crisc-q-0275
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Windrose Logistics' vendor dashboard shows a critical customs broker at low risk. The practitioner finds the last assessment is 18 months old, the feed that imports security ratings failed 7 months ago, and a recent breach notice was never recorded."
+question: "What should the practitioner do with the dashboard rating?"
+options:
+- id: a
+  text: "Remove the vendor from the risk register until the next annual assessment cycle."
+- id: b
+  text: "Report the rating as accurate because the last recorded assessment placed the vendor at low risk for the period reviewed."
+- id: c
+  text: "Record the breach notice only and leave the rest of the dashboard unchanged."
+- id: d
+  text: "Suspend reliance on the dashboard for this vendor, obtain current evidence, repair the feed, and restate the rating."
+answer:
+- d
+explanation:
+  correct: "The rating rests on stale data and a broken feed, so it no longer reflects the vendor's condition. The practitioner should stop using it for decisions, gather current evidence, fix the collection failure, and update the register."
+  wrong:
+    a: "Removing the vendor hides the exposure instead of managing it. The register should show a corrected rating and the action needed, not an empty row."
+    b: "An 18-month-old assessment does not describe the vendor today, and the missed breach notice contradicts the low rating."
+    c: "Adding one notice leaves the stale assessment and the failed feed in place. The rating would still be presented as current when it is not."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0360
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Trellis Software reports that 95 percent of staff scored at least 80 percent on its annual security quiz. Four months later, a helpdesk agent resets a caller's password after the caller gives only an employee number and a manager's name."
+question: "What does the quiz result tell the risk practitioner about this event?"
+options:
+- id: a
+  text: "The awareness program works because most staff passed the quiz."
+- id: b
+  text: "Little about behavior, because scores measure recall, not decisions at work."
+- id: c
+  text: "The agent needs a disciplinary process rather than more training for the password reset failure."
+- id: d
+  text: "The quiz was too easy to cover password reset procedures."
+answer:
+- b
+explanation:
+  correct: "A quiz score shows that staff could answer questions at the time of the test. It does not show whether they verify a caller's identity during a real reset. The program needs behavior measures, such as checks of reset tickets against the verification script, alongside the score."
+  wrong:
+    a: "A high pass rate shows the quiz was completed and answered well. It does not show that the verification step is followed when a caller applies pressure."
+    c: "A disciplinary step may follow a policy breach, but it does not explain the program result. The question is what the score says about behavior, and the answer is very little."
+    d: "The difficulty of the quiz is an assumption with no evidence here. Even a harder quiz would not show whether staff apply the reset rule during a live call."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security/risk awareness and training"
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: NIST SP 800-50 Rev. 1, Cybersecurity and Privacy Learning Program
+  checked: '2027-01-01'
+  expect:
+  - "life cycle approach to building a cybersecurity and privacy learning program (cplp)"
+  - "manages awareness, training"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

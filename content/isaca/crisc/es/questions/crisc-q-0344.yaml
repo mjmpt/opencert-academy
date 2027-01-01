@@ -1,0 +1,24 @@
+id: crisc-q-0344
+exam: crisc
+lang: es
+scenario: "Pellowick Grain Cooperative permite a sus elevadores regionales llegar a la plataforma de comercio de productos básicos, al sistema de nómina y al controlador de la báscula mediante un único enlace de sitio a sitio que confía en todo el tráfico de las redes de los elevadores. Una cuenta de proveedor en un elevador se compromete durante una sesión de soporte, y el atacante llega a los tres sistemas."
+question: "¿Qué cambio de diseño refleja mejor el principio zero trust en NIST SP 800-207?"
+options:
+- id: a
+  text: "Autorizar cada solicitud usando la identidad del usuario y la postura del dispositivo, y limitar el acceso al recurso necesario."
+- id: b
+  text: "Dividir las redes de los elevadores en segmentos más pequeños y confiar en los dispositivos una vez que se unen a un segmento."
+- id: c
+  text: "Colocar la plataforma de comercio detrás de una pasarela y mantener el enlace de sitio a sitio para el tráfico interno de los elevadores sin más comprobaciones."
+- id: d
+  text: "Exigir que las sesiones de proveedores usen una contraseña más larga y se conecten solo durante el horario de soporte."
+explanation:
+  correct: "NIST SP 800-207 declara que zero trust no concede confianza implícita a activos ni cuentas según su ubicación o propiedad, y que la autenticación y la autorización del sujeto y del dispositivo ocurren antes de establecer una sesión a un recurso. La autorización por solicitud con postura del dispositivo y alcance por recurso aplica ese principio a la cuenta de proveedor comprometida."
+  wrong:
+    b: "La segmentación limita el movimiento lateral, pero confiar en un dispositivo una vez que se une a un segmento sigue ligando el acceso a la ubicación de red en lugar de al usuario, el dispositivo y la solicitud."
+    c: "Una pasarela agrega un punto de control, pero mantener la confianza para el tráfico interno de sitio a sitio conserva la suposición de que la ubicación crea confianza. La sesión de proveedor comprometida llegó por ese enlace."
+    d: "Los cambios de contraseña y los límites de horario de soporte reducen la ventana pero no cambian el modelo de confianza. Una sesión comprometida todavía llega a cada sistema que el enlace permite."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

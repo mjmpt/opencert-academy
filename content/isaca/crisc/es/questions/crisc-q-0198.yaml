@@ -1,0 +1,24 @@
+id: crisc-q-0198
+exam: crisc
+lang: es
+scenario: "El nuevo líder de recuperación de TI de Elmhurst Clinic pregunta qué documento enumera el orden de restauración del sistema de registros de pacientes, las ubicaciones de las copias de seguridad y los pasos para validar los datos restaurados después de una inundación del centro de datos."
+question: "¿A qué documento debe señalar el gerente de riesgo?"
+options:
+- id: a
+  text: "La entrada del registro de riesgos para el centro de datos."
+- id: b
+  text: "El plan de recuperación ante desastres del sistema de registros de pacientes."
+- id: c
+  text: "El plan de continuidad del negocio para los procesos clínicos de la clínica."
+- id: d
+  text: "El análisis de impacto en el negocio para el proceso de registros de pacientes."
+explanation:
+  correct: "El plan de recuperación ante desastres cubre cómo se restauran el servicio de tecnología y sus datos, incluidos el orden de restauración, las copias de seguridad y la validación. El plan de continuidad cubre cómo el personal clínico sigue trabajando mientras el sistema está caído."
+  wrong:
+    a: "Una entrada del registro de riesgos registra y califica el riesgo. No es un procedimiento de recuperación."
+    c: "El plan de continuidad del negocio cubre el proceso y sus personas. No contiene la secuencia técnica de restauración del sistema."
+    d: "El análisis de impacto en el negocio fija metas e impacto. No enumera ubicaciones de copias de seguridad ni pasos de restauración."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0281
+exam: crisc
+lang: es
+scenario: "El comité de riesgos de una empresa regional de agua recibe cada mes un mapa de calor de una página. El director de instalaciones señala que una falla en una estación de bombeo y un defecto en el sistema de facturación ocupan la misma celda roja, aunque una es una reparación de dos días y el otro podría detener la facturación durante una semana. El comité no puede determinar cuál financiar primero."
+question: "¿Qué debe cambiar el profesional de riesgo en el informe para que la comparación sea útil?"
+options:
+- id: a
+  text: "Sustituir el mapa de calor por una lista de todos los riesgos del registro ordenada por número de riesgo, dueño y fecha de calificación."
+- id: b
+  text: "Mover ambos elementos a una celda de calificación más baja hasta que haya más datos disponibles."
+- id: c
+  text: "Agregar la base del impacto y el detalle del escenario detrás de cada calificación para que el comité pueda comparar los dos casos."
+- id: d
+  text: "Informar solo el número de riesgos en cada celda y dejar el detalle en el registro."
+explanation:
+  correct: "Una celda del mapa de calor contiene una puntuación, no el razonamiento que hay detrás. Agregar la base del impacto y el detalle del escenario permite al comité ver por qué los dos riesgos difieren en duración y consecuencia para el negocio, que es precisamente la finalidad de una técnica de reporte: apoyar una decisión basada en el riesgo."
+  wrong:
+    a: "Un volcado del registro ordenado por identificador no ofrece prioridad y entierra la comparación en detalles administrativos."
+    b: "Bajar las calificaciones sin evidencia nueva oculta la exposición y retrasa la decisión que el comité necesita tomar."
+    d: "Los recuentos por celda muestran la distribución pero no la severidad ni la consecuencia, así que el comité sigue sin poder clasificar los dos casos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

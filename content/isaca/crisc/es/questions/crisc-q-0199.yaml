@@ -1,0 +1,24 @@
+id: crisc-q-0199
+exam: crisc
+lang: es
+scenario: "Silverline Foods ha ejecutado el mismo ejercicio de mesa del sistema de pedidos cada año durante cuatro años. Cada ejercicio no encuentra brechas y termina después de dos horas. Desde el último ejercicio, la empresa trasladó la entrada de pedidos a un nuevo servicio en la nube y cerró un centro de distribución."
+question: "¿Qué debe recomendar el profesional de riesgo?"
+options:
+- id: a
+  text: "Actualizar el escenario para cubrir las dependencias actuales y los cambios recientes."
+- id: b
+  text: "Cancelar el programa de ejercicios porque el proceso es estable."
+- id: c
+  text: "Repetir el mismo escenario para poder comparar resultados año tras año."
+- id: d
+  text: "Reemplazar el ejercicio de mesa por una encuesta escrita al personal."
+explanation:
+  correct: "Un ejercicio solo prueba el plan y la capacidad tal como existen ahora. Un escenario repetido que es anterior a una migración a la nube y al cierre de un sitio puede pasar sin tocar las dependencias actuales, así que el escenario debe actualizarse antes de la próxima ejecución."
+  wrong:
+    b: "La estabilidad no es evidencia de capacidad, y el entorno operativo ha cambiado. Cancelar elimina la verificación por completo."
+    c: "Los resultados comparables son útiles solo si el escenario todavía refleja el entorno. Este prueba un proceso que ya no coincide con las operaciones."
+    d: "Una encuesta recopila opiniones, no decisiones bajo presión. No puede mostrar si el plan funciona con los sistemas y sitios actuales."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

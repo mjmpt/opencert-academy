@@ -1,0 +1,43 @@
+id: crisc-q-0319
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Brackwell Veterinary Group runs an end-of-support practice management system that cannot be upgraded until next spring. The security team proposes requiring staff to sign in through the identity provider with phishing-resistant keys, limiting the server's outbound connections to two approved update hosts, and logging every record export."
+question: "Which risk response option best describes the proposed change?"
+options:
+- id: a
+  text: "Transfer, because the identity provider now authenticates the staff."
+- id: b
+  text: "Acceptance, because the system remains unsupported until next spring."
+- id: c
+  text: "Mitigation, because the controls reduce the likelihood of misuse while the system stays in use."
+- id: d
+  text: "Avoidance, because limiting outbound connections removes the server from the internet and prevents any external exposure."
+answer:
+- c
+explanation:
+  correct: "Phishing-resistant sign-in, restricted outbound connections, and export logging are countermeasures that reduce the chance of misuse and improve detection while the system remains in service. That is mitigation, and residual risk remains."
+  wrong:
+    a: "Transfer requires another party to carry part of the financial consequence through insurance or contract. The identity provider is supplying a control, not taking the risk."
+    b: "The team is adding controls rather than choosing to bear the exposure unchanged. Keeping the system in service does not make the response an acceptance."
+    d: "Avoidance would retire the system or stop the clinical activity. The practice management system stays in use."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk response options"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk mitigation the management of risk through the use of countermeasures and controls"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

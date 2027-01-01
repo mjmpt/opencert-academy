@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The annualized estimate multiplies likelihood by impact: 0.2 times 2 million is 400,000. The figure should be shown with its assumptions and a range so decision makers can see how sensitive it is."
+  correct: "The annualized estimate multiplies likelihood by impact: 0.2 times 2 million is 400,000. The figure should be shown with its assumptions and a range. Sensitivity describes how the estimate moves when an assumption changes, such as a higher outage duration; it is not a second estimate."
   wrong:
     b: "2 million is the impact if the event occurs. It ignores the 1-in-5 annual likelihood and overstates the expected annual loss."
     c: "Multiplying by five years of exposure is not an annualized calculation. The expected loss for one year is likelihood times impact."
@@ -43,6 +43,6 @@ sources:
   expect:
   - "risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

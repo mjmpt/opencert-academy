@@ -1,0 +1,24 @@
+id: crisc-q-0315
+exam: crisc
+lang: es
+scenario: "Después de adquirir un plan regional, Lakenby Health Plan encuentra tres entradas en su registro fusionado que describen la misma exposición: credenciales robadas de miembros usadas en el portal, direcciones postales de miembros cambiadas sin prueba de identidad y cheques de beneficios enviados a la nueva dirección. Cada entrada tiene una puntuación distinta y un departamento distinto como dueño."
+question: "¿Cuál es la mejor forma de resolver las tres entradas?"
+options:
+- id: a
+  text: "Reescribirlas como un solo riesgo con causa, evento e impacto, y luego asignar un dueño."
+- id: b
+  text: "Eliminar las dos entradas más antiguas y mantener la puntuación más reciente sin cambios."
+- id: c
+  text: "Fusionarlas en una brecha de control y dejar el dueño en blanco hasta que auditoría asigne uno."
+- id: d
+  text: "Mantener las tres entradas para que cada departamento conserve su propia puntuación y dueño."
+explanation:
+  correct: "Las tres entradas describen una sola ruta desde credenciales robadas hasta cheques de beneficios desviados. Reescribirlas como una sola declaración con causa, evento e impacto elimina la puntuación duplicada y da al riesgo fusionado un único dueño responsable."
+  wrong:
+    b: "Eliminar filas pierde el registro de lo que se sabía. La entrada restante sigue mezclando evento e impacto y conserva solo la visión de un departamento."
+    c: "Una brecha de control no es una declaración de riesgo, y un dueño sin asignar deja la entrada sin gestión. El riesgo fusionado necesita un dueño ahora."
+    d: "Mantener tres filas calificadas para una exposición produce clasificaciones en conflicto y tres dueños para la misma pérdida."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

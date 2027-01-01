@@ -1,0 +1,44 @@
+id: crisc-q-0219
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A team at Quillon Media has drawn the data flow diagram for a new subscription billing service. Every connection between the mobile app, API, database, and payment processor is marked as internal and trusted, so the draft lists no threats at the boundaries."
+question: "Which threat modeling step has the team skipped?"
+options:
+- id: a
+  text: "Listing every adversary technique in a public knowledge base."
+- id: b
+  text: "Inventorying all hardware in the hosting environment by rack location."
+- id: c
+  text: "Reviewing the last penetration test report for open findings."
+- id: d
+  text: "Marking trust boundaries where the level of trust or control changes."
+answer:
+- d
+explanation:
+  correct: "A data flow diagram shows where data moves, but threats cluster where trust changes. Marking each trust boundary between the app, API, database, and payment processor shows where an attacker could cross from a lower-trust zone."
+  wrong:
+    a: "A technique list is a reference for testing paths, not a substitute for boundary analysis. It does not mark where trust changes."
+    b: "A hardware inventory describes assets, not how data moves or where control changes between components."
+    c: "A penetration test records weaknesses found at a point in time. It does not define the trust boundaries the model needs."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+- url: https://csrc.nist.gov/pubs/sp/800/154/ipd
+  title: NIST SP 800-154 (Draft), Guide to Data-Centric System Threat Modeling
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling is a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity"
+  - "data-centric system threat modeling"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

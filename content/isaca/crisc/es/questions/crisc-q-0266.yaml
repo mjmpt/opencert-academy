@@ -1,0 +1,24 @@
+id: crisc-q-0266
+exam: crisc
+lang: es
+scenario: "Juniper Retail Group instala una herramienta que debería bloquear las sesiones de administrador inactivas en su consola de punto de venta. El proveedor dice que la configuración predeterminada cumple la política, y el gerente de proyecto pide marcar el control como implementado."
+question: "¿Qué evidencia debe exigir el profesional antes de registrar el control como implementado?"
+options:
+- id: a
+  text: "Que la factura esté pagada y el número de licencias coincida con el número de tiendas."
+- id: b
+  text: "Que el gerente de proyecto haya cerrado el ticket de instalación y notificado a los gerentes de tienda de la finalización."
+- id: c
+  text: "Que la configuración coincida con el valor requerido y una prueba muestre que la sesión realmente expira."
+- id: d
+  text: "Que la hoja de datos del proveedor incluya el tiempo de espera de sesión como función compatible."
+explanation:
+  correct: "Implementación significa que el control existe en el entorno según el diseño, no que el producto se compró o se instaló. El profesional debe inspeccionar el tiempo de espera configurado y probar que una sesión inactiva se bloquea."
+  wrong:
+    a: "El pago y las licencias confirman una compra. No dicen nada sobre si la configuración de tiempo de espera está habilitada o funciona en la consola."
+    b: "Un ticket cerrado registra que se solicitó y completó el trabajo. No muestra la configuración ni su efecto."
+    d: "Una hoja de datos describe la capacidad del producto. No prueba que la función se configuró o que opera en el entorno del minorista."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

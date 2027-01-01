@@ -28,8 +28,8 @@ sources:
     expect:
       - "development of an enterprise risk register"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -44,9 +44,9 @@ Harbor Retail operates 180 stores and a growing online business. The board asks 
 
 A risk register records individual risks: the event, the owner, the rating, the controls, and the response. A risk profile describes the overall risk position of the enterprise at a given moment. It answers a different question. The register asks what could happen and who owns it. The profile asks what the combined exposure looks like, where it is concentrated, how it is moving, and whether it fits within the limits the organization has chosen.
 
-The ISACA glossary describes an IT risk profile as a description of the overall identified IT risk to which the enterprise is exposed. The wording is short but the implication is broad: the profile is a description, not a list. It needs a point of view and a period of comparison. A profile that looks identical every quarter is either describing a very stable organization or, more likely, is not being updated with new information.
+The ISACA glossary describes an IT risk profile as an account of the full set of identified IT risks that affect the enterprise. The wording is short but the implication is broad: the profile is a description, not a list. It needs a point of view and a period of comparison. A profile that looks identical every quarter is either describing a very stable organization or, more likely, is not being updated with new information.
 
-NIST IR 8286C places the profile in a governance context. It describes how information recorded in cybersecurity risk registers can be integrated into a holistic view so that risks to information and technology are properly considered in the enterprise risk portfolio. That integration supports an enterprise risk register and an enterprise risk profile, which in turn support the achievement of enterprise objectives. The order matters: registers feed the enterprise register, and the enterprise register and profile inform decisions at the top.
+NIST IR 8286C places the profile in a governance context. It shows how data held in cybersecurity risk registers can be combined into a holistic view so that information and technology risks get proper consideration in the enterprise risk portfolio. That integration supports an enterprise risk register and an enterprise risk profile, which in turn help the enterprise reach its objectives. The order matters: registers feed the enterprise register, and the enterprise register and profile inform decisions at the top.
 
 ## The parts of a profile
 
@@ -56,7 +56,7 @@ A useful profile has several components. Not every organization needs all of the
 |---|---|---|
 | Objective exposure | Which objectives carry the most risk? | Online revenue growth and store stock accuracy |
 | Top exposures | What are the largest single risks after controls? | Payment platform outage, warehouse system failure, third-party logistics disruption |
-| Concentrations | Where do several risks share one dependency? | Nine high entries depend on the same warehouse management system |
+| Concentrations | Where do several risks share one dependency? | Five of the nine high entries depend on the same warehouse management system |
 | Direction of travel | Is the position improving or worsening? | High-rated entries rose from seven to nine in two quarters |
 | Appetite position | Are exposures inside the thresholds the board set? | Availability risk for the order platform sits above tolerance |
 | Control confidence | How much assurance supports the ratings? | Two of the nine high entries have no recent control test |
@@ -97,7 +97,7 @@ A heatmap can be a component of a profile. It cannot be the profile. The profile
 
 A profile has a shelf life. It should be refreshed on a regular cycle and also when something material changes. Harbor's team lists the triggers that require an off-cycle update: a change to a strategic objective, an acquisition or divestiture, a new platform or outsourcing arrangement, a material incident, a change in appetite, and a new regulation or contract with security obligations.
 
-NIST IR 8286A explains that documenting likelihood and impact through cybersecurity risk registers integrated into an enterprise risk profile helps later prioritize and communicate response and monitoring. That link is practical. If the profile is built from registers that are never validated, the priorities it produces are guesses with a polished layout. The team should check that ratings use the current scales, that owners are still in their roles, and that controls cited as mitigating have evidence behind them.
+NIST IR 8286A explains that recording likelihood and impact in cybersecurity risk registers that feed an enterprise risk profile makes it easier to prioritize and communicate response and monitoring later. That link is practical. If the profile is built from registers that are never validated, the priorities it produces are guesses with a polished layout. The team should check that ratings use the current scales, that owners are still in their roles, and that controls cited as mitigating have evidence behind them.
 
 Consistency of scales is a common problem. One register rates likelihood on a five-point scale, another uses frequency ranges, and a third uses a vendor's score. Aggregating them without normalization produces a profile that looks precise and means little. Harbor's team maps each source to a common five-point definition before consolidation, and it records the mapping so a reviewer can follow the logic.
 

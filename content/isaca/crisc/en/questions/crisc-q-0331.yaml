@@ -1,0 +1,43 @@
+id: crisc-q-0331
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Cinderwick Bank's control set for outbound wire transfers consists of dual approval, role-based access, and encryption of the transfer console. All three controls are preventive. The audit committee asks the risk practitioner how the bank can show that these controls actually work in daily operation. The bank has neither reviewed operating records nor tested these controls."
+question: "Which gap should the practitioner point out first?"
+options:
+- id: a
+  text: "Report the controls as effective because each was selected from a recognized control catalog."
+- id: b
+  text: "No one has reviewed transaction evidence or tested whether these controls operated in practice."
+- id: c
+  text: "Replace the preventive controls with detective controls, since prevention cannot be tested directly."
+- id: d
+  text: "Add further preventive controls such as a second password check so the committee can rely on the set."
+answer:
+- b
+explanation:
+  correct: "The list describes the design. To assess operation, sample transfers and verify that the required approvals preceded release. Preventive controls can produce evidence, but the bank has yet to evaluate it."
+  wrong:
+    a: "A catalog gives language and coverage. Choosing controls from it does not show they are implemented or working in the bank's environment."
+    c: "Preventive controls can be tested, for example by sampling approvals. Removing them would leave the transfer risk without a barrier; the gap is evidence, not prevention itself."
+    d: "More of the same type adds layers of prevention but still no signal when one of them fails. The committee needs evidence of operation."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

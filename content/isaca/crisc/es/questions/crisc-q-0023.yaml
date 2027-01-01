@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Que las computadoras se contaron contra las órdenes de compra y el presupuesto de disposición."
 explanation:
-  correct: "El glosario de ISACA define el ciclo de vida de los datos como la secuencia de pasos por los que pasan los datos, que termina con el archivado o la eliminación al final de su vida útil. El retiro necesita una desinfección verificada y un registro, para que los datos no se puedan recuperar de los medios."
+  correct: "El glosario de ISACA define el ciclo de vida de los datos como el camino que siguen los datos desde la creación hasta el archivado o la eliminación al final de su vida útil. El retiro necesita una desinfección verificada y un registro, para que los datos no se puedan recuperar de los medios."
   wrong:
     a: "Quitar las computadoras del registro actualiza un inventario. No atiende los datos que siguen en los discos."
     b: "Reformatear y reinstalar un sistema operativo puede dejar datos recuperables. El gerente de riesgo necesita una desinfección que coincida con la sensibilidad de los datos y un registro de verificación."
     d: "Contar computadoras contra órdenes de compra es una verificación contable. No dice nada sobre si los datos de finanzas se destruyeron."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -4,6 +4,7 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-2A3
+saved_attempts_only: true
 type: single
 difficulty_target: easy
 origin: ai-draft
@@ -21,7 +22,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "NIST defines a vulnerability as a weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source. The definition includes process and control weaknesses, not only software flaws."
+  correct: "Under the NIST definition, a threat source can exploit or trigger a weakness. A missing review in a procedure or a poorly implemented control can be a vulnerability just as a software flaw can."
   wrong:
     a: "A loss that already happened is an incident or a realized event. It may reveal a vulnerability, but the event itself is not the weakness."
     c: "An adversary group is a threat source. The group may exploit a weakness, but it is not the weakness."
@@ -38,6 +39,6 @@ sources:
   expect:
   - "weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

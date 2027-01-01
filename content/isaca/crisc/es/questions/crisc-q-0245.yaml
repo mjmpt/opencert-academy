@@ -1,0 +1,24 @@
+id: crisc-q-0245
+exam: crisc
+lang: es
+scenario: "Una plataforma de reventa de entradas deja de vender entradas para eventos en un país donde nuevas reglas exigen mantener los fondos de clientes en depósito. La junta aprueba cerrar esa línea de negocio el próximo trimestre, y los riesgos asociados de fraude y licencias salen del registro."
+question: "¿Qué opción de respuesta al riesgo representa el cierre?"
+options:
+- id: a
+  text: "Evitación, porque se elimina la actividad que creó la exposición."
+- id: b
+  text: "Transferencia, porque el requisito de depósito mueve el riesgo de fondos a un banco."
+- id: c
+  text: "Aceptación, porque la junta aprobó la decisión de detener el servicio."
+- id: d
+  text: "Mitigación, porque cerrar el negocio baja el número de transacciones en riesgo."
+explanation:
+  correct: "La evitación elimina la actividad o el activo que crea el riesgo. Cerrar la línea de negocio saca la exposición de fraude y licencias de las operaciones de la organización en lugar de reducir su probabilidad o trasladar su costo."
+  wrong:
+    b: "Un requisito de depósito es una condición regulatoria, no una transferencia de la exposición de la organización. Ningún asegurador ni socio contractual asume el riesgo en esta decisión."
+    c: "La junta aprobó terminar la actividad, no asumir la exposición. La aceptación mantendría el servicio en marcha y registraría una decisión de convivir con el riesgo."
+    d: "La mitigación agrega o cambia controles mientras la actividad continúa. Aquí la actividad misma termina, así que la exposición se elimina en lugar de reducirse."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

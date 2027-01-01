@@ -30,8 +30,8 @@ sources:
     expect:
       - "align governance objectives with business priorities"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -44,7 +44,7 @@ A payroll analyst at Corvus Payroll discovers that two production changes were d
 
 ## Culture is what people do with bad news
 
-Every organization says it wants open reporting. The test is what happens to the person who reports. The ISACA glossary defines risk culture as an organization's shared values and beliefs that govern attitudes toward risk-taking. Those values show up in small decisions: whether a near-miss is treated as useful information or as a confession, whether an exception request is answered with a process or a lecture, and whether the person who raises a concern is invited back to the next review.
+Every organization says it wants open reporting. The test is what happens to the person who reports. The ISACA glossary defines risk culture as the shared values and beliefs of an organization that shape how it approaches risk-taking. Those values show up in small decisions: whether a near-miss is treated as useful information or as a confession, whether an exception request is answered with a process or a lecture, and whether the person who raises a concern is invited back to the next review.
 
 Culture is not a poster. It is the predictable response a colleague can expect when they bring a problem forward. If that response is punishment or delay, people stop bringing problems, and the risk register fills with issues that are already too late to treat.
 
@@ -54,9 +54,9 @@ The ISACA Code of Professional Ethics is short. Its obligations translate direct
 
 | Obligation | What it looks like in a risk or control role |
 |---|---|
-| Perform duties with objectivity, due diligence, and professional care | Test the control you were assigned, not the one that is easiest to sample; document your basis |
+| Apply objectivity, due diligence, and professional care when performing duties | Test the control you were assigned, not the one that is easiest to sample; document your basis |
 | Disclose all significant facts known to you | State the failed approval even when the change succeeded and nobody was harmed |
-| Inform appropriate parties of the results of work performed | Send the finding to the owner and the governance body, not only to a friendly manager |
+| Tell the right parties what the work found | Send the finding to the owner and the governance body, not only to a friendly manager |
 | Maintain privacy and confidentiality unless disclosure is required by legal authority | Keep findings in approved repositories; share only with people who need them |
 | Do not use information for personal benefit or release it to inappropriate parties | Do not trade findings for favors or share them with vendors competing for work |
 

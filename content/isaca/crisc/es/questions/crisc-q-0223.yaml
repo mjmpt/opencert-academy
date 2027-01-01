@@ -1,0 +1,24 @@
+id: crisc-q-0223
+exam: crisc
+lang: es
+scenario: "El equipo de parches de Saltford Foods confirma una corrección revisando la versión del paquete en un servidor de cada clúster. Los demás nodos están detrás de un balanceador de carga y nunca se revisaron. Tres nodos de un clúster todavía ejecutan el paquete vulnerable después de que se cerró el hallazgo."
+question: "¿Qué defecto de verificación permitió la brecha?"
+options:
+- id: a
+  text: "El comité asesor de cambios aprobó el parche antes de la ventana de mantenimiento."
+- id: b
+  text: "El escáner se ejecuta mensualmente en lugar de semanalmente, así que las actualizaciones fallidas se detectan tarde."
+- id: c
+  text: "El aviso del proveedor no enumeró con claridad la versión afectada del paquete."
+- id: d
+  text: "Una muestra de un host por clúster no puede confirmar el parche en cada nodo."
+explanation:
+  correct: "La verificación debe cubrir la población donde debe aplicarse la corrección. Revisar un servidor por clúster deja los demás nodos sin verificar, así que un despliegue parcial puede registrarse como una corrección completada."
+  wrong:
+    a: "La aprobación del cambio registra la intención antes de la instalación. No es el paso de verificación que pasó por alto los nodos sin parchear."
+    b: "La frecuencia de escaneo afecta cuándo se detecta una falla, pero el hallazgo se cerró mientras tres nodos todavía ejecutaban el paquete vulnerable."
+    c: "El aviso del proveedor describe la falla. El equipo cerró el hallazgo sin revisar el paquete instalado en cada nodo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

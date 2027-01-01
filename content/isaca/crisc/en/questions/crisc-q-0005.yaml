@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The ISACA glossary defines a control owner as a person to whom the enterprise has assigned the authority and accountability for making control-related decisions. One named owner with authority ends the dispute and makes the control testable."
+  correct: "The ISACA glossary defines a control owner as the individual the enterprise has given the authority and accountability to decide how controls are handled. One named owner with authority ends the dispute and makes the control testable."
   wrong:
     b: "A joint meeting keeps accountability shared. When the review is missed again, the same argument returns."
     c: "Budget location is not ownership. A control can be funded centrally and still have no accountable owner."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

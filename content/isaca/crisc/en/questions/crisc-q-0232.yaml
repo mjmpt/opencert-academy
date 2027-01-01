@@ -1,0 +1,48 @@
+id: crisc-q-0232
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: Dunmore School District's board asks why the risk team spent a month on an assessment of the student records system instead of handing over the list of missing controls from the last audit. The audit list already has owners and due dates.
+question: Why is a structured assessment needed here rather than a control gap list?
+options:
+- id: a
+  text: "The assessment confirms each audit finding and assigns a closure date for the control owners so the board can track remediation progress."
+- id: b
+  text: It gives decision makers a view of likelihood, impact and business consequence for choosing a response.
+- id: c
+  text: It replaces the audit list with technical scan results that are easier for the board to read.
+- id: d
+  text: It proves that every control in the framework has been implemented across the district.
+answer:
+- b
+explanation:
+  correct: NIST SP 800-30 frames assessment output as information senior leaders can use to decide on courses of action for identified risks. A control gap list says what is missing; an assessment adds the likelihood, impact and business consequence that let the board choose between responses.
+  wrong:
+    a: Confirming findings and tracking closure dates is audit follow-up. It does not add the likelihood and impact view the board needs.
+    c: Scan results describe technical weaknesses. They do not replace the business consequence or the judgment about response.
+    d: An assessment does not certify that every control exists. It estimates risk and may recommend controls, which is a different output.
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk assessment concepts and standards
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks
+- url: https://csrc.nist.gov/glossary/term/risk_assessment
+  title: 'NIST Glossary: risk assessment'
+  checked: '2027-01-01'
+  expect:
+  - a systematic examination of risk using disciplined processes, methods, and tools
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

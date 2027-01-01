@@ -1,0 +1,694 @@
+lang	id	objective	measure	value	comparison
+en	intro	all	body characters	1464	same block counts
+en	crisc-l-1A1	crisc-1A1	body characters	9114	same block counts
+en	crisc-l-1A2	crisc-1A2	body characters	8576	same block counts
+en	crisc-l-1A3	crisc-1A3	body characters	8741	same block counts
+en	crisc-l-1A4	crisc-1A4	body characters	8956	same block counts
+en	crisc-l-1A5	crisc-1A5	body characters	9454	same block counts
+en	crisc-l-1A6	crisc-1A6	body characters	8993	same block counts
+en	crisc-l-1B1	crisc-1B1	body characters	12118	same block counts
+en	crisc-l-1B2	crisc-1B2	body characters	12317	same block counts
+en	crisc-l-1B3	crisc-1B3	body characters	11399	same block counts
+en	crisc-l-1B4	crisc-1B4	body characters	12904	same block counts
+en	crisc-l-1B5	crisc-1B5	body characters	12769	same block counts
+en	crisc-l-2A1	crisc-2A1	body characters	9368	same block counts
+en	crisc-l-2A2	crisc-2A2	body characters	9253	same block counts
+en	crisc-l-2A3	crisc-2A3	body characters	9523	same block counts
+en	crisc-l-2A4	crisc-2A4	body characters	9525	same block counts
+en	crisc-l-2B1	crisc-2B1	body characters	9874	same block counts
+en	crisc-l-2B2	crisc-2B2	body characters	11314	same block counts
+en	crisc-l-2B3	crisc-2B3	body characters	10612	same block counts
+en	crisc-l-2B4	crisc-2B4	body characters	10998	same block counts
+en	crisc-l-2B5	crisc-2B5	body characters	10994	same block counts
+en	crisc-l-3A1	crisc-3A1	body characters	11116	same block counts
+en	crisc-l-3A2	crisc-3A2	body characters	10064	same block counts
+en	crisc-l-3A3	crisc-3A3	body characters	10641	same block counts
+en	crisc-l-3A4	crisc-3A4	body characters	10440	same block counts
+en	crisc-l-3B1	crisc-3B1	body characters	11500	same block counts
+en	crisc-l-3B2	crisc-3B2	body characters	13625	same block counts
+en	crisc-l-3B3	crisc-3B3	body characters	11040	same block counts
+en	crisc-l-3C1	crisc-3C1	body characters	10618	same block counts
+en	crisc-l-3C2	crisc-3C2	body characters	11095	same block counts
+en	crisc-l-3C3	crisc-3C3	body characters	9527	same block counts
+en	crisc-l-3C4	crisc-3C4	body characters	10223	same block counts
+en	crisc-l-3C5	crisc-3C5	body characters	9389	same block counts
+en	crisc-l-3C6	crisc-3C6	body characters	9220	same block counts
+en	crisc-l-4A1	crisc-4A1	body characters	10177	same block counts
+en	crisc-l-4A2	crisc-4A2	body characters	9597	same block counts
+en	crisc-l-4A3	crisc-4A3	body characters	9620	same block counts
+en	crisc-l-4A4	crisc-4A4	body characters	9623	same block counts
+en	crisc-l-4A5	crisc-4A5	body characters	9355	same block counts
+en	crisc-l-4A6	crisc-4A6	body characters	9434	same block counts
+en	crisc-l-4A7	crisc-4A7	body characters	8667	same block counts
+en	crisc-l-4A8	crisc-4A8	body characters	10886	same block counts
+en	crisc-l-4B1	crisc-4B1	body characters	9957	same block counts
+en	crisc-l-4B2	crisc-4B2	body characters	8981	same block counts
+en	crisc-l-4B3	crisc-4B3	body characters	10535	same block counts
+en	crisc-q-0001	crisc-1A1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0002	crisc-1A1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0003	crisc-1A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0004	crisc-1A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0005	crisc-1A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0006	crisc-1A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0007	crisc-1A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0008	crisc-1A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0009	crisc-1A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0010	crisc-1A3	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0011	crisc-1A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0012	crisc-1A3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0013	crisc-1A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0014	crisc-1A4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0015	crisc-1A4	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0016	crisc-1A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0017	crisc-1A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0018	crisc-1A5	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0019	crisc-1A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0020	crisc-1A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0021	crisc-1A6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0022	crisc-1A6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0023	crisc-1A6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0024	crisc-1A6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0025	crisc-1B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0026	crisc-1B1	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0027	crisc-1B1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0028	crisc-1B1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0029	crisc-1B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0030	crisc-1B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0031	crisc-1B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0032	crisc-1B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0033	crisc-1B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0034	crisc-1B3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0035	crisc-1B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0036	crisc-1B3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0037	crisc-1B4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0038	crisc-1B4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0039	crisc-1B4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0040	crisc-1B4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0041	crisc-1B5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0042	crisc-1B5	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0043	crisc-1B5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0044	crisc-1B5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0045	crisc-2A1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0046	crisc-2A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0047	crisc-2A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0048	crisc-2A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0049	crisc-2A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0050	crisc-2A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0051	crisc-2A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0052	crisc-2A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0053	crisc-2A3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0054	crisc-2A3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0055	crisc-2A3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0056	crisc-2A3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0057	crisc-2A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0058	crisc-2A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0059	crisc-2A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0060	crisc-2A4	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0061	crisc-2B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0062	crisc-2B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0063	crisc-2B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0064	crisc-2B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0065	crisc-2B2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0066	crisc-2B2	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0067	crisc-2B2	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0068	crisc-2B2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0069	crisc-2B3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0070	crisc-2B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0071	crisc-2B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0072	crisc-2B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0073	crisc-2B4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0074	crisc-2B4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0075	crisc-2B4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0076	crisc-2B4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0077	crisc-2B5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0078	crisc-2B5	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0079	crisc-2B5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0080	crisc-2B5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0081	crisc-3A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0082	crisc-3A1	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0083	crisc-3A1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0084	crisc-3A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0085	crisc-3A1	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0086	crisc-3A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0087	crisc-3A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0088	crisc-3A2	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0089	crisc-3A2	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0090	crisc-3A3	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0091	crisc-3A3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0092	crisc-3A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0093	crisc-3A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0094	crisc-3A4	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0095	crisc-3A4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0096	crisc-3A4	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0097	crisc-3A4	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0098	crisc-3B1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0099	crisc-3B1	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0100	crisc-3B1	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0101	crisc-3B1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0102	crisc-3B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0103	crisc-3B2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0104	crisc-3B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0105	crisc-3B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0106	crisc-3B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0107	crisc-3B3	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0108	crisc-3B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0109	crisc-3B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0110	crisc-3B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0111	crisc-3C1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0112	crisc-3C1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0113	crisc-3C1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0114	crisc-3C1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0115	crisc-3C1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0116	crisc-3C2	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0117	crisc-3C2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0118	crisc-3C2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0119	crisc-3C2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0120	crisc-3C3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0121	crisc-3C3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0122	crisc-3C3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0123	crisc-3C3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0124	crisc-3C3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0125	crisc-3C4	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0126	crisc-3C4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0127	crisc-3C4	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0128	crisc-3C4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0129	crisc-3C5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0130	crisc-3C5	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0131	crisc-3C5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0132	crisc-3C5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0133	crisc-3C6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0134	crisc-3C6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0135	crisc-3C6	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0136	crisc-3C6	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0137	crisc-4A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0138	crisc-4A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0139	crisc-4A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0140	crisc-4A1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0141	crisc-4A2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0142	crisc-4A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0143	crisc-4A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0144	crisc-4A2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0145	crisc-4A3	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0146	crisc-4A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0147	crisc-4A3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0148	crisc-4A3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0149	crisc-4A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0150	crisc-4A4	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0151	crisc-4A4	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0152	crisc-4A4	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0153	crisc-4A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0154	crisc-4A5	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0155	crisc-4A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0156	crisc-4A5	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0157	crisc-4A6	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0158	crisc-4A6	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0159	crisc-4A6	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0160	crisc-4A6	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0161	crisc-4A7	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0162	crisc-4A7	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0163	crisc-4A7	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0164	crisc-4A7	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0165	crisc-4A8	longer alternatives	3	key and option IDs aligned
+en	crisc-q-0166	crisc-4A8	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0167	crisc-4A8	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0168	crisc-4A8	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0169	crisc-4B1	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0170	crisc-4B1	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0171	crisc-4B1	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0172	crisc-4B1	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0173	crisc-4B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0174	crisc-4B2	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0175	crisc-4B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0176	crisc-4B2	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0177	crisc-4B3	longer alternatives	1	key and option IDs aligned
+en	crisc-q-0178	crisc-4B3	longer alternatives	0	key and option IDs aligned
+en	crisc-q-0179	crisc-4B3	longer alternatives	2	key and option IDs aligned
+en	crisc-q-0180	crisc-4B3	longer alternatives	2	key and option IDs aligned
+en	project-1	crisc-2B3	decisions	1	row IDs aligned
+en	project-2	crisc-4A7	decisions	1	row IDs aligned
+en	project-3	crisc-3A4	decisions	1	row IDs aligned
+en	project-4	crisc-3A3,crisc-3A3	decisions	2	row IDs aligned
+en	project-5	crisc-3C3,crisc-3C3	decisions	2	row IDs aligned
+en	project-6	crisc-1A2,crisc-2B5,crisc-3B2,crisc-3C1	decisions	4	row IDs aligned
+es	intro	all	body characters	1650	same block counts
+es	crisc-l-1A1	crisc-1A1	body characters	10441	same block counts
+es	crisc-l-1A2	crisc-1A2	body characters	9612	same block counts
+es	crisc-l-1A3	crisc-1A3	body characters	9682	same block counts
+es	crisc-l-1A4	crisc-1A4	body characters	9877	same block counts
+es	crisc-l-1A5	crisc-1A5	body characters	10849	same block counts
+es	crisc-l-1A6	crisc-1A6	body characters	9989	same block counts
+es	crisc-l-1B1	crisc-1B1	body characters	13771	same block counts
+es	crisc-l-1B2	crisc-1B2	body characters	13826	same block counts
+es	crisc-l-1B3	crisc-1B3	body characters	12804	same block counts
+es	crisc-l-1B4	crisc-1B4	body characters	14599	same block counts
+es	crisc-l-1B5	crisc-1B5	body characters	14079	same block counts
+es	crisc-l-2A1	crisc-2A1	body characters	10715	same block counts
+es	crisc-l-2A2	crisc-2A2	body characters	10572	same block counts
+es	crisc-l-2A3	crisc-2A3	body characters	10765	same block counts
+es	crisc-l-2A4	crisc-2A4	body characters	10689	same block counts
+es	crisc-l-2B1	crisc-2B1	body characters	11119	same block counts
+es	crisc-l-2B2	crisc-2B2	body characters	12963	same block counts
+es	crisc-l-2B3	crisc-2B3	body characters	12041	same block counts
+es	crisc-l-2B4	crisc-2B4	body characters	12196	same block counts
+es	crisc-l-2B5	crisc-2B5	body characters	12141	same block counts
+es	crisc-l-3A1	crisc-3A1	body characters	12345	same block counts
+es	crisc-l-3A2	crisc-3A2	body characters	11145	same block counts
+es	crisc-l-3A3	crisc-3A3	body characters	12220	same block counts
+es	crisc-l-3A4	crisc-3A4	body characters	11369	same block counts
+es	crisc-l-3B1	crisc-3B1	body characters	12563	same block counts
+es	crisc-l-3B2	crisc-3B2	body characters	15280	same block counts
+es	crisc-l-3B3	crisc-3B3	body characters	12313	same block counts
+es	crisc-l-3C1	crisc-3C1	body characters	11941	same block counts
+es	crisc-l-3C2	crisc-3C2	body characters	12470	same block counts
+es	crisc-l-3C3	crisc-3C3	body characters	10768	same block counts
+es	crisc-l-3C4	crisc-3C4	body characters	11590	same block counts
+es	crisc-l-3C5	crisc-3C5	body characters	10844	same block counts
+es	crisc-l-3C6	crisc-3C6	body characters	10851	same block counts
+es	crisc-l-4A1	crisc-4A1	body characters	11445	same block counts
+es	crisc-l-4A2	crisc-4A2	body characters	10896	same block counts
+es	crisc-l-4A3	crisc-4A3	body characters	11065	same block counts
+es	crisc-l-4A4	crisc-4A4	body characters	11206	same block counts
+es	crisc-l-4A5	crisc-4A5	body characters	11080	same block counts
+es	crisc-l-4A6	crisc-4A6	body characters	11228	same block counts
+es	crisc-l-4A7	crisc-4A7	body characters	10122	same block counts
+es	crisc-l-4A8	crisc-4A8	body characters	12021	same block counts
+es	crisc-l-4B1	crisc-4B1	body characters	10995	same block counts
+es	crisc-l-4B2	crisc-4B2	body characters	10475	same block counts
+es	crisc-l-4B3	crisc-4B3	body characters	12124	same block counts
+es	crisc-q-0001	crisc-1A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0002	crisc-1A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0003	crisc-1A1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0004	crisc-1A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0005	crisc-1A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0006	crisc-1A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0007	crisc-1A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0008	crisc-1A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0009	crisc-1A3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0010	crisc-1A3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0011	crisc-1A3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0012	crisc-1A3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0013	crisc-1A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0014	crisc-1A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0015	crisc-1A4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0016	crisc-1A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0017	crisc-1A5	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0018	crisc-1A5	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0019	crisc-1A5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0020	crisc-1A5	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0021	crisc-1A6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0022	crisc-1A6	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0023	crisc-1A6	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0024	crisc-1A6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0025	crisc-1B1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0026	crisc-1B1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0027	crisc-1B1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0028	crisc-1B1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0029	crisc-1B2	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0030	crisc-1B2	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0031	crisc-1B2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0032	crisc-1B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0033	crisc-1B3	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0034	crisc-1B3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0035	crisc-1B3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0036	crisc-1B3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0037	crisc-1B4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0038	crisc-1B4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0039	crisc-1B4	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0040	crisc-1B4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0041	crisc-1B5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0042	crisc-1B5	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0043	crisc-1B5	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0044	crisc-1B5	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0045	crisc-2A1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0046	crisc-2A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0047	crisc-2A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0048	crisc-2A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0049	crisc-2A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0050	crisc-2A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0051	crisc-2A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0052	crisc-2A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0053	crisc-2A3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0054	crisc-2A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0055	crisc-2A3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0056	crisc-2A3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0057	crisc-2A4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0058	crisc-2A4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0059	crisc-2A4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0060	crisc-2A4	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0061	crisc-2B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0062	crisc-2B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0063	crisc-2B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0064	crisc-2B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0065	crisc-2B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0066	crisc-2B2	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0067	crisc-2B2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0068	crisc-2B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0069	crisc-2B3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0070	crisc-2B3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0071	crisc-2B3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0072	crisc-2B3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0073	crisc-2B4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0074	crisc-2B4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0075	crisc-2B4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0076	crisc-2B4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0077	crisc-2B5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0078	crisc-2B5	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0079	crisc-2B5	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0080	crisc-2B5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0081	crisc-3A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0082	crisc-3A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0083	crisc-3A1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0084	crisc-3A1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0085	crisc-3A1	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0086	crisc-3A2	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0087	crisc-3A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0088	crisc-3A2	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0089	crisc-3A2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0090	crisc-3A3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0091	crisc-3A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0092	crisc-3A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0093	crisc-3A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0094	crisc-3A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0095	crisc-3A4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0096	crisc-3A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0097	crisc-3A4	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0098	crisc-3B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0099	crisc-3B1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0100	crisc-3B1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0101	crisc-3B1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0102	crisc-3B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0103	crisc-3B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0104	crisc-3B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0105	crisc-3B2	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0106	crisc-3B2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0107	crisc-3B3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0108	crisc-3B3	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0109	crisc-3B3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0110	crisc-3B3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0111	crisc-3C1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0112	crisc-3C1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0113	crisc-3C1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0114	crisc-3C1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0115	crisc-3C1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0116	crisc-3C2	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0117	crisc-3C2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0118	crisc-3C2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0119	crisc-3C2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0120	crisc-3C3	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0121	crisc-3C3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0122	crisc-3C3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0123	crisc-3C3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0124	crisc-3C3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0125	crisc-3C4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0126	crisc-3C4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0127	crisc-3C4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0128	crisc-3C4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0129	crisc-3C5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0130	crisc-3C5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0131	crisc-3C5	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0132	crisc-3C5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0133	crisc-3C6	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0134	crisc-3C6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0135	crisc-3C6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0136	crisc-3C6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0137	crisc-4A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0138	crisc-4A1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0139	crisc-4A1	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0140	crisc-4A1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0141	crisc-4A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0142	crisc-4A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0143	crisc-4A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0144	crisc-4A2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0145	crisc-4A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0146	crisc-4A3	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0147	crisc-4A3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0148	crisc-4A3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0149	crisc-4A4	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0150	crisc-4A4	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0151	crisc-4A4	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0152	crisc-4A4	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0153	crisc-4A5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0154	crisc-4A5	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0155	crisc-4A5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0156	crisc-4A5	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0157	crisc-4A6	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0158	crisc-4A6	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0159	crisc-4A6	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0160	crisc-4A6	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0161	crisc-4A7	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0162	crisc-4A7	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0163	crisc-4A7	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0164	crisc-4A7	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0165	crisc-4A8	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0166	crisc-4A8	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0167	crisc-4A8	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0168	crisc-4A8	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0169	crisc-4B1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0170	crisc-4B1	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0171	crisc-4B1	longer alternatives	3	key and option IDs aligned
+es	crisc-q-0172	crisc-4B1	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0173	crisc-4B2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0174	crisc-4B2	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0175	crisc-4B2	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0176	crisc-4B2	longer alternatives	2	key and option IDs aligned
+es	crisc-q-0177	crisc-4B3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0178	crisc-4B3	longer alternatives	0	key and option IDs aligned
+es	crisc-q-0179	crisc-4B3	longer alternatives	1	key and option IDs aligned
+es	crisc-q-0180	crisc-4B3	longer alternatives	1	key and option IDs aligned
+es	project-1	crisc-2B3	decisions	1	row IDs aligned
+es	project-2	crisc-4A7	decisions	1	row IDs aligned
+es	project-3	crisc-3A4	decisions	1	row IDs aligned
+es	project-4	crisc-3A3,crisc-3A3	decisions	2	row IDs aligned
+es	project-5	crisc-3C3,crisc-3C3	decisions	2	row IDs aligned
+es	project-6	crisc-1A2,crisc-2B5,crisc-3B2,crisc-3C1	decisions	4	row IDs aligned
+ja	intro	all	body characters	665	same block counts
+ja	crisc-l-1A1	crisc-1A1	body characters	3846	same block counts
+ja	crisc-l-1A2	crisc-1A2	body characters	3498	same block counts
+ja	crisc-l-1A3	crisc-1A3	body characters	3367	same block counts
+ja	crisc-l-1A4	crisc-1A4	body characters	3588	same block counts
+ja	crisc-l-1A5	crisc-1A5	body characters	3791	same block counts
+ja	crisc-l-1A6	crisc-1A6	body characters	3755	same block counts
+ja	crisc-l-1B1	crisc-1B1	body characters	5071	same block counts
+ja	crisc-l-1B2	crisc-1B2	body characters	5192	same block counts
+ja	crisc-l-1B3	crisc-1B3	body characters	4850	same block counts
+ja	crisc-l-1B4	crisc-1B4	body characters	5348	same block counts
+ja	crisc-l-1B5	crisc-1B5	body characters	5119	same block counts
+ja	crisc-l-2A1	crisc-2A1	body characters	3991	same block counts
+ja	crisc-l-2A2	crisc-2A2	body characters	4031	same block counts
+ja	crisc-l-2A3	crisc-2A3	body characters	4007	same block counts
+ja	crisc-l-2A4	crisc-2A4	body characters	3991	same block counts
+ja	crisc-l-2B1	crisc-2B1	body characters	4035	same block counts
+ja	crisc-l-2B2	crisc-2B2	body characters	4840	same block counts
+ja	crisc-l-2B3	crisc-2B3	body characters	4481	same block counts
+ja	crisc-l-2B4	crisc-2B4	body characters	4709	same block counts
+ja	crisc-l-2B5	crisc-2B5	body characters	4635	same block counts
+ja	crisc-l-3A1	crisc-3A1	body characters	4701	same block counts
+ja	crisc-l-3A2	crisc-3A2	body characters	4446	same block counts
+ja	crisc-l-3A3	crisc-3A3	body characters	4673	same block counts
+ja	crisc-l-3A4	crisc-3A4	body characters	4256	same block counts
+ja	crisc-l-3B1	crisc-3B1	body characters	4887	same block counts
+ja	crisc-l-3B2	crisc-3B2	body characters	5765	same block counts
+ja	crisc-l-3B3	crisc-3B3	body characters	4520	same block counts
+ja	crisc-l-3C1	crisc-3C1	body characters	4791	same block counts
+ja	crisc-l-3C2	crisc-3C2	body characters	4650	same block counts
+ja	crisc-l-3C3	crisc-3C3	body characters	4161	same block counts
+ja	crisc-l-3C4	crisc-3C4	body characters	4398	same block counts
+ja	crisc-l-3C5	crisc-3C5	body characters	4165	same block counts
+ja	crisc-l-3C6	crisc-3C6	body characters	4104	same block counts
+ja	crisc-l-4A1	crisc-4A1	body characters	4428	same block counts
+ja	crisc-l-4A2	crisc-4A2	body characters	4185	same block counts
+ja	crisc-l-4A3	crisc-4A3	body characters	4346	same block counts
+ja	crisc-l-4A4	crisc-4A4	body characters	4261	same block counts
+ja	crisc-l-4A5	crisc-4A5	body characters	4014	same block counts
+ja	crisc-l-4A6	crisc-4A6	body characters	4182	same block counts
+ja	crisc-l-4A7	crisc-4A7	body characters	3796	same block counts
+ja	crisc-l-4A8	crisc-4A8	body characters	4786	same block counts
+ja	crisc-l-4B1	crisc-4B1	body characters	4193	same block counts
+ja	crisc-l-4B2	crisc-4B2	body characters	3835	same block counts
+ja	crisc-l-4B3	crisc-4B3	body characters	4354	same block counts
+ja	crisc-q-0001	crisc-1A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0002	crisc-1A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0003	crisc-1A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0004	crisc-1A1	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0005	crisc-1A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0006	crisc-1A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0007	crisc-1A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0008	crisc-1A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0009	crisc-1A3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0010	crisc-1A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0011	crisc-1A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0012	crisc-1A3	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0013	crisc-1A4	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0014	crisc-1A4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0015	crisc-1A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0016	crisc-1A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0017	crisc-1A5	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0018	crisc-1A5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0019	crisc-1A5	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0020	crisc-1A5	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0021	crisc-1A6	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0022	crisc-1A6	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0023	crisc-1A6	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0024	crisc-1A6	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0025	crisc-1B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0026	crisc-1B1	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0027	crisc-1B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0028	crisc-1B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0029	crisc-1B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0030	crisc-1B2	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0031	crisc-1B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0032	crisc-1B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0033	crisc-1B3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0034	crisc-1B3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0035	crisc-1B3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0036	crisc-1B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0037	crisc-1B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0038	crisc-1B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0039	crisc-1B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0040	crisc-1B4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0041	crisc-1B5	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0042	crisc-1B5	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0043	crisc-1B5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0044	crisc-1B5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0045	crisc-2A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0046	crisc-2A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0047	crisc-2A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0048	crisc-2A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0049	crisc-2A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0050	crisc-2A2	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0051	crisc-2A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0052	crisc-2A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0053	crisc-2A3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0054	crisc-2A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0055	crisc-2A3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0056	crisc-2A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0057	crisc-2A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0058	crisc-2A4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0059	crisc-2A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0060	crisc-2A4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0061	crisc-2B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0062	crisc-2B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0063	crisc-2B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0064	crisc-2B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0065	crisc-2B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0066	crisc-2B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0067	crisc-2B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0068	crisc-2B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0069	crisc-2B3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0070	crisc-2B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0071	crisc-2B3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0072	crisc-2B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0073	crisc-2B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0074	crisc-2B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0075	crisc-2B4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0076	crisc-2B4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0077	crisc-2B5	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0078	crisc-2B5	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0079	crisc-2B5	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0080	crisc-2B5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0081	crisc-3A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0082	crisc-3A1	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0083	crisc-3A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0084	crisc-3A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0085	crisc-3A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0086	crisc-3A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0087	crisc-3A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0088	crisc-3A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0089	crisc-3A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0090	crisc-3A3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0091	crisc-3A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0092	crisc-3A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0093	crisc-3A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0094	crisc-3A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0095	crisc-3A4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0096	crisc-3A4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0097	crisc-3A4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0098	crisc-3B1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0099	crisc-3B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0100	crisc-3B1	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0101	crisc-3B1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0102	crisc-3B2	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0103	crisc-3B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0104	crisc-3B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0105	crisc-3B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0106	crisc-3B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0107	crisc-3B3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0108	crisc-3B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0109	crisc-3B3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0110	crisc-3B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0111	crisc-3C1	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0112	crisc-3C1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0113	crisc-3C1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0114	crisc-3C1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0115	crisc-3C1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0116	crisc-3C2	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0117	crisc-3C2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0118	crisc-3C2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0119	crisc-3C2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0120	crisc-3C3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0121	crisc-3C3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0122	crisc-3C3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0123	crisc-3C3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0124	crisc-3C3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0125	crisc-3C4	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0126	crisc-3C4	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0127	crisc-3C4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0128	crisc-3C4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0129	crisc-3C5	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0130	crisc-3C5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0131	crisc-3C5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0132	crisc-3C5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0133	crisc-3C6	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0134	crisc-3C6	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0135	crisc-3C6	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0136	crisc-3C6	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0137	crisc-4A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0138	crisc-4A1	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0139	crisc-4A1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0140	crisc-4A1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0141	crisc-4A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0142	crisc-4A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0143	crisc-4A2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0144	crisc-4A2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0145	crisc-4A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0146	crisc-4A3	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0147	crisc-4A3	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0148	crisc-4A3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0149	crisc-4A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0150	crisc-4A4	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0151	crisc-4A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0152	crisc-4A4	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0153	crisc-4A5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0154	crisc-4A5	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0155	crisc-4A5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0156	crisc-4A5	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0157	crisc-4A6	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0158	crisc-4A6	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0159	crisc-4A6	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0160	crisc-4A6	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0161	crisc-4A7	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0162	crisc-4A7	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0163	crisc-4A7	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0164	crisc-4A7	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0165	crisc-4A8	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0166	crisc-4A8	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0167	crisc-4A8	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0168	crisc-4A8	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0169	crisc-4B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0170	crisc-4B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0171	crisc-4B1	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0172	crisc-4B1	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0173	crisc-4B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0174	crisc-4B2	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0175	crisc-4B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0176	crisc-4B2	longer alternatives	1	key and option IDs aligned
+ja	crisc-q-0177	crisc-4B3	longer alternatives	0	key and option IDs aligned
+ja	crisc-q-0178	crisc-4B3	longer alternatives	2	key and option IDs aligned
+ja	crisc-q-0179	crisc-4B3	longer alternatives	3	key and option IDs aligned
+ja	crisc-q-0180	crisc-4B3	longer alternatives	1	key and option IDs aligned
+ja	project-1	crisc-2B3	decisions	1	row IDs aligned
+ja	project-2	crisc-4A7	decisions	1	row IDs aligned
+ja	project-3	crisc-3A4	decisions	1	row IDs aligned
+ja	project-4	crisc-3A3,crisc-3A3	decisions	2	row IDs aligned
+ja	project-5	crisc-3C3,crisc-3C3	decisions	2	row IDs aligned
+ja	project-6	crisc-1A2,crisc-2B5,crisc-3B2,crisc-3C1	decisions	4	row IDs aligned

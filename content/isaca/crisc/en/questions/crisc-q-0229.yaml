@@ -1,0 +1,48 @@
+id: crisc-q-0229
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Brackenhill Housing Association's risk team estimates that a faulty rent recalculation script will overcharge tenants by 2.4 million over three years if it stays live. The board's risk tolerance is 1.2 million in any year. The finance committee compares the 2.4 million total with the annual limit and orders immediate treatment."
+question: "What should the practitioner point out about the committee's evaluation?"
+options:
+- id: a
+  text: "The tolerance applies only after tenants report errors, so no action is needed yet."
+- id: b
+  text: "The estimate should be rescored as high impact so the committee must fund a control."
+- id: c
+  text: "The annual amounts should be averaged into one figure before the comparison."
+- id: d
+  text: "The loss covers three years but the tolerance is annual, so the basis differs."
+answer:
+- d
+explanation:
+  correct: "Risk evaluation compares like with like. A three-year cumulative loss and a one-year tolerance describe different periods, so the committee should restate the estimate on an annual basis before deciding whether the exposure breaches the limit. The annual equivalent is 800,000, inside the stated tolerance."
+  wrong:
+    a: "Tolerance is a planning limit set before losses occur. Waiting for tenant reports would remove its purpose."
+    b: "Rescoring the scenario does not fix the period mismatch. The estimate needs to be compared on the same basis as the tolerance."
+    c: "Averaging is not needed; the total already spans three years. Dividing by the period gives the annual figure the tolerance uses."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk scenario development and evaluation
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk evaluation the process of comparing estimated risk against given risk criteria to determine the significance of the risk
+- url: https://csrc.nist.gov/glossary/term/risk_tolerance
+  title: 'NIST Glossary: risk tolerance'
+  checked: '2027-01-01'
+  expect:
+  - the level of risk an entity is willing to assume in order to achieve a potential desired result
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0253
+exam: crisc
+lang: es
+scenario: "Ashcombe Housing Association ha usado una plataforma de alquiler en la nube durante dos años. Su expediente del proveedor todavía tiene el cuestionario de seguridad original, un certificado ISO 27001 y dos notas de referencia. El gerente de proveedores dice al comité de auditoría que el expediente demuestra que los controles de la plataforma funcionan."
+question: "¿Qué elemento faltante muestra mejor que el expediente no demuestra que los controles funcionen?"
+options:
+- id: a
+  text: "Una copia del resumen de marketing de recuperación ante desastres del proveedor."
+- id: b
+  text: "Una declaración firmada de que la plataforma no tiene vulnerabilidades conocidas."
+- id: c
+  text: "Un cuestionario más largo que agrega preguntas sobre la cantidad de personal del proveedor."
+- id: d
+  text: "Una muestra de los registros de revisión de accesos y de parches del proveedor del último año."
+explanation:
+  correct: "Un certificado y un cuestionario muestran lo que el proveedor había diseñado en un momento dado. Saber si los controles funcionan exige evidencia de que operaron durante el período, como revisiones de accesos y registros de parches del año."
+  wrong:
+    a: "Un resumen de marketing describe la capacidad prevista. No es un registro de que el proveedor haya realizado el control."
+    b: "Una declaración de que la plataforma no tiene vulnerabilidades conocidas es una afirmación. No demuestra que ocurrieran revisiones de accesos o parches."
+    c: "Agregar preguntas sobre la cantidad de personal alarga el cuestionario sin producir evidencia de operación."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

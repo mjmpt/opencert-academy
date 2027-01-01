@@ -1,0 +1,24 @@
+id: crisc-q-0225
+exam: crisc
+lang: es
+scenario: "El tablero de vulnerabilidades de Marlbrook Council informa que el 96 por ciento de los hallazgos se cerró dentro del objetivo de servicio. Todos los hallazgos con excepciones aprobadas se eliminan del denominador, y 38 excepciones superaron su fecha de vencimiento sin revisión."
+question: "¿Qué medida expondría el riesgo que oculta el tablero?"
+options:
+- id: a
+  text: "La proporción de hallazgos críticos cerrados dentro del objetivo de servicio por departamento."
+- id: b
+  text: "La cantidad y la antigüedad de las excepciones que superaron su fecha de vencimiento."
+- id: c
+  text: "El porcentaje de escaneos programados que se completaron sin errores cada mes."
+- id: d
+  text: "La cantidad de hallazgos repetidos en el mismo host dentro de 30 días desde el cierre."
+explanation:
+  correct: "Eliminar las excepciones del denominador oculta riesgos que se aceptaron y nunca se revisaron. Contar cuántas excepciones existen y cuánto tiempo llevan vencidas muestra si el programa arrastra exposición sin tratar."
+  wrong:
+    a: "El cierre dentro del objetivo repite la propia vista del tablero y sigue excluyendo la población de excepciones."
+    c: "La finalización de escaneos mide si los trabajos se ejecutaron. No dice nada sobre las excepciones que siguieron abiertas después de su fecha de revisión."
+    d: "Los hallazgos repetidos apuntan a una corrección fallida. No muestran si las excepciones aceptadas se revisaron."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

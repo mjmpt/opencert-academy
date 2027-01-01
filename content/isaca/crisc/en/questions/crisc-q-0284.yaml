@@ -1,0 +1,43 @@
+id: crisc-q-0284
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A freight brokerage's watch list tracks autonomous trucking software, a new customs data rule, and a proposed ban on certain drone parts. Each entry has an owner and a review date, but the committee wants to know which one deserves budget this quarter. The owner of the drone item says the rule may never pass."
+question: "Which reporting approach helps the committee compare the three items?"
+options:
+- id: a
+  text: "Group them by the department that first raised each item."
+- id: b
+  text: "Show each item's likelihood range, impact range, and the trigger that would change its rating."
+- id: c
+  text: "Rank them by the number of news articles and vendor announcements published about each topic."
+- id: d
+  text: "Report only items that already have a confirmed financial loss."
+answer:
+- b
+explanation:
+  correct: "Emerging risk reporting has to carry uncertainty without hiding it. A likelihood range, an impact range, and a defined trigger give the committee a comparable basis and show what new information would move each item up or down."
+  wrong:
+    a: "Grouping by originating department organizes the list for the authors, not for a budget comparison."
+    c: "Article and announcement counts measure attention, not the brokerage's exposure or the size of a possible loss."
+    d: "Emerging risks often have no confirmed loss yet, so a loss-only filter would remove the items the watch list exists to track."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "monitoring and reporting of emerging risks"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments"
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

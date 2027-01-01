@@ -31,9 +31,14 @@ sources:
     expect:
       - "methodology and set of procedures for conducting assessments of security and privacy controls"
       - "analyzing assessment results"
+  - url: https://www.isaca.org/resources/glossary
+    title: "ISACA Glossary"
+    checked: 2027-01-01
+    expect:
+      - "control objective a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -46,7 +51,7 @@ Meridian Water Authority serves 380,000 households through a billing platform th
 
 ## Begin with the control objective
 
-Meridian's audit finding is not a request for a specific product. It is a statement that a risk treatment decision, reducing the chance of unauthorized access to billing data, has not been carried into a control that works. The first task is to state the control objective in plain terms. The ISACA glossary defines a control objective as a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process. For Meridian, that might read: access to production billing functions is granted only to approved individuals, reviewed at a defined interval, and removed when no longer needed.
+Meridian's audit finding is not a request for a specific product. It is a statement that a risk treatment decision, reducing the chance of unauthorized access to billing data, has not been carried into a control that works. The first task is to state the control objective in plain terms. The ISACA glossary defines a control objective as the result or purpose a process aims to reach by putting control procedures in place. For Meridian, that might read: access to production billing functions is granted only to approved individuals, reviewed at a defined interval, and removed when no longer needed.
 
 A clear objective does three things. It names the population (production billing accounts), the condition that must be true (access is approved and current), and the evidence that proves it (an approval record tied to the account and the reviewer). Without those three parts, teams argue about whether a control is done and auditors argue about what to sample. With them, design becomes a series of testable choices.
 
@@ -54,7 +59,7 @@ This is where many control programs fail. A team receives an audit finding and r
 
 ## Selection: catalog, baseline, and tailoring
 
-NIST SP 800-53 provides a catalog of security and privacy controls for information systems and organizations, built to protect organizational operations and assets, individuals, other organizations, and the nation from a diverse set of threats and risks. The word catalog matters. A catalog is a menu of options with guidance, not a prescription that every organization must implement every item. NIST states that the controls are flexible and customizable and implemented as part of an organization-wide process to manage risk.
+NIST SP 800-53 offers a library of safeguards for information systems and their operating organizations, intended to shield business operations and assets, people, partner organizations, and the country from varied threats and risks. The word catalog matters. A catalog is a menu of options with guidance, not a prescription that every organization must implement every item. NIST describes its controls as adaptable and tailorable, meant to be deployed inside a risk management process that spans the whole organization.
 
 Selection starts with a baseline: the set of controls an organization requires for a given type of system or data. A baseline saves time because it captures decisions the organization has already made. It becomes dangerous when teams copy it without tailoring. Tailoring asks four questions for each candidate control:
 
@@ -63,7 +68,7 @@ Selection starts with a baseline: the set of controls an organization requires f
 3. Can we inherit the control from a provider or platform, and what evidence proves it operates?
 4. Is a compensating control needed where the standard control cannot be applied?
 
-NIST SP 800-37 describes the risk management framework as a disciplined, structured, and flexible process for managing security and privacy risk that includes categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring. Two ideas in that list deserve attention. Categorization sets the impact level that drives baseline choice. Common controls are shared across systems and can be inherited, but inheritance is a claim that needs evidence. If Meridian's billing platform runs in a provider's environment, the provider may own the identity platform, but Meridian still needs to confirm that the provider's access review covers Meridian's contractor accounts.
+NIST SP 800-37 presents its risk management framework as an orderly, repeatable, yet adaptable way to handle security and privacy risk. The steps run from categorizing systems through choosing, applying, and evaluating controls, authorizing systems and shared controls, and monitoring on a continuing basis. Two ideas in that list deserve attention. Categorization sets the impact level that drives baseline choice. Common controls are shared across systems and can be inherited, but inheritance is a claim that needs evidence. If Meridian's billing platform runs in a provider's environment, the provider may own the identity platform, but Meridian still needs to confirm that the provider's access review covers Meridian's contractor accounts.
 
 A simple selection record helps. For each control, write the risk it addresses, the objective it meets, whether it is new or inherited, the parameter choices, and the reason for any deviation. That record is what lets a later assessor understand why the control exists.
 
@@ -86,7 +91,7 @@ Control types are a useful vocabulary, not a scorecard. Preventive controls stop
 
 ## Implementation is a change project with an owner
 
-Selection and design produce a document. Implementation produces a working control. NIST SP 800-37 lists control implementation as a distinct step for a reason. Between the two sits a change: new workflow configuration, new job aids, training for reviewers, data feeds, and a schedule. The control owner is the person to whom the enterprise has assigned the authority and accountability for making control-related decisions. That person needs the authority to change the process and the accountability for whether it operates.
+Selection and design produce a document. Implementation produces a working control. NIST SP 800-37 lists control implementation as a distinct step for a reason. Between the two sits a change: new workflow configuration, new job aids, training for reviewers, data feeds, and a schedule. The control owner is the individual the enterprise has given both the authority and the accountability to decide control matters. That person needs the authority to change the process and the accountability for whether it operates.
 
 For Meridian, implementation includes four pieces of work:
 
@@ -99,7 +104,7 @@ Implementation also has a failure mode that is easy to miss: the control works i
 
 ## Analysis: judging adequacy, effectiveness, and maturity
 
-Once a control operates, the risk team analyzes evidence to decide whether the risk treatment is working. NIST SP 800-53A provides a methodology and set of procedures for conducting assessments of security and privacy controls, and it includes guidance on analyzing assessment results. The analysis should separate three questions that are often mixed together:
+Once a control operates, the risk team analyzes evidence to decide whether the risk treatment is working. NIST SP 800-53A supplies a method and a collection of procedures for assessing security and privacy controls, and it includes guidance on analyzing assessment results. The analysis should separate three questions that are often mixed together:
 
 | Question | What it asks | Typical evidence |
 |---|---|---|

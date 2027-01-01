@@ -37,8 +37,8 @@ sources:
     expect:
       - "known exploited vulnerabilities catalog"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -51,7 +51,7 @@ Brightline Retail operates 420 stores and a distribution center. Its monthly sca
 
 ## A vulnerability is a weakness, not a risk
 
-NIST defines a vulnerability as a weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source. The definition covers more than unpatched software. A missing approval step, a shared administrator password, and an undocumented network path are vulnerabilities too.
+NIST treats a vulnerability as any flaw in an information system, in security procedures, in internal controls, or in implementation that a threat source could trigger or exploit. The definition covers more than unpatched software. A missing approval step, a shared administrator password, and an undocumented network path are vulnerabilities too.
 
 A threat is an actor or condition that could exploit the weakness. Risk combines the threat, the weakness, the likelihood of exploitation, and the business impact. "We have 380 critical findings" describes weaknesses; "our payment switch could be taken offline during the holiday peak" describes a risk.
 
@@ -69,11 +69,11 @@ A repeatable cycle has seven steps.
 6. Verify. Rescan or inspect the system to confirm the fix, and update the record.
 7. Report. Show trends, overdue items, exceptions, and repeat findings.
 
-Patch management is part of this cycle. NIST SP 800-40 describes it as the process of identifying, prioritizing, acquiring, installing, and verifying patches, updates, and upgrades across the organization, and calls patching a critical component of preventive maintenance. The word verifying is easy to skip: a change ticket is not evidence that the vulnerable service stopped answering on the old version.
+Patch management is part of this cycle. NIST SP 800-40 lays out the steps of finding, ranking, obtaining, deploying, and confirming patches, updates, and upgrades across the organization, and calls patching a critical component of preventive maintenance. The word verifying is easy to skip: a change ticket is not evidence that the vulnerable service stopped answering on the old version.
 
 ## Reading CVSS without worshiping the number
 
-The Common Vulnerability Scoring System provides a way to capture the principal characteristics of a vulnerability and produce a numerical score reflecting its severity. That score can be translated into a qualitative representation such as low, medium, high, or critical. CVSS is useful because it gives different teams a common way to describe the technical severity of a weakness.
+The Common Vulnerability Scoring System summarizes the main traits of a weakness and assigns it a numeric severity rating. That rating can then be expressed on a qualitative band such as low, medium, high, or critical. CVSS is useful because it gives different teams a common way to describe the technical severity of a weakness.
 
 It is not a business priority score. A base score describes the weakness and its exploitability in general terms. It does not know whether the system faces the internet, holds regulated data, supports a revenue process, or already has a compensating control. Two organizations can hold the same CVSS 8.1 finding and reach different decisions.
 

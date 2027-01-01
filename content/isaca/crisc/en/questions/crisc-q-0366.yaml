@@ -1,0 +1,48 @@
+id: crisc-q-0366
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk team compares two scenarios. Scenario A has an estimated frequency of 0.25 events per year and a loss of 2 million dollars per event. Scenario B has a frequency of 0.04 events per year and a loss of 18 million dollars per event."
+question: "What does the expected annual loss comparison show?"
+options:
+- id: a
+  text: "Scenario B has the higher expected annual loss, 720,000 against 500,000."
+- id: b
+  text: "Scenario A ranks higher because its frequency is more than six times that of B."
+- id: c
+  text: "The scenarios cannot be compared without converting both to a heat map."
+- id: d
+  text: "Scenario B should be dropped because its low frequency reduces its importance."
+answer:
+- a
+explanation:
+  correct: "Expected annual loss is frequency times loss per event. Scenario A gives 0.25 times 2 million, or 500,000. Scenario B gives 0.04 times 18 million, or 720,000, so B carries the higher expected loss even though it is less frequent."
+  wrong:
+    b: "Frequency alone does not rank the scenarios. A ranks lower on expected loss because its loss per event is much smaller."
+    c: "A heat map is one way to present ratings, not a requirement for comparison. Both scenarios have frequency and loss estimates that can be multiplied directly."
+    d: "A low frequency lowers the expected loss but does not remove the scenario. The 18 million loss still produces the higher expected annual figure."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

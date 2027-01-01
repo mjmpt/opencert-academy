@@ -1,0 +1,43 @@
+id: crisc-q-0304
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Quillon Software's board approves a security budget after reviewing the enterprise risk profile. An analyst later finds the profile still lists a closed data center risk and omits a new SaaS dependency that appears in the subsidiary register. The profile was copied forward from last year without reconciliation."
+question: "What should the risk team do to prevent this defect in the next cycle?"
+options:
+- id: a
+  text: "Reconcile the profile with source registers, explain removals, and record assumptions and gaps."
+- id: b
+  text: "Freeze the profile for the year so the board compares identical lists each quarter without any changes."
+- id: c
+  text: "Replace the profile with the subsidiary register and delete the enterprise entries."
+- id: d
+  text: "Add more decimal places to each rating so small changes are visible."
+answer:
+- a
+explanation:
+  correct: "The profile depends on source registers that are current and complete. Reconciling each cycle, explaining removed or downgraded entries, and stating assumptions and gaps keeps the board from relying on stale exposures or missing new dependencies."
+  wrong:
+    b: "Freezing the profile preserves the error. A profile reflects a moment in time and needs refresh when the estate changes."
+    c: "A subsidiary register is one source, not the enterprise view. Replacing the profile removes concentrations and comparison across the group."
+    d: "Decimal places add false precision to ordinal ratings. The defect is stale and missing content, not the display of scores."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

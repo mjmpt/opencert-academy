@@ -1,0 +1,24 @@
+id: crisc-q-0251
+exam: crisc
+lang: es
+scenario: "Un laboratorio clínico vende su negocio de toxicología pero conserva el sistema de información de laboratorio que usaba la unidad vendida. El registro de riesgos todavía nombra al antiguo director de toxicología como dueño del riesgo de datos de pacientes. El nombre se cambia al gerente de mesa de ayuda de TI, que no tiene presupuesto y no puede cambiar el sistema."
+question: "¿Cuál es el problema principal con la reasignación?"
+options:
+- id: a
+  text: "El gerente de mesa de ayuda debe ser dueño del control y del riesgo a la vez."
+- id: b
+  text: "El riesgo debe cerrarse porque la unidad vendida se llevó la exposición consigo en el acuerdo de venta."
+- id: c
+  text: "El nuevo dueño carece de la autoridad y el presupuesto que exige el rol, así que la asignación no es válida."
+- id: d
+  text: "El registro debe conservar al antiguo director hasta que la venta se cierre por completo."
+explanation:
+  correct: "Un dueño del riesgo necesita autoridad para cambiar o detener la actividad, acceso al presupuesto para la respuesta y una visión de la exposición en términos de negocio. Pasar el nombre a alguien sin esas cosas registra una etiqueta mientras la decisión queda sin dueño."
+  wrong:
+    a: "Ocupar ambos roles es posible en un área pequeña, pero no cura la falta de autoridad y presupuesto. La asignación sigue necesitando a alguien que pueda actuar sobre el riesgo."
+    b: "Vender una unidad de negocio no traslada la responsabilidad por el sistema que el laboratorio aún opera. El riesgo de datos de pacientes permanece con la organización que opera el sistema."
+    d: "El antiguo director dejó el negocio que ahora tiene la exposición. Mantener su nombre conserva una entrada obsoleta y retrasa una asignación real."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

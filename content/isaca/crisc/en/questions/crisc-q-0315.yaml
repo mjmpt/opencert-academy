@@ -1,0 +1,48 @@
+id: crisc-q-0315
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "After acquiring a regional plan, Lakenby Health Plan finds three entries in its merged register that describe the same exposure: stolen member credentials used on the portal, member mailing addresses changed without proof of identity, and benefit checks sent to the new address. Each entry has a different score and a different department as owner."
+question: "What is the best way to resolve the three entries?"
+options:
+- id: a
+  text: "Rewrite them as one risk with a cause, event, and impact, then assign one owner."
+- id: b
+  text: "Delete the two older entries and keep the most recent score unchanged."
+- id: c
+  text: "Merge them into a control gap and leave the owner blank until audit assigns one."
+- id: d
+  text: "Keep all three entries so each department keeps its own score and owner."
+answer:
+- a
+explanation:
+  correct: "The three entries describe one path from stolen credentials to diverted benefit checks. Rewriting them as a single statement with cause, event, and impact removes the duplicate scoring and gives the merged risk one accountable owner."
+  wrong:
+    b: "Deleting rows loses the record of what was known. The remaining entry still mixes event and impact and keeps only one department's view."
+    c: "A control gap is not a risk statement, and an unassigned owner leaves the entry unmanaged. The merged risk needs an owner now."
+    d: "Keeping three scored rows for one exposure produces conflicting rankings and three owners for the same loss."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a repository of risk information including the data understood about risks over time
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk register a repository of the key attributes of potential and known it risk issues
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

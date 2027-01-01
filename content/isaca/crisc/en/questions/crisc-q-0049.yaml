@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "Threat modeling models the attack and defense sides of a particular logical entity. Defining the entity, its data flows, and its trust boundaries sets the scope for every later threat question."
+  correct: "Threat modeling examines how attackers and defenders act around one specific logical entity. Defining the entity, its data flows, and its trust boundaries sets the scope for every later threat question."
   wrong:
     b: "A knowledge base of adversary techniques is a reference, not a scope. Listing every technique before the system is drawn produces a long list with no path through the architecture."
     c: "CVSS scores describe the severity of known weaknesses in components. They do not show how data moves through the portal or where trust changes."
@@ -39,6 +39,6 @@ sources:
   - "threat modeling is a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity"
   - "data-centric system threat modeling"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

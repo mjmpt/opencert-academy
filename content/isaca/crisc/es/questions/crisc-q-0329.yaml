@@ -1,0 +1,24 @@
+id: crisc-q-0329
+exam: crisc
+lang: es
+scenario: "Fenbrook Payments está trasladando su entorno de datos de titulares de tarjetas a un servicio de Kubernetes administrado. Los ingenieros de plataforma necesitan una lista de verificación de ajustes del clúster construida por consenso que puedan aplicar y medir antes de la primera versión, mientras el modelo de gobernanza y el catálogo de controles de la empresa ya están establecidos."
+question: "¿Qué recurso se ajusta mejor a la necesidad del equipo?"
+options:
+- id: a
+  text: "El plan de respuesta a incidentes de la empresa."
+- id: b
+  text: "El CIS Benchmark para la plataforma Kubernetes."
+- id: c
+  text: "Los objetivos de gobernanza de COBIT para la empresa."
+- id: d
+  text: "El catálogo de controles NIST SP 800-53 como guía paso a paso del clúster."
+explanation:
+  correct: "Los CIS Benchmarks son líneas base de configuración centradas en productos, construidas mediante consenso. Dan al equipo de plataforma ajustes específicos del clúster para aplicar y medir en Kubernetes."
+  wrong:
+    a: "Un plan de respuesta a incidentes describe cómo manejar un incidente. No brinda ajustes de endurecimiento para un clúster."
+    c: "COBIT brinda objetivos de gobernanza y gestión. Ayuda a dirigir y monitorear la tecnología, no a configurar un clúster de Kubernetes."
+    d: "NIST SP 800-53 es un catálogo de controles organizado por familias. Es flexible y personalizable, pero no es una guía paso a paso para un producto específico."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

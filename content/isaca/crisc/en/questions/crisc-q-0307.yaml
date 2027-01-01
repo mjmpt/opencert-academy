@@ -1,0 +1,43 @@
+id: crisc-q-0307
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Wynbrook Payments signs a contract with a retail client that requires critical vulnerabilities on internet-facing systems to be remediated within 15 days. Wynbrook's internal standard allows 30 days. A scan on day 22 shows two critical findings on the client-facing portal still open."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Treat the two findings as a contract breach, escalate, and set a dated remediation plan."
+- id: b
+  text: "Ask the client to approve a 30-day exception because the internal standard is industry practice."
+- id: c
+  text: "Rescan the portal and wait for the next monthly report before notifying anyone."
+- id: d
+  text: "Close the findings under the 30-day internal standard and note the client clause at renewal."
+answer:
+- a
+explanation:
+  correct: "The contract clause creates an obligation with a 15-day deadline, and the internal standard cannot relax it. At day 22 the control has failed against the client commitment, so the practitioner should escalate the gap, set a dated remediation plan, and notify the client as the contract requires."
+  wrong:
+    b: "An exception is a decision the client may or may not grant. The practitioner should not assume it, and internal practice does not override a signed term."
+    c: "Waiting for the monthly report delays both remediation and any required notice. The scan already shows two critical findings past the contractual deadline."
+    d: "The internal standard is the company's own baseline. A stricter customer clause controls, and waiting until renewal leaves the breach open."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: "NIST SP 800-39, Managing Information Security Risk"
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

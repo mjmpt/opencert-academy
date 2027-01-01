@@ -1,0 +1,24 @@
+id: crisc-q-0222
+exam: crisc
+lang: es
+scenario: "El informe de amenazas de Larkspur Credit Union incluye un reporte sobre una cadena de explotación contra un producto de transferencia gestionada de archivos. La cooperativa de crédito no usa ese producto, así que el CISO quiere marcar el punto como no aplicable. El proveedor de nómina que recibe los datos de los miembros cada quince días usa el mismo producto."
+question: "¿Qué acción debe tomar el analista antes de cerrar el informe como no aplicable?"
+options:
+- id: a
+  text: "Pedir al proveedor de nómina que confirme si usa la versión afectada y cómo está protegida."
+- id: b
+  text: "Registrar la decisión del CISO como riesgo aceptado y anotar que el producto no está presente en el entorno."
+- id: c
+  text: "Agregar el producto al alcance del escaneo interno y esperar el próximo informe mensual de vulnerabilidades."
+- id: d
+  text: "Enviar el informe a todo el personal como ejemplo de concientización y cerrar el punto después de entregar el mensaje."
+explanation:
+  correct: "El informe es relevante porque un proveedor con acceso a los datos de los miembros opera el producto afectado. El analista debe confirmar la exposición y la protección del proveedor antes de tratar la amenaza como fuera de alcance, que es como se filtra una revisión del panorama de amenazas frente a las tecnologías y los proveedores en uso."
+  wrong:
+    b: "El producto no está en el entorno de la cooperativa, pero sí en su cadena de suministro. Una aceptación registrada con esa premisa pasa por alto la ruta real."
+    c: "Escanear los sistemas internos no puede encontrar un producto que la cooperativa no opera. La exposición reside en el proveedor que maneja los datos."
+    d: "El material de concientización no establece si los datos de los miembros están expuestos a través del proveedor. Cerrar el punto se basaría en una suposición no verificada."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

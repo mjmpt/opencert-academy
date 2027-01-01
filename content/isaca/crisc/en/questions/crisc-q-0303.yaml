@@ -1,0 +1,44 @@
+id: crisc-q-0303
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Kingsmere Building Society finds that backups for its mortgage origination system have failed every night for nine days. The infrastructure team says the database team owns the backup job. The database team says resilience engineering changed the schedule. Resilience says internal audit flagged the missing restore test last quarter. The control register assigns backup operations to the database lead."
+question: "Who should be accountable for the risk that the backups are not recoverable?"
+options:
+- id: a
+  text: "The backup software vendor, because it supplies the scheduler and agent."
+- id: b
+  text: "The mortgage risk owner, with the database lead accountable for the backup control."
+- id: c
+  text: "The resilience policy team, because it set the standard for backup testing."
+- id: d
+  text: "Internal audit, because it reported the missing test in the previous review last quarter."
+answer:
+- b
+explanation:
+  correct: "The risk owner for mortgage origination is accountable for the exposure, and the control owner is accountable for making the backup control work. The glossary places authority and accountability with those two roles, not with the policy team or the auditor."
+  wrong:
+    a: "The vendor may supply the scheduler and agent, but the building society still runs the system and accepts the risk. Contractual support does not remove its accountability."
+    c: "The resilience policy team is second line. It sets the standard and challenges the business, but writing a standard does not make it accountable for an operational control failure."
+    d: "Internal audit is third line. Finding a gap does not transfer ownership of the risk or the control to the auditor."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "lines of defense"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions"
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

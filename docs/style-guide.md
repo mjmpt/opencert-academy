@@ -1,6 +1,6 @@
 # OpenCert Academy writing guide
 
-Applies to lessons, questions, explanations, emails and every line of site copy. The lint script (`tools/style/lint.ps1`) checks the mechanical rules. Reviewers check the rest.
+Applies to lessons, questions, explanations, emails and every line of site copy. The Go linter (`oca lint`) checks the mechanical rules. Reviewers check the rest.
 
 ## Voice
 Write like a senior admin explaining something to a new colleague at the next desk. Plain, direct, a bit dry. No hype, no cheering, no filler.

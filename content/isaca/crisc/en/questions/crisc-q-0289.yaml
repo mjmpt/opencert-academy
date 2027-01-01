@@ -1,0 +1,43 @@
+id: crisc-q-0289
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "During a vendor outage, Glenmoor Regional Hospital opens a temporary firewall rule so the vendor can reach a billing server. The change is recorded as an emergency. Eight months later the rule is still active, the ticket is closed, and no review, expiry date, or baseline update exists."
+question: "What should the risk practitioner recommend for the temporary rule?"
+options:
+- id: a
+  text: "Require a retrospective review, an expiry date, and a baseline update before the rule stays."
+- id: b
+  text: "Route all future vendor access requests through the emergency path to avoid delay."
+- id: c
+  text: "Remove the rule at once and suspend vendor support until the next change window."
+- id: d
+  text: "Close the emergency record because the vendor access was needed to restore service at the time."
+answer:
+- a
+explanation:
+  correct: "Emergency changes bypass normal review by design, and the risk is that they never return to it. A temporary rule with no expiry or baseline record becomes permanent exposure, so it needs a retrospective review, an owner, a removal date, and confirmation that the approved configuration is recorded."
+  wrong:
+    b: "Sending more requests through the emergency path widens the bypass. The fix is to bring this change back under normal control."
+    c: "Removing access without a review could break billing support. The rule needs a controlled review and a planned expiry, not an abrupt cut."
+    d: "Restoring service justified the emergency action at the time. It does not justify leaving the rule in place eight months later without review."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: "NIST SP 800-128, Security-Focused Configuration Management"
+  checked: '2027-01-01'
+  expect:
+  - "security-focused configuration management of information systems"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

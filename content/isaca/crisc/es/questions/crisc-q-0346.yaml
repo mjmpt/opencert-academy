@@ -1,0 +1,24 @@
+id: crisc-q-0346
+exam: crisc
+lang: es
+scenario: "El equipo de plataforma de Tarnwater Hospital cambia un escucha de base de datos para aceptar conexiones remotas durante una migración de proveedor bajo un cambio de emergencia aprobado. El registro de cambio se cierra sin actualizar la línea base de configuración. Seis meses después, un escaneo de descubrimiento encuentra que el escucha sigue aceptando conexiones remotas, mientras la línea base indica que el acceso remoto está deshabilitado."
+question: "¿Qué brecha de control muestra este hallazgo?"
+options:
+- id: a
+  text: "El escaneo de descubrimiento se ejecutó demasiado tarde y debería ejecutarse semanalmente en lugar de cada seis meses."
+- id: b
+  text: "No se debe permitir que el equipo de base de datos cambie la configuración del escucha sin el equipo de seguridad."
+- id: c
+  text: "El hospital debería reemplazar el escucha de base de datos por una pasarela de aplicación para reducir la exposición."
+- id: d
+  text: "La línea base no se actualizó para coincidir con el cambio desplegado, así que se perdió la deriva y su rastro de aprobación."
+explanation:
+  correct: "La gestión de configuración registra el estado aprobado y lo compara con lo que ejecuta producción. Cuando un cambio se cierra sin actualizar la línea base, el estado aprobado ya no describe la realidad, y la deriva no se puede distinguir de un cambio no autorizado. La corrección es actualizar la línea base como parte del cierre del cambio y conciliar la configuración desplegada contra ella."
+  wrong:
+    a: "La frecuencia de escaneo afecta la rapidez con que se encuentra la deriva. No explica por qué el registro aprobado y la configuración desplegada discrepaban."
+    b: "Restringir quién puede hacer el cambio no aborda el registro faltante de la línea base. El cambio se aprobó; el registro no se mantuvo."
+    c: "Reemplazar el escucha es una decisión de diseño. No corrige la brecha de gestión de configuración que ocultó el estado desplegado."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

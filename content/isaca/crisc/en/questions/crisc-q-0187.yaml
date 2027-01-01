@@ -1,0 +1,44 @@
+id: crisc-q-0187
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Halcyon Group owns five business units that each authorize their own systems and accept their own residual risk. The board wants one role to set portfolio risk tolerance and settle conflicts when two units pursue incompatible system changes."
+question: "Which role should the group establish?"
+options:
+- id: a
+  text: "An authorizing official for each business unit's systems and their interfaces."
+- id: b
+  text: "A control assessor who reviews every unit's evidence."
+- id: c
+  text: "A steering committee of unit system owners."
+- id: d
+  text: "A risk executive function that sets tolerance and resolves conflicts."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-37 describes the risk executive function as looking across the portfolio, setting risk tolerance, and resolving conflicts between system owners. That matches the board's request for a cross-unit view without taking each unit's authorization decision."
+  wrong:
+    a: "Each unit already authorizes its own systems. Adding another per-unit role repeats what exists and does not create a portfolio view."
+    b: "An assessor tests controls and reports evidence. That role does not set tolerance or settle conflicts between business units."
+    c: "A committee of system owners would argue from each unit's position. The board asked for a function that sets tolerance and resolves those conflicts."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "authorizing official"
+  - "risk executive function"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

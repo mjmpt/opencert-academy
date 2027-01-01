@@ -1,0 +1,44 @@
+id: crisc-q-0214
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Wexcombe Council ends a contract with a benefits assessment vendor. The contract requires return or destruction of all council data within 30 days and a certificate of destruction. The vendor returns the live records but says backup copies will remain for 90 days under its standard policy."
+question: "What should the council require before closing the exit?"
+options:
+- id: a
+  text: "Reliance on the vendor's ISO 27001 certificate for its backup process."
+- id: b
+  text: "An amendment to council policy allowing a 90-day backup retention period."
+- id: c
+  text: "Destruction of the backup copies and a certificate covering all copies."
+- id: d
+  text: "Acceptance of the live records because the primary data has been returned."
+answer:
+- c
+explanation:
+  correct: "The exit clause covers return or destruction of all council data within the stated period. Live records alone do not meet it while backup copies remain outside the agreed retention, so the council needs destruction and a certificate for every copy."
+  wrong:
+    a: "A certificate covers the vendor's management system at a point in time. It does not prove that the council's data was destroyed on schedule."
+    b: "Changing council policy does not change the contract. It would also give up a right the council bargained for."
+    d: "Returning live records is only part of the obligation. Backup copies still hold council data after the contract ends."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - "risks associated with products and services that may potentially contain malicious functionality, are counterfeit, or are vulnerable"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

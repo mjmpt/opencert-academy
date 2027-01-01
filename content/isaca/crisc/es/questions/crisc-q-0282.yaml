@@ -1,0 +1,24 @@
+id: crisc-q-0282
+exam: crisc
+lang: es
+scenario: "El paquete para la junta de un fondo de pensiones incluye un tablero de 14 indicadores de control. El director de operaciones agrega una nota al pie que indica que dos indicadores son autoinformados por los equipos que se miden, uno no tiene umbral y ninguno se ha comparado con los resultados de las pruebas de control del trimestre anterior. La junta pregunta si el estado verde es confiable."
+question: "¿Qué debe recomendar el profesional para que el tablero sea confiable?"
+options:
+- id: a
+  text: "Agregar un descargo de responsabilidad que indique que el tablero es indicativo y no sirve para decisiones de la junta."
+- id: b
+  text: "Vincular cada indicador con su fuente, establecer umbrales y conciliarlo con la evidencia de las pruebas de control."
+- id: c
+  text: "Eliminar los dos indicadores autoinformados y mantener los otros doce tal como están."
+- id: d
+  text: "Cambiar los catorce indicadores a rojo hasta que una auditoría externa verifique cada uno y publicar el informe de auditoría para la junta."
+explanation:
+  correct: "Los indicadores de control solo son útiles cuando se pueden examinar su fuente, su umbral y la evidencia que los respalda. Vincular cada indicador con su fuente de datos, establecer un umbral y conciliarlo con los resultados de las pruebas convierte un color autoinformado en evidencia en la que la junta puede confiar."
+  wrong:
+    a: "Un descargo de responsabilidad limita el uso del tablero en lugar de corregir los problemas de calidad de datos que hay detrás."
+    c: "Eliminar dos indicadores deja intactos el umbral ausente y los resultados de pruebas sin conciliar."
+    d: "Poner todos los indicadores en rojo presenta mal el entorno de control y responde a una debilidad de reporte con un estado no verificado."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

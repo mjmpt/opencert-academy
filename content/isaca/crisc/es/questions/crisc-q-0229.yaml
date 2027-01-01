@@ -1,0 +1,24 @@
+id: crisc-q-0229
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de Brackenhill Housing Association estima que un script defectuoso de recálculo de alquileres cobrará de más a los inquilinos 2.4 millones durante tres años si sigue activo. La tolerancia al riesgo de la junta es de 1.2 millones en cualquier año. El comité de finanzas compara el total de 2.4 millones con el límite anual y ordena un tratamiento inmediato."
+question: "¿Qué debe señalar el profesional sobre la evaluación del comité?"
+options:
+- id: a
+  text: "La tolerancia se aplica solo después de que los inquilinos informen errores, así que aún no se necesita acción."
+- id: b
+  text: "La estimación debe volver a puntuarse como impacto alto para que el comité deba financiar un control."
+- id: c
+  text: "Los montos anuales deben promediarse en una sola cifra antes de la comparación."
+- id: d
+  text: "La pérdida cubre tres años pero la tolerancia es anual, así que la base es distinta."
+explanation:
+  correct: "La evaluación de riesgos compara elementos equivalentes. Una pérdida acumulada de tres años y una tolerancia de un año describen períodos diferentes, así que el comité debe reformular la estimación en base anual antes de decidir si la exposición supera el límite. El equivalente anual es 800,000, dentro de la tolerancia declarada."
+  wrong:
+    a: "La tolerancia es un límite de planificación fijado antes de que ocurran pérdidas. Esperar los informes de los inquilinos eliminaría su propósito."
+    b: "Volver a puntuar el escenario no corrige la diferencia de períodos. La estimación debe compararse en la misma base que la tolerancia."
+    c: "No se necesita promediar; el total ya abarca tres años. Dividir por el período da la cifra anual que usa la tolerancia."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

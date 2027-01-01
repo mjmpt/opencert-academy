@@ -18,8 +18,8 @@ topics:
   - "Escenarios tipo examen sobre registros de riesgos, pruebas de controles, reporte de KRI, riesgo de terceros y decisiones de apetito de riesgo"
 origin: ai-draft
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 sources:
   - url: https://www.isaca.org/credentialing/crisc
@@ -38,7 +38,7 @@ sources:
 
 Este curso sigue el esquema de contenido del examen CRISC vigente desde el 3 de noviembre de 2025. El esquema agrupa la práctica profesional en cuatro dominios: Gobierno (26%), Evaluación de riesgos (22%), Respuesta y notificación de riesgos (32%) y Tecnología y seguridad (20%). Cada dominio se divide en los subtemas publicados y cada lección corresponde a uno de ellos.
 
-Las lecciones recorren situaciones que un profesional de riesgo encuentra de verdad: una unidad de negocio que quiere aceptar un riesgo que nadie ha cuantificado, un registro de riesgos que se ha quedado desactualizado, una evaluación de proveedor que se detiene en el cuestionario, una prueba de control que encuentra evidencia de operación pero no de eficacia, un informe para el consejo con mapas de calor sin responsables y una migración a la nube que cambia el perfil de riesgo a mitad de año. Cada lección conecta el concepto con la decisión, la evidencia y la forma en que se reporta el resultado.
+Las lecciones recorren situaciones que un profesional de riesgo encuentra de verdad: una unidad de negocio que quiere aceptar un riesgo que nadie ha cuantificado, un registro de riesgos que se ha quedado desactualizado, una evaluación de proveedor que se detiene en el cuestionario, una prueba de control que encuentra evidencia de operación pero no de eficacia, un informe para la junta con mapas de calor sin responsables y una migración a la nube que cambia el perfil de riesgo a mitad de año. Cada lección conecta el concepto con la decisión, la evidencia y la forma en que se reporta el resultado.
 
 El curso se escribe a partir de material público de los marcos de ISACA, guías del NIST y otras normas públicas citadas en cada lección y pregunta. Las preguntas de práctica son escenarios originales con explicaciones. No son reproducciones de preguntas del examen de ISACA.
 

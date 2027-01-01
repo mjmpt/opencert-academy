@@ -1,0 +1,24 @@
+id: crisc-q-0284
+exam: crisc
+lang: es
+scenario: "La lista de vigilancia de una correduría de carga sigue software de camiones autónomos, una nueva norma de datos aduaneros y una propuesta de prohibición de ciertas piezas de drones. Cada entrada tiene un dueño y una fecha de revisión, pero el comité quiere saber cuál merece presupuesto este trimestre. El dueño del elemento de drones dice que la norma quizá nunca se apruebe."
+question: "¿Qué enfoque de reporte ayuda al comité a comparar los tres elementos?"
+options:
+- id: a
+  text: "Agruparlos por el departamento que planteó primero cada elemento."
+- id: b
+  text: "Mostrar el rango de probabilidad, el rango de impacto y el disparador que cambiaría la calificación de cada elemento."
+- id: c
+  text: "Clasificarlos por el número de artículos de prensa y anuncios de proveedores publicados sobre cada tema."
+- id: d
+  text: "Informar solo los elementos que ya tienen una pérdida financiera confirmada."
+explanation:
+  correct: "El reporte de riesgos emergentes debe transmitir la incertidumbre sin ocultarla. Un rango de probabilidad, un rango de impacto y un disparador definido dan al comité una base comparable y muestran qué información nueva haría subir o bajar cada elemento."
+  wrong:
+    a: "Agrupar por departamento de origen organiza la lista para quienes la redactan, no para una comparación de presupuesto."
+    c: "Los recuentos de artículos y anuncios miden la atención, no la exposición de la correduría ni el tamaño de una posible pérdida."
+    d: "Los riesgos emergentes a menudo aún no tienen una pérdida confirmada, así que un filtro que solo admita pérdidas eliminaría los elementos que la lista de vigilancia existe para seguir."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

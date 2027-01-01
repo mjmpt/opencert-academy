@@ -1,0 +1,24 @@
+id: crisc-q-0209
+exam: crisc
+lang: es
+scenario: "El perfil de riesgo de Fernhill Utilities informa que los riesgos calificados como altos bajaron de 18 a 11 en dos trimestres. La caída siguió a un cambio en la escala de probabilidad que usan las dos unidades de negocio más grandes. Nadie volvió a expresar el trimestre anterior en la nueva escala."
+question: "¿Qué debe hacer el equipo de riesgo antes de presentar la tendencia?"
+options:
+- id: a
+  text: "Eliminar las dos unidades de negocio del perfil hasta que restauren la escala anterior."
+- id: b
+  text: "Recalcular el trimestre anterior en la escala actual y revelar el cambio."
+- id: c
+  text: "Recontar solo las entradas de calificación alta y dejar las cifras anteriores sin cambios."
+- id: d
+  text: "Mantener la comparación porque ambos trimestres provienen del mismo registro empresarial."
+explanation:
+  correct: "Una dirección de viaje solo es significativa cuando ambos periodos usan la misma definición. Recalcular el trimestre anterior en la escala actual, y registrar que la escala cambió, permite a la junta juzgar la tendencia con honestidad."
+  wrong:
+    a: "Eliminar las unidades más grandes oculta sus exposiciones. El perfil debe comparar lo comparable, no descartar la población afectada."
+    c: "Recontar solo las entradas altas actuales no corrige la línea base. El trimestre anterior debe medirse en la misma escala."
+    d: "El mismo registro puede contener cifras producidas bajo dos escalas distintas. Eso hace que la comparación sea engañosa, no confiable."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

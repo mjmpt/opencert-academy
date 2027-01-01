@@ -1,0 +1,24 @@
+id: crisc-q-0211
+exam: crisc
+lang: es
+scenario: "La junta de Marchmont Pharma aprueba una declaración de apetito que dice que la empresa tiene baja tolerancia a la interrupción del suministro. La declaración no fija métrica, umbral ni dueño de escalamiento. Las unidades de negocio preguntan si una interrupción de dos horas en un centro de distribución requiere un informe a la junta."
+question: "¿Qué debe agregar el equipo de riesgo para que la declaración sea utilizable?"
+options:
+- id: a
+  text: "Un único puntaje de riesgo empresarial que cubra cada categoría de riesgo."
+- id: b
+  text: "Una fecha de revisión anual y una copia de la declaración en la política de cada unidad."
+- id: c
+  text: "Una métrica, un umbral y un punto de escalamiento ligados al objetivo de suministro."
+- id: d
+  text: "Una cláusula de tolerancia cero para cualquier interrupción en un centro de distribución."
+explanation:
+  correct: "Una declaración de apetito se vuelve operativa cuando la gerencia la convierte en una métrica, un umbral y una regla de escalamiento. Esos elementos dicen a una unidad de negocio cuándo actuar y cuándo una brecha debe llegar a la junta."
+  wrong:
+    a: "Un solo puntaje empresarial mezcla distintos tipos de riesgo y no da a la junta un umbral para la interrupción del suministro."
+    b: "Las fechas de revisión y las copias de la política no dicen a una unidad de negocio si una interrupción de dos horas cruza un límite."
+    d: "Una cláusula de tolerancia cero sigue siendo un eslogan. No define cómo se mide una interrupción ni cuándo se requiere un informe."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

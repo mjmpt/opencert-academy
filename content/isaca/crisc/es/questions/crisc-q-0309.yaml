@@ -1,0 +1,24 @@
+id: crisc-q-0309
+exam: crisc
+lang: es
+scenario: "Un analista nuevo pregunta la diferencia entre una vulnerabilidad y una amenaza durante una revisión de escaneo. El líder de seguridad señala dos hallazgos en el informe y pide al analista que explique los términos antes de abrir el ticket de parche."
+question: "¿Qué afirmación describe mejor una vulnerabilidad?"
+options:
+- id: a
+  text: "Cualquier grupo de adversarios observado atacando el sector de la organización o sus proveedores."
+- id: b
+  text: "La pérdida monetaria esperada si un control falla durante un período de informe definido."
+- id: c
+  text: "Un evento que ya causó una pérdida y ahora aparece en el registro de incidentes con una fecha de cierre."
+- id: d
+  text: "Una debilidad en un sistema, sus controles o procedimientos que una fuente de amenaza podría explotar."
+explanation:
+  correct: "NIST trata una vulnerabilidad como cualquier falla en un sistema de información, en los procedimientos de seguridad, en los controles internos o en la implementación que una fuente de amenaza podría activar o explotar. La definición incluye debilidades de proceso y de control, no solo fallas de software."
+  wrong:
+    a: "Un grupo de adversarios es una fuente de amenaza. El grupo puede explotar una debilidad, pero no es la debilidad."
+    b: "La pérdida monetaria esperada describe riesgo o impacto. Una vulnerabilidad es la condición que una amenaza podría explotar, no la estimación financiera."
+    c: "Una pérdida que ya ocurrió es un incidente o un evento materializado. Puede revelar una vulnerabilidad, pero el evento en sí no es la debilidad."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

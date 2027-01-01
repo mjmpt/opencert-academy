@@ -1,0 +1,24 @@
+id: crisc-q-0312
+exam: crisc
+lang: es
+scenario: "La plataforma de recursos humanos de Hollybrook University soporta nómina, reclutamiento e inscripción de beneficios. El equipo de la plataforma propone un único objetivo de recuperación de 24 horas para todo el sistema porque un solo objetivo es más simple de probar. Nómina solo puede tolerar cuatro horas durante una semana de pago, aunque el personal puede emitir cheques manuales, reclutamiento puede esperar tres días e inscripción de beneficios puede esperar una semana."
+question: "¿Qué debe recomendar el equipo de riesgos?"
+options:
+- id: a
+  text: "Usar la tolerancia de tres días de reclutamiento porque permite el mayor tiempo de recuperación."
+- id: b
+  text: "Mantener un único objetivo de 24 horas para que las pruebas de recuperación sigan siendo simples para el equipo de la plataforma."
+- id: c
+  text: "Fijar objetivos de recuperación por función, con nómina por debajo de su tolerancia de cuatro horas."
+- id: d
+  text: "Promediar las tres tolerancias y publicar 24 horas como objetivo de la plataforma."
+explanation:
+  correct: "El BIA fija los objetivos a partir de la pérdida que sufriría cada función. Un único número de plataforma oculta el límite de cuatro horas de nómina, así que el equipo debe registrar un objetivo separado para cada función y dejar que la tolerancia más corta impulse el orden de recuperación."
+  wrong:
+    a: "Una ventana más larga para reclutamiento no encaja con nómina. Los objetivos de recuperación siguen el impacto de cada función, no el número de usuarios."
+    b: "Un solo objetivo es más simple de probar, pero deja a nómina expuesta más allá de su tolerancia. La simplicidad no hace que el objetivo sea aceptable para el dueño del proceso."
+    d: "Promediar tolerancias no tiene significado de negocio. Oculta el límite de cuatro horas de nómina dentro de un número que ninguna función acordó."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Una comprobación de cumplimiento que confirma que cada regulación tiene un responsable nombrado."
 explanation:
-  correct: "NIST define la evaluación de riesgos como un examen sistemático del riesgo mediante procesos, métodos y herramientas disciplinados. Da a quienes deciden una visión estructurada del riesgo para que puedan priorizar y elegir una respuesta."
+  correct: "NIST define la evaluación de riesgos como un examen sistemático del riesgo que se apoya en procesos, métodos y herramientas disciplinados. Da a quienes deciden una visión estructurada del riesgo para que puedan priorizar y elegir una respuesta."
   wrong:
     a: "Eso describe una opinión de auditoría interna. Una auditoría puede alimentar una evaluación, pero su propósito es el aseguramiento independiente sobre el diseño y la operación de controles."
     b: "Un escaneo reporta hallazgos técnicos contra firmas conocidas. Es un insumo para una evaluación, no el juicio sobre verosimilitud e impacto de negocio."
     d: "Una comprobación de cumplimiento pregunta si se cumple un requisito y tiene responsable. No examina el riesgo en los procesos ni estima verosimilitud e impacto."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

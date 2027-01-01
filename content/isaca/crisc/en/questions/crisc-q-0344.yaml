@@ -1,0 +1,43 @@
+id: crisc-q-0344
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Pellowick Grain Cooperative lets its regional elevators reach the commodity trading platform, the payroll system, and the scale-house controller through one site-to-site link that trusts all traffic from elevator networks. A vendor account at one elevator is compromised during a support session, and the attacker reaches all three systems."
+question: "Which design change best reflects the zero trust principle in NIST SP 800-207?"
+options:
+- id: a
+  text: "Authorize each request using user identity and device posture, and limit access to the resource needed."
+- id: b
+  text: "Split the elevator networks into smaller segments and trust devices once they join a segment."
+- id: c
+  text: "Put the trading platform behind a gateway and keep the site-to-site link for internal traffic from the elevators without further checks."
+- id: d
+  text: "Require vendor sessions to use a longer password and connect only during support hours."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-207 states that zero trust grants no implicit trust to assets or accounts based on location or ownership, and that authentication and authorization of the subject and device happen before a session to a resource is established. Per-request authorization with device posture and resource scoping applies that principle to the compromised vendor account."
+  wrong:
+    b: "Segmentation limits lateral movement, but trusting a device once it joins a segment still ties access to network location rather than to the user, device, and request."
+    c: "A gateway adds a control point, yet keeping trust for internal site-to-site traffic preserves the assumption that location creates trust. The compromised vendor session came through that link."
+    d: "Password changes and support-hour limits narrow the window but do not change the trust model. A compromised session still reaches every system the link allows."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

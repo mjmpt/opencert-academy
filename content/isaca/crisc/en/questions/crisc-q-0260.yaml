@@ -1,0 +1,49 @@
+id: crisc-q-0260
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A 40-person medical billing firm adopts the full NIST SP 800-53 catalog for every system. The compliance lead reports 1,100 controls implemented and asks the board to treat the control program as complete. No risk assessment or scoping decision was recorded."
+question: "What is the main flaw in the control program?"
+options:
+- id: a
+  text: "The catalog is a library to select from; controls should follow risk and system scope."
+- id: b
+  text: "The firm implemented too few controls to claim a complete control environment."
+- id: c
+  text: "The firm chose a catalog that applies only to federal agencies and cannot be used."
+- id: d
+  text: "The firm should have used a governance framework instead of a control catalog."
+answer:
+- a
+explanation:
+  correct: "A control catalog offers a common structure and a broad set of safeguards. Its controls are customizable, and an organization selects them through risk assessment and scoping. Implementing everything without that reasoning produces coverage on paper."
+  wrong:
+    b: "The count is not the problem. Adding or removing controls without a risk basis would not make the program defensible."
+    c: "NIST SP 800-53 is a catalog for information systems and organizations and can be used beyond federal agencies. The flaw is how the firm selected controls, not the catalog's origin."
+    d: "A governance framework answers a different question, about direction and oversight. The firm still needs a control catalog, but with selection tied to its risks and systems."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - control frameworks, types, and standards
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - catalog of security and privacy controls for information systems and organizations
+  - controls are flexible and customizable
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - unique goals, risks and needs
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

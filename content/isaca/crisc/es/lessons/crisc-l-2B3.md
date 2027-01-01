@@ -5,8 +5,8 @@ lang: es
 title: "El registro de riesgos como documento vivo, no como archivo"
 summary: "Muestra cómo diseñar y mantener un registro de riesgos cuyas entradas apoyen decisiones, cómo fusionar entradas duplicadas o heredadas y cómo los registros locales se consolidan en el perfil de riesgo empresarial."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,7 +18,7 @@ Calderon Freight adquiere un operador ferroviario regional y hereda su registro 
 
 ## Para qué sirve el registro
 
-Un registro de riesgos es el documento compartido de lo que podría salir mal, de lo que la organización decidió al respecto y de quién lo vigila. El glosario de ISACA lo llama un repositorio de los atributos clave de los problemas de riesgo de TI potenciales y conocidos. NIST describe un registro central de riesgos actuales e información relacionada para un alcance determinado, y agrega que el registro debe conservar lo que se entendió sobre esos riesgos a lo largo del tiempo. La última parte es la que más registros pierden: muestran la puntuación de hoy y olvidan el razonamiento que la produjo.
+Un registro de riesgos es el documento compartido de lo que podría salir mal, de lo que la organización decidió al respecto y de quién lo vigila. El glosario de ISACA llama al registro un almacén de los atributos principales de los problemas de riesgo de TI, tanto los ya conocidos como los que pueden surgir. NIST lo describe como un registro central de riesgos presentes y detalles asociados para un alcance definido, y agrega que el registro debe conservar lo que se entendió sobre esos riesgos a lo largo del tiempo. La última parte es la que más registros pierden: muestran la puntuación de hoy y olvidan el razonamiento que la produjo.
 
 El registro no es el proceso de riesgo en sí. La identificación, el análisis, la respuesta y el monitoreo ocurren en reuniones, evaluaciones y trabajo de controles. El registro es donde se guardan los resultados para que una decisión se pueda rastrear, comparar y revisar. Si nadie fuera del equipo de riesgos lo abre antes de tomar una decisión, se ha convertido en un artefacto de reporte.
 
@@ -37,7 +37,7 @@ Cada campo cuesta esfuerzo para completarlo y mantenerlo. Un campo se gana su lu
 | Calificación residual | ¿Qué queda después de la respuesta? | Probabilidad media, impacto alto |
 | Disposición y fecha | ¿Cuál es la decisión y cuándo se revisa? | Tratar, revisar 2027-04-30 |
 
-Un registro con veinte columnas y la mitad vacías es más difícil de confiar que uno con ocho campos actualizados. Comience con los campos que necesitan tanto un dueño de riesgo como un auditor, y agregue campos solo cuando un informe o una decisión identificados los usen.
+Un registro con veinte columnas y la mitad vacías es más difícil de confiar que uno con ocho campos actualizados. Comience con los campos que necesitan tanto un dueño del riesgo como un auditor, y agregue campos solo cuando un informe o una decisión identificados los usen.
 
 ## Causa, evento e impacto en una fila
 
@@ -61,9 +61,9 @@ Para el incendio del almacén, el equipo encuentra tres filas. Una dice incendio
 
 ## Consolidar los registros de sistemas en la vista empresarial
 
-Un perfil de riesgo empresarial vale solo tanto como los registros que lo alimentan. NIST IR 8286 se centra en el uso de registros de riesgos para exponer el riesgo de ciberseguridad y explica el valor de consolidar medidas de riesgo desde niveles inferiores de sistemas y organización hasta el nivel empresarial. NIST IR 8286A apoya el desarrollo de un registro de riesgos empresarial y describe documentar la probabilidad y el impacto de eventos de amenaza mediante registros que alimentan el perfil de riesgo empresarial.
+Un perfil de riesgo empresarial vale solo tanto como los registros que lo alimentan. NIST IR 8286 se centra en cómo los registros de riesgos presentan el riesgo de ciberseguridad y explica por qué ayuda combinar medidas de sistemas y unidades organizativas en una vista empresarial. NIST IR 8286A apoya el desarrollo de un registro de riesgos empresarial y describe documentar la probabilidad y el impacto de eventos de amenaza mediante registros que alimentan el perfil de riesgo empresarial.
 
-La consolidación no es sumar puntuaciones. Si una división califica la probabilidad en una escala de tres puntos y otra en una escala de cinco puntos, la suma produce un número sin significado. La consolidación necesita una tabla de criterios común, una ventana de tiempo declarada y una regla sobre cuántas entradas puede aportar una función. El glosario de ISACA describe la agregación de riesgos como integrar evaluaciones de riesgo a nivel corporativo para obtener una vista completa del riesgo general de la empresa. Ese es un juicio construido con entradas mapeadas, no una suma de números que no coinciden.
+La consolidación no es sumar puntuaciones. Si una división califica la probabilidad en una escala de tres puntos y otra en una escala de cinco puntos, la suma produce un número sin significado. La consolidación necesita una tabla de criterios común, una ventana de tiempo declarada y una regla sobre cuántas entradas puede aportar una función. El glosario de ISACA describe la agregación de riesgos como el trabajo de combinar evaluaciones de riesgo a nivel corporativo para que la empresa vea su riesgo general en conjunto. Ese es un juicio construido con entradas mapeadas, no una suma de números que no coinciden.
 
 Una tabla de consolidación práctica tiene cuatro columnas: riesgo empresarial, entradas locales contribuyentes, calificación agregada según los criterios comunes y el dueño empresarial. La calificación agregada se documenta con las entradas que la sustentan, para que un lector vea qué filas locales produjeron la vista empresarial.
 
@@ -93,6 +93,6 @@ El registro de riesgos es el documento que sustenta las decisiones de riesgo, y 
 
 ## Vuelta al comité de auditoría de Calderon
 
-El registro fusionado llega al comité de auditoría con 268 entradas, menos que las 412. Cada fila tiene un dueño nombrado y una declaración con causa, evento e impacto. El listado de los diez principales se construye con una tabla de criterios común, y cada entrada principal lista las filas locales que la sustentan. Las tres filas del incendio del almacén son un riesgo con una respuesta documentada.
+El registro fusionado conserva 351 filas: 290 entradas activas y 61 entradas cerradas de activos retirados. Cada uno de los 61 pares duplicados se fusionó en una sola fila, lo que redujo las 412 filas originales a 351; las 61 filas cerradas permanecen en el registro para conservar el historial. Cada entrada activa tiene un responsable nombrado y una declaración con causa, evento e impacto. El listado de los diez principales se construye con una tabla de criterios común, y cada entrada principal lista las filas locales que la sustentan. Las tres filas del incendio del almacén son un riesgo con una respuesta documentada.
 
 El jefe de riesgos también incluye una página breve sobre qué cambió durante la fusión: qué entradas heredadas se cerraron, qué puntuaciones se movieron y qué dueños aceptaron la nueva calificación. El comité no necesita leer el registro para confiar en él. Puede ver cómo se construyó el documento y quién respalda cada decisión, que es el propósito que el registro siempre debió cumplir.

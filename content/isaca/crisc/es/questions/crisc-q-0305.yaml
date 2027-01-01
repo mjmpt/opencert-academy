@@ -1,0 +1,24 @@
+id: crisc-q-0305
+exam: crisc
+lang: es
+scenario: "La junta de Winterbourne Hotels pregunta cuánta confianza depositar en el perfil de riesgo, que se construyó a partir de 12 registros de unidades. El documento enumera calificaciones y dueños, pero no dice qué entradas carecen de pruebas recientes de controles, qué registros se omitieron ni qué asumen las calificaciones."
+question: "¿Qué adición mejoraría más la utilidad del perfil para la junta?"
+options:
+- id: a
+  text: "Una nota de que el perfil es final y no cambiará hasta la revisión anual."
+- id: b
+  text: "Una declaración de supuestos, brechas de evidencia y confianza en los controles detrás de las calificaciones."
+- id: c
+  text: "Un apéndice más largo que enumere cada riesgo de los registros de origen en el orden del registro."
+- id: d
+  text: "Una puntuación combinada única que sume las calificaciones de todos los riesgos altos."
+explanation:
+  correct: "El perfil integra evaluaciones de toda la empresa, así que debe declarar lo que no sabe y cuánto aseguramiento respalda cada calificación. Registrar supuestos, brechas de evidencia y confianza en los controles permite a la junta juzgar hasta dónde confiar en el perfil y hacia dónde dirigir el trabajo de aseguramiento."
+  wrong:
+    a: "Llamar final al perfil contradice su propósito. El perfil refleja un momento en el tiempo y debe actualizarse cuando ocurren cambios materiales."
+    c: "Un apéndice conserva el detalle pero no añade análisis. La junta preguntó cuánta confianza depositar en las calificaciones, no pidió una lista más larga."
+    d: "Sumar puntuaciones ordinales de entradas separadas produce un número sin significado válido. El total combinado ocultaría las brechas de evidencia por las que pregunta la junta."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

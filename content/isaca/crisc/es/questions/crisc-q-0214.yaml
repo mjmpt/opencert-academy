@@ -1,0 +1,24 @@
+id: crisc-q-0214
+exam: crisc
+lang: es
+scenario: "El Concejo de Wexcombe termina un contrato con un proveedor de evaluación de beneficios. El contrato exige la devolución o destrucción de todos los datos del concejo dentro de 30 días y un certificado de destrucción. El proveedor devuelve los registros activos pero dice que las copias de respaldo permanecerán durante 90 días según su política estándar."
+question: "¿Qué debe exigir el concejo antes de cerrar la salida?"
+options:
+- id: a
+  text: "Basarse en el certificado ISO 27001 del proveedor para su proceso de respaldo."
+- id: b
+  text: "Una enmienda a la política del concejo que permita un periodo de retención de respaldos de 90 días."
+- id: c
+  text: "La destrucción de las copias de respaldo y un certificado que cubra todas las copias."
+- id: d
+  text: "La aceptación de los registros activos porque los datos primarios ya se devolvieron."
+explanation:
+  correct: "La cláusula de salida cubre la devolución o destrucción de todos los datos del concejo dentro del periodo indicado. Los registros activos por sí solos no la cumplen mientras las copias de respaldo queden fuera de la retención acordada, así que el concejo necesita la destrucción y un certificado para cada copia."
+  wrong:
+    a: "Un certificado cubre el sistema de gestión del proveedor en un momento dado. No prueba que los datos del concejo se destruyeran en el plazo previsto."
+    b: "Cambiar la política del concejo no cambia el contrato. También renunciaría a un derecho que el concejo negoció."
+    d: "Devolver los registros activos es solo parte de la obligación. Las copias de respaldo todavía contienen datos del concejo después de que termina el contrato."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

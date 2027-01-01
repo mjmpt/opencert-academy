@@ -1,0 +1,24 @@
+id: crisc-q-0238
+exam: crisc
+lang: es
+scenario: "Drayford Parcel Services aprobó su análisis de impacto en el negocio para el centro de clasificación regional cuando el sitio manejaba 35,000 paquetes por noche. Un nuevo contrato minorista elevó el volumen a 80,000 por noche, y el respaldo manual ahora llenaría el patio en unas tres horas en lugar de las doce horas registradas. El director de operaciones dice que el análisis está vigente porque ningún sistema cambió."
+question: "¿Qué debe aconsejar el profesional?"
+options:
+- id: a
+  text: "Actualizarlo, porque el volumen cambiado altera la curva de pérdida y los límites del método alternativo."
+- id: b
+  text: "Mantener el análisis y actualizar solo el nombre del sitio de recuperación en el documento."
+- id: c
+  text: "Esperar la próxima revisión anual porque ni la plataforma en sí ni el proveedor cambiaron."
+- id: d
+  text: "Pedir al nuevo cliente que acepte los objetivos ya registrados para el centro."
+explanation:
+  correct: "Un análisis de impacto en el negocio se basa en los volúmenes, las personas y los métodos alternativos supuestos en ese momento. Duplicar la carga nocturna cambia la rapidez con que falla el respaldo manual y mueve la curva de pérdida, así que el análisis necesita una nueva revisión aunque no haya cambiado ningún sistema ni proveedor."
+  wrong:
+    b: "El nombre del sitio de recuperación no es el problema. El cambio de volumen ha alterado la pérdida y la capacidad del método alternativo."
+    c: "Una fecha anual no hace vigentes las suposiciones. El contrato cambió las condiciones operativas de las que depende el análisis."
+    d: "Un cliente no puede aceptar un objetivo que el proveedor no ha demostrado poder cumplir. El análisis debe reflejar primero la nueva carga."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

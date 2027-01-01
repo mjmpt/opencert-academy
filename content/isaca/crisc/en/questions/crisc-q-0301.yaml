@@ -1,0 +1,44 @@
+id: crisc-q-0301
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Cranmere Seafoods ships fresh fish to supermarkets in three countries. Its audit committee receives a 140-row register of security findings sorted by scanner severity. The committee is deciding whether to approve a two-year plan to replace paper catch certificates with an electronic traceability platform."
+question: "What should the risk team provide so the committee can use the register in that decision?"
+options:
+- id: a
+  text: "A ranked list of findings by severity with the system owner beside each item."
+- id: b
+  text: "A recommendation that the chief information security officer accept all residual risk."
+- id: c
+  text: "A portfolio view tied to the traceability objective, with concentrations and decisions."
+- id: d
+  text: "A copy of the penetration test report with the remediation costs removed."
+answer:
+- c
+explanation:
+  correct: "The committee needs an enterprise view: risks rolled up from system level, linked to the traceability objective, and presented with the decisions they require. NIST IR 8286 calls for risk data to move from system level into the enterprise portfolio and for registers to record cyber risk in terms leaders can compare."
+  wrong:
+    a: "A ranked severity list is still a technical inventory. Sorting and grouping do not connect entries to the traceability goal or show which decisions the board must make."
+    b: "Assigning every technology decision to the CISO removes ownership from business leaders. ERM keeps risk ownership with the people accountable for the objective."
+    d: "Removing costs makes the report less useful. The committee needs current remediation status and business context, not key fields stripped out."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://csrc.nist.gov/pubs/ir/8286/r1/final
+  title: "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM)"
+  checked: '2027-01-01'
+  expect:
+  - "cybersecurity risk is receiving appropriate attention within their enterprise risk management (erm) programs"
+  - "use of risk registers to set out cybersecurity risk"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

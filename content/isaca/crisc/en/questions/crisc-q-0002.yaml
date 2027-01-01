@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "An integrated program needs common methods and a shared link to mission and business objectives. NIST SP 800-39 describes an integrated, organization-wide program for managing information security risk, and that requires comparable estimates tied to the same goals."
+  correct: "An integrated program needs common methods and a shared link to mission and business objectives. NIST SP 800-39 calls for one program that spans the organization to manage information security risk, and that requires comparable estimates tied to the same goals."
   wrong:
     b: "Shared software standardizes the format, not the judgment. Teams could still use different scales and reach results that cannot be compared."
     c: "Centralizing decisions in the audit committee removes ownership from the business and creates a queue. Integration connects levels; it does not move every decision to one group."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "integrated, organization-wide program for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

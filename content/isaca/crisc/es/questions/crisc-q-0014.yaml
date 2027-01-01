@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Reemplazar el catálogo con las funciones de seguridad del proveedor para que los controles coincidan con el producto."
 explanation:
-  correct: "NIST SP 800-53 afirma que los controles son flexibles y personalizables y se implementan como parte de un proceso para toda la organización de gestión de riesgo. La selección parte de una línea base y luego agrega o quita controles para el riesgo del sistema, con la razón registrada."
+  correct: "NIST SP 800-53 afirma que los controles son flexibles y personalizables y que las organizaciones los implementan dentro de un proceso más amplio de gestión de riesgo. La selección parte de una línea base y luego agrega o quita controles para el riesgo del sistema, con la razón registrada."
   wrong:
     b: "Implementar cada control exactamente como está escrito ignora la adaptación que el catálogo permite y que el proceso de riesgo exige."
     c: "Una línea base mínima con agregados solo después de incidentes es reactiva. Los controles deben seguir el riesgo y la categorización del sistema, no esperar una falla."
     d: "Las funciones del proveedor describen un producto, no la selección de controles. La organización todavía debe elegir controles que atiendan sus riesgos."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

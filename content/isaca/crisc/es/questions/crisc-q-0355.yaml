@@ -1,0 +1,24 @@
+id: crisc-q-0355
+exam: crisc
+lang: es
+scenario: "Mica Ridge Engineering aprobó su registro de riesgos de proyecto hace nueve meses. Las 65 entradas todavía tienen las mismas puntuaciones de probabilidad e impacto, el gerente de proyecto no informa cambios, y el registro no se ha abierto desde la aprobación de la carta."
+question: "¿Qué debilidad limita más este registro?"
+options:
+- id: a
+  text: "Usa una matriz de puntuación que el patrocinador del proyecto no aprobó antes de que se estableciera la línea base del registro."
+- id: b
+  text: "Mezcla riesgos técnicos con riesgos comerciales en una sola lista."
+- id: c
+  text: "No se ha revisado desde la aprobación, así que no puede mostrar la exposición actual."
+- id: d
+  text: "Enumera demasiados riesgos para un proyecto de este tamaño y duración."
+explanation:
+  correct: "Un registro de riesgos es un registro de gestión, no un anexo de la carta. Nueve meses sin revisión significa que faltan nuevas amenazas, dependencias y cambios, y las puntuaciones sin cambios difícilmente reflejan las condiciones actuales. El proyecto necesita una cadencia de revisión que coincida con su ritmo y un registro de cada reevaluación."
+  wrong:
+    a: "El escenario no dice que la matriz no esté aprobada. La falla visible es que el registro no se ha reevaluado desde la aprobación."
+    b: "Mezclar tipos de riesgo no es intrínsecamente incorrecto. El problema es que ninguna revisión ha actualizado las entradas a medida que el proyecto avanzó."
+    d: "El tamaño de la lista no es el asunto principal. Incluso un registro corto falla si nadie revisa las entradas después de que el proyecto cambia."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0211
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Marchmont Pharma's board approves an appetite statement that says the company has low tolerance for supply disruption. The statement sets no metric, threshold, or escalation owner. Business units ask whether a two-hour outage at a distribution center requires a board report."
+question: "What must the risk team add to make the statement usable?"
+options:
+- id: a
+  text: "A single enterprise risk score that covers every risk category."
+- id: b
+  text: "An annual review date and a copy of the statement in each unit's policy."
+- id: c
+  text: "A metric, threshold, and escalation point tied to the supply objective."
+- id: d
+  text: "A zero-tolerance clause for any outage at a distribution center."
+answer:
+- c
+explanation:
+  correct: "An appetite statement becomes operational when management turns it into a metric, a threshold, and an escalation rule. Those elements tell a business unit when to act and when a breach must reach the board."
+  wrong:
+    a: "One enterprise score mixes different risk types and gives the board no threshold for supply disruption."
+    b: "Review dates and policy copies do not tell a business unit whether a two-hour outage crosses a limit."
+    d: "A zero-tolerance clause is still a slogan. It does not define how an outage is measured or when a report is required."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/glossary/term/risk_appetite
+  title: "NIST Glossary: risk appetite"
+  checked: '2027-01-01'
+  expect:
+  - "the types and amount of risk, on a broad level"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The ISACA glossary defines enterprise architecture as a description of the fundamental underlying design of the business system components. A network diagram covers one technology view. An architecture also shows the business processes, data, applications, and technology layers and how they relate."
+  correct: "The ISACA glossary defines enterprise architecture as a statement of the core design on which an organization's business systems and their components rest. A network diagram covers one technology view. An architecture also shows the business processes, data, applications, and technology layers and how they relate."
   wrong:
     a: "Budget and delivery dates belong to a roadmap or project plan. They are not the missing core of an architecture description."
     b: "A roadmap sequences the transition from current to target state. It does not replace the architecture that describes the design."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "enterprise architecture (ea) a description of the fundamental underlying design of the business system components"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

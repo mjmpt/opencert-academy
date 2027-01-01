@@ -1,0 +1,24 @@
+id: crisc-q-0342
+exam: crisc
+lang: es
+scenario: "La lista de vigilancia de riesgos emergentes de la Autoridad Portuaria de Netherby ha crecido a 60 entradas en dos años, muchas agregadas después de sesiones de conferencias. El comité de riesgos pasa la mayor parte de su reunión revisando cada entrada y no ha decidido ningún tratamiento. El presidente pregunta al profesional cómo hacer útil la lista."
+question: "¿Qué debe recomendar el profesional?"
+options:
+- id: a
+  text: "Admitir elementos solo cuando nombren un objetivo, una ruta de impacto y un indicador, y luego podar la lista con esa prueba."
+- id: b
+  text: "Agregar cada elemento al registro de riesgos para que cada uno reciba una puntuación y un dueño."
+- id: c
+  text: "Mantener la lista como está pero mover la revisión a una reunión anual para ahorrar tiempo de reunión."
+- id: d
+  text: "Reemplazar la lista de vigilancia por un tablero de incidentes de seguridad registrados en los últimos 12 meses en todas las unidades de negocio."
+explanation:
+  correct: "Una lista de vigilancia es una herramienta de tamizaje, no un archivo. Un elemento gana un lugar cuando se conecta con un objetivo de negocio, tiene una ruta plausible de impacto y se puede vigilar mediante un indicador nombrado. Revisar las 60 entradas existentes contra esas pruebas elimina ruido, y cada elemento restante sigue necesitando un dueño, una fecha de revisión y un resultado en la revisión para que la lista siga siendo una herramienta de decisión."
+  wrong:
+    b: "Mover 60 entradas sin evaluar al registro crea puntuaciones sin evidencia y no corrige cómo se admiten los elementos."
+    c: "Una revisión menos frecuente hace la lista más obsoleta y deja cada entrada sin salida."
+    d: "Un tablero de incidentes pasados es dato rezagado. No reemplaza el monitoreo prospectivo de cambios que aún no han producido incidentes."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

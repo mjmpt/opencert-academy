@@ -13,12 +13,12 @@ options:
 - id: d
   text: "La pérdida monetaria esperada si un control falla durante un período definido."
 explanation:
-  correct: "NIST define una vulnerabilidad como una debilidad en un sistema de información, en los procedimientos de seguridad del sistema, en los controles internos o en la implementación que podría ser explotada o activada por una fuente de amenaza. La definición incluye debilidades de proceso y de control, no solo fallas de software."
+  correct: "Según la definición del NIST, una fuente de amenaza puede aprovechar o activar una debilidad. Omitir una revisión en un procedimiento o implementar mal un control puede crear una vulnerabilidad, al igual que un fallo de software."
   wrong:
     a: "Una pérdida que ya ocurrió es un incidente o un evento materializado. Puede revelar una vulnerabilidad, pero el evento en sí no es la debilidad."
     c: "Un grupo de adversarios es una fuente de amenaza. El grupo puede explotar una debilidad, pero no es la debilidad."
     d: "La pérdida monetaria esperada describe riesgo o impacto. Una vulnerabilidad es la condición que una amenaza podría explotar, no la estimación financiera."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

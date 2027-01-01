@@ -312,6 +312,7 @@ type staticQuestionFile struct {
 	Lessons   map[string][2]string   `json:"lessons"`
 	Study     map[string]staticStudy `json:"study"`
 	Questions []staticQuestion       `json:"questions"`
+	Saved     []staticQuestion       `json:"saved,omitempty"`
 }
 
 type staticStudy struct {
@@ -583,7 +584,8 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			for _, d := range e.Domains {
 				f.Exam.Domains = append(f.Exam.Domains, staticDomain{ID: d.ID, Name: s.lib.DomainName(e.ID, l, d.ID, d.Name), Weight: d.WeightValue()})
 			}
-			for _, q := range pool {
+			// Keep the replay index separate from the practice bank and its counts.
+			for _, q := range append(pool, s.lib.SavedQuestions(e.ID)...) {
 				lq := s.lib.Question(q.ID, l)
 				if lq == nil {
 					continue
@@ -604,7 +606,13 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				for _, src := range lq.Sources {
 					sq.Sources = append(sq.Sources, [2]string{src.Title, src.URL})
 				}
-				f.Questions = append(f.Questions, sq)
+				if q.SavedAttemptsOnly {
+					if lq.Status == "published" {
+						f.Saved = append(f.Saved, sq)
+					}
+				} else {
+					f.Questions = append(f.Questions, sq)
+				}
 			}
 			rel := "data/q/" + l + "/" + e.ID + ".json"
 			summary := coverageSummary{Checked: f.Quality.Checked, Objectives: len(f.Quality.Objectives), Questions: f.Quality.Questions, Projects: len(f.Projects)}

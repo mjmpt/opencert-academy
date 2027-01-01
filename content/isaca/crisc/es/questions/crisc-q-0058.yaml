@@ -13,12 +13,12 @@ options:
 - id: d
   text: "No se debe dar ninguna cifra anualizada porque un evento único no se puede repetir."
 explanation:
-  correct: "La estimación anualizada multiplica la verosimilitud por el impacto: 0.2 por 2 millones es 400,000. La cifra debe mostrarse con sus supuestos y un rango para que quienes deciden vean cuán sensible es."
+  correct: "La estimación anualizada multiplica la verosimilitud por el impacto: 0.2 por 2 millones es 400,000. La cifra debe mostrarse con sus supuestos y un rango. La sensibilidad describe cómo se mueve la estimación cuando cambia un supuesto, como una duración mayor de la interrupción; no es una segunda estimación."
   wrong:
     b: "2 millones es el impacto si el evento ocurre. Ignora la verosimilitud anual de 1 en 5 y sobrestima la pérdida anual esperada."
     c: "Multiplicar por cinco años de exposición no es un cálculo anualizado. La pérdida esperada para un año es verosimilitud por impacto."
     d: "La pérdida anualizada es una forma estándar de comparar riesgos en un período común. Una estimación de evento único se puede expresar igualmente como un valor anual esperado."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

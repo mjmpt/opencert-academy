@@ -1,0 +1,24 @@
+id: crisc-q-0336
+exam: crisc
+lang: es
+scenario: "Wickerbourne Grocers monitorea los servidores de punto de venta mediante un recolector central de registros. Después de un incidente de robo de datos de tarjetas, una revisión encuentra que el agente se había detenido en dos servidores de tienda, que no enviaron eventos durante cinco semanas y no generaron alertas. El equipo de seguridad había supuesto que el silencio significaba ausencia de actividad sospechosa."
+question: "¿Qué cambio de monitoreo cerraría mejor esta brecha?"
+options:
+- id: a
+  text: "Alertar cuando un servidor deje de enviar eventos y conciliar la cobertura de agentes contra el inventario de servidores."
+- id: b
+  text: "Aumentar la retención de registros de 90 días a un año para que las investigaciones puedan mirar más atrás en el tiempo."
+- id: c
+  text: "Ejecutar una prueba de penetración trimestral en la red de tiendas para encontrar hosts sin monitoreo antes que los atacantes."
+- id: d
+  text: "Agregar un informe semanal de los principales tipos de eventos recibidos para que los analistas detecten patrones inusuales más rápido."
+explanation:
+  correct: "El recolector solo puede informar lo que llega a él, así que un host silencioso parece sano. Una alerta de latido y una conciliación de la cobertura de agentes contra el inventario de servidores habrían mostrado el agente faltante en pocos días. El monitoreo debe cubrir los activos y la propia ruta del control, no solo los eventos que llegan."
+  wrong:
+    b: "Una retención más larga ayuda después de detectar un incidente. No revela un host que nunca envió eventos durante las cinco semanas."
+    c: "Una prueba de penetración es una verificación puntual realizada por un equipo pequeño. Puede encontrar un host expuesto, pero no da aseguramiento continuo de que cada servidor esté informando."
+    d: "Un informe de eventos recibidos sigue excluyendo a los servidores que no envían nada. Los analistas verían un flujo más pequeño y ninguna señal sobre los dos hosts faltantes."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

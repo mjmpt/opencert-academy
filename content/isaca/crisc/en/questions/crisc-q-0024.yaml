@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "Prioritization needs to know which assets support critical processes and who decides for them. The ISACA glossary describes enterprise architecture as a description of the fundamental underlying design of the business system components, and linking assets to processes and owners supplies that business context."
+  correct: "Prioritization needs to know which assets support critical processes and who decides for them. The ISACA glossary describes enterprise architecture as an account of the basic design beneath the business system components, and linking assets to processes and owners supplies that business context."
   wrong:
     a: "Discovery improves completeness. The database already has 4,000 assets; the missing element is business criticality and ownership."
     c: "More frequent scans produce more findings. Without knowing which assets support order-to-cash, the team still cannot rank the work."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

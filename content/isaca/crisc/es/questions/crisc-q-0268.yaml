@@ -1,0 +1,24 @@
+id: crisc-q-0268
+exam: crisc
+lang: es
+scenario: "Wrenfield Pharmaceuticals compró un grupo de clínicas en 2025. La plataforma de identidad de la firma adquirida se reemplazó en mayo, y una revisión trimestral de accesos ahora cubre tanto los sistemas antiguos como los nuevos. Un analista prueba solo el ciclo de octubre e informa que el control es eficaz para todo el año."
+question: "¿Cuál es el defecto principal de esa conclusión?"
+options:
+- id: a
+  text: "El evaluador debe basarse en el informe de auditoría del propietario anterior de la subsidiaria para el período previo a la migración en lugar de probar la nueva plataforma."
+- id: b
+  text: "La muestra de octubre es demasiado pequeña porque un control trimestral requiere probar los cuatro trimestres."
+- id: c
+  text: "La conclusión cubre solo el sistema posterior a la migración; el evaluador necesita evidencia para ambos sistemas y la transición durante todo el período."
+- id: d
+  text: "Las revisiones automáticas de accesos no requieren muestreo porque el sistema registra cada acción del revisor."
+explanation:
+  correct: "El control cambió de sistemas durante el año, así que la evidencia del ciclo de octubre describe solo la plataforma nueva. La prueba debe cubrir el sistema antiguo, el período de migración y el sistema nuevo, o la conclusión no puede referirse al año completo."
+  wrong:
+    a: "El informe de auditoría anterior de la subsidiaria aborda un período distinto y un entorno de control distinto. No sustituye la evidencia sobre el control de este año."
+    b: "El problema es la cobertura del período y de ambos sistemas, no el número de trimestres. Probar un ciclo después de una migración a mitad de año deja los meses anteriores sin respaldo."
+    d: "Registrar cada acción del revisor apoya la trazabilidad. El evaluador aún debe establecer que la revisión cubrió la población correcta en ambos sistemas."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

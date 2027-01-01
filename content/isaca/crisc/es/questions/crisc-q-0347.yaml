@@ -1,0 +1,24 @@
+id: crisc-q-0347
+exam: crisc
+lang: es
+scenario: "El tablero de parches de Ulverton Software informa que el 94 por ciento de los parches críticos se aplicaron dentro del nivel de servicio de 30 días. Una auditoría encuentra que el reloj empieza cuando se crea el ticket del parche, no cuando el proveedor publicó el parche. En un servidor de contabilidad, una corrección crítica publicada hace nueve meses se aplicó la semana pasada y se contó como a tiempo. La política fija el inicio de los 30 días en la fecha de publicación del proveedor."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Excluir el servidor de contabilidad del tablero hasta que se limpie su atraso de parches."
+- id: b
+  text: "Mantener la medida pero informarla como una estadística operativa en lugar de una cifra de cumplimiento."
+- id: c
+  text: "Medir el tiempo transcurrido desde la fecha de publicación del proveedor y marcar las correcciones muy atrasadas en activos expuestos."
+- id: d
+  text: "Acortar el nivel de servicio a 14 días para que el equipo aplique parches antes."
+explanation:
+  correct: "La política mide el plazo desde la publicación del proveedor hasta la instalación. Un ticket tardío acorta el intervalo declarado y puede ocultar meses de exposición. Recalcule el cumplimiento desde la fecha de publicación."
+  wrong:
+    a: "Quitar el servidor del informe oculta la exposición en lugar de corregirla. La medida sigue necesitando un reloj basado en la fecha de publicación."
+    b: "Reetiquetar la cifra no corrige la medida. Un nivel de servicio que cuenta desde la creación del ticket sigue ocultando cuánto tiempo estuvo expuesto el servidor."
+    d: "Un nivel de servicio más corto no cambia la fecha de inicio. La corrección de nueve meses seguiría midiéndose como a tiempo a menos que el reloj empiece en la publicación."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

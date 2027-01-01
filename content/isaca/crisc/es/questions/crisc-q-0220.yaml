@@ -1,0 +1,24 @@
+id: crisc-q-0220
+exam: crisc
+lang: es
+scenario: "El portal de reclamaciones en línea de Ardenmoor Insurance agregó almacenamiento de tarjetas tokenizado el trimestre pasado. El modelo de amenazas todavía enumera los datos de tarjeta en la base de datos del portal como una amenaza abierta, y la entrada del registro de riesgos todavía solicita financiamiento de tratamiento."
+question: "¿Qué paso de mantenimiento omitió el equipo?"
+options:
+- id: a
+  text: "Archivar el modelo y encargar una nueva evaluación para el portal."
+- id: b
+  text: "Esperar la próxima prueba de penetración para confirmar el control de tokenización antes de cambiar ningún registro."
+- id: c
+  text: "Mover el modelo a auditoría interna para revisión anual y propiedad."
+- id: d
+  text: "Actualizar la declaración de amenaza y la entrada de riesgo vinculada para mostrar que el control bloquea la ruta."
+explanation:
+  correct: "Un modelo de amenazas sigue siendo útil solo cuando refleja los controles ahora vigentes. La tokenización cambió la ruta, así que la declaración de amenaza y la entrada de riesgo vinculada deben registrar que la exposición de datos de tarjeta está bloqueada o monitoreada."
+  wrong:
+    a: "Reemplazar el modelo descarta su historial y retrasa la actualización. El equipo debe revisar el modelo existente y registrar qué cambió."
+    b: "Una prueba de penetración busca debilidades actuales. No actualiza la declaración de amenaza ni la entrada del registro."
+    c: "La auditoría interna brinda aseguramiento independiente. Asignarle el modelo haría que auditoría fuera participante del trabajo que evalúa."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

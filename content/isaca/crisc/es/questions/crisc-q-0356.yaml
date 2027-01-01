@@ -1,0 +1,24 @@
+id: crisc-q-0356
+exam: crisc
+lang: es
+scenario: "El plan de recuperación ante desastres de Cobblestone Retail Group para su sistema de pedidos se aprobó hace cuatro años. Desde entonces el sistema se trasladó a un proveedor de nube, el plan todavía enumera una biblioteca de cintas que ya no existe, y nadie puede nombrar al dueño del plan."
+question: "¿Qué debe recomendar primero el profesional de riesgos?"
+options:
+- id: a
+  text: "Archivar el plan y confiar en la certificación de recuperación del proveedor de nube."
+- id: b
+  text: "Reescribir el plan para prometer recuperación dentro del tiempo publicado por el proveedor."
+- id: c
+  text: "Asignar un dueño del plan y revisar el plan contra la arquitectura actual."
+- id: d
+  text: "Ejecutar una prueba completa de conmutación por error para confirmar si los pasos antiguos todavía funcionan."
+explanation:
+  correct: "Un plan de recuperación anterior a un cambio mayor de arquitectura y sin dueño no se mantiene. Antes de probar o reescribir objetivos, la organización debe asignar un dueño y revisar el plan contra el entorno actual, incluidas las dependencias de nube y los contactos de proveedores."
+  wrong:
+    a: "Una certificación del proveedor cubre el servicio del proveedor, no el sistema de pedidos del minorista, sus dependencias ni sus decisiones de recuperación. El plan sigue necesitando un dueño y una revisión."
+    b: "Un tiempo publicado por el proveedor no es un objetivo de recuperación para el negocio. Copiarlo en el plan omite la revisión de las dependencias y necesidades reales del minorista."
+    d: "Una prueba de conmutación por error es útil después de que el plan refleja el entorno actual. Probar un procedimiento obsoleto de cintas gasta esfuerzo en pasos que la organización ya no usa."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

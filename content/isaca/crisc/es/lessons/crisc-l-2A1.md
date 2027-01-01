@@ -5,13 +5,13 @@ lang: es
 title: "Eventos de riesgo: de los tickets de incidentes al riesgo identificado"
 summary: "Explica cómo identificar, describir y clasificar eventos de riesgo para que las ocurrencias y los cuasi incidentes alimenten el registro de riesgos en lugar de quedarse en los registros operativos."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 :::brief La acumulación de tickets de Lakeside Regional Health
 
-Lakeside Regional Health opera un hospital de 600 camas y una red de clínicas. Su mesa de servicio cierra unos 1,200 tickets al mes, y el registro de riesgos no ha cambiado desde la revisión anual. Durante una revisión trimestral, el gerente de riesgos nota el mismo error de interfaz de farmacia en 40 tickets durante seis meses. Cada ticket se cerró tras un reinicio y nadie vinculó el patrón con el pedido de medicamentos. En el mismo trimestre, un mensaje de phishing llegó a una persona de programación de citas pero fue bloqueado antes de que se introdujera alguna credencial. El comité de auditoría pregunta por qué ninguno de los dos eventos aparece en el perfil de riesgo.
+Lakeside Regional Health opera un hospital de 600 camas y una red de clínicas. Su mesa de servicio cierra unos 1,200 tickets al mes, y el registro de riesgos no ha cambiado desde la revisión anual. Durante una revisión trimestral, el gerente de riesgos nota el mismo error de interfaz de farmacia en 40 tickets durante seis meses. Cada ticket se cerró tras un reinicio y nadie vinculó el patrón con el pedido de medicamentos. En el mismo trimestre, un mensaje de phishing llegó a una persona de programación de citas; la persona introdujo sus credenciales y la autenticación multifactor bloqueó el inicio de sesión. El comité de auditoría pregunta por qué ninguno de los dos eventos aparece en el perfil de riesgo.
 
 :::
 
@@ -19,7 +19,7 @@ Lakeside Regional Health opera un hospital de 600 camas y una red de clínicas. 
 
 Un incidente es un evento que ya ha interrumpido un servicio o dañado un activo. Un evento de riesgo es más amplio: una ocurrencia, materializada o potencial, que podría afectar los objetivos de la organización. Las fallas de la interfaz de farmacia son eventos materializados con un costo operativo conocido. El mensaje de phishing bloqueado es un evento potencial, a menudo llamado cuasi incidente, y aun así contiene información sobre la frecuencia con que un ataque llega a un usuario y si un control resiste.
 
-La identificación de riesgos es el proceso para determinar y documentar el riesgo que enfrenta una empresa. El objetivo no es registrar cada ticket. Un ticket describe qué le ocurrió a un usuario en un día. Una entrada de evento de riesgo describe un tipo de ocurrencia, las condiciones que lo permitieron, los objetivos que podría afectar y la evidencia de que ocurre o podría ocurrir. NIST SP 800-30 enmarca este trabajo en los tres niveles de la jerarquía de gestión de riesgos, con resultados que ayudan a los líderes senior a elegir un curso de acción frente a los riesgos identificados.
+La identificación de riesgos es el trabajo de establecer qué riesgos enfrenta una empresa y documentarlos. El objetivo no es registrar cada ticket. Un ticket describe qué le ocurrió a un usuario en un día. Una entrada de evento de riesgo describe un tipo de ocurrencia, las condiciones que lo permitieron, los objetivos que podría afectar y la evidencia de que ocurre o podría ocurrir. NIST SP 800-30 enmarca este trabajo en los tres niveles de la jerarquía de gestión de riesgos, con resultados que ayudan a los líderes senior a elegir un curso de acción frente a los riesgos identificados.
 
 ## Cuatro preguntas que convierten un ticket en un evento de riesgo
 
@@ -73,11 +73,11 @@ Sí. Las alertas describen un evento potencial y un control que resistió. Regis
 
 :::
 
-## Informar eventos de riesgo sin ahogar al consejo
+## Informar eventos de riesgo sin ahogar a la junta
 
 Un resumen de eventos útil da el período, las categorías con el mayor cambio, las causas repetitivas, los recuentos de pérdidas y cuasi incidentes, y los asuntos que necesitan una decisión. No enumera cada ticket ni presenta un recuento sin comparación, porque un recuento solo no puede mostrar si la organización está mejorando.
 
-Cuando un miembro del consejo pregunta por qué importa un evento, la respuesta debe nombrar el proceso de negocio y el objetivo en riesgo. El evento de interfaz de Lakeside importa porque los pedidos de medicamentos dependen de él. El evento de phishing importa porque las credenciales del personal de programación llegan a sistemas clínicos. Esa conexión convierte un informe de eventos en información de riesgo.
+Cuando un miembro de la junta pregunta por qué importa un evento, la respuesta debe nombrar el proceso de negocio y el objetivo en riesgo. El evento de interfaz de Lakeside importa porque los pedidos de medicamentos dependen de él. El evento de phishing importa porque las credenciales del personal de programación llegan a sistemas clínicos. Esa conexión convierte un informe de eventos en información de riesgo.
 
 :::exam-lens Reconocer eventos de riesgo en observaciones operativas
 

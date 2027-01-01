@@ -1,0 +1,24 @@
+id: crisc-q-0338
+exam: crisc
+lang: es
+scenario: "Gallowmere Specialty Insurance envía a su comité de auditoría una tabla mensual de 12 páginas con cada riesgo, su puntuación y su dueño. Los miembros dicen que leen las puntuaciones pero no pueden saber qué cambió desde el mes pasado ni qué decisión se pide al comité. El director de riesgos pide un rediseño."
+question: "¿Qué debe recomendar el profesional agregar al informe?"
+options:
+- id: a
+  text: "Una segunda tabla que liste los mismos riesgos ordenados por dueño para que los miembros vean la responsabilidad de cada riesgo abierto."
+- id: b
+  text: "Un gráfico de tendencia mensual del número total de riesgos en el registro por categoría."
+- id: c
+  text: "Un apéndice de cada evaluación de riesgo completada desde la última reunión del comité."
+- id: d
+  text: "Una narrativa de una página que indique qué se movió, por qué y la decisión solicitada, con enlaces a los registros de origen."
+explanation:
+  correct: "Un informe existe para provocar una decisión. El comité ya tiene puntuaciones y dueños; le falta la interpretación: qué cambió, por qué cambió y qué acción o aprobación se solicita. Una narrativa breve que vincule cada movimiento con su registro de origen permite a los miembros cuestionar un número y decidir con la evidencia frente a ellos."
+  wrong:
+    a: "Ordenar por dueño repite los mismos datos en otro orden. No explica el movimiento ni enmarca una decisión."
+    b: "Un recuento de riesgos por categoría muestra volumen, no si la exposición cambió ni qué debe decidir el comité."
+    c: "Un apéndice de evaluaciones agrega volumen. Los miembros necesitan análisis y una solicitud de decisión, no más documentos para leer."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

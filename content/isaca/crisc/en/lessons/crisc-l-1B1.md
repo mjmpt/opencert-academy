@@ -29,8 +29,8 @@ sources:
     expect:
       - "integrated, organization-wide program for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -47,7 +47,7 @@ Meridian's register is not empty or careless. Every entry has a severity score, 
 
 Enterprise risk management is the set of methods and processes an organization uses to manage risks to its mission. That definition sets the test. A risk entry earns its place in the enterprise view when someone can trace it to a mission objective, a commitment, or a dependency that matters at the top of the organization. An entry that cannot make that trace may still matter to an engineer, but it is not yet an enterprise risk.
 
-NIST IR 8286 makes the same point from the cybersecurity side. It argues that enterprises should ensure cybersecurity risk is receiving appropriate attention within their enterprise risk management programs, and it focuses on the use of risk registers to set out that risk. The report also explains why risk measures recorded at system and organization levels should roll up to the broader enterprise level. Without that roll-up, the board sees technical symptoms while the enterprise risks they create stay invisible.
+NIST IR 8286 makes the same point from the cybersecurity side. It argues that enterprises should make sure their enterprise risk management programs give cybersecurity risk the attention it deserves, and it focuses on how risk registers record that risk. The report also explains why risk measures recorded at system and organization levels should roll up to the broader enterprise level. Without that roll-up, the board sees technical symptoms while the enterprise risks they create stay invisible.
 
 ## The path from a system finding to an enterprise entry
 
@@ -72,7 +72,7 @@ Notice that neither row is a copy of the finding. Each one names a consequence, 
 
 A common mistake is to treat ERM as a software purchase. A platform can store entries, calculate scores, and produce charts. It cannot decide which objective a risk threatens, resolve two conflicting ratings, or force a business owner to accept a trade-off. Those are governance acts.
 
-NIST IR 8286A adds practical detail to this work. It supplements the main report with guidance on identification and analysis, and it describes how scenarios based on the potential impact of threats and vulnerabilities on enterprise assets can be documented. It also shows how risk tolerance and risk appetite shape the methods used to determine risk. In Meridian's case, that means the risk team does not score every finding with one generic matrix. It uses the objectives and tolerance thresholds the board has already set, then estimates how each scenario moves them.
+NIST IR 8286A adds practical detail to this work. It supplements the main report with guidance on identification and analysis, and it describes how to document scenarios that consider how threats and vulnerabilities could affect enterprise assets. It also shows how risk tolerance and risk appetite shape the methods used to determine risk. In Meridian's case, that means the risk team does not score every finding with one generic matrix. It uses the objectives and tolerance thresholds the board has already set, then estimates how each scenario moves them.
 
 ERM also gives the organization one vocabulary. Finance talks about expected loss and capital. Clinical operations talks about patient safety and service interruption. Security talks about confidentiality, integrity, and availability. The enterprise view translates all three into a common structure: what can happen, how likely it is, what it would affect, who owns the response, and what remains after the response. That structure lets the committee compare a ransomware scenario with a supply shortage or a regulatory penalty without pretending the numbers are identical.
 
@@ -97,7 +97,7 @@ The result is a shorter register with fewer rows and more decisions. The board s
 
 An ERM process needs a rhythm, not only an annual report. At Meridian, business owners update their risk entries when an objective changes or a material event occurs. The risk team validates the data, checks for duplicates and stale assumptions, and prepares the aggregate view. The enterprise risk committee reviews the portfolio each quarter and recommends treatment where exposure exceeds tolerance. The board approves appetite, receives the profile, and holds the owners accountable.
 
-NIST SP 800-39 describes information security risk management as an integrated, organization-wide program for managing information security risk. It also positions that program as complementary to a broader ERM effort rather than a replacement for it. That relationship matters. The security team supplies scenarios, evidence, and control status. The ERM function supplies the portfolio view and the connection to enterprise objectives. Neither can do the other's job well.
+NIST SP 800-39 frames information security risk management as one program that spans the whole organization. It also positions that program as complementary to a broader ERM effort rather than a replacement for it. That relationship matters. The security team supplies scenarios, evidence, and control status. The ERM function supplies the portfolio view and the connection to enterprise objectives. Neither can do the other's job well.
 
 A risk committee that only reviews a list is not governing. It should see the top exposures against objectives, the movement since the last review, the concentrations, the accepted risks that sit above delegated limits, and the decisions requested. If a meeting produces no decision, the reporting is still describing the past.
 

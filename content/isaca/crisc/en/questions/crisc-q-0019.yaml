@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The ISACA glossary defines a business continuity plan as a plan used by an enterprise to respond to the disruption of critical business processes. Keeping orders moving is a business process response, so the continuity plan is the right document."
+  correct: "The ISACA glossary defines a business continuity plan as the document an enterprise relies on to answer a disruption of its critical business processes. Keeping orders moving is a business process response, so the continuity plan is the right document."
   wrong:
     a: "The disaster recovery plan restores the technology service. It does not tell supervisors how to keep shipping while the system is unavailable."
     c: "A system contingency plan covers the technology recovery. The supervisors need the business workaround."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "business continuity plan (bcp) a plan used by an enterprise to respond to the disruption of critical business processes"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

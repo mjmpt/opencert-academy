@@ -1,0 +1,48 @@
+id: crisc-q-0181
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Crestline Airport Authority's board must cut the risk agenda to five items. The risk team presents 60 risks ranked by a generic severity score. Two stand out: a vendor laptop loss scored high and a customs system approval delay scored lower. The authority's goal is to open a new international terminal in ten months."
+question: "Which criterion should decide which risks reach the board?"
+options:
+- id: a
+  text: "The size of the department that would own the response."
+- id: b
+  text: "The effect on the terminal opening date and its approvals."
+- id: c
+  text: "The age of the risk entry and its last review date."
+- id: d
+  text: "The generic severity score assigned in the risk register."
+answer:
+- b
+explanation:
+  correct: "A board agenda should carry the risks that can move the objectives the board has committed to. For Crestline, that means showing how the customs approval delay could shift the terminal opening date, even if another risk has a higher generic score."
+  wrong:
+    a: "Department size says nothing about the effect on the opening. A small team can hold a risk that blocks the launch."
+    c: "An old entry may be stale, and a new one may be urgent. Review dates are housekeeping, not a test of relevance to the terminal goal."
+    d: "The generic score compares unlike exposures. It does not show which risk threatens the terminal date the board is accountable for."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "align governance objectives with business priorities"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,136 +1,163 @@
 [
   [
-    "Filas del registro que describen un mismo evento",
-    "Tras una adquisición, tres filas del registro describen el mismo incendio de almacén desde ángulos distintos y cada una nombra a un propietario diferente. Corrija la entrada del registro.",
+    "Un incendio contado tres veces",
+    "Tras una fusión, el registro de Harborline incluye el mismo incendio de almacén en tres filas con tres dueños y tres puntuaciones. El comité de riesgos pide una entrada corregida antes de revisar los diez principales.",
     [
       [
-        "crisc-q-0070",
-        "Declaración de riesgo duplicada",
-        "Mantener las tres filas puntuadas para no perder detalle",
-        "Reescribirlas como un solo riesgo con causa, evento e impacto, y asignar un propietario",
-        "Eliminar las dos filas más antiguas y conservar la última sin cambios",
-        "Un evento, una declaración, un propietario responsable.",
-        "Las tres filas describen un mismo evento sobre un activo. Una sola declaración de riesgo con causa, evento e impacto elimina el doble conteo y da un propietario al riesgo fusionado."
-      ]
-    ]
-  ],
-  [
-    "Objetivo de recuperación sin dueño del negocio",
-    "Un plan de recuperación ante desastres promete recuperar el sistema de programación en cuatro horas. Solo el gerente de infraestructura fijó el objetivo y ningún dueño del negocio lo aceptó. Corrija la primera brecha.",
-    [
-      [
-        "crisc-q-0161",
-        "Objetivo de tiempo de recuperación",
-        "Publicar el objetivo de cuatro horas como norma de TI",
-        "Confirmar el objetivo con el dueño del negocio y registrar quién lo aceptó",
-        "Reducir el objetivo a dos horas para igualar al proveedor de replicación",
-        "Un objetivo de recuperación es una decisión del negocio, no una preferencia de infraestructura.",
-        "El análisis de impacto al negocio fija el tiempo de inactividad aceptable y el dueño del proceso lo acepta. Confirme el objetivo y registre la aceptación antes de elegir tecnología."
-      ]
-    ]
-  ],
-  [
-    "Excepción de terminal heredado sin fecha de fin",
-    "Un terminal de almacén no admite autenticación multifactor y el reemplazo no está financiado. El CISO aprueba aislarlo y revisar los registros a diario durante 90 días. Registre la decisión correctamente.",
-    [
-      [
-        "crisc-q-0095",
-        "Registro de excepción",
-        "Registrar una exención permanente porque el terminal nunca cumplirá el requisito",
-        "Registrar una excepción con plazo definido, controles compensatorios y un propietario del riesgo nombrado",
-        "Cerrar el hallazgo una vez configurado el aislamiento",
-        "Una desviación temporal con fecha de fin y un propietario es una excepción, no una exención.",
-        "La aprobación permite una desviación de 90 días con controles compensatorios y un propietario nombrado que acepta la exposición residual. Es una excepción con plazo definido."
-      ]
-    ]
-  ],
-  [
-    "Evaluación de proveedor que se detiene en el cuestionario",
-    "Un hospital está comprando una plataforma de programación de pacientes. El equipo de seguridad tiene un cuestionario de proveedor completado y, dos semanas después, el proveedor anuncia un nuevo subcontratista para su canal de actualizaciones. Corrija la solicitud de evidencia y la brecha contractual.",
-    [
-      [
-        "crisc-q-0092",
-        "Solicitud de evidencia al proveedor",
-        "Aceptar la puntuación del cuestionario como prueba de que el producto es seguro",
-        "Pedir al proveedor evidencia de sus prácticas de desarrollo seguro y de compilación",
-        "Solicitar el folleto comercial del proveedor y la lista de sus mayores clientes",
-        "La evidencia de práctica supera a una declaración de garantía.",
-        "Un marco de desarrollo seguro da al hospital prácticas concretas que preguntar, como la revisión de código, la protección de la compilación y la gestión de componentes."
+        "crisc-q-0315",
+        "Fila del registro",
+        "Conservar las tres filas puntuadas para no perder detalle",
+        "Unir las tres filas en un riesgo y asignarle un dueño",
+        "Borrar las dos filas antiguas y dejar la más reciente tal cual",
+        "Un evento, una fila, un dueño responsable.",
+        "Las filas describen un evento sobre un activo. Un enunciado único con dueño elimina el doble conteo y hace utilizable la puntuación."
       ],
       [
-        "crisc-q-0093",
-        "Aviso de cambio de subcontratista",
-        "Aceptar el cambio porque la evaluación anual sigue vigente",
-        "Evaluar al nuevo subcontratista y añadir una cláusula de aviso para cambios futuros",
-        "Terminar el contrato de inmediato sin evaluar el nuevo acuerdo",
-        "El canal de actualizaciones es una vía de entrada al entorno del hospital.",
-        "El nuevo subcontratista necesita una evaluación antes de asumir el servicio, y el contrato debe exigir aviso de cambios futuros."
+        "crisc-q-0069",
+        "Contenido del registro",
+        "Todos los controles del entorno y la fecha de su última prueba",
+        "Riesgos abiertos con valoración, responsable y próximo paso",
+        "Solo las pérdidas ya sufridas, con el importe recuperado en cada una",
+        "¿Qué registro indica al comité quién actuará a continuación?",
+        "Vincule los controles y los incidentes con el riesgo. El comité necesita la valoración actual, el responsable y la próxima acción."
       ]
     ]
   ],
   [
-    "Paquete de indicadores que el consejo nunca discute",
-    "Un equipo de riesgo presenta 60 indicadores clave de riesgo al consejo cada trimestre. Un indicador mide intentos de acceso no autorizado frente a una tolerancia de 8 al mes, informa 12 y tiene un umbral de 20. Corrija el conjunto de métricas y el umbral.",
+    "Plan de recuperación que ya no encaja",
+    "Una tienda migró los pedidos a la nube. El plan de recuperación no tiene responsable y aún menciona una biblioteca de cintas desmantelada. La prueba tardó 12 horas en restaurar los pedidos desde una copia que tenía 26 horas al producirse el fallo. Se admiten 8 horas de interrupción y 20 minutos de pérdida de datos.",
     [
       [
-        "crisc-q-0122",
-        "Cartera de KRI",
-        "Añadir más indicadores para que el consejo vea el perfil completo de riesgo",
-        "Reducir el conjunto a medidas ligadas a los principales escenarios de riesgo, cada una con umbral y respuesta, e informar las excepciones",
-        "Cambiar los colores del tablero para que los indicadores rojos destaquen",
-        "Cada medida debe responder a una pregunta de decisión.",
-        "Un conjunto más pequeño ligado a los principales escenarios, con umbrales y respuestas definidas, dice al consejo qué cambió y qué acción hace falta."
+        "crisc-q-0356",
+        "Responsable del plan y arquitectura actual",
+        "Probar el procedimiento de cintas antes de revisar el plan",
+        "Nombrar a quien documentará las dependencias y actualizará el plan",
+        "Sustituir el plan por el acuerdo de servicio con el proveedor",
+        "Asigne un responsable antes de probar o cambiar los objetivos.",
+        "El plan es anterior a un cambio importante de arquitectura y no tiene dueño. Revíselo frente al entorno actual, incluidas las dependencias de nube y los contactos del proveedor, antes de probarlo o cambiar los objetivos."
       ],
       [
-        "crisc-q-0123",
-        "Umbral frente a tolerancia",
-        "Esperar hasta que el conteo llegue al umbral de 20",
-        "Tratar la superación de la tolerancia como activador de la respuesta definida y revisar el umbral",
-        "Subir el umbral a 12 para que el indicador vuelva a verde",
-        "Un umbral debe expresar la tolerancia, no situarse por encima del valor actual.",
-        "La tolerancia es 8 y el conteo es 12, así que la respuesta definida debe ejecutarse y el umbral debe corregirse para reflejar la tolerancia."
+        "crisc-q-0368",
+        "Resultado de la prueba de recuperación",
+        "Informar solo del retraso porque había una copia diaria",
+        "Revisar y probar de nuevo el tiempo y la antigüedad de los datos",
+        "Adaptar ambos límites a lo observado antes de informar",
+        "Compare cada resultado medido con su objetivo.",
+        "La restauración tardó 12 horas frente a un objetivo de tiempo de recuperación de 8 horas, y la copia recuperable más reciente tenía 26 horas de antigüedad frente a un objetivo de punto de recuperación de 20 minutos. Se midieron ambas brechas, por lo que el equipo necesita otro diseño de recuperación."
       ]
     ]
   ],
   [
-    "Hallazgo de revisión de accesos: propiedad, riesgo residual y cierre",
-    "Un control de revisión de accesos falla en una empresa de software: dos equipos comparten la propiedad, la puntuación residual se apoya en el documento de diseño después de que el muestreo halló un 30 por ciento de revisiones omitidas, y el plan de respuesta se cierra porque el proyecto terminó. Corrija la propiedad, la evaluación residual, la conclusión de la evaluación y la prueba de cierre.",
+    "Evidencia de excepción y cierre",
+    "Un controlador de instrumentos de laboratorio no puede aplicar el bloqueo de sesión de 15 minutos de la política. El proveedor publicará el firmware dentro de cinco meses. El comité de seguridad aprueba una excepción de 60 días que restringe el controlador a una subred y exige revisar semanalmente los registros de sesión. Por separado, un hallazgo de parche crítico se cerró tras la confirmación del equipo de TI, pero una prueba técnica posterior encontró que el parche se había revertido y nunca se volvió a aplicar. El responsable del riesgo acepta la exposición residual solo durante esos 60 días.",
+    [
+      [
+        "crisc-q-0326",
+        "Registro de la decisión",
+        "Transferir el riesgo al responsable que revisa los registros",
+        "Registrar la excepción de 60 días con responsable y medidas",
+        "Dejar abierta la excepción hasta que llegue el firmware",
+        "Las desviaciones temporales aprobadas necesitan un plazo y un dueño.",
+        "Es una desviación temporal aprobada con medidas compensatorias, un plazo de 60 días y un dueño que acepta la exposición residual. Regístrela como excepción."
+      ],
+      [
+        "crisc-q-0097",
+        "Evidencia de cierre",
+        "Pedir un informe firmado al equipo que instaló el parche",
+        "Reaplicar el parche y verificar su permanencia con otro equipo",
+        "Cerrar con el registro de instalación de la intervención inicial",
+        "Un correo del equipo que aplicó el parche no es una nueva prueba.",
+        "El cierre necesita evidencia de que la condición está corregida, idealmente de alguien que no realizó el trabajo. La reversión del parche muestra por qué el correo inicial no bastaba."
+      ]
+    ]
+  ],
+  [
+    "Evidencia del proveedor y dependencias compartidas",
+    "Un hospital compra software de citas. El proveedor obtuvo un 92% en un cuestionario. Compras necesita pruebas de cómo gestiona fallos en componentes. Citas, recetas y pagos dependen del mismo proveedor de identidad y de la misma región de nube.",
+    [
+      [
+        "crisc-q-0324",
+        "Evidencia de mantenimiento del producto",
+        "Aceptar una auditoría de accesos y formación del personal",
+        "Pedir inventario de componentes, reglas de divulgación y plazos de parcheo",
+        "Usar el informe de disponibilidad y el acuerdo de compensación",
+        "Solicite evidencia de componentes, divulgación y parches.",
+        "Una lista de materiales de software, una política de divulgación de vulnerabilidades y un plazo para parches críticos muestran cómo se gestionan los componentes y defectos. Una declaración general de aseguramiento no aporta la misma evidencia."
+      ],
+      [
+        "crisc-q-0325",
+        "Dependencia compartida",
+        "Registrar cada caída por separado con su propio impacto previsto",
+        "Registrar la concentración, asignar un responsable y probar el plan de salida",
+        "Aceptar los tres informes como prueba de recuperación independiente",
+        "Las revisiones separadas pueden pasar por alto una dependencia compartida.",
+        "Una interrupción o un compromiso del proveedor de identidad o la región de nube compartidos podría interrumpir varios servicios críticos. Dé a la concentración su propia entrada en el registro, un dueño y un plan de respaldo."
+      ]
+    ]
+  ],
+  [
+    "Indicadores sin respuesta",
+    "El panel de un aeropuerto muestra 34 indicadores sin responsables ni instrucciones de respuesta. Los intentos de acceso no autorizado llevan cuatro meses en rojo. Este mes hubo 12. El máximo aprobado es 8, pero la alerta automática se activa al llegar a 20. No consta ninguna acción.",
+    [
+      [
+        "crisc-q-0334",
+        "Diseño de indicadores",
+        "Añadir tendencias y ordenar los indicadores por variación mensual",
+        "Fijar umbrales según la tolerancia, acciones y responsables",
+        "Mostrar solo indicadores cuyo color cambió desde el mes anterior",
+        "Una medida necesita umbral, dueño y respuesta.",
+        "Un número sin umbral basado en tolerancia ni respuesta nombrada no puede decir al comité qué decidir. Mantenga el informe ligado a acciones que el dueño pueda tomar."
+      ],
+      [
+        "crisc-q-0335",
+        "Indicador rojo persistente",
+        "Esperar la alerta automática antes de solicitar una respuesta formal",
+        "Exigir acción, escalar demoras y activar la alerta al superar 8",
+        "Bajar la alerta a 12 y aplazar la acción hasta el próximo informe",
+        "¿Qué límite aprobado exige actuar?",
+        "12 supera el máximo de 8 aunque no se activó la alerta de 20. Tras cuatro meses en rojo, escale la demora, designe al responsable del riesgo y exija una fecha de respuesta. Active la alerta a partir del noveno intento."
+      ]
+    ]
+  ],
+  [
+    "Evidencia y cierre del control de acceso",
+    "Dos equipos de una empresa de software se atribuyen mutuamente la responsabilidad de revisar accesos. En otro control, el de aprobación de pagos, faltan pruebas de aprobación en 3 de 40 operaciones. Se debe aprobar antes de pagar. Una tasa de aprobación inferior al 90% obliga a ampliar la muestra. Toda excepción debe investigarse. Ambos proyectos de corrección se dan por terminados. El comité de auditoría pide pruebas antes del cierre.",
     [
       [
         "crisc-q-0005",
-        "Propiedad del control",
-        "Añadir una reunión mensual donde ambos equipos confirmen la revisión",
-        "Asignar un único propietario del control con autoridad y responsabilidad sobre el control de revisión de accesos",
-        "Mover el control al presupuesto del equipo de seguridad",
-        "Un solo nombre responsable termina la disputa.",
-        "El glosario de ISACA define al propietario del control como la persona a la que se asigna autoridad y responsabilidad sobre las decisiones relacionadas con el control. Un propietario nombrado hace que el control sea comprobable."
+        "Responsable de la revisión de accesos",
+        "Añadir una reunión mensual donde ambos equipos confirmen la revisión.",
+        "Poner a una persona nombrada al frente del control.",
+        "Mover el control al presupuesto del equipo de seguridad.",
+        "La responsabilidad compartida deja una brecha.",
+        "Un dueño nombrado con autoridad y responsabilidad hace el control comprobable y da al auditor una persona a quien preguntar."
       ],
       [
         "crisc-q-0080",
-        "Base del riesgo residual",
-        "Mantener la evaluación de diseño como puntuación residual",
-        "Basar la puntuación residual en evidencia de eficacia operativa",
-        "Clasificar el control como preventivo en lugar de detectivo",
-        "El documento de diseño no demuestra que el control operó.",
-        "El muestreo halló revisiones omitidas, así que el documento de diseño por sí solo no sostiene la reducción del riesgo residual."
+        "Riesgo residual de los pagos",
+        "Mantener la evaluación de diseño como puntuación residual.",
+        "Puntuar el riesgo residual con evidencia de que el control opera.",
+        "Reclasificar el control como preventivo en vez de detectivo.",
+        "Un documento de diseño no demuestra que un control se ejecutó.",
+        "La falta de evidencia deja dudas sobre la aprobación. Verifique lo ocurrido antes de atribuir al control una reducción del riesgo."
       ],
       [
-        "crisc-q-0105",
+        "crisc-q-0367",
         "Conclusión de la evaluación",
-        "Registrar el control como eficaz porque 37 de 40 transacciones pasaron",
-        "Registrar que la eficacia operativa no está demostrada y analizar las excepciones",
-        "Cerrar las excepciones como ruido de muestreo",
-        "Una tasa de aprobación no es una conclusión; analice las excepciones.",
-        "El evaluador debe analizar las excepciones y registrar una deficiencia operativa si el control no operó según su diseño."
+        "Registrar el control como eficaz porque pasaron 37 de 40 transacciones, por encima del umbral del 90 por ciento, así que no hace falta más análisis.",
+        "Investigar los tres casos sin evidencia y documentar los fallos confirmados antes de concluir",
+        "Indicar que el diseño del control es ineficaz porque un umbral del 90 por ciento permite demasiadas fallas.",
+        "Una tasa de aprobación no es una conclusión.",
+        "Aunque la muestra supera el umbral del 90 por ciento, hay que analizar las tres excepciones. Si el control no operó como se diseñó, registre una deficiencia operativa y su efecto en el riesgo."
       ],
       [
         "crisc-q-0114",
-        "Evidencia de cierre",
-        "Cerrar la entrada en la puesta en producción del proyecto",
-        "Verificar que la respuesta se ejecutó, probar el control y confirmar que el riesgo residual está dentro de la tolerancia",
-        "Confirmar que las órdenes de compra se pagaron en su totalidad",
-        "El cierre depende de la reducción del riesgo, no de la finalización del proyecto.",
-        "Confirme que las acciones planificadas ocurrieron, compruebe que el control opera y vuelva a puntuar el riesgo residual frente a la tolerancia antes de cerrar."
+        "Cierre",
+        "Cerrar solo con el informe de entrega firmado por el jefe del proyecto",
+        "Repetir la prueba tras el cambio y comparar el riesgo residual con la tolerancia",
+        "Confirmar que se pagaron las órdenes de compra y cerrar la entrada.",
+        "El cierre depende de reducir el riesgo, no de entregar.",
+        "Confirme que las acciones previstas ocurrieron, pruebe que el control opera y compare el riesgo residual con la tolerancia antes de cerrar la entrada."
       ]
     ]
   ]

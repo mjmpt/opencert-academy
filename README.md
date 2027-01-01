@@ -71,7 +71,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 |---|---|
 | Courses | 132 current courses and one retired course across 32 vendor catalogs |
 | Lessons | 16,217 including 4,241 English originals |
-| Practice questions | 47,519 across all course languages |
+| Practice questions | 47,879 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -166,6 +166,8 @@ sh scan.sh                      # full check, same as CI
 Preview. Expert review of the content is in progress. Contributions from certified professionals, especially reviewers and native speakers, are welcome.
 
 ## Rules the content follows
+
+Course authors and reviewers should start with the [course review checklist](docs/course-review.md) and [release workflow](docs/content-workflow.md).
 
 1. No exam dumps. Public vendor documentation only.
 2. Every item links to an exam objective and an official source.

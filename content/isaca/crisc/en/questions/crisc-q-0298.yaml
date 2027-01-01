@@ -1,0 +1,48 @@
+id: crisc-q-0298
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Bramblewood Logistics' disaster recovery plan has been reviewed each year for three years in a two-hour tabletop session. No backup has been restored and no failover has been attempted. The CIO cites the sessions as evidence that the four-hour recovery target is achievable."
+question: "What should the risk practitioner say about the evidence?"
+options:
+- id: a
+  text: "The sessions are sufficient if attendees sign a record confirming their roles."
+- id: b
+  text: "Tabletop sessions test roles and decisions, but not restore capability or the four-hour target."
+- id: c
+  text: "The sessions prove the plan is current because staff reviewed each step annually and confirmed their roles."
+- id: d
+  text: "The four-hour target should be extended until a real outage shows the true time."
+answer:
+- b
+explanation:
+  correct: "A tabletop exercise walks through the plan and surfaces decisions, but it never executes a restore or failover. Until a component restore and a full failover are timed, the firm has no evidence that the four-hour target is achievable, only evidence that the steps can be discussed."
+  wrong:
+    a: "Signed attendance records show who participated. They do not test whether recovery can be completed in four hours."
+    c: "Reading and discussing the plan each year does not show the steps work or that the current backup can be restored."
+    d: "Waiting for a real outage to set the target is reactive and confuses measured capability with the business requirement."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final
+  title: "NIST SP 800-160 Vol. 2 Rev. 1, Cyber Resiliency Engineering"
+  checked: '2027-01-01'
+  expect:
+  - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: NIST SP 800-84, Guide to Test, Training, and Exercise Programs
+  checked: '2027-01-01'
+  expect:
+  - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

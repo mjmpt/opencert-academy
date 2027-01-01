@@ -1,0 +1,24 @@
+id: crisc-q-0227
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de Kelsmoor Forwarding puntúa un escenario en el que un atacante explota una falla del escáner en el sistema de gestión del patio para deshabilitar 40 unidades portátiles y detener el despacho en una hora. La tarjeta de puntuación del comité solo enumera la probabilidad anual y la pérdida esperada, y aplaza el escenario durante nueve meses como si fuera un cambio regulatorio lento."
+question: "¿Qué factor de evaluación falta en la revisión del comité?"
+options:
+- id: a
+  text: "La pérdida promedio de todos los escenarios del registro."
+- id: b
+  text: "La cantidad de hallazgos de auditoría abiertos sobre el proceso de despacho."
+- id: c
+  text: "La velocidad a la que el evento puede desarrollarse y el tiempo disponible para responder."
+- id: d
+  text: "La frecuencia publicada por el proveedor para fallas de escáner en el sector y el tiempo promedio entre versiones de parches del escáner."
+explanation:
+  correct: "Un escenario avanza a cierto ritmo, y ese ritmo decide cuánto tiempo tiene la organización para detectarlo y detenerlo. Una falla de escáner que puede detener el despacho en una hora no puede evaluarse solo con la probabilidad anual y la pérdida esperada, porque un ciclo de revisión lento da tiempo a que ocurra la pérdida."
+  wrong:
+    a: "Un promedio de todo el registro oculta el momento de esta ruta. El comité necesita la velocidad propia del escenario y su ventana de respuesta."
+    b: "Los hallazgos de auditoría miden brechas de control. No dicen al comité con qué rapidez este evento podría detener el proceso de despacho."
+    d: "La frecuencia del sector es una entrada para la probabilidad. No dice nada sobre la rapidez con que esta ruta pasa de la explotación a un despacho detenido."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

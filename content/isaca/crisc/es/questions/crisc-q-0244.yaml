@@ -1,0 +1,24 @@
+id: crisc-q-0244
+exam: crisc
+lang: es
+scenario: "Briarhurst Title Insurance califica el riesgo residual de fraude por escritura falsificada como medio con base en una prueba de 2023 de su proveedor de verificación de identidad. El proveedor reemplazó el modelo de coincidencia el trimestre pasado y el volumen de reclamaciones se duplicó, pero el registro sigue citando la prueba antigua como evidencia."
+question: "¿Qué debe recomendar el profesional para la calificación residual?"
+options:
+- id: a
+  text: "Subir la calificación inherente para que la prueba antigua siga siendo válida para el puntaje residual."
+- id: b
+  text: "Tratar la calificación como no respaldada hasta que se prueben el modelo y el volumen actuales."
+- id: c
+  text: "Mantener la calificación porque el control pasó una prueba y no ha fallado desde entonces."
+- id: d
+  text: "Bajar la calificación porque un mayor volumen de reclamaciones da más datos al modelo."
+explanation:
+  correct: "Una calificación residual depende de cómo funciona el control en su forma actual. Una prueba de 2023 cubre otro modelo de coincidencia y una población de reclamaciones más pequeña, así que no puede respaldar la calificación de hoy; el equipo necesita evidencia operativa reciente o debe revelar que la estimación no está verificada."
+  wrong:
+    a: "La calificación inherente describe la exposición antes de la respuesta. Subirla no convertiría la prueba obsoleta en evidencia para el control actual."
+    c: "Que no haya habido fallas desde el cambio no es evidencia de que el nuevo modelo funcione. La prueba antigua es anterior al modelo que el proveedor usa ahora."
+    d: "Más volumen no hace que el modelo sea más eficaz. Cambia la exposición y la población de prueba."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

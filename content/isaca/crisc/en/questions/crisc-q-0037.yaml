@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "Appetite describes the types and amount of risk an organization is willing to accept in pursuit of value. A zero statement forbids every activity that carries uncertainty, which gives teams no way to make trade-offs and no measurable limit."
+  correct: "Appetite describes the kinds and volume of risk an organization will take on in pursuing value. A zero statement forbids every activity that carries uncertainty, which gives teams no way to make trade-offs and no measurable limit."
   wrong:
     a: "The statement is not a tolerance. A tolerance is a threshold for a specific risk; this is an attempt to set the broad appetite itself."
     b: "Matching an industry average does not make an appetite valid. The right level depends on the organization's objectives, capacity, and strategy."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "the types and amount of risk, on a broad level"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "ATT&CK is a knowledge base of adversary tactics and techniques based on real-world observations. It is used to test a model against plausible paths. For identity recovery, the team should pick the techniques that fit the path and ask whether controls or monitoring would detect them."
+  correct: "ATT&CK catalogs adversary tactics and techniques drawn from observations of real activity. It is used to test a model against plausible paths. For identity recovery, the team should pick the techniques that fit the path and ask whether controls or monitoring would detect them."
   wrong:
     a: "ATT&CK is not a control framework. Its entries describe adversary behavior, and the mitigations are references, not a complete control program that can close a model."
     b: "The matrix is broad, but it does not describe this bank's call center process, data, or trust boundaries. It cannot replace a scoped model."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "adversary tactics and techniques based on real-world observations"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

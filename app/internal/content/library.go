@@ -131,6 +131,10 @@ func LoadExams(root string, ids []string) (*Library, error) {
 			}
 			return nil
 		}
+		// The course authoring instructions are not a lesson.
+		if rel == "content/AGENTS.md" {
+			return nil
+		}
 		ext := strings.ToLower(path.Ext(rel))
 		// Shared per-exam visual assets live under content/<vendor>/<exam>/assets/<file>.
 		parts := strings.Split(rel, "/")
@@ -231,6 +235,7 @@ func (lib *Library) inheritTranslations() {
 		if len(q.ObjectiveIDs) == 0 {
 			q.ObjectiveIDs = b.ObjectiveIDs
 		}
+		q.SavedAttemptsOnly = b.SavedAttemptsOnly
 		if q.Type == "" {
 			q.Type = b.Type
 		}
@@ -411,6 +416,9 @@ func (lib *Library) Question(id, lang string) *Question {
 func (lib *Library) QuestionPool(exam string, allowDrafts bool) []*Question {
 	var out []*Question
 	for _, q := range lib.englishByExam[exam] {
+		if q.SavedAttemptsOnly {
+			continue
+		}
 		switch q.Status {
 		case "published":
 			out = append(out, q)
@@ -418,6 +426,18 @@ func (lib *Library) QuestionPool(exam string, allowDrafts bool) []*Question {
 			if allowDrafts {
 				out = append(out, q)
 			}
+		}
+	}
+	return out
+}
+
+// SavedQuestions supplies only reviewed, published items kept for existing
+// attempts. Drafts, retired items and questions awaiting recheck stay out.
+func (lib *Library) SavedQuestions(exam string) []*Question {
+	var out []*Question
+	for _, q := range lib.englishByExam[exam] {
+		if q.SavedAttemptsOnly && q.Status == "published" {
+			out = append(out, q)
 		}
 	}
 	return out

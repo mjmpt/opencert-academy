@@ -1,0 +1,24 @@
+id: crisc-q-0182
+exam: crisc
+lang: es
+scenario: "La junta de cambios de Ashby Building Society revisa un proyecto para reemplazar su sistema de originación de hipotecas. La evaluación de riesgo califica el proyecto como medio en una escala genérica y recomienda aprobarlo con seguimiento. La meta de la junta es reducir el tiempo de aprobación de hipotecas a cinco días el próximo año."
+question: "¿Qué mejora debe hacer el equipo de riesgo en la evaluación?"
+options:
+- id: a
+  text: "Agregar una segunda puntuación genérica del equipo de auditoría interna."
+- id: b
+  text: "Reemplazar la puntuación media por una alta para atraer atención."
+- id: c
+  text: "Listar los proveedores de tecnología del proyecto y las fechas de sus contratos."
+- id: d
+  text: "Mostrar cómo los riesgos del proyecto afectan el compromiso de aprobación en cinco días."
+explanation:
+  correct: "La evaluación responde si el proyecto es de riesgo medio en general, no si amenaza el compromiso de servicio que la junta ha fijado. Exponer cómo los riesgos del proyecto podrían mover la meta de aprobación en cinco días da a la junta una decisión ligada a su objetivo."
+  wrong:
+    a: "Una segunda puntuación genérica repite la misma debilidad. Dos calificaciones no relacionadas tampoco conectan el proyecto con el compromiso de cinco días."
+    b: "Subir la etiqueta cambia el color, no el razonamiento. La junta sigue sin saber nada sobre el efecto en el tiempo de aprobación de hipotecas."
+    c: "Los nombres de proveedores y las fechas son datos del proyecto. No muestran si los riesgos afectan la meta de aprobación o sus hitos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

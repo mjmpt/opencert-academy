@@ -1,0 +1,24 @@
+id: crisc-q-0197
+exam: crisc
+lang: es
+scenario: "El análisis de impacto en el negocio de Kingsport Terminal solo enumera sus servidores y enlaces de red. Durante un ejercicio, el proceso manual de liberación de contenedores falla porque no hay un supervisor de puerta capacitado en turno y los formularios en papel están encerrados en una oficina."
+question: "¿Qué brecha en el análisis revela el ejercicio?"
+options:
+- id: a
+  text: "Se apoyó en un plan de recuperación ante desastres en lugar de un plan de continuidad."
+- id: b
+  text: "Cubrió contratos de proveedores, pero no los clientes de la terminal."
+- id: c
+  text: "Omitió dependencias de personal capacitado y suministros físicos."
+- id: d
+  text: "Fijó el objetivo de tiempo de recuperación demasiado bajo para los servidores."
+explanation:
+  correct: "Un análisis de impacto en el negocio debe identificar los recursos que un proceso necesita, no solo sus sistemas. La solución alternativa fallida muestra que los supervisores capacitados y los formularios en papel eran dependencias críticas ausentes del análisis."
+  wrong:
+    a: "La brecha está en lo que cubrió el análisis, no en qué plan se usó. El ejercicio probó la solución alternativa y encontró recursos faltantes."
+    b: "El escenario no menciona contratos de proveedores ni clientes. Las dependencias faltantes son las personas y los formularios que requiere la solución alternativa."
+    d: "El escenario no describe una meta de recuperación de servidores. La falla ocurrió en el proceso manual que se ejecuta mientras los sistemas están caídos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

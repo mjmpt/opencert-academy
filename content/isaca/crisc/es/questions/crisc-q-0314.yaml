@@ -1,0 +1,24 @@
+id: crisc-q-0314
+exam: crisc
+lang: es
+scenario: "La Oficina del Secretario del Condado de Harrowfield dice que su función de licencias de matrimonio puede tolerar una interrupción de 12 horas porque el personal puede emitir recibos manuscritos. Una revisión de mesa encuentra que solo uno de nueve secretarios ha usado los recibos en papel y que los libros de recibos se guardan en la misma sala del sótano que el rack de servidores que se inundó durante la última tormenta."
+question: "¿Cómo debe tratar el equipo de riesgos la tolerancia del secretario?"
+options:
+- id: a
+  text: "Aceptar la tolerancia porque el secretario electo tiene autoridad para la oficina."
+- id: b
+  text: "Eliminar la función de licencias del BIA hasta que los nueve secretarios estén capacitados."
+- id: c
+  text: "Fijar el objetivo de tiempo de recuperación en 12 horas para que coincida con la tolerancia declarada."
+- id: d
+  text: "Tratar la tolerancia como no probada y ejercitar el proceso en papel antes de confiar en ella."
+explanation:
+  correct: "La estimación se apoya en un recurso alternativo con personal y materiales no probados guardados en la sala que se inundó. El BIA debe registrar la meta como provisional, programar un ejercicio del proceso en papel y mantener la brecha como riesgo hasta que el ejercicio se apruebe."
+  wrong:
+    a: "La autoridad del secretario no hace que el recurso alternativo funcione. El equipo de riesgos debe poner la brecha de evidencia frente al dueño en lugar de aceptar el número."
+    b: "Eliminar la función oculta la exposición. La función de licencias sigue existiendo y necesita una meta mientras se prueba el recurso alternativo."
+    c: "Un objetivo de tiempo de recuperación es una meta de tecnología fijada por debajo de la tolerancia. Fijarlo igual a la tolerancia no deja margen para el proceso no probado."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

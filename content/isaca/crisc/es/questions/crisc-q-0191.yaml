@@ -1,0 +1,24 @@
+id: crisc-q-0191
+exam: crisc
+lang: es
+scenario: "Un periodista llama a un analista de riesgo de Lakemoor Electric por una falla de control mencionada en una presentación pública. El periodista pide los hallazgos de auditoría interna y dice que necesita una respuesta antes de la edición de la noche."
+question: "¿Cómo debe responder el analista?"
+options:
+- id: a
+  text: "Enviar el informe después de quitar los nombres de clientes."
+- id: b
+  text: "Confirmar solo los hallazgos ya impresos en la presentación y nada más."
+- id: c
+  text: "Remitir la solicitud a legal y comunicaciones y no compartir hallazgos."
+- id: d
+  text: "Leer en voz alta los hallazgos clave para no entregar ningún documento."
+explanation:
+  correct: "El código protege la información obtenida durante el trabajo profesional y prohíbe su divulgación a partes inapropiadas. El plazo de un periodista no crea un derecho a los hallazgos internos, así que el analista debe canalizar la solicitud por legal y comunicaciones."
+  wrong:
+    a: "Quitar nombres no autoriza la divulgación de hallazgos de auditoría interna. La redacción no sustituye el canal adecuado."
+    b: "El analista no debe convertirse en la fuente de comentarios sobre una investigación. La respuesta aprobada corresponde a legal y comunicaciones."
+    d: "Decir el contenido igualmente lo divulga a una parte externa. La regla de confidencialidad cubre la información, no solo el papel."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

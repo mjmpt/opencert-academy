@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "NIST describes the Cybersecurity Framework as helping organizations to better understand and improve their management of cybersecurity risk. It provides a structure for organizing outcomes and priorities, and it is voluntary guidance rather than a certificate or a legal shield."
+  correct: "NIST describes the Cybersecurity Framework as a way for organizations to sharpen their grasp of cybersecurity risk and strengthen how they handle it. It provides a structure for organizing outcomes and priorities, and it is voluntary guidance rather than a certificate or a legal shield."
   wrong:
     a: "The framework is not a mandatory audit standard and does not issue a certificate. A certification audit would use a separate scheme with its own rules and assessor."
     b: "The framework is not a product list and does not test vendors against attack techniques. It describes outcomes an organization can use to direct its program."
@@ -39,6 +39,6 @@ sources:
   - "helping organizations to better understand and improve their management of cybersecurity risk"
   - "csf 2.0 resource center"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

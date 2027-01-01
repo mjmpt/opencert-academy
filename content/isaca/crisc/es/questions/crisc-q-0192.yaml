@@ -1,0 +1,24 @@
+id: crisc-q-0192
+exam: crisc
+lang: es
+scenario: "Vantage Telecom paga una bonificación a los gerentes de campo cuando la disponibilidad de la red se mantiene por encima del 99 por ciento. El personal reinicia equipos que fallan para borrar alarmas y deja las interrupciones fuera del registro de incidentes para que la cifra mensual se mantenga."
+question: "¿Qué cambio mejoraría más la información de riesgo que recibe el liderazgo?"
+options:
+- id: a
+  text: "Mover el registro de incidentes a un sistema que los gerentes no puedan editar."
+- id: b
+  text: "Basar la bonificación en el reporte preciso de interrupciones y en las reparaciones completadas."
+- id: c
+  text: "Subir la meta de disponibilidad a 99.9 por ciento para cada región."
+- id: d
+  text: "Exigir a los gerentes enviar una narrativa semanal sobre el estado de la red."
+explanation:
+  correct: "La bonificación premia una cifra limpia de disponibilidad, así que el personal oculta las interrupciones para protegerla. Cambiar la medida para premiar el reporte preciso y las reparaciones completadas elimina la razón para ocultar fallas y da al liderazgo una imagen verdadera."
+  wrong:
+    a: "Bloquear el sistema de registro puede cerrar una ruta de ocultamiento, pero la bonificación sigue premiando el silencio. El incentivo debe cambiar junto con el control."
+    c: "Una meta más alta aumenta la presión sobre la misma cifra. El personal tendría más razones para borrar alarmas y suprimir registros."
+    d: "Una narrativa semanal es otro informe. Sin cambiar lo que se premia, los gerentes pueden describir las mismas interrupciones ocultas."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

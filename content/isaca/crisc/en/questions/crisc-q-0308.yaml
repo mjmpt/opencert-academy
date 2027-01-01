@@ -1,0 +1,44 @@
+id: crisc-q-0308
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Hazelmere Blood Service's threat model for its donor appointment system was approved two years ago. Since then the system began storing scanned donor identity documents and added a mobile check-in flow that uses one-time codes. The model owner asks the security team whether the model still fits the service."
+question: "What should the security team do first?"
+options:
+- id: a
+  text: "Ask the mobile vendor for its penetration test report and attach it as an addendum to the model."
+- id: b
+  text: "Retire the model and write a new one without reviewing the earlier assumptions about the service or its data flows."
+- id: c
+  text: "Keep the model until its annual review because the appointment database has not changed."
+- id: d
+  text: "Update the data flows and trust boundaries for the new document store and check-in path, then revise the threats."
+answer:
+- d
+explanation:
+  correct: "The model was drawn for the earlier design. Storing identity documents adds a sensitive data store, and mobile check-in adds a new entry path, so the team should map those flows, mark the new trust boundaries, and recheck the threats before relying on the model."
+  wrong:
+    a: "A vendor test looks for weaknesses in the app. It is evidence for the model, not a substitute for mapping the new flows and threats."
+    b: "Discarding the earlier work loses the history of what was considered. The existing model should be revised and the changes recorded."
+    c: "The database may be unchanged, but the new document store and mobile check-in change where sensitive data goes and who can reach it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+  - "evaluate threats, vulnerabilities, and risk to create information system risk scenarios"
+- url: https://csrc.nist.gov/glossary/term/threat_modeling
+  title: "NIST Glossary: threat modeling"
+  checked: '2027-01-01'
+  expect:
+  - "a form of risk assessment that models aspects of the attack and defense sides of a logical entity"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

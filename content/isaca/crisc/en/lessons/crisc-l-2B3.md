@@ -35,8 +35,8 @@ sources:
       - "risk register a repository of the key attributes of potential and known it risk issues"
       - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -49,7 +49,7 @@ Calderon Freight acquires a regional rail operator and inherits its risk registe
 
 ## What the register is for
 
-A risk register is the shared record of what could go wrong, what the organization has decided about it, and who is watching. The ISACA glossary calls it a repository of the key attributes of potential and known IT risk issues. NIST describes a central record of current risks and related information for a given scope, and adds that the record should preserve what was understood about those risks over time. The last part is the one most registers lose: they show today's score and forget the reasoning that produced it.
+A risk register is the shared record of what could go wrong, what the organization has decided about it, and who is watching. The ISACA glossary calls the register a store for the main attributes of IT risk issues, both those already known and those that may arise. NIST describes it as a central record of present risks and associated details for a defined scope, and adds that the record should preserve what was understood about those risks over time. The last part is the one most registers lose: they show today's score and forget the reasoning that produced it.
 
 The register is not the risk process itself. Identification, analysis, response, and monitoring all happen in meetings, assessments, and control work. The register is where the outputs are stored so that a decision can be traced, compared, and revisited. If nobody outside the risk team opens it before making a decision, it has become a reporting artifact.
 
@@ -92,9 +92,9 @@ For the warehouse fire, the team finds three rows. One says warehouse fire, one 
 
 ## Rolling system registers into the enterprise view
 
-An enterprise risk profile is only as good as the registers that feed it. NIST IR 8286 focuses on the use of risk registers to set out cybersecurity risk and explains the value of rolling up measures of risk from lower system and organization levels to the enterprise level. NIST IR 8286A supports the development of an enterprise risk register and describes documenting the likelihood and impact of threat events through registers that feed the enterprise risk profile.
+An enterprise risk profile is only as good as the registers that feed it. NIST IR 8286 focuses on how risk registers present cybersecurity risk and explains why it helps to combine measures from systems and organizational units into an enterprise view. NIST IR 8286A supports the development of an enterprise risk register and describes documenting the likelihood and impact of threat events through registers that feed the enterprise risk profile.
 
-Rolling up is not summing scores. If one division scores likelihood on a three-point scale and another on a five-point scale, addition produces a number with no meaning. The rollup needs a common criteria table, a stated time window, and a rule for how many entries a function can contribute. The ISACA glossary describes risk aggregation as integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise. That is a judgment built from mapped entries, not a sum of mismatched numbers.
+Rolling up is not summing scores. If one division scores likelihood on a three-point scale and another on a five-point scale, addition produces a number with no meaning. The rollup needs a common criteria table, a stated time window, and a rule for how many entries a function can contribute. The ISACA glossary describes risk aggregation as the work of combining risk assessments at the corporate level so the enterprise sees its overall risk as a whole. That is a judgment built from mapped entries, not a sum of mismatched numbers.
 
 A practical rollup table has four columns: enterprise risk, contributing local entries, aggregate rating under the common criteria, and the enterprise owner. The aggregate rating is documented with the entries that support it, so a reader can see which local rows produced the enterprise view.
 
@@ -124,6 +124,6 @@ The risk register is the record that supports risk decisions, and this objective
 
 ## Back to Calderon's audit committee
 
-The merged register reaches the audit committee with 268 entries, down from 412. Every row has a named owner and a statement with cause, event, and impact. The top ten is built from a common criteria table, and each top entry lists the local rows that support it. The three warehouse fire rows are one risk with a documented response.
+The merged register retains 351 rows: 290 active entries and 61 closed entries for retired assets. The 61 duplicate pairs were each merged into one row, reducing the original 412 rows to 351; the 61 closures remain in the register for history. Every active entry has a named owner and a statement with cause, event, and impact. The top ten is built from a common criteria table, and each top entry lists the local rows that support it. The three warehouse fire rows are one risk with a documented response.
 
 The head of risk also includes a short page on what changed during the merge: which legacy entries were closed, which scores moved, and which owners accepted the new rating. The committee does not need to read the register to trust it. It can see how the record was built and who stands behind each decision, which is the purpose the register was always meant to serve.

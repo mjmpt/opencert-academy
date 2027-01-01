@@ -31,8 +31,8 @@ sources:
       - "integrated, organization-wide program for managing information security risk"
       - "structured, yet flexible approach for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -45,9 +45,9 @@ Riverton Water Authority's board approved a target state for meter data: reading
 
 ## Two artifacts, two jobs
 
-Enterprise architecture and a technology roadmap are often presented together, and they answer different questions. The ISACA glossary defines enterprise architecture as a description of the fundamental underlying design of the business system components. It is a statement of how the organization is built and how it should be built. A roadmap is a sequenced plan for moving from the current state to the target state.
+Enterprise architecture and a technology roadmap are often presented together, and they answer different questions. The ISACA glossary defines enterprise architecture as a statement of the core design on which an organization's business systems and their components rest. It is a statement of how the organization is built and how it should be built. A roadmap is a sequenced plan for moving from the current state to the target state.
 
-The glossary also defines change management as a holistic and proactive approach to managing the transition from a current to a desired organizational state. A roadmap is where that transition becomes concrete: which changes happen first, what depends on what, who funds each stage, and when the organization decides to continue, pause, or change direction.
+The glossary also defines change management as a broad, forward-looking discipline for steering an organization from where it is today to the state it wants to reach. A roadmap is where that transition becomes concrete: which changes happen first, what depends on what, who funds each stage, and when the organization decides to continue, pause, or change direction.
 
 Confusing the two creates predictable failures. An architecture diagram is treated as a plan, so no one asks who does the work or when. A roadmap is treated as a purchase list, so dependencies and current-state gaps never surface. The risk practitioner keeps the two separate and checks that the roadmap actually closes the gaps the architecture identifies.
 
@@ -86,24 +86,24 @@ The roadmap is not a project schedule with every task. It is a decision tool. A 
 
 COBIT describes governance guidance that helps an enterprise align governance objectives with business priorities and design a governance system around its unique goals, risks and needs. That is the test for a roadmap: does the sequence serve the business priorities, and does it reflect the risks this organization actually carries?
 
-NIST SP 800-39 describes an integrated, organization-wide program for managing information security risk and a structured, yet flexible approach for managing that risk. The roadmap is a natural place to connect the program to delivery. Each initiative should carry the risk it addresses, the risk it introduces, and the evidence that will show whether the treatment worked.
+NIST SP 800-39 describes a single program that spans the whole organization and coordinates how it handles information security risk, together with a structured but flexible way to carry that work out. The roadmap is a natural place to connect the program to delivery. Each initiative should carry the risk it addresses, the risk it introduces, and the evidence that will show whether the treatment worked.
 
 The risk practitioner looks for four things at this stage. First, whether the roadmap is tied to the risk register and the risk profile, not only to a technology refresh calendar. Second, whether dependencies include third parties and supply chain commitments. Third, whether retiring an old system includes data retention, access removal, and contract closure. Fourth, whether the roadmap creates new concentration risk, such as moving several services to one provider in the same window.
 
 ## Worked example: Riverton's meter roadmap
 
-The risk practitioner asks the architecture team to add the current-state inventory and the dependency map. The revised roadmap has four initiatives and two gates.
+The risk practitioner asks the architecture team to add the current-state inventory and the dependency map. The revised roadmap has four initiatives and two gates that appear as risk checkpoints.
 
-| Horizon | Initiative | Gap addressed | Dependency | Risk checkpoint |
+| Horizon | Initiative | Gap addressed | Dependency | Gate and evidence |
 |---|---|---|---|---|
-| Near term | Replace nightly file transfer with managed interface | No monitoring, manual retry | Field network upgrade | Data integrity test and reconciliation report |
-| Near term | Retire the old transfer server | Unsupported operating system | Interface live for two billing cycles | Access removal and media sanitization record |
-| Middle | Migrate billing to supported release | Vendor support ends next year | Interface stable, test environment ready | Rollback test and billing accuracy sample |
-| Longer | Move meter data to cloud platform | Capacity and resilience limits | Contract, identity integration, data residency review | Exit plan and restore test before cutover |
+| Near term | Replace nightly file transfer with managed interface | No monitoring, manual retry | Field network upgrade | Data integrity test and reconciliation report before retirement |
+| Near term | Retire the old transfer server | Unsupported operating system | Interface live for two consecutive weeks | Gate 1: retire only after two consecutive weeks of stable interface readings; record access removal and media sanitization |
+| Middle | Migrate billing to supported release | Vendor support ends next year | Interface stable, test environment ready | Rollback test and billing accuracy sample before change approval |
+| Longer | Move meter data to cloud platform | Capacity and resilience limits | Contract, identity integration, data residency review | Gate 2: approve cutover only after an exit plan and restore test; record the contract and data residency review |
 
-The board now sees a sequence. A slip in the field network upgrade moves the retirement date, the old server cannot be retired until two billing cycles prove the interface, and the cloud move has an exit plan.
+The board now sees a sequence and two explicit gates. Gate 1 holds retirement until the managed interface has two consecutive weeks of stable readings. Gate 2 holds the cloud cutover until the exit plan and restore test are ready. A slip in the field network upgrade moves the retirement date.
 
-The risk practitioner notes that the field network upgrade is already late. The board accepts the roadmap on condition that the interface gate waits for two consecutive weeks of stable readings, turning an assumption into a decision point.
+The risk practitioner notes that the field network upgrade is already late. The board accepts the roadmap on condition that Gate 1 waits for two consecutive weeks of stable readings and Gate 2 requires the exit plan and restore test, turning both assumptions into decision points.
 
 ## Review gates that keep a roadmap honest
 

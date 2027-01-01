@@ -1,0 +1,43 @@
+id: crisc-q-0352
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Larkfield Fitness records precise location every 30 seconds for every member, including when no workout is active. Its privacy notice says location is used only to map running routes."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Limit collection to active workouts and confirm the notice matches the use."
+- id: b
+  text: "Delete accounts older than two years and keep collecting location data."
+- id: c
+  text: "Disclose the practice in a new banner and continue collecting the data."
+- id: d
+  text: "Encrypt the location store and keep the current collection frequency."
+answer:
+- a
+explanation:
+  correct: "The app collects more precise and more continuous location data than the stated purpose requires. Data minimization calls for limiting collection to active workouts, confirming that the notice describes the real use, and reviewing whether older location history should be kept."
+  wrong:
+    b: "Deleting old accounts changes how long data is kept, not why it is collected. The ongoing collection outside the stated purpose remains."
+    c: "A banner may improve notice, but it does not reduce collection that the feature does not need. The privacy risk comes from collecting and using more than the purpose requires."
+    d: "Encryption protects data at rest but does not make unnecessary collection appropriate. The member is still tracked when no workout is active."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf
+  title: "NIST Privacy Framework 1.1, CT.DM-P (PDF p. 35)"
+  checked: '2027-01-01'
+  expect:
+  - "nist privacy framework 1.1"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

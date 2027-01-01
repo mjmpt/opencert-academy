@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: hard
 origin: ai-draft
-scenario: "A holding company combines control assessment results from four subsidiaries into one enterprise heatmap. One subsidiary scores likelihood on a five-point scale, another reports a percentage, and a third excludes low-impact findings from its reports."
+scenario: "Hollowmere Holdings combines control assessment results from three subsidiaries into one enterprise heatmap. One subsidiary scores likelihood on a five-point scale, another reports a percentage, and a third excludes low-impact findings from its reports."
 question: "What is the main risk in presenting the combined heatmap?"
 options:
 - id: a
@@ -43,6 +43,6 @@ sources:
   expect:
   - "analyzing assessment results"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

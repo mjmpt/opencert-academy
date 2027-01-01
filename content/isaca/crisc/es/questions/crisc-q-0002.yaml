@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Pedir a cada equipo que agregue un párrafo sobre la meta de plazos de entrega a su informe actual."
 explanation:
-  correct: "Un programa integrado necesita métodos comunes y un vínculo compartido con los objetivos de misión y de negocio. NIST SP 800-39 describe un programa integrado para toda la organización de gestión del riesgo de seguridad de la información, y eso requiere estimaciones comparables ligadas a las mismas metas."
+  correct: "Un programa integrado necesita métodos comunes y un vínculo compartido con los objetivos de misión y de negocio. NIST SP 800-39 pide un solo programa que abarque toda la organización para gestionar el riesgo de seguridad de la información, y eso requiere estimaciones comparables ligadas a las mismas metas."
   wrong:
     b: "El software compartido estandariza el formato, no el juicio. Los equipos podrían seguir usando escalas distintas y obtener resultados que no se pueden comparar."
     c: "Centralizar las decisiones en el comité de auditoría quita la propiedad al negocio y crea una cola. La integración conecta niveles; no traslada cada decisión a un solo grupo."
     d: "Agregar un párrafo deja las escalas y los métodos separados. El comité seguiría sin poder comparar las evaluaciones."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0189
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk analyst at Briarcliff Securities is asked to sign the quarterly attestation for a backup control. She was on leave for most of the quarter and has not seen the restore test results. Her manager says the team always passes and the attestation is due today."
+question: "What should the analyst do?"
+options:
+- id: a
+  text: "Sign the attestation because the manager confirms the control passed."
+- id: b
+  text: "Review the evidence and sign only if it supports the attestation."
+- id: c
+  text: "Sign it and add a note that she was on leave."
+- id: d
+  text: "Ask the backup operator to sign instead."
+answer:
+- b
+explanation:
+  correct: "The ISACA Code of Professional Ethics calls for objectivity, due diligence, and professional care. Signing an attestation without reviewing the evidence would misstate her basis, so she should check the restore results and sign only if they support the statement."
+  wrong:
+    a: "A manager's assurance is not evidence. The analyst's signature would claim she performed the review, which she did not."
+    c: "A note does not fix the false basis for the signature. The attestation would still state a conclusion she cannot support."
+    d: "The backup operator may be involved in the control and is not independent. The analyst's own duty is to review the evidence or decline to sign."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "disclosure of all significant facts known to them"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

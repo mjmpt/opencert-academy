@@ -1,0 +1,48 @@
+id: crisc-q-0306
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Cressida Freight runs a regional load-booking platform. Its board has set a tolerance of 99.95 percent monthly availability for the service. The engineering team wants to run a new analytics workload on the same database cluster, which would require a monthly maintenance window of about two hours."
+question: "What is the best next step for the risk practitioner?"
+options:
+- id: a
+  text: "Ask the engineering team for a capacity report and close the review when it arrives."
+- id: b
+  text: "Approve the workload because analytics improves planning and the cluster has spare capacity."
+- id: c
+  text: "Reject the proposal because any planned maintenance breaches the availability tolerance."
+- id: d
+  text: "Assess the availability effect against the tolerance and present options to the risk owner."
+answer:
+- d
+explanation:
+  correct: "The tolerance sets the limit, and the proposed monthly two-hour window needs a structured assessment against it. The risk practitioner should model the availability effect, identify design options that avoid or reduce the downtime, and present the residual exposure so the risk owner can decide whether to approve, treat, or reject."
+  wrong:
+    a: "A capacity report is one input, not the whole review. Closing when it arrives skips the tolerance comparison and the decision."
+    b: "A product benefit and spare capacity do not answer the tolerance question. The assessment must show whether the maintenance window keeps availability within the limit."
+    c: "Rejection preempts the risk owner and assumes no design option can avoid the breach. A different maintenance pattern or failover design might keep exposure within tolerance."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: "NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM"
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+- url: https://csrc.nist.gov/glossary/term/risk_tolerance
+  title: "NIST Glossary: risk tolerance"
+  checked: '2027-01-01'
+  expect:
+  - "the level of risk an entity is willing to assume in order to achieve a potential desired result"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

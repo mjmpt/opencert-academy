@@ -1,0 +1,24 @@
+id: crisc-q-0219
+exam: crisc
+lang: es
+scenario: "Un equipo de Quillon Media ha dibujado el diagrama de flujo de datos para un nuevo servicio de facturación de suscripciones. Cada conexión entre la aplicación móvil, la API, la base de datos y el procesador de pagos está marcada como interna y confiable, así que el borrador no enumera amenazas en los límites."
+question: "¿Qué paso de modelado de amenazas omitió el equipo?"
+options:
+- id: a
+  text: "Enumerar cada técnica de adversario en una base de conocimiento pública."
+- id: b
+  text: "Inventariar todo el hardware del entorno de alojamiento por ubicación de rack."
+- id: c
+  text: "Revisar el último informe de prueba de penetración en busca de hallazgos abiertos."
+- id: d
+  text: "Marcar los límites de confianza donde cambia el nivel de confianza o control."
+explanation:
+  correct: "Un diagrama de flujo de datos muestra por dónde se mueven los datos, pero las amenazas se agrupan donde cambia la confianza. Marcar cada límite de confianza entre la aplicación, la API, la base de datos y el procesador de pagos muestra dónde un atacante podría cruzar desde una zona de menor confianza."
+  wrong:
+    a: "Una lista de técnicas es una referencia para rutas de prueba, no un sustituto del análisis de límites. No marca dónde cambia la confianza."
+    b: "Un inventario de hardware describe activos, no cómo se mueven los datos ni dónde cambia el control entre componentes."
+    c: "Una prueba de penetración registra debilidades encontradas en un momento dado. No define los límites de confianza que necesita el modelo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

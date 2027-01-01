@@ -1,0 +1,24 @@
+id: crisc-q-0239
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de Fernhollow Insurance tiene 130 filas con calificaciones, dueños y fechas de revisión, pero sin vínculos entre entradas. Después de una interrupción de un proveedor de nube, la junta pregunta qué entradas dependen de ese proveedor. Los analistas pasan dos días reconstruyendo la lista a partir de correos y contratos."
+question: "¿Qué mejora debe recomendar el profesional para el registro?"
+options:
+- id: a
+  text: "Registrar en cada fila las entradas relacionadas y las dependencias compartidas."
+- id: b
+  text: "Agregar una puntuación numérica a cada fila y ordenar el registro por valor."
+- id: c
+  text: "Mover todos los riesgos de proveedores a un archivo separado fuera del registro."
+- id: d
+  text: "Ordenar el registro por fecha de revisión para que las entradas más antiguas aparezcan primero."
+explanation:
+  correct: "Un registro debe responder las preguntas que un lector le presenta, incluidas cuáles riesgos dependen del mismo proveedor o plataforma. Vincular entradas relacionadas permite a un lector consultar qué riesgos comparten un proveedor después de una interrupción, en lugar de reconstruir la lista a mano."
+  wrong:
+    b: "Una puntuación numérica no muestra qué entradas comparten un proveedor. Ordenar por valor no respondería la pregunta de la junta."
+    c: "Mover los riesgos de proveedores fuera del registro los quita de la vista empresarial y sigue sin dejar vínculos con otras entradas."
+    d: "Ordenar por fecha de revisión cambia el orden. No muestra la dependencia por la que preguntó la junta."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

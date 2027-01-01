@@ -2,6 +2,8 @@
 
 Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
 
+Follow the [course review checklist](course-review.md) for each affected language, including projects outside the content tree. Keep an item inventory separate from reviewer sign-off.
+
 ## Release checklist for a new course or language
 
 1. Keep drafts local. Run `oca check -exam <id> -links` during authoring. Read the actual sources, including the registry pages. Record the date, exam language evidence and any limits. If sources disagree or cannot be verified, keep the vendor value at `to confirm` and mark the corresponding practice field in `practice.estimated`. Explain local choices in every introduction. Separate study groups from official domains. Never predict the wording, emphasis or frequency of exam questions.
@@ -48,8 +50,8 @@ The release gate applies to FOCP and new editions. The frozen list in `app/inter
 - Course introduction: `content/<vendor>/<exam>/<lang>/intro.md`, front matter `exam`, `lang`, `level`, `summary` (one or two sentences, shown on catalog tiles and search), `audience`, `goal`, `topics` (list of 4 to 6), `origin`, `status`, `sources` (the vendor's exam or training page), then a short "what to expect" body. Our own words; the English file needs at least one source. Translated intros include a `domain_names` map keyed by registry domain ID. These headings appear in course outlines, lessons and practice results. Keep the summary, audience, goal, topics and body in the study language.
 - For a translated course, check the rendered exam facts. Short translations in `app/internal/i18n/exam_facts.json` use the exact registry value as the key. Use `*` only for language-neutral dates, codes and numbers. Update the translation when the registry wording changes.
 - Registry `aliases:` (other names people search for) and `practice:` (questions, minutes, scale_min/scale_max or percent, pass, `estimated:` list for values the vendor does not publish, note) are set per exam; see the existing entries.
-- One lesson per registry objective (lessons attach to the objective of their first `objective_ids` entry). At least 3 questions per objective, scenario-based, four options, explanation for the right answer and for each wrong one.
-- Every lesson and question: `origin: ai-draft`, `status: draft`, `review:` block with empty names, at least one source URL on an allowed domain (`app/internal/content/check.go` `AllowedSourceDomains`) with `checked: <today>` and one or more `expect` phrases that really occur on the page (lower-case match on the page text).
+- At least one lesson per registry objective (lessons attach to the objective of their first `objective_ids` entry). At least 3 questions per objective, scenario-based, four options, explanation for the right answer and for each wrong one.
+- Every lesson and question: `origin: ai-draft`, `status: draft`, `review:` block with empty names, at least two sources per lesson and one per question on allowed domains (`app/internal/content/check.go` `AllowedSourceDomains`) with `checked: <today>` and one or more `expect` phrases that really occur on the page (lower-case match on the page text).
 - Translation drafts may start with `id`, `exam`, `lang`, and the translated text (title, summary, body; or scenario, question, options with the **same option ids**, explanation). Technical facts and keys can be inherited from English. New editions require their own status and review records before release. Product names and CLI stay in English; give a localized concept name with the English term in parentheses on first use. pt-br uses "fabricante" for vendor.
 
 ## Helpers

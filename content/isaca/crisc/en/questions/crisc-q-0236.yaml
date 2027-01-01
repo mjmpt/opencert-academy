@@ -1,0 +1,43 @@
+id: crisc-q-0236
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: Foxglove Pharmacy Group's warehouse manager says the order system may lose no more than 15 minutes of picking and dispatch data if it fails. Losing more than that would force staff to rebuild shipment records by hand.
+question: Which target has the warehouse manager set for data loss?
+options:
+- id: a
+  text: A recovery time objective of 15 minutes for the order system.
+- id: b
+  text: A service level of 15 minutes for the warehouse dispatch process.
+- id: c
+  text: A recovery point objective of 15 minutes for the order system.
+- id: d
+  text: A maximum tolerable outage of 15 minutes for the order system.
+answer:
+- c
+explanation:
+  correct: The recovery point objective sets the acceptable amount of data loss, measured in time before the disruption. The manager is describing how much picking and dispatch data can be lost, not how long the system may stay down.
+  wrong:
+    a: A recovery time objective is the target for restoring the service. It does not express the acceptable loss of data.
+    b: A service level describes a commitment about service performance. It is not the term for acceptable data loss.
+    d: Maximum tolerable outage describes how long a function can be unavailable, not how much data can be lost.
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0304
+exam: crisc
+lang: es
+scenario: "La junta de Quillon Software aprueba un presupuesto de seguridad después de revisar el perfil de riesgo empresarial. Más tarde, un analista descubre que el perfil todavía incluye un riesgo de centro de datos cerrado y omite una nueva dependencia de SaaS que aparece en el registro de la subsidiaria. El perfil se copió del año pasado sin reconciliación."
+question: "¿Qué debe hacer el equipo de riesgos para prevenir este defecto en el siguiente ciclo?"
+options:
+- id: a
+  text: "Reconciliar el perfil con los registros de origen, explicar las eliminaciones y documentar supuestos y brechas."
+- id: b
+  text: "Congelar el perfil durante el año para que la junta compare listas idénticas cada trimestre sin ningún cambio."
+- id: c
+  text: "Reemplazar el perfil con el registro de la subsidiaria y eliminar las entradas empresariales."
+- id: d
+  text: "Añadir más decimales a cada calificación para que los cambios pequeños sean visibles."
+explanation:
+  correct: "El perfil depende de registros de origen actualizados y completos. Reconciliar en cada ciclo, explicar las entradas eliminadas o degradadas y declarar supuestos y brechas evita que la junta confíe en exposiciones obsoletas o pierda nuevas dependencias."
+  wrong:
+    b: "Congelar el perfil conserva el error. Un perfil refleja un momento en el tiempo y necesita actualizarse cuando cambia el entorno."
+    c: "El registro de una subsidiaria es una fuente, no la visión empresarial. Reemplazar el perfil elimina las concentraciones y la comparación en todo el grupo."
+    d: "Los decimales añaden precisión falsa a calificaciones ordinales. El defecto es contenido obsoleto y faltante, no la presentación de las puntuaciones."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

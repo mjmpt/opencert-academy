@@ -29,8 +29,8 @@ sources:
     expect:
       - "zero trust assumes there is no implicit trust granted to assets or user accounts"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -45,7 +45,7 @@ Calder Manufacturing is preparing for a certification audit in ten weeks. The ne
 
 A security concept is an idea about how protection works. Confidentiality, integrity, and availability are concepts. Least privilege, defense in depth, and separation of duties are concepts. They guide design, and they do not tell you which product to buy or which control to test.
 
-A framework organizes the work. The NIST Cybersecurity Framework is described as helping organizations to better understand and improve their management of cybersecurity risk. It gives a common structure for outcomes, profiles, and priorities. A framework is not a certification and it does not replace the organization's own risk decisions.
+A framework organizes the work. The NIST Cybersecurity Framework is described as a way for organizations to sharpen their grasp of cybersecurity risk and strengthen how they handle it. It gives a common structure for outcomes, profiles, and priorities. A framework is not a certification and it does not replace the organization's own risk decisions.
 
 A standard states a requirement. A configuration baseline, a password rule, or an encryption profile is a standard. Standards are where concepts become testable. A control is the mechanism that implements the requirement: a configuration setting, a review, a log, a backup, a training module, or a physical barrier.
 
@@ -55,7 +55,7 @@ Calder's spreadsheet collapsed all four into one list. That is why the rows had 
 
 The NIST Cybersecurity Framework has a resource center for version 2.0 and is built around outcomes that an organization can map to its own risks. A team can use it to structure a program, compare current and target states, and brief a board. It does not tell the team that a particular control is sufficient for a particular system.
 
-NIST SP 800-53 Rev. 5 is a catalog of security and privacy controls for information systems and organizations. The publication states that its controls are flexible and customizable and are implemented as part of an organization-wide process to manage risk. That sentence is the key to using it well. The catalog supplies options. The organization supplies the risk context, the tailoring, and the evidence.
+NIST SP 800-53 Rev. 5 is a collection of controls for security and privacy, written for information systems and the organizations that run them. The publication states that its controls can be adjusted and tailored, and that organizations apply them through a risk management process that covers the whole enterprise. That sentence is the key to using it well. The catalog supplies options. The organization supplies the risk context, the tailoring, and the evidence.
 
 Tailoring means deciding which controls apply, which are inherited from a common provider, which are not applicable, and which need a compensating measure. Each decision needs a reason and an owner. A control that is marked not applicable without a reason is a finding, not a decision.
 
@@ -78,22 +78,22 @@ Common controls deserve special attention. If a central identity service enforce
 
 ## Worked example: rebuilding Calder's matrix
 
-The risk team picks one business unit and rebuilds its control view from four risks. The table shows how each row connects a risk to an objective, a control, an owner, and evidence.
+The risk team picks one business unit and rebuilds its control view from four risks. The table connects each risk to an objective, a control, and evidence. The control owner is named in the register for each row.
 
 | Risk | Control objective | Selected control | Type | Evidence |
 |---|---|---|---|---|
 | Vendor remote access is not reviewed | Access is granted only to approved vendors for approved windows | Time-bound remote access with approval ticket | Preventive | Ticket sample and access log |
 | Unauthorized production change | Changes reach production only after approval and testing | Change record with peer review and rollback plan | Preventive and detective | Change records and test results |
-| Backup cannot be restored | Recovery meets the agreed objective | Quarterly restore test with measured time | Detective and corrective | Test report with elapsed time |
-| Shared administrator account | Actions are attributable to a person | Named accounts with privileged session logging | Detective | Session logs and access review |
+| Backup cannot be restored | Recovery meets the agreed objective | Quarterly restore test with measured time | Detective | Test report with elapsed time |
+| Shared administrator account | Actions are attributable to a person | Named accounts with privileged session logging | Preventive and detective | Session logs and access review |
 
-The table does more than list controls. It gives the auditor a path from risk to objective to mechanism to evidence. It also shows where one control covers several risks. The change record supports both the production change risk and the audit trail for the billing system.
+The table does more than list controls. It gives the auditor a path from risk to objective to mechanism to evidence. For the production-change row, the change record and test results let an assessor check whether approval and testing occurred.
 
 The team then reviews the remaining rows. A row that cannot name a risk is either a legal or contractual requirement, which should be labeled as such, or it is clutter. Clutter is not harmless. It consumes owner attention, inflates the evidence request, and hides the controls that matter.
 
 ## Zero trust as a design concept for access controls
 
-Zero trust is a useful example of a concept changing control selection. NIST SP 800-207 states that zero trust assumes there is no implicit trust granted to assets or user accounts based solely on network location or ownership. Access is decided per session, based on identity, device state, and the resource being reached.
+Zero trust is a useful example of a concept changing control selection. NIST SP 800-207 states that under zero trust, an asset or an account receives no automatic trust merely because of where it sits or who owns it. Access is decided per session, based on identity, device state, and the resource being reached.
 
 For Calder, that concept turns a network control into an identity and logging problem. Instead of trusting every device on the plant network, the team asks which users and devices need which application, what proves that the request is legitimate, and what record is kept. A firewall rule may still exist, but it is no longer the only decision point.
 
@@ -105,7 +105,7 @@ A control exists on paper when it is documented. It is implemented when it is co
 
 Evidence should be produced by the control as a normal part of operation. A change ticket, a restore report, an access review, or a log extract is stronger than a narrative written for the audit. Sample selection and test results should show who tested, what was examined, and what was found.
 
-Mappings between frameworks are useful for planning, but they are not proof of equivalence. NIST warns that mappings and crosswalks are not always one to one and that relationship analysis can be subjective. A team that treats a mapping table as a guarantee will overstate its coverage.
+Mappings between frameworks are useful for planning, but they are not proof of equivalence. NIST warns that a mapping or crosswalk rarely lines up exactly, and that judging the relationship can involve subjective calls. A team that treats a mapping table as a guarantee will overstate its coverage.
 
 :::warning A control catalog is not a control environment
 

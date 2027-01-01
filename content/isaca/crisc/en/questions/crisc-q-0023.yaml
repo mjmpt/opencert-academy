@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The ISACA glossary defines the data life cycle as the sequence of steps that data go through, ending with archiving or deletion at the end of useful life. Retirement needs verified sanitization and a record, so the data cannot be recovered from the media."
+  correct: "The ISACA glossary defines the data life cycle as the path data follows from creation to archiving or deletion at the end of useful life. Retirement needs verified sanitization and a record, so the data cannot be recovered from the media."
   wrong:
     a: "Removing the laptops from the register updates an inventory. It does not address the data still on the disks."
     b: "Reformatting and reinstalling an operating system can leave recoverable data. The risk manager needs sanitization that matches the data's sensitivity and a verification record."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "data life cycle the sequence of steps that data go through"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

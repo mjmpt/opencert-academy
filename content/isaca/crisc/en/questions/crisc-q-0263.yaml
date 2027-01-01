@@ -1,0 +1,48 @@
+id: crisc-q-0263
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Oakridge Clinic's imaging servers must match a CIS benchmark profile. A nightly job compares each server to the profile; when it finds a changed setting, it resets the setting and logs the event. The team lead calls the reset a preventive control because the server is back at baseline before morning."
+question: "How should the risk practitioner classify the reset action?"
+options:
+- id: a
+  text: "Corrective, because it restores the approved state after a deviation is found."
+- id: b
+  text: "Preventive, because the server cannot keep a changed setting overnight."
+- id: c
+  text: "Detective, because the comparison identifies which settings changed."
+- id: d
+  text: "Compensating, because the reset replaces a manual configuration review by the team."
+answer:
+- a
+explanation:
+  correct: "The comparison is the detective step. The reset acts after the deviation is found to restore the approved configuration, which is the role of a corrective control. Returning to baseline before morning does not make the reset preventive."
+  wrong:
+    b: "Prevention would stop the changed setting before it took effect. The reset runs after the comparison has already found the deviation."
+    c: "Detection is the comparison that finds the changed setting. The question asks about the reset that follows it."
+    d: "A compensating control substitutes for a primary safeguard that cannot be applied. The reset restores the baseline and does not replace a missing control."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://www.isaca.org/resources/cobit
+  title: "COBIT (ISACA)"
+  checked: '2027-01-01'
+  expect:
+  - "governance objectives"
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: "CIS Benchmarks"
+  checked: '2027-01-01'
+  expect:
+  - "cis benchmarks"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

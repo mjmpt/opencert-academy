@@ -5,8 +5,8 @@ lang: es
 title: "Hojas de ruta de tecnología y arquitectura empresarial: del estado objetivo a la secuencia financiada"
 summary: "Muestra cómo la arquitectura empresarial describe el estado actual y el objetivo, cómo una hoja de ruta de tecnología secuencia la transición y dónde un profesional de riesgos prueba ambos en busca de brechas, dependencias y evidencia."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,9 +18,9 @@ La junta de Riverton Water Authority aprobó un estado objetivo para los datos d
 
 ## Dos artefactos, dos trabajos
 
-La arquitectura empresarial y la hoja de ruta de tecnología responden preguntas distintas. El glosario de ISACA define la arquitectura empresarial como una descripción del diseño fundamental subyacente de los componentes del sistema de negocio. Declara cómo está construida la organización y cómo debería estarlo. Una hoja de ruta es un plan secuenciado para pasar del estado actual al estado objetivo.
+La arquitectura empresarial y la hoja de ruta de tecnología responden preguntas distintas. El glosario de ISACA define la arquitectura empresarial como una declaración del diseño central sobre el que descansan los sistemas de negocio de una organización y sus componentes. Declara cómo está construida la organización y cómo debería estarlo. Una hoja de ruta es un plan secuenciado para pasar del estado actual al estado objetivo.
 
-El glosario define la gestión del cambio como un enfoque holístico y proactivo para gestionar la transición de un estado actual a uno deseado. Una hoja de ruta es donde esa transición se vuelve concreta: qué cambios ocurren primero, qué depende de qué, quién financia cada etapa y cuándo la organización decide continuar, pausar o cambiar de dirección.
+El glosario define la gestión del cambio como una disciplina amplia y prospectiva para guiar a una organización desde donde está hoy hasta el estado al que quiere llegar. Una hoja de ruta es donde esa transición se vuelve concreta: qué cambios ocurren primero, qué depende de qué, quién financia cada etapa y cuándo la organización decide continuar, pausar o cambiar de dirección.
 
 Confundir ambos crea fallas predecibles. Un diagrama de arquitectura se trata como un plan, así que nadie pregunta quién hace el trabajo ni cuándo. Una hoja de ruta se trata como una lista de compras, así que las dependencias y las brechas del estado actual nunca aparecen. El profesional de riesgos los mantiene separados y verifica que la hoja de ruta cierre las brechas que identifica la arquitectura.
 
@@ -59,24 +59,24 @@ La hoja de ruta no es un cronograma con cada tarea. Es una herramienta de decisi
 
 COBIT describe una orientación de gobernanza que ayuda a una empresa a alinear los objetivos de gobernanza con las prioridades de negocio y a diseñar un sistema de gobernanza en torno a sus objetivos, riesgos y necesidades únicos. Esa es la prueba para una hoja de ruta: ¿la secuencia sirve a las prioridades de negocio y refleja los riesgos que esta organización realmente carga?
 
-NIST SP 800-39 describe un programa integrado de toda la organización para gestionar el riesgo de seguridad de la información y un enfoque estructurado pero flexible para gestionar ese riesgo. La hoja de ruta es un lugar natural para conectar el programa con la entrega. Cada iniciativa debe llevar el riesgo que aborda, el riesgo que introduce y la evidencia que mostrará si el tratamiento funcionó.
+NIST SP 800-39 describe un único programa que abarca toda la organización y coordina cómo maneja el riesgo de seguridad de la información, junto con una forma estructurada pero flexible de llevar a cabo ese trabajo. La hoja de ruta es un lugar natural para conectar el programa con la entrega. Cada iniciativa debe llevar el riesgo que aborda, el riesgo que introduce y la evidencia que mostrará si el tratamiento funcionó.
 
 El profesional de riesgos busca cuatro cosas aquí. Primero, si la hoja de ruta está ligada al registro de riesgos y al perfil de riesgo, no solo a un calendario de renovación de tecnología. Segundo, si las dependencias incluyen terceros y compromisos de cadena de suministro. Tercero, si retirar un sistema antiguo incluye retención de datos, eliminación de accesos y cierre de contratos. Cuarto, si la hoja de ruta crea un nuevo riesgo de concentración, como mover varios servicios a un proveedor en la misma ventana.
 
 ## Ejemplo trabajado: la hoja de ruta de medidores de Riverton
 
-El profesional de riesgos pide al equipo de arquitectura agregar el inventario del estado actual y el mapa de dependencias. La hoja de ruta revisada tiene cuatro iniciativas y dos puertas.
+El profesional de riesgos pide al equipo de arquitectura agregar el inventario del estado actual y el mapa de dependencias. La hoja de ruta revisada tiene cuatro iniciativas y dos puertas que aparecen como puntos de control de riesgos.
 
-| Horizonte | Iniciativa | Brecha abordada | Dependencia | Punto de control de riesgos |
+| Horizonte | Iniciativa | Brecha abordada | Dependencia | Puerta y evidencia |
 |---|---|---|---|---|
-| Corto plazo | Reemplazar la transferencia nocturna de archivos por una interfaz gestionada | Sin monitoreo, reintento manual | Actualización de la red de campo | Prueba de integridad de datos e informe de conciliación |
-| Corto plazo | Retirar el servidor de transferencia antiguo | Sistema operativo sin soporte | Interfaz en vivo durante dos ciclos de facturación | Registro de eliminación de accesos y sanitización de medios |
-| Intermedio | Migrar la facturación a una versión compatible | El soporte del proveedor termina el próximo año | Interfaz estable, entorno de pruebas listo | Prueba de reversión y muestra de exactitud de facturación |
-| Largo plazo | Mover los datos de medidores a la plataforma en la nube | Límites de capacidad y resiliencia | Contrato, integración de identidad, revisión de residencia de datos | Plan de salida y prueba de restauración antes del corte |
+| Corto plazo | Reemplazar la transferencia nocturna de archivos por una interfaz gestionada | Sin monitoreo, reintento manual | Actualización de la red de campo | Prueba de integridad de datos e informe de conciliación antes del retiro |
+| Corto plazo | Retirar el servidor de transferencia antiguo | Sistema operativo sin soporte | Interfaz en vivo durante dos semanas consecutivas | Puerta 1: retirar solo después de dos semanas consecutivas de lecturas estables de la interfaz; registrar eliminación de accesos y sanitización de medios |
+| Intermedio | Migrar la facturación a una versión compatible | El soporte del proveedor termina el próximo año | Interfaz estable, entorno de pruebas listo | Prueba de reversión y muestra de exactitud de facturación antes de aprobar el cambio |
+| Largo plazo | Mover los datos de medidores a la plataforma en la nube | Límites de capacidad y resiliencia | Contrato, integración de identidad, revisión de residencia de datos | Puerta 2: aprobar el corte solo después de tener un plan de salida y una prueba de restauración; registrar la revisión del contrato y de residencia de datos |
 
-La junta ahora ve una secuencia. Un retraso en la actualización de la red de campo mueve la fecha de retiro, el servidor antiguo no se puede retirar hasta que dos ciclos de facturación prueben la interfaz, y la migración a la nube tiene un plan de salida.
+La junta ahora ve una secuencia y dos puertas explícitas. La Puerta 1 retiene el retiro hasta que la interfaz gestionada tenga dos semanas consecutivas de lecturas estables. La Puerta 2 retiene el corte a la nube hasta que estén listos el plan de salida y la prueba de restauración. Un retraso en la actualización de la red de campo mueve la fecha de retiro.
 
-El profesional de riesgos señala que la actualización de la red de campo ya está atrasada. La junta acepta la hoja de ruta con la condición de que la puerta de la interfaz espere dos semanas consecutivas de lecturas estables, lo que convierte un supuesto en un punto de decisión.
+El profesional de riesgos señala que la actualización de la red de campo ya está atrasada. La junta acepta la hoja de ruta con la condición de que la Puerta 1 espere dos semanas consecutivas de lecturas estables y que la Puerta 2 exija el plan de salida y la prueba de restauración, lo que convierte ambos supuestos en puntos de decisión.
 
 ## Puertas de revisión que mantienen honesta una hoja de ruta
 

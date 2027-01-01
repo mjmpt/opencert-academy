@@ -1,0 +1,48 @@
+id: crisc-q-0271
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Tamarack Energy's remediation plan reports that all 60 substations received a new firewall configuration. A spot check of 8 sites finds 2 still running the old rule set. The project manager points to the vendor dashboard showing 100 percent complete."
+question: "What should the risk practitioner do next?"
+options:
+- id: a
+  text: "Treat the claim as unverified, test more sites, and keep the plan open with corrective actions."
+- id: b
+  text: "Reduce reported completion to 58 of 60 and close the plan because most sites are done."
+- id: c
+  text: "Accept the dashboard as the system of record and mark the plan complete."
+- id: d
+  text: "Ask the vendor to fix the two sites and close the plan after the vendor confirms the fix in writing."
+answer:
+- a
+explanation:
+  correct: "A dashboard total is a report, not evidence that each site changed. The failed spot check shows the reported completion is unreliable, so the practitioner should widen testing, quantify the gap, and keep the action open until completion is validated."
+  wrong:
+    b: "Closing the plan while most sites may still be unchanged accepts an unverified residual risk. The gap has to be measured before the plan can be closed."
+    c: "The dashboard conflicts with direct evidence from the sites. Accepting it would record completion that the spot check already disproved."
+    d: "Fixing two known sites leaves the rest of the population untested. The vendor's confirmation is not independent evidence that the full population was updated."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk action plans"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "plan of action and milestones"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "risk treatment the process of selection and implementation of measures to modify risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

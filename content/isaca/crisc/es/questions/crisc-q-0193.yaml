@@ -1,0 +1,24 @@
+id: crisc-q-0193
+exam: crisc
+lang: es
+scenario: "El equipo de arquitectura de Stonebridge Bank publica un documento que recomienda configuraciones preferidas de balanceo de carga para cada plataforma. Un proyecto elige una configuración distinta y el auditor pide al equipo presentar una excepción. El documento dice que los equipos deben seguirlo cuando sea práctico."
+question: "¿Cómo debe clasificar el profesional de riesgo este documento?"
+options:
+- id: a
+  text: "Una directriz, porque es recomendada y permite desviaciones."
+- id: b
+  text: "Una política, porque declara la intención general del banco."
+- id: c
+  text: "Un estándar, porque fija configuraciones obligatorias para cada plataforma."
+- id: d
+  text: "Un procedimiento, porque indica a los ingenieros cómo configurar una plataforma."
+explanation:
+  correct: "Una directriz es asesora y permite que un equipo se aparte sin una excepción. Como el documento recomienda configuraciones y dice que los equipos deben seguirlo cuando sea práctico, es orientación y no un estándar obligatorio."
+  wrong:
+    b: "Una política declara intención y autoridad. Este documento es asesoría técnica sobre configuraciones, así que queda por debajo de la capa de política."
+    c: "Un estándar usa términos obligatorios que un evaluador puede probar. Una redacción como cuando sea práctico deja espacio para una opción distinta."
+    d: "Un procedimiento da los pasos para realizar una tarea. Este documento recomienda configuraciones, no una secuencia que un operador deba seguir."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0332
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Quillhaven Stores counts security incidents from branch ticket queues for its monthly risk report. This month the total is 214, up from 180. Before the report goes out, an analyst finds that one payment processor outage was logged by three branches under different ticket numbers, and one branch has not submitted its log."
+question: "What should the analyst do before the report is published?"
+options:
+- id: a
+  text: "Average the branch counts so a single branch cannot distort the enterprise figure."
+- id: b
+  text: "Publish the total with a footnote that some tickets may be duplicates and one branch is missing."
+- id: c
+  text: "Deduplicate the repeated outage and follow up on the missing branch before restating the total."
+- id: d
+  text: "Report 212 incidents after removing the duplicates and leave the missing branch for next month."
+answer:
+- c
+explanation:
+  correct: "The count is an input to a decision, so it has to be complete and accurate first. The three tickets describe one event, and the missing branch log means the population is incomplete. Deduplicate with a documented matching rule, follow up on the missing submission, then publish a restated figure with the method noted."
+  wrong:
+    a: "An average of branch counts is not a valid enterprise total and does not fix the duplicates or the missing submission."
+    b: "A footnote admits two defects without correcting them. The board would still see an inflated and incomplete count."
+    d: "Removing duplicates helps, but publishing while a branch is missing still misstates the total. The gap should be resolved or shown as an incomplete section, not left to next month."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data collection, aggregation, analysis, and validation"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

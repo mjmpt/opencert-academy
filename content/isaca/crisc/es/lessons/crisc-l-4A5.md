@@ -5,8 +5,8 @@ lang: es
 title: "Gestión del ciclo de vida de los datos: de la recolección a la eliminación saneada"
 summary: "Muestra cómo gestionar el riesgo durante toda la vida de los datos, incluida la clasificación, las copias, la información personal, la retención y eliminación, y la evidencia de saneamiento en la eliminación."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,7 +18,7 @@ Una cadena minorista se prepara para migrar su sistema de gestión de pedidos a 
 
 ## El ciclo de vida es más amplio que el almacenamiento
 
-Los datos tienen una vida desde el momento en que se recolectan o generan hasta el momento en que se archivan o eliminan. El glosario de ISACA describe el ciclo de vida de los datos como la secuencia de pasos por los que pasan. Un modelo práctico usa etapas: recolectar, crear o derivar, usar, compartir, almacenar, archivar y eliminar. Cada etapa tiene una pregunta de riesgo y un control.
+Los datos tienen una vida desde el momento en que se recolectan o generan hasta el momento en que se archivan o eliminan. El glosario de ISACA describe el ciclo de vida de los datos como el orden de las etapas por las que pasan los datos. Un modelo práctico usa etapas: recolectar, crear o derivar, usar, compartir, almacenar, archivar y eliminar. Cada etapa tiene una pregunta de riesgo y un control.
 
 La mayoría de los programas de riesgo de datos se centran en el almacenamiento porque allí viven la base de datos y la copia de seguridad. El problema de la minorista muestra por qué eso es demasiado estrecho. El mismo registro de cliente existe en la base de datos de producción, una copia de seguridad, una extracción de marketing y posiblemente un sistema de un proveedor. Cada copia tiene su propia ruta de acceso, periodo de retención y responsable. Si el inventario solo enumera la base de datos, la organización no puede responder con confianza una pregunta de notificación de brecha, una solicitud de acceso del titular o una solicitud de eliminación.
 
@@ -32,11 +32,11 @@ La clasificación también tiene que sobrevivir a las copias. Una extracción co
 
 ## La información personal eleva las apuestas
 
-NIST SP 800-122 aborda la protección de la confidencialidad de la información de identificación personal en los sistemas de información. Declara que la PII debe protegerse contra acceso, uso y divulgación inapropiados, y explica la relación entre confidencialidad y privacidad mediante prácticas de información justas. También recomienda protección basada en el contexto y planes de respuesta para incidentes que involucren PII.
+NIST SP 800-122 aborda cómo mantener confidencial la información de identificación personal (PII) dentro de los sistemas de información. Dice que las organizaciones deben proteger la PII contra acceso, uso o divulgación inapropiados, y explica la relación entre confidencialidad y privacidad mediante prácticas de información justas. También recomienda protección basada en el contexto y planes de respuesta para incidentes que involucren PII.
 
 Dos lecciones de esa guía importan para el ciclo de vida. Primera, la protección se basa en el contexto. Un nombre y una dirección en un directorio público y los mismos campos en un sistema de nómina necesitan un manejo distinto. Segunda, un plan de respuesta a incidentes que no aborda la PII tendrá dificultades cuando los datos afectados se identifiquen tarde. La minorista no puede decir qué clientes estaban en el conjunto de copia de seguridad, así que no puede responder la pregunta de notificación sin una búsqueda amplia y costosa.
 
-El riesgo de privacidad no es idéntico al riesgo de seguridad. El NIST Privacy Framework es una herramienta voluntaria desarrollada con las partes interesadas para ayudar a las organizaciones a identificar y gestionar el riesgo de privacidad mientras protegen la privacidad de las personas. Un sistema puede proteger los datos de atacantes y aun así crear un problema de privacidad al recolectar más de lo que necesita, conservarlo demasiado tiempo o usarlo para un propósito que el aviso nunca describió. El profesional de riesgo debe incluir ambas preguntas: puede alguien acceder a esto que no debería, y debería la organización guardar esto en absoluto.
+El riesgo de privacidad no es idéntico al riesgo de seguridad. El NIST Privacy Framework es una herramienta voluntaria creada con las partes interesadas para que las organizaciones puedan encontrar y manejar el riesgo de privacidad mientras protegen la privacidad de las personas. Un sistema puede proteger los datos de atacantes y aun así crear un problema de privacidad al recolectar más de lo que necesita, conservarlo demasiado tiempo o usarlo para un propósito que el aviso nunca describió. El profesional de riesgo debe incluir ambas preguntas: puede alguien acceder a esto que no debería, y debería la organización guardar esto en absoluto.
 
 ## La retención y la eliminación son decisiones de riesgo
 
@@ -48,7 +48,7 @@ La eliminación debe cubrir cada copia: producción, copias de seguridad, archiv
 
 ## La eliminación necesita evidencia, no un comando de borrado
 
-NIST SP 800-88 Revisión 1 describe el saneamiento de medios como un proceso que hace que el acceso a los datos objetivo en el medio sea inviable para un nivel de esfuerzo determinado. El estándar ayuda a las organizaciones a tomar decisiones prácticas de saneamiento basadas en la confidencialidad de la información.
+NIST SP 800-88 Revisión 2 describe el saneamiento de medios como un proceso que hace inviable el acceso a los datos objetivo del medio para un nivel de esfuerzo determinado. El estándar ayuda a las organizaciones a tomar decisiones de saneamiento basadas en la confidencialidad de la información.
 
 Sobrescribir un disco puede ser suficiente para reutilización interna. La destrucción física puede ser necesaria para medios que contuvieron datos restringidos y salen de la organización. El borrado criptográfico puede ser apropiado para medios cifrados cuando se destruye la clave. La elección depende del tipo de medio, la clasificación de los datos y el destino del activo.
 
@@ -61,7 +61,7 @@ El profesional construye un inventario simple de los datos de clientes, para que
 | Copia | Datos | Regla de retención | Responsable | Acción |
 |---|---|---|---|---|
 | Base de datos de pedidos | Pedidos, nombres, direcciones, datos de tarjeta enmascarados | 7 años para pedidos, 90 días para datos de tarjeta | Gerente de sistemas de pedidos | Purgar datos de tarjeta, confirmar alcance |
-| Conjuntos de copia de seguridad | Imágenes completas de la base de datos | 90 días | Gerente de infraestructura | Verificar vencimiento y prueba de restauración |
+| Conjuntos de copia de seguridad | Imágenes de copia de seguridad de la base de datos de pedidos, incluidos tres conjuntos de servidores dados de baja | 90 días | Gerente de infraestructura | Verificar vencimiento, prueba de restauración, sanear los tres conjuntos huérfanos |
 | Extracción de marketing | Nombres, correo electrónico, números de lealtad | Basada en consentimiento, 24 meses | Operaciones de marketing | Revisar consentimiento, eliminar filas vencidas |
 | Servidores dados de baja | Desconocidos, posiblemente disco completo | Eliminar al retirar | Gerente de activos | Localizar, sanear, registrar evidencia |
 
@@ -81,6 +81,6 @@ Gestionar el riesgo durante toda la vida de los datos significa dar cuenta de ca
 
 ## De vuelta a la migración de la minorista
 
-La migración comienza con el inventario en lugar del trabajo de copia. Los datos de tarjeta se purgan de la base de datos de pedidos y el vencimiento de las copias de seguridad se confirma con una prueba de restauración. El equipo de marketing elimina las filas vencidas y documenta la base de consentimiento para el resto. Los tres servidores se localizan, se sanean y se registran en el registro de activos.
+La migración comienza con el inventario en lugar del trabajo de copia. Los datos de tarjeta se purgan de la base de datos de pedidos y el vencimiento de las copias de seguridad se confirma con una prueba de restauración. El equipo de marketing elimina las filas vencidas y documenta la base de consentimiento para el resto. Los tres conjuntos de copia de seguridad huérfanos se localizan, se sanean y se registran en el registro de activos.
 
 La plataforma nueva recibe solo los datos que el calendario de retención permite. La oficial de protección de datos tiene un mapa de dónde viven los datos restantes y quién es su dueño. La migración tarda dos semanas más y es más estrecha por cinco años de historial de pedidos y los datos de tarjeta vencidos. Esa compensación es el punto de la gestión del ciclo de vida.

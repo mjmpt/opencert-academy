@@ -1,0 +1,24 @@
+id: crisc-q-0243
+exam: crisc
+lang: es
+scenario: "Carrowmore Energy tiene 180 cuentas privilegiadas en su plataforma de facturación. Una nueva revisión trimestral de accesos cubre solo las 20 cuentas de administrador del portal de clientes y ya eliminó 3 cuentas obsoletas. El equipo de riesgos baja la probabilidad de toma de cuentas de alta a media para las 180 cuentas."
+question: "¿Qué corrección corresponde en la evaluación residual?"
+options:
+- id: a
+  text: "Subir la probabilidad para las 20 cuentas revisadas porque la revisión es preventiva."
+- id: b
+  text: "Aplicar la reducción solo a las 20 cuentas revisadas; las otras 160 mantienen la probabilidad más alta."
+- id: c
+  text: "Mantener la calificación más baja para todas las cuentas porque la revisión encontró y eliminó accesos obsoletos."
+- id: d
+  text: "Bajar también la calificación de impacto porque las cuentas eliminadas reducen la pérdida posible."
+explanation:
+  correct: "Una revisión trimestral de accesos es un control detectivo: encuentra y elimina accesos inapropiados después del hecho y acorta la exposición de las cuentas que cubre. La evidencia cubre solo a los 20 administradores del portal, así que aplicar la reducción a las 180 exagera el efecto del control, y la calificación de impacto se mantiene en su nivel inherente."
+  wrong:
+    a: "Una revisión detectiva no impide que se tome una cuenta. Encuentra el problema después, lo que respalda una probabilidad más baja solo donde aplica la revisión."
+    c: "Encontrar tres cuentas obsoletas respalda una reducción para la población revisada. No demuestra que las otras 160 cuentas se revisen o controlen."
+    d: "La revisión detecta accesos indebidos; no cambia lo que cuesta una toma de cuenta. El impacto permanece en su nivel inherente."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

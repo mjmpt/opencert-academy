@@ -1,0 +1,24 @@
+id: crisc-q-0206
+exam: crisc
+lang: es
+scenario: "Elmsworth Clinics está suscrito a un servicio de inteligencia de amenazas que envía alrededor de 300 elementos al mes. Un analista importa cada elemento al registro de riesgos empresariales y califica cada uno como alto porque el proveedor lo etiqueta como urgente. La agenda del comité está llena, y ninguna entrada nombra un servicio, objetivo o decisión de la clínica."
+question: "¿Qué debe recomendar el profesional de riesgo para el registro?"
+options:
+- id: a
+  text: "Informar el conteo mensual de elementos importados para que el comité pueda seguir el crecimiento."
+- id: b
+  text: "Filtrar los elementos del flujo contra los activos y objetivos de la clínica antes de que se conviertan en entradas."
+- id: c
+  text: "Elevar el umbral de calificación alta para que menos elementos importados lleguen al comité."
+- id: d
+  text: "Pedir al equipo de plataforma que fusione el flujo con la base de datos del registro de riesgos local."
+explanation:
+  correct: "La inteligencia externa se convierte en riesgo empresarial solo cuando se conecta con un activo, servicio u objetivo del que depende la organización. Filtrar los elementos contra el parque de la clínica antes de admitirlos mantiene el registro ligado a decisiones en lugar de a la urgencia del proveedor."
+  wrong:
+    a: "Un conteo de elementos importados mide el volumen del flujo. No convierte un titular externo en un riesgo empresarial."
+    c: "Un umbral de calificación filtra por puntaje. Un elemento importado sin vínculo con un servicio de la clínica sigue sin dar al comité nada que decidir."
+    d: "Fusionar bases de datos conserva los mismos elementos. El problema es qué entra al registro, no dónde se almacenan los registros."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

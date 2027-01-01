@@ -5,8 +5,8 @@ lang: es
 title: "Marcos, leyes y contratos: las obligaciones que un programa de riesgos debe respetar"
 summary: "Muestra cómo difieren los requisitos legales, regulatorios, contractuales y de marco, cómo convertir cláusulas contractuales en obligaciones de control y cómo ejecutar una revisión de alineación cuando los requisitos se superponen o cambian."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 :::brief Atlas Pay entra en un nuevo mercado con tres conjuntos de reglas
@@ -65,7 +65,7 @@ El equipo de riesgos de Atlas compara el contrato de cliente, las expectativas d
 
 La columna de decisión es la parte importante. Cuando dos obligaciones difieren, el equipo adopta el requisito más estricto para el control y registra la fuente de cada plazo. No promedia los plazos ni elige el más fácil de cumplir. El registro de obligaciones mantiene la fuente legal, la referencia del contrato y la referencia del marco una junto a otra para que un revisor vea por qué el control está configurado como está.
 
-El equipo también busca conflictos que no se resuelven tomando la regla más estricta. Un contrato puede exigir que los datos permanezcan en un país mientras un regulador exige acceso desde otro. Los términos estándar de un proveedor pueden limitar derechos de auditoría que el contrato de cliente promete. Esos casos van a legal y al responsable del riesgo. El profesional de riesgos documenta el conflicto, las opciones y la decisión. Resolver un conflicto legal no es una decisión de control técnico.
+El equipo también busca conflictos que no se resuelven tomando la regla más estricta. Un contrato puede exigir que los datos permanezcan en un país mientras un regulador exige acceso desde otro. Los términos estándar de un proveedor pueden limitar derechos de auditoría que el contrato de cliente promete. Esos casos van a legal y al dueño del riesgo. El profesional de riesgos documenta el conflicto, las opciones y la decisión. Resolver un conflicto legal no es una decisión de control técnico.
 
 ## Ejecutar la revisión de alineación
 
@@ -86,7 +86,7 @@ Los requisitos se mueven. Un regulador emite nueva orientación, un cliente renu
 
 El primer movimiento es comprobar si el nuevo requisito es realmente nuevo. Muchas actualizaciones cambian la evidencia esperada o el plazo, no el control subyacente. El equipo de Atlas mantiene una asignación de cada requisito a un control para ver rápido el radio de impacto de un cambio.
 
-El segundo movimiento es clasificar el conflicto. Si un requisito es más estricto, adopte el más estricto y documente por qué. Si dos requisitos son mutuamente excluyentes, escale a legal y al responsable del riesgo con las opciones y las consecuencias. Si el requisito no está claro, pida aclaración a la fuente en vez de adivinar en un documento de control.
+El segundo movimiento es clasificar el conflicto. Si un requisito es más estricto, adopte el más estricto y documente por qué. Si dos requisitos son mutuamente excluyentes, escale a legal y al dueño del riesgo con las opciones y las consecuencias. Si el requisito no está claro, pida aclaración a la fuente en vez de adivinar en un documento de control.
 
 El tercer movimiento es actualizar el registro. El registro de obligaciones, la matriz de controles y el registro de riesgos deben coincidir. Una excepción aprobada en un sistema pero ausente en los otros es un hallazgo de auditoría esperando ocurrir. La excepción debe nombrar el requisito, la razón, el control compensatorio, el responsable y la fecha de vencimiento.
 

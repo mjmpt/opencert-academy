@@ -1,0 +1,43 @@
+id: crisc-q-0218
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Rushmere Health's clinics logged 42 infusion pump connectivity failures over 18 months. A firmware update in month 10 reduced failures to 6 in the last 8 months. The finance team asks for an annualized figure to budget for the current year."
+question: "Which estimate is best supported for the current risk?"
+options:
+- id: a
+  text: "Annualize the full 42 failures across 18 months, giving about 28 per year."
+- id: b
+  text: "Annualize the 6 failures in the 8 months after the update, about 9 per year."
+- id: c
+  text: "Use the 6 failures from the last 8 months as the annual estimate without adjustment."
+- id: d
+  text: "Average the two periods and report 12 failures per year."
+answer:
+- b
+explanation:
+  correct: "The firmware change altered the condition behind the failures, so the earlier period no longer describes current risk. Using the 8 months after the update, 6 failures annualize to about 9 per year, with the period and assumption recorded."
+  wrong:
+    a: "The 42 failures span a period before the firmware update. Annualizing them mixes two different operating conditions."
+    c: "Six failures cover 8 months, not a year. Reporting them as an annual count understates the frequency."
+    d: "Averaging the periods blends pre-update and post-update conditions and produces a figure that describes neither."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk analysis a process by which the frequency and magnitude of it risk scenarios are estimated"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0254
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A regional airline stores crew scheduling data with a software vendor that enters administration. The contract has no data return clause, no escrow agreement, and no exit plan. The airline's team learns of the insolvency from a news article."
+question: "Which gap deserves the practitioner's first attention?"
+options:
+- id: a
+  text: "The vendor's annual security questionnaire was completed too late."
+- id: b
+  text: "The airline should have bought cyber insurance for vendor insolvency."
+- id: c
+  text: "The vendor's subcontractors were never listed in the airline's procurement risk file."
+- id: d
+  text: "The contract lacks exit, data return, and continuity terms for the service."
+answer:
+- d
+explanation:
+  correct: "The airline depends on a service that can end without notice. Exit and data return terms, a continuity arrangement, and a plan for retrieving or rebuilding the data are the missing protections when a vendor fails."
+  wrong:
+    a: "The questionnaire measures the vendor's controls, not what happens when the company fails. The insolvency exposes a contract and planning gap."
+    b: "Insurance covers defined financial losses. It does not return the data, keep the scheduling service running, or replace an exit plan."
+    c: "A subcontractor list improves visibility, but it would not solve the airline's inability to recover its data and continue scheduling."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vendor/supply chain risk management
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - business continuity plan (bcp) a plan used by an enterprise to respond to the disruption of critical business processes
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

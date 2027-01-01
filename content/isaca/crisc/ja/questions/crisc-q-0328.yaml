@@ -1,0 +1,24 @@
+id: crisc-q-0328
+exam: crisc
+lang: ja
+scenario: "公益事業者の取締役会がITガバナンスの枠組みとしてCOBITを採用した。規制当局がサイバーセキュリティ基準を発行し、適合の証明を求めた。取締役はCOBITの採用だけで要請を満たせるか最高情報セキュリティ責任者に尋ねた。"
+question: "最も適切な回答はどれか？"
+options:
+- id: a
+  text: "満たせる。COBITは公益事業の規制当局が定め得る統制要件をすべて網羅し、目標も全条項に対応する。"
+- id: b
+  text: "満たせない。COBITはガバナンス目標を定め、適合性は指定された基準で評価する。"
+- id: c
+  text: "各COBIT目標を統制カタログに対応付ければ満たせる。"
+- id: d
+  text: "満たせない。ガバナンスの枠組みは財務報告だけに適用される。"
+explanation:
+  correct: "COBITは取締役会がITを方向付け監督するのに役立つ。規制への適合は、指定された基準の各要件に対する実施証拠で示す。"
+  wrong:
+    a: "あらゆる規制上の統制を列挙したものではない。"
+    c: "対応付けだけでは統制の実施を証明できない。"
+    d: "ITガバナンスは財務報告に限らず全社を対象とする。"
+review:
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+status: published

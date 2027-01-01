@@ -1,0 +1,24 @@
+id: crisc-q-0267
+exam: crisc
+lang: es
+scenario: "Fairmount Grain Cooperative usa una regla automatizada que bloquea pagos a proveedores que faltan en su lista maestra aprobada. El sistema envía por correo un informe mensual de pagos bloqueados. Un evaluador planea inspeccionar un informe y concluir que el control operó eficazmente."
+question: "¿Qué trabajo adicional se necesita antes de que el evaluador pueda llegar a esa conclusión?"
+options:
+- id: a
+  text: "Entrevistar al gerente de cuentas por pagar sobre cómo se configuró la regla de bloqueo y quién aprueba y revisa las excepciones."
+- id: b
+  text: "Revisar la política de la lista maestra de proveedores y confirmar que la lista se revisa cada año."
+- id: c
+  text: "Obtener la guía de implementación del proveedor y verificar que la función de bloqueo tiene licencia."
+- id: d
+  text: "Probar la configuración de la regla y una muestra de pagos liberados, y confirmar que el informe cubre la población completa."
+explanation:
+  correct: "Un informe de pagos bloqueados muestra solo lo que el sistema eligió incluir. El evaluador necesita evidencia de que la regla está configurada como se describe, de que los pagos liberados se verificaron contra la lista maestra y de que la población del informe está completa."
+  wrong:
+    a: "La indagación muestra lo que el gerente sabe sobre la configuración. No prueba que la regla esté configurada ni que haya detectado cada pago no elegible."
+    b: "Una revisión de política confirma el requisito de diseño de la lista maestra. No prueba la regla de bloqueo ni la integridad del informe."
+    c: "Una licencia y una guía de implementación muestran lo que el producto puede hacer. No aportan evidencia de que la regla opere sobre los pagos en alcance."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

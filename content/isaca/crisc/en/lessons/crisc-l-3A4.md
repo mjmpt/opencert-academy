@@ -28,15 +28,15 @@ sources:
     expect:
       - "planning and conducting technical information security tests and examinations, analyzing findings, and developing mitigation strategies"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
 
 :::brief The audit finding that would not close
 
-An internal audit of a retail bank finds 38 privileged accounts without documented owners. The IT team opens a remediation ticket and asks for a two-month exception because the identity platform upgrade is behind schedule. The audit committee asks a different question: which of the 38 accounts are still active, which ones support systems that cannot meet the new policy, and who approved the delay. The bank has one spreadsheet for audit findings, another for policy exceptions, and no record of which exemptions were ever reviewed. Three items marked closed were never retested.
+An internal audit of a retail bank finds 38 privileged accounts without documented owners. The IT team opens a remediation ticket and asks for a 90-day exception for a legacy warehouse terminal that cannot support multifactor authentication and whose replacement is not funded. The audit committee asks a different question: which of the 38 accounts are still active, which ones support systems that cannot meet the new policy, and who approved the delay. The bank has one spreadsheet for audit findings, another for policy exceptions, and no record of which exemptions were ever reviewed. Three items marked closed were never retested.
 
 :::
 
@@ -44,7 +44,7 @@ An internal audit of a retail bank finds 38 privileged accounts without document
 
 Issues, findings, exceptions, and exemptions travel through many of the same meetings, so teams often use the words as if they were interchangeable. They are not, and the difference changes who must approve the item and how it can be closed.
 
-A finding is an observation from an assessment, audit, or technical test that a control or practice does not meet a requirement or expectation. An issue is a problem that requires action, usually confirmed after the finding is validated and assigned to an owner. An exception is a time-bound approval to operate outside a policy, standard, or control requirement, normally with compensating measures and a named risk owner. An exemption is a formal decision that a requirement does not apply to a particular system, or that the organization will not meet it, usually after a documented analysis and approval at a higher level.
+A finding is an observation from an assessment, audit, or technical test that a control or practice does not meet a requirement or expectation. An issue is a problem that requires action, usually confirmed after the finding is validated and assigned to an owner. In the policy this course uses as its example, an exception is a time-bound approval to operate outside a policy, standard, or control requirement, with compensating measures and a named risk owner. An exemption is a documented decision that a requirement does not apply to a particular system, or that the organization will not meet it, after analysis and approval at a higher level. Organizations word these rules differently; what travels is the decision itself: a dated deviation with controls, or a finding that the requirement does not apply.
 
 The words describe different decisions. A finding says "this is what we saw". An issue says "this needs to be fixed". An exception says "we may deviate for now, under these conditions". An exemption says "this requirement is out of scope or will not be met, and here is who accepted that". Mixing them up produces a register where temporary deviations look permanent and permanent decisions look like open tickets.
 
@@ -60,7 +60,7 @@ Assign an issue owner who can change the condition. Record the root cause, not j
 
 An exception is not a way to pause a finding. It is a decision by an authorized person to accept a deviation for a defined period. A usable exception record contains the requirement, the scope, the reason, the compensating controls, the risk owner's acceptance, the approver, the start and end dates, and the condition that ends it early. If the exception is for the identity platform upgrade, the record should say which accounts are covered, what monitoring replaces the missing control, and what happens on the end date if the upgrade slips.
 
-An exemption removes the requirement or confirms that it does not apply. It deserves more scrutiny than an exception because it has no natural expiry. Common grounds are that the system cannot support the requirement, that the requirement conflicts with another obligation, or that the cost is out of proportion to the risk. The approval should come from the policy owner, legal, and the risk committee, and the record should include the analysis, the residual risk, and a review date. An exemption that never returns to the committee is a permanent control gap with a filing number.
+Under this policy an exemption removes the requirement or confirms that it does not apply, so it gets more scrutiny than an exception: it has no natural expiry. Common grounds are that the system cannot support the requirement, that the requirement conflicts with another obligation, or that the cost is out of proportion to the risk. The approval should come from the policy owner, legal, and the risk committee, and the record should include the analysis, the residual risk, and a review date. An exemption that never returns to the committee is a permanent control gap with a filing number.
 
 ## A worked example: classifying four open items
 
@@ -107,4 +107,4 @@ The most common failure in this area is an exception that becomes permanent by r
 
 ## Back to the bank's privileged accounts
 
-The bank classifies the four items, retests the two fixes, and puts the exception and the exemption in front of the right approvers. The privileged account inventory is cleaned up and a rule now assigns an owner at creation. The warehouse terminal stays isolated under a 90-day exception with daily log review. The payroll exemption goes to the policy owner, legal, and the risk committee with a review date. The audit committee sees one register instead of three spreadsheets, and for the first time it can tell which open items are temporary, which are accepted, and which are waiting for a fix.
+The bank classifies the four items, retests the two fixes, and puts the exception and the exemption in front of the right approvers. The privileged account inventory is cleaned up and a rule now assigns an owner at creation. The warehouse terminal stays isolated under a 90-day exception with daily log review. The payroll exemption goes to the policy owner, legal, and the risk committee with a review date. The audit committee sees one register instead of two spreadsheets, and for the first time it can tell which open items are temporary, which are accepted, and which are waiting for a fix.

@@ -1,0 +1,43 @@
+id: crisc-q-0325
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Fenmarsh Hospital Group's vendor office presents 40 assessments to the board, each marked low risk. The chief risk officer notes that the patient portal, the e-prescribing gateway, and the payment service all rely on the same identity provider and the same cloud region, and no entry mentions either dependency."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Log the shared identity provider and cloud region as a concentration risk with an owner and exit plan."
+- id: b
+  text: "Close the three vendor assessments because each vendor passed its own review."
+- id: c
+  text: "Ask each vendor to complete a longer questionnaire about its own staff and controls."
+- id: d
+  text: "Move the three services to separate contracts without changing the shared architecture or the underlying providers."
+answer:
+- a
+explanation:
+  correct: "Each assessment covers one vendor and misses the shared dependency. One outage or compromise at the identity provider or cloud region could interrupt three critical services at once, so the concentration needs its own register entry, owner, and fallback plan."
+  wrong:
+    b: "The individual reviews passed, but none examined the dependency the three services share. Closing them leaves the concentration invisible."
+    c: "A longer questionnaire asks each vendor about its own controls. It does not reveal that three critical services depend on one provider and one region."
+    d: "Changing contracts does not change the technical architecture. The services would still share the same identity provider and region."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: "NIST SP 800-161 Rev. 1 Update 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations"
+  checked: '2027-01-01'
+  expect:
+  - "decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

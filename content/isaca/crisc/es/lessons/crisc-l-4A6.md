@@ -5,8 +5,8 @@ lang: es
 title: "Gestión de portafolio y proyectos: financiar el trabajo de riesgo en el lugar correcto"
 summary: "Muestra cómo las decisiones de portafolio, programa y proyecto determinan qué riesgos reciben financiamiento, y cómo mantener intactos la propiedad del riesgo y la evidencia de control en la entrega en cascada y ágil."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -28,30 +28,30 @@ A nivel de proyecto, pregunte si el registro de riesgos es real y si las accione
 
 El tratamiento del riesgo no es gratuito. Un proyecto de control, un programa de automatización de parches, una limpieza de datos y un reemplazo de proveedor compiten con proyectos de ingresos por el mismo capital y los mismos equipos de entrega. Si el trabajo de riesgo no está en el portafolio, se financia con el presupuesto operativo de alguien hasta que ese presupuesto se agota, o no se financia en absoluto.
 
-Una vista práctica del portafolio agrega tres columnas: el riesgo abordado, el responsable del riesgo y la consecuencia de no financiar. La última cambia la conversación. "Este proyecto reduce el riesgo" es fácil de aplazar. "Si se aplaza, la sala de control mantiene acceso de un solo factor y el responsable del riesgo acepta esa exposición por escrito" es una decisión.
+Una vista práctica del portafolio agrega tres columnas: el riesgo abordado, el dueño del riesgo y la consecuencia de no financiar. La última cambia la conversación. "Este proyecto reduce el riesgo" es fácil de aplazar. "Si se aplaza, la sala de control mantiene acceso de un solo factor y el dueño del riesgo acepta esa exposición por escrito" es una decisión.
 
-| Proyecto | Caso de negocio | Riesgo abordado | Responsable del riesgo | Si se aplaza |
+| Proyecto | Caso de negocio | Riesgo abordado | Dueño del riesgo | Si se aplaza |
 |---|---|---|---|---|
 | Aplicación móvil para clientes | Crecimiento de ingresos | Depende de una plataforma de identidad envejecida | Director digital | El lanzamiento se retrasa o hereda el riesgo de la plataforma |
 | Reemplazo de dispositivos de red | Evitación de costos | Dispositivos al final de su vida útil sin soporte del proveedor | Gerente de infraestructura | El riesgo de falla crece cada trimestre |
-| Autenticación multifactor para la sala de control | Cumplimiento y seguridad | Acceso de un solo factor a tecnología operativa | Director de operaciones | Exposición aceptada por operaciones |
+| Autenticación multifactor para la sala de control | Evitación de costos (seguridad y cumplimiento) | Acceso de un solo factor a tecnología operativa | Director de operaciones | Exposición aceptada por operaciones |
 | Limpieza de retención de datos | Evitación de costos | Los registros antiguos amplían el alcance de una brecha | Oficial de protección de datos | El costo de brecha y el alcance de divulgación siguen altos |
 
-La clasificación cambia cuando la dependencia y el responsable del riesgo son visibles. La aplicación móvil no puede aprobarse sin una decisión sobre la plataforma de identidad. El proyecto de acceso a la sala de control sube porque el responsable del riesgo está dispuesto a declarar la exposición por escrito. La gestión de portafolio hace explícitas esas compensaciones.
+La clasificación cambia cuando la dependencia y el dueño del riesgo son visibles. La aplicación móvil no puede aprobarse sin una decisión sobre la plataforma de identidad. El proyecto de acceso a la sala de control sube porque el dueño del riesgo está dispuesto a declarar la exposición por escrito. La gestión de portafolio hace explícitas esas compensaciones.
 
 ## Gestión de proyectos: el registro de riesgos tiene que usarse
 
 Un registro de riesgos de proyecto que se crea para el acta constitutiva y nunca se revisa es un documento, no un control. Un proceso de riesgo de proyecto que funciona tiene entradas con una causa, un evento, un efecto, un responsable, una respuesta y una fecha. Se revisa con una cadencia que coincide con el ritmo del proyecto. En un proyecto en cascada, puede ser una reunión semanal. En un proyecto ágil, puede ser un punto fijo en la planificación y la revisión.
 
-Dos fallas son comunes. El registro solo enumera amenazas al cronograma y al presupuesto, no amenazas al entorno de control. Un proyecto puede entregar a tiempo y dejar una plataforma sin parches o un control sin probar. O el responsable del riesgo no tiene autoridad para financiar la respuesta, lo que convierte la entrada en una observación en lugar de un responsable.
+Dos fallas son comunes. El registro solo enumera amenazas al cronograma y al presupuesto, no amenazas al entorno de control. Un proyecto puede entregar a tiempo y dejar una plataforma sin parches o un control sin probar. O el dueño del riesgo no tiene autoridad para financiar la respuesta, lo que convierte la entrada en una observación en lugar de un responsable.
 
-NIST SP 800-53 Revisión 5 proporciona un catálogo de controles de seguridad y privacidad para sistemas de información y organizaciones y señala que los controles son flexibles y personalizables. Los proyectos seleccionan y adaptan controles, y el proceso de riesgo debe registrar por qué y quién aceptó el riesgo residual.
+NIST SP 800-53 Revisión 5 ofrece una colección de controles que cubren seguridad y privacidad, pensada para usarse en sistemas de información y en las organizaciones que los operan, y señala que los controles son flexibles y personalizables. Los proyectos seleccionan y adaptan controles, y el proceso de riesgo debe registrar por qué y quién aceptó el riesgo residual.
 
 ## Agile cambia la cadencia, no la responsabilidad
 
 Agile es un enfoque de entrega en el que el trabajo se divide en fases cortas, el cliente participa de cerca y los planes se reevalúan con frecuencia. El glosario de ISACA incluye agile with scrum, un marco en el que equipos pequeños dividen el trabajo en sprints con tiempo limitado y rastrean el progreso.
 
-No elimina la necesidad de un responsable del riesgo, un requisito de control o evidencia. El profesional de riesgo se adapta de cuatro maneras:
+No elimina la necesidad de un dueño del riesgo, un requisito de control o evidencia. El profesional de riesgo se adapta de cuatro maneras:
 
 1. Poner criterios de aceptación de seguridad y control en la definición de terminado para que una historia no esté completa sin ellos.
 2. Mantener los elementos de riesgo en el mismo backlog que el trabajo de entrega, con un responsable y una fecha de revisión, para que el trabajo de riesgo sea visible y priorizado.
@@ -80,7 +80,7 @@ No. Un registro de riesgos sin responsables y sin respuestas es una lista, no un
 
 :::exam-lens Conectar las decisiones de portafolio y proyecto con el riesgo
 
-La gestión de portafolio y proyectos se conecta con las decisiones de riesgo mediante el financiamiento, la propiedad y la aceptación. Compruebe que puede separar un riesgo de proyecto de un riesgo de concentración del portafolio, un programa de un portafolio, la aceptación del propietario del producto de la aceptación del responsable del riesgo, y la cadencia ágil de la responsabilidad ágil. Un escenario puede describir trabajo de riesgo sin financiamiento, un registro de proyecto sin responsables o una dependencia que solo aparece al ver dos proyectos juntos. La decisión suele ser hacer visible el riesgo en el nivel donde están el dinero y la autoridad, asignar el responsable correcto y registrar la aceptación. Las confusiones comunes incluyen tratar el portafolio como una lista de proyectos más grande, tratar a un equipo ágil como exento de evidencia de control y tratar una clasificación media como sustituto de una respuesta.
+La gestión de portafolio y proyectos se conecta con las decisiones de riesgo mediante el financiamiento, la propiedad y la aceptación. Compruebe que puede separar un riesgo de proyecto de un riesgo de concentración del portafolio, un programa de un portafolio, la aceptación del propietario del producto de la aceptación del dueño del riesgo, y la cadencia ágil de la responsabilidad ágil. Un escenario puede describir trabajo de riesgo sin financiamiento, un registro de proyecto sin responsables o una dependencia que solo aparece al ver dos proyectos juntos. La decisión suele ser hacer visible el riesgo en el nivel donde están el dinero y la autoridad, asignar el responsable correcto y registrar la aceptación. Las confusiones comunes incluyen tratar el portafolio como una lista de proyectos más grande, tratar a un equipo ágil como exento de evidencia de control y tratar una clasificación media como sustituto de una respuesta.
 
 :::
 

@@ -1,0 +1,24 @@
+id: crisc-q-0321
+exam: crisc
+lang: es
+scenario: "Mowbray Logistics asigna un dueño del riesgo y un dueño del control para el robo de carga en sus depósitos regionales. El dueño del riesgo es el director de operaciones de almacén, y el dueño del control gestiona los sistemas de seguridad. El equipo de auditoría pide a los dos gerentes describir sus deberes en una frase cada uno."
+question: "¿Qué par de responsabilidades es correcto?"
+options:
+- id: a
+  text: "El dueño del riesgo acepta la exposición residual al robo; el dueño del control mantiene y prueba las cámaras y los lectores de insignias."
+- id: b
+  text: "El dueño del riesgo configura los ajustes de retención de las cámaras; el dueño del control firma la aceptación de pérdida por robo y reporta ambos al comité de auditoría."
+- id: c
+  text: "El dueño del riesgo prueba las reglas de los lectores de insignias; el dueño del control reporta al comité de auditoría."
+- id: d
+  text: "El dueño del riesgo aprueba el presupuesto de seguridad; el dueño del control acepta el riesgo residual de robo."
+explanation:
+  correct: "El dueño del riesgo decide si el negocio puede cargar la exposición restante al robo. El dueño del control responde por el diseño, la operación y la evidencia del control, lo que incluye mantener y probar las cámaras y los lectores de insignias."
+  wrong:
+    b: "Esto intercambia los roles. El dueño del riesgo toma la decisión de riesgo, mientras que el dueño del control opera y prueba el control."
+    c: "Probar las reglas de los lectores de insignias es trabajo de control, no un deber de propiedad del riesgo. Reportar al comité de auditoría no define ninguno de los dos roles."
+    d: "Aprobar un presupuesto puede ser parte de una decisión de riesgo, pero el dueño del control no puede aceptar el riesgo residual en nombre del negocio."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

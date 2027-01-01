@@ -1,0 +1,43 @@
+id: crisc-q-0240
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Glenmara Housing Partnership has 70 register entries marked closed. An auditor samples 15 and finds no test result, acceptance record, or closure reason. Some were closed when the project that owned the response ended, others when a manager left. The audit committee asks what control to add."
+question: "What should the practitioner recommend for closing entries?"
+options:
+- id: a
+  text: "Restrict closure to the risk team so business units cannot close rows."
+- id: b
+  text: "Reopen every closed entry and rescore it under the current criteria."
+- id: c
+  text: "Define exit criteria for each status and require evidence before closure."
+- id: d
+  text: "Delete closed entries after one year so the register stays short."
+answer:
+- c
+explanation:
+  correct: "A status change is a decision that should rest on evidence. Without exit criteria and a record such as a test result, an acceptance, or a merge reference, the register cannot show why an entry left the active list or who decided it."
+  wrong:
+    a: "Centralizing closure would stop business units from hiding rows, but it would not create the evidence or criteria the auditor found missing."
+    b: "Reopening every entry treats all closures as wrong. Some may be sound; the control is to require evidence for each one."
+    d: "Deleting by age removes the decision trail and may drop risks that are still open. The gap is how entries close, not how old they are."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk register
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: 'NIST Glossary: risk register'
+  checked: '2027-01-01'
+  expect:
+  - a repository of risk information including the data understood about risks over time
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0183
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Calder Valley Water began a billing platform upgrade to support a planned expansion into a neighboring district. The regulator has now rejected that expansion, but the upgrade contract is signed and the team asks whether to continue. The board has set a new goal to cut leak repair times instead."
+question: "What should the risk practitioner advise the board to do?"
+options:
+- id: a
+  text: "Continue the upgrade because the contract cannot be changed."
+- id: b
+  text: "Reassess the business case against current goals before continuing."
+- id: c
+  text: "Keep the project and add the leak goal to its charter."
+- id: d
+  text: "Close the risk register until the next annual planning cycle."
+answer:
+- b
+explanation:
+  correct: "A treatment approved under an old objective can lose its rationale when the objective changes. The board should see whether the upgrade still supports a current goal, such as the leak repair target, before committing more money to it."
+  wrong:
+    a: "A signed contract is a constraint, not a reason. The board still needs to know whether the remaining spend serves a current objective."
+    c: "Adding a new label to the charter does not make the platform relevant to leak repair. The mismatch between the project and the goal remains."
+    d: "Freezing the register leaves other risks unmanaged. The question is whether this project still earns its funding, not whether risk work should stop."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "strategy, goals, and objectives"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "integrated, organization-wide program for managing information security risk"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "unique goals, risks and needs"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

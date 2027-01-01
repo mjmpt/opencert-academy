@@ -26,8 +26,8 @@ sources:
       - "controls are flexible and customizable"
       - "program management"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -56,7 +56,7 @@ A practical portfolio view adds three columns: the risk addressed, the risk owne
 |---|---|---|---|---|
 | Customer mobile app | Revenue growth | Depends on aging identity platform | Chief digital officer | Launch slips or inherits the platform risk |
 | Network device replacement | Cost avoidance | End-of-life devices without vendor support | Infrastructure manager | Failure risk grows each quarter |
-| Multi-factor authentication for control room | Compliance and safety | Single-factor access to operational technology | Operations director | Exposure accepted by operations |
+| Multi-factor authentication for control room | Cost avoidance (safety and compliance) | Single-factor access to operational technology | Operations director | Exposure accepted by operations |
 | Data retention cleanup | Cost avoidance | Old records widen breach scope | Data protection officer | Breach cost and disclosure scope stay high |
 
 The ranking changes when the dependency and the risk owner are visible. The mobile app cannot be approved without a decision on the identity platform. The control room access project moves up because the risk owner is willing to state the exposure in writing. Portfolio management makes those trade-offs explicit.
@@ -67,7 +67,7 @@ A project risk register that is created for the charter and never reviewed is a 
 
 Two failures are common. The register lists only threats to schedule and budget, not threats to the control environment. A project can deliver on time and leave an unpatched platform or untested control. Or the risk owner has no authority to fund the response, which makes the entry an observation rather than an owner.
 
-NIST SP 800-53 Revision 5 provides a catalog of security and privacy controls for information systems and organizations and notes that the controls are flexible and customizable. Projects select and tailor controls, and the risk process should record why, and who accepted the residual risk.
+NIST SP 800-53 Revision 5 offers a collection of controls covering security and privacy, intended for use across information systems and the organizations that run them, and notes that the controls are flexible and customizable. Projects select and tailor controls, and the risk process should record why, and who accepted the residual risk.
 
 ## Agile changes the cadence, not the accountability
 

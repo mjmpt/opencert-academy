@@ -1,0 +1,48 @@
+id: crisc-q-0318
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Marchwater Bank rates the inherent risk of fraudulent small business loan applications as high. A new document verification service is live and was tested on 80 known fraud cases, finding six exceptions. The project team uses the test result to report residual risk as low and inside tolerance."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Accept the low residual rating because the service worked as designed in most of the test cases."
+- id: b
+  text: "Record the residual estimate as provisional, investigate the exceptions, and widen the evidence base."
+- id: c
+  text: "Raise the inherent rating to reflect the exceptions found during the control test."
+- id: d
+  text: "Remove the risk from the register because the verification service is now live."
+answer:
+- b
+explanation:
+  correct: "Six exceptions in a test sample mean the control's operating evidence is incomplete. The residual estimate should stay provisional until the exceptions are understood, with the risk kept in the register under an owner and review date."
+  wrong:
+    a: "A mostly successful test does not justify a low residual rating while exceptions remain unexplained. The rating needs evidence across the control's actual operation."
+    c: "The inherent rating describes exposure before the response. Test exceptions inform the residual estimate, not the inherent score."
+    d: "A live control reduces risk but does not remove it. Closing the entry loses the residual exposure and the evidence behind the rating."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - residual risk the remaining risk after management has implemented a risk response
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

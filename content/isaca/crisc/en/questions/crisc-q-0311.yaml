@@ -1,0 +1,44 @@
+id: crisc-q-0311
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Marlbrook General Hospital's risk team writes a scenario for its medication ordering system: an attacker uses a stolen clinician account to change dosages for a group of patients. The scenario names the actor, the path, the asset, and the harm, but the committee cannot tell how fast it would unfold or when anyone would notice. The risk manager asks what to add."
+question: "Which element would best complete the scenario for the committee?"
+options:
+- id: a
+  text: "A list of every threat actor group known to target hospitals."
+- id: b
+  text: "The name of the vendor that supplies the ordering system."
+- id: c
+  text: "The timeframe for the change and the point at which it would be detected."
+- id: d
+  text: "A single likelihood label with no supporting rationale or evidence."
+answer:
+- c
+explanation:
+  correct: "A scenario needs a timeframe and a consequence the committee can picture. Stating how quickly the dosage changes would occur and when monitoring would raise an alert lets the committee judge velocity and decide whether current detection is fast enough."
+  wrong:
+    a: "A list of actor groups adds background but no path, timing, or consequence for this system. It would lengthen the scenario without making it testable."
+    b: "The vendor name identifies a supplier. It does not describe the event, its speed, or the chance of noticing it."
+    d: "A likelihood label is an estimate placed on the scenario. It does not tell the committee how fast the event moves or when it becomes visible."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk scenario development and evaluation"
+  - "evaluate threats, vulnerabilities, and risk to create information system risk scenarios"
+- url: https://www.isaca.org/resources/it-risk
+  title: IT Risk Resources (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "the use of risk scenarios can enhance the risk management effort by helping the risk team understand and explain risk to business process owners and other stakeholders"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

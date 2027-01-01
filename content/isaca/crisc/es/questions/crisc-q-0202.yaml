@@ -1,0 +1,24 @@
+id: crisc-q-0202
+exam: crisc
+lang: es
+scenario: "Hollinwood Logistics descubre alrededor de 20 nuevas instancias de nube cada mes mediante escaneo de red. El registro de activos se actualiza cada trimestre, y la gerente de riesgo duda de que cada host descubierto tenga a alguien responsable. Quiere una medida para la próxima reunión del comité de riesgo."
+question: "¿Qué medida muestra mejor si los activos descubiertos tienen dueño y valoración?"
+options:
+- id: a
+  text: "El porcentaje de registros existentes que pasaron una verificación de calidad de campos."
+- id: b
+  text: "El número total de registros de activos que contiene el registro al cierre del trimestre."
+- id: c
+  text: "La proporción de hosts descubiertos con un dueño nombrado y una calificación de criticidad."
+- id: d
+  text: "El conteo de instancias de nube solicitadas por el portal de aprovisionamiento."
+explanation:
+  correct: "La integridad de la propiedad es la brecha. Contar registros o revisar la calidad de campos de registros que ya existen no dice nada sobre hosts descubiertos que nunca recibieron dueño ni calificación de criticidad."
+  wrong:
+    a: "Las verificaciones de calidad de campos prueban registros que ya están en el registro. No encuentran hosts descubiertos a los que les falta dueño o calificación."
+    b: "Un total puede subir mientras los hosts descubiertos siguen sin dueño. No mide la cobertura del parque descubierto."
+    d: "Las solicitudes de aprovisionamiento capturan solo una ruta a producción. Las instancias creadas por plantillas o contratistas omiten ese portal."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

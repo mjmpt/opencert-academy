@@ -25,8 +25,8 @@ sources:
       - "planning and conducting technical information security tests and examinations, analyzing findings, and developing mitigation strategies"
       - "finding vulnerabilities in a system or network and verifying compliance with a policy or other requirements"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -39,7 +39,7 @@ Halcyon Credit Union's internal audit team tests the manual approval required fo
 
 ## What a control test has to establish
 
-A control test answers two separate questions. Does the control, as designed, address the risk it was selected for? Did it operate that way across the period under review? NIST SP 800-53A provides a methodology and set of procedures for conducting assessments of security and privacy controls, and it notes that assessment procedures are executed at various phases of the system development life cycle. The phrase at various phases is practical: a control can be tested during design, before go-live, or during operation, and the evidence you need changes with the phase.
+A control test answers two separate questions. Does the control, as designed, address the risk it was selected for? Did it operate that way across the period under review? NIST SP 800-53A supplies a method and a collection of procedures for assessing security and privacy controls, and it notes that assessment procedures run at various points in the system development life cycle. The phrase at various phases is practical: a control can be tested during design, before go-live, or during operation, and the evidence you need changes with the phase.
 
 For Halcyon, the risk is unauthorized or fraudulent wire transfers. The control is approval by an authorized person before release. The first test established neither question. It confirmed that the supervisor knew the policy, which is useful context but not evidence that 25 transfers were approved. The second review found the opposite: a sample of actual files showed the control did not always operate.
 

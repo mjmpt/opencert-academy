@@ -1,0 +1,24 @@
+id: crisc-q-0367
+exam: crisc
+lang: es
+scenario: "Una evaluación de un control de aprobación de pagos en Brindlewood Credit Union muestrea 40 transacciones. Tres carecen de evidencia de aprobación. La descripción del control exige aprobación antes de la liberación, y la norma exige ampliar la muestra si la tasa de aprobación es inferior al 90 por ciento. Toda excepción debe investigarse sea cual sea la tasa. El dueño del negocio argumenta que el control es eficaz porque 37 de 40 aprobaron."
+question: "¿Cuál es la mejor conclusión que debe registrar el profesional de riesgos?"
+options:
+- id: a
+  text: "La eficacia operativa no está demostrada; analizar las excepciones y registrar una deficiencia si el control no operó como se diseñó."
+- id: b
+  text: "El diseño del control es ineficaz porque un umbral que permite tres fallas en 40 transacciones es demasiado débil."
+- id: c
+  text: "Las excepciones son ruido de muestreo de una muestra pequeña y se pueden cerrar sin más análisis ni cambio al control."
+- id: d
+  text: "El control es eficaz porque 37 de 40 transacciones aprobaron, lo que está por encima del umbral del 90 por ciento fijado para este control, así que no se necesita más análisis."
+explanation:
+  correct: "Una tasa de aprobación no es la conclusión. Incluso por encima del umbral del 90 por ciento, el evaluador tiene que analizar las tres excepciones: ¿faltaban aprobaciones, se guardaban en otro lugar o se realizaron después de la liberación? Si el control no operó como se diseñó, el resultado es una deficiencia operativa, y el profesional de riesgos la registra con el efecto sobre el riesgo. La orientación de evaluación trata el análisis de los resultados de evaluación como parte del método, no como un paso opcional."
+  wrong:
+    b: "El diseño establece un requisito claro, aprobación antes de la liberación, que aborda el riesgo. El umbral fija tolerancia para excepciones en la operación; no muestra que el diseño esté mal."
+    c: "Las excepciones en un control de aprobación de pagos merecen análisis. Descartarlas sin causa deja la conclusión de la evaluación sin sustento."
+    d: "El umbral se cumple, pero cumplirlo no establece que el control operó para cada transacción. Un control de aprobación de pagos que liberó tres transacciones sin evidencia de aprobación necesita que las excepciones se analicen antes de cualquier conclusión de eficacia."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

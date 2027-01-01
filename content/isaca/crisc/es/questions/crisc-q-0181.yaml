@@ -1,0 +1,24 @@
+id: crisc-q-0181
+exam: crisc
+lang: es
+scenario: "La junta de Crestline Airport Authority debe reducir la agenda de riesgos a cinco puntos. El equipo de riesgo presenta 60 riesgos clasificados por una puntuación genérica de severidad. Dos destacan: la pérdida de un portátil de un proveedor obtuvo una puntuación alta y un retraso en la aprobación del sistema de aduanas obtuvo una más baja. La meta de la autoridad es abrir una nueva terminal internacional en diez meses."
+question: "¿Qué criterio debe decidir qué riesgos llegan a la junta?"
+options:
+- id: a
+  text: "El tamaño del departamento que sería dueño de la respuesta."
+- id: b
+  text: "El efecto en la fecha de apertura de la terminal y sus aprobaciones."
+- id: c
+  text: "La antigüedad de la entrada del riesgo y la fecha de su última revisión."
+- id: d
+  text: "La puntuación genérica de severidad asignada en el registro de riesgos."
+explanation:
+  correct: "La agenda de la junta debe incluir los riesgos que pueden mover los objetivos que la junta se ha comprometido a lograr. Para Crestline, eso significa mostrar cómo el retraso en la aprobación de aduanas podría cambiar la fecha de apertura de la terminal, aunque otro riesgo tenga una puntuación genérica más alta."
+  wrong:
+    a: "El tamaño del departamento no dice nada sobre el efecto en la apertura. Un equipo pequeño puede tener un riesgo que bloquee el lanzamiento."
+    c: "Una entrada antigua puede estar desactualizada y una nueva puede ser urgente. Las fechas de revisión son mantenimiento, no una prueba de relevancia para la meta de la terminal."
+    d: "La puntuación genérica compara exposiciones que no son comparables. No muestra qué riesgo amenaza la fecha de la terminal de la que la junta rinde cuentas."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

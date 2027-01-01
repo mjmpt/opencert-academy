@@ -1,0 +1,24 @@
+id: crisc-q-0204
+exam: crisc
+lang: es
+scenario: "En Kestrel Dynamics, la junta de cambios aprueba un agente de monitoreo en todas las estaciones de trabajo de ingeniería como una adición permanente. El despliegue avanza, pero nadie actualiza la línea base de configuración aprobada. El informe mensual de desviaciones ahora marca cada estación de trabajo, y el equipo de plataforma empezó a cerrar los hallazgos sin revisión."
+question: "¿Qué cambio restauraría el valor del informe mensual de desviaciones?"
+options:
+- id: a
+  text: "Actualizar la línea base para incluir el agente aprobado y exigir la revisión de los hallazgos restantes."
+- id: b
+  text: "Suprimir el agente de monitoreo de las reglas del escáner hasta la próxima revisión anual de la línea base."
+- id: c
+  text: "Pedir a la junta de cambios que rechace futuros cambios permanentes que afecten la configuración de las estaciones de trabajo."
+- id: d
+  text: "Mover las verificaciones de configuración de estaciones de trabajo a la muestra de auditoría interna y detener el escaneo mensual."
+explanation:
+  correct: "Una línea base de configuración declara el estado aprobado de un sistema. Cuando un cambio se aprueba y se vuelve permanente, la línea base debe registrarlo; de lo contrario, cada escaneo informa la misma configuración aprobada y el personal aprende a ignorar la desviación real."
+  wrong:
+    b: "Suprimir el agente oculta un servicio aprobado y deja la línea base incorrecta. La próxima desviación real sería más difícil de ver."
+    c: "El cambio se revisó y se aprobó. Rechazar cambios permanentes no mantiene actualizada la línea base."
+    d: "El muestreo de auditoría es aseguramiento periódico. No reemplaza la comparación mensual del equipo operativo con el estado aprobado."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

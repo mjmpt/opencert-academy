@@ -1,0 +1,24 @@
+id: crisc-q-0359
+exam: crisc
+lang: es
+scenario: "El equipo central de TI de Pellham University opera controles de identidad, respaldo y monitoreo de red para cinco facultades. El registro de cada facultad enumera esos controles como locales, sin referencia al proveedor compartido ni a la evidencia que posee."
+question: "¿Qué debe recomendar el profesional de riesgos?"
+options:
+- id: a
+  text: "Eliminar los controles compartidos del registro de cada facultad para evitar duplicación."
+- id: b
+  text: "Registrar los controles heredados, el proveedor y la dependencia local de ellos."
+- id: c
+  text: "Pedir a cada facultad que compre sus propias herramientas para que los controles tengan un dueño claro."
+- id: d
+  text: "Mantener los registros sin cambios y confiar en la auditoría anual para probar los controles."
+explanation:
+  correct: "Los controles comunes pueden respaldar varios riesgos, pero la herencia debe documentarse. Cada registro debe nombrar el control compartido, el proveedor que lo opera, la evidencia que produce y cómo la facultad depende de él, para que un evaluador pueda rastrear el control desde el riesgo hasta el resultado de la prueba."
+  wrong:
+    a: "Eliminar los controles compartidos oculta la protección de la que dependen las facultades. El registro debe mostrar la herencia, no borrarla."
+    c: "Duplicar herramientas agrega costo y crea operación inconsistente. El proveedor compartido no es el problema; falta documentar la dependencia y la evidencia."
+    d: "Una auditoría prueba evidencia; no crea el registro. Sin la herencia documentada, las facultades no pueden mostrar cómo los controles compartidos abordan sus riesgos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

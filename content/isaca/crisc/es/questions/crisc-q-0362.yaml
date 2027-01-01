@@ -1,0 +1,24 @@
+id: crisc-q-0362
+exam: crisc
+lang: es
+scenario: "El comité de riesgos de Saltmarsh Ferry debe decidir si renueva su suscripción de concientización de seguridad. El proveedor informa un 96 por ciento de finalización y una tasa de clics de simulación en descenso, mientras las revisiones de incidentes de la empresa siguen rastreando fraude de reembolsos a personal que aprobó datos bancarios cambiados."
+question: "¿Qué evidencia debe pedir el profesional de riesgos antes de que el comité decida?"
+options:
+- id: a
+  text: "Si las fallas de verificación de reembolsos bajaron desde la línea base."
+- id: b
+  text: "La clasificación del proveedor frente a otros operadores de ferry."
+- id: c
+  text: "El recuento de correos de simulación enviados a cada departamento."
+- id: d
+  text: "El número de empleados que completaron cada módulo a tiempo."
+explanation:
+  correct: "Una decisión de renovación debe basarse en si el programa cambia el comportamiento ligado al riesgo. Rastrear las fallas de verificación de reembolsos contra una línea base muestra si el personal que aprueba datos bancarios cambiados está detectando más casos, que es evidencia de resultado en lugar de actividad de entrega."
+  wrong:
+    b: "Una clasificación de proveedor es una comparación de mercado. No dice nada sobre el comportamiento dentro de Saltmarsh Ferry ni sobre la causa de fraude en sus revisiones de incidentes."
+    c: "El volumen de correos cuenta actividad. Más simulaciones no prueban que la verificación de reembolsos mejoró ni que las pérdidas bajaron."
+    d: "La puntualidad de finalización muestra que el canal de entrega funciona. No muestra si el personal verifica un cambio de datos bancarios antes de liberar un reembolso."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0323
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Pellworth Retail Group buys 200 network switches through an authorized distributor. A customs inspection finds the firmware was flashed by an unknown third party before delivery, and the serial numbers do not match the vendor's manufacturing records. The procurement team asks the risk practitioner what this represents."
+question: "Which type of risk does this situation illustrate?"
+options:
+- id: a
+  text: "A configuration benchmark gap on the retailer's own switches."
+- id: b
+  text: "A data retention violation inside the retailer's records team."
+- id: c
+  text: "Supply chain risk from suspect hardware of uncertain origin."
+- id: d
+  text: "A contract pricing dispute between the retailer and the distributor."
+answer:
+- c
+explanation:
+  correct: "The unknown firmware change and mismatched serial numbers cast doubt on the chain of custody. Substitution or counterfeiting is possible. Procurement should verify the devices with the manufacturer before deployment."
+  wrong:
+    a: "A benchmark gap describes settings on the retailer's own technology. The finding concerns devices altered before they arrived."
+    b: "The scenario says nothing about records retention. The concern is the untraceable hardware and its unknown firmware."
+    d: "The evidence concerns the origin and integrity of the devices. Nothing in the inspection points to a pricing dispute."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vendor/supply chain risk management"
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - "risks associated with products and services that may potentially contain malicious functionality, are counterfeit, or are vulnerable"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

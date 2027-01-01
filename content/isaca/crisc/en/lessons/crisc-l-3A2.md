@@ -31,8 +31,8 @@ sources:
     expect:
       - "use of risk registers to set out cybersecurity risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -45,7 +45,7 @@ A mid-sized insurer launches a new payment gateway. The project manager lists th
 
 ## Two roles that are easy to blur
 
-Risk and control ownership are two different jobs, and organizations that merge them lose the ability to see who decided what. The risk owner is the person the organization has invested with the authority and accountability for making risk-based decisions, including the loss if the risk is realized. The control owner is the person assigned the authority and accountability for control-related decisions, including whether the control is implemented and keeps working. One person can hold both roles for a small area, but the roles are still separate duties with separate evidence.
+Risk and control ownership are two different jobs, and organizations that merge them lose the ability to see who decided what. The risk owner is the person the organization has entrusted with the authority to make risk-based decisions, and with accountability for them, including the loss if the risk is realized. The control owner is the person assigned the authority and accountability for control-related decisions, including whether the control is implemented and keeps working. One person can hold both roles for a small area, but the roles are still separate duties with separate evidence.
 
 The distinction matters most when something goes wrong. If a payment fraud loss occurs, the risk owner answers for the decision to accept or treat the fraud exposure. The control owner answers for whether the transaction monitoring rules were configured, tuned, and tested. An investigation that asks only one of those questions will miss half the story.
 
@@ -89,7 +89,7 @@ Assignment is not a name in a spreadsheet. It is a conversation that ends with a
 6. Validate the assignment by asking the owner to describe the exposure, the response, and the evidence without notes.
 7. Repeat the validation when the process, system, or organization changes.
 
-Step 6 is where many programs stop short. A name on a report proves that someone was listed. A short walkthrough proves that the owner understands the risk and can act. NIST IR 8286 describes the use of risk registers to set out cybersecurity risk and roll that information into enterprise risk management. That roll-up only works if the register's owners are real decision makers; otherwise the enterprise receives names without accountability.
+Step 6 is where many programs stop short. A name on a report proves that someone was listed. A short walkthrough proves that the owner understands the risk and can act. NIST IR 8286 explains how a risk register documents cybersecurity exposure and feeds that data into enterprise risk management. That roll-up only works if the register's owners are real decision makers; otherwise the enterprise receives names without accountability.
 
 ## Governance roles around the owners
 

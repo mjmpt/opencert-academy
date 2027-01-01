@@ -1,7 +1,7 @@
 id: crisc-q-0064
 exam: crisc
 lang: es
-scenario: "El comité de riesgos de un consejo recibe una evaluación que califica una nueva plataforma de pagos como riesgo medio en general. El análisis subyacente muestra un escenario con probabilidad baja y una pérdida potencial que consumiría el colchón de capital anual del banco. El comité pregunta por qué la calificación general no refleja ese escenario."
+scenario: "El comité de riesgos de una junta recibe una evaluación que califica una nueva plataforma de pagos como riesgo medio en general. El análisis subyacente muestra un escenario con probabilidad baja y una pérdida potencial que consumiría el colchón de capital anual del banco. El comité pregunta por qué la calificación general no refleja ese escenario."
 question: "¿Qué debilidad de la evaluación debe abordar el equipo de riesgos?"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     c: "Una prueba de penetración puede probar debilidades técnicas, pero la pregunta del comité es cómo la evaluación combina resultados. La estimación de pérdida se puede revisar sin una prueba."
     d: "Un escenario de probabilidad baja con una pérdida potencial severa pertenece al informe. Excluirlo elimina exactamente la exposición por la que pregunta el comité."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

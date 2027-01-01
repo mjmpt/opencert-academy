@@ -5,8 +5,8 @@ lang: es
 title: "Marcos, tipos y estándares de controles"
 summary: "Separa marcos de gobernanza, catálogos de controles, puntos de referencia de configuración y estándares, y muestra cómo los tipos de control trabajan juntos para tratar un riesgo y producir evidencia de aseguramiento."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -22,9 +22,9 @@ La palabra marco se usa para varios objetos distintos. Ese uso laxo causa confus
 
 Un marco de gobernanza describe cómo la organización dirige y monitorea la tecnología. COBIT es el ejemplo de ISACA. Establece objetivos de gobernanza y objetivos de gestión, y está diseñado para alinear los objetivos de gobernanza con las prioridades del negocio. Ayuda a una junta a preguntar si se están tomando las decisiones correctas, quién responde y cómo se mide el desempeño. No le da a un administrador de servidores una lista de ajustes.
 
-Un catálogo de controles es una biblioteca de salvaguardas con una estructura común. NIST SP 800-53 es un catálogo de controles de seguridad y privacidad para sistemas y organizaciones de información. Sus controles son flexibles y personalizables y están organizados en familias como control de acceso, respuesta a incidentes, gestión de configuración y gestión de riesgo de cadena de suministro. Un catálogo le da lenguaje y cobertura; no le dice qué controles aplican a su sistema ni cómo configurar un producto específico.
+Un catálogo de controles es una biblioteca de salvaguardas con una estructura común. NIST SP 800-53 es una biblioteca de salvaguardas que cubren seguridad y privacidad para sistemas de información y las organizaciones que los operan. Sus controles son flexibles y personalizables y están organizados en familias como control de acceso, respuesta a incidentes, gestión de configuración y gestión de riesgo de cadena de suministro. Un catálogo le da lenguaje y cobertura; no le dice qué controles aplican a su sistema ni cómo configurar un producto específico.
 
-Un punto de referencia de configuración es una línea base a nivel de producto. Los CIS Benchmarks son un esfuerzo basado en consenso de expertos en ciberseguridad a nivel global para ayudar a proteger sus sistemas contra amenazas, y están organizados en torno a tecnologías y productos específicos. Responden una pregunta estrecha: ¿cómo debe configurarse este sistema operativo o base de datos para reducir una clase conocida de debilidad? Un punto de referencia no es un modelo de gobernanza ni un conjunto completo de controles para una organización.
+Un punto de referencia de configuración es una línea base a nivel de producto. Los CIS Benchmarks provienen de un esfuerzo compartido por profesionales de seguridad de todo el mundo para ayudar a las organizaciones a defender sus sistemas contra amenazas, y están organizados en torno a tecnologías y productos específicos. Responden una pregunta estrecha: ¿cómo debe configurarse este sistema operativo o base de datos para reducir una clase conocida de debilidad? Un punto de referencia no es un modelo de gobernanza ni un conjunto completo de controles para una organización.
 
 Un estándar es un requisito que la organización decidió seguir. Puede venir de un regulador, un cliente, una política interna o un organismo reconocido. Los estándares dicen qué debe ser cierto; los marcos, catálogos y puntos de referencia ayudan a organizarlo y lograrlo. La pregunta de la junta, "¿cumplimos?", solo se puede responder contra un estándar nombrado y un alcance definido. Adoptar tres documentos no crea cumplimiento.
 
@@ -92,4 +92,4 @@ Descargar un catálogo y mapear cada control a una hoja de cálculo crea la apar
 
 ## Vuelta a la junta de logística
 
-El CISO lleva una página con tres capas. COBIT da a la junta los objetivos de gobernanza y el mapa de responsabilidades. NIST SP 800-53 da al equipo de seguridad un catálogo del que selecciona controles para cada entorno, con una breve razón para cada selección. Los CIS Benchmarks dan a los equipos de plataforma líneas base de configuración, con desviaciones aprobadas registradas. El estándar interno nombra los controles adoptados, el alcance y el ciclo de prueba. La pregunta de la junta cambia de "¿qué marco adoptamos?" a "¿qué riesgos están cubiertos, quién posee cada control y qué evidencia muestra que funciona?".
+El CISO lleva una página con cuatro capas. COBIT da a la junta los objetivos de gobernanza y el mapa de responsabilidades. NIST SP 800-53 da al equipo de seguridad un catálogo del que selecciona controles para cada entorno, con una breve razón para cada selección. Los CIS Benchmarks dan a los equipos de plataforma líneas base de configuración, con desviaciones aprobadas registradas. El estándar interno nombra los controles adoptados, el alcance y el ciclo de prueba. La pregunta de la junta cambia de "¿qué marco adoptamos?" a "¿qué riesgos están cubiertos, quién posee cada control y qué evidencia muestra que funciona?".

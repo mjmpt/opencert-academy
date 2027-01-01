@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The ISACA Code of Professional Ethics requires disclosure of all significant facts known to the practitioner and requires informing appropriate parties of the results of work performed. Reporting what is known, with the open questions stated, meets both obligations."
+  correct: "The ISACA Code of Professional Ethics requires disclosure of all significant facts known to the practitioner and requires telling the right parties what the work produced. Reporting what is known, with the open questions stated, meets both obligations."
   wrong:
     a: "Leaving out a known fact distorts the report. Confirming the details does not excuse withholding what is already known."
     c: "The vendor is not the appropriate party to decide what the credit union reports. The analyst's obligation runs to the organization's governance and the risk owner."
@@ -39,6 +39,6 @@ sources:
   - "disclosure of all significant facts known to them"
   - "inform appropriate parties of the results of work performed"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

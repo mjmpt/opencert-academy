@@ -1,7 +1,7 @@
 id: crisc-q-0170
 exam: crisc
 lang: ja
-scenario: "金融サービス企業が公開カタログから300の統制をリスク登録簿へコピーする。内部監査は、そのうち180にリンクされたリスクも所有者もテスト証拠もなく、いくつかが重複していることを見つける。"
+scenario: "金融サービス企業が公開カタログから300の統制をリスク登録簿へコピーする。内部監査は、そのうち180にリンクされたリスクも所有者もテスト証拠もなく、いくつかが重複していることを見つける。法務とプロセスオーナーの共同レビューで、リスクにも必須の義務にも対応しない項目を特定した。"
 question: "リスク実務者は次に何をすべきか？"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     b: "フレームワークを変えると別カタログで同じ間違いを繰り返す。欠けたステップはリスクと統制目標から統制を選ぶことで、出版物の選択ではない。"
     c: "後でリスク列を追加するベースラインは無関係な統制を範囲に残す。チームはすでに多くの行がリスクに対応しない証拠を持つため、レビューは今すべきである。"
 review:
-  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

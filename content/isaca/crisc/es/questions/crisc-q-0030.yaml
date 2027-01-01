@@ -13,12 +13,12 @@ options:
 - id: d
   text: "El acuerdo falla solo porque auditoría interna carece del presupuesto para ejecutar revisiones de accesos."
 explanation:
-  correct: "La tercera línea debe ser independiente del control que prueba. Si auditoría interna diseña y opera la revisión de accesos, no puede dar al consejo una opinión objetiva sobre si esa revisión funciona."
+  correct: "La tercera línea debe ser independiente del control que prueba. Si auditoría interna diseña y opera la revisión de accesos, no puede dar a la junta una opinión objetiva sobre si esa revisión funciona."
   wrong:
     a: "Documentar el doble rol no restaura la independencia. El mismo equipo sigue evaluando trabajo que realizó, así que el aseguramiento es autorreferencial."
     b: "Corregir problemas antes de la auditoría es exactamente el conflicto. El auditor podría moldear el control y luego informar sobre su eficacia."
     d: "El presupuesto no es el problema. Incluso con recursos suficientes, auditoría interna no debe asumir el diseño y la operación de un control que auditará."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0184
+exam: crisc
+lang: es
+scenario: "Pentland Rail adquirió una empresa de transbordadores y quiere un solo programa de riesgo. El equipo central de riesgo propone copiar las categorías de riesgo, la matriz de puntuación y los límites de apetito de la división ferroviaria en el negocio de transbordadores. La unidad de transbordadores sirve rutas de islas con reguladores distintos y exposición al clima."
+question: "¿Cómo debe evaluar el profesional de riesgo la propuesta?"
+options:
+- id: a
+  text: "Retrasar cualquier decisión hasta que los sistemas de transbordadores se reemplacen por completo."
+- id: b
+  text: "Rechazarla porque el negocio de transbordadores debe conservar su propio programa."
+- id: c
+  text: "Aprobarla porque una sola matriz da a la junta una vista única."
+- id: d
+  text: "Usar un solo método, pero primero mapear los objetivos y riesgos propios de la unidad de transbordadores."
+explanation:
+  correct: "Un programa integrado comparte métodos para que los resultados se puedan comparar, pero COBIT señala que un sistema de gobierno debe adaptarse a los objetivos, riesgos y necesidades únicos de cada organización. La unidad de transbordadores debe mapearse a sus propios objetivos y exposiciones antes de aplicar la taxonomía ferroviaria."
+  wrong:
+    a: "Esperar un reemplazo de sistemas deja el negocio adquirido fuera del programa durante años. La estructura de riesgo se puede adaptar sin esa demora."
+    b: "Programas separados dejan a la junta sin una vista comparable. El objetivo es un solo método que todavía refleje los objetivos de la unidad de transbordadores."
+    c: "Una sola matriz parece coherente, pero puede clasificar mal las rutas de islas, el clima y los reguladores marítimos. La coherencia viene del método, no de categorías idénticas."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

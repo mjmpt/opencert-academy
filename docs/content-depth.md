@@ -34,9 +34,13 @@ Every course must meet this standard before launch. It applies to new courses, s
 - Re-check the registry facts of the exam (version string, domains, weights, objectives) against the vendor page before expanding. If the vendor changed the outline, update the registry and the lessons.
 
 ## Questions
-- At least **3 questions per objective** and at least 2 questions whose `objective_ids` include each lesson's first objective. The pool must hold at least 1.2 times the real exam's question count (use the registry `practice.questions`), so a full-length simulation never repeats.
+- At least **3 questions per objective** and at least 2 questions whose `objective_ids` include each lesson's first objective. The pool must hold at least 1.2 times the real exam's question count (use the registry `practice.questions`), rounded up. This floor allows substantial reuse across attempts. Report the [minimum overlap and domain coverage](course-review.md#depth-and-practice).
 - Scenario-based, four options (or the vendor's multi-select style), explanation for the right answer and for every wrong one. Mix easy, medium and hard.
 - Checkpoint quizzes appear every 3 lessons (inside each section) and draw from the questions of those 3 lessons' objectives.
+
+## Practical projects
+
+Apply the [project and bank review](course-review.md#depth-and-practice) in every language. Check the learner-facing brief, choices, hints and feedback alongside the source question. Use linked decisions with a verifiable outcome.
 
 ## Translations
 - Content exists only in languages the vendor offers the exam in (see `exam_languages` in the registry). The English source is the single original; every translation follows it.
@@ -48,4 +52,4 @@ Every course must meet this standard before launch. It applies to new courses, s
 - `oca check -exam <id> -release -links -timeout 15m` shows 0 problems for the course (including all archetypes, widgets, regexes, hotspots, trademarks, and shared assets).
 - `oca lint content/<vendor>/<exam>` is clean.
 - `app/scan.sh` passes cleanly and `oca static` stays safely within the 1 GB GitHub Pages budget (warn at 800 MB, fail at 900 MB).
-- Word counts: no English lesson under 1,100 words; translations within about 15% of the English length.
+- Word counts: no English lesson under 1,100 words; use a 15% difference as a review signal only where word counts are comparable. For languages without space-delimited words, compare sections, decisions, examples, tables and explanations directly.

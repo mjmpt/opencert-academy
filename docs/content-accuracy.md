@@ -18,20 +18,13 @@ Every contributor accepts this statement before their first merge:
 
 ## Review flow
 1. **Draft.** A person writes the item, or an AI drafts it. AI drafts are tagged `origin: ai-draft` and get the same checks.
-2. **Automatic checks** (CI, on every pull request):
-   - The YAML matches the schema.
-   - Every `objective_id` exists in `data/exam-registry.yaml` for the current exam version.
-   - Every source URL returns 200 and is on an allowed vendor domain.
-   - Every phrase in a source's `expect` list appears on the cited page. This catches pages that moved or were rewritten, and pages that never said what the item claims. It does not replace the expert reading the page.
-   - A translated item keeps the English item's option IDs and answer key.
-   - The style lint passes (no em dashes, no banned phrases).
-   - The correct answer and the explanation both cite at least one source.
+2. **Automatic checks.** The default CI scan checks local content and release rules, including objective references in the combined registry, option IDs, review metadata and style. Run the separate `-links` check to fetch sources and test expected phrases. Investigate access warnings. A match can confirm that text exists without supporting the claim. Read the underlying document and check the reasoning for each answer.
 3. **Expert review.** Someone who knows the product checks the item against the cited page. They record the doc revision or the date read.
 4. **Second review.** A different reviewer checks wording, distractors and translation notes.
 5. **Published.** The item goes live in the languages that have passed review.
 6. **After publishing.** Learner reports, item statistics and the freshness job can send the item back to step 3.
 
-These checks run with `go run ./cmd/oca check` (add `-links` to fetch sources) from `app/`.
+Use the [course review checklist](course-review.md) to record source, translation and retest evidence separately from automated results.
 
 ## Automated release checks
 
@@ -42,10 +35,10 @@ For new editions, link checks compare cited page text with the introduction, les
 Each branch decision needs one best option and at least one alternative. Keep the same choice order, verdicts and transitions in translations. For a group of at least three decisions per possible answer position, each position must occur and none can hold over two thirds of the best answers. Check whether each transition makes sense after the learner's actual decision.
 
 ## Freshness job
-Runs nightly. For each exam objectives page and each cited doc URL it stores a hash of the main text. When a hash changes, every item citing that page is flagged `needs-recheck` and drops out of simulations until someone reviews it. It also watches vendor retirement notices and new exam versions.
+The scheduled review runs weekly. Check the latest audit for source changes, access warnings, unresolved items and release status. A successful scheduled run does not establish that every claim was reviewed.
 
 ## Item statistics
-Collected from simulation attempts (anonymous, aggregated):
+If authorized aggregate statistics are available, use these signals for review. Do not assume browser progress is collected centrally.
 - **p-value:** share of people who answered correctly. Items above 0.95 or below 0.20 go to review.
 - **discrimination:** how well the item separates strong from weak candidates (point-biserial). Below 0.10 goes to review.
 - **distractor picks:** a wrong option nobody picks gets rewritten.
@@ -69,8 +62,10 @@ options:
   - id: b
     text: ...
 answer: [b]
-explanation: >
-  Why b is right and why each other option is wrong.
+explanation:
+  correct: Why b is right.
+  wrong:
+    a: Why a fails in this situation.
 sources:
   - url: https://learn.microsoft.com/...
     title: Page title

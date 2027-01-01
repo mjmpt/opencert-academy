@@ -1,0 +1,48 @@
+id: crisc-q-0213
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Caldermoor Research Institute runs a clinical trial under a sponsor contract that requires participant data to be deleted within 30 days of study close. A national biobank law requires the same records to be retained for ten years. The data manager proposes keeping the records and marking the contract clause as met."
+question: "How should the risk practitioner handle these conflicting obligations?"
+options:
+- id: a
+  text: "Follow the contract because a sponsor agreement is more specific than a statute."
+- id: b
+  text: "Follow the biobank law because statutory retention overrides any contract."
+- id: c
+  text: "Document the conflict and options and escalate to legal and the risk owner."
+- id: d
+  text: "Record an exception and keep the records until the next contract renewal."
+answer:
+- c
+explanation:
+  correct: "Two obligations that cannot both be met are a legal conflict, not a technical control choice. The practitioner documents the conflict, the options, and the consequences, then sends the decision to legal and the risk owner."
+  wrong:
+    a: "A contract does not override a statute. Choosing the sponsor term leaves the institute exposed to enforcement."
+    b: "A retention law does not cancel a contract promise. Simply following one side ignores the breach and the legal question."
+    d: "An exception records a decision by someone with authority. It does not resolve a conflict between two external obligations, and renewal is not a legal basis to ignore the law."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk frameworks, legal, regulatory, and contractual requirements"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "risk executive function"
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: NIST SP 800-39, Managing Information Security Risk
+  checked: '2027-01-01'
+  expect:
+  - "structured, yet flexible approach for managing information security risk"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

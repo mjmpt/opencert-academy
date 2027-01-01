@@ -29,8 +29,8 @@ sources:
       - "risk executive function"
       - "authorizing official"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -57,7 +57,7 @@ The governing body sits above all three. It sets appetite, appoints the risk and
 
 The first line is where the organization actually takes risk. A loan officer approves credit. A hospital unit admits patients. An application team deploys code. Each of those activities creates exposure, and the people who run the activity are best placed to manage it.
 
-The ISACA glossary defines a risk owner as the person in whom the organization has invested the authority and accountability for making risk-based decisions. A control owner is the person assigned authority and accountability for making control-related decisions. In a well-run first line these are often different people, and the difference is useful. The risk owner decides whether the process should continue at the current level of exposure. The control owner makes sure the control that keeps that exposure within limits is designed, operated, and evidenced.
+The ISACA glossary defines a risk owner as the individual the organization has given both the authority and the accountability to make risk-based decisions. A control owner is the person the enterprise has tasked with the authority and accountability to decide on controls. In a well-run first line these are often different people, and the difference is useful. The risk owner decides whether the process should continue at the current level of exposure. The control owner makes sure the control that keeps that exposure within limits is designed, operated, and evidenced.
 
 Northbank's payment gateway shows the distinction. The head of payments is the risk owner for card transaction processing. The platform lead is the control owner for patching the servers that run the gateway. The application lead is the control owner for the deployment gate that should have blocked the unpatched release. None of them is a spectator. If the patch is missing, the first line has a control failure and the risk owner has an exposure to decide about.
 
@@ -69,7 +69,7 @@ The second line provides oversight and specialist challenge. It builds the risk 
 
 The CRISC practitioner usually works in or alongside the second line. That placement explains the supporting tasks in the outline: helping stakeholders select appetite and tolerance thresholds, evaluating whether risk exceeds them, reviewing control assessment results, and reporting to stakeholders. The work is advisory and analytical. It does not transfer ownership of the risk.
 
-NIST SP 800-39 describes an integrated, organization-wide program for managing information security risk. That program needs roles and responsibilities that reach across the organization. The second line is usually the part that makes the program consistent, but consistency is not the same as control. A second-line team that starts approving changes, operating access reviews, or running the vulnerability scanner has stepped into the first line. It can still be useful, but it can no longer give independent oversight of that work.
+NIST SP 800-39 calls for a single integrated program that spans the organization and manages information security risk. That program needs roles and responsibilities that reach across the organization. The second line is usually the part that makes the program consistent, but consistency is not the same as control. A second-line team that starts approving changes, operating access reviews, or running the vulnerability scanner has stepped into the first line. It can still be useful, but it can no longer give independent oversight of that work.
 
 The practical test is simple. If the second line designs or operates a control, it should say so and arrange oversight for that control elsewhere. The common failure is silent: a risk team builds a control, monitors it, reports on it, and then certifies its own effectiveness.
 
@@ -120,6 +120,6 @@ Each line of defense answers a different question: operating the process and own
 
 ## Back to Northbank's briefing
 
-The chief risk officer brings the table and one page of decisions to the board. The first line will add a deployment gate that blocks releases to excluded nodes and will rate patches with a deadline. The second line will revise the standard to escalate overdue patches at day 14 and will report the overdue list monthly. Internal audit will add the payment gateway to its next sampling cycle.
+The chief risk officer brings the table and one page of decisions to the board. The first line will add a deployment gate that blocks releases to excluded nodes and will rate patches with a deadline. The second line will revise the standard to escalate patches still open at day 14 of the 30-day window and will report the overdue list monthly. Internal audit will add the payment gateway to its next sampling cycle.
 
 The board now sees a working model instead of a dispute. Each group has a question it answers and evidence it produces. The near miss becomes a set of assignments rather than a search for someone to blame.

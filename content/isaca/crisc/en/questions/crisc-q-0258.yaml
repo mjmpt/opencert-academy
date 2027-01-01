@@ -1,0 +1,48 @@
+id: crisc-q-0258
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A retailer's quarterly access review finds 60 service accounts with no recorded owner. IT disables 20 dormant accounts and marks the finding closed. The provisioning process still creates service accounts without an owner field."
+question: "What flaw should the practitioner point out in the closure?"
+options:
+- id: a
+  text: "Disabling accounts treats the symptom; the provisioning process still recreates the condition."
+- id: b
+  text: "The finding should have been recorded as an exception until every dormant service account is removed."
+- id: c
+  text: "The review sample was too small to justify closing the finding."
+- id: d
+  text: "The service accounts should be assigned to the IT team as a group owner."
+answer:
+- a
+explanation:
+  correct: "Clearing the current accounts does not stop new ones from arriving without an owner. The root cause sits in the provisioning process, so the issue stays open until that process assigns an owner and the next review confirms it."
+  wrong:
+    b: "An exception approves a temporary deviation with compensating measures. The finding is a real control gap, and relabeling it would not fix the process."
+    c: "The sample found 60 accounts without an owner, which is enough to confirm the condition. The problem is the missing process fix, not the sample size."
+    d: "A group mailbox or team name is not an accountable owner. Assigning a group hides the gap instead of making someone answer for each account."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - issues, findings, exceptions and exemptions management
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - methodology and set of procedures for conducting assessments of security and privacy controls
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - plan of action and milestones
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

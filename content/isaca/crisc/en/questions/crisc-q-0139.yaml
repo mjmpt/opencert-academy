@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A payment processor suffers a ransomware attack that encrypts its settlement platform. The board asks which investment would best strengthen the organization's ability to anticipate, withstand, recover from, and adapt to a similar event."
+scenario: "A payment processor suffers a ransomware attack that encrypts its settlement platform. The board asks which investment would best strengthen the organization's capacity to look ahead, hold out, come back, and adjust after a similar event."
 question: "Which investment best reflects cyber resiliency engineering?"
 options:
 - id: a
@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as the ability to anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises. An isolated backup supports recovery, a manual settlement path supports continuity while systems are down, and a design review supports adaptation after the event."
+  correct: "NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as the capacity to look ahead, hold out, come back, and adjust when conditions turn adverse, whether from stress, attack, or compromise. An isolated backup supports recovery, a manual settlement path supports continuity while systems are down, and a design review supports adaptation after the event."
   wrong:
     b: "Insurance transfers part of the financial loss. It does not build the capability to keep settlement running, restore service, or change the design after an attack."
     c: "Perimeter prevention may reduce some attacks, but it does not address recovery or adaptation, and it cannot guarantee that no attack enters."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

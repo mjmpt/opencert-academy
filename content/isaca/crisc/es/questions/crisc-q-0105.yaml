@@ -1,7 +1,7 @@
 id: crisc-q-0105
 exam: crisc
 lang: es
-scenario: "Una evaluación de un control de aprobación de pagos muestrea 40 transacciones. Tres carecen de evidencia de aprobación. La descripción del control exige aprobación antes de la liberación, y el dueño del negocio argumenta que el control es eficaz porque 37 de 40 aprobaron."
+scenario: "Una evaluación de un control de aprobación de pagos muestrea 40 transacciones. Tres carecen de evidencia de aprobación. La descripción del control exige aprobación antes de la liberación, y el dueño del negocio argumenta que el control es eficaz porque 37 de 40 aprobaron. El umbral del 90 por ciento exige ampliar la muestra por debajo de ese nivel y nunca exime de investigar las excepciones."
 question: "¿Cuál es la mejor conclusión que debe registrar el profesional de riesgos?"
 options:
 - id: a
@@ -15,10 +15,10 @@ options:
 explanation:
   correct: "Una tasa de aprobación no es la conclusión. El evaluador debe analizar las excepciones: ¿faltaban aprobaciones, se guardaban en otro lugar o se realizaron después de la liberación? Si el control no operó como se diseñó, el resultado es una deficiencia operativa, y el profesional de riesgos la registra con el efecto sobre el riesgo. La orientación de evaluación trata el análisis de los resultados de evaluación como parte del método, no como un paso opcional."
   wrong:
-    a: "Una tasa alta de aprobación todavía puede dejar una brecha material, especialmente en un control de pagos. El umbral de excepciones aceptables proviene de la importancia del control y de la tolerancia al riesgo, no de un número redondo."
+    a: "La muestra superó el umbral que determina si hay que ampliarla. Eso no resuelve los tres casos sin evidencia de aprobación. Cada excepción requiere un análisis."
     c: "La muestra sugiere que el control puede no haber operado, lo cual es una cuestión de operación. La ubicación de almacenamiento por sí sola no establece una falla de diseño."
     d: "Las excepciones en un control de aprobación de pagos merecen análisis. Descartarlas sin causa deja la conclusión de la evaluación sin sustento."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

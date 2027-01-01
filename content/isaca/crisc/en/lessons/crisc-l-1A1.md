@@ -24,8 +24,8 @@ sources:
       - "align governance objectives with business priorities"
       - "governance objectives"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -42,7 +42,7 @@ Northwind's register is not badly maintained. Every entry has an owner, a score,
 
 Risk work earns its place when it changes a decision that matters to the organization's strategy. That means starting from the goals the organization has chosen, the objectives that measure progress toward them, and the commitments (dates, budgets, service levels, regulatory promises) that make those objectives concrete. A risk is relevant when it can move one of those commitments outside its tolerance.
 
-This is why NIST SP 800-39 describes an integrated, organization-wide program for managing information security risk rather than a series of independent system reviews. The program connects mission and business objectives to the systems that support them, then carries risk information back up so leaders can act. If your risk process produces only a technical list, the connection is missing.
+This is why NIST SP 800-39 frames information security risk management as one program that spans the whole organization rather than a series of independent system reviews. The program connects mission and business objectives to the systems that support them, then carries risk information back up so leaders can act. If your risk process produces only a technical list, the connection is missing.
 
 ## Reading strategy into risk criteria
 

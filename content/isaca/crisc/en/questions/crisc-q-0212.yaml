@@ -1,0 +1,48 @@
+id: crisc-q-0212
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A business unit at Tarnbrook Mutual Insurance proposes a tolerance that allows up to 6 million dollars of annual loss from claims fraud. The finance director notes that a single loss above 3.8 million dollars would take the insurer below its regulatory solvency ratio. The risk team is asked to review the proposal."
+question: "What limit does the solvency requirement impose on the proposed tolerance?"
+options:
+- id: a
+  text: "It converts the tolerance into a key risk indicator reported to the board monthly with a defined breach threshold."
+- id: b
+  text: "It has no effect because tolerance is set by the unit that carries the exposure."
+- id: c
+  text: "It caps tolerance at risk capacity, the loss the firm can absorb before viability is threatened."
+- id: d
+  text: "It sets a lower tolerance because regulators define the risk management must accept."
+answer:
+- c
+explanation:
+  correct: "Risk capacity is the outer boundary set by capital, legal, and contractual reality. A tolerance can sit below that boundary, but it cannot permit a loss that would breach the solvency ratio or threaten continued operation."
+  wrong:
+    a: "A key risk indicator measures movement against a limit. The solvency ratio is the reason the limit itself cannot exceed a stated loss."
+    b: "A business unit can propose a tighter local limit within enterprise tolerance. It cannot authorize exposure that would breach the insurer's capital position."
+    d: "A solvency ratio is a hard financial boundary, not a preference for less risk. It does not set an operating tolerance for fraud; it limits what any tolerance may allow."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk appetite and risk tolerance"
+- url: https://csrc.nist.gov/glossary/term/risk_tolerance
+  title: "NIST Glossary: risk tolerance"
+  checked: '2027-01-01'
+  expect:
+  - "the level of risk an entity is willing to assume in order to achieve a potential desired result"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "illustrate risk tolerance, risk appetite, and methods for determining risks in that context"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

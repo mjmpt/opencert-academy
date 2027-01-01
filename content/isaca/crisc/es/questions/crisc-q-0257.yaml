@@ -1,0 +1,24 @@
+id: crisc-q-0257
+exam: crisc
+lang: es
+scenario: "Una empresa de software registra un hallazgo de bajo riesgo de que un servidor de compilación conserva credenciales predeterminadas. El elemento permanece en la lista de pendientes durante 18 meses. Luego el servidor se conecta a la red de despliegue de producción, y el hallazgo sigue con prioridad baja."
+question: "¿Cómo debe manejar el profesional la prioridad del hallazgo?"
+options:
+- id: a
+  text: "Mantener la prioridad hasta que la próxima auditoría anual revise la lista de pendientes."
+- id: b
+  text: "Convertir el hallazgo en una exención porque el servidor ya es de producción."
+- id: c
+  text: "Reevaluar el hallazgo frente al entorno cambiado y escalarlo si el riesgo sube."
+- id: d
+  text: "Cerrar el hallazgo porque la credencial no causó ningún incidente durante esos 18 meses."
+explanation:
+  correct: "La prioridad de un hallazgo refleja el riesgo en el momento en que se planteó. Conectar el servidor a la red de producción cambia la exposición, así que el elemento necesita una evaluación nueva y escalamiento si el nuevo riesgo cruza un umbral."
+  wrong:
+    a: "Esperar la auditoría anual deja una credencial predeterminada en un servidor conectado a producción. La antigüedad debe revisarse por riesgo, no solo por calendario."
+    b: "Una exención decide que un requisito no aplica. El paso del servidor a producción hace que el requisito sea más relevante, no menos."
+    d: "La ausencia de incidentes no es evidencia de que la debilidad sea inofensiva. La nueva posición del servidor en la red aumenta lo que un atacante podría alcanzar con esa credencial."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

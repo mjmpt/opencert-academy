@@ -1,0 +1,48 @@
+id: crisc-q-0244
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Briarhurst Title Insurance rates residual risk for forged deed fraud as medium based on a 2023 test of its identity verification vendor. The vendor replaced the matching model last quarter and claim volume has doubled, but the register still cites the old test as evidence."
+question: "What should the practitioner recommend for the residual rating?"
+options:
+- id: a
+  text: "Raise the inherent rating so the old test remains valid for the residual score."
+- id: b
+  text: "Treat the rating as unsupported until the current model and volume are tested."
+- id: c
+  text: "Keep the rating because the control passed a test and has not failed since."
+- id: d
+  text: "Lower the rating because higher claim volume gives the model more data."
+answer:
+- b
+explanation:
+  correct: "A residual rating depends on how the control performs in its current form. A 2023 test covers a different matching model and a smaller claim population, so it cannot support today's rating; the team needs fresh operating evidence or should disclose that the estimate is unverified."
+  wrong:
+    a: "The inherent rating describes the exposure before the response. Raising it would not make the stale test evidence for the current control."
+    c: "No failure since the change is not evidence that the new model works. The old test predates the model the vendor now uses."
+    d: "More volume does not make the model more effective. It changes the exposure and the test population."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - residual risk the remaining risk after management has implemented a risk response
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0323
+exam: crisc
+lang: es
+scenario: "Pellworth Retail Group compra 200 switches de red a través de un distribuidor autorizado. Una inspección de aduanas encuentra que el firmware fue flasheado por un tercero desconocido antes de la entrega, y los números de serie no coinciden con los registros de fabricación del proveedor. El equipo de compras pregunta al profesional de riesgos qué representa esto."
+question: "¿Qué tipo de riesgo ilustra esta situación?"
+options:
+- id: a
+  text: "Una brecha de punto de referencia de configuración en los switches del propio minorista."
+- id: b
+  text: "Una violación de retención de datos dentro del equipo de registros del minorista."
+- id: c
+  text: "Riesgo en la cadena de suministro por equipos de origen dudoso."
+- id: d
+  text: "Una disputa de precios contractual entre el minorista y el distribuidor."
+explanation:
+  correct: "La alteración del firmware y los números de serie discordantes ponen en duda la cadena de custodia. Podría tratarse de una sustitución o falsificación. Compras debe verificar los equipos con el fabricante antes de instalarlos."
+  wrong:
+    a: "Una brecha de punto de referencia describe ajustes en la propia tecnología del minorista. El hallazgo se refiere a dispositivos alterados antes de llegar."
+    b: "El escenario no dice nada sobre retención de registros. La preocupación es el hardware no rastreable y su firmware desconocido."
+    d: "La inspección pone en duda el origen y la integridad de los equipos. No hay indicios de una disputa de precios."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

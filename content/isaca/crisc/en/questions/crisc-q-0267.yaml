@@ -1,0 +1,43 @@
+id: crisc-q-0267
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Fairmount Grain Cooperative uses an automated rule that blocks payments to vendors missing from its approved master list. The system emails a monthly report of blocked payments. A tester plans to inspect one report and conclude the control operated effectively."
+question: "What additional work is needed before the tester can reach that conclusion?"
+options:
+- id: a
+  text: "Interview the accounts payable manager about how the blocking rule was configured and who approves and reviews exceptions."
+- id: b
+  text: "Review the vendor master list policy and confirm that the list is reviewed each year."
+- id: c
+  text: "Obtain the vendor implementation guide and verify that the blocking feature is licensed."
+- id: d
+  text: "Test the rule configuration and a sample of released payments, and confirm the report covers the full population."
+answer:
+- d
+explanation:
+  correct: "A report of blocked payments shows only what the system chose to include. The tester needs evidence that the rule is configured as described, that released payments were checked against the master list, and that the report population is complete."
+  wrong:
+    a: "Inquiry shows what the manager knows about the setup. It does not prove the rule is configured or that it caught every ineligible payment."
+    b: "A policy review confirms the design requirement for the master list. It does not test the blocking rule or the completeness of the report."
+    c: "A license and implementation guide show what the product can do. They provide no evidence that the rule operates on the payments in scope."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0218
+exam: crisc
+lang: es
+scenario: "Las clínicas de Rushmere Health registraron 42 fallas de conectividad de bombas de infusión en 18 meses. Una actualización de firmware en el mes 10 redujo las fallas a 6 en los últimos 8 meses. El equipo de finanzas pide una cifra anualizada para presupuestar el año en curso."
+question: "¿Qué estimación está mejor sustentada para el riesgo actual?"
+options:
+- id: a
+  text: "Anualizar las 42 fallas de los 18 meses, lo que da alrededor de 28 por año."
+- id: b
+  text: "Anualizar las 6 fallas de los 8 meses posteriores a la actualización, alrededor de 9 por año."
+- id: c
+  text: "Usar las 6 fallas de los últimos 8 meses como estimación anual sin ajuste."
+- id: d
+  text: "Promediar los dos periodos e informar 12 fallas por año."
+explanation:
+  correct: "El cambio de firmware alteró la condición detrás de las fallas, así que el periodo anterior ya no describe el riesgo actual. Usar los 8 meses posteriores a la actualización, 6 fallas se anualizan a alrededor de 9 por año, con el periodo y el supuesto registrados."
+  wrong:
+    a: "Las 42 fallas abarcan un periodo anterior a la actualización de firmware. Anualizarlas mezcla dos condiciones operativas distintas."
+    c: "Seis fallas cubren 8 meses, no un año. Informarlas como conteo anual subestima la frecuencia."
+    d: "Promediar los periodos mezcla condiciones previas y posteriores a la actualización y produce una cifra que no describe ninguna."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

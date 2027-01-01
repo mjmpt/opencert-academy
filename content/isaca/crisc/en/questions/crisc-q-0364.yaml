@@ -1,0 +1,48 @@
+id: crisc-q-0364
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Northfield Broadcasting's marketing team keeps entry forms from ticket contests in a database. The forms hold names, addresses, and phone numbers of minors. Campaigns ended four years ago, and the retention schedule says delete after 90 days. Staff say the backups cannot be edited, so they keep all records."
+question: "What should the privacy practitioner advise?"
+options:
+- id: a
+  text: "Keep the records because backups are outside the retention schedule."
+- id: b
+  text: "Encrypt the database and keep the records for future campaigns."
+- id: c
+  text: "Remove phone numbers and keep the names and addresses indefinitely."
+- id: d
+  text: "Delete the live records and include the backups in the disposal plan."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-122 treats PII as needing protection from inappropriate use and disclosure, and retention limits are part of that protection. The records passed their retention period, so the live database and the backup copies both need a defined disposal step."
+  wrong:
+    a: "A backup is still a copy of personal data. Leaving it outside the schedule keeps records that the organization promised to delete."
+    b: "Encryption reduces one kind of harm. It does not make indefinite retention of minors' data acceptable or answer the expired schedule."
+    c: "Names and addresses still identify a person. Dropping one field does not cure the retention breach or the collection of minors' data."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "data privacy and data protection principles"
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: '2027-01-01'
+  expect:
+  - "pii should be protected from inappropriate access, use, and disclosure"
+- url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf
+  title: "NIST Privacy Framework 1.1, CT.DM-P5 (PDF p. 35)"
+  checked: '2027-01-01'
+  expect:
+  - "nist privacy framework 1.1"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

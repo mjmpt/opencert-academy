@@ -1,0 +1,24 @@
+id: crisc-q-0250
+exam: crisc
+lang: es
+scenario: "La directora de operaciones de Tarnside Growers Cooperative tiene la propiedad del riesgo y la propiedad del control del fraude en pagos a proveedores. Ante la falta de personal, el comité de auditoría le pide probar el control de aprobación doble y firmar el informe anual de aseguramiento porque conoce mejor el proceso."
+question: "¿Qué debe aconsejar el profesional al comité?"
+options:
+- id: a
+  text: "La junta puede aprobar una exención permanente de autoprueba para su rol."
+- id: b
+  text: "Puede conservar ambos roles, pero una persona independiente debe realizar la prueba."
+- id: c
+  text: "Debe renunciar a uno de los roles de propiedad antes de que pueda ejecutarse cualquier prueba."
+- id: d
+  text: "Puede probar el control porque la propiedad incluye firmar su evidencia."
+explanation:
+  correct: "Combinar los dos roles de propiedad en una persona no elimina la necesidad de aseguramiento independiente. La prueba de aseguramiento es una verificación separada: si el dueño del control también la realiza y la firma, el comité no tiene evidencia independiente de que el control funcione."
+  wrong:
+    a: "Una exención eliminaría la verificación independiente en lugar de responder al riesgo. La prueba puede hacerla auditoría interna o un revisor externo."
+    c: "El marco no exige que dos personas ocupen los roles. El asunto es quién prueba el control, no quién es su dueño."
+    d: "La propiedad incluye producir evidencia, pero probar el propio control es autorrevisión. El comité necesita un probador que no sea el dueño ni el operador."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

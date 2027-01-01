@@ -32,8 +32,8 @@ sources:
       - "cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources"
       - "five essential characteristics, three service models, and four deployment models"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -50,7 +50,7 @@ A mature risk has evidence: incident counts, loss data, test results, and a tren
 
 That does not make the risk unmanaged. It makes it a different kind of report. The risk team must describe what is changing, why it matters, what it is watching, and what would move the item into the register with an owner, score, and response.
 
-The outline asks practitioners to evaluate emerging technologies and changes to the environment for threats, vulnerabilities, and opportunities. Notice the last word: an emerging technology is not only a threat. It can also reduce exposure or create a business advantage.
+The outline asks practitioners to assess new technologies and shifts in the environment for threats, vulnerabilities, and opportunities. Notice the last word: an emerging technology is not only a threat. It can also reduce exposure or create a business advantage.
 
 ## How an emerging risk enters the view
 
@@ -61,7 +61,7 @@ Build the routine from four feeds:
 3. Architecture and change records: new integration patterns, remote access models, and data flows.
 4. Legal and contractual changes: new obligations, audit rights, and supplier terms.
 
-NIST SP 800-145 defines cloud computing as on-demand network access to a shared pool of configurable computing resources, built from five essential characteristics, three service models, and four deployment models. That definition forces a watch list entry to name the service and deployment model in use, so a generic cloud risk entry cannot be monitored.
+NIST SP 800-145 defines cloud computing as network access on request to a common pool of adjustable computing resources, built around five essential characteristics, with three service models and four deployment models. That definition forces a watch list entry to name the service and deployment model in use, so a generic cloud risk entry cannot be monitored.
 
 The same discipline applies to AI. NIST published the AI Risk Management Framework 1.0 as voluntary guidelines to help organizations manage risks associated with AI systems. A watch list entry can cite it for questions to ask, while the organization names its own owner, use case, and trigger.
 
@@ -87,7 +87,7 @@ Emerging risk monitoring borrows techniques from control monitoring but changes 
 | Threat and vendor watch | New attacks, advisories, and terms | Vendor notice of model change or data retention update |
 | Tabletop exercise | Whether response and ownership work | Scenario of a wrong AI-generated letter sent to a customer |
 
-NIST SP 800-207 describes zero trust as an evolving set of cybersecurity paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources. It assumes there is no implicit trust granted to assets or user accounts. A zero trust program moves access decisions from firewall rules into identity policy, so monitoring has to follow the control.
+NIST SP 800-207 describes zero trust as a shifting family of security models that pull defenses away from fixed network boundaries and concentrate them on users, assets, and resources. It starts from the premise that assets and user accounts receive no automatic trust. A zero trust program moves access decisions from firewall rules into identity policy, so monitoring has to follow the control.
 
 ## Reporting uncertainty without hiding it
 

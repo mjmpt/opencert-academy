@@ -1,0 +1,24 @@
+id: crisc-q-0327
+exam: crisc
+lang: es
+scenario: "La plataforma de aprendizaje de Barrowfield University no puede eliminar cuentas de estudiantes inactivos según el calendario de 12 meses de la política de identidad. La oficina de auditoría estatal exige conservar los registros de inscripción durante cinco años, y legal confirma el conflicto. El dueño de la política y legal registran que el requisito de eliminación no aplica a estas cuentas, con el análisis y una fecha de revisión anual. Estas cuentas deshabilitadas constituyen el registro oficial de matrícula. La política universitaria denomina exención a la no aplicabilidad documentada."
+question: "¿Cómo debe registrarse esta decisión?"
+options:
+- id: a
+  text: "Un hallazgo de auditoría que requiere un plan de remediación."
+- id: b
+  text: "Una exención respaldada por el análisis y la aprobación documentados."
+- id: c
+  text: "Una excepción con vencimiento corto para una desviación temporal."
+- id: d
+  text: "Un control correctivo que restaura las cuentas al estado requerido."
+explanation:
+  correct: "El dueño de la política y legal determinaron que el requisito de eliminación no rige estas cuentas porque otra obligación exige su retención. Con el análisis y una fecha de revisión registrados, la decisión es una exención."
+  wrong:
+    a: "Un hallazgo reporta una brecha contra un requisito. La decisión documentada es que este requisito no rige estas cuentas."
+    c: "Una excepción aprueba una desviación con plazo mientras el requisito sigue aplicando. Aquí el dueño de la política y legal registraron que el requisito no aplica."
+    d: "No se restauró ni corrigió nada. Las cuentas se conservan porque la oficina de auditoría estatal exige los registros de inscripción."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

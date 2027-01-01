@@ -1,0 +1,48 @@
+id: crisc-q-0246
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A cold storage operator installs backup generators and a fuel supply contract so that a substation outage no longer spoils its inventory. The chance of an outage is unchanged, and the impact rating in the risk register falls from high to low."
+question: "How should the register record this response?"
+options:
+- id: a
+  text: "Avoidance, because the operator no longer depends on the grid during an outage."
+- id: b
+  text: "Acceptance, because outages are expected and the loss is now lower."
+- id: c
+  text: "Transfer, because the fuel supplier carries the financial cost of an outage under the contract."
+- id: d
+  text: "Mitigation, because a control reduced the impact of an event that can still occur."
+answer:
+- d
+explanation:
+  correct: "The generators change the consequence of an outage without preventing the outage. That is mitigation aimed at impact, and the register should show the control, its owner, and the evidence that it starts when needed."
+  wrong:
+    a: "Avoidance would end the dependence on grid power entirely or remove the activity. The operator still relies on the grid and still expects outages."
+    b: "Acceptance records a choice to bear the risk as it stands. Installing equipment and changing the impact rating is a treatment, not a decision to live with the original exposure."
+    c: "A fuel contract keeps the generators running. It does not move the financial consequence of a spoilage event to the supplier, and the operator still owns the exposure."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk response options
+- url: https://csrc.nist.gov/glossary/term/risk_response
+  title: 'NIST Glossary: risk response'
+  checked: '2027-01-01'
+  expect:
+  - accepting, avoiding, mitigating, sharing, or transferring risk
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk mitigation the management of risk through the use of countermeasures and controls
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

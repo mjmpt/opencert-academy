@@ -1,0 +1,24 @@
+id: crisc-q-0236
+exam: crisc
+lang: es
+scenario: "El gerente de almacén de Foxglove Pharmacy Group dice que el sistema de pedidos puede perder no más de 15 minutos de datos de recolección y despacho si falla. Perder más que eso obligaría al personal a reconstruir los registros de envío a mano."
+question: "¿Qué objetivo ha fijado el gerente de almacén para la pérdida de datos?"
+options:
+- id: a
+  text: "Un objetivo de tiempo de recuperación de 15 minutos para el sistema de pedidos."
+- id: b
+  text: "Un nivel de servicio de 15 minutos para el proceso de despacho del almacén."
+- id: c
+  text: "Un objetivo de punto de recuperación de 15 minutos para el sistema de pedidos."
+- id: d
+  text: "Una interrupción máxima tolerable de 15 minutos para el sistema de pedidos."
+explanation:
+  correct: "El objetivo de punto de recuperación fija la cantidad aceptable de pérdida de datos, medida en tiempo antes de la interrupción. El gerente describe cuántos datos de recolección y despacho se pueden perder, no cuánto tiempo puede estar caído el sistema."
+  wrong:
+    a: "Un objetivo de tiempo de recuperación es la meta para restaurar el servicio. No expresa la pérdida aceptable de datos."
+    b: "Un nivel de servicio describe un compromiso sobre el rendimiento del servicio. No es el término para la pérdida aceptable de datos."
+    d: "La interrupción máxima tolerable describe cuánto tiempo puede estar indisponible una función, no cuántos datos se pueden perder."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

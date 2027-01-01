@@ -48,17 +48,20 @@ func (lib *Library) ProjectSet(exam, lang string, english []Project) ([]Project,
 }
 
 func (lib *Library) validateProjects(exam, lang string, projects, english []Project) error {
-	sizes := []int{1, 1, 1, 2, 2, 4}
-	if len(projects) != len(sizes) || (lang != "en" && len(english) != len(sizes)) {
+	// Keep the original depth of each activity. Earlier tickets can now
+	// include follow-up decisions, up to the size of the capstone.
+	minRows := [...]int{1, 1, 1, 2, 2, 4}
+	const maxProjectRows = 4
+	if len(projects) != len(minRows) || (lang != "en" && len(english) != len(minRows)) {
 		return fmt.Errorf("expected six projects")
 	}
 	used, titles := map[string]bool{}, map[string]bool{}
 	for i, p := range projects {
-		if len(p.Rows) != sizes[i] || titles[p.Title] || !validProjectText(p.Title) || !validProjectText(p.Brief) {
+		if len(p.Rows) < minRows[i] || len(p.Rows) > maxProjectRows || titles[p.Title] || !validProjectText(p.Title) || !validProjectText(p.Brief) {
 			return fmt.Errorf("invalid project %d", i+1)
 		}
 		titles[p.Title] = true
-		if lang != "en" && (len(english[i].Rows) != sizes[i] || p.Brief == english[i].Brief) {
+		if lang != "en" && (len(english[i].Rows) != len(p.Rows) || p.Brief == english[i].Brief) {
 			return fmt.Errorf("untranslated brief %d", i+1)
 		}
 		domains := map[string]bool{}
@@ -79,7 +82,7 @@ func (lib *Library) validateProjects(exam, lang string, projects, english []Proj
 				return fmt.Errorf("duplicate choices in %s", row[0])
 			}
 			q := lib.Question(row[0], lang)
-			if used[row[0]] || q == nil || q.Lang != lang || q.Exam != exam || q.Status == "retired" || q.Status == "needs-recheck" || len(q.ObjectiveIDs) == 0 || len(q.Sources) == 0 {
+			if used[row[0]] || q == nil || q.SavedAttemptsOnly || q.Lang != lang || q.Exam != exam || q.Status == "retired" || q.Status == "needs-recheck" || len(q.ObjectiveIDs) == 0 || len(q.Sources) == 0 {
 				return fmt.Errorf("invalid or reused project evidence %s", row[0])
 			}
 			linked := false

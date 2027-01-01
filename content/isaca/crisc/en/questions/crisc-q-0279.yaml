@@ -1,0 +1,43 @@
+id: crisc-q-0279
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Copper Beech Retail monitors its data center servers with an agent and runs a monthly vulnerability scan. Developers create cloud accounts and storage buckets through self-service and are not required to tag or register them."
+question: "What is the main gap in this monitoring approach?"
+options:
+- id: a
+  text: "The risk committee should receive raw scan output instead of a summary."
+- id: b
+  text: "The scan frequency is too low for internet-facing systems."
+- id: c
+  text: "Agent software should be replaced by network scanning across all hosts and cloud accounts."
+- id: d
+  text: "Known servers are monitored, but untracked cloud assets can create unseen exposure."
+answer:
+- d
+explanation:
+  correct: "Continuous monitoring has to see the organization's assets. The agent and scan cover the data center inventory, while self-service cloud resources sit outside it, so a new bucket or account can be exposed without appearing in any report."
+  wrong:
+    a: "Raw output would increase volume, not coverage. The committee still would not learn about assets that were never discovered."
+    b: "Scan cadence is a tuning question. Even a daily scan would miss cloud assets that are never added to the scanning scope."
+    c: "Changing the scanning method does not fix the inventory gap. Network scanning also cannot see assets it has no scope or credentials for."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

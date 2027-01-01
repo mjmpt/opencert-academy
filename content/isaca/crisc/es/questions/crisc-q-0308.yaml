@@ -1,0 +1,24 @@
+id: crisc-q-0308
+exam: crisc
+lang: es
+scenario: "El modelo de amenazas de Hazelmere Blood Service para su sistema de citas de donantes se aprobó hace dos años. Desde entonces, el sistema comenzó a almacenar documentos escaneados de identidad de donantes y añadió un flujo de registro móvil que usa códigos de un solo uso. El dueño del modelo pregunta al equipo de seguridad si el modelo todavía encaja con el servicio."
+question: "¿Qué debe hacer primero el equipo de seguridad?"
+options:
+- id: a
+  text: "Pedir al proveedor móvil su informe de prueba de penetración y adjuntarlo como anexo al modelo."
+- id: b
+  text: "Retirar el modelo y escribir uno nuevo sin revisar los supuestos anteriores sobre el servicio ni sus flujos de datos."
+- id: c
+  text: "Mantener el modelo hasta su revisión anual porque la base de datos de citas no ha cambiado."
+- id: d
+  text: "Actualizar los flujos de datos y límites de confianza para el nuevo almacén de documentos y la ruta de registro, y después revisar las amenazas."
+explanation:
+  correct: "El modelo se elaboró para el diseño anterior. Almacenar documentos de identidad añade un almacén de datos sensibles, y el registro móvil añade una nueva ruta de entrada, así que el equipo debe mapear esos flujos, marcar los nuevos límites de confianza y revisar las amenazas antes de confiar en el modelo."
+  wrong:
+    a: "Una prueba de proveedor busca debilidades en la aplicación. Es evidencia para el modelo, no un sustituto de mapear los nuevos flujos y amenazas."
+    b: "Descartar el trabajo anterior pierde el historial de lo que se consideró. El modelo existente debe revisarse y los cambios registrarse."
+    c: "La base de datos puede no haber cambiado, pero el nuevo almacén de documentos y el registro móvil cambian a dónde van los datos sensibles y quién puede alcanzarlos."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

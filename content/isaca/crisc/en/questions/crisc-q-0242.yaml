@@ -1,0 +1,48 @@
+id: crisc-q-0242
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A community health clinic holds 140 low-value risks covering equipment, print services, and small software subscriptions. One analyst supports the risk committee, the clinic has no loss data, and management wants a first pass that groups the entries for review."
+question: "Which analysis approach fits the clinic's first pass?"
+options:
+- id: a
+  text: "A qualitative rating against defined criteria that sorts the risks into review groups."
+- id: b
+  text: "A quantitative estimate of frequency and loss for every entry on the list."
+- id: c
+  text: "A simulation of annual loss for each risk using insurance industry loss tables."
+- id: d
+  text: "An actuarial model that prices each subscription risk against the clinic's balance sheet."
+answer:
+- a
+explanation:
+  correct: "Screening many low-value risks calls for a qualitative method with clear criteria. Ratings let the committee sort the entries quickly and decide which few deserve a deeper quantitative look, which is what the clinic's time and data allow."
+  wrong:
+    b: "Quantifying every entry would take longer than the review is worth. A first pass exists to narrow the list, not to price each item."
+    c: "Simulation needs frequency and loss inputs the clinic does not have. Building that model for 140 low-value risks spends effort out of proportion to their value."
+    d: "An actuarial model demands data and expertise the clinic lacks. It also treats small subscription risks as if they warranted balance sheet pricing."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/glossary/term/risk_assessment
+  title: 'NIST Glossary: risk assessment'
+  checked: '2027-01-01'
+  expect:
+  - a systematic examination of risk using disciplined processes, methods, and tools
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - guidance for conducting risk assessments
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

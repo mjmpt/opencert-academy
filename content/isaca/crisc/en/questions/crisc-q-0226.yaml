@@ -1,0 +1,43 @@
+id: crisc-q-0226
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "At Merrowvale Credit Union, a contractor's remote support account stays active for 90 days after the contract ends because the offboarding checklist has no step to remove it. The monthly scan reports no critical findings on the server, and internal audit raises the account as a concern."
+question: "How should the vulnerability management program treat the contractor account?"
+options:
+- id: a
+  text: "Log it as a threat event and wait for evidence that it has been misused."
+- id: b
+  text: "Treat it as accepted risk because the account belongs to a former contractor."
+- id: c
+  text: "Record it as a vulnerability, assign an owner, and track removal of the account."
+- id: d
+  text: "Reject it because the monthly scan found no software flaw on the server."
+answer:
+- c
+explanation:
+  correct: "A vulnerability is any weakness in a system, its procedures, or its internal controls that a threat source could exploit. The missing removal step and the dormant account fit that definition, and the scan cannot see them because it tests software rather than offboarding practice."
+  wrong:
+    a: "No misuse has occurred. The dormant account is the condition that raises the chance of an event, not the event itself."
+    b: "Residual risk follows a chosen response. No one has accepted or treated the offboarding gap yet."
+    d: "A clean scan only shows that the tool found no software weakness. It does not remove the procedural gap."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vulnerability management
+- url: https://csrc.nist.gov/glossary/term/vulnerability
+  title: 'NIST Glossary: vulnerability'
+  checked: '2027-01-01'
+  expect:
+  - weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

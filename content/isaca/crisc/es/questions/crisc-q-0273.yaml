@@ -1,0 +1,24 @@
+id: crisc-q-0273
+exam: crisc
+lang: es
+scenario: "El equipo de riesgo de Quarry Road Manufacturing pide a cada departamento enviar todas las hojas de cálculo relacionadas con seguridad para construir un panel de riesgo empresarial. La primera colección incluye 140 archivos con campos superpuestos y sin definir."
+question: "¿Qué debe ocurrir antes de que comience la colección del panel?"
+options:
+- id: a
+  text: "Definir las decisiones que el panel debe apoyar y recolectar solo campos que se vinculen a esas decisiones."
+- id: b
+  text: "Construir el panel con los 140 archivos y eliminar las entradas duplicadas después de la primera revisión una vez que los departamentos acuerden las definiciones de los campos."
+- id: c
+  text: "Pedir a los departamentos que envíen solo archivos menores a diez megabytes para limitar el esfuerzo de procesamiento."
+- id: d
+  text: "Esperar a la auditoría anual para que enumere los datos que la junta probablemente solicitará."
+explanation:
+  correct: "La recolección debe comenzar con la decisión que los datos apoyan. Definir esa decisión acota los campos, da a cada uno un significado y mantiene el conjunto de datos lo suficientemente pequeño para validarlo."
+  wrong:
+    b: "Recolectar todo primero multiplica el trabajo de limpieza y aún deja al equipo sin una definición para cada campo. El volumen no crea relevancia."
+    c: "El tamaño del archivo no tiene relación con si un campo apoya una decisión de riesgo. El filtro elimina algunos archivos pero conserva la superposición y la ambigüedad."
+    d: "Esperar una auditoría deja el panel sin propósito. El equipo de riesgo debe poder declarar la decisión ahora y diseñar la recolección en torno a ella."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

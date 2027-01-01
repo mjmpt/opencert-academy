@@ -1,0 +1,24 @@
+id: crisc-q-0301
+exam: crisc
+lang: es
+scenario: "Cranmere Seafoods envía pescado fresco a supermercados de tres países. Su comité de auditoría recibe un registro de 140 filas de hallazgos de seguridad ordenado por la gravedad del escáner. El comité está decidiendo si aprueba un plan de dos años para reemplazar los certificados de captura en papel por una plataforma electrónica de trazabilidad."
+question: "¿Qué debe aportar el equipo de riesgos para que el comité pueda usar el registro en esa decisión?"
+options:
+- id: a
+  text: "Una lista clasificada de hallazgos por gravedad con el dueño del sistema junto a cada elemento."
+- id: b
+  text: "Una recomendación de que el director de seguridad de la información acepte todo el riesgo residual."
+- id: c
+  text: "Una visión de cartera vinculada al objetivo de trazabilidad, con concentraciones y decisiones."
+- id: d
+  text: "Una copia del informe de prueba de penetración con los costos de remediación eliminados."
+explanation:
+  correct: "El comité necesita una visión empresarial: riesgos consolidados desde el nivel de sistema, vinculados al objetivo de trazabilidad y presentados con las decisiones que requieren. NIST IR 8286 pide que los datos de riesgo pasen del nivel de sistema a la cartera empresarial y que los registros expresen el riesgo cibernético en términos que los líderes puedan comparar."
+  wrong:
+    a: "Una lista clasificada por gravedad sigue siendo un inventario técnico. Ordenar y agrupar no conecta las entradas con el objetivo de trazabilidad ni muestra qué decisiones debe tomar la junta."
+    b: "Asignar cada decisión tecnológica al CISO quita la propiedad a los líderes de negocio. La ERM mantiene la propiedad del riesgo en las personas responsables del objetivo."
+    d: "Eliminar los costos hace el informe menos útil. El comité necesita el estado actual de remediación y el contexto de negocio, no campos clave suprimidos."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

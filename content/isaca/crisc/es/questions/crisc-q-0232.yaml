@@ -1,0 +1,24 @@
+id: crisc-q-0232
+exam: crisc
+lang: es
+scenario: "La junta del distrito escolar de Dunmore pregunta por qué el equipo de riesgos pasó un mes en una evaluación del sistema de registros estudiantiles en lugar de entregar la lista de controles faltantes de la última auditoría. La lista de auditoría ya tiene dueños y fechas de vencimiento."
+question: "¿Por qué se necesita aquí una evaluación estructurada en lugar de una lista de brechas de control?"
+options:
+- id: a
+  text: "La evaluación confirma cada hallazgo de auditoría y asigna una fecha de cierre para los dueños de los controles para que la junta pueda rastrear el avance de la remediación."
+- id: b
+  text: "Da a quienes deciden una vista de probabilidad, impacto y consecuencia de negocio para elegir una respuesta."
+- id: c
+  text: "Reemplaza la lista de auditoría con resultados técnicos de escaneo que son más fáciles de leer para la junta."
+- id: d
+  text: "Prueba que cada control del marco se ha implementado en todo el distrito."
+explanation:
+  correct: "NIST SP 800-30 enmarca el resultado de la evaluación como información que los líderes superiores pueden usar para decidir cursos de acción ante riesgos identificados. Una lista de brechas de control dice qué falta; una evaluación añade la probabilidad, el impacto y la consecuencia de negocio que permiten a la junta elegir entre respuestas."
+  wrong:
+    a: "Confirmar hallazgos y rastrear fechas de cierre es seguimiento de auditoría. No añade la vista de probabilidad e impacto que la junta necesita."
+    c: "Los resultados de escaneo describen debilidades técnicas. No reemplazan la consecuencia de negocio ni el juicio sobre la respuesta."
+    d: "Una evaluación no certifica que cada control exista. Estima el riesgo y puede recomendar controles, que es un resultado diferente."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0354
+exam: crisc
+lang: es
+scenario: "El registro de riesgos de la actualización de ERP de Tallow Creek Construction enumera 22 amenazas al cronograma y al presupuesto. Un cambio de diseño traslada los datos de nómina a un proveedor de alojamiento, y ninguna entrada describe la exposición de seguridad o privacidad que crea."
+question: "¿Qué brecha debe abordar el profesional de riesgos?"
+options:
+- id: a
+  text: "El proveedor de alojamiento debería agregarse a la lista de riesgos de cronograma."
+- id: b
+  text: "El registro omite amenazas al entorno de control provenientes de decisiones del proyecto."
+- id: c
+  text: "El registro tiene demasiadas entradas para que el patrocinador del proyecto lo revise semanalmente."
+- id: d
+  text: "El proyecto necesita un presupuesto de contingencia mayor para retrasos de cronograma."
+explanation:
+  correct: "Un registro de riesgos de proyecto debe cubrir amenazas al entorno de control además de amenazas al cronograma y al costo. El cambio de alojamiento crea exposición de seguridad y privacidad que ninguna entrada registra, así que el registro necesita una declaración de riesgo, un dueño y una respuesta para esa decisión."
+  wrong:
+    a: "Agregar el proveedor como riesgo de cronograma mantiene el enfoque en las fechas de entrega. La entrada faltante es el riesgo de control creado por el cambio de alojamiento."
+    c: "El número de entradas no es el problema. Al registro le falta una clase de riesgo que creó la decisión del proyecto."
+    d: "La contingencia para retrasos de cronograma no aborda la exposición de seguridad y privacidad por trasladar datos de nómina al proveedor."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

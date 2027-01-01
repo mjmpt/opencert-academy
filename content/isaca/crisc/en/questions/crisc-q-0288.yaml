@@ -1,0 +1,43 @@
+id: crisc-q-0288
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Kestrel Valley Transit Authority will retire its old fare engine when the new one goes live. During a pilot, both engines processed the same trips but disagreed on concession fares. The roadmap allows retirement once the new engine meets its response time target. No one owns the unresolved differences."
+question: "What change to the retirement decision would best address the pilot result?"
+options:
+- id: a
+  text: "Ask the supplier to confirm that the new engine uses the latest software release."
+- id: b
+  text: "Keep both engines running until the next budget cycle and review the costs then."
+- id: c
+  text: "Require fare reconciliation and business sign-off before retiring the old engine."
+- id: d
+  text: "Have the infrastructure team confirm response times for a full month before retirement."
+answer:
+- c
+explanation:
+  correct: "Fast responses do not establish that passengers pay the right fare. A named business owner should reconcile exceptions against the fare rules and approve the transition before the old calculation path is removed."
+  wrong:
+    a: "The latest release can still apply the wrong local concession rules. The authority needs evidence from actual calculations."
+    b: "Parallel operation preserves a fallback but a budget date and cost review do not establish when the results are acceptable."
+    d: "Extending the observation period measures speed for longer. It still leaves the fare differences unexplained."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "technology roadmaps and enterprise architecture (ea)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "change management a holistic and proactive approach to managing the transition from a current to a desired organizational state"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

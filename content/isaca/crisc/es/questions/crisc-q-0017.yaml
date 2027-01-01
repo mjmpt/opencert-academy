@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Una revisión de configuración de los servidores de programación contra la línea base."
 explanation:
-  correct: "El glosario de ISACA define el análisis de impacto en el negocio como el proceso de evaluar la criticidad y sensibilidad de los activos de información determinando el impacto de perder el soporte de cualquier recurso. Ese análisis produce el tiempo de interrupción tolerable para el proceso."
+  correct: "El glosario de ISACA define el análisis de impacto en el negocio como una forma de juzgar cuán críticos y sensibles son los activos de información calculando qué significaría perder el soporte de cualquier recurso. Ese análisis produce el tiempo de interrupción tolerable para el proceso."
   wrong:
     a: "Una prueba de restauración mide cuánto tarda la recuperación. No le dice al hospital cuánto tiempo puede tolerar el proceso estar caído."
     b: "Una mesa redonda prueba un plan y las decisiones de los participantes. Puede revelar brechas pero no fija el umbral de impacto."
     d: "Una revisión de configuración verifica los servidores contra una línea base. No dice nada sobre el impacto de negocio de una interrupción."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

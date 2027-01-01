@@ -1,0 +1,44 @@
+id: crisc-q-0338
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Gallowmere Specialty Insurance sends its audit committee a 12-page monthly table of every risk with its score and owner. Members say they read the scores but cannot tell what changed since last month or what decision the committee is being asked to make. The chief risk officer asks for a redesign."
+question: "What should the practitioner recommend adding to the report?"
+options:
+- id: a
+  text: "A second table that lists the same risks sorted by owner so members can see accountability for each open risk."
+- id: b
+  text: "A monthly trend chart of the total number of risks in the register by category."
+- id: c
+  text: "An appendix of every risk assessment completed since the last committee meeting."
+- id: d
+  text: "A one-page narrative that states what moved, why, and the decision requested, with links to source records."
+answer:
+- d
+explanation:
+  correct: "A report exists to trigger a decision. The committee already has scores and owners; it lacks the interpretation: what changed, why it changed, and what action or approval is being requested. A short narrative that links each movement to its source record lets members challenge a number and decide with the evidence in front of them."
+  wrong:
+    a: "Sorting by owner repeats the same data in another order. It does not explain movement or frame a decision."
+    b: "A count of risks by category shows volume, not whether exposure changed or what the committee should decide."
+    c: "An appendix of assessments adds volume. The members need analysis and a decision request, not more documents to read."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: "NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight"
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+  - "describes how information recorded in cybersecurity risk registers may be integrated as part of a holistic approach"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

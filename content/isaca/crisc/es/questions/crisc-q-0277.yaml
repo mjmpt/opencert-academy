@@ -1,0 +1,24 @@
+id: crisc-q-0277
+exam: crisc
+lang: es
+scenario: "El servicio de mesa de ayuda de TI de Quarry Hill College informa la cantidad de portátiles perdidas o robadas cada mes como medida de desempeño del servicio. El equipo de riesgo propone usar el mismo conteo como indicador clave de riesgo para acceso no autorizado a registros de estudiantes."
+question: "¿Qué debe aconsejar el profesional de riesgo sobre usar el conteo para ambos propósitos?"
+options:
+- id: a
+  text: "Debe convertirse en un indicador clave de riesgo y eliminarse del informe de desempeño del servicio de mesa de ayuda."
+- id: b
+  text: "Solo se aplica una etiqueta, y el servicio de mesa de ayuda es dueño de la decisión porque recolecta los datos y los informa mensualmente."
+- id: c
+  text: "Puede servir para ambos si el uso de riesgo vincula el conteo con el escenario de registros con un umbral y una respuesta."
+- id: d
+  text: "Debe permanecer como indicador clave de desempeño porque los conteos del servicio de mesa de ayuda no miden riesgo."
+explanation:
+  correct: "El mismo número puede responder dos preguntas. Para el servicio de mesa de ayuda muestra con qué frecuencia desaparecen las portátiles; para el dueño del riesgo puede señalar una exposición cambiante a la pérdida de registros cuando se vincula al escenario, con un umbral y una respuesta definida."
+  wrong:
+    a: "Quitarlo del informe de servicio pierde la vista operativa y no establece el vínculo de riesgo ni la respuesta."
+    b: "El punto de recolección no decide la etiqueta. Un conteo puede informarse a dos dueños para dos propósitos cuando cada uno declara la pregunta que responde."
+    d: "Los servicios de mesa de ayuda suelen tener datos que se convierten en indicadores de riesgo adelantados. Dónde están los datos no determina si siguen el riesgo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

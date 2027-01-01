@@ -1,0 +1,24 @@
+id: crisc-q-0290
+exam: crisc
+lang: es
+scenario: "El tablero de parches de Calderton Foods informa un cumplimiento del 98 por ciento en 1,200 servidores. La lista de servidores provino del directorio corporativo hace tres años. Tras una adquisición, 180 servidores de planta funcionan en un dominio separado y están ausentes de la herramienta de parches. Un auditor encuentra una falla crítica sin parchear en uno de ellos."
+question: "¿Qué debilidad en el aseguramiento de los parches debe señalar el profesional de riesgo?"
+options:
+- id: a
+  text: "Los servidores de planta necesitan una ventana de mantenimiento separada antes de poder informarse."
+- id: b
+  text: "El tablero redondea la cifra de cumplimiento, así que el porcentaje real es menor que el informado."
+- id: c
+  text: "La herramienta excluye 180 servidores, por lo que la tasa no demuestra el cumplimiento global."
+- id: d
+  text: "El auditor revisó los servidores de planta antes de confirmar los resultados de los servidores corporativos."
+explanation:
+  correct: "Un porcentaje de parches vale solo lo que vale la lista de activos que lo respalda. Excluir 180 servidores de planta de la herramienta oculta si quedan fallas críticas en ellos, así que el profesional debe hacer que el inventario de parches se concilie con el inventario de activos y que los servidores faltantes se incorporen al alcance."
+  wrong:
+    a: "Una ventana separada puede ser una decisión operativa, pero no excusa dejar los servidores fuera del inventario de parches y del informe."
+    b: "El redondeo no puede explicar una brecha de 180 servidores. El problema es qué activos cuenta la herramienta, no cómo se muestra el total."
+    d: "El orden del trabajo de auditoría no es la debilidad de control. El hallazgo en el servidor de planta expone una brecha en la cobertura de parches."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,43 @@
+id: crisc-q-0294
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Strathmore Composites retires 60 solid-state drives from a research lab. Legal counsel has placed a hold on one drive that held test data for a product under a patent dispute. IT plans one overwrite pass on all 60 drives and then to send them to a recycler that may resell usable hardware."
+question: "What should the risk practitioner direct before any drive leaves the site?"
+options:
+- id: a
+  text: "Sanitize all drives the same way, then tell counsel which serial number was held."
+- id: b
+  text: "Keep the held drive unsanitized until counsel lifts the hold, and sanitize the others under the approved media sanitization program."
+- id: c
+  text: "Keep all 60 drives in storage indefinitely because one drive is under a legal hold."
+- id: d
+  text: "Send the held drive to the recycler under a confidentiality clause and wipe the others with one pass."
+answer:
+- b
+explanation:
+  correct: "A legal hold suspends disposal for the records it covers. Preserve the disputed drive until counsel lifts the hold. For the other drives, follow the approved media sanitization program and validate the result before reuse or resale."
+  wrong:
+    a: "Sanitizing first destroys the evidence the hold is meant to protect. The hold must be applied before any wipe begins."
+    c: "Keeping every drive indefinitely ignores the disposition duty for the other 59 and adds unnecessary storage risk. The hold is specific to the disputed drive."
+    d: "Sending a held drive to a recycler exposes it to a third party and defeats the preservation duty. A confidentiality clause does not suspend a legal hold."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "data lifecycle management"
+- url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+  title: "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization"
+  checked: '2027-01-01'
+  expect:
+  - "media sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

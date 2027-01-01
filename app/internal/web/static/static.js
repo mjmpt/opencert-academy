@@ -721,7 +721,10 @@
     var preparation = Math.round(100 * fractions.reduce(function (a, b) { return a + b; }, 0) / fractions.length);
     if (preparation === 100 && fractions.some(function (value) { return value < 1; })) preparation = 99;
     var open = progress.att.filter(function (a) { return a.e === id && !a.fin && (!a.dl || a.dl > now); }).pop();
-    if (open && !open.ids.every(function (qid) { return F.questions.some(function (q) { return q.id === qid; }); })) open = null;
+    if (open) {
+      var available = new Set(F.questions.concat(F.saved || []).map(function (q) { return q.id; }));
+      if (!open.ids.every(function (qid) { return available.has(qid); })) open = null;
+    }
     return { read: read, remaining: remaining, next: next, lab: pending, completed: completed, labs: labs.length,
       correct: correct, due: due, gap: F.lessons[gap], preparation: preparation, open: open,
       activity: courseActivity(progress, id, labs) };
@@ -2248,6 +2251,8 @@
         display(attempt);
       }
       if (aid) {
+        // Only a previously stored attempt may use superseded questions.
+        (F.saved || []).forEach(function (q) { byId[q.id] = q; });
         A = P.att.filter(function (a) { return a.id === aid && a.e === F.exam.id; })[0];
         if (!A || A.ids.some(function (id) { return !byId[id]; })) { msg(t("static.no_attempt")); return; }
       } else {

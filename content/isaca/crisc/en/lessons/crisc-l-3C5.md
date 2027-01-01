@@ -31,8 +31,8 @@ sources:
       - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
       - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -95,7 +95,7 @@ Three practices make that roll-up credible:
 2. Reconcile duplicate entries before aggregating. The same vendor risk may appear in a business unit register, a vendor register, and an information security register.
 3. Keep the source record linked. The profile is a view, not a replacement for the register that owns the detail.
 
-NIST SP 800-39 calls for an integrated, organization-wide program for managing information security risk. Reporting is where that integration becomes visible. If the board and the risk team see different numbers for one risk, the program is not integrated.
+NIST SP 800-39 calls for a coordinated program that spans the organization and governs how information security risk is managed. Reporting is where that integration becomes visible. If the board and the risk team see different numbers for one risk, the program is not integrated.
 
 ## Worked example: Halcyon's three-layer pack
 

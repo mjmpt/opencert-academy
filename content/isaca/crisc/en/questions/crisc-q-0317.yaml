@@ -1,0 +1,48 @@
+id: crisc-q-0317
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Calderwick Power's risk team estimated a 10 percent annual chance of a substation control failure in each of the last five years. No failure occurred, and the chief operating officer wants to cut the contingency budget because the estimates were clearly too high. The risk practitioner is asked to respond."
+question: "What is the best response to the chief operating officer?"
+options:
+- id: a
+  text: "Agree that the estimates were wrong because five years without an event proves the probability is near zero for this type of asset."
+- id: b
+  text: "Explain that a 10 percent annual estimate allows event-free years, and review assumptions and outcomes over a longer record."
+- id: c
+  text: "Replace the probability with a single worst-case loss figure so the budget decision is simpler."
+- id: d
+  text: "Raise the estimate to 20 percent so the budget can be justified to the board."
+answer:
+- b
+explanation:
+  correct: "A 10 percent annual chance means about one event in ten years on average, so five clean years is not proof the estimate was wrong. Calibration is checked by comparing many estimates with outcomes and reviewing the assumptions behind the figure."
+  wrong:
+    a: "An event-free stretch is consistent with a modest annual probability. Five years of no loss does not prove the chance is near zero."
+    c: "A worst-case figure hides the frequency and gives the budget debate a number that cannot be tested against experience."
+    d: "Raising the estimate to fit the budget reverses the analysis. The probability should follow evidence, not the funding target."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk analysis methodologies
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - illustrate risk tolerance, risk appetite, and methods for determining risks in that context
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - conducting risk assessments of federal information systems and organizations
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

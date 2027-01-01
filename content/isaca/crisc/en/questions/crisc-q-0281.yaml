@@ -1,0 +1,43 @@
+id: crisc-q-0281
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A regional water utility's risk committee gets a one-page heatmap every month. The facilities director points out that a pump station outage and a billing system flaw sit in the same red cell, yet one is a two-day repair and the other could stop invoicing for a week. The committee cannot tell which to fund first."
+question: "What should the risk practitioner change in the report to make the comparison useful?"
+options:
+- id: a
+  text: "Replace the heatmap with a list of every risk in the register sorted by risk number, owner, and rating date."
+- id: b
+  text: "Move both items to a lower-rated cell until more data is available."
+- id: c
+  text: "Add the impact basis and scenario detail behind each rating so the committee can compare the two cases."
+- id: d
+  text: "Report only the number of risks in each cell and leave the detail in the register."
+answer:
+- c
+explanation:
+  correct: "A heatmap cell carries a score, not the reasoning behind it. Adding the impact basis and the scenario detail lets the committee see why the two risks differ in duration and business consequence, which is what a reporting technique is for: supporting a risk-based decision."
+  wrong:
+    a: "A register dump sorted by identifier gives no priority and buries the comparison in administrative detail."
+    b: "Lowering ratings without new evidence hides the exposure and delays the decision the committee needs to make."
+    d: "Cell counts show distribution but not severity or consequence, so the committee still cannot rank the two cases."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments"
+  checked: '2027-01-01'
+  expect:
+  - "providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

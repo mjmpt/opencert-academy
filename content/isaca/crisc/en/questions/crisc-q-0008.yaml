@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "Accountability comes from decision rights and a named owner, validated with the people who hold the risk. The CRISC supporting task is to establish accountability by assigning and validating appropriate levels of risk and control ownership."
+  correct: "Accountability comes from decision rights and a named owner, validated with the people who hold the risk. The CRISC supporting task asks the practitioner to make accountability real by assigning the right level of ownership for each risk and control, then validating that assignment with the people who hold it."
   wrong:
     a: "Reporting the differences documents the problem. It leaves two units with diffused accountability and one with no owner for many entries."
     b: "Central ownership removes the business from the decision and creates a queue. The central team cannot accept risk it does not understand."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "disciplined, structured, and flexible process for managing security and privacy risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

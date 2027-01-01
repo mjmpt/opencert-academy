@@ -1,0 +1,24 @@
+id: crisc-q-0208
+exam: crisc
+lang: es
+scenario: "Alder Court Hotels subcontrata las revisiones de accesos de usuarios a su proveedor de servicios gestionados. El gerente de cuenta del proveedor aprueba cada revisión y envía un informe de finalización firmado al equipo de riesgo del grupo hotelero, que lo archiva como evidencia de segunda línea."
+question: "¿Qué está mal en tratar el informe del proveedor como evidencia de segunda línea?"
+options:
+- id: a
+  text: "El proveedor opera la revisión, así que su informe necesita un cuestionamiento independiente."
+- id: b
+  text: "Al proveedor le falta autoridad para establecer el estándar de accesos del grupo hotelero."
+- id: c
+  text: "El informe cubre demasiados pocos proveedores para sustentar una cifra de finalización."
+- id: d
+  text: "La auditoría interna debería unirse al equipo de revisión para probar el trabajo mientras se ejecuta."
+explanation:
+  correct: "El proveedor realiza la revisión como control de primera línea, así que su informe firmado es evidencia de primera línea. El equipo de riesgo del grupo hotelero todavía debe cuestionar los resultados y organizar aseguramiento independiente en lugar de archivar el informe como su propia supervisión."
+  wrong:
+    b: "Establecer el estándar es una pregunta aparte. Un proveedor puede aplicar el estándar del grupo hotelero y aun así operar el control."
+    c: "El número de proveedores afecta la cobertura, no la línea de defensa que produjo el informe."
+    d: "Unirse a la revisión eliminaría la independencia de auditoría. La auditoría interna debe probar la revisión, no realizarla."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

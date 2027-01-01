@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "NIST SP 800-30 places risk assessments at all three tiers in the risk management hierarchy. Organization, mission or business process, and information system assessments answer different questions and should inform one another."
+  correct: "NIST SP 800-30 puts risk assessments at every one of the three levels in the risk management hierarchy. Organization, mission or business process, and information system assessments answer different questions and should inform one another."
   wrong:
     a: "A system authorization does not replace organization level risk work. The system result feeds the organization view, which continues to set appetite and priorities."
     b: "Controls exist at every tier. System assessments are only one level of analysis, and they need the business process context to describe impact."
@@ -44,6 +44,6 @@ sources:
   expect:
   - "integrated, organization-wide program for managing information security risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

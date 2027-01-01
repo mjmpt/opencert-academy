@@ -1,0 +1,24 @@
+id: crisc-q-0288
+exam: crisc
+lang: es
+scenario: "La autoridad de transporte de Kestrel Valley retirará su motor de tarifas cuando entre en servicio el nuevo. En el piloto ambos procesaron los mismos viajes, pero calcularon importes distintos para las tarifas reducidas. La hoja de ruta solo exige que el nuevo cumpla el tiempo de respuesta previsto. Nadie se encarga de resolver las diferencias."
+question: "¿Qué cambio en la decisión de retirada abordaría mejor el resultado del piloto?"
+options:
+- id: a
+  text: "Pedir al proveedor que confirme que el nuevo motor utiliza la versión más reciente del software."
+- id: b
+  text: "Mantener ambos motores hasta el próximo ciclo presupuestario y revisar entonces los costes."
+- id: c
+  text: "Exigir la conciliación de tarifas y la aprobación del negocio antes de retirar el motor anterior."
+- id: d
+  text: "Pedir al equipo de infraestructura que confirme los tiempos de respuesta durante un mes completo antes de la retirada."
+explanation:
+  correct: "La rapidez no demuestra que se cobre la tarifa correcta. Un responsable del negocio debe cotejar las discrepancias con las reglas tarifarias y aprobar la transición antes de retirar el cálculo anterior."
+  wrong:
+    a: "La versión más reciente también puede aplicar mal las reglas locales de descuento. Se necesitan pruebas de los cálculos."
+    b: "Operar en paralelo permite volver atrás, pero una fecha presupuestaria y una revisión de costes no determinan cuándo son aceptables los resultados."
+    d: "Observar la velocidad durante más tiempo no explica las diferencias de tarifa."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

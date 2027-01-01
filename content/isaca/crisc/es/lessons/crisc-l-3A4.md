@@ -5,14 +5,14 @@ lang: es
 title: "Gestionar problemas, hallazgos, excepciones y exenciones"
 summary: "Distingue hallazgos, problemas, excepciones y exenciones, y muestra cómo registrar, aprobar, remediar, volver a probar y reportar cada uno sin perder la decisión de riesgo detrás."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
 :::brief El hallazgo de auditoría que no se cerraba
 
-Una auditoría interna de un banco minorista encuentra 38 cuentas privilegiadas sin dueños documentados. El equipo de TI abre un ticket de remediación y pide una excepción de dos meses porque la actualización de la plataforma de identidad está atrasada. El comité de auditoría hace una pregunta distinta: cuáles de las 38 cuentas siguen activas, cuáles apoyan sistemas que no pueden cumplir la nueva política y quién aprobó la demora. El banco tiene una hoja de cálculo para hallazgos de auditoría, otra para excepciones de política y ningún registro de qué exenciones se revisaron alguna vez. Tres elementos marcados como cerrados nunca se volvieron a probar.
+Una auditoría interna de un banco minorista encuentra 38 cuentas privilegiadas sin dueños documentados. El equipo de TI abre un ticket de remediación y pide una excepción de 90 días para una terminal de almacén heredada que no puede soportar autenticación multifactor y cuyo reemplazo no está financiado. El comité de auditoría hace una pregunta distinta: cuáles de las 38 cuentas siguen activas, cuáles apoyan sistemas que no pueden cumplir la nueva política y quién aprobó la demora. El banco tiene una hoja de cálculo para hallazgos de auditoría, otra para excepciones de política y ningún registro de qué exenciones se revisaron alguna vez. Tres elementos marcados como cerrados nunca se volvieron a probar.
 
 :::
 
@@ -20,7 +20,7 @@ Una auditoría interna de un banco minorista encuentra 38 cuentas privilegiadas 
 
 Los problemas, hallazgos, excepciones y exenciones pasan por muchas de las mismas reuniones, así que los equipos suelen usar las palabras como si fueran intercambiables. No lo son, y la diferencia cambia quién debe aprobar el elemento y cómo se puede cerrar.
 
-Un hallazgo es una observación de una evaluación, auditoría o prueba técnica de que un control o práctica no cumple un requisito o expectativa. Un problema es una cuestión que requiere acción, normalmente confirmada después de validar el hallazgo y asignarlo a un dueño. Una excepción es una aprobación con plazo para operar fuera de un requisito de política, estándar o control, normalmente con medidas compensatorias y un dueño de riesgo nombrado. Una exención es una decisión formal de que un requisito no aplica a un sistema particular, o de que la organización no lo cumplirá, generalmente después de un análisis documentado y una aprobación en un nivel superior.
+Un hallazgo es una observación de una evaluación, auditoría o prueba técnica de que un control o práctica no cumple un requisito o expectativa. Un problema es una cuestión que requiere acción, normalmente confirmada después de validar el hallazgo y asignarlo a un dueño. En la política que este curso usa como ejemplo, una excepción es una aprobación con plazo para operar fuera de un requisito de política, estándar o control, con medidas compensatorias y un dueño del riesgo nombrado. Una exención es una decisión documentada de que un requisito no aplica a un sistema particular, o de que la organización no lo cumplirá, tras un análisis y una aprobación en un nivel superior. Las organizaciones redactan estas reglas de forma distinta; lo que viaja es la decisión misma: una desviación con fecha y controles, o un hallazgo de que el requisito no aplica.
 
 Las palabras describen decisiones distintas. Un hallazgo dice "esto es lo que vimos". Un problema dice "esto necesita corregirse". Una excepción dice "podemos desviarnos por ahora, bajo estas condiciones". Una exención dice "este requisito está fuera de alcance o no se cumplirá, y aquí está quién aceptó eso". Mezclarlas produce un registro donde las desviaciones temporales parecen permanentes y las decisiones permanentes parecen tickets abiertos.
 
@@ -36,7 +36,7 @@ Asigne un dueño del problema que pueda cambiar la condición. Registre la causa
 
 Una excepción no es una forma de pausar un hallazgo. Es una decisión de una persona autorizada de aceptar una desviación por un período definido. Un registro de excepción utilizable contiene el requisito, el alcance, la razón, los controles compensatorios, la aceptación del dueño del riesgo, el aprobador, las fechas de inicio y fin y la condición que la termina antes. Si la excepción es por la actualización de la plataforma de identidad, el registro debe decir qué cuentas están cubiertas, qué monitoreo reemplaza al control faltante y qué ocurre en la fecha de fin si la actualización se atrasa.
 
-Una exención elimina el requisito o confirma que no aplica. Merece más escrutinio que una excepción porque no tiene vencimiento natural. Razones comunes son que el sistema no puede soportar el requisito, que el requisito entra en conflicto con otra obligación o que el costo es desproporcionado respecto del riesgo. La aprobación debe venir del dueño de la política, legal y el comité de riesgos, y el registro debe incluir el análisis, el riesgo residual y una fecha de revisión. Una exención que nunca vuelve al comité es una brecha de control permanente con un número de expediente.
+Según esta política, una exención elimina el requisito o confirma que no aplica, así que recibe más escrutinio que una excepción: no tiene vencimiento natural. Razones comunes son que el sistema no puede soportar el requisito, que el requisito entra en conflicto con otra obligación o que el costo es desproporcionado respecto del riesgo. La aprobación debe venir del dueño de la política, legal y el comité de riesgos, y el registro debe incluir el análisis, el riesgo residual y una fecha de revisión. Una exención que nunca vuelve al comité es una brecha de control permanente con un número de expediente.
 
 ## Un ejemplo trabajado: clasificar cuatro elementos abiertos
 
@@ -83,4 +83,4 @@ La falla más común en esta área es una excepción que se vuelve permanente po
 
 ## Vuelta a las cuentas privilegiadas del banco
 
-El banco clasifica los cuatro elementos, vuelve a probar las dos correcciones y pone la excepción y la exención frente a los aprobadores correctos. El inventario de cuentas privilegiadas se limpia y una regla ahora asigna un dueño al momento de creación. La terminal de almacén sigue aislada bajo una excepción de 90 días con revisión diaria de registros. La exención de nómina va al dueño de la política, legal y el comité de riesgos con una fecha de revisión. El comité de auditoría ve un registro en lugar de tres hojas de cálculo y, por primera vez, puede decir qué elementos abiertos son temporales, cuáles están aceptados y cuáles esperan una corrección.
+El banco clasifica los cuatro elementos, vuelve a probar las dos correcciones y pone la excepción y la exención frente a los aprobadores correctos. El inventario de cuentas privilegiadas se limpia y una regla ahora asigna un dueño al momento de creación. La terminal de almacén sigue aislada bajo una excepción de 90 días con revisión diaria de registros. La exención de nómina va al dueño de la política, legal y el comité de riesgos con una fecha de revisión. El comité de auditoría ve un registro en lugar de dos hojas de cálculo y, por primera vez, puede decir qué elementos abiertos son temporales, cuáles están aceptados y cuáles esperan una corrección.

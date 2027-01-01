@@ -4,10 +4,11 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-3A4
+saved_attempts_only: true
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A payroll application cannot delete historical records on the schedule in the retention policy. Legal confirms that a statutory hold requires the records to be kept, and the policy owner agrees that the deletion requirement does not apply to this archive. The decision is documented with a review date."
+scenario: "A payroll application cannot delete historical records on the schedule in the retention policy. Legal confirms that a statutory hold requires the records to be kept, and the policy owner agrees that the deletion requirement does not apply to this archive. The decision is documented with a review date. Local policy distinguishes temporary exceptions from exemptions for requirements that do not apply."
 question: "What is this decision called?"
 options:
 - id: a
@@ -38,6 +39,6 @@ sources:
   expect:
   - "analyzing assessment results"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

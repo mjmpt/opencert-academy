@@ -1,0 +1,24 @@
+id: crisc-q-0287
+exam: crisc
+lang: es
+scenario: "La nueva directora de tecnología de un sistema de bibliotecas de condado encuentra un diagrama de arquitectura de 2019, una lista de 40 proyectos de TI planificados y una propuesta de proveedor para una nueva plataforma de catálogo. Ella pregunta al profesional de riesgo qué documentos describen el estado objetivo y cómo pasará la biblioteca de los sistemas actuales a ese estado."
+question: "¿A qué par de artefactos debe señalar el profesional?"
+options:
+- id: a
+  text: "La arquitectura empresarial y una hoja de ruta tecnológica que secuencia la transición."
+- id: b
+  text: "El diagrama de 2019 y la lista de proyectos, porque muestran lo que existe hoy."
+- id: c
+  text: "La propuesta del proveedor y el diagrama de 2019, porque cubren la plataforma de catálogo."
+- id: d
+  text: "La lista de proyectos y la propuesta del proveedor, porque incluyen fechas y costos."
+explanation:
+  correct: "La arquitectura empresarial describe el diseño subyacente de los componentes del sistema de negocio, y la hoja de ruta ordena los cambios necesarios para pasar del estado actual al objetivo. Juntos responden las dos partes de la pregunta."
+  wrong:
+    b: "Un diagrama de 2019 y una lista de proyectos pueden mostrar trabajo antiguo y planificado, pero ninguno expone la arquitectura objetivo."
+    c: "Una propuesta de proveedor cubre una sola plataforma, y un diagrama antiguo no describe el estado futuro previsto."
+    d: "Una lista de proyectos y una propuesta de proveedor muestran gasto y una oferta de producto, no el diseño objetivo ni la lógica de transición."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0357
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Havenmoor Bank's security team proposes a zero trust program built on network segmentation. The plan divides the data center into zones but keeps one shared administrator account with access to every zone and no per-session logging."
+question: "Which criticism of the proposal is most accurate?"
+options:
+- id: a
+  text: "Zero trust requires deleting all internal network zones and relying on identity alone."
+- id: b
+  text: "Per-session logging belongs to the monitoring team and is outside access design."
+- id: c
+  text: "Segmentation has no role in zero trust because the model applies only to cloud services and remote access."
+- id: d
+  text: "Shared credentials and broad admin rights leave implicit trust that segmentation alone does not remove."
+answer:
+- d
+explanation:
+  correct: "NIST SP 800-207 describes zero trust as moving protection from static network boundaries toward users, assets, and resources, with no implicit trust based on location or ownership. Segmentation can limit movement, but one shared account with broad access and no session logging keeps implicit trust and removes accountability."
+  wrong:
+    a: "Zero trust does not require removing all internal zones. It requires access decisions based on identity, device state, and the resource rather than on network location alone."
+    b: "Logging is part of how access decisions are verified and reviewed. Leaving it out of the design makes it harder to detect misuse of the shared administrator account."
+    c: "Zero trust applies to resources inside and outside the organization. Segmentation is one component, not the whole design, so the model is not limited to cloud services."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "emerging technologies"
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: '2027-01-01'
+  expect:
+  - "zero trust assumes there is no implicit trust granted to assets or user accounts"
+  - "zero trust (zt) is the term for an evolving set of cybersecurity paradigms that move defenses from static, network-based perimeters to focus on users, assets, and resources"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

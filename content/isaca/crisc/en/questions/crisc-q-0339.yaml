@@ -1,0 +1,43 @@
+id: crisc-q-0339
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Harrowmere Bank's risk committee reviews risks ranked by a single score, likelihood times impact. A cloud outage risk with a score of 12 ranks above a payment fraud risk with a score of 10. The fraud risk could exceed the board's loss tolerance in one event, while the outage is expected to be brief."
+question: "What should the practitioner recommend to improve the committee's view?"
+options:
+- id: a
+  text: "Move both risks into the same heatmap cell so the committee compares them side by side."
+- id: b
+  text: "Replace the scores with the number of incidents each risk has caused in the last three years across the enterprise."
+- id: c
+  text: "Rank risks by likelihood alone, because a frequent event deserves more attention than a rare one."
+- id: d
+  text: "Show each risk against the impact tolerance as well as its combined score, so severe events stay visible."
+answer:
+- d
+explanation:
+  correct: "A single product score can rank a frequent, modest event above a rare event that breaches the board's loss tolerance. The report should show the position against the impact tolerance and the appetite band, not only the combined rank, so the committee can see both dimensions. The scoring method exists to support that judgment."
+  wrong:
+    a: "Placing both in one cell hides the difference in impact and does not give the committee a basis to compare them."
+    b: "Historical incident counts are lagging and may be zero for a risk that has never occurred. They do not show current exposure against tolerance."
+    c: "Likelihood alone ignores impact. A rare event that could exceed the loss tolerance still needs attention."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control reporting techniques (e.g., heatmap, scorecards, dashboards)"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk aggregation the process of integrating risk assessments at a corporate level to obtain a complete view of the overall risk for the enterprise"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

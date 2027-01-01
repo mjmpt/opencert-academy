@@ -259,6 +259,9 @@ type Question struct {
 	Sources     []Source    `yaml:"sources"`
 	Review      Review      `yaml:"review"`
 	Status      string      `yaml:"status"`
+	// SavedAttemptsOnly keeps a previously published item available for replay
+	// after a materially different replacement is assigned a new question ID.
+	SavedAttemptsOnly bool `yaml:"saved_attempts_only,omitempty"`
 	// Translations records review state per language, e.g.
 	// pt-br: { status: machine, reviewed_by: "" }.
 	Translations map[string]TranslationState `yaml:"translations"`

@@ -1,0 +1,24 @@
+id: crisc-q-0328
+exam: crisc
+lang: es
+scenario: "La junta de una empresa de servicios públicos adopta COBIT como su marco de gobernanza de tecnología. Luego, un regulador emite un estándar de ciberseguridad y pide a la empresa que demuestre cumplimiento. Un miembro de la junta pregunta al director de seguridad de la información si adoptar COBIT ya satisface la solicitud del regulador."
+question: "¿Cuál es la mejor respuesta para el director de seguridad de la información?"
+options:
+- id: a
+  text: "Sí, porque COBIT cubre todos los requisitos de control que un regulador puede fijar para una empresa de servicios públicos y sus objetivos se mapean a todas las cláusulas estándar."
+- id: b
+  text: "No, porque COBIT fija objetivos de gobernanza; el cumplimiento se evalúa contra el estándar nombrado."
+- id: c
+  text: "Sí, una vez que cada objetivo de COBIT se mapea a un catálogo de controles."
+- id: d
+  text: "No, porque un marco de gobernanza aplica solo a informes financieros."
+explanation:
+  correct: "COBIT ayuda a la junta a dirigir y monitorear la tecnología, pero es un marco de gobernanza, no un estándar de cumplimiento. La empresa debe mostrar cómo cumple el estándar nombrado por el regulador dentro del alcance definido, con evidencia."
+  wrong:
+    a: "COBIT no enumera todos los requisitos de control regulatorios. Tratar la adopción como cumplimiento dejaría a la empresa sin evidencia contra el estándar."
+    c: "Un mapeo muestra dónde se superponen los objetivos, no que los controles operen. No reemplaza una evaluación contra el estándar."
+    d: "Un marco de gobernanza cubre la tecnología en toda la empresa, no solo los informes financieros. El asunto es la diferencia entre un marco y un estándar."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

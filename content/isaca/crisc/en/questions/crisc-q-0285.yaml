@@ -1,0 +1,43 @@
+id: crisc-q-0285
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A community college plans to move its student portal to a provider that bills by the hour and lets the college start and stop capacity through a web console. The college network team must still manage user accounts, and the provider shares physical servers among several customers. The CIO calls the arrangement a private community cloud."
+question: "Which assessment of the proposed service is accurate under the NIST cloud model?"
+options:
+- id: a
+  text: "It uses on-demand pooled capacity, and the college keeps identity management in house."
+- id: b
+  text: "It is a private cloud because the college controls the accounts and the contract."
+- id: c
+  text: "It is a traditional data center because the provider shares physical servers."
+- id: d
+  text: "It is a hybrid cloud because the portal is reached over the public internet."
+answer:
+- a
+explanation:
+  correct: "Self-service capacity on a console, measured hourly billing, and shared physical servers are signs of the on-demand and pooled-resource traits in the cloud model. Managing user accounts is an identity responsibility the college can retain while still consuming a cloud service."
+  wrong:
+    b: "Who manages accounts and signs the contract does not decide the deployment model, and shared servers point away from a private cloud."
+    c: "Shared physical servers are consistent with resource pooling, which is a cloud trait rather than a traditional data center sign."
+    d: "Reaching a service over the internet reflects broad network access, not a hybrid deployment that combines two models."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "technology principles"
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: "NIST SP 800-145, The NIST Definition of Cloud Computing"
+  checked: '2027-01-01'
+  expect:
+  - "five essential characteristics, three service models, and four deployment models"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

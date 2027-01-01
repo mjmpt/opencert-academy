@@ -1,0 +1,44 @@
+id: crisc-q-0250
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Tarnside Growers Cooperative's operations director holds both the risk ownership and the control ownership for supplier payment fraud. Short of staff, the audit committee asks her to test the dual-approval control and sign the annual assurance report because she knows the process best."
+question: "What should the practitioner advise the committee?"
+options:
+- id: a
+  text: "The board can approve a permanent self-test exemption for her role."
+- id: b
+  text: "She may keep both roles, but someone independent should perform the test."
+- id: c
+  text: "She must give up one of the ownership roles before any test can run."
+- id: d
+  text: "She can test the control because ownership includes signing its evidence."
+answer:
+- b
+explanation:
+  correct: "Combining the two ownership roles in one person does not remove the need for independent assurance. The assurance test is a separate check: if the control owner also performs and signs it, the committee has no independent evidence that the control works."
+  wrong:
+    a: "An exemption would remove the independent check rather than answer the risk. The test can be done by internal audit or an external reviewer."
+    c: "The framework does not require two people to hold the roles. The issue is who tests the control, not who owns it."
+    d: "Ownership includes producing evidence, but testing one's own control is self-review. The committee needs a tester who is not the owner or operator."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk and control ownership
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions
+  - control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

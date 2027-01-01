@@ -17,8 +17,8 @@ explanation:
   wrong:
     a: "早いテストは助かるが、設計が固まった後に到着する。欠けた要件と設計レビューは残るため、同種の欠陥が戻り得る。"
     c: "同じ遅い時点の2回目のテストは、完成したシステムの同じ見方を繰り返す。設計の作り方を変えずに費用を加える。"
-    d: "公開後のベンダー証明書は機関自身の要件や設計を扱わない。リスクが既定で受け入れられた後にも到着する。"
+    d: "公開後のテストで別の欠陥が見つかることはあるが、設計段階でアクセス要件がないという問題は解消されない。"
 review:
-  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

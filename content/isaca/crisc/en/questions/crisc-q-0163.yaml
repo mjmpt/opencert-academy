@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "The company is changing the system so it can keep working under stress and learn from the event. NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as work that helps a system anticipate, withstand, recover from, and adapt to adverse conditions. A second path, a degraded mode, and a revised test plan fit that description."
+  correct: "The company is changing the system so it can keep working under stress and learn from the event. NIST SP 800-160 Vol. 2 describes cyber resiliency engineering as work that helps a system look ahead, hold out, come back, and adjust when conditions turn adverse. A second path, a degraded mode, and a revised test plan fit that description."
   wrong:
     a: "A business impact analysis estimates the effect of losing a process and sets objectives. It does not add network paths or write operating procedures."
     b: "A disaster recovery test exercises a plan at a point in time. The company changed the design and the test approach, which is broader than one test."
@@ -39,6 +39,6 @@ sources:
   - "cyber resiliency engineering"
   - "anticipate, withstand, recover from, and adapt to adverse conditions, stresses, attacks, or compromises"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

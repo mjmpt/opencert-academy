@@ -1,0 +1,48 @@
+id: crisc-q-0280
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Thornbury Analytics relies on a payroll SaaS provider. The provider sends an annual SOC 2 report, but the contract has no notice requirement for control changes and no interim evidence is requested. The risk team wants ongoing assurance over access controls."
+question: "What should the practitioner recommend for assurance between audits?"
+options:
+- id: a
+  text: "Move the payroll service in-house so third-party monitoring is no longer required."
+- id: b
+  text: "Accept the annual report as continuous assurance because an independent firm audits the provider under a recognized framework."
+- id: c
+  text: "Require contractual notice of control changes and obtain periodic access review and configuration evidence between audits."
+- id: d
+  text: "Ask the provider to give the firm's auditors full production access every month."
+answer:
+- c
+explanation:
+  correct: "An annual report is a point-in-time opinion, not ongoing monitoring. The firm needs contractual notification of changes plus periodic evidence that access controls still operate as expected between reports."
+  wrong:
+    a: "Moving the service in-house shifts the risk and may be outside the team's authority. It also does not answer how to monitor a provider the firm keeps."
+    b: "The audit covers the provider's controls for a past period. It does not tell the firm whether controls changed or weakened since the report date."
+    d: "Full monthly production access for the firm's auditors is impractical and does not define what evidence is needed. The requirement is timely assurance, not unrestricted access."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "development of a continuous monitoring strategy and the implementation of a continuous monitoring program"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "methodology and set of procedures for conducting assessments of security and privacy controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -11,8 +11,8 @@ sources:
     title: "CRISC Exam Content Outline"
     checked: 2027-01-01
     expect: ["data lifecycle management"]
-  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
-    title: "NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization"
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    title: "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization"
     checked: 2027-01-01
     expect:
       - "media sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort"
@@ -28,8 +28,8 @@ sources:
     expect:
       - "about the nist privacy framework (pf) is a voluntary tool developed in collaboration with stakeholders intended to help organizations identify and manage privacy risk"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -42,7 +42,7 @@ A retail chain is preparing to move its order management system to a new platfor
 
 ## The life cycle is wider than storage
 
-Data has a life from the moment it is collected or generated to the moment it is archived or deleted. The ISACA glossary describes the data life cycle as the sequence of steps that data go through. A practical model uses stages: collect, create or derive, use, share, store, archive, and dispose. Each stage has a risk question and a control.
+Data has a life from the moment it is collected or generated to the moment it is archived or deleted. The ISACA glossary describes the data life cycle as the order of stages that data passes through. A practical model uses stages: collect, create or derive, use, share, store, archive, and dispose. Each stage has a risk question and a control.
 
 Most data risk programs focus on storage because that is where the database and the backup live. The retailer's problem shows why that is too narrow. The same customer record exists in the production database, a backup, a marketing extract, and possibly a vendor system. Each copy has its own access path, retention period, and owner. If the inventory lists only the database, the organization cannot answer a breach notification question, a subject access request, or a deletion request with confidence.
 
@@ -56,11 +56,11 @@ Classification also has to survive copying. A confidential extract placed on a s
 
 ## Personal information raises the stakes
 
-NIST SP 800-122 addresses protecting the confidentiality of personally identifiable information in information systems. It states that PII should be protected from inappropriate access, use, and disclosure, and it explains the relationship between confidentiality and privacy through fair information practices. It also recommends context-based protection and response plans for incidents involving PII.
+NIST SP 800-122 addresses how to keep personally identifiable information (PII) confidential inside information systems. It says organizations must guard PII against access, use, or disclosure that is not appropriate, and it explains the relationship between confidentiality and privacy through fair information practices. It also recommends context-based protection and response plans for incidents involving PII.
 
 Two lessons from that guidance matter for the lifecycle. First, protection is context-based. A name and address in a public directory and the same fields in a payroll system need different handling. Second, an incident response plan that does not address PII will struggle when the affected data is identified late. The retailer cannot say which customers were in the backup set, so it cannot answer the notification question without a broad and expensive search.
 
-Privacy risk is not identical to security risk. The NIST Privacy Framework is a voluntary tool developed with stakeholders to help organizations identify and manage privacy risk while protecting individuals' privacy. A system can protect data from attackers and still create a privacy problem by collecting more than it needs, keeping it too long, or using it for a purpose the notice never described. The risk practitioner should include both questions: can someone access this who should not, and should the organization hold this at all.
+Privacy risk is not identical to security risk. The NIST Privacy Framework is a voluntary tool built with stakeholders so that organizations can find and handle privacy risk while protecting individuals' privacy. A system can protect data from attackers and still create a privacy problem by collecting more than it needs, keeping it too long, or using it for a purpose the notice never described. The risk practitioner should include both questions: can someone access this who should not, and should the organization hold this at all.
 
 ## Retention and deletion are risk decisions
 
@@ -72,7 +72,7 @@ Deletion has to cover every copy: production, backups, archives, analytics extra
 
 ## Disposal needs evidence, not a wipe command
 
-NIST SP 800-88 Revision 1 describes media sanitization as a process that renders access to target data on the media infeasible for a given level of effort. The standard helps organizations make practical sanitization decisions based on the confidentiality of the information.
+Under NIST SP 800-88 Revision 2, sanitizing media means making the selected data impractical to recover within a specified level of effort. The standard helps organizations make sanitization decisions based on the confidentiality of the information.
 
 Overwriting a disk may be enough for internal reuse. Physical destruction may be required for media that held restricted data and is leaving the organization. Cryptographic erase can be appropriate for encrypted media when the key is destroyed. The choice depends on the media type, the data classification, and where the asset is going.
 
@@ -85,7 +85,7 @@ The practitioner builds a simple inventory of the customer data, so each copy be
 | Copy | Data | Retention rule | Owner | Action |
 |---|---|---|---|---|
 | Order database | Orders, names, addresses, masked card data | 7 years for orders, 90 days for card data | Order systems manager | Purge card data, confirm scope |
-| Backup sets | Full database images | 90 days | Infrastructure manager | Verify expiry and restore test |
+| Backup sets | Backup images of the order database, including three sets from decommissioned servers | 90 days | Infrastructure manager | Verify expiry, restore test, sanitize the three orphaned sets |
 | Marketing extract | Names, email, loyalty numbers | Consent-based, 24 months | Marketing operations | Review consent, delete expired rows |
 | Decommissioned servers | Unknown, possibly full disk | Dispose on retirement | Asset manager | Locate, sanitize, record evidence |
 
@@ -105,6 +105,6 @@ Managing risk across the whole life of data means accounting for every copy, fro
 
 ## Back to the retailer's migration
 
-The migration starts with the inventory rather than the copy job. Card data is purged from the order database, and the backup expiry is confirmed with a test restore. The marketing team deletes expired rows and documents the consent basis for the rest. The three servers are located, sanitized, and recorded in the asset register.
+The migration starts with the inventory rather than the copy job. Card data is purged from the order database, and the backup expiry is confirmed with a test restore. The marketing team deletes expired rows and documents the consent basis for the rest. The three orphaned backup sets are located, sanitized, and recorded in the asset register.
 
 The new platform receives only the data the retention schedule allows. The data protection officer has a map of where the remaining data lives and who owns it. The migration is slower by two weeks and narrower by five years of order history and the expired card data. That trade is the point of lifecycle management.

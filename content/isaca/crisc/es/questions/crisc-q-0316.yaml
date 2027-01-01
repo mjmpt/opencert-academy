@@ -1,0 +1,24 @@
+id: crisc-q-0316
+exam: crisc
+lang: es
+scenario: "Sunderleigh Holdings recopila los registros de sus unidades para su consolidación empresarial. Una unidad informa puntuaciones inherentes antes de sus controles planificados, otra informa puntuaciones residuales después de que los controles están operativos y una tercera informa solo riesgos por encima de su umbral local. Un analista planea sumar las puntuaciones en un total empresarial."
+question: "¿Qué debe hacer el analista antes de construir el total empresarial?"
+options:
+- id: a
+  text: "Pedir a cada unidad que suba su umbral local para que menos entradas lleguen a la vista empresarial."
+- id: b
+  text: "Sumar las puntuaciones y añadir una nota al pie de que las unidades informan en etapas distintas del proceso de riesgo."
+- id: c
+  text: "Mapear las entradas a una sola base y criterios, aplicar un umbral consistente y documentar la consolidación."
+- id: d
+  text: "Usar solo la unidad con puntuaciones residuales porque sus números reflejan los controles en funcionamiento."
+explanation:
+  correct: "Un total construido con puntuaciones inherentes, puntuaciones residuales y un subconjunto filtrado no tiene una base consistente. El analista debe poner cada entrada en una sola base y tabla de criterios, aplicar el mismo umbral y documentar cómo se llegó a la calificación agregada."
+  wrong:
+    a: "Subir los umbrales elimina entradas sin una decisión de riesgo y hace la vista menos completa. La consolidación necesita un alcance consistente, no menos filas."
+    b: "Una nota al pie admite la discrepancia pero deja el total engañoso. El lector sigue sin poder comparar ni defender el agregado."
+    d: "Usar las puntuaciones de una unidad elimina a las otras unidades de la vista empresarial y aún deja el umbral local de una unidad en su lugar."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

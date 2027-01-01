@@ -1,0 +1,48 @@
+id: crisc-q-0312
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Hollybrook University's HR platform supports payroll, recruitment, and benefits enrollment. The platform team proposes one 24-hour recovery target for the whole system because a single target is simpler to test. Payroll can tolerate only four hours during a pay week, though staff can issue manual cheques, recruitment can wait three days, and benefits enrollment can wait a week."
+question: "What should the risk team recommend?"
+options:
+- id: a
+  text: "Use recruitment's three-day tolerance because it allows the most recovery time."
+- id: b
+  text: "Keep one 24-hour target so recovery testing stays simple for the platform team."
+- id: c
+  text: "Set recovery targets per function, with payroll set below its four-hour tolerance."
+- id: d
+  text: "Average the three tolerances and publish 24 hours as the platform target."
+answer:
+- c
+explanation:
+  correct: "The BIA sets targets from the loss each function would suffer. A single platform number hides payroll's four-hour limit, so the team should record a separate target for each function and let the shortest tolerance drive the recovery order."
+  wrong:
+    a: "A longer window for recruitment does not fit payroll. Recovery targets follow each function's impact, not the number of users."
+    b: "One target is simpler to test, but it leaves payroll exposed beyond its tolerance. Simplicity does not make the target acceptable to the process owner."
+    d: "Averaging tolerances has no business meaning. It hides the four-hour payroll limit inside a number that no function agreed to."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia) has historically been used to determine availability requirements for business continuity
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

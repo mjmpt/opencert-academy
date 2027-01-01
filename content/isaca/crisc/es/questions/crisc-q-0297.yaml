@@ -1,0 +1,24 @@
+id: crisc-q-0297
+exam: crisc
+lang: es
+scenario: "El plan de recuperación de Thurlow Clearing Services promete no perder más de 15 minutos de datos de transacciones en un desastre. La base de datos se respalda cada noche en cinta, y el sitio de respaldo recibe réplica cada seis horas. No existe otra réplica ni envío de registros."
+question: "¿Qué debe concluir el profesional de riesgo sobre el diseño de recuperación?"
+options:
+- id: a
+  text: "Los respaldos nocturnos y la réplica cada seis horas no pueden cumplir el objetivo de punto de recuperación de 15 minutos."
+- id: b
+  text: "El plan cumple el objetivo porque los respaldos nocturnos restauran todos los datos al día anterior."
+- id: c
+  text: "El objetivo es una meta de tiempo de recuperación y no limita cuántos datos pueden perderse."
+- id: d
+  text: "El sitio de respaldo debe trasladarse a una segunda región para reducir la posible pérdida de datos."
+explanation:
+  correct: "La cifra de 15 minutos es un objetivo de punto de recuperación, la máxima pérdida de datos que el negocio aceptará. Un respaldo nocturno puede perder un día de transacciones y una réplica cada seis horas puede perder seis horas, así que el diseño actual no cumple el objetivo y necesita una réplica más frecuente o un objetivo más largo aceptado formalmente."
+  wrong:
+    b: "Restaurar el respaldo del día anterior puede perder hasta 24 horas de transacciones, muy por encima del límite de 15 minutos."
+    c: "El punto de recuperación y el tiempo de recuperación son objetivos distintos. La cifra de 15 minutos limita la pérdida de datos, no cuánto tiempo puede estar caído el servicio."
+    d: "Una segunda región mejora la supervivencia ante una caída del sitio. No cambia la frecuencia con que se replican los datos, así que no cierra la brecha de 15 minutos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

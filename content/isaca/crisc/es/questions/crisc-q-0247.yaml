@@ -1,0 +1,24 @@
+id: crisc-q-0247
+exam: crisc
+lang: es
+scenario: "El plan de acción de riesgos de un gestor de patrimonio se compromete a inscribir las 900 cuentas privilegiadas en autenticación resistente al phishing antes del 31 de marzo. El informe del proyecto marca la acción como completa. Una muestra del 2 de abril encuentra 380 cuentas que aún usan contraseñas y una excepción piloto sin firma."
+question: "¿Qué conclusión debe informar el profesional sobre el plan de acción?"
+options:
+- id: a
+  text: "La respuesta debe registrarse como aceptada hasta que migren las cuentas restantes."
+- id: b
+  text: "La respuesta no se ejecutó según lo planificado, así que el riesgo permanece abierto con una acción correctiva con fecha."
+- id: c
+  text: "La respuesta está completa porque el informe del proyecto cerró a tiempo."
+- id: d
+  text: "La respuesta está completa para las cuentas inscritas y cerrada para el resto de la población privilegiada."
+explanation:
+  correct: "El plan nombró una población y una fecha. El muestreo muestra una gran parte de la población fuera del control y una excepción que nunca se aprobó, así que la respuesta no se ejecutó según lo planificado y el riesgo permanece abierto con una acción correctiva."
+  wrong:
+    a: "La aceptación es una decisión del dueño del riesgo con autoridad sobre la tolerancia. No puede usarse como etiqueta provisional para trabajo planificado pero no realizado."
+    c: "Un informe de proyecto registra lo que el equipo cree haber entregado. La muestra contradice la afirmación de cierre, así que el informe no puede cerrar la acción."
+    d: "La inscripción parcial deja expuesta a la población declarada. Un plan de respuesta cubre el alcance que nombra, y cerrar el resto eliminaría el elemento sin evidencia."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

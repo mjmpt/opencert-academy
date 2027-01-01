@@ -7,18 +7,18 @@ options:
 - id: a
   text: "Ninguna acción hasta que el recuento alcance el umbral de 20 fijado para el indicador."
 - id: b
-  text: "Subir el umbral a 12 para que el indicador vuelva a verde en la próxima reunión y no se necesite escalamiento."
+  text: "Fijar la alerta en 12 y considerar aceptable el recuento actual sin elevar el caso."
 - id: c
   text: "Tratar el incumplimiento de la tolerancia como un disparador de la respuesta definida y revisar el umbral."
 - id: d
   text: "Retirar el indicador y reemplazarlo por un recuento anual de incidentes informado a la junta."
 explanation:
-  correct: "Un umbral debe expresar el apetito o la tolerancia al riesgo, no situarse por encima del valor actual. Si la tolerancia es 8 y el recuento es 12, el dueño del riesgo necesita saberlo y la respuesta definida debe ejecutarse. El profesional también debe corregir el umbral para que los informes futuros coincidan con la tolerancia."
+  correct: "Los 12 intentos superan el máximo autorizado de 8 aunque no se haya activado la alerta de 20. Ejecute la respuesta y configure la alerta para detectar cualquier recuento superior a 8."
   wrong:
     a: "Esperar a 20 permite que la organización opere muy por encima de la tolerancia que fijó."
-    b: "Mover el umbral oculta el incumplimiento y convierte el indicador en una descripción del estado actual."
+    b: "Ajustar la alerta al valor del mes no autoriza a aumentar la tolerancia."
     d: "Un recuento anual es rezagado y menos frecuente. No puede mostrar si la exposición actual está dentro de la tolerancia."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

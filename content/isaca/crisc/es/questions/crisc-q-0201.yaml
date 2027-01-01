@@ -1,0 +1,24 @@
+id: crisc-q-0201
+exam: crisc
+lang: es
+scenario: "La Autoridad de Tránsito de Draycott retira el servidor que almacenaba las fotografías archivadas de incidentes para su equipo de reclamaciones. El hardware se desguaza, la cuenta de servicio se deshabilita y la regla de firewall se cierra. Seis meses después, una auditoría de registros encuentra los mismos archivos todavía en cintas de respaldo semanales que nunca se retiraron del calendario de retención."
+question: "¿Qué paso faltó en el registro de retiro?"
+options:
+- id: a
+  text: "La confirmación de que las copias de respaldo y archivo se purgaron según el calendario de retención."
+- id: b
+  text: "Una línea base de configuración actualizada para el sistema de reclamaciones de reemplazo."
+- id: c
+  text: "Una revisión trimestral de accesos del grupo de administradores que daba soporte al servidor."
+- id: d
+  text: "Un escaneo de vulnerabilidades de la infraestructura de respaldo después de que el servidor salió de servicio."
+explanation:
+  correct: "El retiro abarca el ciclo de vida de los datos, no solo el hardware y el acceso activo. Los archivos seguían en cintas de respaldo porque el registro nunca confirmó que las copias archivadas y de respaldo se destruyeran o se retuvieran según el calendario."
+  wrong:
+    b: "Una línea base describe el estado aprobado del sistema de reemplazo. No da cuenta de las copias de datos del servidor retirado."
+    c: "Una revisión de accesos prueba quién puede llegar a los sistemas activos. Las cuentas ya estaban deshabilitadas; la brecha son las copias de datos en medios de respaldo."
+    d: "Un escaneo busca debilidades en la infraestructura en ejecución. No mostraría si los archivos archivados se retiraron de las cintas de respaldo."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

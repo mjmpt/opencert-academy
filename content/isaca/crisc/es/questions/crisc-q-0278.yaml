@@ -1,0 +1,24 @@
+id: crisc-q-0278
+exam: crisc
+lang: es
+scenario: "Vireo Health Plans quiere una advertencia temprana de exfiltración de datos por parte de personas internas. Su indicador actual es el número de incidentes confirmados de pérdida de datos por trimestre. El equipo propone cuatro reemplazos."
+question: "¿Qué reemplazo es el mejor indicador clave de riesgo adelantado?"
+options:
+- id: a
+  text: "Cuentas con acceso a datos sensibles que no se han revisado en los últimos 90 días."
+- id: b
+  text: "Incidentes confirmados de pérdida de datos informados a los reguladores en el último año."
+- id: c
+  text: "Porcentaje del personal que completó la capacitación anual de privacidad a tiempo."
+- id: d
+  text: "Conteo total de tickets de mesa de ayuda cerrados por el equipo de seguridad cada mes, agrupados por prioridad."
+explanation:
+  correct: "El acceso no revisado a datos sensibles se acumula antes de que ocurra una pérdida, así que puede advertir al equipo mientras hay tiempo de actuar. Está vinculado al escenario de exfiltración y mide una condición que eleva la probabilidad."
+  wrong:
+    b: "Los incidentes confirmados son un conteo rezagado. Registran pérdidas después de que ocurrieron y son la medida que el equipo intenta reemplazar."
+    c: "La finalización de la capacitación describe un programa de concientización. No muestra si el acceso a datos sensibles es excesivo u obsoleto."
+    d: "El volumen de tickets mide la carga de trabajo del equipo de seguridad. No tiene una conexión clara con la probabilidad o el tamaño de una exfiltración interna."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

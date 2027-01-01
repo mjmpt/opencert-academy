@@ -1,0 +1,24 @@
+id: crisc-q-0335
+exam: crisc
+lang: es
+scenario: "En Vellacourt Insurance, el indicador clave de riesgo para el riesgo de brecha de datos de clientes ha estado en rojo durante cuatro meses consecutivos. Cada paquete mensual anota el estado rojo, y las minutas del comité no registran ninguna decisión, acción del dueño ni solicitud de financiamiento. El director de riesgos pregunta al profesional qué recomendar."
+question: "¿Qué debe recomendar el profesional?"
+options:
+- id: a
+  text: "Reemplazar el indicador por un recuento anual de brechas confirmadas, que es más fácil de gestionar."
+- id: b
+  text: "Elevar el caso al dueño del riesgo, exigir la respuesta acordada e informar si la inacción persiste."
+- id: c
+  text: "Pedir al dueño del control que atestigüe que los datos subyacentes son exactos antes de la próxima reunión."
+- id: d
+  text: "Subir el umbral a la lectura actual para que el informe muestre verde mientras el comité revisa la exposición."
+explanation:
+  correct: "Una alerta roja exige una decisión. Pida al dueño del riesgo que documente la respuesta y el plazo. Eleve los incumplimientos pendientes a la instancia de gobierno correspondiente para que el comité pueda actuar."
+  wrong:
+    a: "Un recuento anual de incidentes es rezagado y menos frecuente. No puede mostrar si la exposición actual está dentro de la tolerancia."
+    c: "La atestación de exactitud de los datos no suple la decisión faltante. Incluso un número perfecto sin respuesta no cambia nada."
+    d: "Subir el umbral para que coincida con la lectura actual oculta la señal. El umbral debe expresar tolerancia, no describir el statu quo."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

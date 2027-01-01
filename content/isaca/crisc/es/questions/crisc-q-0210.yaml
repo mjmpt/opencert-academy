@@ -1,0 +1,24 @@
+id: crisc-q-0210
+exam: crisc
+lang: es
+scenario: "Oakvale Energy construye su perfil de riesgo empresarial clasificando cada entrada del registro por probabilidad e impacto inherentes. Las entradas con controles sólidos y baja exposición residual quedan junto a riesgos sin tratamiento, y se pide a la junta que financie tratamiento para elementos que ya están mitigados."
+question: "¿Qué defecto de agregación distorsiona el perfil?"
+options:
+- id: a
+  text: "Las escalas de probabilidad de distintos registros se asignan a una sola definición."
+- id: b
+  text: "Las entradas duplicadas entre unidades de negocio se fusionan antes de clasificar."
+- id: c
+  text: "Los riesgos cerrados se eliminan del perfil cuando se actualiza el registro sin revisión por los dueños del negocio."
+- id: d
+  text: "Las calificaciones inherentes se clasifican sin considerar el efecto de los controles ni la exposición residual."
+explanation:
+  correct: "El perfil clasifica calificaciones inherentes, así que muestra la exposición antes de los controles. Eso mezcla elementos cuyos controles ya reducen el riesgo con elementos sin tratamiento y lleva a la junta a gastar en algo que cambia poco."
+  wrong:
+    a: "Asignar escalas distintas a una sola definición es un paso sólido. La distorsión aquí viene de clasificar riesgo inherente en lugar de residual."
+    b: "Eliminar duplicados hace el perfil más preciso. No explica por qué los elementos mitigados aparecen como prioridades sin tratamiento."
+    c: "Eliminar los riesgos cerrados es apropiado. El problema es que las entradas abiertas con controles eficaces se siguen presentando como exposiciones sin tratamiento."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

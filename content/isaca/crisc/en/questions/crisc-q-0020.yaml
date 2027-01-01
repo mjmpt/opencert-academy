@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "NIST IR 8286D notes that business impact analysis has historically been used to determine availability requirements, and that the process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission. The bank should extend the analysis to the other loss types."
+  correct: "NIST IR 8286D notes that business impact analysis has traditionally served to set availability requirements, and that it can also be broadened so the enterprise understands the possible effects of any kind of loss on its mission. The bank should extend the analysis to the other loss types."
   wrong:
     b: "A disaster recovery plan addresses technology recovery. It does not assess the mission impact of a data breach."
     c: "Adding a control treats one symptom and leaves the analysis unable to answer the board's question about impact."
@@ -39,6 +39,6 @@ sources:
   - "business impact analysis (bia) has historically been used to determine availability requirements for business continuity"
   - "process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

@@ -4,6 +4,7 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-4A4
+saved_attempts_only: true
 type: single
 difficulty_target: hard
 origin: ai-draft
@@ -32,12 +33,12 @@ sources:
   checked: '2027-01-01'
   expect:
   - "system development life cycle (sdlc)"
-- url: https://csrc.nist.gov/pubs/sp/800/64/r2/final
-  title: NIST SP 800-64 Rev. 2, Security Considerations in the SDLC
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
   checked: '2027-01-01'
   expect:
-  - "information security components of the system development life cycle (sdlc)"
+  - "principles, concepts, activities, and tasks for engineering trustworthy secure systems"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

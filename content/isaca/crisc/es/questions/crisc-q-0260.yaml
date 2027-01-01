@@ -1,0 +1,24 @@
+id: crisc-q-0260
+exam: crisc
+lang: es
+scenario: "Una empresa de facturación médica de 40 personas adopta el catálogo completo NIST SP 800-53 para cada sistema. El líder de cumplimiento informa 1,100 controles implementados y pide a la junta tratar el programa de controles como completo. No se registró ninguna evaluación de riesgos ni decisión de alcance."
+question: "¿Cuál es la falla principal en el programa de controles?"
+options:
+- id: a
+  text: "El catálogo es una biblioteca de la que se selecciona; los controles deben seguir el riesgo y el alcance del sistema."
+- id: b
+  text: "La empresa implementó muy pocos controles para afirmar un entorno de control completo."
+- id: c
+  text: "La empresa eligió un catálogo que aplica solo a agencias federales y no puede usarse."
+- id: d
+  text: "La empresa debió usar un marco de gobernanza en lugar de un catálogo de controles."
+explanation:
+  correct: "Un catálogo de controles ofrece una estructura común y un conjunto amplio de salvaguardas. Sus controles son personalizables, y una organización los selecciona mediante evaluación de riesgos y definición de alcance. Implementar todo sin ese razonamiento produce cobertura en papel."
+  wrong:
+    b: "La cantidad no es el problema. Agregar o quitar controles sin una base de riesgo no haría defendible el programa."
+    c: "NIST SP 800-53 es un catálogo para sistemas de información y organizaciones y puede usarse más allá de las agencias federales. La falla es cómo la empresa seleccionó los controles, no el origen del catálogo."
+    d: "Un marco de gobernanza responde otra pregunta, sobre dirección y supervisión. La empresa sigue necesitando un catálogo de controles, pero con una selección ligada a sus riesgos y sistemas."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

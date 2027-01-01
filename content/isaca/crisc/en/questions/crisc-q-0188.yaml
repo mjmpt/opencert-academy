@@ -1,0 +1,44 @@
+id: crisc-q-0188
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Marlowe Media merges three regional news units. A shared technology group will supply the access review tool and a common method, but each unit's managers will run the reviews for their own newsroom systems. Internal audit asks who owns the review control."
+question: "Which ownership arrangement is clearest?"
+options:
+- id: a
+  text: "The three unit managers jointly own one combined review."
+- id: b
+  text: "Each unit manager owns its review; the shared group owns the tool."
+- id: c
+  text: "The shared group owns every review because it supplies the tool."
+- id: d
+  text: "Internal audit owns the reviews until the units have run them for a year."
+answer:
+- b
+explanation:
+  correct: "The control owner is the person accountable for how the control is designed and operated. Because unit managers perform the reviews for their own systems, they own the review; the shared group is accountable for the tool and method it provides."
+  wrong:
+    a: "Joint ownership across three managers blurs who answers when a review is missed. Each unit should own its own review."
+    c: "Supplying a tool is not operating the control. If the shared group owned the reviews, it would need authority over work that unit managers perform."
+    d: "Internal audit tests controls and reports findings. Assigning audit ownership of the review would remove its independent check."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+  - "establish accountability by assigning and validating appropriate levels of risk and control ownership"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -13,12 +13,12 @@ options:
 - id: d
   text: "Adoptar como estándar la unidad con menos riesgos abiertos y copiar su formato de registro."
 explanation:
-  correct: "La responsabilidad viene de los derechos de decisión y de un dueño nombrado, validados con las personas que tienen el riesgo. La tarea de apoyo de CRISC es establecer la responsabilidad asignando y validando niveles adecuados de propiedad de riesgo y control."
+  correct: "La responsabilidad viene de los derechos de decisión y de un dueño nombrado, validados con las personas que tienen el riesgo. La tarea de apoyo de CRISC pide al profesional hacer real la responsabilidad asignando el nivel adecuado de propiedad para cada riesgo y control, y luego validar esa asignación con las personas que la tienen."
   wrong:
     a: "Informar las diferencias documenta el problema. Deja a dos unidades con responsabilidad difusa y a una sin dueño para muchas entradas."
     b: "La propiedad central quita al negocio de la decisión y crea una cola. El equipo central no puede aceptar un riesgo que no entiende."
     d: "Un conteo bajo de riesgos abiertos puede reflejar informes débiles, no mejor gestión. Copiar un formato no transfiere derechos de decisión."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

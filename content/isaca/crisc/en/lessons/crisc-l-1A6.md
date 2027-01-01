@@ -30,8 +30,8 @@ sources:
       - "enterprise architecture (ea) a description of the fundamental underlying design of the business system components"
       - "data life cycle the sequence of steps that data go through"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
@@ -46,7 +46,7 @@ A vulnerability scan at Cobalt Retail Group finds an unpatched server on the fin
 
 Every risk decision depends on knowing what exists. You cannot assess the risk of a system you have not found, patch a device you cannot see, or retire data you cannot locate. The inventory is the first control in the asset management process because it determines whether every other control has a complete population to work on.
 
-The ISACA glossary describes enterprise architecture as a description of the fundamental underlying design of the business system components, their relationships, and how they support the organization's objectives. Asset management is the operational layer beneath that description. The architecture says what should exist and how it fits. The inventory says what actually exists, where, and who owns it.
+The ISACA glossary describes enterprise architecture as an account of the basic design beneath the business system components, their relationships, and how they support the organization's objectives. Asset management is the operational layer beneath that description. The architecture says what should exist and how it fits. The inventory says what actually exists, where, and who owns it.
 
 A list that is complete but unowned is only half useful. A list that has owners but misses 72 servers gives false comfort. The goal is both: completeness and accountability.
 
@@ -79,7 +79,7 @@ The last step is what turns a cleanup into a control. Without it, the gap return
 
 ## Configuration management keeps the inventory true
 
-Knowing an asset exists is not the same as knowing what is on it. NIST SP 800-128 addresses security-focused configuration management of information systems. It assumes that information security is an integral part of an organization's overall configuration management, with a focus on the security settings that make a system trustworthy.
+Knowing an asset exists is not the same as knowing what is on it. NIST SP 800-128 addresses security-focused configuration management of information systems. It treats information security as a core piece of how the organization manages its overall configuration, with a focus on the security settings that make a system trustworthy.
 
 A configuration baseline is the approved state of a system: operating system version, patch level, services enabled, accounts present, and security settings. When a system drifts from the baseline, the drift is a risk event waiting for a trigger. A new service opened for a troubleshooting session and never closed is a small change with a long life.
 
@@ -94,7 +94,7 @@ The inventory and the configuration baseline work together. The inventory answer
 
 ## Continuous monitoring turns the inventory into visibility
 
-NIST SP 800-137 describes the development of a continuous monitoring strategy and the implementation of a continuous monitoring program. Its purpose includes visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls.
+NIST SP 800-137 describes how an organization builds a continuous monitoring strategy and then puts a continuous monitoring program in place. Its purpose includes seeing what assets the organization holds, knowing which threats and weaknesses affect them, and judging how well the deployed controls actually work.
 
 For asset management, continuous monitoring changes the question from "is the list complete today" to "how quickly does the list reflect reality". Three measures help:
 
@@ -106,7 +106,7 @@ These measures are more useful than a one-time completion percentage. A register
 
 ## End of life: data, media, and retirement
 
-Assets leave service, and the risk does not always leave with them. The ISACA glossary defines the data life cycle as the sequence of steps that data go through, beginning with collection or generation and ending with archiving or deletion at the end of useful life. Retirement is a step in that cycle, not an afterthought.
+Assets leave service, and the risk does not always leave with them. The ISACA glossary defines the data life cycle as the path data follows from creation to archiving or deletion at the end of useful life. Retirement is a step in that cycle, not an afterthought.
 
 When Cobalt decommissions a server, the plan should answer four questions:
 

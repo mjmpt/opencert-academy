@@ -1,7 +1,7 @@
 id: crisc-q-0170
 exam: crisc
 lang: es
-scenario: "Una empresa de servicios financieros copia 300 controles de un catálogo publicado en su registro de riesgos. La auditoría interna encuentra que 180 de ellos no tienen riesgo vinculado, ni responsable, ni evidencia de prueba, y que varios se duplican entre sí."
+scenario: "Una empresa de servicios financieros copia 300 controles de un catálogo publicado en su registro de riesgos. La auditoría interna encuentra que 180 de ellos no tienen riesgo vinculado, ni responsable, ni evidencia de prueba, y que varios se duplican entre sí. Una revisión con el equipo jurídico y los responsables de procesos confirma qué entradas no responden a un riesgo ni a una obligación."
 question: "¿Qué debe hacer después el profesional de riesgo?"
 options:
 - id: a
@@ -19,6 +19,6 @@ explanation:
     b: "Cambiar el marco repite el mismo error con un catálogo distinto. El paso faltante es seleccionar controles a partir de riesgos y objetivos de control, no la elección de publicación."
     c: "Una línea base con una columna de riesgo agregada después mantiene los controles irrelevantes en el alcance. El equipo ya tiene evidencia de que muchas filas no se mapean a un riesgo, así que la revisión debe ocurrir ahora."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

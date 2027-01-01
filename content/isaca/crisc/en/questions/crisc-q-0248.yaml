@@ -1,0 +1,43 @@
+id: crisc-q-0248
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Cawthorne Mutual Insurance's register lists one entry for customer data exposure in its claims portal and partner claim-status API. The portal product manager is named risk owner. In a validation interview she describes the portal screens and access reviews in detail but says the partner API belongs to another team and she cannot describe its data flows or controls."
+question: "What should the practitioner recommend after the interview?"
+options:
+- id: a
+  text: "Reassign the whole entry to the partner API's vendor account manager."
+- id: b
+  text: "Move the API portion to the control owner and close the portal entry."
+- id: c
+  text: "Split the entry or extend her ownership so each data path has a named owner."
+- id: d
+  text: "Accept the interview as validation because she described the portal in detail."
+answer:
+- c
+explanation:
+  correct: "Validation checks whether the named owner understands the full exposure in the entry. Her account covers only the portal, so the partner API is an unowned part of the recorded risk; the scope must be split or her role extended, with acceptance from the owner of each part."
+  wrong:
+    a: "A vendor's account manager cannot own the insurer's risk decision or accept its loss. An internal owner is still needed."
+    b: "The control owner is accountable for controls, not for accepting the business risk. Closing the portal entry would also leave the API exposure unowned."
+    d: "A detailed account of one data path does not validate the whole entry. The interview exposed a gap in scope."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - establish accountability by assigning and validating appropriate levels of risk and control ownership
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - risk owner the person in whom the organization has invested the authority and accountability for making risk-based decisions
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

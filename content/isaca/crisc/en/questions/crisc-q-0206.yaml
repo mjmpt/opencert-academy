@@ -1,0 +1,44 @@
+id: crisc-q-0206
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B1
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Elmsworth Clinics subscribes to a threat intelligence service that sends about 300 items a month. An analyst imports every item into the enterprise risk register and rates each one high because the vendor labels it urgent. The committee's agenda is full, and no entry names a clinic service, objective, or decision."
+question: "What should the risk practitioner recommend for the register?"
+options:
+- id: a
+  text: "Report the monthly count of imported items so the committee can track growth."
+- id: b
+  text: "Screen feed items against clinic assets and objectives before they become entries."
+- id: c
+  text: "Raise the high rating threshold so fewer imported items reach the committee."
+- id: d
+  text: "Ask the platform team to merge the feed with the local risk register database."
+answer:
+- b
+explanation:
+  correct: "External intelligence becomes enterprise risk only when it connects to an asset, service, or objective the organization depends on. Screening items against the clinic estate before admission keeps the register tied to decisions instead of vendor urgency."
+  wrong:
+    a: "A count of imported items measures feed volume. It does not turn an external headline into an enterprise risk."
+    c: "A rating threshold filters by score. An imported item with no link to a clinic service still gives the committee nothing to decide."
+    d: "Merging databases keeps the same items. The problem is what enters the register, not where the records are stored."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "enterprise risk management (erm)"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "additional detail regarding risk guidance, identification, and analysis"
+  - "development of an enterprise risk register"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

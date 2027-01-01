@@ -4,6 +4,7 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-4B2
+saved_attempts_only: true
 type: single
 difficulty_target: easy
 origin: ai-draft

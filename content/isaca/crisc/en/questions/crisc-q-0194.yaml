@@ -1,0 +1,49 @@
+id: crisc-q-0194
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Wexley Medical's standard requires full disk encryption on every laptop. An audit finds 30 laptops built by the imaging team without encryption. The imaging procedure has no encryption step, and staff say the standard was never shared with them."
+question: "Which conclusion is best supported by the evidence?"
+options:
+- id: a
+  text: "The guideline was advisory, so no exception was needed."
+- id: b
+  text: "The policy intent is unclear and should be rewritten."
+- id: c
+  text: "The standard is too vague to test and needs specific values for each laptop model and team."
+- id: d
+  text: "The procedure and its communication failed to implement the standard."
+answer:
+- d
+explanation:
+  correct: "The standard states a clear mandatory requirement, so the failure sits below it. The imaging procedure omits the encryption step and staff were not told about the requirement, which points to procedure design and communication rather than the standard itself."
+  wrong:
+    a: "No guideline is mentioned, and full disk encryption is mandatory. The failure is in how the requirement reached the imaging team."
+    b: "The policy and standard express a clear requirement. Rewriting the intent would not add the missing step to the imaging process."
+    c: "The standard names full disk encryption, which is specific enough to test. The audit found the gap by testing against it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+  - "catalog of security and privacy controls for information systems and organizations"
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - "categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

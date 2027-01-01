@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The ISACA glossary defines risk culture as shared values and beliefs that govern attitudes toward risk-taking. Staff who know the process but watch colleagues get criticized for raising concerns learn to stay quiet, so the culture weakens reporting."
+  correct: "The ISACA glossary defines risk culture as the shared values and beliefs that shape how an organization treats risk-taking. Staff who know the process but watch colleagues get criticized for raising concerns learn to stay quiet, so the culture weakens reporting."
   wrong:
     a: "Knowledge of the process is not the problem. Training does not change how leaders respond when someone raises a concern."
     b: "Blaming the engineers ignores the leadership response that shaped the culture. Anonymous channels do not fix open criticism in meetings."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "risk culture an organization's shared values and beliefs that govern attitudes toward risk-taking"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

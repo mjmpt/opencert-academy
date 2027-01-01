@@ -1,0 +1,24 @@
+id: crisc-q-0234
+exam: crisc
+lang: es
+scenario: "Cranmoor Savings Bank cambió su escala de probabilidad el año pasado, moviendo la banda superior de una vez cada diez años a una vez cada tres años, y elevó sus umbrales de impacto. Las puntuaciones del año anterior no se reformularon. Se informa a la junta que el riesgo general bajó de alto a medio y pregunta si el programa mejoró."
+question: "¿Qué debe aconsejar el profesional a la junta sobre la caída informada?"
+options:
+- id: a
+  text: "La caída prueba que los nuevos controles redujeron el riesgo en toda la cartera evaluada."
+- id: b
+  text: "La junta debe comparar solo las diez entradas principales de cada año."
+- id: c
+  text: "El cambio de escala significa que el banco necesita un nuevo método de evaluación antes de informar."
+- id: d
+  text: "Los años usaron definiciones de escala diferentes, así que la caída no es una tendencia válida."
+explanation:
+  correct: "Una tendencia compara resultados producidos con los mismos criterios. Elevar los umbrales de impacto y redefinir la banda superior de probabilidad hace que una puntuación media este año signifique algo diferente de una puntuación alta el año pasado, así que los resultados anteriores deben reformularse antes de que la junta pueda leer un cambio."
+  wrong:
+    a: "Una etiqueta más baja bajo definiciones cambiadas no es evidencia de mejora. Los controles pueden haber cambiado, pero la escala también se movió."
+    b: "Mirar las diez principales no corrige el cambio de escala. La misma palabra o puntuación significa cosas diferentes en los dos años."
+    c: "El banco no necesita un nuevo método. Necesita aplicar un conjunto consistente de definiciones o reformular los resultados anteriores con el conjunto actual."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

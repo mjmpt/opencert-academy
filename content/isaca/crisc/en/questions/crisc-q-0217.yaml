@@ -1,0 +1,44 @@
+id: crisc-q-0217
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Cedarline Software's four support regions classify risk events differently. One region uses security incident, another uses system issue, a third uses customer impact, and the fourth records only events that caused a financial loss. The risk committee asks for a yearly trend across all regions."
+question: "Which first step would make the regional event data comparable?"
+options:
+- id: a
+  text: "Adopt one small taxonomy with type, cause, and impact fields, then map regions to it."
+- id: b
+  text: "Rank the regions by number of entries and ask the lowest three to increase reporting."
+- id: c
+  text: "Ask each region to keep its own categories and report a single total count for the year."
+- id: d
+  text: "Combine the four regional logs into one file and remove entries without a financial loss."
+answer:
+- a
+explanation:
+  correct: "Event data becomes useful for trends when entries share a small, stable taxonomy with cause and impact fields. Mapping each region to that taxonomy lets the committee group events by type and cause and compare frequency and impact across regions."
+  wrong:
+    b: "Ranking by entry count rewards volume and punishes under-reporting. The committee asked for a trend, not a reporting contest."
+    c: "Separate categories with a single total hide what kind of events occurred. A total cannot show which cause or category is changing."
+    d: "Removing non-financial entries drops near misses and operational events that carry frequency information. Merging files does not fix inconsistent categories."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+  - "data collection, aggregation, analysis, and validation"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk identification the process for determining and documenting the risk an enterprise faces"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

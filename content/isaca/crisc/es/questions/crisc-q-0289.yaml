@@ -1,0 +1,24 @@
+id: crisc-q-0289
+exam: crisc
+lang: es
+scenario: "Durante una interrupción de un proveedor, Glenmoor Regional Hospital abre una regla de firewall temporal para que el proveedor pueda llegar a un servidor de facturación. El cambio se registra como emergencia. Ocho meses después, la regla sigue activa, el ticket está cerrado y no existe revisión, fecha de vencimiento ni actualización de la línea base."
+question: "¿Qué debe recomendar el profesional de riesgo sobre la regla temporal?"
+options:
+- id: a
+  text: "Exigir una revisión retrospectiva, una fecha de vencimiento y una actualización de la línea base antes de que la regla permanezca."
+- id: b
+  text: "Dirigir todas las futuras solicitudes de acceso de proveedores por la vía de emergencia para evitar demoras."
+- id: c
+  text: "Eliminar la regla de inmediato y suspender el soporte del proveedor hasta la próxima ventana de cambios."
+- id: d
+  text: "Cerrar el registro de emergencia porque el acceso del proveedor era necesario para restaurar el servicio en su momento."
+explanation:
+  correct: "Los cambios de emergencia omiten la revisión normal por diseño, y el riesgo es que nunca vuelvan a ella. Una regla temporal sin vencimiento ni registro en la línea base se convierte en exposición permanente, así que necesita una revisión retrospectiva, un dueño, una fecha de eliminación y la confirmación de que la configuración aprobada quedó registrada."
+  wrong:
+    b: "Enviar más solicitudes por la vía de emergencia amplía el desvío. La solución es devolver este cambio al control normal."
+    c: "Eliminar el acceso sin una revisión podría romper el soporte de facturación. La regla necesita una revisión controlada y un vencimiento planificado, no un corte abrupto."
+    d: "Restaurar el servicio justificó la acción de emergencia en su momento. No justifica dejar la regla en su lugar ocho meses después sin revisión."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0314
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Harrowfield County Clerk's Office says its marriage license function can tolerate a 12-hour outage because staff can issue handwritten receipts. A tabletop review finds that only one of nine clerks has used the paper receipts and that the receipt books are stored in the same basement room as the server rack that flooded during the last storm."
+question: "How should the risk team treat the clerk's tolerance?"
+options:
+- id: a
+  text: "Accept the tolerance because the elected clerk holds authority for the office."
+- id: b
+  text: "Remove the license function from the BIA until all nine clerks are trained."
+- id: c
+  text: "Set the recovery time objective at 12 hours to match the stated tolerance."
+- id: d
+  text: "Treat the tolerance as unproven and exercise the paper process before relying on it."
+answer:
+- d
+explanation:
+  correct: "The estimate rests on a workaround with untested staff and materials kept in the room that flooded. The BIA should record the target as provisional, schedule an exercise of the paper process, and keep the gap as a risk until the exercise passes."
+  wrong:
+    a: "The clerk's authority does not make the workaround work. The risk team should put the evidence gap in front of the owner rather than accept the number."
+    b: "Removing the function hides the exposure. The license function still exists and needs a target while the workaround is tested."
+    c: "A recovery time objective is a technology target set below the tolerance. Setting it equal to the tolerance leaves no margin for the untested process."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: 'NIST Glossary: business impact analysis'
+  checked: '2027-01-01'
+  expect:
+  - process of analyzing operational functions and the effect that a disruption might have on them
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - purpose, process, and format of information system contingency planning development
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

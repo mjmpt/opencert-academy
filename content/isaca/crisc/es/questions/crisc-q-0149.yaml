@@ -17,8 +17,8 @@ explanation:
   wrong:
     a: "Una prueba anterior ayuda, pero sigue llegando después de que el diseño está fijo. El requisito faltante y la revisión de diseño seguirían ausentes, así que la misma clase de falla podría volver."
     c: "Una segunda prueba en el mismo punto tardío repite la misma vista de un sistema terminado. Agrega costo sin cambiar cómo se produjo el diseño."
-    d: "Un certificado de proveedor después del lanzamiento no aborda los requisitos ni el diseño de la propia agencia. También llega después de que el riesgo se aceptó por defecto."
+    d: "Una prueba después del lanzamiento puede revelar otro fallo. El equipo seguiría tomando decisiones de diseño sin requisitos de acceso."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

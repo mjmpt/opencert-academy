@@ -1,0 +1,24 @@
+id: crisc-q-0302
+exam: crisc
+lang: es
+scenario: "Elmsworth College mantiene registros de riesgo separados para TI, la secretaría académica y servicios estudiantiles. Los tres incluyen la misma falla en la plataforma de expedientes estudiantiles: TI califica alto el riesgo de interrupción, la secretaría académica califica alto el riesgo de errores en resultados de exámenes y servicios estudiantiles califica medio el riesgo de exposición de privacidad. El comité de auditoría pregunta si la institución enfrenta tres riesgos o uno. La universidad agrupa las consecuencias de un mismo fallo bajo un único responsable."
+question: "¿Cómo debe presentar esto el equipo de riesgo empresarial al comité?"
+options:
+- id: a
+  text: "Como tres riesgos separados porque cada oficina ve un impacto distinto."
+- id: b
+  text: "Como el promedio de las tres calificaciones redondeado al punto entero más cercano."
+- id: c
+  text: "Como una sola entrada de riesgo con una causa común, consecuencias combinadas y un solo dueño."
+- id: d
+  text: "Como solo la calificación más alta, con las otras dos oficinas eliminadas del registro."
+explanation:
+  correct: "Los tres registros describen consecuencias distintas de una sola falla de plataforma, así que la visión empresarial es una única entrada de riesgo con una causa compartida, el efecto combinado sobre los estudiantes y un solo dueño responsable. Presentarlo una vez evita que el comité cuente la misma exposición tres veces y conserva las tres perspectivas."
+  wrong:
+    a: "Mantener tres entradas divide una exposición entre oficinas. El comité vería tres planes de tratamiento para una sola falla y ningún dueño del riesgo completo."
+    b: "Promediar calificaciones ordinales produce un número sin significado definido. La consecuencia combinada y la causa compartida importan más que un punto medio calculado."
+    d: "Conservar solo una calificación oculta las consecuencias para las demás áreas. La entrada debe recoger los tres efectos bajo un solo responsable."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

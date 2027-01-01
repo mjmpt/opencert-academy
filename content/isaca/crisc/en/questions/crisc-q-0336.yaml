@@ -1,0 +1,48 @@
+id: crisc-q-0336
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3C4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Wickerbourne Grocers monitors point-of-sale servers through a central log collector. After a card-skimming incident, a review finds that the agent had stopped on two store servers, which sent no events for five weeks and raised no alert. The security team had assumed that silence meant no suspicious activity."
+question: "Which monitoring change would best close this gap?"
+options:
+- id: a
+  text: "Alert when a server stops sending events and reconcile agent coverage against the server inventory."
+- id: b
+  text: "Increase log retention from 90 days to one year so investigations can look further back in time."
+- id: c
+  text: "Run a quarterly penetration test on the store network to find unmonitored hosts before attackers do."
+- id: d
+  text: "Add a weekly report of the top event types received so analysts can spot unusual patterns faster."
+answer:
+- a
+explanation:
+  correct: "The collector can only report what reaches it, so a silent host looks healthy. A heartbeat alert and a reconciliation of agent coverage against the server inventory would have shown the missing agent within days. Monitoring has to cover the assets and the control path itself, not only the events that arrive."
+  wrong:
+    b: "Longer retention helps after an incident is detected. It does not reveal a host that never sent events during the five weeks."
+    c: "A penetration test is a point-in-time check by a small team. It may find an exposed host, but it does not give continuous assurance that every server is reporting."
+    d: "A report of received events still excludes servers that send nothing. Analysts would see a smaller feed and no signal about the two missing hosts."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk and control monitoring techniques"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: "NIST SP 800-137, Information Security Continuous Monitoring"
+  checked: '2027-01-01'
+  expect:
+  - "ongoing assurance that planned and implemented security controls are aligned with organizational risk tolerance"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "key control indicator (kci) a measure of the effectiveness of controls to indicate a failure or weakness which may result in the increased likelihood or impact of risk events"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

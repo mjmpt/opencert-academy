@@ -1,0 +1,43 @@
+id: crisc-q-0299
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Loxley Trust Bank's vendor says its generative AI assistant is certified to the NIST AI Risk Management Framework and asks the bank to skip its own review before a customer-facing pilot. The assistant would draft replies to account inquiries using customer records."
+question: "How should the risk practitioner treat the vendor's claim?"
+options:
+- id: a
+  text: "Accept the claim because certification proves the model fits the bank's risk appetite and customer data obligations."
+- id: b
+  text: "Reject the pilot because AI services cannot be used for customer inquiries."
+- id: c
+  text: "Ask for a confidentiality clause and approve the pilot immediately."
+- id: d
+  text: "Treat framework alignment as guidance, not certification, and assess the use case and controls."
+answer:
+- d
+explanation:
+  correct: "The NIST AI Risk Management Framework is voluntary guidance, not a certification scheme, so the vendor's claim does not prove the assistant fits this use case. The bank still needs to assess the data flow, human review, output handling, and exit criteria before a bounded pilot."
+  wrong:
+    a: "A voluntary framework does not certify a product or show that it matches the bank's risk appetite and customer data obligations."
+    b: "Banks can pilot AI services when risks are managed. A blanket rejection gives up the opportunity without examining controls."
+    c: "A confidentiality clause covers one contract term and leaves data use, output review, and stop conditions undefined."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "emerging technologies"
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: "NIST AI Risk Management Framework"
+  checked: '2027-01-01'
+  expect:
+  - "manage risks associated with"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

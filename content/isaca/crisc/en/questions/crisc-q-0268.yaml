@@ -1,0 +1,44 @@
+id: crisc-q-0268
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Wrenfield Pharmaceuticals bought a clinic group in 2025. The acquired firm's identity platform was replaced in May, and one quarterly access review now covers both the old and new systems. An analyst tests only the October cycle and reports the control as effective for the entire year."
+question: "What is the main flaw in that conclusion?"
+options:
+- id: a
+  text: "The tester should rely on the subsidiary's prior owner's audit report for the period before the migration instead of testing the new platform."
+- id: b
+  text: "The October sample is too small because a quarterly control requires testing all four quarters."
+- id: c
+  text: "The conclusion covers only the post-migration system; the tester needs evidence for both systems and the cutover across the full period."
+- id: d
+  text: "Automated access reviews do not require sampling because the system logs every reviewer action."
+answer:
+- c
+explanation:
+  correct: "The control changed systems during the year, so evidence from the October cycle describes only the new platform. The test has to cover the old system, the migration period, and the new system, or the conclusion cannot speak to the whole year."
+  wrong:
+    a: "The subsidiary's prior audit report addresses a different period and a different control environment. It does not substitute for evidence about this year's control."
+    b: "The issue is coverage of the period and both systems, not the number of quarters. Testing one cycle after a midyear migration leaves the earlier months unsupported."
+    d: "Logging every reviewer action supports traceability. The tester still must establish that the review covered the right population in both systems."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "control testing methodologies"
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls"
+  checked: '2027-01-01'
+  expect:
+  - "assessment procedures, executed at various phases of the system development life cycle"
+  - "analyzing assessment results"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

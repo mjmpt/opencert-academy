@@ -1,0 +1,24 @@
+id: crisc-q-0276
+exam: crisc
+lang: es
+scenario: "El informe de riesgo de Fennimore Merchant Bank presenta la proporción de sesiones privilegiadas grabadas y revisadas en un plazo de 24 horas como su indicador clave de riesgo para fraude interno. La proporción es del 97 por ciento y el comité declara el riesgo controlado. No se informa ninguna medida de cuántos empleados pueden leer datos de pagos."
+question: "¿Cómo debe el profesional de riesgo corregir el informe?"
+options:
+- id: a
+  text: "Reemplazarla con un indicador clave de desempeño para la cola de tickets de operaciones de seguridad."
+- id: b
+  text: "Eliminar la medida porque los datos de control no pertenecen a un informe de comité."
+- id: c
+  text: "Reclasificar la medida como indicador clave de control y agregar un KRI para la exposición al fraude interno."
+- id: d
+  text: "Mantenerla como el indicador clave de riesgo y bajar el umbral para que el comité actúe antes."
+explanation:
+  correct: "La medida muestra si un control de revisión de registros está operando, lo que la convierte en un indicador clave de control. El comité aún necesita una medida de riesgo que siga cuántos empleados pueden llegar a los datos de pagos, así que el informe debe incluir ambas."
+  wrong:
+    a: "El volumen de la cola de tickets mide la carga de trabajo de operaciones de seguridad. No tiene un vínculo directo con la probabilidad o el impacto del fraude interno en los datos de pagos."
+    b: "La evidencia de control puede informar a un comité de riesgo cuando muestra si las salvaguardas funcionan. Eliminarla deja la vista de riesgo sin datos de control ni de exposición."
+    d: "Bajar el umbral haría que una medida de control parezca una medida de riesgo. Aún no mostraría si la exposición al fraude interno está subiendo o bajando."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

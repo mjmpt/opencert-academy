@@ -1,0 +1,24 @@
+id: crisc-q-0187
+exam: crisc
+lang: es
+scenario: "Halcyon Group posee cinco unidades de negocio que autorizan sus propios sistemas y aceptan su propio riesgo residual. La junta quiere un solo rol que fije la tolerancia al riesgo del portafolio y resuelva conflictos cuando dos unidades buscan cambios de sistemas incompatibles."
+question: "¿Qué rol debe establecer el grupo?"
+options:
+- id: a
+  text: "Un funcionario autorizador para los sistemas de cada unidad de negocio y sus interfaces."
+- id: b
+  text: "Un evaluador de controles que revisa la evidencia de cada unidad."
+- id: c
+  text: "Un comité directivo de dueños de sistemas de las unidades."
+- id: d
+  text: "Una función ejecutiva de riesgo que fija la tolerancia y resuelve conflictos."
+explanation:
+  correct: "NIST SP 800-37 describe la función ejecutiva de riesgo como la que observa todo el portafolio, fija la tolerancia al riesgo y resuelve conflictos entre dueños de sistemas. Eso coincide con la solicitud de la junta de una vista entre unidades sin asumir la decisión de autorización de cada unidad."
+  wrong:
+    a: "Cada unidad ya autoriza sus propios sistemas. Agregar otro rol por unidad repite lo que existe y no crea una vista de portafolio."
+    b: "Un evaluador prueba controles e informa evidencia. Ese rol no fija la tolerancia ni resuelve conflictos entre unidades de negocio."
+    c: "Un comité de dueños de sistemas discutiría desde la posición de cada unidad. La junta pidió una función que fije la tolerancia y resuelva esos conflictos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

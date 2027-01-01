@@ -4,10 +4,11 @@ exam_version: exam content outline effective 2025-11-03
 lang: en
 objective_ids:
 - crisc-4A7
+saved_attempts_only: true
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A test restores a claims database from backup in ten hours. The business owner set a recovery time objective of four hours and a recovery point objective of thirty minutes. The backup runs nightly."
+scenario: "A test restores a claims database from backup in ten hours. The business owner set a recovery time objective of four hours and a recovery point objective of thirty minutes. The backup runs nightly. The latest recoverable transaction was fourteen hours before the simulated failure."
 question: "What is the most accurate conclusion from the test?"
 options:
 - id: a
@@ -21,10 +22,10 @@ options:
 answer:
 - c
 explanation:
-  correct: "The restore took ten hours against a four-hour recovery time objective, and a nightly backup can lose up to a day of data against a thirty-minute recovery point objective. Both gaps are measured facts from the test. The team needs a different recovery design, such as replication or more frequent backups, and the business owner decides whether the objectives stand."
+  correct: "The restore took ten hours against a four-hour limit. The latest transaction was fourteen hours old against an allowed gap of thirty minutes. Both objectives were missed. Test faster recovery and a more frequent backup or replication schedule."
   wrong:
-    a: "A nightly backup leaves a window of up to twenty-four hours since the last copy. That does not meet a thirty-minute recovery point objective."
-    b: "Lowering the objective to match the current capability reverses the business decision. The business owner set the target from the impact of downtime, not from the backup schedule."
+    a: "The recovered data was fourteen hours old. Daily backups did not meet the thirty-minute limit in this test."
+    b: "Extending the target to ten hours to match observed performance ignores the impact on the business."
     d: "A clean restore proves the backup is usable. It does not show that the restore time or the data loss meets the objectives the business accepted."
 sources:
 - url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
@@ -39,6 +40,6 @@ sources:
   - "contingency plan"
   - "business impact analysis"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

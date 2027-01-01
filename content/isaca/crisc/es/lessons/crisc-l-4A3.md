@@ -5,8 +5,8 @@ lang: es
 title: "Gestión de operaciones: donde las decisiones de riesgo se encuentran con la ventana de cambios"
 summary: "Muestra cómo los registros de cambios, las líneas base de configuración, los incidentes, los problemas, el parcheo y las prácticas DevOps aportan evidencia de riesgo, y cómo convertir esa evidencia en responsables y decisiones de tratamiento."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -28,7 +28,7 @@ NIST SP 800-61 Revisión 3 ubica la respuesta a incidentes dentro de la gestión
 
 Cada registro de cambio responde dos preguntas: qué cambiará y quién lo aprobó. Un proceso maduro responde cuatro más: qué podría salir mal, cómo se probó el cambio, cómo se revertirá y quién verificó el resultado.
 
-La falla común es una política que se detiene en la aprobación. Un comité aprueba una regla de firewall, el ingeniero aplica una regla ligeramente distinta porque el ticket era vago, y nadie actualiza la línea base. Tres semanas después falla un trabajo por lotes y el equipo de incidentes pasa un día encontrando un problema que el registro de cambio ya describe.
+La falla común es una política que se detiene en la aprobación. Un comité aprueba una regla de firewall, el ingeniero aplica una regla ligeramente distinta porque el ticket era vago, y nadie actualiza la línea base. Dos semanas después falla un trabajo por lotes y el equipo de incidentes pasa seis horas encontrando un problema que el registro de cambio ya describe.
 
 Los cambios de emergencia se saltan la ruta normal por diseño. El riesgo es que un cambio de emergencia nunca regrese a la ruta normal: sin revisión retrospectiva, sin evidencia de pruebas, sin actualización de la línea base y sin límite de tiempo para la corrección temporal. Cada cambio de emergencia debe crear una tarea de seguimiento con un responsable y una fecha. La tarea se cierra solo cuando la configuración permanente queda registrada y verificada.
 
@@ -58,7 +58,7 @@ Un incidente es un evento que interrumpe o reduce la calidad de un servicio. El 
 
 Un incidente puede cerrarse en dos horas cuando regresa el servicio. El problema puede permanecer abierto durante meses porque la corrección necesita dinero, un cambio de proveedor o un rediseño. Ese problema abierto es un registro de riesgo esperando ser escrito. Cuando el mismo servicio falla cinco veces en un trimestre, la organización está pagando por una causa sin financiamiento. Formule tres preguntas a cada incidente recurrente: cuál es la causa común, qué control lo evitaría y qué decisión se necesita para financiar ese control. Si la respuesta es "el equipo está al tanto", el riesgo se está aceptando por defecto. La aceptación por defecto sigue siendo aceptación, pero nadie la firmó.
 
-:::predict Un servicio de pagos tiene 11 incidentes en seis meses. Cada uno se cierra en dos horas y el informe mensual de disponibilidad muestra 99.9 por ciento. El registro de problema no tiene responsable. ¿El riesgo operativo está bajo control?
+:::predict Un servicio de pagos tiene 11 incidentes en seis meses. Cada uno se cierra en dos horas y el informe mensual de disponibilidad muestra 99.5 por ciento. El registro de problema no tiene responsable. ¿El riesgo operativo está bajo control?
 
 No. La restauración rápida mide una capacidad, no el riesgo. Los incidentes repetidos muestran una causa que sigue presente y ningún responsable tiene financiamiento para eliminarla. El siguiente incidente puede llegar en un periodo pico cuando dos horas son demasiado tiempo. Registre la causa, asigne un responsable y pida una decisión de tratamiento.
 
@@ -66,7 +66,7 @@ No. La restauración rápida mide una capacidad, no el riesgo. Los incidentes re
 
 ## Parcheo y DevOps: mantenimiento preventivo a la velocidad de entrega
 
-NIST SP 800-40 Revisión 4 describe la gestión empresarial de parches como identificar, priorizar, adquirir, instalar y verificar actualizaciones en toda la organización. Trata el parcheo como un componente crítico del mantenimiento preventivo de las tecnologías de cómputo, no como un proyecto de seguridad separado.
+NIST SP 800-40 Revisión 4 describe la gestión empresarial de parches como identificar, priorizar, adquirir, instalar y verificar actualizaciones en toda la organización. Trata el parcheo como una pieza central de la atención preventiva rutinaria para la tecnología de cómputo, no como un proyecto de seguridad independiente.
 
 La pregunta de riesgo no es si cada parche se instaló antes de una fecha. Es qué vulnerabilidades quedan en qué activos, qué podría hacer un atacante con ellas y qué control compensatorio existe mientras tanto. Un parche crítico en un servidor de pruebas aislado es menos urgente que un parche medio en una pasarela de pago expuesta a internet. Un parche que falló porque el servidor no se reinició sigue faltando, aunque la herramienta de parches informe éxito. Una excepción sin vencimiento se convierte en una brecha permanente con una explicación cortés.
 
@@ -76,11 +76,11 @@ En una canalización DevOps, el registro de cambio es el registro de la canaliza
 
 El profesional construye una cronología. Catorce incidentes en cinco meses, once dentro de las 48 horas posteriores a un cambio de firewall. Nueve cambios fueron cambios de emergencia y ninguno tuvo una prueba de reversión registrada. La línea base de la pasarela no se había actualizado desde el trimestre anterior. El informe de parches mostraba que al 38 por ciento de los servidores expuestos a internet le faltaba una actualización crítica, y dos registros de problema tenían más de 120 días.
 
-| Hallazgo | Declaración de riesgo | Responsable | Tratamiento |
-|---|---|---|---|
-| Los cambios de emergencia de firewall omiten la revisión | Una regla no probada puede bloquear el tráfico de liquidación | Gerente de red | Agregar revisión por pares y actualización de línea base dentro de un día hábil |
-| Línea base no actualizada después de cambios | Producción difiere del estado aprobado | Líder de plataforma | Automatizar la captura de línea base y la alerta de deriva |
-| Parches críticos faltantes en hosts expuestos a internet | Una vulnerabilidad conocida puede explotarse antes de la próxima ventana de parches | Gerente de infraestructura | Clasificar los hosts por niveles, acortar la ventana y registrar excepciones con vencimiento |
+| Hallazgo | Declaración de riesgo | Responsable | Tratamiento | Fecha de revisión |
+|---|---|---|---|---|
+| Los cambios de emergencia de firewall omiten la revisión | Una regla no probada puede bloquear el tráfico de liquidación | Gerente de red | Agregar revisión por pares y actualización de línea base dentro de un día hábil | 30 días |
+| Línea base no actualizada después de cambios | Producción difiere del estado aprobado | Líder de plataforma | Automatizar la captura de línea base y la alerta de deriva | 90 días |
+| Parches críticos faltantes en hosts expuestos a internet | Una vulnerabilidad conocida puede explotarse antes de la próxima ventana de parches | Gerente de infraestructura | Clasificar los hosts por niveles, acortar la ventana y registrar excepciones con vencimiento | 30 días |
 
 Cada tratamiento tiene un responsable y una fecha de revisión.
 

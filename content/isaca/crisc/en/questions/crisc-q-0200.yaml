@@ -1,0 +1,44 @@
+id: crisc-q-0200
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A5
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Waverly Pension Trust's business impact analysis states that the pension payment process can be unavailable for two hours if staff use the manual queue, but losing more than ten minutes of transaction data is unacceptable."
+question: "Which targets does this set for the payment process?"
+options:
+- id: a
+  text: "A two-hour recovery point objective and a ten-minute recovery time objective."
+- id: b
+  text: "A two-hour maximum acceptable outage and no recovery point objective."
+- id: c
+  text: "A two-hour recovery time objective and a ten-minute recovery point objective."
+- id: d
+  text: "A ten-minute recovery time objective and a two-hour recovery point objective."
+answer:
+- c
+explanation:
+  correct: "The recovery time objective is how long the process may be unavailable, which the analysis sets at two hours with the manual queue. The recovery point objective is how much data loss is tolerable, which it sets at ten minutes."
+  wrong:
+    a: "This also swaps the targets. The outage limit is two hours and the data loss limit is ten minutes."
+    b: "The analysis states a data loss limit of ten minutes, so a recovery point objective exists. Dropping it would ignore part of the analysis."
+    d: "This swaps the two targets. Ten minutes is the tolerable data loss, not the allowed outage, and two hours is the allowed outage."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "business processes and resilience (e.g., drp, bcp)"
+  - "business impact analysis (bia)"
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - "process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

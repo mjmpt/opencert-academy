@@ -5,8 +5,8 @@ lang: es
 title: "Diseño de controles: elegir salvaguardas que se ajusten al riesgo"
 summary: "Explica cómo seleccionar, diseñar, implementar y analizar controles de sistemas de información para que cada control responda a un objetivo declarado, se ajuste al entorno y produzca evidencia que pueda evaluarse."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -18,7 +18,7 @@ Meridian Water Authority atiende a 380,000 hogares mediante una plataforma de fa
 
 ## Empiece por el objetivo del control
 
-El hallazgo de auditoría de Meridian no es una solicitud de un producto específico. Es una declaración de que una decisión de tratamiento de riesgo, reducir la probabilidad de acceso no autorizado a los datos de facturación, no se ha convertido en un control que funcione. La primera tarea es formular el objetivo del control en términos claros. El glosario de ISACA define el objetivo de control como una declaración del resultado o propósito deseado que se debe lograr al implementar procedimientos de control en un proceso determinado. Para Meridian, podría decir: el acceso a las funciones de facturación de producción se concede solo a personas aprobadas, se revisa a un intervalo definido y se retira cuando ya no se necesita.
+El hallazgo de auditoría de Meridian no es una solicitud de un producto específico. Es una declaración de que una decisión de tratamiento de riesgo, reducir la probabilidad de acceso no autorizado a los datos de facturación, no se ha convertido en un control que funcione. La primera tarea es formular el objetivo del control en términos claros. El glosario de ISACA define el objetivo de control como el resultado o propósito que un proceso pretende alcanzar al poner en marcha procedimientos de control. Para Meridian, podría decir: el acceso a las funciones de facturación de producción se concede solo a personas aprobadas, se revisa a un intervalo definido y se retira cuando ya no se necesita.
 
 Un objetivo claro hace tres cosas. Nombra la población (cuentas de facturación de producción), la condición que debe cumplirse (el acceso está aprobado y vigente) y la evidencia que lo demuestra (un registro de aprobación vinculado a la cuenta y al revisor). Sin esas tres partes, los equipos discuten si un control está hecho y los auditores discuten qué muestrear. Con ellas, el diseño se convierte en una serie de decisiones comprobables.
 
@@ -26,7 +26,7 @@ Aquí es donde fallan muchos programas de control. Un equipo recibe un hallazgo 
 
 ## Selección: catálogo, línea base y adaptación
 
-NIST SP 800-53 ofrece un catálogo de controles de seguridad y privacidad para sistemas de información y organizaciones, diseñado para proteger las operaciones y los activos organizativos, a las personas, a otras organizaciones y a la nación frente a un conjunto diverso de amenazas y riesgos. La palabra catálogo importa. Un catálogo es un menú de opciones con orientación, no una prescripción de que toda organización deba implementar cada elemento. NIST indica que los controles son flexibles y personalizables y se implementan como parte de un proceso de toda la organización para gestionar el riesgo.
+NIST SP 800-53 ofrece una biblioteca de salvaguardas para sistemas de información y las organizaciones que los operan, destinada a proteger las operaciones y activos del negocio, a las personas, a las organizaciones asociadas y al país frente a amenazas y riesgos variados. La palabra catálogo importa. Un catálogo es un menú de opciones con orientación, no una prescripción de que toda organización deba implementar cada elemento. NIST describe sus controles como adaptables y ajustables, pensados para desplegarse dentro de un proceso de gestión de riesgos que abarca toda la organización.
 
 La selección empieza por una línea base: el conjunto de controles que una organización exige para un tipo de sistema o de datos. Una línea base ahorra tiempo porque recoge decisiones que la organización ya tomó. Se vuelve peligrosa cuando los equipos la copian sin adaptarla. La adaptación plantea cuatro preguntas para cada control candidato:
 
@@ -35,7 +35,7 @@ La selección empieza por una línea base: el conjunto de controles que una orga
 3. ¿Podemos heredar el control de un proveedor o una plataforma, y qué evidencia demuestra que opera?
 4. ¿Se necesita un control compensatorio cuando no se puede aplicar el control estándar?
 
-NIST SP 800-37 describe el marco de gestión de riesgos como un proceso disciplinado, estructurado y flexible para gestionar el riesgo de seguridad y privacidad que incluye la categorización; la selección, implementación y evaluación de controles; las autorizaciones de sistemas y controles comunes; y el monitoreo continuo. Dos ideas de esa lista merecen atención. La categorización fija el nivel de impacto que impulsa la elección de la línea base. Los controles comunes se comparten entre sistemas y se pueden heredar, pero la herencia es una afirmación que necesita evidencia. Si la plataforma de facturación de Meridian funciona en el entorno de un proveedor, el proveedor puede ser dueño de la plataforma de identidad, pero Meridian aún debe confirmar que la revisión de accesos del proveedor cubre las cuentas de contratistas de Meridian.
+NIST SP 800-37 presenta su marco de gestión de riesgos como una forma ordenada, repetible pero adaptable de manejar el riesgo de seguridad y privacidad. Los pasos van desde categorizar sistemas hasta elegir, aplicar y evaluar controles, autorizar sistemas y controles compartidos, y monitorear de forma continua. Dos ideas de esa lista merecen atención. La categorización fija el nivel de impacto que impulsa la elección de la línea base. Los controles comunes se comparten entre sistemas y se pueden heredar, pero la herencia es una afirmación que necesita evidencia. Si la plataforma de facturación de Meridian funciona en el entorno de un proveedor, el proveedor puede ser dueño de la plataforma de identidad, pero Meridian aún debe confirmar que la revisión de accesos del proveedor cubre las cuentas de contratistas de Meridian.
 
 Un registro de selección sencillo ayuda. Para cada control, escriba el riesgo que aborda, el objetivo que cumple, si es nuevo o heredado, las opciones de parámetros y el motivo de cualquier desviación. Ese registro es lo que permite a un evaluador posterior entender por qué existe el control.
 
@@ -58,7 +58,7 @@ Los tipos de control son un vocabulario útil, no una tarjeta de puntuación. Lo
 
 ## La implementación es un proyecto de cambio con un dueño
 
-La selección y el diseño producen un documento. La implementación produce un control que funciona. NIST SP 800-37 enumera la implementación de controles como un paso distinto por una razón. Entre ambos hay un cambio: configuración de un flujo de trabajo nuevo, ayudas de trabajo nuevas, capacitación para revisores, fuentes de datos y un calendario. El dueño del control es la persona a quien la empresa ha asignado la autoridad y la responsabilidad de tomar decisiones relacionadas con el control. Esa persona necesita la autoridad para cambiar el proceso y la responsabilidad de responder por si opera o no.
+La selección y el diseño producen un documento. La implementación produce un control que funciona. NIST SP 800-37 enumera la implementación de controles como un paso distinto por una razón. Entre ambos hay un cambio: configuración de un flujo de trabajo nuevo, ayudas de trabajo nuevas, capacitación para revisores, fuentes de datos y un calendario. El dueño del control es la persona a la que la empresa ha dado tanto la autoridad como la responsabilidad de decidir sobre asuntos de control. Esa persona necesita la autoridad para cambiar el proceso y la responsabilidad de responder por si opera o no.
 
 Para Meridian, la implementación incluye cuatro piezas de trabajo:
 
@@ -71,7 +71,7 @@ La implementación también tiene un modo de falla fácil de pasar por alto: el 
 
 ## Análisis: juzgar suficiencia, eficacia y madurez
 
-Una vez que un control opera, el equipo de riesgos analiza la evidencia para decidir si el tratamiento del riesgo está funcionando. NIST SP 800-53A ofrece una metodología y un conjunto de procedimientos para realizar evaluaciones de controles de seguridad y privacidad, e incluye orientación sobre el análisis de los resultados de la evaluación. El análisis debe separar tres preguntas que a menudo se mezclan:
+Una vez que un control opera, el equipo de riesgos analiza la evidencia para decidir si el tratamiento del riesgo está funcionando. NIST SP 800-53A suministra un método y una colección de procedimientos para evaluar controles de seguridad y privacidad, e incluye orientación sobre el análisis de los resultados de la evaluación. El análisis debe separar tres preguntas que a menudo se mezclan:
 
 | Pregunta | Qué pregunta | Evidencia típica |
 |---|---|---|

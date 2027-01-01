@@ -1,0 +1,43 @@
+id: crisc-q-0300
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A8
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A regional retailer's innovation team proposes replacing its warehouse scanners with a private 5G network and machine vision cameras. The proposal cites speed and fewer cables. No one has listed the failure modes, the vendor's patch history, or how the site would operate if the network dropped during peak picking."
+question: "What should the risk practitioner add to the proposal review?"
+options:
+- id: a
+  text: "A comparison of private 5G with public 5G pricing from three carriers over five years."
+- id: b
+  text: "A request for the vendor's marketing references from other retailers."
+- id: c
+  text: "An assessment of threats, vulnerabilities, and operational fallback for the design."
+- id: d
+  text: "A schedule for installing the cameras before the peak season begins."
+answer:
+- c
+explanation:
+  correct: "An emerging technology proposal needs an evaluation of what can go wrong and how the business continues if it does. Adding threats, vulnerabilities, and a fallback for a network outage gives the review the risk view that the speed and cabling case leaves out."
+  wrong:
+    a: "Pricing comparison is a commercial question and says nothing about failure modes or the site's ability to keep picking."
+    b: "References describe other customers' experience and do not assess this design's threats or fallback."
+    d: "An installation schedule adds delivery pressure without answering what happens when the network drops."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "emerging technologies"
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments"
+  checked: '2027-01-01'
+  expect:
+  - "conducting risk assessments of federal information systems and organizations"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

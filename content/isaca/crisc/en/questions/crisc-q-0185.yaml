@@ -1,0 +1,43 @@
+id: crisc-q-0185
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A2
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "At Silverbrook Hospital, the IT operations lead runs the nightly patient records backup and also signs the quarterly attestation that the backup control operated effectively. Internal audit finds no independent review of the restore tests."
+question: "Which weakness should the risk practitioner report?"
+options:
+- id: a
+  text: "The attestation is signed too soon after quarter end."
+- id: b
+  text: "The backup schedule runs outside the change window."
+- id: c
+  text: "The same person operates and attests to the control."
+- id: d
+  text: "The hospital uses an outdated backup technology."
+answer:
+- c
+explanation:
+  correct: "A control attestation should come from someone independent of the work being attested. When the operator also signs the effectiveness statement, the hospital has no separate check on whether restores ran and succeeded."
+  wrong:
+    a: "The timing of the signature does not create the gap. Even a prompt attestation from the operator lacks independent evidence."
+    b: "The scenario says nothing about the change window. The defect is who performs and who attests, not when the job runs."
+    d: "The technology is not described as outdated. The issue is the conflict between operating the backup and judging its effectiveness."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational structure, roles, and responsibilities"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

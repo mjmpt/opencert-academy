@@ -1,0 +1,24 @@
+id: crisc-q-0255
+exam: crisc
+lang: es
+scenario: "Harrowgate Insurance recibe un informe SOC 2 Type II de un proveedor para su portal de reclamaciones. El auditor informó una excepción: 12 de 50 cambios de código muestreados llegaron a producción sin revisión de pares. Adquisiciones quiere cerrar la revisión del proveedor porque el informe cubre todo el servicio."
+question: "¿Qué debe aconsejar el profesional de riesgo sobre cerrar la revisión?"
+options:
+- id: a
+  text: "Tratar la excepción como una brecha de control y obtener primero un plan de remediación o evidencia compensatoria."
+- id: b
+  text: "Pedir al auditor que retire la excepción para que el informe sirva como aseguramiento limpio."
+- id: c
+  text: "Confiar en la garantía del contrato hasta que ocurra un incidente relacionado con cambios."
+- id: d
+  text: "Cerrar la revisión, porque un informe independiente sobre todo el servicio reemplaza a un cuestionario."
+explanation:
+  correct: "Una excepción en un informe de aseguramiento es evidencia de que un control no operó durante el período. La cobertura del alcance no la cancela, así que la aseguradora necesita un plan de remediación, evidencia compensatoria o una decisión de riesgo documentada antes de cerrar."
+  wrong:
+    b: "El auditor informó lo que mostró la muestra. Pedir que la retire suprimiría evidencia en lugar de resolver la brecha de control."
+    c: "Una garantía asigna costos después de una pérdida. No muestra si el proceso de liberación está controlado ahora."
+    d: "Un informe independiente es útil, pero este informa una falla de control. Cerrar por la solidez de su alcance ignora la excepción que contiene."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0191
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A reporter calls a risk analyst at Lakemoor Electric about a control failure mentioned in a public filing. The reporter asks for the internal audit findings and says a response is needed before the evening edition."
+question: "How should the analyst respond?"
+options:
+- id: a
+  text: "Send the report after removing customer names."
+- id: b
+  text: "Confirm only the findings already printed in the filing and nothing further."
+- id: c
+  text: "Refer the request to legal and communications and share no findings."
+- id: d
+  text: "Read the key findings aloud so no document is released."
+answer:
+- c
+explanation:
+  correct: "The code protects information obtained during professional work and bars release to inappropriate parties. A reporter's deadline does not create a right to internal findings, so the analyst should route the request through legal and communications."
+  wrong:
+    a: "Removing names does not authorize disclosure of internal audit findings. Redaction is not a substitute for the proper channel."
+    b: "The analyst should not become the source for commentary on an investigation. The approved response belongs with legal and communications."
+    d: "Speaking the content still releases it to an outside party. The confidentiality rule covers the information, not only the paper."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational culture and ethics"
+- url: https://www.isaca.org/code-of-professional-ethics
+  title: Code of Professional Ethics (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "maintain the privacy and confidentiality of information obtained in the course of their activities unless disclosure is required by legal authority"
+  - "such information shall not be used for personal benefit or released to inappropriate parties"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

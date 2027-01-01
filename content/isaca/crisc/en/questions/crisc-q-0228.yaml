@@ -1,0 +1,43 @@
+id: crisc-q-0228
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: Pemberton College's risk team is estimating a scenario in which a contractor account is used to alter tuition refund records. One member wants every assumption set to the worst case. Another wants to use the breach probability printed in a vendor brochure.
+question: Which estimating approach fits the college's situation?
+options:
+- id: a
+  text: Take the vendor's published probability as the point estimate because it comes from a large data set.
+- id: b
+  text: Estimate a range from current control gaps and sector evidence, and record the assumptions.
+- id: c
+  text: Use the worst case for every assumption so the board sees the full possible exposure.
+- id: d
+  text: Average the team members' individual guesses so the result represents the whole group.
+answer:
+- b
+explanation:
+  correct: An estimate is only useful when it rests on the college's own control gaps and on evidence that can be reviewed. A range with stated assumptions shows uncertainty and lets the committee ask which assumption would change the result, which a single worst case or a brochure figure cannot support.
+  wrong:
+    a: A vendor's figure comes from other organizations with different controls and data. It is not evidence about this college's contractor accounts.
+    c: A worst case built on every assumption failing gives the committee no way to compare response options or see what a control would change.
+    d: Averaging guesses hides the disagreement. The team should show the evidence and assumptions that move the estimate.
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk scenario development and evaluation
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: '2027-01-01'
+  expect:
+  - providing senior leaders/executives with the information needed to determine appropriate courses of action in response to identified risks
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

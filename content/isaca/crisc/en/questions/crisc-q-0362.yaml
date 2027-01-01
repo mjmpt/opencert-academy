@@ -1,0 +1,44 @@
+id: crisc-q-0362
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Saltmarsh Ferry's risk committee must decide whether to renew its security awareness subscription. The vendor reports 96 percent completion and a falling simulation click rate, while the ferry's incident reviews still trace refund fraud to staff who approved changed bank details."
+question: "Which evidence should the risk practitioner request before the committee decides?"
+options:
+- id: a
+  text: "Whether refund verification failures fell since the baseline."
+- id: b
+  text: "The vendor's ranking against other ferry operators."
+- id: c
+  text: "The count of simulation emails sent to each department."
+- id: d
+  text: "The number of staff who completed each module on time."
+answer:
+- a
+explanation:
+  correct: "A renewal decision should rest on whether the program changes the behavior tied to the risk. Tracking refund verification failures against a baseline shows whether staff who approve changed bank details are catching more of them, which is outcome evidence rather than delivery activity."
+  wrong:
+    b: "A vendor ranking is a market comparison. It says nothing about behavior inside Saltmarsh Ferry or the fraud cause in its incident reviews."
+    c: "Email volume counts activity. More simulations do not prove that refund verification improved or that losses fell."
+    d: "Completion timeliness shows the delivery channel works. It does not show whether staff verify a bank detail change before releasing a refund."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "security/risk awareness and training"
+- url: https://csrc.nist.gov/pubs/sp/800/50/r1/final
+  title: NIST SP 800-50 Rev. 1, Cybersecurity and Privacy Learning Program
+  checked: '2027-01-01'
+  expect:
+  - "life cycle approach to building a cybersecurity and privacy learning program (cplp)"
+  - "manages awareness, training"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

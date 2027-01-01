@@ -1,0 +1,24 @@
+id: crisc-q-0317
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de Calderwick Power estimó una probabilidad anual del 10 por ciento de falla de control en una subestación en cada uno de los últimos cinco años. No ocurrió ninguna falla, y el director de operaciones quiere recortar el presupuesto de contingencia porque las estimaciones eran claramente demasiado altas. Se pide al profesional de riesgos que responda."
+question: "¿Cuál es la mejor respuesta al director de operaciones?"
+options:
+- id: a
+  text: "Aceptar que las estimaciones estaban equivocadas porque cinco años sin eventos prueban que la probabilidad es cercana a cero para este tipo de activo."
+- id: b
+  text: "Explicar que una estimación anual del 10 por ciento permite años sin eventos, y revisar supuestos y resultados en un registro más largo."
+- id: c
+  text: "Reemplazar la probabilidad por una sola cifra de pérdida en el peor caso para que la decisión de presupuesto sea más simple."
+- id: d
+  text: "Subir la estimación al 20 por ciento para que el presupuesto se pueda justificar ante la junta."
+explanation:
+  correct: "Una probabilidad anual del 10 por ciento significa alrededor de un evento cada diez años en promedio, así que cinco años sin fallas no prueban que la estimación estuviera equivocada. La calibración se comprueba comparando muchas estimaciones con resultados y revisando los supuestos detrás de la cifra."
+  wrong:
+    a: "Un período sin eventos es consistente con una probabilidad anual modesta. Cinco años sin pérdidas no prueban que la probabilidad esté cerca de cero."
+    c: "Una cifra del peor caso oculta la frecuencia y da al debate de presupuesto un número que no se puede contrastar con la experiencia."
+    d: "Subir la estimación para ajustarla al presupuesto invierte el análisis. La probabilidad debe seguir la evidencia, no la meta de financiamiento."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

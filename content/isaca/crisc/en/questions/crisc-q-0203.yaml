@@ -1,0 +1,43 @@
+id: crisc-q-0203
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Pemberton Foods asks a new analyst to produce an asset inventory for its order management platform. She exports the list of hosts found by the network vulnerability scanner and presents it as the inventory. The risk committee notes that the list has no owners, no business processes, and no entries for the SaaS providers or service accounts the platform uses."
+question: "Why does the scanner export fall short as an asset inventory for risk work?"
+options:
+- id: a
+  text: "It reflects only network-visible hosts and lacks ownership and business context."
+- id: b
+  text: "It was produced without a vulnerability scan to confirm the open ports on each host."
+- id: c
+  text: "It mixes physical servers with virtual machines in a single list."
+- id: d
+  text: "It lists too many hosts for the committee to review in one meeting."
+answer:
+- a
+explanation:
+  correct: "A scanner finds hosts that respond on the network. An asset inventory for risk work also records applications, data, identities, and vendors, with an owner and criticality for each, so the organization can see what a loss would affect."
+  wrong:
+    b: "A scan already produced the list. Repeating it confirms reachable hosts, not ownership, business process, or vendor dependency."
+    c: "Physical and virtual servers can share one inventory. The asset type is not the gap the committee identified."
+    d: "Size is a presentation issue. Missing ownership and business context are what stop the committee from using the list for risk decisions."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: '2027-01-01'
+  expect:
+  - "visibility into organizational assets, awareness of threats and vulnerabilities, and visibility into the effectiveness of deployed security controls"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0195
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Trellis Software's policy says customer data stays in the country. Its new cloud standard requires replicating analytics data to a region outside the country. The project team asks which document takes precedence."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Follow the standard because it is more recent and specific."
+- id: b
+  text: "Escalate the conflict to the policy owner and align the standard with the policy."
+- id: c
+  text: "Let the project team choose the option that meets the deadline and document the choice."
+- id: d
+  text: "Ignore both until the next external audit reports."
+answer:
+- b
+explanation:
+  correct: "A standard cannot authorize something the policy forbids. When the two documents contradict each other, the conflict is a governance problem for the policy owner, who must correct the policy or the standard before the project relies on either."
+  wrong:
+    a: "Recency does not settle authority. A standard sits below the policy and cannot widen its scope on its own."
+    c: "The project team does not own either document. Letting it choose leaves the contradiction in place and sets a precedent for bypass."
+    d: "An audit finding would only confirm the conflict later. The governing body should resolve it before data moves."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+  - "issues, findings, exceptions and exemptions management"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "controls are flexible and customizable"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0257
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A software firm logs a low-risk finding that a build server keeps default credentials. The item sits in the backlog for 18 months. The server is then connected to the production deployment network, and the finding remains at low priority."
+question: "How should the practitioner handle the finding's priority?"
+options:
+- id: a
+  text: "Keep the priority until the next annual audit reviews the backlog."
+- id: b
+  text: "Convert the finding into an exemption because the server is now production."
+- id: c
+  text: "Reassess the finding against the changed environment and escalate if the risk rises."
+- id: d
+  text: "Close the finding because the credential has not caused any incident during those 18 months."
+answer:
+- c
+explanation:
+  correct: "A finding's priority reflects the risk at the time it was raised. Connecting the server to the production network changes the exposure, so the item needs a fresh assessment and escalation if the new risk crosses a threshold."
+  wrong:
+    a: "Waiting for the annual audit leaves a default credential on a production-connected server. Aging should be reviewed by risk, not only by calendar."
+    b: "An exemption decides that a requirement does not apply. The server's move to production makes the requirement more relevant, not less."
+    d: "The absence of an incident is not evidence that the weakness is harmless. The server's new network position increases what an attacker could reach with that credential."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - issues, findings, exceptions and exemptions management
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - analyzing assessment results
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - plan of action and milestones
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

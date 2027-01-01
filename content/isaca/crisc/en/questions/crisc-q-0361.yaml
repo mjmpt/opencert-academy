@@ -1,0 +1,44 @@
+id: crisc-q-0361
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Vellacott Power runs a tabletop exercise for a substation outage. The facilitator stops at the point where the team must decide whether to notify the regulator and asks who owns the decision and what evidence they need."
+question: "Which gap does this exercise best reveal?"
+options:
+- id: a
+  text: "The recovery time objective is unachievable with the current backup site."
+- id: b
+  text: "Decision rights and evidence for regulatory notification are unclear."
+- id: c
+  text: "The incident response plan lacks a current contact list for staff."
+- id: d
+  text: "The backup generator cannot carry the load during an extended outage."
+answer:
+- b
+explanation:
+  correct: "A tabletop is a discussion-based exercise that tests the plan against a scenario and surfaces where it is silent. Stopping at the notification decision shows whether the plan names who decides and what facts they need, which is a gap that a restore test would not find."
+  wrong:
+    a: "A discussion exercise does not restore systems or measure recovery time. Testing the objective against the backup site requires a restore or failover test."
+    c: "The scenario does not mention a missing contact list. The facilitator is probing a decision point, not checking whether phone numbers are current."
+    d: "Generator capacity is a technical capability that a tabletop does not measure. A load test or failover exercise would be needed to assess it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "facilitate tabletop exercises to verify and identify gaps in risk scenarios, capabilities, and responses"
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: NIST SP 800-84, Guide to Test, Training, and Exercise Programs
+  checked: '2027-01-01'
+  expect:
+  - "designing, developing, conducting, and evaluating test, training, and exercise (tt&e) events"
+  - "exercise it plans"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

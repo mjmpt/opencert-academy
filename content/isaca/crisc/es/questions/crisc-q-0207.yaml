@@ -1,0 +1,24 @@
+id: crisc-q-0207
+exam: crisc
+lang: es
+scenario: "El equipo de auditoría interna de Kingsmere Bank lidera el diseño y el despliegue de un nuevo flujo de trabajo de accesos privilegiados porque tiene las habilidades de identidad más sólidas. El plan de auditoría del próximo año incluye el mismo flujo como control clave a probar. El director de auditoría pregunta al profesional de riesgo si el plan es sólido."
+question: "¿Qué problema de independencia crea este arreglo?"
+options:
+- id: a
+  text: "La muestra de finalización es demasiado pequeña para sustentar una opinión de auditoría sobre el flujo."
+- id: b
+  text: "La auditoría interna diseñó y ayudó a operar el control que ahora probará."
+- id: c
+  text: "La junta debería aprobar el diseño del flujo antes de que auditoría lo pruebe."
+- id: d
+  text: "Al equipo de riesgo le falta autoridad para establecer el estándar de accesos privilegiados."
+explanation:
+  correct: "La tercera línea no debe diseñar ni operar los controles que audita. Al liderar el diseño y el despliegue del flujo, la auditoría interna se convirtió en participante del control y ya no puede dar aseguramiento independiente sobre él."
+  wrong:
+    a: "El tamaño de la muestra afecta la solidez de una conclusión, pero el conflicto de independencia existe antes de extraer cualquier muestra."
+    c: "La aprobación de la junta registra supervisión de gobierno. No devuelve independencia a un equipo de auditoría que diseñó el control."
+    d: "La segunda línea puede establecer estándares. El problema es que la auditoría interna ayudó a construir el control que planea auditar."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

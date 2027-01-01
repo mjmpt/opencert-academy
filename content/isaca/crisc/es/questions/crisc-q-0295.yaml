@@ -1,0 +1,24 @@
+id: crisc-q-0295
+exam: crisc
+lang: es
+scenario: "El portafolio de Cobalt Coast Credit Union incluye 12 proyectos. Cuatro de ellos trasladan servicios de socios separados al mismo proveedor de nube y la misma región en el mismo año. Cada proyecto califica el fallo del proveedor como bajo, y ninguna vista de portafolio combina los cuatro. Se pide a la junta que apruebe los cuatro."
+question: "¿Qué debe destacar el profesional de riesgo ante la junta?"
+options:
+- id: a
+  text: "Un proyecto debe trasladarse a otra región para que el portafolio use dos proveedores."
+- id: b
+  text: "Los cuatro proyectos comparten proveedor y región, lo que crea riesgo correlacionado de interrupción y salida."
+- id: c
+  text: "Los proyectos deben escalonarse por costo para que no se exceda el presupuesto anual y cada caso de negocio pueda revisarse a su vez."
+- id: d
+  text: "Cada proyecto debe repetir su propia evaluación de proveedor antes de la aprobación."
+explanation:
+  correct: "El riesgo de portafolio es más que la suma de las calificaciones de proyectos. Cuatro servicios que dependen de un proveedor y una región pueden fallar juntos o enfrentar el mismo cambio de contrato, así que la junta necesita una vista agregada de concentración, continuidad y opciones de salida antes de aprobar los cuatro."
+  wrong:
+    a: "Mover un proyecto puede reducir la concentración más adelante, pero es una mitigación elegida antes de que la junta evalúe o acepte el riesgo agregado."
+    c: "El ritmo presupuestal es una cuestión financiera. El escenario apunta a una dependencia técnica compartida, no a un límite de gasto anual."
+    d: "Repetir la misma revisión a nivel de proyecto seguiría sin captar la dependencia combinada. La brecha es la vista de portafolio."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

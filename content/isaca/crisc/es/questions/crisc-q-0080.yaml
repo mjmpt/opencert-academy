@@ -7,7 +7,7 @@ options:
 - id: a
   text: "La evaluación inherente nunca fue aprobada por el dueño del control."
 - id: b
-  text: "El riesgo residual refleja el diseño del control, no evidencia de efectividad operativa."
+  text: "El equipo basó la puntuación solo en el diseño pese a las revisiones omitidas."
 - id: c
   text: "El tamaño de la muestra fue demasiado pequeño para sustentar cualquier conclusión sobre el control."
 - id: d
@@ -19,6 +19,6 @@ explanation:
     c: "La muestra encontró revisiones omitidas, que es evidencia de un problema operativo. El tamaño de la muestra no hace que la evaluación de diseño sustituya la evidencia operativa."
     d: "Cambiar la categoría del control no aborda las revisiones omitidas. Ya sea preventivo o detectivo, el control debe operar según el diseño para que la estimación residual se sostenga."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

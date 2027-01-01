@@ -1,0 +1,43 @@
+id: crisc-q-0292
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Juniper Health Group's new billing portal project plans to skip threat modeling. The lead says the framework's security libraries cover known attacks and the penetration test before launch will catch design flaws. The design adds a connection to an external laboratory system."
+question: "What should the risk practitioner advise about the plan?"
+options:
+- id: a
+  text: "Move the penetration test earlier and use it in place of the design review."
+- id: b
+  text: "Ask the vendor to certify that the framework has no known vulnerabilities in its current release."
+- id: c
+  text: "Run a threat model in design to examine trust boundaries and threats while changes are cheap."
+- id: d
+  text: "Accept the plan because security libraries remove the need for design analysis."
+answer:
+- c
+explanation:
+  correct: "A threat model at design lists assets, entry points, trust boundaries, and plausible threat actions before build begins. Security libraries cover implementation patterns but not this design, and a penetration test later verifies a built system rather than choosing its controls."
+  wrong:
+    a: "A penetration test needs a built system to test. Moving it earlier does not replace the design decisions a threat model would surface."
+    b: "No vendor can certify a framework free of vulnerabilities. The question is how this design uses it and where trust boundaries fall."
+    d: "Libraries reduce common coding defects. They do not analyze how this portal connects to the laboratory system or which controls the design needs."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "system development life cycle (sdlc)"
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
+  checked: '2027-01-01'
+  expect:
+  - "principles, concepts, activities, and tasks for engineering trustworthy secure systems"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

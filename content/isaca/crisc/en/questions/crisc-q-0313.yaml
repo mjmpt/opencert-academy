@@ -1,0 +1,48 @@
+id: crisc-q-0313
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Dunmere Housing Association's business impact analysis sets a six-hour maximum tolerable outage for rent collection. The platform team writes the recovery time objective as six hours because it matches the business requirement, and plans a single annual restore test with no allowance for a failed first attempt."
+question: "What should the risk practitioner advise?"
+options:
+- id: a
+  text: "Keep the six-hour recovery objective because it matches the approved business requirement."
+- id: b
+  text: "Set the recovery objective below six hours so a retry or delay does not breach the tolerance."
+- id: c
+  text: "Change the maximum tolerable outage to match the recovery objective the platform can meet."
+- id: d
+  text: "Replace the recovery objective with a six-hour recovery point objective for rent records."
+answer:
+- b
+explanation:
+  correct: "The recovery time objective is the target the team commits to and should sit below the maximum tolerable outage with margin. Setting it equal to the tolerance leaves no room for a failed restore or a delayed retry before the business limit is breached."
+  wrong:
+    a: "Matching the tolerance exactly gives no margin. A single failed attempt would push recovery past the six-hour limit the business set."
+    c: "The tolerance comes from the impact of lost rent collection, not from what the platform can currently achieve. Lowering it to fit the design reverses the requirement."
+    d: "A recovery point objective measures acceptable data loss in time. It does not replace the recovery time target for restoring the service."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis (bia)
+- url: https://csrc.nist.gov/pubs/ir/8286/d/upd1/final
+  title: NIST IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization
+  checked: '2027-01-01'
+  expect:
+  - process can be extended to provide a broad understanding of the potential impacts of any type of loss on the enterprise mission
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: '2027-01-01'
+  expect:
+  - business impact analysis
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

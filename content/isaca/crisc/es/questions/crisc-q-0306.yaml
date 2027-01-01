@@ -1,0 +1,24 @@
+id: crisc-q-0306
+exam: crisc
+lang: es
+scenario: "Cressida Freight opera una plataforma regional de reserva de cargas. Su junta ha fijado una tolerancia de 99.95 por ciento de disponibilidad mensual para el servicio. El equipo de ingeniería quiere ejecutar una nueva carga de trabajo de analítica en el mismo clúster de bases de datos, lo que requeriría una ventana de mantenimiento mensual de unas dos horas."
+question: "¿Cuál es el mejor paso siguiente para el profesional de riesgos?"
+options:
+- id: a
+  text: "Pedir al equipo de ingeniería un informe de capacidad y cerrar la revisión cuando llegue."
+- id: b
+  text: "Aprobar la carga de trabajo porque la analítica mejora la planificación y el clúster tiene capacidad libre."
+- id: c
+  text: "Rechazar la propuesta porque cualquier mantenimiento planificado incumple la tolerancia de disponibilidad."
+- id: d
+  text: "Evaluar el efecto en la disponibilidad frente a la tolerancia y presentar opciones al dueño del riesgo."
+explanation:
+  correct: "La tolerancia fija el límite, y la ventana mensual propuesta de dos horas necesita una evaluación estructurada frente a ella. El profesional de riesgos debe modelar el efecto en la disponibilidad, identificar opciones de diseño que eviten o reduzcan la inactividad y presentar la exposición residual para que el dueño del riesgo decida si aprueba, trata o rechaza."
+  wrong:
+    a: "Un informe de capacidad es un insumo, no toda la revisión. Cerrar cuando llega omite la comparación con la tolerancia y la decisión."
+    b: "Un beneficio de producto y la capacidad libre no responden a la pregunta de tolerancia. La evaluación debe mostrar si la ventana de mantenimiento mantiene la disponibilidad dentro del límite."
+    c: "El rechazo se adelanta al dueño del riesgo y supone que ninguna opción de diseño puede evitar el incumplimiento. Un patrón de mantenimiento distinto o un diseño de conmutación por error podría mantener la exposición dentro de la tolerancia."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

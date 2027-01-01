@@ -1,0 +1,24 @@
+id: crisc-q-0262
+exam: crisc
+lang: es
+scenario: "Pinecrest Community College publica una regla que exige que cada computadora portátil del personal use cifrado de disco completo y un cliente VPN aprobado. La regla describe el estado requerido pero no configura ni verifica ningún dispositivo."
+question: "¿Qué tipo de control es la regla publicada en sí misma?"
+options:
+- id: a
+  text: "Detectivo, porque identifica las portátiles que no siguen la regla del college."
+- id: b
+  text: "Correctivo, porque restaura una portátil a la configuración cifrada aprobada."
+- id: c
+  text: "Directivo, porque establece el comportamiento requerido sin aplicarlo en el sistema."
+- id: d
+  text: "Preventivo, porque elimina la posibilidad de que una portátil sin cifrar se conecte a los sistemas del campus."
+explanation:
+  correct: "Un control directivo establece el comportamiento esperado mediante una política, un estándar o un procedimiento. La regla indica al personal qué debe cumplirse pero no tiene un mecanismo propio para bloquear, detectar o reparar un dispositivo."
+  wrong:
+    a: "La detección requiere monitoreo o inspección que produzca un hallazgo. La regla publicada no crea ninguna prueba ni produce una lista de portátiles no conformes."
+    b: "La corrección restauraría un dispositivo después de encontrar una desviación. La regla no cambia ni reconstruye ninguna configuración de portátil."
+    d: "La prevención requiere un mecanismo que detenga la conexión. Una regla escrita no bloquea por sí misma una portátil sin cifrar; la aplicación necesitaría un control técnico separado."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

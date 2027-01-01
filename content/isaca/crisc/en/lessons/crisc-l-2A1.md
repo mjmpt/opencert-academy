@@ -30,15 +30,15 @@ sources:
       - "risk identification the process for determining and documenting the risk an enterprise faces"
       - "risk factor a condition that can influence the frequency, the magnitude and ultimately the business impact of it-related risk scenarios"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 origin: ai-draft
 ---
 
 :::brief Lakeside Regional Health's ticket backlog
 
-Lakeside Regional Health runs a 600-bed hospital and a network of clinics. Its service desk closes about 1,200 tickets a month, and the risk register has not changed since the annual review. During a quarterly review, the risk manager notices the same pharmacy interface error in 40 tickets over six months. Each ticket was closed after a restart, and no one linked the pattern to medication ordering. In the same quarter, a phishing message reached a scheduling clerk but was blocked before any credential was entered. The audit committee asks why neither event appears anywhere in the risk profile.
+Lakeside Regional Health runs a 600-bed hospital and a network of clinics. Its service desk closes about 1,200 tickets a month, and the risk register has not changed since the annual review. During a quarterly review, the risk manager notices the same pharmacy interface error in 40 tickets over six months. Each ticket was closed after a restart, and no one linked the pattern to medication ordering. In the same quarter, a phishing message reached a scheduling clerk; the clerk entered credentials, and multi-factor authentication blocked the sign-in. The audit committee asks why neither event appears anywhere in the risk profile.
 
 :::
 
@@ -46,7 +46,7 @@ Lakeside Regional Health runs a 600-bed hospital and a network of clinics. Its s
 
 An incident is an event that has already disrupted a service or harmed an asset. A risk event is broader: an occurrence, realized or potential, that could affect the organization's objectives. The pharmacy interface failures are realized events with a known operational cost. The blocked phishing message is a potential event, often called a near miss, and it still carries information about how often an attack reaches a user and whether a control holds.
 
-Risk identification is the process for determining and documenting the risk an enterprise faces. The goal is not to log every ticket. A ticket describes what happened to one user on one day. A risk event entry describes a type of occurrence, the conditions that allowed it, the objectives it could affect, and the evidence that it happens or could happen. NIST SP 800-30 frames this work across all three tiers of the risk management hierarchy, with output that helps senior leaders choose a course of action in response to identified risks.
+Risk identification is the work of establishing which risks an enterprise faces and documenting them. The goal is not to log every ticket. A ticket describes what happened to one user on one day. A risk event entry describes a type of occurrence, the conditions that allowed it, the objectives it could affect, and the evidence that it happens or could happen. NIST SP 800-30 frames this work across all three tiers of the risk management hierarchy, with output that helps senior leaders choose a course of action in response to identified risks.
 
 ## Four questions that turn a ticket into a risk event
 

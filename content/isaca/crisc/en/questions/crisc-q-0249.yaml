@@ -1,0 +1,43 @@
+id: crisc-q-0249
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Rushford Health signs a five-year contract for a cloud imaging archive. The IT infrastructure director is named service owner for the archive. The vendor performs every encryption key rotation, and neither the contract nor the register names an internal control owner. The director says she has no access to the vendor's key console and receives only an uptime report."
+question: "What should the practitioner recommend for the key rotation control?"
+options:
+- id: a
+  text: "Name an internal control owner who can obtain rotation records and act on failures."
+- id: b
+  text: "Record the director as control owner because she is the service owner."
+- id: c
+  text: "Accept the vendor's uptime report as evidence that key rotation is controlled."
+- id: d
+  text: "Move the encryption risk to the vendor's register and close the hospital entry."
+answer:
+- a
+explanation:
+  correct: "Control ownership follows the control, not the service contract. The vendor's staff perform the rotation, but the hospital still needs an internal person accountable for the control who can obtain the records, challenge exceptions, and change the configuration or contract when rotation fails."
+  wrong:
+    b: "The service owner answers for the service as a whole. That title does not give her access to the key console or the rotation evidence the control needs."
+    c: "An uptime report says the archive was reachable. It does not show who rotated the keys, whether rotation happened, or what exceptions occurred."
+    d: "Outsourcing the work does not transfer the hospital's accountability for its imaging data. Closing the entry would leave no internal owner."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - establish accountability by assigning and validating appropriate levels of risk and control ownership
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - control owner a person to whom the enterprise has assigned the authority and accountability for making control-related decisions
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

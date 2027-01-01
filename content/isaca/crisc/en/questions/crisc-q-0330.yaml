@@ -1,0 +1,43 @@
+id: crisc-q-0330
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Thornwick Clinic's appointment system is encrypted by ransomware on a Friday night. The recovery team restores the database from a verified offline backup, checks a sample of appointments, and brings the service back on Sunday morning. The board asks how to classify the restore work."
+question: "Which control type does the restore work represent?"
+options:
+- id: a
+  text: "Directive, because the recovery plan sets the order of steps."
+- id: b
+  text: "Preventive, because the backup copy was kept offline."
+- id: c
+  text: "Detective, because the team checked a sample of appointments after the restore."
+- id: d
+  text: "Corrective, because the restore returns the system to its good state."
+answer:
+- d
+explanation:
+  correct: "Restoring from a verified backup after the event returns the system to its approved state. That is the role of a corrective control, which limits the damage after an incident has occurred."
+  wrong:
+    a: "The recovery plan is a directive document that sets steps and roles. The restore work carries them out after the event."
+    b: "Keeping a backup offline protects the copy before an incident. The restore action itself happens after the encryption and returns the service to service."
+    c: "Sampling appointments checks the result of the restore. Verification supports the corrective action but does not describe its type."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: '2027-01-01'
+  expect:
+  - "catalog of security and privacy controls for information systems and organizations"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

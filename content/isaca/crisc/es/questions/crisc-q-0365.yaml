@@ -1,0 +1,24 @@
+id: crisc-q-0365
+exam: crisc
+lang: es
+scenario: "La mesa de servicio de TI de una empresa regional de carga cierra 900 tickets al mes. El gerente de riesgos nota que el mismo tiempo de espera agotado del escáner de almacén aparece en 35 tickets durante cuatro meses, cada vez corregido con un reinicio, y que no existe una entrada de riesgo para el patrón."
+question: "¿Qué debe hacer el gerente de riesgos con este patrón?"
+options:
+- id: a
+  text: "Registrar una entrada de evento de riesgo que describa el tiempo de espera recurrente del escáner, su causa y su impacto potencial en el despacho."
+- id: b
+  text: "Cerrar los tickets como resueltos y pedir a la mesa de servicio que deje de reabrir el mismo asunto después de un reinicio sin registrar el patrón como un riesgo."
+- id: c
+  text: "Añadir el escáner al alcance de la próxima prueba de penetración para que el proveedor confirme que el dispositivo es seguro."
+- id: d
+  text: "Subir la prioridad del ticket a crítica para que la mesa de servicio corrija cada ocurrencia más rápido."
+explanation:
+  correct: "La identificación de riesgos es el trabajo de establecer qué riesgos enfrenta una empresa y documentarlos. Una falla repetitiva es evidencia de un evento de riesgo, y la entrada debe capturar la ocurrencia, la condición que lo permitió y el efecto en un proceso de negocio como el despacho."
+  wrong:
+    b: "Cerrar cada ticket trata el síntoma y oculta el patrón. La mesa de servicio ha resuelto la falla inmediata, pero la condición que la causa sigue desconocida para el proceso de riesgos."
+    c: "Una prueba de penetración busca debilidades en un dispositivo o aplicación. No convierte un patrón de cuatro meses de fallas operativas en un riesgo documentado con causa e impacto."
+    d: "La prioridad controla qué tan rápido trabaja la mesa de servicio un ticket. No registra el evento recurrente, la causa ni el efecto en el despacho para el dueño del riesgo."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

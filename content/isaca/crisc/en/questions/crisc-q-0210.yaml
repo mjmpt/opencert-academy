@@ -1,0 +1,48 @@
+id: crisc-q-0210
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Oakvale Energy builds its enterprise risk profile by ranking every register entry on inherent likelihood and impact. Entries with strong controls and low residual exposure sit beside untreated risks, and the board is asked to fund treatment for items that are already mitigated."
+question: "What aggregation defect distorts the profile?"
+options:
+- id: a
+  text: "Likelihood scales from different registers are mapped to one definition."
+- id: b
+  text: "Duplicate entries across business units are merged before ranking."
+- id: c
+  text: "Closed risks are removed from the profile when the register is refreshed without review by the business owners."
+- id: d
+  text: "Inherent ratings are ranked without regard to control effect or residual exposure."
+answer:
+- d
+explanation:
+  correct: "The profile ranks inherent ratings, so it shows exposure before controls. That mixes items whose controls already reduce the risk with untreated items and sends the board toward spending that changes little."
+  wrong:
+    a: "Mapping different scales to one definition is a sound step. The distortion here comes from ranking inherent rather than residual risk."
+    b: "Removing duplicates makes the profile more accurate. It does not explain why mitigated items appear as untreated priorities."
+    c: "Removing closed risks is appropriate. The problem is that open entries with effective controls are still presented as untreated exposures."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight
+  checked: '2027-01-01'
+  expect:
+  - "describes how information recorded in cybersecurity risk registers may be integrated as part of a holistic approach"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "development of an enterprise risk register"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

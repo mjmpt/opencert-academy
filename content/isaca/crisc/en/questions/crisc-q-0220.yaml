@@ -1,0 +1,44 @@
+id: crisc-q-0220
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A2
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Ardenmoor Insurance's online claims portal added tokenized card storage last quarter. The threat model still lists card data in the portal database as an open threat, and the risk register entry still requests treatment funding."
+question: "What maintenance step did the team miss?"
+options:
+- id: a
+  text: "Archive the model and commission a new assessment for the portal."
+- id: b
+  text: "Wait for the next penetration test to confirm the tokenization control before changing any records."
+- id: c
+  text: "Move the model to internal audit for annual review and ownership."
+- id: d
+  text: "Update the threat statement and linked risk entry to show the control blocks the path."
+answer:
+- d
+explanation:
+  correct: "A threat model stays useful only when it reflects the controls now in place. Tokenization changed the path, so the threat statement and the linked risk entry should record that the card data exposure is blocked or monitored."
+  wrong:
+    a: "Replacing the model discards its history and delays the update. The team should revise the existing model and record what changed."
+    b: "A penetration test looks for current weaknesses. It does not update the threat statement or the register entry."
+    c: "Internal audit provides independent assurance. Assigning it the model would make audit a participant in the work it assesses."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling and threat landscape"
+  - "evaluate threats, vulnerabilities, and risk to create information system risk scenarios"
+- url: https://csrc.nist.gov/pubs/sp/800/154/ipd
+  title: NIST SP 800-154 (Draft), Guide to Data-Centric System Threat Modeling
+  checked: '2027-01-01'
+  expect:
+  - "threat modeling is a form of risk assessment that models aspects of the attack and defense sides of a particular logical entity"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

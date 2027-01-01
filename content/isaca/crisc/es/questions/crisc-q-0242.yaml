@@ -1,0 +1,24 @@
+id: crisc-q-0242
+exam: crisc
+lang: es
+scenario: "Una clínica de salud comunitaria mantiene 140 riesgos de bajo valor que cubren equipos, servicios de impresión y pequeñas suscripciones de software. Un solo analista apoya al comité de riesgos, la clínica no tiene datos de pérdidas y la dirección quiere una primera pasada que agrupe las entradas para su revisión."
+question: "¿Qué enfoque de análisis se ajusta a la primera pasada de la clínica?"
+options:
+- id: a
+  text: "Una calificación cualitativa según criterios definidos que ordena los riesgos en grupos de revisión."
+- id: b
+  text: "Una estimación cuantitativa de frecuencia y pérdida para cada entrada de la lista."
+- id: c
+  text: "Una simulación de pérdida anual para cada riesgo con tablas de pérdidas de la industria de seguros."
+- id: d
+  text: "Un modelo actuarial que valora cada riesgo de suscripción frente al balance de la clínica."
+explanation:
+  correct: "Clasificar muchos riesgos de bajo valor exige un método cualitativo con criterios claros. Las calificaciones permiten al comité ordenar las entradas rápido y decidir cuáles pocas merecen un análisis cuantitativo más profundo, que es lo que el tiempo y los datos de la clínica permiten."
+  wrong:
+    b: "Cuantificar cada entrada llevaría más tiempo del que vale la revisión. Una primera pasada existe para reducir la lista, no para poner precio a cada elemento."
+    c: "La simulación necesita entradas de frecuencia y pérdida que la clínica no tiene. Construir ese modelo para 140 riesgos de bajo valor gasta esfuerzo desproporcionado a su valor."
+    d: "Un modelo actuarial exige datos y experiencia que a la clínica le faltan. Además trata los pequeños riesgos de suscripción como si justificaran precios de balance."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

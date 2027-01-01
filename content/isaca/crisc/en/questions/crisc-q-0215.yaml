@@ -1,0 +1,44 @@
+id: crisc-q-0215
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A risk analyst at Saltmere Marine reviews a scan that finds an unpatched VPN appliance. The analyst opens a risk event entry titled missing VPN patch and records the scan date as the event date. The entry states that no intrusion or outage has occurred."
+question: "Why is the entry misclassified as a risk event?"
+options:
+- id: a
+  text: "The entry should record only realized intrusions because potential events are not risk events."
+- id: b
+  text: "The event should be split into one entry for each vulnerability identifier in the scan."
+- id: c
+  text: "The entry should name the VPN vendor as the risk owner before describing the event."
+- id: d
+  text: "The missing patch is a vulnerability, while the event is the intrusion or outage it could enable."
+answer:
+- d
+explanation:
+  correct: "A vulnerability is a weakness that a threat could exploit. The risk event is what could happen because of it, such as unauthorized access through the VPN or a service outage, so the patch gap belongs in the cause field."
+  wrong:
+    a: "Risk events include realized and potential occurrences. Excluding potential events removes early warning information from the record."
+    b: "Splitting by identifier creates noise. The entry should describe the event type, cause, and impact, with the identifiers as evidence."
+    c: "Assigning an owner is part of a register entry, but the description still labels a weakness as the event. The vendor is not automatically the risk owner."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk factor a condition that can influence the frequency, the magnitude and ultimately the business impact of it-related risk scenarios"
+  - "risk identification the process for determining and documenting the risk an enterprise faces"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

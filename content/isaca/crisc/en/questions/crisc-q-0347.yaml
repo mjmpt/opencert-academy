@@ -1,0 +1,43 @@
+id: crisc-q-0347
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Ulverton Software's patch dashboard reports that 94 percent of critical patches were applied within the 30-day service level. An audit finds the clock starts when the patch ticket is created, not when the vendor released the patch. On one accounting server, a critical fix released nine months ago was applied last week and counted as on time. Policy starts the 30-day clock at vendor release."
+question: "What should the risk practitioner recommend?"
+options:
+- id: a
+  text: "Exclude the accounting server from the dashboard until its patch backlog is cleared."
+- id: b
+  text: "Keep the measure but report it as an operational statistic rather than a compliance figure."
+- id: c
+  text: "Measure elapsed time from the vendor release date and flag long-overdue fixes on exposed assets."
+- id: d
+  text: "Shorten the service level to 14 days so the team applies patches sooner."
+answer:
+- c
+explanation:
+  correct: "The policy measures the interval from vendor release to installation. A late ticket shortens the reported interval and can conceal months of exposure. Recalculate compliance using release dates."
+  wrong:
+    a: "Removing the server from the report hides the exposure instead of fixing it. The measure still needs a release-date clock."
+    b: "Relabeling the figure does not fix the measure. A service level that counts from ticket creation still hides how long the server was exposed."
+    d: "A shorter service level does not change the start date. The nine-month-old fix would still be measured as on time unless the clock starts at release."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "patching as a critical component of preventive maintenance for computing technologies"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

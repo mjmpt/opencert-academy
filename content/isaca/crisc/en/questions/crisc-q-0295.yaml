@@ -1,0 +1,43 @@
+id: crisc-q-0295
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A6
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Cobalt Coast Credit Union's portfolio includes 12 projects. Four of them move separate member services to the same cloud provider and region in the same year. Each project rates provider failure as low, and no portfolio view combines the four. The board is asked to approve all four."
+question: "What should the risk practitioner highlight to the board?"
+options:
+- id: a
+  text: "One project should move to another region so the portfolio uses two providers."
+- id: b
+  text: "The four projects share a provider and region, creating correlated outage and exit risk."
+- id: c
+  text: "The projects should be staggered by cost so the annual budget is not exceeded and each business case can be reviewed in turn."
+- id: d
+  text: "Each project should repeat its own provider assessment before approval."
+answer:
+- b
+explanation:
+  correct: "Portfolio risk is more than the sum of project ratings. Four services depending on one provider and region can fail together or face the same contract change, so the board needs an aggregate view of concentration, continuity, and exit options before approving all four."
+  wrong:
+    a: "Moving one project may reduce concentration later, but it is a mitigation chosen before the aggregate risk is assessed or accepted by the board."
+    c: "Budget pacing is a financial question. The scenario points to a shared technical dependency, not an annual spending limit."
+    d: "Repeating the same project-level review would still miss the combined dependency. The gap is the portfolio view."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "portfolio and project management (e.g. agile)"
+- url: https://www.isaca.org/resources/glossary
+  title: "ISACA Glossary"
+  checked: '2027-01-01'
+  expect:
+  - "investment portfolio"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

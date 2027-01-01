@@ -1,0 +1,44 @@
+id: crisc-q-0231
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: Wrenfield Telecom is adopting the NIST Risk Management Framework for a new billing system. The project manager asks the risk practitioner which risk score the framework will produce once the system is categorized, so the team can skip a separate assessment.
+question: How should the practitioner explain the framework's role?
+options:
+- id: a
+  text: It calculates a rating from the system category and control gaps, so the team only supplies the system details.
+- id: b
+  text: It sets likelihood and impact thresholds that map directly to the company's risk appetite.
+- id: c
+  text: It replaces the local risk assessment once the system has been categorized and controls selected.
+- id: d
+  text: It provides a process and control steps; the company still sets scales and produces the rating.
+answer:
+- d
+explanation:
+  correct: NIST SP 800-37 describes a disciplined process for managing security and privacy risk, covering categorization, control selection, assessment, authorization and continuous monitoring. That process tells the team what to do next; it does not supply the company's likelihood and impact scales or calculate a rating for the system.
+  wrong:
+    a: The framework does not compute a rating. Categorization and control selection are steps in the process, not a scoring formula.
+    b: Appetite thresholds come from the organization's governance, not from the framework. The framework has no view of the company's tolerance.
+    c: Categorization and control selection are steps within the assessment and authorization process, not a substitute for judging likelihood and impact.
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk assessment concepts and standards
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: '2027-01-01'
+  expect:
+  - describes the risk management framework (rmf)
+  - categorization; control selection, implementation, and assessment; system and common control authorizations; and continuous monitoring
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

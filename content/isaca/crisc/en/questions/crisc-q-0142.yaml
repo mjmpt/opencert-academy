@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "A technology roadmap is the sequenced transition plan. It places initiatives across horizons, records dependencies such as the field network upgrade, and marks the gates where funding and scope are confirmed. The ISACA glossary links this transition work to change management, which manages the move from a current to a desired organizational state."
+  correct: "A technology roadmap is the sequenced transition plan. It places initiatives across horizons, records dependencies such as the field network upgrade, and marks the gates where funding and scope are confirmed. The ISACA glossary links this transition work to change management, which manages the move from where an organization stands today to the state it wants to reach."
   wrong:
     b: "An architecture diagram describes the target design. It does not order the work, show dependencies, or set funding gates."
     c: "A project charter covers one initiative. The need is a multi-year sequence across several initiatives and dependencies."
@@ -38,6 +38,6 @@ sources:
   expect:
   - "change management a holistic and proactive approach to managing the transition from a current to a desired organizational state"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

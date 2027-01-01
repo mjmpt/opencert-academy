@@ -1,0 +1,24 @@
+id: crisc-q-0241
+exam: crisc
+lang: es
+scenario: "Quillford Insurance ha estimado el fraude en reclamaciones en 0.6 eventos por año durante tres años. Este año, una nueva plataforma de reclamaciones duplicó el volumen de transacciones y eliminó un paso de revisión manual, pero el analista registra 0.62 eventos por año porque está cerca de la cifra del año pasado. El comité pregunta si la estimación refleja el nuevo entorno."
+question: "¿Qué problema debe plantear el profesional sobre la estimación?"
+options:
+- id: a
+  text: "Está anclada a la cifra del año pasado; construya un rango nuevo con datos actuales."
+- id: b
+  text: "Es debidamente conservadora porque se mantiene cerca de la línea base comprobada."
+- id: c
+  text: "Debe convertirse en un mapa de calor antes de que el comité pueda juzgarla."
+- id: d
+  text: "Debe promediarse con la tasa de fraude publicada por el proveedor."
+explanation:
+  correct: "Una estimación que parte de la cifra del año pasado y se mueve solo un poco está anclada al entorno anterior. Duplicar el volumen y eliminar una revisión manual cambió las entradas, así que el equipo debe construir un rango independiente con evidencia actual y compararlo con los resultados pasados."
+  wrong:
+    b: "Mantenerse cerca de la línea base no es conservador cuando el volumen y los controles subyacentes cambiaron. Repite un supuesto antiguo."
+    c: "Un mapa de calor es un formato de presentación. No puede corregir una estimación construida con entradas obsoletas."
+    d: "La tasa publicada por un proveedor proviene de otra población y otro conjunto de controles. Promediarla con la cifra antigua sigue evitando los datos actuales."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

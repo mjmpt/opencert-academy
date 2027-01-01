@@ -1,0 +1,39 @@
+id: crisc-q-0193
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A4
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Stonebridge Bank's architecture team publishes a document that recommends preferred load-balancing settings for each platform. A project chooses a different setting and the auditor asks the team to file an exception. The document says teams should follow it where practical."
+question: "How should the risk practitioner classify this document?"
+options:
+- id: a
+  text: "A guideline, because it is recommended and allows deviation."
+- id: b
+  text: "A policy, because it states the bank's overall intent."
+- id: c
+  text: "A standard, because it sets mandatory settings for each platform."
+- id: d
+  text: "A procedure, because it tells engineers how to configure a platform."
+answer:
+- a
+explanation:
+  correct: "A guideline is advisory and allows a team to depart without an exception. Because the document recommends settings and says teams should follow it where practical, it is guidance rather than a mandatory standard."
+  wrong:
+    b: "A policy states intent and authority. This document is technical advice about settings, so it sits below the policy layer."
+    c: "A standard uses mandatory terms that an assessor can test. Wording such as where practical leaves room for a different choice."
+    d: "A procedure gives the steps to perform a task. This document recommends settings, not a sequence an operator must follow."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "policies and standards"
+  - "control frameworks, types, and standards"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

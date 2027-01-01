@@ -1,0 +1,24 @@
+id: crisc-q-0348
+exam: crisc
+lang: es
+scenario: "El equipo de tesorería de Woldmere Bank propone una nueva herramienta de pronóstico de efectivo que copiará saldos de cuentas de clientes a un servicio de analítica de terceros. El caso de negocio solo enumera beneficios y costo del proveedor. El comité directivo aprueba financiamiento para comenzar el diseño el próximo mes."
+question: "¿Qué debe exigir el profesional de riesgos antes de que comience el diseño?"
+options:
+- id: a
+  text: "Una prueba de penetración del servicio de analítica para confirmar que sus controles funcionan."
+- id: b
+  text: "Un contrato de proveedor firmado con términos de notificación de brechas antes de cualquier trabajo de diseño."
+- id: c
+  text: "Una estimación del cronograma y presupuesto del proyecto para que el comité apruebe hitos y confirme el cronograma de entrega."
+- id: d
+  text: "Una evaluación de riesgo que registre el cambio al perfil de riesgo y nombre un dueño para la exposición."
+explanation:
+  correct: "La fase de inicio es donde se registra el efecto del proyecto sobre el perfil de riesgo y el dueño del riesgo responsable. Copiar saldos de clientes a un servicio de terceros crea una nueva exposición de datos, y el caso de negocio no nombra quién es dueño ni qué evaluación respalda la decisión. Una prueba, una cláusula de contrato o una estimación de cronograma pueden venir después; ninguna responde si el riesgo se entiende y tiene dueño."
+  wrong:
+    a: "Una prueba de penetración examina un servicio construido en un momento dado. Es demasiado temprano en el inicio y no decide si el nuevo flujo de datos es aceptable."
+    b: "Los términos del contrato importan antes de la firma, pero la pregunta en el inicio es si el riesgo del nuevo flujo de datos se evalúa y tiene dueño. Una cláusula sola no responde eso."
+    c: "Las estimaciones de cronograma y presupuesto describen el costo de entrega, no el cambio al perfil de riesgo ni quién acepta la exposición."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

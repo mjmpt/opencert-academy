@@ -1,0 +1,43 @@
+id: crisc-q-0290
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Calderton Foods' patch dashboard reports 98 percent compliance across 1,200 servers. The server list came from the corporate directory three years ago. After an acquisition, 180 plant servers run on a separate domain and are absent from the patch tool. An auditor finds an unpatched critical flaw on one of them."
+question: "What weakness in the patch assurance should the risk practitioner flag?"
+options:
+- id: a
+  text: "The plant servers need a separate maintenance window before they can be reported."
+- id: b
+  text: "The dashboard rounds the compliance figure, so the true percentage is lower than reported."
+- id: c
+  text: "The tool excludes 180 servers, so the percentage cannot establish fleet-wide compliance."
+- id: d
+  text: "The auditor checked plant servers before confirming the corporate server results."
+answer:
+- c
+explanation:
+  correct: "A patch percentage is only as good as the asset list behind it. Excluding 180 plant servers from the tool hides whether critical flaws remain on them, so the practitioner should have the patch inventory reconciled with the asset inventory and the missing servers brought into scope."
+  wrong:
+    a: "A separate window may be an operational choice, but it does not excuse leaving the servers out of the patch inventory and report."
+    b: "Rounding cannot explain a gap of 180 servers. The issue is which assets the tool counts, not how the total is displayed."
+    d: "The order of audit work is not the control weakness. The finding on the plant server exposes a gap in patch coverage."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: "NIST SP 800-40 Rev. 4, Enterprise Patch Management"
+  checked: '2027-01-01'
+  expect:
+  - "patching as a critical component of preventive maintenance for computing technologies"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

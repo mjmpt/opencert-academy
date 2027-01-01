@@ -1,0 +1,24 @@
+id: crisc-q-0285
+exam: crisc
+lang: es
+scenario: "Un colegio comunitario planea mover su portal de estudiantes a un proveedor que cobra por hora y permite al colegio iniciar y detener capacidad mediante una consola web. El equipo de red del colegio debe seguir gestionando las cuentas de usuario, y el proveedor comparte servidores físicos entre varios clientes. El CIO llama al arreglo una nube comunitaria privada."
+question: "¿Qué evaluación del servicio propuesto es correcta según el modelo de nube de NIST?"
+options:
+- id: a
+  text: "Usa capacidad agrupada bajo demanda, y el colegio mantiene la gestión de identidades de forma interna."
+- id: b
+  text: "Es una nube privada porque el colegio controla las cuentas y el contrato."
+- id: c
+  text: "Es un centro de datos tradicional porque el proveedor comparte servidores físicos."
+- id: d
+  text: "Es una nube híbrida porque se accede al portal por internet pública."
+explanation:
+  correct: "La capacidad de autoservicio en una consola, la facturación medida por horas y los servidores físicos compartidos son señales de los rasgos de autoservicio bajo demanda y recursos agrupados del modelo de nube. Gestionar las cuentas de usuario es una responsabilidad de identidad que el colegio puede conservar mientras consume un servicio de nube."
+  wrong:
+    b: "Quién gestiona las cuentas y firma el contrato no determina el modelo de despliegue, y los servidores compartidos apuntan en contra de una nube privada."
+    c: "Los servidores físicos compartidos son coherentes con la agrupación de recursos, que es un rasgo de nube y no una señal de un centro de datos tradicional."
+    d: "Acceder a un servicio por internet refleja acceso amplio a la red, no un despliegue híbrido que combina dos modelos."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

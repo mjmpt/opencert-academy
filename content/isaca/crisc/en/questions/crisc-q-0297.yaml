@@ -1,0 +1,43 @@
+id: crisc-q-0297
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A7
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Thurlow Clearing Services' recovery plan promises no more than 15 minutes of transaction data lost in a disaster. The database is backed up nightly to tape, and the standby site receives replication every six hours. No other replication or log shipping exists."
+question: "What should the risk practitioner conclude about the recovery design?"
+options:
+- id: a
+  text: "Nightly backups and six-hour replication cannot meet the 15-minute recovery point objective."
+- id: b
+  text: "The plan meets the objective because nightly backups restore all data to the prior day."
+- id: c
+  text: "The objective is a recovery time target and does not limit how much data may be lost."
+- id: d
+  text: "The standby site should move to a second region to reduce potential data loss."
+answer:
+- a
+explanation:
+  correct: "The 15-minute figure is a recovery point objective, the most data loss the business will accept. A nightly backup can lose a day of transactions and six-hour replication can lose six hours, so the current design misses the objective and needs more frequent replication or a formally accepted longer objective."
+  wrong:
+    b: "Restoring the prior day's backup can lose up to 24 hours of transactions, far beyond the 15-minute limit."
+    c: "Recovery point and recovery time are different objectives. The 15-minute figure limits data loss, not how long the service may stay down."
+    d: "A second region improves survival of a site outage. It does not change how often data is replicated, so it does not close the 15-minute gap."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: "CRISC Exam Content Outline"
+  checked: '2027-01-01'
+  expect:
+  - "technology resilience and disaster response/recovery"
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide"
+  checked: '2027-01-01'
+  expect:
+  - "business impact analysis"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

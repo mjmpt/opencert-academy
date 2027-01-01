@@ -1,0 +1,43 @@
+id: crisc-q-0230
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A4
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Tarnwick Utilities keeps one register entry for its billing platform: a ransomware attack or a failed software update takes the platform offline for five days. The committee assigns one likelihood and one impact, and the proposed response covers both backups and patch testing. No one can say which cause drives the rating."
+question: "What should the practitioner recommend for this entry?"
+options:
+- id: a
+  text: "Remove the failed update cause because it is not a malicious attack."
+- id: b
+  text: "Average the two causes into one rating so the committee sees one view."
+- id: c
+  text: "Split it into two scenarios, each with its own cause, path, and response."
+- id: d
+  text: "Keep one entry and rate it at the higher of the two possible causes."
+answer:
+- c
+explanation:
+  correct: "One scenario should describe one path from cause to event to impact. Ransomware and a failed update have different likelihoods, controls, and responses, so a single rating mixes two questions the committee cannot test or treat."
+  wrong:
+    a: "A failed update is a plausible cause even without an attacker. Removing it drops a real path from the register."
+    b: "An average of two different causes has no meaning. The paths need separate estimates and responses."
+    d: "Rating at the higher cause hides the other path and its different controls. The committee still cannot see what drives the number."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - risk scenario development and evaluation
+- url: https://www.isaca.org/resources/it-risk
+  title: IT Risk Resources (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - the use of risk scenarios can enhance the risk management effort by helping the risk team understand and explain risk to business process owners and other stakeholders
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

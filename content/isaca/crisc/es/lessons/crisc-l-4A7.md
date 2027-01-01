@@ -5,14 +5,14 @@ lang: es
 title: "Planes de recuperación que responden al negocio, no a la sala de servidores"
 summary: "Muestra cómo construir resiliencia tecnológica y recuperación ante desastres en torno al análisis de impacto en el negocio, objetivos de recuperación probados y planes que consideran las dependencias."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
 :::brief La recuperación de tres días de Meridian Health
 
-Un incidente de ransomware deja fuera de línea el portal de programación y registros de Meridian Health un viernes por la noche. El plan de recuperación ante desastres enumera un objetivo de tiempo de recuperación de cuatro horas para ambos servicios. El equipo pasa el sábado reconstruyendo desde copias de seguridad y descubre que una restauración tarda nueve horas, y que el proveedor de identidad que usa el portal no está en el plan en absoluto. El servicio regresa el lunes por la mañana. La junta hace una pregunta simple: el plan prometía cuatro horas, entonces por qué los pacientes esperaron tres días. Piden al profesional de riesgo explicar la brecha y asegurarse de que el siguiente incidente tenga una respuesta creíble.
+Un incidente de ransomware deja fuera de línea los portales de programación y registros de Meridian Health un viernes por la noche. El plan de recuperación ante desastres enumera un objetivo de tiempo de recuperación de cuatro horas para programación y de ocho horas para registros. El equipo restaura el portal de registros desde copia de seguridad en cinco horas y el portal de programación en nueve horas, pero ambos portales dependen de un proveedor de identidad que el plan nunca enumeró. Su recuperación termina el lunes por la mañana, así que los pacientes esperan tres días. La junta hace una pregunta simple: el plan prometía horas, entonces por qué los pacientes esperaron tres días. Piden al profesional de riesgo explicar la brecha y asegurarse de que el siguiente incidente tenga una respuesta creíble.
 
 :::
 
@@ -26,7 +26,7 @@ Dos términos cargan la mayor parte del peso. El objetivo de tiempo de recuperac
 
 ## La planificación de contingencia es una familia de planes, no un documento
 
-NIST SP 800-34 describe el propósito, el proceso y el formato de la planificación de contingencia de sistemas de información y explica cómo se relaciona esa planificación con otros planes de seguridad y de gestión de emergencias. La palabra "familia" importa aquí. Un plan de recuperación ante desastres aborda la restauración de la tecnología. Un plan de continuidad del negocio describe cómo los procesos críticos siguen funcionando mientras la tecnología está caída. Un plan de respuesta a incidentes cubre la detección, la contención y las primeras horas de un evento. Un plan de contingencia para un sistema une sus pasos de recuperación y dependencias.
+NIST SP 800-34 explica por qué existe la planificación de contingencia de sistemas de información, cómo se lleva a cabo y cómo se organiza el documento resultante, y explica cómo se relaciona esa planificación con otros planes de seguridad y de gestión de emergencias. La palabra "familia" importa aquí. Un plan de recuperación ante desastres aborda la restauración de la tecnología. Un plan de continuidad del negocio describe cómo los procesos críticos siguen funcionando mientras la tecnología está caída. Un plan de respuesta a incidentes cubre la detección, la contención y las primeras horas de un evento. Un plan de contingencia para un sistema une sus pasos de recuperación y dependencias.
 
 Meridian tenía un documento etiquetado "plan de DR" que mezclaba los tres y no era dueño de ninguno. El proveedor de identidad del portal, su ruta de red y su contrato de soporte con el proveedor no aparecían en ninguna parte. El equipo tenía un plan para los servidores y ningún plan para el servicio.
 
@@ -34,7 +34,7 @@ Asigne a cada plan un responsable y un disparador. Una lista útil de disparador
 
 ## La resiliencia agrega la capacidad de seguir operando
 
-La recuperación pregunta qué tan rápido regresa a la normalidad. La resiliencia pregunta cuánto puede absorber el servicio antes de detenerse. NIST SP 800-160 Vol. 2 describe la ingeniería de resiliencia cibernética como el trabajo que ayuda a un sistema a anticipar, resistir, recuperarse y adaptarse a condiciones adversas, tensiones, ataques o compromisos. Los cuatro verbos forman una lista de verificación útil.
+La recuperación pregunta qué tan rápido regresa a la normalidad. La resiliencia pregunta cuánto puede absorber el servicio antes de detenerse. NIST SP 800-160 Vol. 2 describe la ingeniería de resiliencia cibernética como el trabajo que ayuda a un sistema a mirar adelante, resistir, volver y ajustarse cuando las condiciones se vuelven adversas, ya sea por tensión, un ataque o un compromiso. Los cuatro verbos forman una lista de verificación útil.
 
 - Anticipar: qué condiciones degradarían este servicio y qué señal temprana las muestra.
 - Resistir: qué mantiene utilizable el servicio mientras el evento está en curso.
@@ -45,18 +45,18 @@ Un hospital que opera un proceso de admisión en papel durante una interrupción
 
 ## Ejemplo trabajado: clasificar por niveles los servicios de Meridian
 
-El equipo de riesgo de Meridian reconstruye la vista de recuperación servicio por servicio. La tabla registra el proceso de negocio, los objetivos acordados, la capacidad que el equipo realmente tiene y la decisión que sigue.
+El equipo de riesgos de Meridian reconstruye la vista de recuperación servicio por servicio. La tabla registra los valores de RTO y RPO que se están revisando, la capacidad real del equipo y la decisión que sigue.
 
 | Servicio | Proceso de negocio | RTO | RPO | Capacidad actual | Decisión |
 |---|---|---|---|---|---|
-| Portal de programación | Citas ambulatorias | 4 horas | 15 minutos | La restauración de copia de seguridad tarda 9 horas | Agregar espera activa y volver a probar |
-| Portal de registros | Acceso a notas clínicas | 8 horas | 1 hora | Restauración verificada en 5 horas | Mantener, corregir dependencia de identidad |
+| Portal de programación | Citas ambulatorias | 4 horas | 15 minutos | La restauración de copia de seguridad tarda 9 horas; el inicio de sesión espera al proveedor de identidad hasta el lunes | Agregar espera activa, corregir dependencia de identidad, volver a probar |
+| Portal de registros | Acceso a notas clínicas | 8 horas | 1 hora | Restauración 5 horas; el inicio de sesión espera al proveedor de identidad hasta el lunes | Corregir dependencia de identidad, agregarla al plan y probar |
 | Nómina | Pago del personal | 24 horas | 24 horas | Alojada en proveedor, exportación diaria | Confirmar términos de recuperación del proveedor |
 | Facturación | Envío de reclamaciones | 12 horas | 4 horas | Existe solución manual | Documentar solución y capacitar |
 
-La fila de programación explica la pregunta de la junta. El servicio tenía un RTO de cuatro horas y una capacidad de restauración de nueve horas. La brecha es de cinco horas y ninguna cantidad de práctica en un portátil la cierra. El equipo compara tres opciones: construir una espera activa, replicar datos a un segundo sitio o pedir al negocio que acepte un RTO más largo. Cada opción tiene un costo y un riesgo residual. El responsable de negocio elige la espera activa y firma la solicitud de financiamiento.
+La fila de programación explica la brecha de restauración de cinco horas; la dependencia de identidad explica el resto de la espera. El servicio tenía un RTO de cuatro horas y una capacidad de restauración de nueve horas. La brecha es de cinco horas y ninguna cantidad de práctica en un portátil la cierra. Incluso una restauración perfecta habría dejado el portal inutilizable hasta que volviera el proveedor de identidad, porque el plan nunca lo enumeró como dependencia. El equipo compara tres opciones: construir una espera activa, replicar datos a un segundo sitio o pedir al negocio que acepte un RTO más largo. Cada opción tiene un costo y un riesgo residual. El responsable de negocio elige la espera activa y firma la solicitud de financiamiento.
 
-La fila de registros muestra un patrón distinto. La restauración en sí cumplió el objetivo, pero la dependencia de identidad habría agregado horas si no se hubiera descubierto durante la prueba. La corrección es agregar la dependencia al plan y al guion de pruebas, no cambiar el RTO.
+La fila de registros muestra un patrón distinto. La restauración en sí tomó cinco horas, dentro de su objetivo de ocho horas, pero la dependencia de identidad mantuvo el portal inutilizable hasta el lunes, así que el servicio incumplió el objetivo de extremo a extremo. La corrección es agregar la dependencia al plan y al guion de pruebas y fijar un objetivo de recuperación para el proveedor de identidad, no cambiar el RTO de registros.
 
 ## Pruebe la ruta de recuperación, no el documento del plan
 
@@ -80,6 +80,6 @@ La resiliencia tecnológica y la recuperación ante desastres solo tienen sentid
 
 ## De vuelta a la pregunta de la junta de Meridian
 
-El profesional de riesgo regresa a la junta con una vista de una página. El objetivo de cuatro horas para programación nunca se acordó con el director de pacientes ambulatorios y no era alcanzable con el diseño actual de copias de seguridad. La restauración de nueve horas está medida, la dependencia de identidad está documentada y la espera activa tiene un responsable, un presupuesto y una fecha de nueva prueba. Registros puede cumplir su objetivo una vez que la dependencia se agregue al plan. Nómina y facturación tienen soluciones manuales que el personal ha practicado.
+El profesional de riesgos regresa a la junta con una vista de una página. El director de pacientes ambulatorios revisa y firma el RTO de cuatro horas para programación como objetivo de negocio; la evidencia de restauración muestra una capacidad actual de nueve horas y la dependencia de identidad retrasa el servicio hasta el lunes. La espera activa tiene un responsable, presupuesto y fecha de nueva prueba para cerrar esa brecha. El responsable de registros confirma el RTO de ocho horas, que el servicio incumplió de extremo a extremo por la dependencia de identidad; el plan ahora incluye esa dependencia y un objetivo de recuperación para ella. Facturación tiene una solución manual que el personal ha practicado, y nómina confirma los términos de recuperación del proveedor frente a una exportación diaria probada.
 
 La junta no recibe una promesa de que el siguiente incidente tardará cuatro horas. Recibe algo más útil: una capacidad de recuperación medida, un responsable claro de la brecha restante y evidencia de que la brecha se está cerrando. Así se ve la resiliencia en una página que una junta puede leer.

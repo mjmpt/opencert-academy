@@ -1,0 +1,43 @@
+id: crisc-q-0310
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Larkmoor Freight's vulnerability report shows open findings fell from 2,400 to 1,600 in one quarter after the security team shortened its scan window. The chief risk officer asks whether the backlog is really shrinking or findings are being closed before they are fixed."
+question: "Which measure would best answer the chief risk officer's question?"
+options:
+- id: a
+  text: "The number of scans completed each week compared with the approved scan schedule."
+- id: b
+  text: "The share of critical findings verified fixed by retest and the count that reopen within 90 days."
+- id: c
+  text: "The total count of findings opened and closed during the quarter, compared with the prior quarter."
+- id: d
+  text: "The number of analysts assigned to the vulnerability queue and the hours they spend on it."
+answer:
+- b
+explanation:
+  correct: "A falling count can come from faster closure or from findings being dropped. Retest evidence shows whether critical weaknesses are actually fixed, and the reopen count shows whether fixes last, which is what the chief risk officer is asking."
+  wrong:
+    a: "Scan completion measures activity. A team can run every scan on schedule and still close findings without fixing them."
+    c: "Opened and closed counts repeat the same backlog arithmetic. They do not show whether closed findings were fixed or verified."
+    d: "Staffing and hours describe effort. More effort does not prove that critical findings were fixed or that the fixes held."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "vulnerability management"
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Enterprise Patch Management
+  checked: '2027-01-01'
+  expect:
+  - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

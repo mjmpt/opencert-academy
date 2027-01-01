@@ -63,7 +63,7 @@ func (lib *Library) CheckCoverage() []Problem {
 				add(path, fmt.Sprintf("missing or untranslated %s lesson %s", lang, l.ID))
 			}
 		}
-		for _, q := range lib.QuestionPool(exam, true) {
+		for _, q := range append(lib.QuestionPool(exam, true), lib.SavedQuestions(exam)...) {
 			tr := lib.Question(q.ID, lang)
 			if tr == nil || tr.Lang != lang || tr.Exam != exam || tr.Status != q.Status || tr.Type != q.Type || tr.Question == q.Question {
 				add(path, fmt.Sprintf("missing or inconsistent %s question %s", lang, q.ID))

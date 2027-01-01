@@ -1,0 +1,24 @@
+id: crisc-q-0300
+exam: crisc
+lang: es
+scenario: "El equipo de innovación de una minorista regional propone reemplazar sus escáneres de almacén con una red 5G privada y cámaras de visión artificial. La propuesta cita velocidad y menos cables. Nadie ha enumerado los modos de falla, el historial de parches del proveedor ni cómo operaría el sitio si la red se cayera durante la preparación de pedidos en hora pico."
+question: "¿Qué debe agregar el profesional de riesgo a la revisión de la propuesta?"
+options:
+- id: a
+  text: "Una comparación de precios de 5G privado con 5G público de tres operadores durante cinco años."
+- id: b
+  text: "Una solicitud de referencias comerciales del proveedor de otras minoristas."
+- id: c
+  text: "Una evaluación de amenazas, vulnerabilidades y respaldo operativo para el diseño."
+- id: d
+  text: "Un calendario para instalar las cámaras antes de que empiece la temporada alta."
+explanation:
+  correct: "Una propuesta de tecnología emergente necesita una evaluación de qué puede salir mal y cómo continúa el negocio si sucede. Agregar amenazas, vulnerabilidades y un respaldo para una caída de red da a la revisión la visión de riesgo que el argumento de velocidad y cableado deja fuera."
+  wrong:
+    a: "La comparación de precios es una cuestión comercial y no dice nada sobre los modos de falla ni la capacidad del sitio de seguir preparando pedidos."
+    b: "Las referencias describen la experiencia de otros clientes y no evalúan las amenazas ni el respaldo de este diseño."
+    d: "Un calendario de instalación agrega presión de entrega sin responder qué pasa cuando se cae la red."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

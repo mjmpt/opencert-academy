@@ -1,0 +1,24 @@
+id: crisc-q-0326
+exam: crisc
+lang: es
+scenario: "El controlador de instrumentos de laboratorio de Alderhurst Research Institute no puede aplicar el bloqueo de sesión de 15 minutos de la política. El proveedor publicará una actualización de firmware en cinco meses. El comité de seguridad aprueba una excepción de 60 días que restringe el controlador a una subred y exige que el gerente del laboratorio revise los registros de sesión cada semana. El dueño del riesgo acepta la exposición residual. La política distingue una excepción temporal de una exención por falta de aplicabilidad."
+question: "¿Cómo debe registrarse la aprobación?"
+options:
+- id: a
+  text: "Como una transferencia de riesgo al gerente del laboratorio que revisa los registros de sesión."
+- id: b
+  text: "Como una excepción con plazo, controles compensatorios, una fecha de fin y un dueño."
+- id: c
+  text: "Como una exención porque el controlador nunca cumplirá el requisito."
+- id: d
+  text: "Como un hallazgo que se puede cerrar una vez configurada la restricción de subred."
+explanation:
+  correct: "Según la política, una desviación temporal aprobada del requisito, con medidas compensatorias, una fecha de fin y un dueño que acepta la exposición residual, se registra como excepción."
+  wrong:
+    a: "El gerente del laboratorio revisa los registros, pero una asignación interna no mueve el riesgo a otra parte mediante un seguro o un contrato."
+    c: "Una exención registra que un requisito no aplica o no se cumplirá, y no tiene vencimiento natural. Esta aprobación se limita a 60 días y está ligada a una corrección de firmware."
+    d: "La restricción de subred reduce la exposición pero no corrige el bloqueo de sesión faltante. Cerrar un hallazgo ocultaría que el controlador sigue sin poder cumplir el requisito."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

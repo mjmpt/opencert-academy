@@ -1,0 +1,44 @@
+id: crisc-q-0204
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "At Kestrel Dynamics, the change board approves a monitoring agent on all engineering workstations as a permanent addition. The deployment proceeds, but no one updates the approved configuration baseline. The monthly drift report now flags every workstation, and the platform team has started closing the findings without review."
+question: "What change would restore the value of the monthly drift report?"
+options:
+- id: a
+  text: "Update the baseline to include the approved agent and require review of remaining findings."
+- id: b
+  text: "Suppress the monitoring agent from the scanner rules until the next annual baseline review."
+- id: c
+  text: "Ask the change board to reject future permanent changes that affect workstation configuration."
+- id: d
+  text: "Move workstation configuration checks to the internal audit sample and stop the monthly scan."
+answer:
+- a
+explanation:
+  correct: "A configuration baseline states the approved state of a system. When a change is approved and becomes permanent, the baseline has to record it; otherwise every scan reports the same approved setting and staff learn to ignore real drift."
+  wrong:
+    b: "Suppressing the agent hides an approved service and leaves the baseline wrong. The next real drift would be harder to see."
+    c: "The change was reviewed and approved. Refusing permanent changes does not keep the baseline current."
+    d: "Audit sampling is periodic assurance. It does not replace the operating team's monthly comparison with the approved state."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: NIST SP 800-128, Security-Focused Configuration Management
+  checked: '2027-01-01'
+  expect:
+  - "security-focused configuration management of information systems"
+  - "configuration management concepts and principles"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: crisc-q-0334
+exam: crisc
+lang: es
+scenario: "El comité de riesgos de la Autoridad Aeroportuaria de Sablebrook recibe una tabla mensual de 34 indicadores. Cada fila muestra el valor actual y el del mes anterior, pero no hay umbral, dueño ni acción. Cuando un miembro pregunta qué significa el color ámbar, el personal dice que lo eligió el analista que construyó la hoja de cálculo."
+question: "¿Cuál es la mejor mejora para el informe?"
+options:
+- id: a
+  text: "Definir el umbral de cada indicador a partir de la tolerancia al riesgo, nombrar un dueño e indicar la respuesta cuando se cruce."
+- id: b
+  text: "Reducir la tabla a los diez indicadores que nunca han cambiado de color para que el comité se centre en medidas estables."
+- id: c
+  text: "Reemplazar la tabla de indicadores por el registro mensual de incidentes para que el comité revise eventos que realmente ocurrieron."
+- id: d
+  text: "Agregar una columna con el valor del año anterior para que el comité pueda juzgar si cada indicador sube o baja."
+explanation:
+  correct: "Un número sin umbral ni respuesta nombrada no puede decir al comité qué decisión tomar. El umbral debe provenir de la tolerancia al riesgo fijada para el riesgo, el dueño debe ser la persona que puede actuar y la respuesta debe indicar a quién se notifica y para cuándo. Un conjunto más corto ligado a los principales escenarios de riesgo mantiene el informe centrado en decisiones."
+  wrong:
+    b: "Los indicadores que nunca cambian de color son más propensos a estar mal calibrados que a ser estables. Seleccionarlos para atención ocultaría las medidas que se mueven."
+    c: "Un registro de incidentes es rezagado y muestra lo que ya ocurrió. No reemplaza indicadores prospectivos con umbrales y respuestas."
+    d: "Un valor del año anterior agrega contexto pero deja al lector sin límite ni acción. El comité sigue sin poder saber si un movimiento requiere una decisión."
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

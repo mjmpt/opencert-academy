@@ -1,0 +1,24 @@
+id: crisc-q-0228
+exam: crisc
+lang: es
+scenario: "El equipo de riesgos de Pemberton College estima un escenario en el que se usa una cuenta de contratista para alterar los registros de reembolsos de matrícula. Un miembro quiere fijar cada suposición en el peor caso. Otro quiere usar la probabilidad de brecha impresa en un folleto del proveedor."
+question: "¿Qué enfoque de estimación se ajusta a la situación de la institución?"
+options:
+- id: a
+  text: "Tomar la probabilidad publicada por el proveedor como estimación puntual porque proviene de un gran conjunto de datos."
+- id: b
+  text: "Estimar un rango a partir de las brechas de control actuales y la evidencia del sector, y registrar las suposiciones."
+- id: c
+  text: "Usar el peor caso para cada suposición para que la junta vea la exposición máxima posible."
+- id: d
+  text: "Promediar las conjeturas individuales de los miembros del equipo para que el resultado represente al grupo completo."
+explanation:
+  correct: "Una estimación solo es útil cuando se basa en las propias brechas de control de la institución y en evidencia que se puede revisar. Un rango con suposiciones declaradas muestra incertidumbre y permite al comité preguntar qué suposición cambiaría el resultado, algo que un solo peor caso o una cifra de folleto no puede sostener."
+  wrong:
+    a: "La cifra de un proveedor proviene de otras organizaciones con controles y datos diferentes. No es evidencia sobre las cuentas de contratistas de esta institución."
+    c: "Un peor caso construido sobre el fallo de cada suposición no da al comité forma de comparar opciones de respuesta ni de ver qué cambiaría un control."
+    d: "Promediar conjeturas oculta el desacuerdo. El equipo debe mostrar la evidencia y las suposiciones que mueven la estimación."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: crisc-q-0255
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3A3
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "Harrowgate Insurance receives a vendor's SOC 2 Type II report for its claims portal. The auditor reported an exception: 12 of 50 sampled code changes reached production without peer review. Procurement wants to close the vendor review because the report covers the full service."
+question: "What should the risk practitioner advise on closing the review?"
+options:
+- id: a
+  text: "Treat the exception as a control gap and obtain a remediation plan or compensating evidence first."
+- id: b
+  text: "Ask the auditor to withdraw the exception so the report can serve as clean assurance."
+- id: c
+  text: "Rely on the contract warranty until a change-related incident occurs."
+- id: d
+  text: "Close the review, because an independent report on the full service replaces a questionnaire."
+answer:
+- a
+explanation:
+  correct: "An exception in an assurance report is evidence that a control did not operate across the period. Scope coverage does not cancel it, so the insurer needs a remediation plan, compensating evidence, or a documented risk decision before closing."
+  wrong:
+    b: "The auditor reported what the sample showed. Asking for removal would suppress evidence rather than resolve the control gap."
+    c: "A warranty allocates cost after a loss. It does not show whether the release process is controlled now."
+    d: "An independent report is useful, but this one reports a control failure. Closing on the strength of its scope ignores the exception inside it."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vendor/supply chain risk management
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: '2027-01-01'
+  expect:
+  - decreased visibility into and understanding of how the technology they acquire is developed, integrated, and deployed
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework (SSDF)
+  checked: '2027-01-01'
+  expect:
+  - core set of high-level secure software development practices that can be integrated into each sdlc implementation
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

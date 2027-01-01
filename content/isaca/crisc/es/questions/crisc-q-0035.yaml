@@ -15,10 +15,10 @@ options:
 explanation:
   correct: "Una adquisición cambia la posición de riesgo de la organización, así que el perfil necesita los objetivos, activos, riesgos y obligaciones adquiridos. Asignarlos al registro empresarial es como el perfil combinado refleja el nuevo alcance."
   wrong:
-    a: "Esperar hasta el ciclo anual deja al consejo con un perfil incompleto durante meses. Un cambio material como una adquisición es un disparador para actualizar."
+    a: "Esperar hasta el ciclo anual deja a la junta con un perfil incompleto durante meses. Un cambio material como una adquisición es un disparador para actualizar."
     c: "Aplicar las puntuaciones de la matriz omite el análisis. Los riesgos adquiridos necesitan sus propios responsables, controles y calificaciones antes de poder compararse o agregarse."
     d: "Eliminar el registro adquirido descarta información. Las entradas de la matriz no describen los proveedores, contratos o sistemas de la empresa adquirida."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

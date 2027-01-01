@@ -1,0 +1,48 @@
+id: crisc-q-0243
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2B5
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Carrowmore Energy has 180 privileged accounts on its billing platform. A new quarterly access review covers only the 20 administrator accounts on the customer portal, and it has already removed 3 stale accounts. The risk team lowers the likelihood of account takeover from high to medium for all 180 accounts."
+question: "Which correction belongs in the residual assessment?"
+options:
+- id: a
+  text: "Raise the likelihood for the 20 reviewed accounts because the review is preventive."
+- id: b
+  text: "Apply the reduction only to the 20 reviewed accounts; the other 160 keep the higher likelihood."
+- id: c
+  text: "Keep the lower rating for all accounts because the review found and removed stale access."
+- id: d
+  text: "Lower the impact rating as well because removed accounts reduce the possible loss."
+answer:
+- b
+explanation:
+  correct: "A quarterly access review is a detective control: it finds and removes inappropriate access after the fact and shortens exposure for the accounts it covers. The evidence covers only the 20 portal administrators, so applying the reduction to all 180 overstates the control's effect, and the impact rating stays at its inherent level."
+  wrong:
+    a: "A detective review does not prevent an account from being taken over. It finds the problem later, which supports a lower likelihood only where the review applies."
+    c: "Finding three stale accounts supports a reduction for the reviewed population. It does not show that the other 160 accounts are reviewed or controlled."
+    d: "The review detects improper access; it does not change what a takeover costs. Impact remains at its inherent level."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - inherent and residual risk
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: 'NIST Glossary: residual risk'
+  checked: '2027-01-01'
+  expect:
+  - portion of risk remaining after security measures have been applied
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - residual risk the remaining risk after management has implemented a risk response
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -7,7 +7,7 @@ options:
 - id: a
   text: "固有リスクの評価が統制オーナーに承認されていない。"
 - id: b
-  text: "残余リスクが統制の設計を反映しており、運用の有効性の証拠を反映していない。"
+  text: "チームはレビューの実施漏れを考慮せず、統制の設計だけで評価した。"
 - id: c
   text: "サンプル数が少なすぎて統制についての結論を支えられない。"
 - id: d
@@ -19,6 +19,6 @@ explanation:
     c: "サンプルは省略されたレビューを見つけており、運用上の問題の証拠である。サンプルの大きさは、設計の評価を運用の証拠の代わりにはしない。"
     d: "統制の分類を変えても省略されたレビューに対処しない。予防的でも検知的でも、残余リスクの見積もりが成り立つには統制が設計どおりに機能する必要がある。"
 review:
-  expert: { by: "Hermes Japanese technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Japanese editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (Japanese)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

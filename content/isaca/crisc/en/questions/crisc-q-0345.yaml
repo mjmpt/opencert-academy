@@ -1,0 +1,43 @@
+id: crisc-q-0345
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-4A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Quenby Air schedules two network changes for the same maintenance window: one team renews a load balancer certificate and another edits a routing table. Each change is approved on its own ticket, neither ticket lists the other, and the booking site goes down for an hour when both run."
+question: "Which control gap contributed most to the outage?"
+options:
+- id: a
+  text: "The certificate renewal should have been scheduled outside the nightly maintenance window."
+- id: b
+  text: "The routing team did not test its change in a lab before the maintenance window opened."
+- id: c
+  text: "Both teams should have used the emergency change path to bypass the board and act faster."
+- id: d
+  text: "Change requests were approved separately with no check for conflicting work in the same window."
+answer:
+- d
+explanation:
+  correct: "Approval is not the same as control. Two changes that interact can each pass review on its own and still conflict in production. A change process needs a forward schedule and a conflict check across teams before the window opens, plus a rollback plan for each change."
+  wrong:
+    a: "The timing of the certificate renewal is not the gap. The outage came from two changes interacting in the same window, not from the hour chosen."
+    b: "No evidence points to a missing lab test. Each change may have been sound alone; the failure was that nobody compared them before deployment."
+    c: "The emergency path skips review by design and would not create the conflict check that was missing. Both requests went through normal approval."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "operations management (e.g., change management, assets, devops, problems, incidents)"
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
+  checked: '2027-01-01'
+  expect:
+  - "improve the efficiency and effectiveness of their incident detection, response, and recovery activities"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

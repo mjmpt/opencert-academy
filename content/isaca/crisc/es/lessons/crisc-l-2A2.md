@@ -5,19 +5,19 @@ lang: es
 title: "Modelado de amenazas y lectura del panorama de amenazas"
 summary: "Muestra cómo modelar amenazas contra un sistema o flujo de datos específico, cómo usar bases de conocimiento de adversarios como MITRE ATT&CK y cómo mantener una revisión del panorama de amenazas vinculada a decisiones."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 :::brief El modelo de amenazas del portal de Meridian Water Authority
 
-Meridian Water Authority presta servicio a 380,000 hogares. Está lanzando un portal de clientes que permite a los residentes ver el consumo, actualizar datos bancarios y reportar fugas mediante una aplicación móvil. Una prueba de penetración del sitio de staging encontró dos problemas de baja gravedad y el consejo del proyecto lo considera aseguramiento. El gerente de riesgos señala que la prueba examinó la aplicación después de construida y nadie ha examinado cómo el portal se conecta con la plataforma de facturación y el proveedor de identidad. El consejo pide un modelo de amenazas antes de confirmar la fecha de lanzamiento.
+Meridian Water Authority presta servicio a 380,000 hogares. Está lanzando un portal de clientes que permite a los residentes ver el consumo, actualizar datos bancarios y reportar fugas mediante una aplicación móvil. Una prueba de penetración del sitio de staging encontró dos problemas de baja gravedad y la junta del proyecto lo considera aseguramiento. El gerente de riesgos señala que la prueba examinó la aplicación después de construida y nadie ha examinado cómo el portal se conecta con la plataforma de facturación y el proveedor de identidad. La junta pide un modelo de amenazas antes de confirmar la fecha de lanzamiento.
 
 :::
 
 ## El modelado de amenazas empieza con alcance y límites
 
-NIST SP 800-154 define el modelado de amenazas como una forma de evaluación de riesgos que modela aspectos del ataque y la defensa de una entidad lógica particular. La entidad puede ser un dato, una aplicación, un host, un sistema o un entorno. Esa lista es una advertencia contra modelar "la organización" de una sola vez. Elija un límite que pueda dibujar y defender.
+NIST SP 800-154 trata el modelado de amenazas como un tipo de evaluación de riesgos. Examina cómo se comportan atacantes y defensores en torno a una entidad lógica específica, ya sea un solo dato, una aplicación, una máquina host, un sistema o un entorno más amplio. Esa lista es una advertencia contra modelar "la organización" de una sola vez. Elija un límite que pueda dibujar y defender.
 
 Para Meridian, la entidad lógica es el portal y los datos que toca: datos de identidad de residentes, historial de consumo, datos de cuentas bancarias y tokens de pago. El modelo empieza con un diagrama de flujo de datos. Muestre dónde entran los datos, dónde se almacenan, qué servicios los leen y dónde salen hacia la plataforma de facturación. Marque cada límite de confianza donde cambia el nivel de control o de confianza.
 
@@ -28,7 +28,7 @@ El modelado de amenazas centrado en datos parte de los datos: pregunte qué dato
 Trabaje el portal en cuatro pasos.
 
 1. Dibuje los flujos de datos y marque los límites de confianza. Incluya la aplicación móvil, la pasarela de API, la base de datos del portal, el adaptador de facturación, el proveedor de identidad y el procesador de pagos.
-2. Para cada flujo, pregunte qué intentaría hacer un atacante con los datos. Las preguntas comunes son suplantación, alteración, divulgación, denegación y repudio.
+2. Para cada flujo, pregunte qué intentaría hacer un atacante con los datos. Las preguntas comunes son suplantación, alteración, divulgación, denegación, repudio y escalamiento de privilegios.
 3. Registre los controles que ya existen en el flujo, como validación de tokens, cifrado, limitación de velocidad o registro de eventos.
 4. Convierta cada brecha en una declaración de amenaza con un actor, una ruta y una consecuencia, y luego decida si tratarla, monitorearla o aceptarla.
 
@@ -44,7 +44,7 @@ La prueba de penetración encontró dos problemas de baja gravedad en la interfa
 
 ## Usar ATT&CK para probar el modelo contra comportamiento real de adversarios
 
-MITRE ATT&CK es una base de conocimiento de tácticas y técnicas de adversarios basada en observaciones del mundo real. Su valor para un modelo de amenazas no es una lista de verificación más larga. Es una forma de preguntar cómo se movería un actor motivado por las rutas ya dibujadas. Empiece por el actor y el activo, luego elija las técnicas que encajan con la ruta. No empiece por cada técnica de la matriz.
+MITRE ATT&CK cataloga las tácticas y técnicas que usan los adversarios, extraídas de observaciones de actividad real. Su valor para un modelo de amenazas no es una lista de verificación más larga. Es una forma de preguntar cómo se movería un actor motivado por las rutas ya dibujadas. Empiece por el actor y el activo, luego elija las técnicas que encajan con la ruta. No empiece por cada técnica de la matriz.
 
 Para Meridian, tres rutas merecen atención. Un atacante podría obtener las credenciales de un residente mediante una página de phishing que copia el inicio de sesión del portal. Un atacante podría usar un token de API válido para enumerar números de cuenta si la pasarela no limita las solicitudes. Un atacante podría moverse desde una cuenta de proveedor comprometida hacia el adaptador de facturación si el proveedor tiene acceso remoto. Cada ruta se asigna a técnicas de ATT&CK y produce una pregunta sobre telemetría: ¿vería la organización el inicio de sesión desde un dispositivo nuevo, el patrón de enumeración o la sesión del proveedor?
 
@@ -94,6 +94,6 @@ Un modelo de amenazas que intenta cubrir toda la empresa produce un diagrama dem
 
 ## De vuelta a la revisión de lanzamiento de Meridian
 
-El modelo de amenazas añade tres elementos al plan de lanzamiento. El adaptador de facturación debe verificar la identidad del llamador y registrar cada cambio. La pasarela debe limitar la enumeración de cuentas y alertar sobre patrones inusuales. El procesador de pagos debe aportar evidencia de tokenización antes de que el portal maneje datos de tarjeta reales.
+El plan de lanzamiento tiene cuatro acciones. La pasarela agrega una comprobación de anomalías para sesiones desde dispositivos nuevos y para cambios en datos bancarios. También limita la enumeración de cuentas y alerta sobre patrones inusuales. El adaptador de facturación valida solicitudes firmadas y conserva un registro de auditoría. El procesador de pagos debe aportar evidencia de tokenización antes de que el portal maneje datos de tarjeta reales.
 
-El consejo del proyecto mantiene la fecha de lanzamiento y adjunta las tres condiciones. La entrada del registro de riesgos nombra la versión del modelo, las brechas y los responsables que las aceptaron.
+La junta del proyecto mantiene la fecha de lanzamiento solo con estas cuatro condiciones adjuntas. El registro de riesgos nombra la versión del modelo, las brechas y los responsables de resolverlas.

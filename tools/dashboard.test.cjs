@@ -71,6 +71,17 @@ assert.equal(summary().due, 1);
 assert.equal(summary().open.e, 'course');
 assert.equal(summary().gap[1], '/two/');
 assert.equal(summary().lab.id, 'lab');
+// A superseded question can resume a saved attempt without changing
+// preparation, due questions or the next lesson.
+progress.att[0].ids.push('prior');
+assert.equal(summary().open, null);
+F.saved = [{ id: 'prior', o: 'x' }];
+assert.equal(summary().open, progress.att[0]);
+assert.equal(summary().preparation, 33);
+assert.equal(summary().due, 1);
+assert.equal(summary().gap[1], '/two/');
+progress.att[0].ids.push('unavailable');
+assert.equal(summary().open, null);
 progress.labs.lab = 200;
 assert.equal(summary().preparation, 67);
 assert.equal(summary().lab, null);

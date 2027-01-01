@@ -1,0 +1,53 @@
+id: crisc-q-0224
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A3
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Yarrowfield Software's scan finds a CVSS 6.5 flaw in the internet-facing file transfer service used by customers. The flaw appears in the CISA Known Exploited Vulnerabilities Catalog. The operations lead plans to wait for the monthly window because the score is below the high severity threshold."
+question: "What should the vulnerability manager recommend?"
+options:
+- id: a
+  text: "Escalate only if the service stores regulated customer data."
+- id: b
+  text: "Treat it as urgent because known exploitation and internet exposure outweigh the score."
+- id: c
+  text: "Defer it to the monthly window because a 6.5 score is only medium severity under the rating scale."
+- id: d
+  text: "Close it as a false positive until a proof of concept is published."
+answer:
+- b
+explanation:
+  correct: "CVSS describes technical severity, not business priority. A flaw that is known to be exploited and sits on an internet-facing service should be raised above a similar score with no exploitation evidence, even when the numeric band is medium."
+  wrong:
+    a: "Regulated data raises impact, but known exploitation on an internet-facing service is already enough to act."
+    c: "The numeric band ignores the catalog entry and the internet exposure. Those facts change the priority."
+    d: "A catalog entry shows exploitation is real. Waiting for a proof of concept leaves an exposed service vulnerable."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - vulnerability management
+- url: https://www.first.org/cvss/
+  title: FIRST Common Vulnerability Scoring System (CVSS)
+  checked: '2027-01-01'
+  expect:
+  - produce a numerical score reflecting its severity
+- url: https://csrc.nist.gov/glossary/term/vulnerability
+  title: 'NIST Glossary: vulnerability'
+  checked: '2027-01-01'
+  expect:
+  - weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: CISA Known Exploited Vulnerabilities Catalog
+  checked: '2027-01-01'
+  expect:
+  - "known exploited vulnerabilities catalog"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

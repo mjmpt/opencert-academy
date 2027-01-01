@@ -5,8 +5,8 @@ lang: es
 title: "Elegir entre las opciones de respuesta al riesgo"
 summary: "Explica las cuatro opciones de respuesta al riesgo (aceptar, evitar, mitigar, compartir o transferir), cómo cada una cambia la probabilidad o el impacto y cómo los dueños registran la elección y su riesgo residual."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published
 ---
 
@@ -41,18 +41,18 @@ Lea la última columna como un conjunto de pruebas. Si una respuesta no produce 
 
 Un equipo de nómina opera una aplicación en un servidor que pierde el soporte del proveedor en 60 días. La aplicación guarda datos de cuentas bancarias de 4,200 empleados. El equipo lista cuatro respuestas candidatas y les pone precio.
 
-1. Reemplazar el sistema operativo del servidor y conservar la aplicación. El costo es de 90 días de esfuerzo de ingeniería, y el proveedor confirma que la aplicación funciona en la plataforma más nueva.
+1. Reemplazar el sistema operativo del servidor y conservar la aplicación. El costo es de 90 días de esfuerzo de ingeniería, así que terminaría alrededor de un mes después de que acabe el soporte aunque el trabajo empiece ahora; el proveedor confirma que la aplicación funciona en la plataforma más nueva.
 2. Aislar el servidor en un segmento de gestión sin acceso a internet y restringir los inicios de sesión a un host de salto. El costo es de dos semanas de trabajo de red más monitoreo continuo.
 3. Mover el procesamiento de nómina a un proveedor de servicios administrados que acepta el riesgo de la plataforma en su contrato. El costo es un aumento del 22 por ciento en las tarifas anuales.
 4. Aceptar el riesgo durante los 60 días hasta que el proyecto de reemplazo entregue, con copias de seguridad diarias y un proceso manual de nómina como respaldo.
 
-El equipo compara las opciones en tres preguntas: ¿la opción cambia la probabilidad o el impacto?, ¿cuánto cuesta? y ¿qué riesgo residual queda? La opción 2 reduce la probabilidad pero deja el código sin parche en su lugar, así que el riesgo residual es menor, no cero. La opción 3 transfiere algo de responsabilidad contractual, pero el hospital aún necesita verificar los controles del proveedor y mantener sus propias comprobaciones de calidad de datos. La opción 1 elimina la plataforma sin soporte, pero llega después de la fecha de fin de soporte a menos que el trabajo comience ahora. La opción 4 es una aceptación con fecha, un respaldo compensatorio y un proceso alternativo. Es una opción legítima solo si el dueño del riesgo la firma y el comité acepta la exposición por una ventana definida.
+El equipo compara las opciones con tres preguntas: ¿la opción cambia la probabilidad o el impacto?, ¿cuánto cuesta? y ¿qué riesgo residual queda? La opción 2 reduce la probabilidad pero deja el código sin parche, así que el riesgo residual es menor, no cero. La opción 3 transfiere parte de la responsabilidad contractual, pero el hospital aún debe verificar los controles del proveedor y mantener sus propias comprobaciones de calidad de datos. La opción 1 elimina la plataforma sin soporte, pero termina después de la fecha de fin de soporte incluso si el trabajo comienza ahora. La opción 4 es una aceptación con fecha, un respaldo compensatorio y un proceso alternativo. Es una opción legítima solo si el dueño del riesgo la firma y el comité acepta la exposición por un período definido.
 
 Una comparación simple de pérdida esperada puede ayudar al comité a ver la disyuntiva. Si la exposición anualizada a pérdida se estima en 180,000 y la mitigación cuesta 60,000 con una exposición residual esperada de 50,000, la mitigación parece atractiva solo por costo. Las cifras son estimaciones, no hechos, así que registre los supuestos junto a ellas. La decisión sigue siendo un juicio sobre el apetito, la continuidad del servicio y la credibilidad de las estimaciones.
 
 ## Quién tiene autoridad para elegir
 
-La persona que posee el riesgo tiene la autoridad y la responsabilidad de la decisión. Un dueño de control puede implementar un control, y un gerente de proyecto puede programar el trabajo, pero ninguno puede aceptar un riesgo en nombre de la organización a menos que esa autoridad le haya sido asignada. Por eso un registro de respuestas debe mostrar tres nombres: el dueño del riesgo que decide, el dueño del control que ejecuta y el aprobador que confirma la aceptación cuando el riesgo restante sigue por encima de la tolerancia.
+La persona que posee el riesgo tiene la autoridad y la responsabilidad de la decisión. Un dueño del control puede implementar un control, y un gerente de proyecto puede programar el trabajo, pero ninguno puede aceptar un riesgo en nombre de la organización a menos que esa autoridad le haya sido asignada. Por eso un registro de respuestas debe mostrar tres nombres: el dueño del riesgo que decide, el dueño del control que ejecuta y el aprobador que confirma la aceptación cuando el riesgo restante sigue por encima de la tolerancia.
 
 Para el servidor de nómina, el director de operaciones de nómina posee el servicio y los datos. El gerente de infraestructura posee el control de aislamiento. El comité de riesgos revisa la aceptación porque la exposición cruza un umbral fijado por la alta gerencia. Si el comité descubre después que el aislamiento nunca se probó, el problema no es que la opción fuera incorrecta. El problema es que no se verificó la ejecución.
 
@@ -78,7 +78,7 @@ Llevar la aceptación de vuelta al dueño del riesgo y al comité antes de que t
 
 :::exam-lens Elegir una opción de respuesta y justificar la elección
 
-Una opción de respuesta al riesgo debe elegirse y justificarse en una situación concreta, y las opciones deben distinguirse por lo que cambia cada una. Un escenario puede describir a un dueño de riesgo que quiere aceptar exposición sin autoridad, un contrato confundido con una transferencia total o un plan de mitigación sin evidencia de ejecución. Separe la opción de la etiqueta: pregunte qué cambia, quién decide y qué riesgo residual queda. Confusiones comunes incluyen tratar la aceptación como ausencia de acción, tratar la transferencia como eliminación de la responsabilidad y tratar la evitación como una pausa temporal. Otra trampa es elegir una respuesta sin comprobar si el riesgo restante queda dentro del apetito y la tolerancia declarados.
+Una opción de respuesta al riesgo debe elegirse y justificarse en una situación concreta, y las opciones deben distinguirse por lo que cambia cada una. Un escenario puede describir a un dueño del riesgo que quiere aceptar exposición sin autoridad, un contrato confundido con una transferencia total o un plan de mitigación sin evidencia de ejecución. Separe la opción de la etiqueta: pregunte qué cambia, quién decide y qué riesgo residual queda. Confusiones comunes incluyen tratar la aceptación como ausencia de acción, tratar la transferencia como eliminación de la responsabilidad y tratar la evitación como una pausa temporal. Otra trampa es elegir una respuesta sin comprobar si el riesgo restante queda dentro del apetito y la tolerancia declarados.
 
 :::
 

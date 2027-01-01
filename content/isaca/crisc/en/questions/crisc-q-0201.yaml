@@ -1,0 +1,43 @@
+id: crisc-q-0201
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1A6
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "Draycott Transit Authority retires the server that stored archived incident photographs for its claims team. The hardware is scrapped, the service account is disabled, and the firewall rule is closed. Six months later a records audit finds the same files still on weekly backup tapes that were never removed from the retention schedule."
+question: "Which step was missing from the retirement record?"
+options:
+- id: a
+  text: "Confirmation that backup and archive copies were purged under the retention schedule."
+- id: b
+  text: "An updated configuration baseline for the replacement claims system."
+- id: c
+  text: "A quarterly access review of the administrator group that supported the server."
+- id: d
+  text: "A vulnerability scan of the backup infrastructure after the server left service."
+answer:
+- a
+explanation:
+  correct: "Retirement covers the data life cycle, not only hardware and live access. The files still sat on backup tapes because the record never confirmed that archived and backup copies were destroyed or retained under the schedule."
+  wrong:
+    b: "A baseline describes the approved state of the replacement system. It does not account for the retired server's data copies."
+    c: "An access review tests who can reach live systems. The accounts were already disabled; the gap is data copies on backup media."
+    d: "A scan looks for weaknesses in running infrastructure. It would not show whether archived files were removed from backup tapes."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "organizational asset management"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "data life cycle the sequence of steps that data go through"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,44 @@
+id: crisc-q-0365
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-2A1
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A regional freight company's IT service desk closes 900 tickets a month. The risk manager notices that the same warehouse scanner timeout appears in 35 tickets over four months, each time fixed by a reboot, and that no risk entry exists for the pattern."
+question: "What should the risk manager do with this pattern?"
+options:
+- id: a
+  text: "Record a risk event entry that describes the recurring scanner timeout, its cause and its potential impact on dispatch."
+- id: b
+  text: "Close the tickets as resolved and ask the service desk to stop reopening the same issue after a reboot without logging the pattern as a risk."
+- id: c
+  text: "Add the scanner to the next penetration test scope so the vendor confirms that the device is secure."
+- id: d
+  text: "Raise the ticket priority to critical so the service desk fixes each occurrence faster."
+answer:
+- a
+explanation:
+  correct: "Risk identification is the work of establishing which risks an enterprise faces and documenting them. A repeating failure is evidence of a risk event, and the entry should capture the occurrence, the condition that allowed it, and the effect on a business process such as dispatch."
+  wrong:
+    b: "Closing each ticket treats the symptom and hides the pattern. The service desk has resolved the immediate failure, but the condition that causes it remains unknown to the risk process."
+    c: "A penetration test looks for weaknesses in a device or application. It does not turn a four month pattern of operational failures into a documented risk with a cause and an impact."
+    d: "Priority controls how fast the service desk works one ticket. It does not record the recurring event, the cause, or the effect on dispatch for the risk owner."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk events"
+- url: https://www.isaca.org/resources/glossary
+  title: ISACA Glossary
+  checked: '2027-01-01'
+  expect:
+  - "risk identification the process for determining and documenting the risk an enterprise faces"
+  - "risk factor a condition that can influence the frequency, the magnitude and ultimately the business impact of it-related risk scenarios"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

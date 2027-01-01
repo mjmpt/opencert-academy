@@ -1,7 +1,7 @@
 id: crisc-q-0027
 exam: crisc
 lang: es
-scenario: "El director de seguridad de la información quiere que el consejo trate el riesgo cibernético como parte de la gestión de riesgos empresariales. Un miembro del consejo dice que lo cibernético es un tema técnico que pertenece al comité de TI."
+scenario: "El director de seguridad de la información quiere que la junta trate el riesgo cibernético como parte de la gestión de riesgos empresariales. Un miembro de la junta dice que lo cibernético es un tema técnico que pertenece al comité de TI."
 question: "¿Qué enfoque presenta mejor el caso para incluir el riesgo cibernético en la cartera empresarial?"
 options:
 - id: a
@@ -16,9 +16,9 @@ explanation:
   correct: "La gestión de riesgos empresariales compara riesgos en términos de impacto y verosimilitud frente a los objetivos de misión. NIST IR 8286 dice que las empresas deben asegurar que el riesgo de ciberseguridad reciba atención adecuada dentro de sus programas de ERM, y NIST SP 800-39 describe la gestión del riesgo de seguridad de la información como parte de un programa de toda la organización."
   wrong:
     a: "Un comité separado fuera del proceso de ERM aísla más el riesgo cibernético. El objetivo es integrarlo en la cartera empresarial, no crear otro silo."
-    b: "Las puntuaciones de gravedad y los porcentajes de parches describen la condición técnica. No dicen al consejo qué objetivos están expuestos ni cómo se compara el riesgo con otros riesgos empresariales."
-    c: "Esperar un incidente presenta el caso después de la pérdida. El consejo necesita una visión de la exposición antes del evento para fijar prioridades y apetito."
+    b: "Las puntuaciones de gravedad y los porcentajes de parches describen la condición técnica. No dicen a la junta qué objetivos están expuestos ni cómo se compara el riesgo con otros riesgos empresariales."
+    c: "Esperar un incidente presenta el caso después de la pérdida. La junta necesita una visión de la exposición antes del evento para fijar prioridades y apetito."
 review:
-  expert: { by: "Hermes Spanish technical review AI", date: "2027-01-01" }
-  second: { by: "Hermes Spanish editorial review AI", date: "2027-01-01" }
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
 status: published

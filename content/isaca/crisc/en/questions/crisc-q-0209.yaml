@@ -1,0 +1,48 @@
+id: crisc-q-0209
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-1B3
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "Fernhill Utilities' risk profile reports that high-rated risks fell from 18 to 11 over two quarters. The fall followed a change in the likelihood scale used by the two largest business units. No one restated the earlier quarter on the new scale."
+question: "What should the risk team do before presenting the trend?"
+options:
+- id: a
+  text: "Drop the two business units from the profile until they restore the old scale."
+- id: b
+  text: "Restate the earlier quarter on the current scale and disclose the change."
+- id: c
+  text: "Recount only the high-rated entries and leave the earlier figures unchanged."
+- id: d
+  text: "Keep the comparison because both quarters come from the same enterprise register."
+answer:
+- b
+explanation:
+  correct: "A direction of travel is only meaningful when both periods use the same definition. Restating the earlier quarter on the current scale, and recording that the scale changed, lets the board judge the trend honestly."
+  wrong:
+    a: "Removing the largest units hides their exposures. The profile should compare like with like, not drop the affected population."
+    c: "Recounting only the current high entries does not fix the baseline. The earlier quarter must be measured on the same scale."
+    d: "The same register can hold figures produced under two different scales. That makes the comparison misleading, not reliable."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/c/r1/final
+  title: NIST IR 8286C, Staging Cybersecurity Risks for ERM and Governance Oversight
+  checked: '2027-01-01'
+  expect:
+  - "supports an enterprise risk register and enterprise risk profile"
+- url: https://csrc.nist.gov/pubs/ir/8286/a/r1/final
+  title: NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for ERM
+  checked: '2027-01-01'
+  expect:
+  - "development of an enterprise risk register"
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

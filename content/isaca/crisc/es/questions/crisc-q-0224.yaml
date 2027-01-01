@@ -1,0 +1,24 @@
+id: crisc-q-0224
+exam: crisc
+lang: es
+scenario: "El escaneo de Yarrowfield Software encuentra una falla de CVSS 6.5 en el servicio de transferencia de archivos expuesto a internet que usan los clientes. La falla aparece en el catálogo de vulnerabilidades explotadas conocidas de CISA. El líder de operaciones planea esperar la ventana mensual porque la puntuación está por debajo del umbral de severidad alta."
+question: "¿Qué debe recomendar el gerente de vulnerabilidades?"
+options:
+- id: a
+  text: "Escalarla solo si el servicio almacena datos regulados de clientes."
+- id: b
+  text: "Tratarla como urgente porque la explotación conocida y la exposición a internet superan la puntuación."
+- id: c
+  text: "Aplazarla a la ventana mensual porque una puntuación de 6.5 es solo de severidad media según la escala de calificación."
+- id: d
+  text: "Cerrarla como falso positivo hasta que se publique una prueba de concepto."
+explanation:
+  correct: "CVSS describe la severidad técnica, no la prioridad del negocio. Una falla que se sabe que está siendo explotada y que reside en un servicio expuesto a internet debe elevarse por encima de una puntuación similar sin evidencia de explotación, incluso cuando la banda numérica es media."
+  wrong:
+    a: "Los datos regulados elevan el impacto, pero la explotación conocida en un servicio expuesto a internet ya basta para actuar."
+    c: "La banda numérica ignora la entrada del catálogo y la exposición a internet. Esos hechos cambian la prioridad."
+    d: "Una entrada del catálogo muestra que la explotación es real. Esperar una prueba de concepto deja vulnerable un servicio expuesto."
+review:
+  expert: { by: "GPT-6 Luna AI (question bank)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published

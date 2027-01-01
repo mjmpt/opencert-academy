@@ -1,0 +1,43 @@
+id: crisc-q-0328
+exam: crisc
+exam_version: exam content outline effective 2025-11-03
+lang: en
+objective_ids:
+- crisc-3B1
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A utility's board adopts COBIT as its technology governance framework. A regulator then issues a cybersecurity standard and asks the utility to show compliance. A board member asks the chief information security officer whether adopting COBIT already satisfies the regulator's request."
+question: "What is the best answer for the chief information security officer?"
+options:
+- id: a
+  text: "Yes, because COBIT covers every control requirement a regulator can set for a utility and its objectives map to all standard clauses."
+- id: b
+  text: "No, because COBIT sets governance objectives; compliance is assessed against the named standard."
+- id: c
+  text: "Yes, once each COBIT objective is mapped to a control catalog."
+- id: d
+  text: "No, because a governance framework applies only to financial reporting."
+answer:
+- b
+explanation:
+  correct: "COBIT helps the board direct and monitor technology, but it is a governance framework, not a compliance standard. The utility must show how it meets the regulator's named standard within the defined scope, with evidence."
+  wrong:
+    a: "COBIT does not enumerate every regulatory control requirement. Treating adoption as compliance would leave the utility without evidence against the standard."
+    c: "A mapping shows where objectives overlap, not that controls operate. It does not replace an assessment against the standard."
+    d: "A governance framework covers technology across the enterprise, not only financial reporting. The issue is the difference between a framework and a standard."
+sources:
+- url: https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline
+  title: CRISC Exam Content Outline
+  checked: '2027-01-01'
+  expect:
+  - "control frameworks, types, and standards"
+- url: https://www.isaca.org/resources/cobit
+  title: COBIT (ISACA)
+  checked: '2027-01-01'
+  expect:
+  - "governance objectives"
+review:
+  expert: { by: "GPT-6 Luna AI (lessons)", date: "2027-01-01" }
+  second: { by: "OpenAI Codex AI", date: "2027-01-01" }
+status: published
