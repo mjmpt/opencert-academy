@@ -17,7 +17,7 @@ exams:
     question_types: [multiple choice]
     duration_minutes: 150
     passing_score: "300 on a scale of 100 to 500"
-    aliases: ["CIPP/E", "CIPP Europe", "Certified Information Privacy Professional Europe", "IAPP CIPP/E", "European privacy certification"]
+    aliases: ["CIPP/E", "CIPP/E exam", "CIPP Europe", "Certified Information Privacy Professional Europe", "IAPP CIPP/E", "European privacy certification", "GDPR certification"]
     practice: { questions: 90, minutes: 150, scale_min: 100, scale_max: 500, pass: 300, estimated: [], note: "The exam allows 2.5 hours with a 15-minute break. The practice simulation follows the 90-question length and 150-minute limit. The scaled score is an estimate; IAPP does not publish a raw percentage that passes." }
     price_usd: "US$550"
     retirement: not stated
