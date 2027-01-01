@@ -1,0 +1,24 @@
+id: cippe-q-0117
+exam: cippe
+lang: fr
+scenario: "Un client d'un opérateur de téléphonie mobile clique sur le lien de désinscription d'un e-mail promotionnel et ajoute une note : « Arrêtez d'utiliser mon historique d'appels et de navigation pour décider quelles offres m'envoyer. » L'opérateur arrête les e-mails mais garde le profil marketing du client actif pour de futures campagnes."
+question: "Qu'exige le RGPD de l'opérateur ?"
+options:
+- id: a
+  text: "Garder le profil actif si une analyse des intérêts légitimes montre que les offres restent pertinentes pour le client."
+- id: b
+  text: "Suspendre le profil pendant 30 jours pendant que le délégué à la protection des données examine l'opposition du client."
+- id: c
+  text: "Arrêter de traiter les données du client à des fins de prospection directe, y compris le profilage associé."
+- id: d
+  text: "Supprimer seulement l'adresse e-mail et continuer à profiler le client via le numéro de téléphone enregistré."
+explanation:
+  correct: "L'article 21, paragraphe 2 donne à la personne concernée le droit de s'opposer à tout moment au traitement à des fins de prospection directe, y compris le profilage lié à cette prospection. L'article 21, paragraphe 3 prévoit que les données ne sont plus traitées à ces fins, de sorte qu'aucune mise en balance ne s'applique."
+  wrong:
+    a: "La mise en balance appartient aux oppositions de l'article 21, paragraphe 1 fondées sur les intérêts légitimes. Une opposition à la prospection directe au titre de l'article 21, paragraphe 2 est absolue."
+    b: "Il n'existe pas de pause de 30 jours dans le RGPD. Dès que la personne s'oppose à la prospection directe, le traitement à cette fin doit cesser."
+    d: "Supprimer un identifiant ne satisfait pas l'opposition. Le profilage associé doit cesser comme les e-mails."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

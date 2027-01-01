@@ -1,0 +1,24 @@
+id: cippe-q-0069
+exam: cippe
+lang: fr
+scenario: "Une application de fitness traite les données de ses membres depuis deux ans au motif que les membres ont accepté les conditions d'utilisation. Une lettre d'un régulateur conteste la base juridique. La chef de produit rédige une nouvelle notice de confidentialité qui indique que l'application s'appuie sur les intérêts légitimes et ajoute une bannière de cookies."
+question: "Qu'obtient la nouvelle notice ?"
+options:
+- id: a
+  text: "Elle peut satisfaire l'obligation de transparence, mais chaque finalité a encore besoin d'une base de l'article 6."
+- id: b
+  text: "Elle rend le traitement licite à compter de la date de publication de la nouvelle notice."
+- id: c
+  text: "Elle remplace la nécessité de tenir un registre des activités de traitement pour l'application."
+- id: d
+  text: "Elle convertit les conditions d'utilisation antérieures en consentement valide pour chaque finalité."
+explanation:
+  correct: "L'article 5(1)(a) énumère la licéité, la loyauté et la transparence comme des exigences distinctes, et l'article 13(1)(c) exige que la notice indique la base juridique. Une notice décrit la base ; elle n'en crée pas une. Le responsable du traitement doit identifier le motif de l'article 6(1) applicable à chaque finalité et pouvoir démontrer sa conformité."
+  wrong:
+    b: "Publier une notice ne fournit pas de base juridique. Le responsable du traitement doit s'appuyer sur l'un des motifs de l'article 6(1), et la notice doit le décrire avec exactitude."
+    c: "L'article 30 exige des registres des activités de traitement. Une notice de confidentialité est une communication aux personnes concernées, pas un substitut au registre."
+    d: "Le consentement doit être libre, spécifique, éclairé et univoque. L'acceptation générale de conditions d'utilisation n'est pas un consentement à de nouvelles finalités, et une notice ne peut pas le convertir rétroactivement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

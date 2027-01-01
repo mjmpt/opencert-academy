@@ -1,0 +1,24 @@
+id: cippe-q-0010
+exam: cippe
+lang: fr
+scenario: "Une analyste de conformité compare la forme juridique des premiers instruments européens de protection des données pour une diapositive de formation. Elle veut montrer quel instrument exigeait une législation nationale de mise en œuvre."
+question: "Quel instrument exige des États membres qu’ils transposent ses règles en droit national ?"
+options:
+- id: a
+  text: "La directive 95/46/CE, qui laissait la mise en œuvre au droit national."
+- id: b
+  text: "Le RGPD, qui est directement applicable dans tous les États membres."
+- id: c
+  text: "La Convention 108, que le Conseil de l’Europe applique directement aux entreprises."
+- id: d
+  text: "Les Lignes directrices de l’OCDE sur la protection de la vie privée, qui lient les gouvernements membres comme un traité."
+explanation:
+  correct: "La directive 95/46/CE était une directive, donc chaque État membre devait la transposer en droit national. Cette transposition a produit des différences de mise en œuvre et d’application."
+  wrong:
+    b: "Le RGPD est un règlement. Il est obligatoire dans tous ses éléments et directement applicable dans chaque État membre, donc il n’a pas besoin de transposition nationale."
+    c: "La Convention 108 est un traité du Conseil de l’Europe qui lie les États qui la ratifient. Elle opère par le droit national et ne s’applique pas directement aux entreprises."
+    d: "Les Lignes directrices de l’OCDE sont des recommandations. Elles ne sont pas un traité et ne lient pas les gouvernements comme le fait une directive."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0101
+exam: cippe
+lang: de
+scenario: "Das Buchungssystem eines Krankenhauses wird von einem Softwareanbieter aufgrund eines schriftlichen Vertrags betrieben. Ein Entwickler des Anbieters nutzt die Patientenliste, um eine Funktion für einen anderen Kunden zu testen, außerhalb der Weisungen des Krankenhauses. Patienten leiden unter Belastung, als die Liste offengelegt wird. Das Krankenhaus und der Anbieter werden beide in einer Schadensersatzklage genannt."
+question: "Wann haftet der Anbieter nach Artikel 82 Absatz 2 für den Schaden?"
+options:
+- id: a
+  text: "Wenn er Pflichten nicht erfüllt hat, die speziell an Auftragsverarbeiter gerichtet sind, oder außerhalb der rechtmäßigen Weisungen des Verantwortlichen gehandelt hat."
+- id: b
+  text: "Immer wenn ein Verantwortlicher an derselben Verarbeitung beteiligt ist, weil die Haftung automatisch mit jedem Lieferanten in der Kette geteilt wird."
+- id: c
+  text: "Nur wenn die Aufsichtsbehörde bereits eine Geldbuße gegen den Anbieter wegen desselben Vorfalls verhängt hat."
+- id: d
+  text: "Nie, weil ein Auftragsverarbeiter im Sinne von Artikel 82 keine juristische Person ist."
+explanation:
+  correct: "Artikel 82 Absatz 2 macht den Verantwortlichen für rechtswidrige Verarbeitung haftbar und macht einen Auftragsverarbeiter nur haftbar, wenn er Pflichten nicht erfüllt hat, die die Verordnung unmittelbar an Auftragsverarbeiter richtet, oder wenn er über die rechtmäßigen Weisungen des Verantwortlichen hinaus oder gegen sie gehandelt hat."
+  wrong:
+    b: "Die Haftung geht nicht automatisch auf jeden Lieferanten über. Die Haftung des Auftragsverarbeiters entsteht durch seinen eigenen Verstoß gegen Pflichten des Auftragsverarbeiters oder durch Handeln außerhalb oder entgegen von Weisungen."
+    c: "Der Schadensersatz nach Artikel 82 ist von der Geldbuße unabhängig. Eine vorherige Geldbuße ist keine Voraussetzung für eine zivilrechtliche Klage gegen einen Auftragsverarbeiter."
+    d: "Artikel 82 Absatz 1 verweist auf Schadensersatz durch den Verantwortlichen oder Auftragsverarbeiter, und Artikel 82 Absatz 2 legt ausdrücklich eine Haftungsregel für Auftragsverarbeiter fest. Ein Auftragsverarbeiter kann verklagt werden."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

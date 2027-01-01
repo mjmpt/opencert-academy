@@ -1,0 +1,24 @@
+id: cippe-q-0056
+exam: cippe
+lang: de
+scenario: "Eine Personalvermittlung hält Lebensläufe von 40.000 Bewerbern, die sich in den letzten zehn Jahren auf Zeitarbeitsstellen beworben haben. Manager möchten jeden Lebenslauf zehn Jahre behalten, weil ein Bewerber zurückkehren könnte. Die Agentur hat keine schriftliche Aufbewahrungsfrist und keinen Prozess zum Löschen alter Datensätze."
+question: "Welche Maßnahme erfüllt den Grundsatz der Speicherbegrenzung am besten?"
+options:
+- id: a
+  text: "Die Lebensläufe in verschlüsselten Speicher verschieben, den Zugriff auf das Recruiting-Team beschränken, jede Suche protokollieren und prüfen, wer alte Datensätze öffnet, damit die Daten schwerer missbraucht werden können."
+- id: b
+  text: "Eine Klausel zur Datenschutzerklärung hinzufügen, die besagt, dass Lebensläufe zehn Jahre aufbewahrt werden dürfen, und erklären, wie Bewerber die Löschung verlangen können."
+- id: c
+  text: "Für jede Datensatzart eine Aufbewahrungsfrist setzen, Datensätze am Fristende prüfen und sie löschen oder anonymisieren, sofern nicht ein Zweck oder eine gesetzliche Pflicht ihre Aufbewahrung verlangt."
+- id: d
+  text: "Die Lebensläufe behalten, aber nach zwei Jahren Telefonnummern und E-Mail-Adressen entfernen, damit die verbleibenden Datensätze weniger identifizierbar sind."
+explanation:
+  correct: "Artikel 5(1)(e) verlangt, dass Daten in einer Form aufbewahrt werden, die eine Identifizierung nicht länger ermöglicht als nötig. Die Leitlinien der Kommission sagen, dass Daten so kurz wie möglich gespeichert werden müssen und Verantwortliche Fristen zum Löschen oder Prüfen setzen sollten. Ein Aufbewahrungsplan mit Auslöser und Aktion erfüllt den Grundsatz."
+  wrong:
+    a: "Verschlüsselung und Zugriffskontrolle sind Sicherheitsmaßnahmen. Sie begrenzen nicht, wie lange die Daten aufbewahrt werden."
+    b: "Eine Klausel in der Datenschutzerklärung schafft keine rechtmäßige Aufbewahrungsfrist. Die Frist muss durch den Zweck oder eine gesetzliche Pflicht gerechtfertigt sein."
+    d: "Das Entfernen einiger Felder reduziert die Daten, behält den Datensatz aber zehn Jahre ohne festgelegten Zweck, sodass das Speicherproblem bleibt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

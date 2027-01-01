@@ -1,0 +1,43 @@
+id: cippe-q-0054
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-3A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A language school holds enrolment and attendance records collected under its teaching contract. It wants to pass the same student records to a travel company that will sell holiday packages. The privacy notice says data may be shared with partners for marketing, but no student has been asked for consent."
+question: "What is the correct analysis of the proposed sharing under the GDPR?"
+options:
+- id: a
+  text: "The teaching contract permits the sharing because travel is a related service for students studying abroad."
+- id: b
+  text: "The sharing is permitted if the school pseudonymises the records before sending them and limits the travel company to one campaign."
+- id: c
+  text: "The sharing needs only a legitimate interests assessment because the school has a commercial interest in partner offers alongside its courses."
+- id: d
+  text: "The sharing is a further purpose that is not compatible with the original purpose, so it needs explicit consent or another legal route."
+answer:
+- d
+explanation:
+  correct: "The Commission's guidance asks whether a new purpose is compatible with the original one, looking at the link, the context, the data and the consequences. Passing enrolment records to a travel company for its own holiday sales is a distant purpose that students would not expect from a language course. The teaching contract does not cover it, so the school needs a fresh basis, such as consent or another lawful route."
+  wrong:
+    a: "Travel may be related to study abroad, but the school is not providing that service under the teaching contract. The new commercial purpose is not compatible."
+    b: "Pseudonymisation reduces risk but does not change the purpose of the sharing or provide a basis for it."
+    c: "Legitimate interests does not override purpose limitation, and a commercial interest alone does not make an incompatible use lawful."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - collected for specified, explicit and legitimate purposes
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/principles-gdpr_en
+  title: Principles of personal data processing under the GDPR, European Commission
+  checked: '2027-01-01'
+  expect:
+  - the purpose for processing personal data must be known
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

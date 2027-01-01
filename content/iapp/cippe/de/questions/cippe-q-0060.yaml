@@ -1,0 +1,24 @@
+id: cippe-q-0060
+exam: cippe
+lang: de
+scenario: "Ein Online-Buchladen erhob Namen, Adressen und Kaufhistorien, um Bestellungen abzuwickeln. Das Marketingteam möchte Kunden per E-Mail über neue Titel informieren und argumentiert, der Kaufvertrag decke jede Nutzung der Kaufdaten. Die Anwälte des Ladens beraten, dass die E-Mails zur Erfüllung einer Bestellung nicht nötig sind."
+question: "Auf welche Grundlage kann sich der Buchladen für die Marketing-E-Mails stützen?"
+options:
+- id: a
+  text: "Den Kaufvertrag, weil der Kunde die Daten bereits bei der Bestellung angegeben hat und Aktualisierungen zu ähnlichen Titeln erwartet."
+- id: b
+  text: "Die rechtliche Verpflichtung, weil der Laden für Steuerzwecke genaue Kundendaten führen und Kunden darüber kontaktieren muss."
+- id: c
+  text: "Einwilligung oder berechtigte Interessen, weil der Marketingzweck zur Erfüllung des Kaufvertrags nicht nötig ist."
+- id: d
+  text: "Die öffentliche Aufgabe, weil die Empfehlungen des Ladens Alphabetisierung und Bildung als öffentlichen Dienst fördern."
+explanation:
+  correct: "Artikel 6(1)(b) erfasst die Verarbeitung, die zur Erfüllung eines Vertrags oder für vorvertragliche Schritte nötig ist. Der EDSA-Leitfaden für kleine Unternehmen nennt ein Buchladenbeispiel: Die Empfehlung anderer Bücher ist zur Durchführung des Verkaufs nicht nötig, daher braucht der Laden eine Einwilligung oder kann sich je nach Umständen auf berechtigte Interessen berufen."
+  wrong:
+    a: "Die Daten zu haben ist nicht der Maßstab. Der Maßstab ist die Notwendigkeit für den Vertrag, und Marketing ist zur Erfüllung einer Bestellung nicht nötig."
+    b: "Eine Pflicht, genaue Aufzeichnungen zu führen, schafft kein Recht, Marketing zu versenden."
+    d: "Die öffentliche Aufgabe braucht eine gesetzliche Grundlage und gilt für Behörden bei der Wahrnehmung ihrer Aufgaben. Das Marketing eines privaten Buchladens erfüllt das nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

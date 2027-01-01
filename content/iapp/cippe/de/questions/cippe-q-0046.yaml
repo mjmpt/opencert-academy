@@ -1,0 +1,24 @@
+id: cippe-q-0046
+exam: cippe
+lang: de
+scenario: "Ein Kunde eines Gartencenters erhält nach dem Kauf eines Rasenmähers jede Woche eine Werbe-E-Mail. Er antwortet auf eine E-Mail und bittet das Unternehmen, alle Werbung einzustellen und ihn nie wieder für Werbung zu kontaktieren."
+question: "Was muss das Gartencenter tun?"
+options:
+- id: a
+  text: "Eine Abwägung zwischen seinen Werbeinteressen und den Interessen des Kunden durchführen, bevor es über die Anfrage entscheidet."
+- id: b
+  text: "Weiter Angebote für ähnliche Produkte senden, aber Angebote für Produkte einstellen, die nichts mit Gartenarbeit zu tun haben."
+- id: c
+  text: "Die Verarbeitung seiner Daten für Direktwerbung einschließlich des zugehörigen Profilings einstellen, ohne Abwägung."
+- id: d
+  text: "Ihn um eine Verwaltungsgebühr bitten, bevor der Widerspruch bearbeitet und sein Datensatz aktualisiert wird."
+explanation:
+  correct: "Artikel 21 Absatz 2 und 3 geben ein absolutes Widerspruchsrecht gegen die Verarbeitung für Direktwerbung, einschließlich des zugehörigen Profilings. Nach dem Widerspruch dürfen die Daten nicht mehr für diesen Zweck verarbeitet werden, ohne Abwägung und ohne Gebühr."
+  wrong:
+    a: "Die Abwägung gilt für Widersprüche nach Artikel 21 Absatz 1 bei Verarbeitung für öffentliche Aufgaben oder berechtigte Interessen, nicht für Direktwerbung."
+    b: "Ein Widerspruch beendet die Direktwerbung insgesamt; der Verantwortliche darf nicht mit ähnlichen Angeboten fortfahren."
+    d: "Der Verantwortliche darf für die Bearbeitung des Widerspruchs keine Gebühr verlangen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

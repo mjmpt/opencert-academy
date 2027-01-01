@@ -1,0 +1,24 @@
+id: cippe-q-0096
+exam: cippe
+lang: de
+scenario: "Ein schwedischer Möbelhersteller hat seine Hauptverwaltung in Stockholm, ein Logistikzentrum in Spanien und Kunden in der gesamten Union. Eine Kundin in Italien beschwert sich bei der italienischen Behörde darüber, wie ihre Bestellhistorie weitergegeben wurde. Entscheidungen über Marketingzwecke und -mittel werden in Stockholm getroffen, das die Befugnis hat, sie umzusetzen."
+question: "Welche Behörde handelt als federführende Aufsichtsbehörde für die Beschwerde?"
+options:
+- id: a
+  text: "Die italienische Behörde, weil die Beschwerdeführerin in Italien lebt und die Beschwerde dort eingereicht hat."
+- id: b
+  text: "Die schwedische Behörde, weil die Hauptniederlassung des Herstellers in Schweden liegt."
+- id: c
+  text: "Die spanische Behörde, weil das Logistikzentrum, in dem die Daten verarbeitet wurden, in Spanien liegt."
+- id: d
+  text: "Der Europäische Datenschutzausschuss, weil die Beschwerde mehr als einen Mitgliedstaat betrifft."
+explanation:
+  correct: "Artikel 56 Absatz 1 macht die Aufsichtsbehörde der Hauptniederlassung zur federführenden Behörde für grenzüberschreitende Verarbeitung. Nach Artikel 4 Absatz 16 ist die Hauptniederlassung der Ort der Hauptverwaltung und der Ort, an dem Entscheidungen über Zwecke und Mittel mit der Befugnis zu ihrer Umsetzung getroffen werden, also Stockholm."
+  wrong:
+    a: "Die italienische Behörde ist eine betroffene Aufsichtsbehörde, weil betroffene Personen in Italien betroffen sind. Sie nimmt am Verfahren teil und kann Einwände erheben, führt es aber nicht."
+    c: "Das Logistikzentrum führt die Verarbeitung für den Hersteller aus. Eine Niederlassung, die Weisungen ausführt, ist nicht die Hauptniederlassung, wenn Entscheidungen über Zwecke und Mittel anderswo getroffen werden."
+    d: "Der Ausschuss koordiniert und entscheidet Streitigkeiten im Kohärenzverfahren. Er handelt nicht als federführende Behörde in einer einzelnen Beschwerde."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

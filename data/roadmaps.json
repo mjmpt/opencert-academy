@@ -138,7 +138,8 @@
         "isc2-cgrc",
         "cisa",
         "cism",
-        "crisc"
+        "crisc",
+        "cippe"
       ],
       [
         "sc-100",
@@ -959,6 +960,10 @@
     "istqb-ctfl": [
       "testing",
       "software"
+    ],
+    "cippe": [
+      "governance",
+      "security"
     ]
   }
 }

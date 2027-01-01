@@ -1,0 +1,24 @@
+id: cippe-q-0066
+exam: cippe
+lang: de
+scenario: "Ein Fahrradhändler erhält eine E-Mail von einer Kundin, die fragt, welche personenbezogenen Daten das Unternehmen über sie hat und wie sie genutzt werden. Die Anfrage geht am 3. März ein, und das Supportteam fragt, wie lange es Zeit für die Antwort hat."
+question: "Welcher Zeitplan erfüllt Artikel 12 für die Beantwortung dieser Anfrage?"
+options:
+- id: a
+  text: "Antwort innerhalb von drei Monaten, weil die Kundin erst bei Versand der Antwort über die Komplexität informiert wird."
+- id: b
+  text: "Antwort innerhalb von zwei Wochen, weil die Anfrage per E-Mail und nicht schriftlich kam."
+- id: c
+  text: "Antwort unverzüglich und innerhalb eines Monats, mit möglicher Verlängerung um zwei Monate bei komplexen oder zahlreichen Anfragen."
+- id: d
+  text: "Antwort innerhalb eines Monats nur, wenn die Kundin zuvor ihre Identität mit einer Passkopie nachweist."
+explanation:
+  correct: "Artikel 12(3) verlangt, dass der Verantwortliche die betroffene Person unverzüglich und spätestens einen Monat nach Eingang über das Ergebnis der Bearbeitung der Anfrage informiert. Die Frist kann sich um weitere zwei Monate verlängern, wenn komplexe oder zahlreiche Anfragen das rechtfertigen, und der Verantwortliche muss die Person innerhalb des ersten Monats informieren und die Gründe nennen."
+  wrong:
+    a: "Ein Monat plus zwei weitere Monate können zusammen drei Monate ergeben, die Länge ist also nicht der Fehler. Option a scheitert daran, dass der Verantwortliche die Kundin nicht innerhalb eines Monats nach Eingang über die Verlängerung informieren und die Gründe für die Verzögerung nennen muss."
+    b: "Artikel 12 verkürzt die Frist nicht für eine per E-Mail gesendete Anfrage. Wird die Anfrage elektronisch gestellt, sollte die Antwort möglichst elektronisch erfolgen."
+    d: "Artikel 12(6) erlaubt dem Verantwortlichen, zusätzliche Informationen zur Bestätigung der Identität nur zu verlangen, wenn begründete Zweifel bestehen. Es ist keine allgemeine Voraussetzung, und ein Zweifel beseitigt die Monatsfrist nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

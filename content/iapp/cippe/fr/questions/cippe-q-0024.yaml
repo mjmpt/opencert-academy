@@ -1,0 +1,24 @@
+id: cippe-q-0024
+exam: cippe
+lang: fr
+scenario: "Un sous-traitant de paie fournit des services salariaux à un détaillant en vertu d'un contrat qui le limite aux instructions documentées du détaillant. Il utilise ensuite les mêmes dossiers d'employés, sans instructions, pour construire et vendre un produit de comparaison des salaires."
+question: "Comment le RGPD traite-t-il le sous-traitant pour l'activité de comparaison des salaires ?"
+options:
+- id: a
+  text: "Il reste sous-traitant parce que les dossiers d'employés proviennent d'un contrat de traitement existant."
+- id: b
+  text: "Il devient responsable conjoint du traitement avec le détaillant pour tout le traitement de la paie."
+- id: c
+  text: "Il devient responsable du traitement pour cette activité parce qu'il détermine les finalités et les moyens."
+- id: d
+  text: "Il est destinataire parce qu'il communique les données à ses propres clients."
+explanation:
+  correct: "L'article 28, paragraphe 10, prévoit qu'un sous-traitant qui enfreint le règlement en déterminant les finalités et les moyens du traitement est considéré comme responsable du traitement pour ce traitement. Construire et vendre son propre produit est sa propre finalité, il est donc responsable du traitement pour cette activité."
+  wrong:
+    a: "Un sous-traitant doit agir uniquement sur les instructions documentées du responsable du traitement au titre de l'article 28, paragraphe 3, point a. Utiliser les dossiers pour son propre produit sort du contrat et change son rôle."
+    b: "Le contrôle conjoint de l'article 26 exige une détermination partagée des finalités et des moyens. Le détaillant n'a pas rejoint l'activité de comparaison des salaires, le fournisseur est donc seul responsable du traitement pour cette activité."
+    d: "Le destinataire désigne un organisme qui reçoit une communication. Le fournisseur ne reçoit pas ici de données d'un responsable du traitement ; il décide d'utiliser pour une nouvelle finalité des données qu'il détient déjà."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

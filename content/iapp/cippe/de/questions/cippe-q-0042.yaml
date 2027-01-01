@@ -1,0 +1,24 @@
+id: cippe-q-0042
+exam: cippe
+lang: de
+scenario: "Eine Kundin einer Privatklinik verlangt die Löschung aller Unterlagen einer früheren Behandlung. Das nationale Recht verpflichtet die Klinik, medizinische Unterlagen zehn Jahre nach dem letzten Besuch aufzubewahren, und die Behandlung liegt zwei Jahre zurück."
+question: "Was ist die beste Antwort der Klinik auf die Löschungsanfrage?"
+options:
+- id: a
+  text: "Erklären, dass die Unterlagen für die gesetzliche Frist aufbewahrt werden müssen, die Löschung also nicht greift, und alles außerhalb dieser Pflicht löschen."
+- id: b
+  text: "Die vollständige medizinische Akte sofort löschen, weil eine Löschungsanfrage der Patientin die gesetzlichen Pflichten der Klinik übergeht."
+- id: c
+  text: "Die Akte behalten und der Kundin mitteilen, dass die Anfrage abgelehnt wurde, ohne Grund oder Hinweis auf ihre anderen Rechte."
+- id: d
+  text: "Die Akte an die Kundin übertragen und dann die Kopie der Klinik löschen, da die Kundin die Daten nun selbst hält."
+explanation:
+  correct: "Artikel 17 Absatz 3 Buchstabe b nimmt die Löschungspflicht zurück, wenn die Verarbeitung zur Erfüllung einer rechtlichen Verpflichtung erforderlich ist. Die Klinik muss die Unterlagen für die gesetzliche Frist aufbewahren und sollte alle Daten löschen, die sie außerhalb dieser Verpflichtung hält."
+  wrong:
+    b: "Eine Löschungsanfrage übergeht keine gesetzliche Aufbewahrungspflicht; Artikel 17 Absatz 3 ist eine ausdrückliche Ausnahme."
+    c: "Eine Ablehnung muss innerhalb eines Monats begründet werden, und die Person muss über das Recht informiert werden, sich zu beschweren und nach Artikel 12 Absatz 4 einen gerichtlichen Rechtsbehelf einzulegen."
+    d: "Der Kundin eine Kopie zu geben beseitigt die gesetzliche Pflicht der Klinik zur Aufbewahrung der Akte nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

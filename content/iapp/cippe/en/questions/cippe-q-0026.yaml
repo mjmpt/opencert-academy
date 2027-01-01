@@ -1,0 +1,49 @@
+id: cippe-q-0026
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A fertility clinic wants to send past patients a survey about treatment experiences. The clinic plans to rely on consent for the survey and for the processing of health data in the responses."
+question: "What must the clinic establish to process the health data lawfully?"
+options:
+- id: a
+  text: "Only explicit consent, because health data cannot be processed on any other legal route under the GDPR."
+- id: b
+  text: "Only a legitimate interests assessment, because the survey is voluntary."
+- id: c
+  text: "A contract with each patient, because the survey is a service offered to past patients."
+- id: d
+  text: "A valid Article 6 basis and a separate Article 9(2) condition, which may be explicit consent."
+answer:
+- d
+explanation:
+  correct: "Health data is a special category under Article 9(1). The clinic needs an Article 6 lawful basis and a separate Article 9(2) condition. Explicit consent under Article 9(2)(a) can supply the condition, but it sits on top of the Article 6 basis."
+  wrong:
+    a: "Explicit consent is one Article 9(2) condition among several. Health data can be processed on other conditions, such as occupational medicine or research under Article 89(1), where the law supports them."
+    b: "Legitimate interests is an Article 6 basis. It does not satisfy Article 9, so the clinic still needs an Article 9(2) condition."
+    c: "Contract necessity is an Article 6 basis. It does not lift the Article 9 prohibition on health data."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - processing of personal data revealing racial or ethnic origin
+- url: https://www.edpb.europa.eu/sme/be-compliant/process-personal-data-lawfully_en
+  title: Process personal data lawfully, EDPB data protection guide for small business
+  checked: '2027-01-01'
+  expect:
+  - processing of sensitive personal data
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
+  title: Legal grounds for processing data, European Commission
+  checked: '2027-01-01'
+  expect:
+  - special categories of personal data
+  - explicit consent
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

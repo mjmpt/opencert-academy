@@ -1,0 +1,43 @@
+id: cippe-q-0103
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5A
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A care home manager wants every HR process, from payroll to sickness records, to rely on a signed consent form collected during induction. The DPO asks why that plan is risky.
+question: Why is employee consent a weak lawful basis for routine HR processing?
+options:
+- id: a
+  text: Consent is valid for routine HR processing once signed during induction, because the form records a clear affirmative action.
+- id: b
+  text: Employees may feel unable to refuse an employer's request, so consent is not freely given where there is a clear imbalance.
+- id: c
+  text: Consent remains valid for the whole employment relationship once signed, so the employer only refreshes the form when the employee changes role.
+- id: d
+  text: Consent is a contractual term, so the employer can enforce it against an employee who later refuses to share payroll data.
+answer:
+- b
+explanation:
+  correct: "The employer sets pay, rota and promotion, so a refusal can feel risky. The Commission's guidance says consent is not freely given where there is a clear imbalance such as an employer and employee relationship, and the EDPB small business guide makes the same point about employees."
+  wrong:
+    a: A signed induction form is not enough on its own. Consent must be freely given, and the employment relationship makes refusal costly, so routine processing such as payroll should rest on contract or legal obligation.
+    c: Consent is not a one-off lifetime permission. It can be withdrawn, circumstances change, and the employer must show a lawful basis for each purpose, not just a signature from the first day.
+    d: Consent is a lawful basis, not a contractual term that overrides data protection rights. The employer remains the controller and cannot enforce a signature as a substitute for a valid basis.
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
+  title: Legal grounds for processing data, European Commission
+  checked: '2027-01-01'
+  expect:
+  - for consent to be freely given
+- url: https://www.edpb.europa.eu/sme/be-compliant/process-personal-data-lawfully_en
+  title: Process personal data lawfully, EDPB data protection guide for small business
+  checked: '2027-01-01'
+  expect:
+  - consent must be free, specific, informed and unambiguous
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

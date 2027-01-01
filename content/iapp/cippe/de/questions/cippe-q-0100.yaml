@@ -1,0 +1,24 @@
+id: cippe-q-0100
+exam: cippe
+lang: de
+scenario: "Ein großer Versicherer mit einem gesamten weltweiten Jahresumsatz von 600 Millionen EUR im vorangegangenen Geschäftsjahr hat gegen die grundlegenden Grundsätze für die Verarbeitung nach Artikel 5 verstoßen. Die Aufsichtsbehörde beschließt, die für diesen Verstoß zulässige Höchstgeldbuße zu verhängen."
+question: "Wie hoch ist die maximale Geldbuße für diesen Verstoß?"
+options:
+- id: a
+  text: "20 Millionen EUR, weil der feste Betrag die einzige der Behörde zur Verfügung stehende Obergrenze ist."
+- id: b
+  text: "44 Millionen EUR, weil die Behörde den festen Betrag von 20 Millionen EUR zu 4 Prozent des Umsatzes addiert."
+- id: c
+  text: "24 Millionen EUR, weil 4 Prozent von 600 Millionen EUR höher sind als der feste Betrag von 20 Millionen EUR."
+- id: d
+  text: "60 Millionen EUR, weil die Behörde einen Satz von 10 Prozent auf den weltweiten Umsatz anwendet."
+explanation:
+  correct: "Ein Verstoß gegen die grundlegenden Grundsätze nach Artikel 5 fällt unter Artikel 83 Absatz 5, wo die Obergrenze der höhere Wert aus 20 Millionen EUR und 4 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr ist. 4 Prozent von 600 Millionen EUR sind 24 Millionen EUR und übersteigen den festen Betrag."
+  wrong:
+    a: "Artikel 83 Absatz 5 verwendet einen Höchstwert-Test. Die Behörde muss den festen Betrag mit dem Umsatzprozentsatz vergleichen, und 24 Millionen EUR sind höher als 20 Millionen EUR."
+    b: "Artikel 83 Absatz 5 verwendet den höheren Wert, nicht die Summe aus festem Betrag und Prozentsatz. Die Addition von 20 Millionen EUR zu 24 Millionen EUR ist nicht der Test."
+    d: "Die DSGVO enthält keine Obergrenze von 10 Prozent des Umsatzes. Artikel 83 Absatz 5 verwendet 4 Prozent und Artikel 83 Absatz 4 verwendet 2 Prozent."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

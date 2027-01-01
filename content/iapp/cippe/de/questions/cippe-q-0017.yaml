@@ -1,0 +1,24 @@
+id: cippe-q-0017
+exam: cippe
+lang: de
+scenario: "Ein Regionalkrankenhaus sendet einem Forschungsteam einen Datensatz ambulanter Besuche. Namen und Anschriften werden entfernt, jeder Patient erhält einen Studiocode, und der Schlüssel zum Code bleibt in einer getrennten, zugriffsgeschützten Datei beim Krankenhaus."
+question: "Wie ist der Status des Datensatzes, den das Forschungsteam erhält?"
+options:
+- id: a
+  text: "Anonyme Daten, weil Namen und Anschriften aus jeder Zeile des Datensatzes entfernt wurden."
+- id: b
+  text: "Pseudonymisierte personenbezogene Daten, weil der Schlüssel den Studiocode noch mit einem Patienten verknüpfen kann."
+- id: c
+  text: "Anonyme Daten, weil der Studiocode keine echte Kennung ist."
+- id: d
+  text: "Außerhalb der DSGVO, weil das Forschungsteam den Schlüssel nicht hält."
+explanation:
+  correct: "Artikel 4 Absatz 5 beschreibt die Pseudonymisierung als Verarbeitung, bei der Daten ohne getrennt aufbewahrte und geschützte Zusatzinformationen nicht einer Person zugeordnet werden können. Das Krankenhaus hält diesen Schlüssel, daher bleiben die Daten personenbezogen."
+  wrong:
+    a: "Namen und Anschriften zu entfernen genügt nicht, wenn der Studiocode über den Schlüssel einem Patienten zugeordnet werden kann."
+    c: "Ein Studiocode ist eine Kennung, wenn er mit einer Person verknüpft werden kann. Die Bezeichnung der Kennung entscheidet nicht über den Status."
+    d: "Der Datensatz ist für das Krankenhaus personenbezogen und bleibt in den Händen des Forschungsteams personenbezogen, solange der Schlüssel existiert. Ob das Team den Schlüssel hält, beseitigt die Verknüpfung nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

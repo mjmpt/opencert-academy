@@ -1,0 +1,24 @@
+id: cippe-q-0106
+exam: cippe
+lang: de
+scenario: "Das DLP-Werkzeug eines Softwareunternehmens erstellt Bildschirmfotos, wenn eine Schlüsselwortregel auslöst. Eine Betriebsleiterin bittet das Sicherheitsteam, die Bildschirmfotos zu nutzen, um zu prüfen, wer während einer Spätschicht am Platz war."
+question: "Wie sollte das Sicherheitsteam auf die Bitte der Leiterin reagieren?"
+options:
+- id: a
+  text: "Zustimmen, weil der Arbeitgeber den Laptop besitzt und das Bildschirmfoto bereits als Unternehmensaufzeichnung existiert."
+- id: b
+  text: "Zustimmen, wenn die Leiterin vor der Einsicht in die Bildschirmfotos eine Vertraulichkeitsvereinbarung unterschreibt."
+- id: c
+  text: "Zustimmen, nachdem eine Zeile zur Anwesenheitsüberwachung in die allgemeine IT-Richtlinie aufgenommen wurde."
+- id: d
+  text: "Ablehnen; Sicherheitsdaten sollten ohne neue Zweckbewertung und Rechtsgrundlage nicht für Anwesenheit wiederverwendet werden."
+explanation:
+  correct: "Das Werkzeug wurde für einen Sicherheitszweck eingesetzt, und die Zweckbindung verhindert einen stillen Wechsel zur Anwesenheitsüberwachung. Eine Wiederverwendung braucht eine neue Bewertung von Erforderlichkeit, Verhältnismäßigkeit, Transparenz und Rechtsgrundlage."
+  wrong:
+    a: "Eigentum am Laptop und die Existenz des Bildschirmfotos begründen kein Recht, Überwachungsdaten umzuwidmen. Der Zugriff bleibt auf den Sicherheitszweck beschränkt."
+    b: "Eine Vertraulichkeitsvereinbarung kontrolliert den Zugriff, erlaubt aber keinen neuen Zweck. Die Frage der Zweckbindung bleibt."
+    c: "Eine Zeile in einer Richtlinie macht die Wiederverwendung nicht verhältnismäßig oder rechtmäßig. Ein neuer Zweck braucht eine eigene Bewertung und einen eigenen Hinweis."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

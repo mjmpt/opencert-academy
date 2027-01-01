@@ -1,0 +1,24 @@
+id: cippe-q-0033
+exam: cippe
+lang: de
+scenario: "Eine Universität verliert einen verschlüsselten Laptop mit Prüfungsarbeiten und Matrikelnummern. Der Verschlüsselungsschlüssel lag in einem separaten Hardware-Token, der nicht in der Tasche war und keine Anzeichen einer Kompromittierung zeigt. Der Datenschutzbeauftragte kommt zu dem Ergebnis, dass die Verletzung voraussichtlich kein hohes Risiko für Studierende mit sich bringt. Die Registrierungsstelle fragt, ob die Studierenden dennoch informiert werden müssen."
+question: "Wie lautet die korrekte Bewertung nach Artikel 34?"
+options:
+- id: a
+  text: "Die Studierenden müssen informiert werden, weil jede Verletzung personenbezogener Daten eine direkte Mitteilung unverzüglich verlangt."
+- id: b
+  text: "Die Studierenden müssen informiert werden, sofern die Aufsichtsbehörde nicht schriftlich bestätigt, dass eine Mitteilung nicht erforderlich ist."
+- id: c
+  text: "Die Studierenden müssen informiert werden, aber die Universität darf bis zum nächsten Studienjahr warten, um die Mitteilung zu senden."
+- id: d
+  text: "Die Studierenden müssen nicht informiert werden, weil die Daten verschlüsselt waren, der Schlüssel nicht kompromittiert wurde und ein hohes Risiko unwahrscheinlich ist."
+explanation:
+  correct: "Artikel 34(1) verlangt eine Mitteilung an betroffene Personen nur, wenn die Verletzung voraussichtlich ein hohes Risiko für ihre Rechte und Freiheiten mit sich bringt. Artikel 34(3)(a) hebt diese Pflicht außerdem auf, wenn geeignete Schutzmaßnahmen auf die betroffenen Daten angewendet wurden, insbesondere Maßnahmen, die die Daten für unbefugte Personen unverständlich machen, etwa Verschlüsselung. Der Laptop war verschlüsselt und der Schlüssel nicht kompromittiert."
+  wrong:
+    a: "Artikel 34 gilt nicht für jede Verletzung. Er wird durch ein voraussichtlich hohes Risiko ausgelöst, und Artikel 34(3) nennt Gründe, die die Pflicht aufheben."
+    b: "Der Verantwortliche bewertet zunächst, ob eine Mitteilung erforderlich ist. Die Aufsichtsbehörde kann die Mitteilung nach Artikel 34(4) verlangen, aber eine schriftliche Bestätigung ist nicht die allgemeine Bedingung für die Information betroffener Personen."
+    c: "Auch wenn eine Mitteilung erforderlich ist, sagt Artikel 34 unverzüglich. Das Warten bis zum nächsten Studienjahr würde die Zeitregel nicht erfüllen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

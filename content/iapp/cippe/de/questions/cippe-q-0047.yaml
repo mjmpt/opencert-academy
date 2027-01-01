@@ -1,0 +1,24 @@
+id: cippe-q-0047
+exam: cippe
+lang: de
+scenario: "Ein Verbraucherfinanzierungsunternehmen nutzt ein automatisiertes System, um kleine Kreditanträge zu genehmigen oder abzulehnen. Es stützt sich für die automatisierte Entscheidung auf ausdrückliche Einwilligung. Eine Antragstellerin wird abgelehnt und bittet um eine menschliche Prüfung ihrer Unterlagen."
+question: "Welche Garantie muss das Unternehmen bieten?"
+options:
+- id: a
+  text: "Eine schriftliche Erklärung des Quellcodes des Modells und der gesamten Trainingsdaten, mit denen es entwickelt wurde."
+- id: b
+  text: "Eine Zusage, dass die Entscheidung aufgehoben wird, wenn sie zweimal über den Kundenservice nachfragt."
+- id: c
+  text: "Nichts weiter, weil die ausdrückliche Einwilligung die Pflicht zu Garantien bei automatisierten Entscheidungen beseitigt."
+- id: d
+  text: "Menschliches Eingreifen, eine Möglichkeit, ihren Standpunkt darzulegen, und einen Weg, die Entscheidung anzufechten."
+explanation:
+  correct: "Artikel 22 Absatz 2 Buchstabe c erlaubt eine ausschließlich automatisierte Entscheidung auf der Grundlage ausdrücklicher Einwilligung, und Artikel 22 Absatz 3 verlangt in diesem Fall geeignete Garantien: mindestens menschliches Eingreifen, eine Möglichkeit zur Darlegung des Standpunkts und einen Weg, die Entscheidung anzufechten."
+  wrong:
+    a: "Die Garantie ist aussagekräftige Information über die involvierte Logik, nicht die Offenlegung von Quellcode und Trainingsdaten."
+    b: "Eine zweite Anfrage ist nicht die Garantie. Die Person braucht menschliches Eingreifen und einen Weg, die Entscheidung anzufechten."
+    c: "Die ausdrückliche Einwilligung ist eine Ausnahme vom Verbot, beseitigt aber nicht die Garantien nach Artikel 22 Absatz 3."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0088
+exam: cippe
+lang: de
+scenario: "Ein Krankenhaus plant ein KI-Triage-Werkzeug, das Patientenakten in großem Umfang verarbeitet, um Terminslots zu priorisieren."
+question: "Welche Pflicht gilt vor Beginn der Verarbeitung?"
+options:
+- id: a
+  text: "Eine Datenschutz-Folgenabschätzung durchführen, wegen der umfangreichen Gesundheitsdaten."
+- id: b
+  text: "Für das Werkzeug eine vorherige Genehmigung beim Europäischen Datenschutzausschuss einholen."
+- id: c
+  text: "Warten, bis die Aufsichtsbehörde genehmigte Verhaltensregeln für Krankenhäuser veröffentlicht."
+- id: d
+  text: "Vor der Verarbeitung von Akten die ausdrückliche Einwilligung jedes Patienten einholen."
+explanation:
+  correct: "Artikel 35(1) verlangt eine DSFA vor einer Verarbeitung mit wahrscheinlich hohem Risiko, und Artikel 35(3)(b) nennt die umfangreiche Verarbeitung besonderer Kategorien von Daten. Gesundheitsdaten im Umfang eines Krankenhauses erfüllen diesen Fall, und Artikel 35(2) verlangt den Rat des DSB."
+  wrong:
+    b: "Die vorherige Konsultation erfolgt bei der nationalen Aufsichtsbehörde und nicht beim EDSA, und sie gilt nur, wenn nach Minderungsmaßnahmen ein hohes Risiko bleibt."
+    c: "Verhaltensregeln sind keine Voraussetzung für die Verarbeitung. Artikel 35 verlangt, dass der Verantwortliche das Risiko selbst beurteilt."
+    d: "Einwilligung ist eine mögliche Rechtsgrundlage nach Artikel 6 und Artikel 9, keine pauschale Voraussetzung für die Verarbeitung im Krankenhaus. Die Pflicht zur DSFA nach Artikel 35 gilt vor Beginn der Verarbeitung mit hohem Risiko."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

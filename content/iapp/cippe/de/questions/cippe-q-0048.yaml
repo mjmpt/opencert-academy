@@ -1,0 +1,24 @@
+id: cippe-q-0048
+exam: cippe
+lang: de
+scenario: "Ein Versicherungsmakler nutzt Software, um Antragsteller anhand von Alter, Postleitzahl und früheren Schäden in Risikogruppen einzuteilen. Ein menschlicher Underwriter liest jede Gruppe und kann eine andere Prämie festlegen oder den Schutz ablehnen. Eine Antragstellerin beschwert sich, dass ein Computer ihre Prämie entschieden habe."
+question: "Wie sollte der Makler die Verarbeitung einordnen?"
+options:
+- id: a
+  text: "Ausschließlich automatisierte Entscheidungsfindung, weil die Software die Risikogruppe berechnet hat, mit der die Prämie festgelegt wurde."
+- id: b
+  text: "Profiling, weil die Software persönliche Aspekte bewertet, aber keine ausschließlich automatisierte Entscheidung, weil ein Mensch entscheidet."
+- id: c
+  text: "Weder Profiling noch automatisierte Entscheidungsfindung, weil in jedem Fall ein Mensch die endgültige Prämie festlegt."
+- id: d
+  text: "Eine Entscheidung ausschließlich auf automatisierter Verarbeitung, weil der Underwriter in der Regel der von der Software berechneten Gruppe folgt."
+explanation:
+  correct: "Profiling nach Artikel 4 Nummer 4 ist automatisierte Verarbeitung, die persönliche Aspekte bewertet, was die Risikoeinteilung tut. Artikel 22 gilt nur für eine Entscheidung, die ausschließlich auf automatisierter Verarbeitung beruht; da ein menschlicher Underwriter befugt ist, das Ergebnis zu ändern oder abzulehnen, ist die Entscheidung nicht ausschließlich automatisiert."
+  wrong:
+    a: "Die Software hat eine Gruppe berechnet, aber ein Mensch hat entschieden, sodass die Entscheidung nicht ausschließlich automatisiert ist."
+    c: "Profiling besteht weiterhin, weil die Software persönliche Aspekte bewertet, auch wenn ein Mensch entscheidet."
+    d: "Dass der Underwriter in der Regel der Gruppe folgt, macht die Entscheidung nicht ausschließlich automatisiert, wenn er von ihr abweichen kann."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

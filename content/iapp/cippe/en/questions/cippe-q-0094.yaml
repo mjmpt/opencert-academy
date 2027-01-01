@@ -1,0 +1,38 @@
+id: cippe-q-0094
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "After a data broker releases a new profiling product, a national authority asks for EU-level guidance on how the GDPR applies. Separately, two national authorities disagree about a draft decision in a cross-border case."
+question: "Which pair of actions can the European Data Protection Board take?"
+options:
+- id: a
+  text: "Issue guidelines on applying the GDPR and adopt a binding decision to resolve the dispute between the authorities."
+- id: b
+  text: "Open an investigation into the data broker and impose a fine on the national authorities for delaying the process."
+- id: c
+  text: "Supervise the data broker directly and order it to stop processing across the Union."
+- id: d
+  text: "Refer the dispute to the European Commission, which decides and binds the national authorities."
+answer:
+- a
+explanation:
+  correct: "Article 70(1)(e) lets the Board issue guidelines, recommendations and best practices on any question covering the application of the regulation. Article 65(1) lets it adopt a binding decision where supervisory authorities raise a relevant and reasoned objection or disagree on competence."
+  wrong:
+    b: "The Board does not investigate companies or fine supervisory authorities. Investigations and fines belong to the supervisory authorities under Articles 58 and 83."
+    c: "The Board has no direct enforcement powers over controllers. It coordinates national authorities through guidance and consistency decisions."
+    d: "The Commission participates in the Board without voting rights and may request advice, but it does not decide consistency disputes. Article 65 gives that decision to the Board."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the european data protection board
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

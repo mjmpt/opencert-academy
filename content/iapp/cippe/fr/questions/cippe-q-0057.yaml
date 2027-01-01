@@ -1,0 +1,24 @@
+id: cippe-q-0057
+exam: cippe
+lang: fr
+scenario: "Une entreprise de logistique de taille moyenne a une politique de confidentialité sur son site web. Lorsqu'un client demande comment l'entreprise démontre sa conformité aux principes du RGPD, le responsable administratif montre la politique et dit que l'entreprise l'a toujours respectée."
+question: "Qu'exige le principe de responsabilité de l'article 5(2) de l'entreprise ?"
+options:
+- id: a
+  text: "Publier la politique de confidentialité dans chaque langue officielle de l'Union européenne, envoyer une copie écrite à chaque client qui le demande et consigner les demandes."
+- id: b
+  text: "Être responsable de la conformité aux principes et pouvoir la démontrer au moyen de registres, de politiques et de décisions documentées."
+- id: c
+  text: "Enregistrer chaque activité de traitement auprès du Comité européen de la protection des données avant qu'elle commence et renouveler l'enregistrement chaque année."
+- id: d
+  text: "Nommer un délégué à la protection des données quel que soit le volume de ses traitements et publier les coordonnées du délégué sur le site web."
+explanation:
+  correct: "L'article 5(2) rend le responsable du traitement responsable de la conformité à l'article 5(1) et exige qu'il puisse la démontrer. Les preuves comprennent les registres des activités de traitement, les politiques, les calendriers de conservation et les décisions documentées sur les nouveaux usages."
+  wrong:
+    a: "Traduire une notice est une question de transparence dans certains contextes, pas l'exigence de responsabilité."
+    c: "Le RGPD n'exige pas d'enregistrement préalable de chaque activité de traitement auprès du CEPD. Les responsables du traitement tiennent des registres internes au titre de l'article 30."
+    d: "Un délégué à la protection des données n'est exigé que dans les cas prévus à l'article 37, pas pour chaque opération de traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

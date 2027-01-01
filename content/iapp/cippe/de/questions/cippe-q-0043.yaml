@@ -1,0 +1,24 @@
+id: cippe-q-0043
+exam: cippe
+lang: de
+scenario: "Ein Beschäftigter bestreitet die Richtigkeit einer im HR-System gespeicherten Leistungsbewertung und verlangt vom Arbeitgeber, die Bewertung nicht mehr zu verwenden, während der Streit geprüft wird. Der Arbeitgeber erwartet, dass die Prüfung drei Wochen dauert."
+question: "Was sollte der Arbeitgeber mit den Daten während der Prüfung tun?"
+options:
+- id: a
+  text: "Die Bewertung sofort löschen, weil ein Streit über die Richtigkeit die personenbezogenen Daten unrechtmäßig aufbewahrbar macht."
+- id: b
+  text: "Die Bewertung normal weiter verwenden, bis die Prüfung endet, und sie danach berichtigen, wenn der Beschäftigte Recht hat."
+- id: c
+  text: "Die Bewertung an den Betriebsrat senden und den Betriebsrat bitten, den Streit im Namen des Arbeitgebers zu entscheiden."
+- id: d
+  text: "Die Verarbeitung der Bewertung einschränken, während die Prüfung der Richtigkeit läuft, die Daten gespeichert lassen und die normale Nutzung blockieren."
+explanation:
+  correct: "Artikel 18 Absatz 1 Buchstabe a lässt die Person die Einschränkung verlangen, während die Richtigkeit der Daten bestritten wird. Während der Einschränkung erlaubt Artikel 18 Absatz 2 die Speicherung, beschränkt aber andere Verarbeitung, sodass der Arbeitgeber die Bewertung markieren und die normale Nutzung blockieren sollte, bis die Prüfung endet."
+  wrong:
+    a: "Ein Streit über die Richtigkeit löst eine Einschränkung aus, nicht automatisch eine Löschung. Sind die Daten unrichtig, berichtigt der Verantwortliche sie nach Artikel 16."
+    b: "Die normale Nutzung fortzusetzen vereitelt den Zweck der Einschränkung, während die Richtigkeit geprüft wird."
+    c: "Ein Betriebsrat entscheidet nicht über Betroffenenrechte. Der Verantwortliche entscheidet, wie er auf die Anfrage antwortet."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

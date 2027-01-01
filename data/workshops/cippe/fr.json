@@ -1,0 +1,164 @@
+[
+  [
+    "La liste marketing achetée",
+    "Un détaillant de bricolage achète 5 000 adresses électroniques à un organisateur de salon et prépare une campagne promotionnelle. Le responsable CRM veut aussi considérer la liste achetée comme un consentement pour les analyses ultérieures. Corrigez les deux décisions avant le début de la campagne.",
+    [
+      [
+        "cippe-q-0115",
+        "Base pour le premier courriel",
+        "Envoyer car la liste a été achetée dans l'Union européenne",
+        "Obtenir le consentement préalable de chaque abonné pour la prospection par courrier électronique et confirmer une base légale",
+        "S'appuyer sur l'intérêt légitime pour le premier courriel",
+        "La prospection par courrier électronique auprès des personnes physiques exige un consentement préalable, et le RGPD exige aussi une base légale.",
+        "La directive ePrivacy exige un consentement préalable pour la prospection par courrier électronique auprès des personnes physiques, et le RGPD exige une base légale. L'achat d'une liste ne fournit ni l'un ni l'autre."
+      ],
+      [
+        "cippe-q-0060",
+        "Base pour la prospection après une commande en ligne",
+        "L'exécution du contrat, puisque le client a déjà acheté",
+        "Le consentement ou l'intérêt légitime, car la prospection n'est pas nécessaire à l'exécution du contrat de commande",
+        "Les intérêts vitaux, car la boutique a besoin de ventes répétées",
+        "Demandez si le courriel est nécessaire pour livrer la commande.",
+        "La prospection est une finalité distincte de la livraison de la commande, donc l'exécution du contrat ne la couvre pas. Le consentement ou l'intérêt légitime peuvent la couvrir, sous les conditions habituelles."
+      ]
+    ]
+  ],
+  [
+    "Décisions de notification de violation",
+    "Le mercredi à 9 h, un détaillant en ligne découvre un compartiment de stockage mal configuré qui expose des dossiers de commande clients. La même semaine, une université signale le vol d'un ordinateur portable chiffré contenant des copies d'examen. Décidez les obligations de notification et d'enregistrement.",
+    [
+      [
+        "cippe-q-0031",
+        "Notification à l'autorité de contrôle",
+        "Notifier dans les 30 jours suivant l'incident",
+        "Notifier l'autorité de contrôle sans délai injustifié et, lorsque c'est possible, dans les 72 heures suivant la prise de connaissance",
+        "Attendre le rapport d'investigation avant tout contact",
+        "L'article 33 fixe 72 heures à compter de la prise de connaissance.",
+        "L'article 33 exige une notification sans délai injustifié et, lorsque c'est possible, dans les 72 heures après que le responsable du traitement a pris connaissance de la violation."
+      ],
+      [
+        "cippe-q-0033",
+        "Informer les étudiants au sujet de l'ordinateur portable",
+        "Prévenir immédiatement chaque étudiant parce que des données personnelles sont concernées",
+        "Aucune communication n'est requise lorsque les données étaient fortement chiffrées et que la clé n'a pas été compromise",
+        "Prévenir seulement l'autorité de contrôle et jamais les étudiants",
+        "Vérifiez le seuil de risque élevé de l'article 34 et l'exception de chiffrement.",
+        "L'article 34 n'exige une communication que si la violation est susceptible d'engendrer un risque élevé. Des données chiffrées dont la clé n'est pas compromise atteignent rarement ce seuil."
+      ]
+    ]
+  ],
+  [
+    "Analyse des transferts pour un support américain",
+    "Un fabricant allemand stocke des données RH chez un fournisseur de logiciels basé aux États-Unis dont l'équipe d'assistance lit les tickets depuis l'Inde. Une agence fédérale américaine envoie aussi une ordonnance écrite visant des enregistrements dans le cloud. Corrigez l'analyse des transferts.",
+    [
+      [
+        "cippe-q-0038",
+        "Ensemble contractuel pour l'accès du support",
+        "Un contrat de sous-traitance au titre de l'article 28 suffit à lui seul",
+        "Un contrat de sous-traitance au titre de l'article 28 et un outil de transfert du chapitre V pour l'accès du support",
+        "Une mention dans la politique de confidentialité informant les employés du fournisseur",
+        "L'accès depuis un pays tiers constitue un transfert.",
+        "Le fournisseur a besoin d'un contrat de l'article 28, et l'accès à distance depuis l'extérieur de l'EEE exige aussi une décision d'adéquation ou des garanties de l'article 46."
+      ],
+      [
+        "cippe-q-0078",
+        "Réponse à l'ordonnance de l'agence américaine",
+        "Communiquer immédiatement car une décision de justice est contraignante partout",
+        "Vérifier si un accord international, comme un traité d'entraide judiciaire, s'applique avant de reconnaître l'ordonnance",
+        "Ignorer l'ordonnance car le RGPD s'applique aux données",
+        "L'article 48 encadre les ordonnances de pays tiers.",
+        "L'article 48 dispose qu'une décision judiciaire ou administrative d'un pays tiers n'est exécutoire que si elle repose sur un accord international en vigueur, et elle n'autorise pas à elle seule la communication."
+      ]
+    ]
+  ],
+  [
+    "Corriger une bannière de consentement aux cookies",
+    "Le site d'un détaillant de cyclisme affiche une bannière avec un compte à rebours, des cookies analytiques précochés et un petit lien de refus. Sa campagne programmatique partage aussi des audiences avec plusieurs fournisseurs. Corrigez la conception du consentement.",
+    [
+      [
+        "cippe-q-0118",
+        "Cookies analytiques sur la bannière",
+        "L'intérêt légitime couvre l'analyse, donc aucun consentement n'est nécessaire",
+        "Les cookies analytiques non essentiels exigent un consentement préalable, et l'intérêt légitime ne le remplace pas",
+        "Un avis dans la bannière suffit si l'utilisateur continue de faire défiler la page",
+        "L'article 5, paragraphe 3, de la directive ePrivacy s'applique.",
+        "Le stockage ou l'accès à des informations sur l'équipement terminal exige un consentement préalable pour les finalités non essentielles ; la base RGPD ne supprime pas cette exigence."
+      ],
+      [
+        "cippe-q-0119",
+        "Chaîne de consentement pour la campagne programmatique",
+        "La bannière du site couvre chaque fournisseur et destinataire de la chaîne",
+        "Nommer chaque fournisseur et destinataire et recueillir un consentement spécifique pour chacun, ou arrêter le partage",
+        "L'agence peut s'appuyer sur l'intérêt légitime pour ses propres balises",
+        "Vérifiez à qui le consentement a été donné.",
+        "Le consentement donné au site d'actualités ne couvrait ni les fournisseurs de l'agence ni les destinataires supplémentaires ; la chaîne se rompt à cet endroit."
+      ]
+    ]
+  ],
+  [
+    "Surveillance et DLP avant lancement",
+    "Une banque veut enregistrer en continu les appels et les écrans du personnel des agences pour détecter la fraude. L'outil de prévention des pertes de données d'un hôpital capture des captures d'écran lorsque des règles de mots-clés se déclenchent, et un responsable demande de les réutiliser pour le contrôle des présences. Corrigez les étapes préalables.",
+    [
+      [
+        "cippe-q-0110",
+        "Avant le lancement de la surveillance bancaire",
+        "L'annoncer dans le manuel de l'employé et commencer l'enregistrement",
+        "Réaliser une analyse d'impact documentée couvrant la finalité, la nécessité, la proportionnalité, les alternatives et les garanties",
+        "Demander à chaque employé de signer un formulaire de consentement et commencer",
+        "La surveillance continue présente un risque élevé.",
+        "La surveillance continue des appels et des écrans est susceptible d'engendrer un risque élevé ; une AIPD est requise avant le début du traitement."
+      ],
+      [
+        "cippe-q-0106",
+        "Réutilisation des captures DLP pour les présences",
+        "Partager les captures avec les RH car l'employeur possède l'outil",
+        "Refuser ; les données de sécurité ne doivent pas être réutilisées pour les présences sans nouvelle finalité ni analyse juridique",
+        "Conserver les captures indéfiniment au cas où elles seraient utiles",
+        "La limitation des finalités s'applique aux données collectées par un outil de sécurité.",
+        "Les captures ont été collectées à des fins de sécurité. Les réutiliser pour les présences exige une finalité compatible ou une nouvelle base légale, ainsi qu'une nouvelle analyse de transparence."
+      ]
+    ]
+  ],
+  [
+    "Plateforme d'analyse transfrontalière",
+    "Un détaillant en ligne néerlandais avec un entrepôt en Pologne et des clients dans toute l'Union lance une plateforme d'analyse qui profile les clients, utilise un fournisseur cloud américain dont le fournisseur d'analyse envoie des données à un sous-traitant au Vietnam, et déploie un modèle d'IA qui note les candidats. Le chiffre d'affaires mondial annuel du détaillant est de 600 millions d'EUR. Le conseil demande un plan de conformité couvrant les transferts, l'AIPD, l'autorité chef de file et les amendes.",
+    [
+      [
+        "cippe-q-0076",
+        "Transfert vers le fournisseur d'analyse américain",
+        "La décision du cadre couvre le fournisseur et ses sous-traitants dans n'importe quel pays",
+        "La décision du cadre couvre le transfert vers la société américaine participante, mais le transfert ultérieur vers le Vietnam est distinct",
+        "La décision du cadre n'est pas une décision d'adéquation, donc des clauses contractuelles types restent requises pour le transfert vers les États-Unis",
+        "Vérifiez qui est certifié et où vont ensuite les données.",
+        "La Commission a adopté une décision d'adéquation pour le cadre de protection des données UE-États-Unis, de sorte que les données peuvent circuler vers les sociétés américaines participantes. L'article 44 applique toujours le chapitre V au transfert ultérieur vers le sous-traitant au Vietnam."
+      ],
+      [
+        "cippe-q-0126",
+        "Avant le lancement du modèle de notation IA",
+        "Réaliser seulement un audit des biais et publier la logique de notation",
+        "Réaliser une analyse d'impact relative à la protection des données, demander l'avis du DPO et traiter les risques",
+        "Notifier l'autorité de contrôle et attendre 30 jours pour son approbation",
+        "Les déclencheurs de l'article 35 incluent l'évaluation automatisée systématique et étendue.",
+        "L'article 35 exige une AIPD avant un traitement utilisant de nouvelles technologies et susceptible d'engendrer un risque élevé, notamment une évaluation systématique et étendue fondée sur un traitement automatisé. L'article 35, paragraphe 2, exige l'avis du DPO."
+      ],
+      [
+        "cippe-q-0096",
+        "Autorité chef de file pour une réclamation",
+        "L'autorité polonaise car l'entrepôt se trouve en Pologne",
+        "L'autorité néerlandaise, car l'établissement principal du détaillant est aux Pays-Bas",
+        "L'autorité de chaque pays client agissant seule",
+        "L'établissement principal détermine l'autorité chef de file.",
+        "Lorsque le traitement est transfrontalier, l'autorité de contrôle de l'établissement principal agit comme autorité chef de file."
+      ],
+      [
+        "cippe-q-0100",
+        "Amende maximale pour l'infraction",
+        "20 millions d'EUR car c'est le plafond fixe",
+        "24 millions d'EUR, car 4 pour cent de 600 millions d'EUR dépasse le plancher de 20 millions d'EUR",
+        "12 millions d'EUR, car l'échelle est réduite de moitié pour une première infraction",
+        "Comparez le montant fixe avec le pourcentage du chiffre d'affaires.",
+        "Pour le niveau supérieur, le maximum est le plus élevé entre 20 millions d'EUR et 4 pour cent du chiffre d'affaires mondial annuel. Quatre pour cent de 600 millions d'EUR font 24 millions d'EUR."
+      ]
+    ]
+  ]
+]

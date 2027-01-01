@@ -1,0 +1,24 @@
+id: cippe-q-0116
+exam: cippe
+lang: fr
+scenario: "Un magasin d'équipement cycliste a collecté les adresses e-mail de ses clients lors du paiement en ligne pour envoyer les confirmations de commande. Il veut maintenant envoyer à ces clients un e-mail sur une nouvelle gamme de casques sans demander un nouveau consentement. Lors du paiement, l'information sur la protection des données ne mentionnait le marketing que dans une note de bas de page, et aucune option de refus distincte n'était proposée."
+question: "Quelle condition le magasin doit-il remplir pour s'appuyer sur l'opt-in doux de la directive ePrivacy ?"
+options:
+- id: a
+  text: "Les e-mails peuvent faire la publicité de produits de tout fournisseur du réseau de fidélité du magasin, à condition qu'un lien de désinscription clair figure dans chaque message et que le client ait accepté lors du paiement."
+- id: b
+  text: "L'adresse doit provenir d'une vente, promouvoir les produits similaires propres au magasin, et offrir une possibilité claire, gratuite et simple de s'opposer lors de la collecte et dans chaque message."
+- id: c
+  text: "Le client doit avoir ouvert au moins un e-mail marketing précédent du magasin avant le début de la nouvelle campagne."
+- id: d
+  text: "Le magasin doit obtenir l'approbation préalable de son autorité de contrôle pour la liste de prospection clients avant le premier message."
+explanation:
+  correct: "L'article 13, paragraphe 2 de la directive ePrivacy permet l'opt-in doux lorsque des coordonnées électroniques sont obtenues auprès d'un client dans le cadre d'une vente, que l'expéditeur propose ses propres produits ou services similaires et que le client reçoit une possibilité claire et distincte de refuser, gratuitement et par un moyen simple, au moment de la collecte des coordonnées et dans chaque message."
+  wrong:
+    a: "L'opt-in doux est limité aux produits ou services similaires propres à l'expéditeur. Il ne couvre pas les produits d'autres fournisseurs d'un réseau de fidélité."
+    c: "Ouvrir un e-mail antérieur n'est pas une condition de l'opt-in doux. La règle dépend du contexte de la vente, des produits similaires et de la possibilité de s'opposer."
+    d: "L'opt-in doux n'exige pas d'approbation d'une autorité de contrôle. L'expéditeur a toujours besoin d'une base juridique au titre du RGPD et doit respecter les oppositions."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

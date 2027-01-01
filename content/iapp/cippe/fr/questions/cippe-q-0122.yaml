@@ -1,0 +1,24 @@
+id: cippe-q-0122
+exam: cippe
+lang: fr
+scenario: "L'accord de traitement des données d'un prestataire de paie avec son client comprend une autorisation écrite générale pour les sous-traitants ultérieurs. Le prestataire prévoit de déplacer les calculs de paie vers un nouveau sous-traitant ultérieur dans un autre État membre et n'a pas encore informé le client."
+question: "Que doit faire le prestataire au titre de l'article 28 ?"
+options:
+- id: a
+  text: "Informer le client de l'ajout envisagé et lui donner la possibilité de s'y opposer avant le changement."
+- id: b
+  text: "Obtenir une nouvelle autorisation écrite spécifique de chaque client concerné avant chaque changement de sous-traitant ultérieur."
+- id: c
+  text: "Demander à l'autorité de contrôle d'approuver le nouveau sous-traitant ultérieur pour le compte du client avant le changement."
+- id: d
+  text: "Transférer la responsabilité du nouveau sous-traitant ultérieur au client au titre de l'accord existant avant le changement."
+explanation:
+  correct: "L'article 28, paragraphe 2 permet une autorisation écrite générale, mais dans ce cas le sous-traitant doit informer le responsable du traitement de toute modification prévue qui ajoute ou remplace un sous-traitant ultérieur, en lui donnant la possibilité de s'y opposer. Les mêmes obligations doivent ensuite être imposées au nouveau sous-traitant ultérieur."
+  wrong:
+    b: "Une autorisation écrite générale est expressément permise. L'autorisation spécifique est la voie alternative, pas une exigence supplémentaire qui s'ajoute à une autorisation générale."
+    c: "L'autorité de contrôle n'approuve pas les sous-traitants ultérieurs individuels du contrat d'un responsable du traitement. C'est une question entre responsable du traitement et sous-traitant."
+    d: "L'article 28, paragraphe 4 maintient le sous-traitant initial entièrement responsable envers le responsable du traitement de l'exécution du sous-traitant ultérieur. La responsabilité ne peut pas être reportée sur le client."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

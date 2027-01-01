@@ -1,0 +1,24 @@
+id: cippe-q-0108
+exam: cippe
+lang: de
+scenario: "Ein Einzelhändler lässt 400 Beschäftigte in der Zentrale persönliche Telefone für dienstliche E-Mails und Freigaben nutzen. Die IT schlägt Mobile Device Management vor, das jede installierte App sehen und bei Verlust das gesamte Telefon löschen kann."
+question: "Welche Änderung passt am besten zu Datenminimierung und Datenschutz durch Technikgestaltung?"
+options:
+- id: a
+  text: "Die vollständige Gerätelöschung behalten, aber eine Warnung in die IT-Richtlinie aufnehmen und neue Beschäftigte in ihrer ersten Woche informieren."
+- id: b
+  text: "Die vollständige App-Liste erheben, sie aber nach zwölf Monaten automatisch löschen."
+- id: c
+  text: "Ein Arbeitsprofil mit selektiver Löschung dienstlicher Daten nutzen und nur Informationen zur Gerätekonformität erheben."
+- id: d
+  text: "Beschäftigte vor der Registrierung ein Einwilligungsformular unterschreiben lassen, das die vollständige Löschung und die App-Erhebung erlaubt."
+explanation:
+  correct: "Ein Arbeitsprofil hält persönliche Apps außerhalb der Kontrolle des Arbeitgebers, eine selektive Löschung entfernt nur dienstliche Daten, und Konformitätsdaten sind das Minimum, um zu bestätigen, dass das Gerät den Standard erfüllt."
+  wrong:
+    a: "Eine Warnung an Beschäftigte verringert weder die Erhebung noch die Wirkung der Löschung persönlicher Fotos und Nachrichten. Das Design sollte den Eingriff zuerst vermeiden."
+    b: "Die vollständige App-Liste zu erheben ist weiterhin unnötige Erhebung personenbezogener Daten über die Beschäftigten, und eine zwölfmonatige Aufbewahrung behebt die Erhebung nicht."
+    d: "Die Einwilligung macht eine übermäßige Erhebung nicht verhältnismäßig, und die Einwilligung in einem Arbeitsverhältnis ist ein schwacher Beleg für eine freie Wahl."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

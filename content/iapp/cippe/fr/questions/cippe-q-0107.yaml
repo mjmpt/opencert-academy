@@ -1,0 +1,24 @@
+id: cippe-q-0107
+exam: cippe
+lang: fr
+scenario: "Un opérateur mobile reçoit un courriel d'un agent de police demandant les détails d'appels d'un abonné pour une enquête sur une fraude. Aucune ordonnance de tribunal ni avis légal n'est joint, seulement un numéro d'incident."
+question: "Que doit vérifier l'opérateur avant de divulguer les enregistrements ?"
+options:
+- id: a
+  text: "Si l'abonné a déjà consenti à la divulgation des détails d'appels dans le contrat de service mobile et la notice de confidentialité."
+- id: b
+  text: "Si le droit national adopté au titre de l'article 15(1) de la directive ePrivacy autorise légalement la divulgation."
+- id: c
+  text: "Si l'adresse de courriel de l'agent paraît officielle et si le numéro d'incident suit le format policier habituel."
+- id: d
+  text: "Si la base des intérêts légitimes du RGPD couvre la coopération avec les enquêtes de police."
+explanation:
+  correct: "Les communications et les données de trafic sont confidentielles au titre de l'article 5 de la directive ePrivacy, et la divulgation est interdite sauf consentement de l'utilisateur ou autorisation du droit national au titre de l'article 15(1). Un instrument juridique vérifié est nécessaire, pas seulement un courriel."
+  wrong:
+    a: "Une clause contractuelle générale ou une notice de confidentialité ne valent pas consentement de l'abonné pour cette divulgation, et le consentement n'est pas la voie sur laquelle un fournisseur doit s'appuyer pour une demande de police."
+    c: "Vérifier le format du courriel est une étape de sécurité, mais elle n'établit pas de base juridique. L'autorité et l'instrument juridique doivent être vérifiés par un canal officiel."
+    d: "Les intérêts légitimes ne peuvent pas primer sur la règle de confidentialité ePrivacy. Le fournisseur a besoin de l'autorisation légale qui satisfait à l'article 15(1) et au droit national."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0093
+exam: cippe
+lang: fr
+scenario: "Une autorité de contrôle audite un détaillant et constate que son équipe de service client conserve des pièces d'identité numérisées pendant trois ans sans règle de conservation. L'autorité veut obliger le détaillant à modifier cette pratique dans un délai de 60 jours."
+question: "Quel pouvoir de l'article 58 permet à l'autorité d'ordonner au détaillant de mettre ses traitements en conformité ?"
+options:
+- id: a
+  text: "Le pouvoir d'enquête de réaliser un audit de protection des données."
+- id: b
+  text: "Le pouvoir d'autorisation d'approuver des clauses contractuelles types."
+- id: c
+  text: "Le pouvoir de conseil de rendre un avis au parlement national ou au gouvernement sur les questions de protection des données."
+- id: d
+  text: "Le pouvoir correctif d'ordonner au responsable du traitement de mettre les opérations de traitement en conformité."
+explanation:
+  correct: "L'article 58(2)(d) donne aux autorités de contrôle le pouvoir correctif d'ordonner à un responsable du traitement ou à un sous-traitant de mettre les opérations de traitement en conformité, en précisant le cas échéant les modalités et le délai."
+  wrong:
+    a: "Un audit est un pouvoir d'enquête au titre de l'article 58(1)(b). Il produit des constats ; ce n'est pas l'injonction qui fixe le délai de mise en conformité."
+    b: "Approuver des clauses contractuelles types est un pouvoir d'autorisation au titre de l'article 58(3)(g), utilisé pour les outils de transfert, pas pour ordonner une correction de conservation."
+    c: "Rendre des avis à un parlement est un pouvoir de conseil au titre de l'article 58(3)(b). Il ne lie pas le détaillant."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

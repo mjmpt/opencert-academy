@@ -1,0 +1,24 @@
+id: cippe-q-0053
+exam: cippe
+lang: de
+scenario: "Ein Versorgungsunternehmen nutzt intelligente Zählerstände, um Kunden abzurechnen, wie es die Energieregeln verlangen. Sein Analyseteam nutzt die Stände außerdem, um Haushalte zu markieren, die Waschmaschinen spät abends laufen lassen, und das Unternehmen sendet diesen Haushalten einen Flyer zu einem Nachttarif. Die Datenschutzerklärung nennt Abrechnung und Serviceverbesserung. Ein Kunde beschwert sich, das Unternehmen beobachte den Tagesablauf des Haushalts."
+question: "Welcher Grundsatz erklärt am besten, warum die Nutzung der Zählerdaten durch das Unternehmen ein Problem sein kann, obwohl eine Rechtsgrundlage besteht?"
+options:
+- id: a
+  text: "Speicherbegrenzung, weil die Stände nur für die Abrechnung nötig sind und nach jeder Rechnungserstellung gelöscht werden sollten."
+- id: b
+  text: "Treu und Glauben, weil die Nutzung über das hinausgehen kann, was Kunden von einer Abrechnungsbeziehung vernünftigerweise erwarten."
+- id: c
+  text: "Datenminimierung, weil die Zählerstände automatisch ohne manuelle Eingabe des Kunden erhoben werden."
+- id: d
+  text: "Richtigkeit, weil der Tarifflyer falsche Preise enthalten kann und die Zählerstände veraltet sein können."
+explanation:
+  correct: "Artikel 5(1)(a) verlangt, dass die Verarbeitung rechtmäßig, nach Treu und Glauben und transparent erfolgt. Treu und Glauben betrachtet, wie die Verarbeitung auf Einzelpersonen wirkt und was sie vernünftigerweise erwarten konnten. Abrechnungsdaten zu nutzen, um den Tagesablauf eines Haushalts zu beobachten und ihm einen Tarif zu vermarkten, kann gegen Treu und Glauben verstoßen, obwohl die Abrechnungsgrundlage gültig ist."
+  wrong:
+    a: "Die Speicherbegrenzung betrifft, wie lange Daten aufbewahrt werden. Das Szenario nennt keine Aufbewahrungsfrist, und die Beschwerde betrifft die Wiederverwendung der Stände, nicht die Dauer der Speicherung."
+    c: "Minimierung betrifft, ob die Daten angemessen und nötig sind. Die Stände sind für die Abrechnung nötig. Das Problem ist ihre Wiederverwendung, nicht ihre Erhebung."
+    d: "Richtigkeit betrifft, ob Datensätze für den Zweck korrekt sind. Sie behandelt nicht die Marketingnutzung der Stände."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

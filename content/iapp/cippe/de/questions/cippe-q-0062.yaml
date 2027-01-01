@@ -1,0 +1,24 @@
+id: cippe-q-0062
+exam: cippe
+lang: de
+scenario: "Eine kommunale Wohnungsbehörde möchte Kameras in einem gemeinsamen Hof installieren, um Vandalismus abzuschrecken. Das Rechtsteam schlägt vor, sich auf berechtigte Interessen zu stützen, weil die Behörde ein klares Interesse am Schutz von Eigentum und der Sicherheit der Bewohner hat."
+question: "Welche Aussage über die vorgeschlagene Grundlage ist richtig?"
+options:
+- id: a
+  text: "Berechtigte Interessen stehen zur Verfügung, weil die Behörde ein klares und gegenwärtiges Interesse an der Verringerung von Vandalismus und dem Schutz der Bewohner hat und zeigen kann, dass die Kameras nötig sind."
+- id: b
+  text: "Berechtigte Interessen stehen einer Behörde bei der Wahrnehmung ihrer Aufgaben nicht zur Verfügung, daher braucht die Behörde eine gesetzliche Grundlage oder eine andere Grundlage nach Artikel 6."
+- id: c
+  text: "Berechtigte Interessen stehen zur Verfügung, wenn die Behörde eine Abwägung abschließt und das Ergebnis vor der Installation der Kameras festhält."
+- id: d
+  text: "Berechtigte Interessen stehen nur zur Verfügung, wenn die Kameras Bilder ohne Ton aufnehmen und die Aufnahmen nicht länger als dreißig Tage aufbewahrt werden."
+explanation:
+  correct: "Artikel 6(1) bestimmt, dass die Grundlage berechtigter Interessen Behörden bei der Wahrnehmung ihrer Aufgaben nicht zur Verfügung steht. Eine Wohnungsbehörde, die als öffentliche Stelle handelt, braucht eine gesetzliche Grundlage, etwa eine Aufgabe im öffentlichen Interesse, oder eine andere Grundlage nach Artikel 6."
+  wrong:
+    a: "Ein klares Interesse ist für berechtigte Interessen nötig, beseitigt aber nicht den Ausschluss für Behörden."
+    c: "Eine Abwägung ist nötig, wo die Grundlage verfügbar ist, aber die Behörde kann sie nicht für die Verarbeitung bei der Wahrnehmung ihrer Aufgaben nutzen."
+    d: "Ton ist nicht der Maßstab. Der Ausschluss hängt davon ab, wer verarbeitet und ob die Verarbeitung bei der Wahrnehmung einer öffentlichen Aufgabe erfolgt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

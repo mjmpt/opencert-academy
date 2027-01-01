@@ -1,0 +1,24 @@
+id: cippe-q-0072
+exam: cippe
+lang: de
+scenario: "Ein niederländischer Verlag sendet Abonnentendaten an einen Auftragsverarbeiter in Toronto. Der Auftragsverarbeiter plant, ein Supportteam in einem Land außerhalb des EWR die Datensätze aus der Ferne öffnen zu lassen."
+question: "Welche Aussage beschreibt die Lage nach Kapitel V für den Zugriff des Supportteams?"
+options:
+- id: a
+  text: "Weiterübermittlungen und Fernzugriffe aus einem Drittland müssen ebenfalls Kapitel V erfüllen."
+- id: b
+  text: "Kapitel V gilt nur für die erste Übermittlung nach Toronto."
+- id: c
+  text: "Fernzugriff ist keine Übermittlung, weil keine Daten per Dateitransfer gesendet werden."
+- id: d
+  text: "Kapitel V gilt nur, wenn die Daten außerhalb des EWR gespeichert sind."
+explanation:
+  correct: "Artikel 44 wendet Kapitel V auf Übermittlungen an und erfasst ausdrücklich Weiterübermittlungen aus einem Drittland an ein weiteres Drittland. Die drei kumulativen Kriterien im Leitfaden der EDSA für kleine Unternehmen umfassen die Verfügbarmachung personenbezogener Daten für eine andere Organisation außerhalb des EWR, daher liegt der Fernzugriff durch ein Supportteam in einem Drittland in Kapitel V."
+  wrong:
+    b: "Artikel 44 erfasst Weiterübermittlungen und die Verfügbarmachung von Daten für eine andere Organisation, nicht nur die erste Übermittlung."
+    c: "Die Kriterien der EDSA umfassen die Offenlegung durch Übermittlung oder die sonstige Verfügbarmachung personenbezogener Daten. Ein Dateitransfer ist nicht erforderlich."
+    d: "Der Speicherort ist nicht der Test. Der Zugriff auf die Daten aus einem Drittland genügt, um Kapitel V auszulösen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

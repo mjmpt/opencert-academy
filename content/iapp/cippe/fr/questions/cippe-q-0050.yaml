@@ -1,0 +1,24 @@
+id: cippe-q-0050
+exam: cippe
+lang: fr
+scenario: "Une application d’apprentissage des langues propose son service directement à des enfants sur la base du consentement de l’article 6, paragraphe 1, point a). Elle opère dans plusieurs États membres et veut un seul parcours d’inscription pour tous les utilisateurs âgés de 13 à 17 ans."
+question: "Quelle approche est conforme à l’article 8?"
+options:
+- id: a
+  text: "Fixer l’âge par défaut à 16 ans, vérifier l’âge inférieur retenu par chaque État membre et vérifier le consentement parental en dessous de cet âge."
+- id: b
+  text: "Traiter tout utilisateur de moins de 18 ans comme un enfant et exiger un consentement parental vérifié dans chaque État membre où l’application est proposée."
+- id: c
+  text: "Accepter le consentement auto-déclaré de tout utilisateur âgé de 13 ans ou plus, car 13 est l’âge minimum fixé par le RGPD."
+- id: d
+  text: "Demander à l’enfant de confirmer à l’écran qu’un parent est d’accord, sans autre vérification de l’identité du parent."
+explanation:
+  correct: "L’article 8 fixe à 16 ans l’âge par défaut pour le consentement aux services de la société de l’information proposés directement à un enfant. Les États membres peuvent l’abaisser mais pas en dessous de 13 ans, et le responsable du traitement doit déployer des efforts raisonnables pour vérifier le consentement parental en dessous de l’âge applicable."
+  wrong:
+    b: "L’article 8 retient 16 ans par défaut, pas 18 ans, et les États membres peuvent fixer un âge inférieur."
+    c: "13 ans est l’âge le plus bas qu’un État membre peut adopter, pas un âge de consentement valable dans toute l’Union pour tous les enfants."
+    d: "L’article 8, paragraphe 2, exige des efforts raisonnables pour vérifier le consentement parental, une auto-confirmation ne suffit donc pas."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

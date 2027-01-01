@@ -1,0 +1,24 @@
+id: cippe-q-0075
+exam: cippe
+lang: de
+scenario: "Ein europäisches Fintech will Kundendaten an einen Auftragsverarbeiter in einem Land ohne Angemessenheitsbeschluss senden. Der Auftragsverarbeiter gehört einem Branchenverband an, dessen Verhaltenskodex nach Artikel 40 genehmigt wurde. Der Auftragsverarbeiter sagt, der Kodex allein genüge."
+question: "Was ist zusätzlich nötig, um den Kodex als Übermittlungsinstrument zu nutzen?"
+options:
+- id: a
+  text: "Eine Genehmigung der Europäischen Kommission für jede einzelne Übermittlung."
+- id: b
+  text: "Ein neuer Angemessenheitsbeschluss, der den Sektor des Auftragsverarbeiters abdeckt."
+- id: c
+  text: "Bindende und durchsetzbare Verpflichtungen des Auftragsverarbeiters, die Garantien anzuwenden."
+- id: d
+  text: "Die Einwilligung jedes Kunden in die Übermittlung, jährlich erneuert."
+explanation:
+  correct: "Artikel 46(2)(e) erlaubt einen genehmigten Verhaltenskodex nach Artikel 40, aber nur, wenn der Verantwortliche oder Auftragsverarbeiter im Drittland sich bindend und durchsetzbar verpflichtet, diese Garantien anzuwenden, auch zu den Rechten der betroffenen Person. Artikel 46(1) verlangt außerdem, dass durchsetzbare Rechte der betroffenen Person und wirksame Rechtsbehelfe verfügbar sind."
+  wrong:
+    a: "Instrumente in Artikel 46(2), einschließlich Verhaltenskodizes, brauchen keine besondere Genehmigung einer Aufsichtsbehörde, und die Kommission genehmigt keine einzelnen Übermittlungen."
+    b: "Ein Angemessenheitsbeschluss ist ein separater Weg nach Artikel 45. Ein Verhaltenskodex schafft keinen, und ein sektoraler Beschluss darf nicht unterstellt werden."
+    d: "Die Einwilligung ist eine Ausnahme nach Artikel 49. Sie ist nicht die Bedingung, die an einen Verhaltenskodex als Übermittlungsinstrument geknüpft ist."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

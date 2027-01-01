@@ -1,0 +1,24 @@
+id: cippe-q-0126
+exam: cippe
+lang: de
+scenario: "Ein Versicherer plant, ein neues maschinelles Lernmodell einzusetzen, das Antragsteller anhand von Gesundheits- und Lebensstilsignalen bewertet und automatisch ihre Prämie festlegt. Das Modell nutzt neue Datenquellen und gilt für jeden Antragsteller im Land. Das Projektteam fragt, was vor dem Start geschehen muss."
+question: "Welchen Schritt verlangt Artikel 35 vor Beginn der Verarbeitung?"
+options:
+- id: a
+  text: "Die Aufsichtsbehörde benachrichtigen und 30 Tage auf ihre förmliche Genehmigung warten, bevor das Modell live geht."
+- id: b
+  text: "Von jedem Antragsteller ausdrückliche Einwilligung einholen, bevor die automatisierte Prämienentscheidung auf ihn angewendet wird."
+- id: c
+  text: "Einen Bias-Audit der Trainingsdaten durchführen und die Scoring-Logik des Modells auf der Unternehmenswebsite veröffentlichen."
+- id: d
+  text: "Eine Datenschutz-Folgenabschätzung durchführen, den Rat des DSB einholen und die Risiken behandeln."
+explanation:
+  correct: "Artikel 35 Absatz 1 verlangt eine Datenschutz-Folgenabschätzung vor einer Verarbeitung, die neue Technologien nutzt und wahrscheinlich ein hohes Risiko verursacht. Artikel 35 Absatz 3 Buchstabe a erfasst systematische und umfassende Bewertung auf Grundlage automatisierter Verarbeitung, einschließlich Profiling, mit Entscheidungen, die rechtliche oder ähnlich erhebliche Wirkung haben. Artikel 35 Absatz 2 verlangt, dass der Verantwortliche den Rat des DSB einholt."
+  wrong:
+    a: "Die vorherige Konsultation der Aufsichtsbehörde nach Artikel 36 gilt nur, wenn die Bewertung ein verbleibendes hohes Risiko zeigt, das die Maßnahmen nicht verringern. Sie ist nicht der erste Schritt nach Artikel 35."
+    b: "Ausdrückliche Einwilligung ist ein möglicher Weg für eine Entscheidung nach Artikel 22, ersetzt aber nicht die Folgenabschätzung nach Artikel 35 oder die Bedingung nach Artikel 9 für Gesundheitsdaten."
+    c: "Ein Bias-Audit und veröffentlichte Logik können die Rechenschaftspflicht unterstützen, sind aber nicht der besondere vorherige Schritt, den Artikel 35 verlangt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

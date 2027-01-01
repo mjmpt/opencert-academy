@@ -1,0 +1,24 @@
+id: cippe-q-0052
+exam: cippe
+lang: fr
+scenario: "Une librairie régionale a collecté les noms, les adresses de livraison et les historiques de commandes de ses clients pour traiter des commandes en ligne. Le responsable marketing propose maintenant d'utiliser les mêmes dossiers pour entraîner un modèle qui recommande des livres à chaque client, et demande si la collecte d'origine couvre le nouvel usage."
+question: "Que doit évaluer la librairie avant d'utiliser les historiques de commandes pour le modèle de recommandation ?"
+options:
+- id: a
+  text: "Si les clients sont satisfaits de leurs commandes récentes et recommanderaient la librairie à leurs amis."
+- id: b
+  text: "Si le modèle réduira le coût de chaque courriel marketing et augmentera les taux de réponse des campagnes."
+- id: c
+  text: "Si la nouvelle finalité est compatible avec la finalité pour laquelle les données ont été collectées."
+- id: d
+  text: "Si le modèle de recommandation peut être hébergé dans l'Union européenne et consulté par le personnel."
+explanation:
+  correct: "L'article 5(1)(b) exige que les données soient collectées pour des finalités déterminées, explicites et légitimes, et que tout traitement ultérieur reste compatible avec elles. L'article 6(4) énumère les facteurs de l'évaluation de compatibilité, dont le lien entre les finalités, le contexte, la nature des données, les conséquences et les garanties."
+  wrong:
+    a: "La satisfaction des clients est utile commercialement, mais ce n'est pas le test juridique. La question est de savoir si le nouvel usage entre dans la finalité d'origine."
+    b: "Le coût n'est pas un facteur de l'évaluation de compatibilité. Une campagne moins chère ne rend pas licite une finalité incompatible."
+    d: "Le lieu d'hébergement soulève des questions distinctes de sécurité et de transfert. Il ne répond pas à la question de savoir si la nouvelle finalité est autorisée."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0120
+exam: cippe
+lang: de
+scenario: "Eine Einzelhandels-App enthält ein Software Development Kit, das die Werbekennung des Geräts liest und einen gehashten Nutzerschlüssel in den lokalen Speicher des Telefons schreibt. Der Anbieter argumentiert, Artikel 5 Absatz 3 der ePrivacy-Richtlinie gelte nicht, weil die App keine Cookies speichere und der Schlüssel keinen Namen enthalte."
+question: "Wie sollte das Compliance-Team das SDK nach Artikel 5 Absatz 3 und den EDSA-Leitlinien beurteilen?"
+options:
+- id: a
+  text: "Artikel 5 Absatz 3 gilt nur für HTTP-Cookies, daher fällt das SDK erst unter die Regel, wenn es ein Cookie in den Browser schreibt."
+- id: b
+  text: "Artikel 5 Absatz 3 gilt nur, wenn der gespeicherte Schlüssel eine namentlich benannte Person identifiziert, daher fällt ein gehashter Schlüssel nicht unter die Regel."
+- id: c
+  text: "Artikel 5 Absatz 3 umfasst jede Speicherung oder jeden Zugriff auf Endeinrichtungen, einschließlich lokalem Speicher und Gerätekennungen."
+- id: d
+  text: "Artikel 5 Absatz 3 gilt für das SDK nur, wenn die App den Schlüssel auch an einen Werbepartner außerhalb der EU sendet."
+explanation:
+  correct: "Die Leitlinien 2/2023 des EDSA zum technischen Anwendungsbereich von Artikel 5 Absatz 3 bestätigen, dass die Vorschrift nicht auf Cookies beschränkt ist. Sie umfasst das Speichern oder Lesen von Informationen auf Endeinrichtungen durch lokalen Speicher, SDKs, Gerätekennungen und ähnliche Mittel und schützt das Gerät unabhängig davon, ob die Informationen personenbezogene Daten sind."
+  wrong:
+    a: "Artikel 5 Absatz 3 ist technologieneutral. Eine reine Cookie-Betrachtung übersieht lokalen Speicher, SDKs, Pixel und Gerätekennungen."
+    b: "Die Regel verlangt keine namentlich benannte Person. Sie schützt die Endeinrichtung, und ein gehashter Schlüssel, der mit einem Gerät verknüpft ist, liegt weiterhin in ihrem Anwendungsbereich."
+    d: "Die Anwendbarkeit von Artikel 5 Absatz 3 hängt nicht von einer Übermittlung außerhalb der EU ab. Der Gerätezugriff selbst löst die Regel aus."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

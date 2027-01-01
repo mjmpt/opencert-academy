@@ -1,0 +1,24 @@
+id: cippe-q-0014
+exam: cippe
+lang: de
+scenario: "Eine Marketingleiterin sagt dem Datenschutzteam, die DSGVO sei das einzige Datenschutzgesetz, das für die neuen Analyse-Cookies auf der Unternehmenswebsite zähle. Das Datenschutzteam prüft das Cookie-Banner und die folgenden Datenflüsse."
+question: "Welche Antwort beschreibt das Verhältnis zwischen DSGVO und ePrivacy-Richtlinie korrekt?"
+options:
+- id: a
+  text: "Die DSGVO hat die ePrivacy-Richtlinie ersetzt, also hat die Leiterin bei Cookies recht."
+- id: b
+  text: "Nur die ePrivacy-Richtlinie gilt für Cookies; die DSGVO spielt bei Webanalysen keine Rolle."
+- id: c
+  text: "Beide gelten: ePrivacy deckt Endgeräte ab und die DSGVO setzt die allgemeinen Regeln."
+- id: d
+  text: "Keines gilt für Cookies, weil Cookie-Kennungen nach EU-Recht keine personenbezogenen Daten sind."
+explanation:
+  correct: "Artikel 5 Absatz 3 der ePrivacy-Richtlinie verlangt Information und das Recht zur Ablehnung, wenn eine Website Informationen auf dem Endgerät eines Nutzers speichert oder darauf zugreift; das ist die Regel hinter der Cookie-Einwilligung. Die DSGVO gilt daneben für die Verarbeitung personenbezogener Daten, einschließlich Rechtsgrundlage, Transparenz und Rechte."
+  wrong:
+    a: "Die DSGVO hat die ePrivacy-Richtlinie nicht ersetzt. Artikel 95 der DSGVO bestätigt, dass die beiden Instrumente zusammenwirken, wobei die DSGVO keine Pflichten hinzufügt, wo spezifische ePrivacy-Pflichten mit demselben Ziel gelten."
+    b: "Die DSGVO spielt eine Rolle, sobald personenbezogene Daten durch Cookies verarbeitet werden, etwa für Analysen. Sie liefert die allgemeinen Regeln zu Rechtsgrundlage, Transparenz und Betroffenenrechten."
+    d: "Cookie-Kennungen und Online-Kennungen können sich auf eine identifizierbare Person beziehen und damit personenbezogene Daten sein. Die DSGVO gilt für diese Verarbeitung, zusammen mit der ePrivacy-Regel für Endgeräte."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

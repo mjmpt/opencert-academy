@@ -1,0 +1,24 @@
+id: cippe-q-0055
+exam: cippe
+lang: fr
+scenario: "Une société d'autopartage conçoit son formulaire d'inscription. Elle demande le nom, l'adresse, la carte de paiement, si le client a un handicap pour qu'un véhicule accessible puisse être fourni, et l'origine raciale ou ethnique."
+question: "Quel champ est le moins défendable au regard du principe de minimisation des données ?"
+options:
+- id: a
+  text: "L'origine raciale ou ethnique, car le service s'en sert pour adapter des offres marketing locales."
+- id: b
+  text: "L'adresse du domicile, car le service en a besoin pour organiser la prise en charge du véhicule et l'assurance."
+- id: c
+  text: "Le numéro de carte de paiement, car le service en a besoin pour encaisser le paiement et sécuriser chaque réservation."
+- id: d
+  text: "La situation de handicap, car le service peut en avoir besoin pour fournir un véhicule accessible."
+explanation:
+  correct: "L'article 5(1)(c) exige que les données soient adéquates et pertinentes, et pas plus nombreuses que la finalité ne l'exige. L'exemple d'autopartage de la Commission indique que le nom, l'adresse et les données de carte peuvent être nécessaires, et que les informations sur le handicap peuvent être nécessaires pour fournir un véhicule accessible, mais l'origine raciale n'est pas nécessaire au service. Adapter des offres marketing ne la rend pas nécessaire."
+  wrong:
+    b: "Une adresse peut être nécessaire pour la réservation, l'assurance et l'accès au véhicule, elle reste donc dans la finalité."
+    c: "Un numéro de carte est nécessaire pour encaisser le paiement et sécuriser la réservation."
+    d: "La situation de handicap peut être nécessaire pour fournir un véhicule accessible, ce qui est une finalité légitime du service."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

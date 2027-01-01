@@ -1,0 +1,24 @@
+id: cippe-q-0012
+exam: cippe
+lang: de
+scenario: "Eine Trainerin vergleicht die OECD-Datenschutzleitlinien mit der DSGVO in einem Workshop. Sie fragt, welcher Grundsatz aus Artikel 5 die frühe Regel fortsetzt, dass Daten für einen festgelegten Zweck erhoben werden müssen."
+question: "Welcher DSGVO-Grundsatz setzt die Regel der frühen Instrumente fort, dass Daten für einen festgelegten Zweck erhoben werden müssen?"
+options:
+- id: a
+  text: "Die Speicherbegrenzung, die regelt, wie lange Daten aufbewahrt werden."
+- id: b
+  text: "Die Integrität und Vertraulichkeit, die die Sicherheit regelt."
+- id: c
+  text: "Die Datenminimierung, die die Menge der erhobenen Daten regelt."
+- id: d
+  text: "Die Zweckbindung, die den festgelegten Zweck festhält."
+explanation:
+  correct: "Die OECD-Leitlinien verlangten eine Zweckfestlegung, und die Konvention 108 verlangte, Daten für festgelegte Zwecke zu speichern. Artikel 5 Absatz 1 Buchstabe b der DSGVO setzt diese Idee als Zweckbindung fort: Daten müssen für festgelegte, eindeutige und legitime Zwecke erhoben werden."
+  wrong:
+    a: "Die Speicherbegrenzung betrifft, wie lange Daten aufbewahrt werden, nicht warum sie erhoben wurden. Sie ist ein eigener Grundsatz in Artikel 5 Absatz 1 Buchstabe e."
+    b: "Integrität und Vertraulichkeit betreffen die Sicherheit der Verarbeitung. Sie behandeln nicht den Zweck der Erhebung."
+    c: "Die Datenminimierung betrifft, wie viele Daten erhoben werden und ob sie notwendig sind. Sie wirkt zusammen mit der Zweckbindung, ist aber nicht die Regel über festgelegte Zwecke."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

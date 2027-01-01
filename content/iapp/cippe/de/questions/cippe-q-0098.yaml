@@ -1,0 +1,24 @@
+id: cippe-q-0098
+exam: cippe
+lang: de
+scenario: "Eine Behörde stellt fest, dass ein Einzelhändler in einem verbundenen Satz von Verarbeitungsvorgängen gegen seine Transparenzhinweise, seine Aufbewahrungsregel und seine Sicherheitsmaßnahmen verstoßen hat. Die Verstöße fallen unter verschiedene Teile von Artikel 83."
+question: "Wie begrenzt Artikel 83 Absatz 3 die Gesamtgeldbuße?"
+options:
+- id: a
+  text: "Die Behörde addiert den Höchstbetrag für jeden Verstoß und verhängt die Summe."
+- id: b
+  text: "Die Behörde wendet nur den niedrigsten Höchstbetrag an und ignoriert die anderen Verstöße."
+- id: c
+  text: "Die Behörde verhängt eine Geldbuße pro Verstoß, jede begrenzt auf die obere Stufe."
+- id: d
+  text: "Die Gesamtsumme darf den für den schwerwiegendsten Verstoß festgelegten Betrag nicht übersteigen."
+explanation:
+  correct: "Artikel 83 Absatz 3 bestimmt, dass die Gesamtsumme der Geldbuße den für den schwerwiegendsten Verstoß festgelegten Betrag nicht übersteigen darf, wenn ein Verantwortlicher oder Auftragsverarbeiter vorsätzlich oder fahrlässig mehrere Bestimmungen bei denselben oder miteinander verbundenen Verarbeitungsvorgängen verletzt."
+  wrong:
+    a: "Artikel 83 Absatz 3 verhindert die Addition von Höchstbeträgen für verbundene Vorgänge. Die Gesamtsumme ist durch den schwerwiegendsten Verstoß begrenzt, nicht durch die Summe der einzelnen Höchstbeträge."
+    b: "Die Behörde bewertet die Verstöße weiterhin nach Artikel 83 Absatz 2. Artikel 83 Absatz 3 setzt eine Obergrenze; er verlangt nicht, dass die Behörde die anderen Verstöße ignoriert."
+    c: "Artikel 83 Absatz 3 behandelt verbundene Vorgänge als eine begrenzte Gesamtsumme. Er schafft keine getrennten Geldbußen der oberen Stufe für jeden Verstoß."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

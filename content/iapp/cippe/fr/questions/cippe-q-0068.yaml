@@ -1,0 +1,24 @@
+id: cippe-q-0068
+exam: cippe
+lang: fr
+scenario: "Un bureau de prévention de la fraude reçoit des données de transaction de banques et de fournisseurs d'énergie pour examiner des demandes. Informer chaque personne individuellement exigerait de contacter des millions de personnes chaque année. Le bureau publie un résumé de son traitement sur son site web et applique des contrôles d'accès stricts."
+question: "Quelle affirmation décrit correctement l'obligation d'information du bureau au titre de l'article 14 ?"
+options:
+- id: a
+  text: "L'obligation est absolue, le bureau doit donc contacter chaque personne dans le mois suivant la réception des données."
+- id: b
+  text: "L'obligation cesse parce que les données proviennent d'autres organisations et non des personnes concernées."
+- id: c
+  text: "L'obligation incombe aux banques et aux fournisseurs d'énergie qui ont fourni les données."
+- id: d
+  text: "Un effort disproportionné peut dispenser de l'obligation, mais le bureau doit tout de même protéger les droits et publier une notice."
+explanation:
+  correct: "L'article 14(5)(b) prévoit que les paragraphes de l'article 14 ne s'appliquent pas lorsque fournir les informations s'avère impossible ou implique un effort disproportionné, ou lorsque cela rendrait probablement impossible ou entraverait sérieusement les objectifs du traitement. Dans ces cas, le responsable du traitement doit adopter des garanties appropriées pour les droits, libertés et intérêts légitimes de la personne concernée et doit rendre les informations publiques."
+  wrong:
+    a: "L'obligation n'est pas absolue. L'article 14(5) énumère des exceptions, et le délai d'un mois de l'article 14(3)(a) est une limite externe qui s'applique dans un délai raisonnable compte tenu des circonstances."
+    b: "La collecte indirecte est exactement la situation que régit l'article 14. La source des données ne supprime pas l'obligation ; elle ajoute l'exigence d'indiquer la source."
+    c: "Le responsable du traitement qui obtient et utilise les données est soumis à l'obligation de l'article 14. Les banques qui fournissent les données restent responsables du traitement pour leurs propres traitements mais ne déchargent pas le bureau de son obligation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

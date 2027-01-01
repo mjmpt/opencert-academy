@@ -1,0 +1,24 @@
+id: cippe-q-0071
+exam: cippe
+lang: fr
+scenario: "Un fabricant de meubles allemand envoie des données de commande de clients à une filiale située dans un pays pour lequel la Commission européenne a adopté une décision d'adéquation. La filiale traite les données sur les instructions du fabricant."
+question: "Que permet la décision d'adéquation ?"
+options:
+- id: a
+  text: "Le transfert a encore besoin de l'autorisation de l'autorité de contrôle allemande avant de commencer."
+- id: b
+  text: "Le transfert est dispensé des exigences de sécurité et de contrat du RGPD."
+- id: c
+  text: "Le transfert peut avoir lieu sans autorisation spécifique ni garantie de transfert supplémentaire."
+- id: d
+  text: "Le transfert ne peut avoir lieu que si chaque client donne son consentement explicite."
+explanation:
+  correct: "L'article 45(1) prévoit qu'un transfert est autorisé lorsque la Commission a décidé que le pays, le territoire, le secteur ou l'organisation internationale assure un niveau de protection adéquat, et qu'un tel transfert ne nécessite aucune autorisation spécifique. La page de la Commission sur l'adéquation indique que les données peuvent circuler sans qu'aucune garantie supplémentaire ne soit nécessaire."
+  wrong:
+    a: "Une décision d'adéquation supprime le besoin d'autorisation spécifique d'une autorité de contrôle."
+    b: "L'adéquation est une voie de transfert. Le contrat de sous-traitance, les mesures de sécurité et les autres règles du RGPD continuent de s'appliquer au traitement."
+    d: "Le consentement explicite est une dérogation de l'article 49 et n'est pas nécessaire lorsqu'une décision d'adéquation couvre le transfert."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

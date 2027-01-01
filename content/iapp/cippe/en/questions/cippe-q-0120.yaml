@@ -1,0 +1,43 @@
+id: cippe-q-0120
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5C
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A retail app embeds a software development kit that reads the device's advertising identifier and writes a hashed user key to local storage on the phone. The vendor argues that Article 5(3) of the ePrivacy Directive does not apply because the app stores no cookies and the key contains no name."
+question: "How should the compliance team assess the SDK under Article 5(3) and EDPB guidance?"
+options:
+- id: a
+  text: "Article 5(3) applies only to HTTP cookies, so the SDK falls outside the rule until it writes a cookie to the browser."
+- id: b
+  text: "Article 5(3) applies only when the stored key identifies a named person, so a hashed key falls outside the rule."
+- id: c
+  text: "Article 5(3) covers any storage or access on terminal equipment, including local storage and device identifiers."
+- id: d
+  text: "Article 5(3) applies to the SDK only if the app also sends the key to an advertising partner outside the EU."
+answer:
+- c
+explanation:
+  correct: "The EDPB's Guidelines 2/2023 on the technical scope of Article 5(3) confirm that the provision is not limited to cookies. It covers storing or accessing information on terminal equipment through local storage, SDKs, device identifiers and similar means, and it protects the device whether or not the information is personal data."
+  wrong:
+    a: "Article 5(3) is technology neutral. A cookie only reading misses local storage, SDKs, pixels and device identifiers."
+    b: "The rule does not require a named person. It protects the terminal equipment, and a hashed key linked to a device is still within its scope."
+    d: "The applicability of Article 5(3) does not depend on a transfer outside the EU. The device access itself triggers the rule."
+sources:
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "to store information or to gain access to information stored in the terminal equipment"
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en
+  title: "Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive, EDPB"
+  checked: '2027-01-01'
+  expect:
+  - "guidelines 2/2023 on technical scope of art. 5(3) of eprivacy directive"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

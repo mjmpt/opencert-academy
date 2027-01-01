@@ -1,0 +1,24 @@
+id: cippe-q-0062
+exam: cippe
+lang: fr
+scenario: "Une autorité publique de logement municipal veut installer des caméras dans une cour partagée pour dissuader les dégradations. L'équipe juridique propose de s'appuyer sur les intérêts légitimes parce que l'autorité a un intérêt clair à protéger les biens et la sécurité des résidents."
+question: "Quelle affirmation est correcte au sujet de la base proposée ?"
+options:
+- id: a
+  text: "Les intérêts légitimes sont disponibles parce que l'autorité a un intérêt clair et actuel à réduire les dégradations et à protéger les résidents et peut montrer que les caméras sont nécessaires."
+- id: b
+  text: "Les intérêts légitimes ne sont pas disponibles pour une autorité publique exerçant ses missions, l'autorité a donc besoin d'une base légale ou d'une autre base de l'article 6."
+- id: c
+  text: "Les intérêts légitimes sont disponibles si l'autorité réalise un test de mise en balance et consigne le résultat avant l'installation des caméras."
+- id: d
+  text: "Les intérêts légitimes sont disponibles seulement si les caméras enregistrent des images sans son et si les enregistrements sont conservés trente jours au maximum."
+explanation:
+  correct: "L'article 6(1) indique que la base des intérêts légitimes n'est pas disponible pour les autorités publiques agissant dans l'exercice de leurs missions. Une autorité de logement agissant comme organisme public a besoin d'une base légale, comme une mission d'intérêt public, ou d'une autre base de l'article 6."
+  wrong:
+    a: "Un intérêt clair est nécessaire pour les intérêts légitimes mais ne supprime pas l'exclusion des autorités publiques."
+    c: "Un test de mise en balance est exigé lorsque la base est disponible, mais l'autorité ne peut pas l'utiliser pour un traitement dans l'exercice de ses missions."
+    d: "Le son n'est pas le test. L'exclusion dépend de qui traite et si le traitement relève de l'exercice d'une mission d'intérêt public."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

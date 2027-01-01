@@ -1,0 +1,24 @@
+id: cippe-q-0114
+exam: cippe
+lang: de
+scenario: "Ein Lieferunternehmen verfolgt jeden Transporter dauerhaft, auch nach dem Ausstempeln der Fahrer, und nutzt die Daten zur Leistungsbewertung. Die Fahrer wurden in einer Vertragsklausel über die Verfolgung informiert."
+question: "Welche Änderung wendet die Datenminimierung am besten auf die Verfolgung an?"
+options:
+- id: a
+  text: "Die dauerhafte Verfolgung jedes Transporters behalten, sie aber im Fahrervertrag und im Datenschutzhinweis für Beschäftigte offenlegen."
+- id: b
+  text: "Die Verfolgung außerhalb der Arbeitszeit behalten, die rohen Standortdaten aber nach einem Jahr statt länger löschen."
+- id: c
+  text: "Zusätzlich das persönliche Telefon des Fahrers verfolgen, damit die Fahrtaufzeichnung für Leistungsbeurteilungen vollständig ist."
+- id: d
+  text: "Das Fahrzeug während der Schichten mit Ereigniswarnungen verfolgen und die Verfolgung außerhalb der Arbeitszeit deaktivieren."
+explanation:
+  correct: "Standortdaten sollten auf das beschränkt werden, was der Zweck verlangt. Schichtverfolgung mit Ereigniswarnungen und einem Datenschutzmodus nach der Arbeit verringert die erhobenen Daten und vermeidet eine Aufzeichnung der privaten Bewegungen des Fahrers."
+  wrong:
+    a: "Die Offenlegung verringert die Erhebung nicht. Die dauerhafte Verfolgung einschließlich der Zeit nach der Arbeit ist für Liefer- und Sicherheitszwecke weiterhin übermäßig."
+    b: "Eine kürzere Aufbewahrung hilft der Speicherbegrenzung, behebt aber nicht die Erhebung von Standortdaten außerhalb der Arbeitszeit."
+    c: "Das Verfolgen eines persönlichen Telefons fügt unnötige personenbezogene Daten hinzu und dehnt die Überwachung in das Privatleben aus. Es scheitert an der Datenminimierung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

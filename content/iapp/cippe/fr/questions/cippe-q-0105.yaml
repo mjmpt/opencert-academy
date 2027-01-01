@@ -1,0 +1,24 @@
+id: cippe-q-0105
+exam: cippe
+lang: fr
+scenario: "L'équipe de santé au travail d'un hôpital envoie aux RH un avis d'aptitude concernant une lésion dorsale d'une infirmière. Les RH veulent enregistrer le détail de santé dans le dossier du personnel principal et demandent quelle condition de l'article 9 autorise le traitement."
+question: "Quelle condition de l'article 9 convient le mieux à ce traitement ?"
+options:
+- id: a
+  text: "Une obligation de droit du travail ou de convention collective qui autorise le traitement avec des garanties, au titre de l'article 9(2)(b)."
+- id: b
+  text: "Le seul consentement explicite de la salariée, car le consentement explicite prime toujours sur l'interdiction de l'article 9 relative aux catégories particulières."
+- id: c
+  text: "Les intérêts légitimes de l'employeur, car les arrêts de travail affectent la planification."
+- id: d
+  text: "La base contractuelle, car les données de santé sont nécessaires à l'exécution de tout contrat de travail."
+explanation:
+  correct: "Les données de santé sont une catégorie particulière. L'article 9(2)(b) permet un traitement nécessaire aux obligations en matière d'emploi, de sécurité sociale ou de protection sociale lorsque le droit de l'Union ou d'un État membre, ou une convention collective avec des garanties, l'autorise. L'organisation doit identifier cette loi ou cette convention."
+  wrong:
+    b: "Le consentement explicite est une condition de l'article 9, mais il n'est pas fiable dans une relation de travail et ne prime pas sur l'interdiction dans tous les cas. Le droit national peut aussi le restreindre."
+    c: "Les intérêts légitimes sont une base de l'article 6 et ne fournissent pas de condition de l'article 9 pour les données de santé."
+    d: "Le contrat est une base de l'article 6 et ne lève pas l'interdiction de l'article 9. Tout contrat de travail n'exige pas de données de santé."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

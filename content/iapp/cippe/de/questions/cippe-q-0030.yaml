@@ -1,0 +1,24 @@
+id: cippe-q-0030
+exam: cippe
+lang: de
+scenario: "Eine Tierarztpraxisgruppe plant, ihre Termin- und Tierhalterdatenbank auf eine gemeinsame Praxisverwaltungsplattform zu verlagern. Der Anbieter bietet Verschlüsselung im Ruhezustand und rollenbasierten Zugriff. Die Inhaberin der Praxis wendet ein, dass der Anbieter nicht dasselbe Hardware-Sicherheitsmodul wie eine große Bank anbietet, und fragt den Datenschutzbeauftragten, ob Artikel 32 es verlangt."
+question: "Wie lässt sich korrekt beurteilen, ob die vorgeschlagenen Maßnahmen Artikel 32 erfüllen?"
+options:
+- id: a
+  text: "Die Kontrollen des Anbieters mit den Kontrollen der größten Organisation der Branche vergleichen und dieselbe Basis verlangen."
+- id: b
+  text: "Vom Anbieter verlangen, vor Beginn jeder Verarbeitung einen genehmigten Verhaltenskodex nach Artikel 40 oder eine Zertifizierung nach Artikel 42 anzunehmen."
+- id: c
+  text: "Die Maßnahmen im Standardvertrag des Anbieters akzeptieren, weil ein Auftragsverarbeiter die Pflicht aus Artikel 32 für gehostete Systeme trägt."
+- id: d
+  text: "Die Maßnahmen gegen den Stand der Technik, die Kosten, Art, Umfang, Kontext, Zwecke sowie Wahrscheinlichkeit und Schwere des Risikos für Personen abwägen."
+explanation:
+  correct: "Artikel 32(1) setzt einen Angemessenheitsstandard und keine allgemeine Produktliste. Verantwortlicher und Auftragsverarbeiter wägen den Stand der Technik, die Implementierungskosten, Art, Umfang, Kontext und Zwecke der Verarbeitung sowie Wahrscheinlichkeit und Schwere des Risikos für Personen ab. Eine kleine Praxisgruppe muss nicht die Hardware einer Bank nachbilden, wenn die gewählten Maßnahmen ihrem eigenen Risiko angemessen sind."
+  wrong:
+    a: "Die größte Organisation der Branche zu kopieren ist nicht der Prüfungsmaßstab. Artikel 32 fragt, was für diese Verarbeitung und ihre Risiken angemessen ist, nicht was eine größere Organisation kauft."
+    b: "Artikel 32(3) erlaubt, einen Verhaltenskodex oder eine Zertifizierung als Element des Nachweises der Einhaltung zu verwenden. Es ist keine Voraussetzung für die Verarbeitung und beantwortet nicht, ob die vorgeschlagenen Kontrollen zum Risiko passen."
+    c: "Artikel 32 legt die Sicherheitspflicht Verantwortlichem und Auftragsverarbeiter gleichermaßen auf. Ein Anbietervertrag erlaubt dem Verantwortlichen nicht, beliebige Bedingungen ohne Angemessenheitsprüfung zu akzeptieren."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

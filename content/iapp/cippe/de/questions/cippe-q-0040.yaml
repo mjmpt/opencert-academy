@@ -1,0 +1,24 @@
+id: cippe-q-0040
+exam: cippe
+lang: de
+scenario: "Ein Kurierunternehmen erhält am 3. März per E-Mail eine Auskunftsanfrage einer betroffenen Person. Das Datenschutzpostfach ist unterbesetzt, und die Anfrage betrifft vier Systeme, darunter archivierte Zustellscans. Die Bearbeiterin fragt, wann das Unternehmen antworten muss und ob es sich mehr Zeit nehmen darf."
+question: "Was verlangt die DSGVO für die Antwortfrist?"
+options:
+- id: a
+  text: "Das Unternehmen muss innerhalb von 14 Tagen nach Eingang antworten und kann die Frist nicht verlängern, auch wenn die Anfrage mehrere Systeme betrifft."
+- id: b
+  text: "Das Unternehmen muss innerhalb eines Monats nach Eingang antworten, mit Verlängerung um zwei weitere Monate bei komplexen Anfragen, wenn Gründe rechtzeitig genannt werden."
+- id: c
+  text: "Das Unternehmen muss innerhalb eines Monats nach Eingang antworten und kann um einen weiteren Monat verlängern, ohne die Verzögerung gegenüber der anfragenden Person zu erklären."
+- id: d
+  text: "Das Unternehmen muss in jedem Fall innerhalb von drei Monaten nach Eingang antworten, weil eine Anfrage zu archivierten Systemen von Natur aus komplex ist."
+explanation:
+  correct: "Artikel 12 Absatz 3 legt einen Monat ab Eingang der Anfrage fest und erlaubt eine Verlängerung um zwei weitere Monate bei komplexen oder zahlreichen Anfragen, sofern die Person innerhalb des ersten Monats mit Gründen informiert wird. Der EDSA-Leitfaden für kleine Unternehmen nennt dieselbe Monatsfrist und sagt, dass die Person innerhalb dieses Monats zu informieren ist, wenn mehr Zeit nötig ist."
+  wrong:
+    a: "Die Frist der DSGVO beträgt einen Monat, nicht 14 Tage, und sie kann verlängert werden, wenn die Anfrage komplex ist oder wiederholt gestellt wird."
+    c: "Die Verlängerung beträgt zwei weitere Monate, nicht einen, und der Verantwortliche muss innerhalb des ersten Monats Gründe nennen."
+    d: "Drei Monate gelten nicht automatisch. Eine Verlängerung hängt von der Komplexität oder der Zahl der Anfragen ab und erfordert eine Mitteilung innerhalb des ersten Monats."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

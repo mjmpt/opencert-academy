@@ -1,0 +1,24 @@
+id: cippe-q-0014
+exam: cippe
+lang: fr
+scenario: "Une responsable marketing dit à l’équipe vie privée que le RGPD est la seule loi de confidentialité qui compte pour les nouveaux cookies d’analyse du site de l’entreprise. L’équipe vie privée examine la bannière de cookies et les flux de données qui suivent."
+question: "Quelle réponse décrit correctement la relation entre le RGPD et la directive ePrivacy ?"
+options:
+- id: a
+  text: "Le RGPD a remplacé la directive ePrivacy, donc la responsable a raison pour les cookies."
+- id: b
+  text: "Seule la directive ePrivacy s’applique aux cookies ; le RGPD n’a aucun rôle dans l’analyse web."
+- id: c
+  text: "Les deux s’appliquent : ePrivacy couvre les équipements terminaux et le RGPD fixe les règles générales."
+- id: d
+  text: "Aucun des deux ne s’applique aux cookies parce que les identifiants de cookies ne sont pas des données à caractère personnel au sens du droit de l’UE."
+explanation:
+  correct: "L’article 5, paragraphe 3, de la directive ePrivacy exige une information et le droit de refuser lorsqu’un site stocke ou accède à des informations sur l’équipement terminal d’un utilisateur, ce qui est la règle qui fonde le consentement aux cookies. Le RGPD s’applique parallèlement au traitement des données à caractère personnel, notamment la base juridique, la transparence et les droits."
+  wrong:
+    a: "Le RGPD n’a pas remplacé la directive ePrivacy. L’article 95 du RGPD confirme que les deux instruments fonctionnent ensemble, le RGPD n’ajoutant pas d’obligations lorsque des obligations spécifiques d’ePrivacy poursuivant le même objectif s’appliquent."
+    b: "Le RGPD a un rôle dès que des données à caractère personnel sont traitées au moyen de cookies, par exemple pour l’analyse. Il fournit les règles générales sur la base juridique, la transparence et les droits de la personne concernée."
+    d: "Les identifiants de cookies et les identifiants en ligne peuvent concerner une personne identifiable, donc ils peuvent constituer des données à caractère personnel. Le RGPD s’applique à ce traitement, parallèlement à la règle ePrivacy sur les équipements terminaux."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

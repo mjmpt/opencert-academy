@@ -1,0 +1,24 @@
+id: cippe-q-0020
+exam: cippe
+lang: de
+scenario: "Ein privates Sicherheitsunternehmen stellt Wachleute für eine Bank ein. Die Personalmanagerin schlägt vor, Kandidaten der engeren Auswahl aufzufordern, einen Auszug aus dem Strafregister im Bewerberportal hochzuladen, und die Dateien fünf Jahre aufzubewahren."
+question: "Was ist die wichtigste DSGVO-Schranke für diesen Plan?"
+options:
+- id: a
+  text: "Daten über Straftaten dürfen nur unter der Kontrolle amtlicher Stellen oder dann verarbeitet werden, wenn ein Gesetz es erlaubt."
+- id: b
+  text: "Daten über Straftaten sind Daten einer besonderen Kategorie, daher genügt die ausdrückliche Einwilligung jedes Kandidaten."
+- id: c
+  text: "Daten über Straftaten dürfen frei verarbeitet werden, wenn sie für einen Vertrag mit dem Kandidaten erforderlich sind."
+- id: d
+  text: "Daten über Straftaten fallen nicht unter die DSGVO, weil sie aus einem öffentlichen Register stammen, das jeder abrufen kann."
+explanation:
+  correct: "Artikel 10 erlaubt die Verarbeitung von Daten über strafrechtliche Verurteilungen und Straftaten auf Grundlage von Artikel 6 Absatz 1 nur unter der Kontrolle amtlicher Stellen oder wenn das Recht der Union oder eines Mitgliedstaats sie erlaubt und angemessene Garantien vorsieht. Eine Einwilligung ersetzt diesen Weg nicht."
+  wrong:
+    b: "Artikel 10 regelt den Weg und hängt nicht von einer Einwilligung ab. Daten über Straftaten als besondere Kategorie nach Artikel 9 zu behandeln, verfehlt die eigene Bedingung nach Artikel 10."
+    c: "Vertragserforderlichkeit ist eine Rechtsgrundlage nach Artikel 6. Sie erfüllt Artikel 10 nicht, der Kontrolle durch eine amtliche Stelle oder ein erlaubendes Gesetz mit Garantien verlangt."
+    d: "Die DSGVO gilt für diese Daten. Die Herkunft eines Eintrags beseitigt die Beschränkung nach Artikel 10 nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

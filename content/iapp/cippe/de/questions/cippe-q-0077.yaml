@@ -1,0 +1,24 @@
+id: cippe-q-0077
+exam: cippe
+lang: de
+scenario: "Ein Softwareunternehmen plant, seine HR-Plattform für Beschäftigte in ein Rechenzentrum in einem Land ohne Angemessenheitsbeschluss zu verlagern. Die Migration wird monatlich laufend Datensätze für 900 Beschäftigte senden. Standardvertragsklauseln bestehen nicht. Die Personalleitung schlägt vor, sich auf die Einwilligung der Beschäftigten in ihren Verträgen zu stützen."
+question: "Welche Aussage ist richtig?"
+options:
+- id: a
+  text: "Die Einwilligung der Beschäftigten genügt, weil die Beschäftigten ihre Verträge unterzeichnet haben."
+- id: b
+  text: "Wiederkehrende Übermittlungen dieser Art brauchen einen Angemessenheitsbeschluss oder Garantien nach Artikel 46, keine Ausnahme nach Artikel 49."
+- id: c
+  text: "Die Übermittlung ist nach der Ausnahme für zwingende berechtigte Interessen erlaubt, weil das Unternehmen die Plattform braucht."
+- id: d
+  text: "Die Übermittlung ist erlaubt, weil Personaldaten keine personenbezogenen Daten sind, wenn der Arbeitgeber sie verarbeitet."
+explanation:
+  correct: "Ausnahmen nach Artikel 49 sind Ausnahmen. Der Leitfaden der EDSA für kleine Unternehmen sagt, sie dürfen in der Praxis nicht zur Regel werden und müssen auf bestimmte Situationen beschränkt bleiben. Der Weg über zwingende berechtigte Interessen verlangt, dass die Übermittlung nicht wiederholt erfolgt, nur eine begrenzte Zahl betroffener Personen betrifft und der Aufsichtsbehörde gemeldet wird. Eine monatliche Übermittlung für 900 Beschäftigte passt nicht, daher braucht das Unternehmen einen Angemessenheitsbeschluss oder ein Instrument nach Artikel 46."
+  wrong:
+    a: "Eine Einwilligung muss freiwillig sein. Der Leitfaden der EDSA für kleine Unternehmen merkt an, dass eine Einwilligung nicht die passende Grundlage ist, wenn die Organisation den Widerruf nicht wirklich zulassen kann, und eine Unterschrift in einem Arbeitsvertrag macht die Einwilligung nicht für wiederkehrende Übermittlungen wirksam."
+    c: "Die Ausnahme für zwingende berechtigte Interessen ist ausdrücklich auf nicht wiederholte Übermittlungen mit einer begrenzten Zahl betroffener Personen beschränkt."
+    d: "Personaldaten sind personenbezogene Daten. Die DSGVO gilt für die Verarbeitung im Beschäftigungskontext."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

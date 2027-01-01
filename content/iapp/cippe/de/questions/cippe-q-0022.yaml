@@ -1,0 +1,24 @@
+id: cippe-q-0022
+exam: cippe
+lang: de
+scenario: "Eine Modemarke beauftragt eine E-Mail-Marketingagentur, einen Newsletter an die Abonnenten der Marke zu senden. Die Marke wählt Zielgruppe, Angebot und Versandplan. Die Agentur wählt die Versandplattform und verfolgt die Zustellstatistiken nach Weisung der Marke."
+question: "Welche Rollen haben die Marke und die Agentur?"
+options:
+- id: a
+  text: "Beide sind gemeinsame Verantwortliche, weil jede von ihnen Abonnentendaten verarbeitet."
+- id: b
+  text: "Die Agentur ist Verantwortlicher, weil sie die Versandplattform betreibt."
+- id: c
+  text: "Die Marke ist Auftragsverarbeiter und die Agentur Verantwortlicher, weil die Agentur die Nachrichten sendet."
+- id: d
+  text: "Die Marke ist Verantwortlicher und die Agentur Auftragsverarbeiter."
+explanation:
+  correct: "Artikel 4 Absatz 7 macht die Stelle zum Verantwortlichen, die über die Zwecke und Mittel entscheidet. Die Marke legt Zielgruppe, Angebot und Versandplan fest, daher ist sie Verantwortlicher. Die Agentur verarbeitet die Daten nach Weisung der Marke, was sie nach Artikel 4 Absatz 8 zum Auftragsverarbeiter macht."
+  wrong:
+    a: "Gemeinsame Verantwortung verlangt, dass zwei oder mehr Verantwortliche Zwecke und Mittel gemeinsam bestimmen. Die Agentur folgt den Weisungen der Marke zur Kampagne und teilt die Kontrolle über den Zweck nicht."
+    b: "Eine Versandplattform zu betreiben ist eine operative Wahl innerhalb der Weisungen. Technische Beteiligung macht die Agentur nicht zum Verantwortlichen."
+    c: "Die Marke legt den Zweck und die wesentlichen Mittel fest. Die Nachrichten zu senden ist eine Verarbeitung im Auftrag der Marke, daher sind die Rollen umgekehrt zu dieser Option."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

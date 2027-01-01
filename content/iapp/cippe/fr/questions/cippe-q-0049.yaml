@@ -1,0 +1,24 @@
+id: cippe-q-0049
+exam: cippe
+lang: fr
+scenario: "Un service de streaming ajoute un écran de consentement à l’inscription. Il demande aux clients de cocher une seule case pour accepter les conditions de service, la politique de confidentialité et l’utilisation de leur historique de visionnage à des fins de publicité personnalisée. La case est déjà cochée au chargement de l’écran."
+question: "Quel est le principal problème de cette demande de consentement?"
+options:
+- id: a
+  text: "L’écran de consentement est valable car le lien vers la politique de confidentialité est visible et le client peut modifier le réglage plus tard dans ses préférences de compte."
+- id: b
+  text: "Le consentement pour la publicité devient valable dès que le client passe cet écran pour atteindre la page de paiement."
+- id: c
+  text: "Une case précochée n’est pas un acte affirmatif clair, et le consentement est lié aux conditions de service."
+- id: d
+  text: "Le consentement est inutile pour la publicité, l’écran peut donc être supprimé et la publicité personnalisée poursuivie comme avant."
+explanation:
+  correct: "L’article 4, paragraphe 11, exige un acte affirmatif clair, une case précochée ne montre donc pas l’accord. L’article 7, paragraphe 4, exige aussi de tenir compte de la question de savoir si l’exécution d’un contrat est subordonnée au consentement à un traitement non nécessaire, ce qui est le problème du consentement lié créé par le regroupement du consentement publicitaire avec les conditions de service."
+  wrong:
+    a: "Un avis visible et une page de réglages ultérieure ne corrigent ni une case précochée ni un consentement lié. L’article 4, paragraphe 11, exige un acte affirmatif clair au moment du consentement."
+    b: "Le fait de passer l’écran ne vaut pas consentement valable pour la publicité lorsque la case était déjà cochée et liée aux conditions."
+    d: "La publicité personnalisée fondée sur l’historique de visionnage a besoin d’une base juridique, et le service déclare s’appuyer sur le consentement pour ce traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

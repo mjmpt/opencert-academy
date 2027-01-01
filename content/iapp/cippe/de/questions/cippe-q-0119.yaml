@@ -1,0 +1,24 @@
+id: cippe-q-0119
+exam: cippe
+lang: de
+scenario: "Eine Reiseagentur führt eine programmatische Kampagne auf einer Nachrichtenwebsite durch. Das Einwilligungsbanner der Website bittet Besucher, Cookies für personalisierte Werbung nur der Website zuzustimmen. Der Ad-Tech-Anbieter der Agentur erhält eine Gebotsanfrage mit der Cookie-ID des Besuchers und abgeleiteten Urlaubspräferenzen und teilt diese Daten dann mit zwei weiteren Anbietern, die nicht im Banner aufgeführt sind."
+question: "Wo bricht die Einwilligungskette in diesem Szenario?"
+options:
+- id: a
+  text: "Die Einwilligung deckte nur die Website, nicht die Anbieter der Agentur oder die zusätzlichen Empfänger, daher fehlt der Weitergabe eine gültige Grundlage."
+- id: b
+  text: "Die Nachrichtenwebsite brauchte vor dem Banner eine schriftliche Auftragsverarbeitungsvereinbarung mit der Agentur, damit Besucher in Werbe-Cookies einwilligen können."
+- id: c
+  text: "Die Agentur muss sich für die Anbieter auf berechtigte Interessen stützen, weil die Website Einwilligung für ihre eigenen Cookies eingeholt hat."
+- id: d
+  text: "Die abgeleiteten Urlaubspräferenzen der Besucher werden anonyme Daten, sobald sie die eigene Domain der Nachrichtenwebsite verlassen."
+explanation:
+  correct: "Einwilligung muss spezifisch und informiert über die beteiligten Zwecke und Empfänger sein. Das Banner deckte nur die eigenen Cookies der Nachrichtenwebsite, daher hatten die Anbieter der Agentur und die zwei nicht gelisteten Empfänger keine gültige Einwilligung für die Speicherung, den Zugriff oder die Weitergabe der mit dem Cookie verknüpften Daten."
+  wrong:
+    b: "Ein Verarbeitungsvertrag zwischen Website und Agentur ist gute Praxis, aber er entscheidet in diesem Szenario nicht über die Gültigkeit der Banner-Einwilligung."
+    c: "Berechtigte Interessen ersetzen nicht die Anforderung nach Artikel 5 Absatz 3, für nicht wesentlichen Gerätezugriff einzuwilligen, und die Einwilligung der Website deckt keine fremden Anbieter."
+    d: "Abgeleitete Präferenzen, die mit einer Cookie-Kennung verknüpft sind, bleiben personenbezogene Daten. Das Verlassen der Domain anonymisiert sie nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

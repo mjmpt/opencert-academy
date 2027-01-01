@@ -1,0 +1,39 @@
+id: cippe-q-0006
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-1B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A junior adviser reads a news report that a minister attended a meeting in Brussels where Member State governments agreed a new directive together with the European Parliament. She wants to name the body correctly in a briefing note."
+question: "Which body is the minister attending?"
+options:
+- id: a
+  text: "The Council of the European Union, representing Member State governments."
+- id: b
+  text: "The European Council, representing heads of state or government."
+- id: c
+  text: "The Council of Europe, representing governments of the wider continent."
+- id: d
+  text: "The European Commission, representing the common interests of the Union."
+answer:
+- a
+explanation:
+  correct: "The Council of the European Union represents the governments of the Member States. National ministers meet in different configurations to adopt laws jointly with the European Parliament and coordinate policies."
+  wrong:
+    b: "The European Council brings together heads of state or government to set political direction. It does not adopt laws, except for possible treaty amendments."
+    c: "The Council of Europe is a separate international organisation, not an EU institution, and it does not adopt EU directives."
+    d: "The Commission proposes laws and manages EU policies. It does not represent Member State governments in the legislative chamber."
+sources:
+- url: https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en
+  title: Types of institutions, bodies and agencies, European Union
+  checked: '2027-01-01'
+  expect:
+  - the council of the european union (brussels/luxembourg)
+  - the european council (brussels)
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

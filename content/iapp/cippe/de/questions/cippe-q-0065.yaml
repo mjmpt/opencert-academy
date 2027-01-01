@@ -1,0 +1,24 @@
+id: cippe-q-0065
+exam: cippe
+lang: de
+scenario: "Eine Zahnklinik erhebt am Empfang auf einem Tablet den Namen, das Geburtsdatum, die Versicherungsnummer und die Krankengeschichte einer neuen Patientin. Die Klinik veröffentlicht ihren Datenschutzhinweis als PDF auf ihrer Website."
+question: "Wann muss die Klinik der Patientin nach Artikel 13 die erforderlichen Informationen geben?"
+options:
+- id: a
+  text: "Nur wenn die Patientin die Klinik später um eine Kopie des Hinweises bittet."
+- id: b
+  text: "In dem Moment, in dem die Klinik die personenbezogenen Daten der Patientin erhebt."
+- id: c
+  text: "Innerhalb eines Monats nach dem ersten Termin der Patientin in der Klinik."
+- id: d
+  text: "Wenn die Klinik die Akte der Patientin erstmals an einen Versicherer offenlegt."
+explanation:
+  correct: "Artikel 13(1) gilt, wenn personenbezogene Daten bei der betroffenen Person erhoben werden, und verlangt vom Verantwortlichen, die Informationen in dem Zeitpunkt zu geben, in dem die Daten erhoben werden. Ein PDF auf der Website ist im Zeitpunkt der Erhebung nicht verfügbar, daher braucht die Klinik den Hinweis auf dem Tablet, bevor die Patientin das Formular absendet."
+  wrong:
+    a: "Das Recht auf Information wird von sich aus erfüllt. Eine spätere Anfrage wird über das Auskunftsrecht nach Artikel 15 bearbeitet und ersetzt die Pflicht nach Artikel 13 nicht."
+    c: "Die Monatsfrist gehört zu Artikel 14 für Daten, die nicht bei der Person erhoben werden, und zu Antworten nach Artikel 12(3). Bei direkter Erhebung gibt es keine Monatsfrist als Aufschub."
+    d: "Die Offenlegung an einen Versicherer ist ein späteres Ereignis. Der Auslöser der ersten Offenlegung in Artikel 14(3)(c) gilt für die indirekte Erhebung, nicht für Daten, die direkt bei der Patientin erhoben werden."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

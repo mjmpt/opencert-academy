@@ -1,0 +1,24 @@
+id: cippe-q-0025
+exam: cippe
+lang: de
+scenario: "Eine Cloud-Personalplattform schließt mit einem Einzelhändler einen Vertrag über das Hosting von Personaldatensätzen. Mit der allgemeinen schriftlichen Genehmigung des Einzelhändlers beauftragt die Plattform einen Rechenzentrumsbetreiber als Unterauftragsverarbeiter. Eine Fehlkonfiguration im Rechenzentrum legt Datensätze offen, und der Vertrag der Plattform mit dem Betreiber enthält die erforderlichen Datenschutzklauseln."
+question: "Wer haftet gegenüber dem Einzelhändler für das Versagen des Unterauftragsverarbeiters?"
+options:
+- id: a
+  text: "Nur der Rechenzentrumsbetreiber, weil seine Fehlkonfiguration die Offenlegung verursacht hat."
+- id: b
+  text: "Die Plattform bleibt gegenüber dem Einzelhändler für die Leistung des Unterauftragsverarbeiters voll haftbar."
+- id: c
+  text: "Der Einzelhändler, weil er dem Unterauftragsverarbeiter im Hostingvertrag eine allgemeine schriftliche Genehmigung erteilt hat."
+- id: d
+  text: "Der Betreiber und der Einzelhändler teilen die Haftung standardmäßig zu gleichen Teilen."
+explanation:
+  correct: "Artikel 28 Absatz 4 verlangt, dass dieselben Datenschutzpflichten auf einen Unterauftragsverarbeiter weitergegeben werden, und bestimmt, dass der ursprüngliche Auftragsverarbeiter gegenüber dem Verantwortlichen für die Leistung des Unterauftragsverarbeiters voll haftbar bleibt."
+  wrong:
+    a: "Der Unterauftragsverarbeiter hat eigene Pflichten, aber Artikel 28 Absatz 4 hält den ursprünglichen Auftragsverarbeiter gegenüber dem Verantwortlichen für das Versagen voll haftbar."
+    c: "Die allgemeine schriftliche Genehmigung nach Artikel 28 Absatz 2 erlaubt den Einsatz des Unterauftragsverarbeiters mit Mitteilung von Änderungen. Sie überträgt die Haftung nicht auf den Einzelhändler."
+    d: "Die DSGVO schafft hier keine standardmäßige hälftige Aufteilung. Die Vertragskette und Artikel 28 Absatz 4 legen die Haftung beim ursprünglichen Auftragsverarbeiter."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

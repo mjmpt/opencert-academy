@@ -1,0 +1,24 @@
+id: cippe-q-0025
+exam: cippe
+lang: fr
+scenario: "Une plateforme cloud de RH conclut avec un détaillant un contrat pour héberger les dossiers d'employés. Avec l'autorisation écrite générale du détaillant, la plateforme recrute un exploitant de centre de données comme sous-traitant ultérieur. Une erreur de configuration dans le centre de données expose des dossiers, et le contrat de la plateforme avec l'exploitant contient les clauses de protection des données requises."
+question: "Qui est responsable à l'égard du détaillant de la défaillance du sous-traitant ultérieur ?"
+options:
+- id: a
+  text: "Uniquement l'exploitant du centre de données, parce que son erreur de configuration a causé l'exposition."
+- id: b
+  text: "La plateforme reste entièrement responsable à l'égard du détaillant de l'exécution par le sous-traitant ultérieur."
+- id: c
+  text: "Le détaillant, parce qu'il a donné son autorisation écrite générale pour le sous-traitant ultérieur dans le contrat d'hébergement."
+- id: d
+  text: "L'exploitant et le détaillant partagent la responsabilité à parts égales par défaut."
+explanation:
+  correct: "L'article 28, paragraphe 4, exige que les mêmes obligations en matière de protection des données s'imposent au sous-traitant ultérieur et prévoit que le sous-traitant initial reste entièrement responsable à l'égard du responsable du traitement de l'exécution par le sous-traitant ultérieur."
+  wrong:
+    a: "Le sous-traitant ultérieur a ses propres obligations, mais l'article 28, paragraphe 4, maintient le sous-traitant initial entièrement responsable à l'égard du responsable du traitement en cas de défaillance."
+    c: "L'autorisation écrite générale de l'article 28, paragraphe 2, permet de recruter le sous-traitant ultérieur, avec notification des changements. Elle ne transfère pas la responsabilité au détaillant."
+    d: "Le RGPD ne crée pas ici de partage égal par défaut. La chaîne contractuelle et l'article 28, paragraphe 4, placent la responsabilité sur le sous-traitant initial."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0080
+exam: cippe
+lang: de
+scenario: "Ein kanadischer Händler für Fahrradzubehör hat kein Büro in der EU. Seine Website ist auf Englisch, aber er wirbt auf Französisch und Deutsch, gibt Preise in Euro an und liefert Bestellungen an Adressen in der EU."
+question: "Welche Tatsache stützt am besten die Annahme, dass der Händler betroffenen Personen in der Union nach Artikel 3(2)(a) Waren anbietet?"
+options:
+- id: a
+  text: "Seine Website lässt sich aus jedem EU-Mitgliedstaat ohne regionale Beschränkung öffnen."
+- id: b
+  text: "Er nimmt Zahlungen in kanadischen Dollar von Kunden an, die ihn per E-Mail kontaktieren."
+- id: c
+  text: "Er wirbt auf Französisch und Deutsch und liefert Bestellungen an Adressen in der EU."
+- id: d
+  text: "Er nutzt eine .com-Domain und veröffentlicht eine englischsprachige Hilfeseite."
+explanation:
+  correct: "Artikel 3(2)(a) gilt für einen Verantwortlichen außerhalb der EU, der betroffenen Personen in der Union Waren oder Dienstleistungen anbietet, ob eine Zahlung verlangt wird oder nicht. Werbung in der Landessprache und Lieferung an Adressen in der EU sprechen für ein gezieltes Angebot."
+  wrong:
+    a: "Die bloße Erreichbarkeit einer Website aus der Union genügt nicht. Die Leitlinien 3/2018 des EDSA suchen nach Belegen, dass das Angebot auf Personen in der Union gerichtet ist."
+    b: "Die Annahme von Zahlungen in kanadischen Dollar von Personen, die das Unternehmen per E-Mail kontaktieren, zeigt nicht, dass das Angebot auf betroffene Personen in der Union gerichtet ist."
+    d: "Ein globaler Domainname und eine englischsprachige Hilfeseite belegen keine Ausrichtung. Sprach-, Währungs-, Liefer- und Werbenachweise sind zusammen zu lesen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

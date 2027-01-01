@@ -1,0 +1,24 @@
+id: cippe-q-0061
+exam: cippe
+lang: fr
+scenario: "Une société de logistique veut introduire un suivi GPS sur ses camionnettes de livraison et demande aux chauffeurs de signer un formulaire de consentement. Les chauffeurs qui ne signent pas s'entendent dire que leurs tournées seront examinées et que les heures supplémentaires pourraient être réduites."
+question: "Quel est le problème probable si l'entreprise s'appuie sur le consentement pour le suivi ?"
+options:
+- id: a
+  text: "Le consentement est invalide parce que le suivi utilise des systèmes automatisés et que les chauffeurs n'ont pas été informés des données collectées ni de la durée de conservation."
+- id: b
+  text: "Le consentement est invalide parce que les chauffeurs ne sont pas des clients de l'entreprise et n'ont aucune relation commerciale avec elle."
+- id: c
+  text: "Le consentement est valable parce que le formulaire est signé et que les chauffeurs ont été informés du suivi avant la mise en service du système."
+- id: d
+  text: "Le consentement n'est probablement pas donné librement en raison du déséquilibre entre employeur et employé et de la pression pour signer."
+explanation:
+  correct: "Le consentement doit être libre, spécifique, éclairé et univoque. Le guide du CEPD pour les petites entreprises indique que les employés ne sont généralement pas en position de consentir librement au traitement par leur employeur parce qu'ils peuvent se sentir incapables de refuser, et les orientations de la Commission citent la relation entre employeur et employé comme un déséquilibre manifeste."
+  wrong:
+    a: "Un traitement automatisé ne rend pas le consentement invalide. L'article 22 et les règles de transparence s'appliquent, mais le consentement peut rester valable."
+    b: "Le consentement ne dépend pas du statut de client. Les employés peuvent consentir en principe, mais la relation ne doit pas créer de pression."
+    c: "Une signature ne corrige pas le déséquilibre. L'avertissement sur la réduction des heures supplémentaires montre que le choix n'est pas libre."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

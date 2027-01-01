@@ -1,0 +1,24 @@
+id: cippe-q-0007
+exam: cippe
+lang: de
+scenario: "Ein nationales Gericht letzter Instanz muss entscheiden, ob eine nationale Aufbewahrungsregel mit der DSGVO vereinbar ist. Die Richter sind unsicher, wie die DSGVO-Bestimmung auszulegen ist, und die Antwort wird für die Entscheidung gebraucht."
+question: "Welcher Schritt steht dem nationalen Gericht zur Verfügung?"
+options:
+- id: a
+  text: "Den Europäischen Gerichtshof für Menschenrechte um eine Entscheidung zur Konvention bitten."
+- id: b
+  text: "Die Kommission um eine bindende Entscheidung zur nationalen Regel bitten."
+- id: c
+  text: "Dem Gerichtshof eine Frage zur Vorabentscheidung vorlegen."
+- id: d
+  text: "Warten, bis das nationale Parlament die Regel ändert, bevor EU-Recht angewendet wird."
+explanation:
+  correct: "EU-Recht ist Teil des nationalen Rechts jedes Mitgliedstaats. Ein nationales Gericht, dessen Entscheidungen nicht mehr angefochten werden können, muss den Gerichtshof fragen, wenn die Antwort unklar und für die Entscheidung erforderlich ist. Diese Entscheidung zum EU-Recht bindet das nationale Gericht."
+  wrong:
+    a: "Der Europäische Gerichtshof für Menschenrechte entscheidet über die Europäische Menschenrechtskonvention. Er legt die DSGVO nicht für nationale Gerichte aus."
+    b: "Die Kommission überwacht die Anwendung des EU-Rechts, aber sie erlässt keine bindenden Auslegungen der DSGVO in einem nationalen Fall. Das ist die Rolle des Gerichtshofs."
+    d: "Ein nationales Gericht wendet EU-Recht unmittelbar an. Es muss nicht auf nationale Gesetzgebung warten, bevor es einer unmittelbar geltenden Verordnung Wirkung verleiht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

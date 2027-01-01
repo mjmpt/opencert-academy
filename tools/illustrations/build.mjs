@@ -142,6 +142,7 @@ draw('pmp','Project milestones and work schedule','gold',windowAnd(roadmap,calen
 draw('cisa','Inspecting an audit report','gold',windowAnd(report,magnifier,1.04,true))
 draw('cism','Managing the security program','navy',windowAnd(roadmap,shield(),1.15,true))
 draw('crisc','Scoring risk and choosing a response','teal',windowAnd(values,shield(),1.06,true))
+draw('cippe','A privacy notice, a data subject request and a protected record','indigo',windowAnd(paper,lock(),1.0,true))
 draw('pspo-i','Ordering product work against the roadmap','indigo',windowAnd(backlog,pane(157,93,'url(#glass)',roadmap),.81,true))
 draw('psm-i','Sprint backlog and completed work','ocean',windowAnd(backlog,approved,.81,true))
 draw('pl-300','A dashboard with category and trend analysis','gold',pair(156,110,1.14,browser(report,true),270,154,.9,pane(157,93,'url(#glass)',activity)))

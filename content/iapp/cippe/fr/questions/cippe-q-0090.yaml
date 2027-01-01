@@ -1,0 +1,24 @@
+id: cippe-q-0090
+exam: cippe
+lang: fr
+scenario: "Une banque désigne son directeur informatique comme DPO. Le directeur des systèmes d'information demande au DPO d'approuver rapidement un nouvel outil de notation et de suivre l'interprétation préférée du département informatique concernant le RGPD."
+question: "Quelle affirmation décrit la position du DPO au titre des articles 38 et 39 ?"
+options:
+- id: a
+  text: "Le DPO peut suivre l'instruction du directeur des systèmes d'information car le rôle est occupé par le responsable informatique."
+- id: b
+  text: "Le DPO doit renoncer à son rôle informatique uniquement si la banque traite des données de santé."
+- id: c
+  text: "Le DPO doit agir sans instructions et rendre compte au niveau de direction le plus élevé."
+- id: d
+  text: "Le DPO porte personnellement l'obligation de conformité de la banque et signe l'AIPD pour le conseil."
+explanation:
+  correct: "L'article 38, paragraphe 3, exige du responsable du traitement qu'il veille à ce que le DPO ne reçoive aucune instruction sur l'exercice de ses missions, ne soit pas démis de ses fonctions ni pénalisé pour celles-ci et rende compte directement au niveau de direction le plus élevé. L'article 38, paragraphe 6, interdit aussi les conflits d'intérêts."
+  wrong:
+    a: "Les instructions au DPO sont interdites quelle que soit la personne qui occupe le rôle. Le poste de responsable informatique peut lui-même créer un conflit avec les missions du DPO."
+    b: "La règle sur les conflits d'intérêts s'applique à chaque DPO. Elle n'est pas limitée aux organisations qui traitent des données de santé."
+    d: "Le responsable du traitement reste responsable de la conformité. Le DPO surveille, conseille et rend compte, mais ne porte pas l'obligation légale du responsable du traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

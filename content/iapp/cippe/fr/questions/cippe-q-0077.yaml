@@ -1,0 +1,24 @@
+id: cippe-q-0077
+exam: cippe
+lang: fr
+scenario: "Une société de logiciels prévoit de déplacer sa plateforme RH pour les employés vers un centre de données situé dans un pays sans décision d'adéquation. La migration enverra chaque mois les dossiers de 900 employés de manière continue. Aucune clause contractuelle type n'est en place. La directrice des ressources humaines suggère de s'appuyer sur le consentement des employés dans leurs contrats."
+question: "Quelle affirmation est correcte ?"
+options:
+- id: a
+  text: "Le consentement des employés suffit car les employés ont signé leurs contrats."
+- id: b
+  text: "Des transferts récurrents de ce type nécessitent une décision d'adéquation ou des garanties de l'article 46, pas une dérogation de l'article 49."
+- id: c
+  text: "Le transfert est autorisé au titre de la dérogation des intérêts légitimes impérieux car la société a besoin de la plateforme."
+- id: d
+  text: "Le transfert est autorisé car les données RH ne sont pas des données à caractère personnel lorsqu'elles sont traitées par l'employeur."
+explanation:
+  correct: "Les dérogations de l'article 49 sont des exceptions. Le guide du CEPD pour les petites entreprises indique qu'elles ne peuvent pas devenir la règle en pratique et doivent être limitées à des situations spécifiques. La voie des intérêts légitimes impérieux exige que le transfert ne soit pas répétitif, ne concerne qu'un nombre limité de personnes concernées et soit notifié à l'autorité de contrôle. Un transfert mensuel pour 900 employés ne convient pas, la société a donc besoin d'une décision d'adéquation ou d'un outil de l'article 46."
+  wrong:
+    a: "Le consentement doit être librement donné. Le guide du CEPD pour les petites entreprises note que, lorsque l'organisation ne peut pas réellement permettre le retrait, le consentement n'est pas la base appropriée, et une signature dans un contrat de travail ne rend pas le consentement valide pour des transferts récurrents."
+    c: "La dérogation des intérêts légitimes impérieux est expressément limitée aux transferts non répétitifs concernant un nombre limité de personnes concernées."
+    d: "Les données des employés sont des données à caractère personnel. Le RGPD s'applique au traitement dans le contexte de l'emploi."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

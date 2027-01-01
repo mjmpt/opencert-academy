@@ -1,0 +1,43 @@
+id: cippe-q-0080
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A Canadian bicycle accessory retailer has no EU office. Its website is in English, but it advertises in French and German, prices goods in euros and ships orders to EU addresses."
+question: "Which fact best supports that the retailer offers goods to data subjects in the Union under Article 3(2)(a)?"
+options:
+- id: a
+  text: "Its website can be opened from any EU Member State without a regional restriction."
+- id: b
+  text: "It accepts payment in Canadian dollars from customers who contact it by email."
+- id: c
+  text: "It advertises in French and German and ships orders to EU addresses."
+- id: d
+  text: "It uses a .com domain name and publishes an English-language help page."
+answer:
+- c
+explanation:
+  correct: "Article 3(2)(a) applies to a non-EU controller that offers goods or services to data subjects in the Union, whether or not payment is required. Local language advertising and delivery to EU addresses point toward a directed offer."
+  wrong:
+    a: "Mere accessibility of a website from the Union is not enough. The EDPB Guidelines 3/2018 look for evidence that the offer is directed at people in the Union."
+    b: "Accepting payment in Canadian dollars from people who email the company does not show that the offer is directed at data subjects in the Union."
+    d: "A global domain name and an English help page do not show targeting. Language, currency, delivery and marketing evidence must be read together."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - this regulation applies to the processing of personal data of data subjects who are in the union by a controller or processor not established in the union
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en
+  title: Guidelines 3/2018 on the territorial scope of the GDPR (Article 3), EDPB
+  checked: '2027-01-01'
+  expect:
+  - guidelines 3/2018 on the territorial scope of the gdpr (article 3)
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

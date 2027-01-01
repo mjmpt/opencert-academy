@@ -1,0 +1,43 @@
+id: cippe-q-0035
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A utility company's customer portal is breached on a Friday evening. The company notifies the supervisory authority on Saturday morning within 72 hours, but the forensic team has not yet confirmed how many accounts were affected or what the attacker did with the data.
+question: How may the company handle the missing information in its notification?
+options:
+- id: a
+  text: Provide the information it has now and supply the remaining details in phases without undue further delay.
+- id: b
+  text: Delay the notification until the forensic report is complete, provided it explains the delay.
+- id: c
+  text: Notify the authority without any details and promise a full report within twelve months.
+- id: d
+  text: Ask the authority to obtain the missing facts directly from the forensic provider.
+answer:
+- a
+explanation:
+  correct: Article 33(4) allows information to be provided in phases without undue further delay where it is not possible to provide it at the same time. Article 33(3) also accepts approximate numbers where possible, so the company can notify with what it knows and supplement the record later.
+  wrong:
+    b: Waiting for the full forensic report would defeat the purpose of the 72-hour expectation. The controller notifies within the deadline and uses phased information under Article 33(4).
+    c: A notification must at least contain the elements in Article 33(3). Promising a report a year later does not meet the content or timing rules.
+    d: The notification duty belongs to the controller. The authority does not collect the missing facts from the controller's forensic provider on its behalf.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - not later than 72 hours after having become aware of it
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en
+  title: Guidelines 9/2022 on personal data breach notification under GDPR, EDPB
+  checked: '2027-01-01'
+  expect:
+  - guidelines 9/2022 on personal data breach notification under gdpr
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

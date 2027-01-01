@@ -1,0 +1,24 @@
+id: cippe-q-0086
+exam: cippe
+lang: fr
+scenario: "Une application de fitness est lancée avec de nouveaux comptes visibles par tous les utilisateurs, le partage de localisation activé et des messages marketing présélectionnés. L'équipe produit prévoit d'expliquer ces paramètres dans la déclaration de confidentialité."
+question: "Quelle exigence l'article 25, paragraphe 2, impose-t-il à ces paramètres par défaut ?"
+options:
+- id: a
+  text: "L'application peut conserver les paramètres par défaut si la déclaration de confidentialité les explique clairement aux nouveaux utilisateurs."
+- id: b
+  text: "L'application doit obtenir le consentement pour chaque paramètre par défaut avant la première connexion."
+- id: c
+  text: "L'application doit anonymiser toutes les données de compte après la première année d'utilisation."
+- id: d
+  text: "Par défaut, seules les données nécessaires à chaque finalité peuvent être traitées et rendues accessibles."
+explanation:
+  correct: "L'article 25, paragraphe 2, exige du responsable du traitement qu'il veille à ce que, par défaut, seules soient traitées les données à caractère personnel nécessaires à chaque finalité spécifique, ce qui couvre la collecte, l'étendue, la conservation et l'accessibilité. Des profils publics et une localisation toujours active échouent à ce test."
+  wrong:
+    a: "Une information explique le traitement. Elle ne corrige pas un paramètre par défaut permissif qui expose les données avant que l'utilisateur n'agisse."
+    b: "Le consentement n'est pas la norme de l'article 25, paragraphe 2. La conception elle-même doit prévoir par défaut le minimum de données et d'accès nécessaire."
+    c: "Anonymiser les données après un an ne corrige ni la collecte excessive par défaut, ni l'exposition, ni la conservation pendant cette année."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0041
+exam: cippe
+lang: de
+scenario: "Eine Kundin eines regionalen Breitbandanbieters verlangt Auskunft über ihre Kontodaten. Sie sendet die Anfrage per E-Mail und bittet um Antwort per E-Mail. Eine Woche später verlangt sie eine zweite Kopie derselben Akte. Der Anbieter möchte wissen, was er verlangen darf."
+question: "Welche Regel zu Gebühren und Format gilt für die Kopien?"
+options:
+- id: a
+  text: "Beide Kopien müssen kostenlos sein, und der Anbieter kann jedes Format wählen, das ihm für die Kundin praktisch erscheint."
+- id: b
+  text: "Die erste Kopie darf eine angemessene Gebühr kosten, und jede weitere von der Kundin verlangte Kopie muss ebenfalls kostenlos geliefert werden."
+- id: c
+  text: "Die erste Kopie ist kostenlos, weitere Kopien dürfen eine angemessene Gebühr kosten, und die Antwort sollte ein gängiges elektronisches Format verwenden."
+- id: d
+  text: "Der Anbieter darf für die erste Kopie eine Verwaltungsgebühr verlangen, wann immer die Anfrage per E-Mail statt über das Online-Formular eingeht."
+explanation:
+  correct: "Artikel 15 Absatz 3 macht die erste Kopie kostenlos und erlaubt für weitere Kopien eine angemessene Gebühr auf der Grundlage der Verwaltungskosten. Er besagt auch, dass der Verantwortliche bei elektronischem Eingang der Anfrage die Informationen in einem gängigen elektronischen Format bereitstellen sollte, sofern die Person nichts anderes verlangt."
+  wrong:
+    a: "Die erste Kopie ist kostenlos, aber das Format ist bei elektronischem Eingang nicht die freie Wahl des Anbieters."
+    b: "Die erste Kopie ist kostenlos, nicht kostenpflichtig; nur weitere Kopien dürfen eine angemessene Gebühr kosten."
+    d: "Eine E-Mail-Anfrage begründet keine Gebühr für die erste Kopie. Der Verantwortliche darf nur für weitere Kopien oder für offensichtlich unbegründete oder exzessive Anfragen Gebühren verlangen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

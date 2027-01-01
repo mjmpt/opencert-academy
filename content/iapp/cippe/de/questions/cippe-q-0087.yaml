@@ -1,0 +1,24 @@
+id: cippe-q-0087
+exam: cippe
+lang: de
+scenario: "Ein Logistikunternehmen mit 300 Beschäftigten verarbeitet Gesundheitsdaten von Fahrern. Die Compliance-Beauftragte fragt, was das Unternehmen nach Artikel 30 führen muss."
+question: "Welche Aussage beschreibt die Pflicht nach Artikel 30?"
+options:
+- id: a
+  text: "Nur Auftragsverarbeiter müssen ein Verzeichnis führen; Verantwortliche können sich auf die veröffentlichte Datenschutzerklärung verlassen."
+- id: b
+  text: "Der Verantwortliche muss ein schriftliches Verzeichnis der Verarbeitung führen und es auf Anfrage verfügbar machen."
+- id: c
+  text: "Das Verzeichnis muss jedes Jahr bei der Aufsichtsbehörde eingereicht werden."
+- id: d
+  text: "Das Verzeichnis ist nur erforderlich, wenn ein Datenschutzbeauftragter benannt worden ist."
+explanation:
+  correct: "Artikel 30(1) verlangt von jedem Verantwortlichen, ein Verzeichnis der Verarbeitungstätigkeiten mit dem genannten Inhalt zu führen. Artikel 30(3) verlangt Schriftlichkeit, auch in elektronischer Form, und Artikel 30(4) verlangt, dass es der Aufsichtsbehörde auf Anfrage zur Verfügung steht."
+  wrong:
+    a: "Sowohl Verantwortliche als auch Auftragsverarbeiter müssen Verzeichnisse führen. Eine Datenschutzerklärung enthält nicht die Felder nach Artikel 30 und dient nicht als Verzeichnis."
+    c: "Artikel 30 enthält keine jährliche Einreichungspflicht. Das Verzeichnis wird intern geführt und vorgelegt, wenn die Aufsichtsbehörde es verlangt."
+    d: "Die Pflicht zum Verzeichnis ist unabhängig von der DSB-Rolle. Die Ausnahme für kleine Unternehmen ist an Bedingungen geknüpft und würde diese Gesundheitsdaten nicht abdecken."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

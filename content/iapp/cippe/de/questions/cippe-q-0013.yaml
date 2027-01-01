@@ -1,0 +1,24 @@
+id: cippe-q-0013
+exam: cippe
+lang: de
+scenario: "Ein privates Logistikunternehmen erhält eine schriftliche Anfrage einer Polizeieinheit nach Unterlagen über einen Fahrer, der des Diebstahls verdächtigt wird. Die Compliance-Beauftragte des Unternehmens fragt, welches Datenschutzinstrument die Offenlegung durch das Unternehmen regelt."
+question: "Welche Aussage beschreibt die anwendbaren Instrumente korrekt?"
+options:
+- id: a
+  text: "Das Unternehmen verarbeitet die Offenlegung nach der LED, weil die Anfrage eine Strafuntersuchung betrifft."
+- id: b
+  text: "Das Unternehmen bearbeitet seine Offenlegung nach der DSGVO; die Polizeibehörde ist an die LED gebunden."
+- id: c
+  text: "Keines der Instrumente gilt, weil die Anfrage von einer öffentlichen Stelle kommt."
+- id: d
+  text: "Das Unternehmen muss jede Offenlegung verweigern, weil die LED die Zusammenarbeit mit der Privatwirtschaft verbietet."
+explanation:
+  correct: "Die Richtlinie zur Strafverfolgung gilt für zuständige Behörden, wenn sie personenbezogene Daten zu Strafrechtszwecken verarbeiten. Das private Unternehmen ist keine zuständige Behörde, also fällt seine eigene Verarbeitung der Anfrage unter die DSGVO, während die Nutzung der Daten durch die Polizeieinheit über nationales Recht von der LED geregelt wird."
+  wrong:
+    a: "Das Unternehmen ist keine zuständige Behörde, die zu Strafverfolgungszwecken verarbeitet. Die LED bindet die Polizeibehörde, nicht das private Unternehmen, das die Anfrage bearbeitet."
+    c: "Eine Anfrage einer öffentlichen Stelle nimmt die Verarbeitung nicht aus dem Datenschutzrecht. Das Unternehmen braucht weiterhin eine Rechtsgrundlage nach der DSGVO für die Offenlegung."
+    d: "Die LED verbietet die Zusammenarbeit der Privatwirtschaft mit zuständigen Behörden nicht. Sie setzt Regeln für die Behörden selbst, während die Offenlegung durch das Unternehmen nach der DSGVO und anwendbarem nationalem Recht bewertet wird."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0091
+exam: cippe
+lang: fr
+scenario: "Une traductrice travaillant pour une agence de recherche de l'Union au Luxembourg demande où se plaindre de la gestion de son dossier de recrutement par l'agence. L'agence exploite son système de recrutement sur une plateforme gérée par une société informatique externe."
+question: "Quel organe est l'autorité de contrôle des traitements effectués par l'agence de l'Union ?"
+options:
+- id: a
+  text: "L'autorité de contrôle de l'État membre où se trouve le bureau bruxellois de l'agence."
+- id: b
+  text: "Le Comité européen de la protection des données, agissant par son secrétariat."
+- id: c
+  text: "Le Contrôleur européen de la protection des données."
+- id: d
+  text: "L'unité de protection des données de la Commission européenne."
+explanation:
+  correct: "Le règlement 2018/1725 fait de l'EDPS l'autorité de contrôle indépendante qui contrôle la manière dont les institutions et organes de l'Union traitent les données à caractère personnel. Une plainte sur le traitement de la paie par l'agence elle-même va à l'EDPS."
+  wrong:
+    a: "Les autorités nationales de contrôle supervisent les traitements du RGPD effectués par les organismes publics et privés de leur État membre. Les traitements d'une institution ou d'un organe de l'Union relèvent du règlement 2018/1725, pas de l'autorité de la ville d'accueil."
+    b: "Le CEPD coordonne les autorités nationales et rend des orientations et des décisions contraignantes dans le mécanisme de cohérence. Il ne traite pas les plaintes en première instance concernant une agence de l'Union."
+    d: "La Commission propose la législation et surveille l'application au niveau politique. Elle n'a aucun rôle d'autorité de contrôle indépendante pour les plaintes concernant une agence de l'Union."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

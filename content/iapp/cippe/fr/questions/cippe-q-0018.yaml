@@ -1,0 +1,24 @@
+id: cippe-q-0018
+exam: cippe
+lang: fr
+scenario: "Une entreprise de logistique conserve quatre listes de personnel pour son entrepôt : tailles de chemises d'uniforme, appartenance syndicale, numéros de permis de stationnement et numéros de téléphone des contacts d'urgence."
+question: "Quelle liste contient des données de catégories particulières au titre de l'article 9 ?"
+options:
+- id: a
+  text: "La liste des tailles de chemises d'uniforme"
+- id: b
+  text: "La liste des numéros de permis de stationnement"
+- id: c
+  text: "La liste des numéros de téléphone des contacts d'urgence"
+- id: d
+  text: "La liste des données d'appartenance syndicale"
+explanation:
+  correct: "L'article 9, paragraphe 1, cite l'appartenance syndicale parmi les catégories particulières. Son traitement est interdit sauf si une condition de l'article 9, paragraphe 2, s'applique."
+  wrong:
+    a: "Les tailles de chemises sont des données à caractère personnel ordinaires sur un employé. Elles ne révèlent ni conviction, ni état de santé, ni autre catégorie de l'article 9."
+    b: "Un numéro de permis de stationnement identifie l'attribution d'un véhicule à un employé, pas une catégorie particulière."
+    c: "Un numéro de téléphone de contact d'urgence est une donnée à caractère personnel ordinaire sur l'employé et sur un tiers. Ce n'est pas une donnée de catégorie particulière."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

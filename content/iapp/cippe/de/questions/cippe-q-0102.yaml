@@ -1,0 +1,24 @@
+id: cippe-q-0102
+exam: cippe
+lang: de
+scenario: "Ein Verbraucherverband will für 300 Kunden handeln, die von einer falsch adressierten Tabellenkalkulation eines Versorgungsunternehmens betroffen sind. Der Verband ist eine gemeinnützige Vereinigung, ordnungsgemäß nach nationalem Recht gegründet, mit Zielen im öffentlichen Interesse und Tätigkeit im Datenschutz. Er hat keinen Auftrag der Kunden. Das nationale Recht erlaubt solchen Vereinigungen, bei Beschwerden und Gerichtsklagen unabhängig zu handeln, sieht aber nicht vor, dass sie ohne Auftrag Schadensersatz verlangen."
+question: "Was kann der Verband nach Artikel 80 tun?"
+options:
+- id: a
+  text: "Er kann für die Kunden ohne Auftrag Schadensersatz verlangen, weil Artikel 80 eine EU-weite Sammelschadensersatzklage schafft."
+- id: b
+  text: "Er kann Schadensersatz nur verlangen, wenn die Aufsichtsbehörde ihn in der Entscheidung als Vertreter bestellt."
+- id: c
+  text: "Er kann ohne Auftrag nichts tun, weil Artikel 80 für jede seiner Handlungen einen Auftrag verlangt."
+- id: d
+  text: "Er kann unabhängig Beschwerde einlegen und die Rechte nach den Artikeln 78 und 79 ausüben, aber ohne Auftrag keinen Schadensersatz verlangen."
+explanation:
+  correct: "Artikel 80 Absatz 2 erlaubt einem Mitgliedstaat, einer qualifizierten Stelle zu gestatten, unabhängig vom Auftrag einer betroffenen Person Beschwerde einzulegen und die Rechte nach den Artikeln 78 und 79 auszuüben. Artikel 80 Absatz 1 macht den Schadensersatzweg von einem Auftrag und einer Regelung im Recht des Mitgliedstaats abhängig, die nach dem Sachverhalt hier fehlt."
+  wrong:
+    a: "Artikel 80 schafft keine EU-weite Sammelschadensersatzklage. Er legt Bedingungen für die Vertretung fest, und der Schadensersatz nach Artikel 80 Absatz 1 hängt von einem Auftrag und dem Recht des Mitgliedstaats ab."
+    b: "Eine Aufsichtsbehörde bestellt keinen Vertreter für einen Schadensersatzanspruch. Die Vertretung nach Artikel 80 folgt aus dem Auftrag der betroffenen Person oder aus dem im Recht des Mitgliedstaats geregelten Weg nach Artikel 80 Absatz 2."
+    c: "Artikel 80 Absatz 2 erlaubt den Mitgliedstaaten ausdrücklich, Handeln unabhängig von einem Auftrag für Beschwerden und die Rechte nach den Artikeln 78 und 79 zuzulassen. Das Fehlen eines Auftrags blockiert diese Schritte nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

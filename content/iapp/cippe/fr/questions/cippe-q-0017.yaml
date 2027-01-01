@@ -1,0 +1,24 @@
+id: cippe-q-0017
+exam: cippe
+lang: fr
+scenario: "Un hôpital régional envoie à une équipe de recherche un jeu de données de consultations externes. Les noms et les adresses sont supprimés, chaque patient reçoit un code d'étude et la clé du code reste dans un fichier distinct à accès contrôlé détenu par l'hôpital."
+question: "Quel est le statut du jeu de données que l'équipe de recherche reçoit ?"
+options:
+- id: a
+  text: "Données anonymes, parce que les noms et les adresses ont été supprimés de chaque ligne du jeu de données."
+- id: b
+  text: "Données à caractère personnel pseudonymisées, parce que la clé peut encore relier le code d'étude à un patient."
+- id: c
+  text: "Données anonymes, parce que le code d'étude n'est pas un véritable identifiant."
+- id: d
+  text: "Hors du champ du RGPD, parce que l'équipe de recherche ne détient pas la clé."
+explanation:
+  correct: "L'article 4, paragraphe 5, décrit la pseudonymisation comme un traitement dans lequel les données ne peuvent être attribuées à une personne sans des informations supplémentaires conservées séparément et protégées. L'hôpital détient cette clé, de sorte que les données restent des données à caractère personnel."
+  wrong:
+    a: "Supprimer les noms et les adresses ne suffit pas lorsque le code d'étude peut être associé à un patient au moyen de la clé."
+    c: "Un code d'étude est un identifiant lorsqu'il peut être relié à une personne. L'étiquette de l'identifiant ne décide pas du statut."
+    d: "Le jeu de données constitue des données à caractère personnel pour l'hôpital et reste des données à caractère personnel entre les mains de l'équipe de recherche tant que la clé existe. Le fait que l'équipe ne détienne pas la clé ne supprime pas le lien."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

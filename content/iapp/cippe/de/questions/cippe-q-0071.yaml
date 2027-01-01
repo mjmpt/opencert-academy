@@ -1,0 +1,24 @@
+id: cippe-q-0071
+exam: cippe
+lang: de
+scenario: "Ein deutscher Möbelhersteller sendet Kundenauftragsdaten an eine Tochtergesellschaft in einem Land, für das die Europäische Kommission einen Angemessenheitsbeschluss erlassen hat. Die Tochtergesellschaft verarbeitet die Daten nach Weisung des Herstellers."
+question: "Was erlaubt der Angemessenheitsbeschluss?"
+options:
+- id: a
+  text: "Die Übermittlung braucht vor Beginn trotzdem eine Genehmigung der deutschen Aufsichtsbehörde."
+- id: b
+  text: "Die Übermittlung ist von den Sicherheits- und Vertragsanforderungen der DSGVO befreit."
+- id: c
+  text: "Die Übermittlung darf ohne besondere Genehmigung oder weitere Übermittlungsgarantien stattfinden."
+- id: d
+  text: "Die Übermittlung darf nur erfolgen, wenn jeder Kunde ausdrücklich einwilligt."
+explanation:
+  correct: "Artikel 45(1) bestimmt, dass eine Übermittlung zulässig ist, wenn die Kommission entschieden hat, dass das Land, das Hoheitsgebiet, der Sektor oder die internationale Organisation ein angemessenes Schutzniveau gewährleistet, und dass eine solche Übermittlung keine besondere Genehmigung erfordert. Die Seite der Kommission zur Angemessenheit sagt, die Wirkung sei, dass Daten fließen können, ohne dass eine weitere Garantie nötig ist."
+  wrong:
+    a: "Ein Angemessenheitsbeschluss beseitigt die Notwendigkeit einer besonderen Genehmigung durch eine Aufsichtsbehörde."
+    b: "Die Angemessenheit ist ein Übermittlungsweg. Der Auftragsverarbeitungsvertrag, Sicherheitsmaßnahmen und andere Regeln der DSGVO gelten für die Verarbeitung weiterhin."
+    d: "Eine ausdrückliche Einwilligung ist eine Ausnahme nach Artikel 49 und nicht nötig, wenn ein Angemessenheitsbeschluss die Übermittlung abdeckt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

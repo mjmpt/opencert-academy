@@ -1,0 +1,43 @@
+id: cippe-q-0043
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An employee contests the accuracy of a performance rating stored in the HR system and asks the employer to stop using the rating while the dispute is investigated. The employer expects the check to take three weeks."
+question: "What should the employer do with the data during the check?"
+options:
+- id: a
+  text: "Delete the rating immediately, because an accuracy dispute makes the personal data unlawful to keep."
+- id: b
+  text: "Continue using the rating normally until the check ends, and correct it afterwards if the employee turns out to be right."
+- id: c
+  text: "Send the rating to the works council and ask the works council to decide the dispute on the employer's behalf."
+- id: d
+  text: "Restrict processing of the rating while the accuracy check runs, keeping the data stored but blocking ordinary use."
+answer:
+- d
+explanation:
+  correct: "Article 18(1)(a) lets the person obtain restriction while the accuracy of the data is contested. During restriction Article 18(2) allows storage but limits other processing, so the employer should mark the rating and block ordinary use until the check ends."
+  wrong:
+    a: "An accuracy dispute triggers restriction, not automatic deletion. If the data is inaccurate, the controller rectifies it under Article 16."
+    b: "Continuing normal use defeats the purpose of restriction while accuracy is being checked."
+    c: "A works council does not decide data subject rights. The controller decides how to respond to the request."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the data subject shall have the right to obtain from the controller restriction of processing"
+- url: https://www.edpb.europa.eu/sme/be-compliant/respect-individuals-rights_en
+  title: "Respect individuals' rights, EDPB data protection guide for small business"
+  checked: '2027-01-01'
+  expect:
+  - "right to restriction of processing"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

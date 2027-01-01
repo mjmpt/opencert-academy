@@ -1,0 +1,24 @@
+id: cippe-q-0075
+exam: cippe
+lang: fr
+scenario: "Une fintech européenne veut envoyer des données clients à un sous-traitant situé dans un pays sans décision d'adéquation. Le sous-traitant appartient à une association professionnelle dont le code de conduite a été approuvé au titre de l'article 40. Le sous-traitant affirme que le code suffit à lui seul."
+question: "Qu'exige-t-on en plus pour utiliser le code comme outil de transfert ?"
+options:
+- id: a
+  text: "Une autorisation de la Commission européenne pour chaque transfert individuel."
+- id: b
+  text: "Une nouvelle décision d'adéquation couvrant le secteur du sous-traitant."
+- id: c
+  text: "Des engagements contraignants et exécutoires du sous-traitant d'appliquer les garanties."
+- id: d
+  text: "Le consentement de chaque client au transfert, renouvelé chaque année."
+explanation:
+  correct: "L'article 46(2)(e) autorise un code de conduite approuvé au titre de l'article 40, mais uniquement si le responsable du traitement ou le sous-traitant du pays tiers s'engage, de manière contraignante et exécutoire, à appliquer ces garanties, y compris en ce qui concerne les droits des personnes concernées. L'article 46(1) exige aussi que des droits exécutoires pour les personnes concernées et des recours juridiques effectifs soient disponibles."
+  wrong:
+    a: "Les outils énumérés à l'article 46(2), y compris les codes de conduite, ne nécessitent pas d'autorisation spécifique d'une autorité de contrôle, et la Commission n'autorise pas les transferts individuels."
+    b: "Une décision d'adéquation est une voie distincte de l'article 45. Un code de conduite n'en crée pas, et une décision sectorielle ne peut pas être présumée."
+    d: "Le consentement est une dérogation de l'article 49. Ce n'est pas la condition attachée à un code de conduite comme outil de transfert."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

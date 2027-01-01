@@ -1,0 +1,24 @@
+id: cippe-q-0044
+exam: cippe
+lang: de
+scenario: "Eine Telekommunikationskundin sendet per E-Mail eine Auskunftsanfrage von einer neu erstellten E-Mail-Adresse und verlangt eine Kopie der Anrufaufzeichnungen zu einer Rufnummer auf dem Konto. Das Konto ist unter einer anderen E-Mail-Adresse registriert, und die Nachricht enthält keine Kontonummer."
+question: "Was darf der Verantwortliche vor der Antwort tun?"
+options:
+- id: a
+  text: "Die Anfrage dauerhaft ablehnen, weil der Absender allein anhand der E-Mail-Adresse nicht identifiziert werden kann."
+- id: b
+  text: "Zusätzliche Informationen anfordern, die zur Bestätigung der Identität nötig sind, und nach Feststellung der Identität antworten."
+- id: c
+  text: "Den Absender in jedem Fall um einen vollständigen Pass-Scan und eine Versorgungsrechnung bitten, unabhängig von den Umständen."
+- id: d
+  text: "Die Anfrage trotzdem beantworten, weil das Auskunftsrecht nicht von der Identität der anfragenden Person abhängt."
+explanation:
+  correct: "Artikel 12 Absatz 6 erlaubt dem Verantwortlichen, bei begründeten Zweifeln an der Identität die zusätzlichen Informationen anzufordern, die zur Bestätigung der Identität nötig sind. Eine Anfrage von einer unbekannten E-Mail-Adresse zu einem anderswo registrierten Konto begründet diesen Zweifel, sodass der Verantwortliche vor der Antwort prüfen darf."
+  wrong:
+    a: "Eine Ablehnung ist nicht der erste Schritt. Der Verantwortliche darf vor der Entscheidung Informationen zur Bestätigung der Identität verlangen."
+    c: "Der Verantwortliche darf nur die zur Bestätigung der Identität nötigen Informationen verlangen, keine feste Dokumentenliste in jedem Fall."
+    d: "Die Identität zählt. Artikel 12 Absatz 6 besteht, damit der Verantwortliche eine Anfrage vor der Offenlegung personenbezogener Daten einer betroffenen Person zuordnen kann."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

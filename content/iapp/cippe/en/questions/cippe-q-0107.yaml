@@ -1,0 +1,44 @@
+id: cippe-q-0107
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A mobile operator receives an email from a police officer asking for one subscriber's call detail records for a fraud investigation. No court order or statutory notice is attached, only an incident number.
+question: What must the operator check before disclosing the records?
+options:
+- id: a
+  text: Whether the subscriber has already consented to disclosure of call records in the mobile service contract and privacy notice.
+- id: b
+  text: Whether national law adopted under Article 15(1) of the ePrivacy Directive legally authorises the disclosure.
+- id: c
+  text: Whether the officer's email address looks official and the incident number follows the usual police format.
+- id: d
+  text: Whether the GDPR legitimate interests basis covers cooperation with police investigations.
+answer:
+- b
+explanation:
+  correct: "Communications and traffic data are confidential under Article 5 of the ePrivacy Directive, and disclosure is prohibited unless the user consents or national law authorises it under Article 15(1). A verified legal instrument is needed, not just an email."
+  wrong:
+    a: A general contract clause or privacy notice does not amount to the subscriber's consent for this disclosure, and consent is not the route a provider should rely on for a police request.
+    c: Checking the email format is a security step, but it does not establish a legal basis. The authority and the legal instrument must be verified through an official channel.
+    d: Legitimate interests cannot override the ePrivacy confidentiality rule. The provider needs the legal authorisation that satisfies Article 15(1) and national law.
+sources:
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - confidentiality of the communications
+  - traffic data
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - processing is necessary for compliance with a legal obligation
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

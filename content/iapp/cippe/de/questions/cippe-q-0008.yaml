@@ -1,0 +1,24 @@
+id: cippe-q-0008
+exam: cippe
+lang: de
+scenario: "Eine Beschäftigte einer EU-Agentur beschwert sich, die Agentur habe ihre Leistungsbeurteilung ohne ordentliche Rechtsgrundlage an einen Auftragnehmer weitergegeben. Sie fragt ihre Gewerkschaftsvertreterin, welche Aufsichtsbehörde die Agentur untersuchen kann."
+question: "Welches Gremium beaufsichtigt die Verarbeitung personenbezogener Daten durch die Agentur?"
+options:
+- id: a
+  text: "Die Aufsichtsbehörde des Mitgliedstaats, in dem die Agentur ihr Büro hat."
+- id: b
+  text: "Der Europäische Datenschutzausschuss, weil er den gesamten EU-Datenschutz koordiniert."
+- id: c
+  text: "Die Europäische Kommission, weil sie das wichtigste Exekutivorgan der Union ist."
+- id: d
+  text: "Der Europäische Datenschutzbeauftragte nach der Verordnung 2018/1725."
+explanation:
+  correct: "Die Verordnung 2018/1725 gilt für die Verarbeitung durch Organe, Einrichtungen, Ämter und Agenturen der EU. Sie richtet den Europäischen Datenschutzbeauftragten als unabhängige Aufsichtsbehörde ein, die für die Überwachung dieser Verarbeitung zuständig ist."
+  wrong:
+    a: "Nationale Aufsichtsbehörden beaufsichtigen Verantwortliche und Auftragsverarbeiter in ihrem Mitgliedstaat nach der DSGVO. Sie beaufsichtigen keine EU-Organe und -Agenturen."
+    b: "Der Europäische Datenschutzausschuss sorgt für die einheitliche Anwendung zwischen nationalen Behörden und berät die Kommission. Er ist nicht die laufende Aufsicht einer einzelnen EU-Agentur."
+    c: "Die Kommission ist das wichtigste Exekutivorgan der EU, aber sie ist nicht die unabhängige Aufsichtsbehörde für EU-Organe. Diese Rolle erfüllt der EDSB."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

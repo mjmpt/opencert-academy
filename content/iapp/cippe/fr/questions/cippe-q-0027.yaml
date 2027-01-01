@@ -1,0 +1,24 @@
+id: cippe-q-0027
+exam: cippe
+lang: fr
+scenario: "Une autorité de transport urbain publie des relevés de trajets de vélos en libre-service avec heures de départ, stations d'arrivée et codes postaux des cyclistes. Elle supprime les noms et les numéros de carte et affirme que le jeu de données est anonyme. Un chercheur montre que la combinaison des codes postaux avec des schémas publics de navettage permet d'isoler des cyclistes individuels."
+question: "Comment l'autorité doit-elle évaluer si le jeu de données constitue des données à caractère personnel ?"
+options:
+- id: a
+  text: "Il s'agit de données à caractère personnel si une personne peut être identifiée par des moyens raisonnablement susceptibles d'être utilisés."
+- id: b
+  text: "Il s'agit de données anonymes parce que les noms et les numéros de carte ont été supprimés de chaque enregistrement publié."
+- id: c
+  text: "Il s'agit de données pseudonymisées parce que les numéros d'enregistrement ne sont pas des noms et que l'autorité ne détient aucune clé."
+- id: d
+  text: "Il s'agit de données anonymes dès que l'autorité supprime sa propre copie des numéros de carte et des coordonnées de compte."
+explanation:
+  correct: "Le considérant 26 demande si une personne peut être identifiée par tous les moyens raisonnablement susceptibles d'être utilisés, par le responsable du traitement ou par un autre, en tenant compte du coût, du temps et de la technologie disponible. La combinaison des codes postaux avec d'autres données peut isoler des cyclistes, le test n'est donc pas satisfait."
+  wrong:
+    b: "Supprimer les noms et les numéros de carte ne règle pas la question. L'autorité doit vérifier si d'autres données permettent de réidentifier un cycliste."
+    c: "La pseudonymisation de l'article 4, paragraphe 5, exige des informations supplémentaires conservées séparément. L'autorité n'a pas montré ici que la réidentification est impossible ; la démonstration du chercheur suggère le contraire."
+    d: "Supprimer sa propre copie ne rend pas le jeu de données publié anonyme si des tiers peuvent encore identifier des cyclistes à partir de lui."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

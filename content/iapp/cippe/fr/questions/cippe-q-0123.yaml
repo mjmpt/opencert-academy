@@ -1,0 +1,24 @@
+id: cippe-q-0123
+exam: cippe
+lang: fr
+scenario: "Un fournisseur de sauvegardes en nuage autorisé par son client fait appel à un sous-traitant pour stocker des sauvegardes chiffrées. Une erreur de configuration chez le sous-traitant expose les données du client. Le fournisseur indique au client que le sous-traitant est une société distincte et qu'il doit s'adresser directement à elle."
+question: "Qui est responsable envers le client de la défaillance du sous-traitant au titre de l'article 28 ?"
+options:
+- id: a
+  text: "Le sous-traitant seul, parce qu'il a causé l'exposition par sa propre erreur de configuration."
+- id: b
+  text: "Le client, parce qu'il a approuvé la liste des sous-traitants ultérieurs du fournisseur dans l'accord de traitement des données."
+- id: c
+  text: "Le fournisseur et le sous-traitant partagent la responsabilité, parce que le sous-traitant a causé l'exposition et que le fournisseur l'a choisi."
+- id: d
+  text: "Le fournisseur de nuage, parce qu'il reste entièrement responsable envers le client de l'exécution du sous-traitant."
+explanation:
+  correct: "L'article 28, paragraphe 4 exige que le sous-traitant impose les mêmes obligations de protection des données au sous-traitant ultérieur par contrat, et il prévoit que lorsque le sous-traitant ultérieur ne remplit pas ses obligations, le sous-traitant initial reste entièrement responsable envers le responsable du traitement de cette exécution."
+  wrong:
+    a: "Le client a contracté avec le fournisseur. L'article 28, paragraphe 4 place la responsabilité du sous-traitant ultérieur sur le sous-traitant initial plutôt que de laisser le client poursuivre le sous-traitant."
+    b: "Approuver une liste de sous-traitants ultérieurs ne renonce pas à la responsabilité du fournisseur pour la manière dont le sous-traitant ultérieur exécute le traitement."
+    c: "L'article 28, paragraphe 4 rend le sous-traitant initial entièrement responsable envers le responsable du traitement de l'exécution du sous-traitant ultérieur. La responsabilité n'est pas partagée avec le client sur cette base ; le fournisseur ne peut pas désigner le sous-traitant pour réduire sa propre responsabilité."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

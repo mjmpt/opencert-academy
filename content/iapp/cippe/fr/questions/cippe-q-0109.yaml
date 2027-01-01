@@ -1,0 +1,24 @@
+id: cippe-q-0109
+exam: cippe
+lang: fr
+scenario: "La ligne d'alerte d'un fabricant livre chaque signalement à une boîte RH partagée. Les responsables hiérarchiques peuvent ouvrir le dossier et voir le nom de l'auteur du signalement dans l'objet du message."
+question: "Quel changement protège le mieux l'identité de l'auteur du signalement ?"
+options:
+- id: a
+  text: "Déplacer les dossiers vers un système restreint avec des enquêteurs nommés, des vérifications des conflits et l'identité de l'auteur masquée lorsque c'est possible."
+- id: b
+  text: "Déplacer la boîte vers une boîte de conformité partagée plus large afin que davantage de personnel puisse surveiller les signalements."
+- id: c
+  text: "Demander aux auteurs de signer une renonciation permettant de partager leur nom avec le responsable mis en cause dans le signalement et avec les RH."
+- id: d
+  text: "Conserver la boîte partagée mais supprimer chaque signalement après trente jours."
+explanation:
+  correct: "La protection de l'identité exige un contrôle d'accès, une vérification des conflits et la minimisation des données dans le dossier. Un système distinct avec des enquêteurs nommés limite qui peut voir l'identité de l'auteur du signalement."
+  wrong:
+    b: "Une boîte partagée plus large augmente l'exposition. Plus de lecteurs signifie plus de chances que la personne mise en cause ou un collègue voie le signalement."
+    c: "Une renonciation ne résout pas le problème de conception et peut dissuader les signalements. L'organisation doit protéger l'identité par défaut, pas demander à l'auteur d'y renoncer."
+    d: "Supprimer les signalements après trente jours peut retirer les preuves avant la fin d'une enquête, et cela n'empêche pas la divulgation initiale aux responsables."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

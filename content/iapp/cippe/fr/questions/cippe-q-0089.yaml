@@ -1,0 +1,24 @@
+id: cippe-q-0089
+exam: cippe
+lang: fr
+scenario: "L'activité principale d'une société de publicité en ligne est le profilage comportemental de millions d'utilisateurs dans l'Union. Ses dirigeants demandent si un DPO est obligatoire."
+question: "Quelle affirmation est correcte au titre de l'article 37 ?"
+options:
+- id: a
+  text: "Un DPO est requis uniquement si la société est une autorité publique."
+- id: b
+  text: "Un DPO est requis uniquement si la société emploie plus de 250 personnes dans l'Union."
+- id: c
+  text: "Un DPO est requis uniquement si la société traite des données de santé."
+- id: d
+  text: "Un DPO est requis car l'activité principale surveille des personnes à grande échelle."
+explanation:
+  correct: "L'article 37, paragraphe 1, point b), exige un DPO lorsque les activités principales impliquent une surveillance systématique et régulière des personnes concernées à grande échelle. Le profilage comportemental de millions d'utilisateurs correspond à ce déclencheur, comme le confirme le guide du CEPD pour les petites entreprises avec son exemple publicitaire."
+  wrong:
+    a: "Une autorité publique est un déclencheur de l'article 37. Les sociétés privées peuvent aussi être tenues de désigner un DPO."
+    b: "L'article 37 ne fixe aucun seuil d'effectif. Le déclencheur est la nature du traitement principal, pas le nombre de salariés."
+    c: "Les données de santé sont un déclencheur, pas le seul. Une surveillance à grande échelle exige aussi un DPO."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

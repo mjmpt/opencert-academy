@@ -1,0 +1,24 @@
+id: cippe-q-0092
+exam: cippe
+lang: de
+scenario: "Eine nationale Aufsichtsbehörde untersucht eine Bank. Während der Untersuchung ruft ein Beamter eines Ministeriums den Vorsitzenden der Behörde an und bittet darum, den Fall bis nach einer Wahl zu verzögern. Der Vorsitzende lehnt ab, und die Behörde erlässt später eine Entscheidung."
+question: "Welche Aussage beschreibt die Pflicht des Vorsitzenden nach der DSGVO?"
+options:
+- id: a
+  text: "Der Vorsitzende muss das Ministerium vor dem Erlass einer Entscheidung konsultieren, darf aber fortfahren, wenn das Ministerium nicht schriftlich widerspricht."
+- id: b
+  text: "Der Vorsitzende muss völlig unabhängig handeln und darf weder Weisungen erbitten noch entgegennehmen."
+- id: c
+  text: "Der Vorsitzende muss den Fall an den Europäischen Datenschutzausschuss abgeben, wenn ein Minister die Behörde kontaktiert."
+- id: d
+  text: "Der Vorsitzende darf dem Ersuchen des Ministeriums folgen, wenn die Behörde ihr Budget von diesem Ministerium erhält."
+explanation:
+  correct: "Artikel 52 verlangt, dass jede Aufsichtsbehörde völlig unabhängig handelt. Die Mitglieder müssen frei von direkter oder indirekter externer Einflussnahme bleiben und dürfen weder Weisungen erbitten noch entgegennehmen."
+  wrong:
+    a: "Artikel 52 schafft keine Konsultationsrolle für Ministerien. Unabhängigkeit bedeutet, dass die Behörde entscheidet, ohne Weisungen zu erbitten oder anzunehmen."
+    c: "Der EDSA bearbeitet Kohärenzstreitigkeiten zwischen Aufsichtsbehörden. Ein Kontakt aus einem Ministerium ist kein Anlass, einen Fall an den Ausschuss abzugeben."
+    d: "Budgetregelungen dürfen die Unabhängigkeit nicht beeinflussen. Artikel 52 verlangt getrennte, öffentliche Jahresetats und verbietet Weisungen, auch wenn ein Ministerium die Finanzierung kontrolliert."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

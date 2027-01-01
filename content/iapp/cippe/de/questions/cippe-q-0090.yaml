@@ -1,0 +1,24 @@
+id: cippe-q-0090
+exam: cippe
+lang: de
+scenario: "Eine Bank benennt ihren IT-Leiter als DSB. Der Chief Information Officer weist den DSB an, ein neues Scoring-Werkzeug schnell zu genehmigen und die vom IT-Bereich bevorzugte Auslegung der DSGVO zu befolgen."
+question: "Welche Aussage beschreibt die Stellung des DSB nach Artikel 38 und 39?"
+options:
+- id: a
+  text: "Der DSB darf der Anweisung des CIO folgen, weil die Rolle vom IT-Leiter ausgeübt wird."
+- id: b
+  text: "Der DSB muss die IT-Rolle nur aufgeben, wenn die Bank Gesundheitsdaten verarbeitet."
+- id: c
+  text: "Der DSB muss ohne Weisungen handeln und der höchsten Managementebene berichten."
+- id: d
+  text: "Der DSB trägt persönlich die Einhaltungspflicht der Bank und unterzeichnet die DSFA für den Vorstand."
+explanation:
+  correct: "Artikel 38(3) verlangt vom Verantwortlichen, dass der DSB keine Weisungen zur Ausübung seiner Aufgaben erhält, wegen der Erfüllung seiner Aufgaben nicht abberufen oder benachteiligt wird und unmittelbar der höchsten Managementebene berichtet. Artikel 38(6) verbietet außerdem Interessenkonflikte."
+  wrong:
+    a: "Weisungen an den DSB sind unabhängig davon verboten, wer die Rolle ausübt. Die Position des IT-Leiters kann selbst einen Konflikt mit den DSB-Aufgaben begründen."
+    b: "Die Regel zu Interessenkonflikten gilt für jeden DSB. Sie ist nicht auf Organisationen beschränkt, die Gesundheitsdaten verarbeiten."
+    d: "Der Verantwortliche bleibt für die Einhaltung verantwortlich. Der DSB überwacht, berät und berichtet, trägt aber nicht die rechtliche Pflicht des Verantwortlichen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

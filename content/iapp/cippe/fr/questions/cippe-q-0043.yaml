@@ -1,0 +1,24 @@
+id: cippe-q-0043
+exam: cippe
+lang: fr
+scenario: "Un salarié conteste l’exactitude d’une évaluation de performance enregistrée dans le système RH et demande à l’employeur de cesser d’utiliser l’évaluation pendant que le litige est examiné. L’employeur estime la vérification à trois semaines."
+question: "Que devrait faire l’employeur des données pendant la vérification?"
+options:
+- id: a
+  text: "Supprimer immédiatement l’évaluation, car une contestation d’exactitude rend les données à caractère personnel illicites à conserver."
+- id: b
+  text: "Continuer à utiliser l’évaluation normalement jusqu’à la fin de la vérification, et la corriger ensuite si le salarié s’avère avoir raison."
+- id: c
+  text: "Envoyer l’évaluation au comité d’entreprise et demander à celui-ci de trancher le litige au nom de l’employeur."
+- id: d
+  text: "Limiter le traitement de l’évaluation pendant la vérification d’exactitude, en conservant les données mais en bloquant leur usage ordinaire."
+explanation:
+  correct: "L’article 18, paragraphe 1, point a), permet à la personne d’obtenir la limitation tant que l’exactitude des données est contestée. Pendant la limitation, l’article 18, paragraphe 2, autorise la conservation mais limite les autres traitements; l’employeur devrait donc marquer l’évaluation et bloquer son usage ordinaire jusqu’à la fin de la vérification."
+  wrong:
+    a: "Une contestation d’exactitude déclenche la limitation, pas la suppression automatique. Si les données sont inexactes, le responsable du traitement les rectifie au titre de l’article 16."
+    b: "Poursuivre l’usage normal prive de son sens la limitation pendant que l’exactitude est vérifiée."
+    c: "Un comité d’entreprise ne tranche pas les droits des personnes concernées. Le responsable du traitement décide comment répondre à la demande."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

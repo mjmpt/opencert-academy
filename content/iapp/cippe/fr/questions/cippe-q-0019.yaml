@@ -1,0 +1,24 @@
+id: cippe-q-0019
+exam: cippe
+lang: fr
+scenario: "Un fabricant d'électronique doit transmettre des statistiques d'accidents du travail à l'inspection nationale du travail. Le droit national exige que l'employeur enregistre le diagnostic de chaque travailleur blessé et fixe des garanties pour le traitement."
+question: "Quelle condition de l'article 9, paragraphe 2, justifie le mieux l'enregistrement des diagnostics ?"
+options:
+- id: a
+  text: "Le consentement explicite de chaque travailleur blessé, parce que les données de santé exigent toujours un consentement."
+- id: b
+  text: "Les intérêts légitimes de l'employeur, parce que le signalement des accidents réduit les accidents."
+- id: c
+  text: "Les obligations du droit du travail autorisées par le droit national avec des garanties."
+- id: d
+  text: "Les intérêts vitaux, parce qu'un accident du travail peut devenir une urgence médicale."
+explanation:
+  correct: "L'article 9, paragraphe 2, point b, couvre le traitement nécessaire à l'exécution des obligations et à l'exercice des droits spécifiques de l'employeur ou de la personne concernée en matière de droit du travail, de sécurité sociale et de protection sociale, lorsque le droit de l'Union ou d'un État membre ou une convention collective l'autorise avec des garanties. Le signalement légal des accidents correspond à cette voie, en plus d'une base de l'article 6."
+  wrong:
+    a: "Le consentement explicite est une voie de l'article 9, paragraphe 2, point a, pas la seule. Lorsque la loi exige que l'employeur enregistre le diagnostic, le consentement n'est pas la voie adaptée."
+    b: "Les intérêts légitimes sont une base juridique de l'article 6, pas une condition de l'article 9. Ils ne peuvent pas à eux seuls lever l'interdiction de l'article 9."
+    d: "Les intérêts vitaux de l'article 9, paragraphe 2, point c, s'appliquent lorsque la personne est physiquement ou juridiquement incapable de donner son consentement. L'enregistrement d'un diagnostic pour un rapport légal n'est pas cette situation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

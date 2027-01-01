@@ -1,0 +1,24 @@
+id: cippe-q-0041
+exam: cippe
+lang: fr
+scenario: "Une cliente d’un fournisseur régional d’accès Internet demande l’accès à ses données de compte. Elle envoie la demande par courriel et souhaite recevoir la réponse par courriel. Une semaine plus tard, elle demande une deuxième copie du même dossier. Le fournisseur veut savoir ce qu’il peut facturer."
+question: "Quelle règle de facturation et de format s’applique aux copies?"
+options:
+- id: a
+  text: "Les deux copies doivent être gratuites, et le fournisseur peut choisir le format qui lui convient pour la cliente."
+- id: b
+  text: "La première copie peut donner lieu à des frais raisonnables, et toute copie supplémentaire demandée par la cliente doit aussi être fournie gratuitement."
+- id: c
+  text: "La première copie est gratuite, les copies supplémentaires peuvent donner lieu à des frais raisonnables, et la réponse devrait utiliser une forme électronique couramment utilisée."
+- id: d
+  text: "Le fournisseur peut facturer des frais administratifs pour la première copie dès que la demande arrive par courriel plutôt que par son formulaire en ligne."
+explanation:
+  correct: "L’article 15, paragraphe 3, rend la première copie gratuite et autorise des frais raisonnables fondés sur les coûts administratifs pour les copies supplémentaires. Il prévoit aussi que, lorsque la demande arrive par voie électronique, le responsable du traitement fournit les informations sous une forme électronique couramment utilisée, sauf si la personne demande autre chose."
+  wrong:
+    a: "La première copie est gratuite, mais le format ne relève pas du libre choix du fournisseur lorsque la demande arrive par voie électronique."
+    b: "La première copie est gratuite, pas payante; seules les copies supplémentaires peuvent donner lieu à des frais raisonnables."
+    d: "Une demande par courriel ne crée pas de frais pour la première copie. Le responsable du traitement ne peut facturer que les copies supplémentaires ou les demandes manifestement infondées ou excessives."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0097
+exam: cippe
+lang: fr
+scenario: "Un studio de jeux mobiles apprend qu'une sauvegarde non sécurisée a exposé les coordonnées de joueurs pendant dix jours. Son registre d'incidents ne montre aucune notification à l'autorité de contrôle, qui ouvre un dossier après qu'un joueur a publié un message sur la fuite en ligne. L'autorité constate que le studio n'a pas notifié la violation dans le délai exigé."
+question: "Quel plafond s'applique à une amende administrative pour défaut de notification de la violation au titre de l'article 33 ?"
+options:
+- id: a
+  text: "Jusqu'à 10 millions d'EUR ou 2 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, le montant le plus élevé étant retenu."
+- id: b
+  text: "Jusqu'à 20 millions d'EUR ou 4 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, le montant le plus élevé étant retenu."
+- id: c
+  text: "Jusqu'à 10 millions d'EUR ou 4 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, le montant le plus élevé étant retenu."
+- id: d
+  text: "Jusqu'à 20 millions d'EUR ou 2 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, le montant le plus élevé étant retenu."
+explanation:
+  correct: "La notification de violation de l'article 33 figure parmi les obligations du responsable du traitement et du sous-traitant listées à l'article 83(4). Les violations de ce niveau entraînent des amendes allant jusqu'au montant le plus élevé entre 10 millions d'EUR et 2 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent."
+  wrong:
+    b: "Le niveau de 20 millions d'EUR ou 4 pour cent de l'article 83(5) couvre les principes, les droits des personnes concernées, les transferts et les injonctions. Un défaut de notification de violation au titre de l'article 33 ne figure pas dans cette liste."
+    c: "Le montant fixe et le pourcentage doivent provenir du même niveau. L'article 83(4) associe 10 millions d'EUR à 2 pour cent, pas à 4 pour cent."
+    d: "L'article 83(4) associe 10 millions d'EUR à 2 pour cent. Le chiffre de 20 millions d'EUR appartient au niveau supérieur de l'article 83(5)."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

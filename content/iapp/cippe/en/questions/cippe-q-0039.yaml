@@ -1,0 +1,48 @@
+id: cippe-q-0039
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2B
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A charity plans to outsource donor management to a new vendor. The procurement lead proposes to sign the vendor's standard contract because it includes a security certificate and a confidentiality clause. Nobody has reviewed where the vendor stores data, which subcontractors it uses, or how it handles deletion at the end of the contract.
+question: Which action best reflects the controller's duty under Article 28 before signing?
+options:
+- id: a
+  text: Sign the contract, because a security certificate transfers the controller's obligations to the vendor.
+- id: b
+  text: Check that the vendor provides sufficient guarantees and put in place a written contract covering the Article 28(3) duties.
+- id: c
+  text: Rely on the vendor's security certificate and confidentiality clause as sufficient guarantees, and sign without further checks.
+- id: d
+  text: Report the vendor to the supervisory authority and wait for guidance before choosing a supplier.
+answer:
+- b
+explanation:
+  correct: Article 28(1) requires the controller to rely only on processors whose guarantees are strong enough to support suitable technical and organisational measures. Article 28(3) then requires a written contract setting out the subject matter, duration, nature and purpose, data types, data subjects, and the processor's specific duties. Due diligence on storage, sub-processors and deletion is part of that check.
+  wrong:
+    a: A certificate does not transfer the controller's obligations to the vendor. The controller remains responsible for choosing a processor with sufficient guarantees and for the contract.
+    c: A security certificate and a confidentiality clause are not by themselves sufficient guarantees under Article 28(1), and they do not replace due diligence on storage, sub-processors and deletion.
+    d: There is no duty to report a prospective supplier to the supervisory authority before selection. The controller's duty is to carry out due diligence and contract properly.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the controller shall implement appropriate technical and organisational measures
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations_en
+  title: Information for business and organisations, European Commission
+  checked: '2027-01-01'
+  expect:
+  - obligations of companies and organisations
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en
+  title: Guidelines 07/2020 on the concepts of controller and processor in the GDPR, EDPB
+  checked: '2027-01-01'
+  expect:
+  - guidelines 07/2020 on the concepts of controller and processor in the gdpr
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

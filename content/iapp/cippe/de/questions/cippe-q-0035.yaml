@@ -1,0 +1,24 @@
+id: cippe-q-0035
+exam: cippe
+lang: de
+scenario: "Das Kundenportal eines Versorgungsunternehmens wird am Freitagabend kompromittiert. Das Unternehmen benachrichtigt die Aufsichtsbehörde am Samstagmorgen innerhalb von 72 Stunden, aber das Forensikteam hat noch nicht bestätigt, wie viele Konten betroffen waren oder was der Angreifer mit den Daten gemacht hat."
+question: "Wie darf das Unternehmen mit den fehlenden Informationen in seiner Meldung umgehen?"
+options:
+- id: a
+  text: "Die jetzt vorhandenen Informationen bereitstellen und die restlichen Details in Phasen ohne unverzügliche weitere Verzögerung nachreichen."
+- id: b
+  text: "Die Meldung verzögern, bis der Forensikbericht vollständig ist, sofern es die Verzögerung erklärt."
+- id: c
+  text: "Die Behörde ohne Details benachrichtigen und einen vollständigen Bericht innerhalb von zwölf Monaten versprechen."
+- id: d
+  text: "Die Behörde bitten, die fehlenden Fakten direkt beim Forensikanbieter zu erfragen."
+explanation:
+  correct: "Artikel 33(4) erlaubt es, Informationen ohne unverzügliche weitere Verzögerung in Phasen bereitzustellen, wenn es nicht möglich ist, sie gleichzeitig zu liefern. Artikel 33(3) akzeptiert außerdem ungefähre Zahlen, soweit möglich, sodass das Unternehmen mit seinem Wissen melden und das Verzeichnis später ergänzen kann."
+  wrong:
+    b: "Das Warten auf den vollständigen Forensikbericht würde den Zweck der 72-Stunden-Erwartung vereiteln. Der Verantwortliche meldet innerhalb der Frist und nutzt gestufte Informationen nach Artikel 33(4)."
+    c: "Eine Meldung muss mindestens die Elemente aus Artikel 33(3) enthalten. Das Versprechen eines Berichts ein Jahr später erfüllt weder Inhalts- noch Zeitregeln."
+    d: "Die Meldepflicht liegt beim Verantwortlichen. Die Behörde sammelt die fehlenden Fakten nicht in seinem Namen beim Forensikanbieter."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

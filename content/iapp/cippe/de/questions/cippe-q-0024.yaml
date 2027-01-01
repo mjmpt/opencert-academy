@@ -1,0 +1,24 @@
+id: cippe-q-0024
+exam: cippe
+lang: de
+scenario: "Ein Lohn-Auftragsverarbeiter erbringt Gehaltsdienstleistungen für einen Einzelhändler aufgrund eines Vertrags, der ihn auf die dokumentierten Weisungen des Einzelhändlers beschränkt. Später nutzt er dieselben Personaldatensätze ohne Weisung, um ein Gehaltsvergleichsprodukt zu entwickeln und zu verkaufen."
+question: "Wie behandelt die DSGVO den Auftragsverarbeiter für die Benchmarking-Tätigkeit?"
+options:
+- id: a
+  text: "Er bleibt Auftragsverarbeiter, weil die Personaldatensätze aus einem bestehenden Verarbeitungsvertrag stammen."
+- id: b
+  text: "Er wird für die gesamte Lohnverarbeitung gemeinsamer Verantwortlicher mit dem Einzelhändler."
+- id: c
+  text: "Er wird für diese Tätigkeit Verantwortlicher, weil er die Zwecke und Mittel bestimmt."
+- id: d
+  text: "Er ist Empfänger, weil er die Daten seinen eigenen Kunden offenlegt."
+explanation:
+  correct: "Artikel 28 Absatz 10 sieht vor, dass ein Auftragsverarbeiter, der gegen die Verordnung verstößt, indem er über die Zwecke und Mittel der Verarbeitung entscheidet, für diese Verarbeitung als Verantwortlicher gilt. Ein eigenes Produkt zu entwickeln und zu verkaufen ist ein eigener Zweck, daher ist er für diese Tätigkeit Verantwortlicher."
+  wrong:
+    a: "Ein Auftragsverarbeiter darf nach Artikel 28 Absatz 3 Buchstabe a nur nach dokumentierten Weisungen des Verantwortlichen handeln. Die Datensätze für ein eigenes Produkt zu nutzen fällt aus dem Vertrag und ändert seine Rolle."
+    b: "Gemeinsame Verantwortung nach Artikel 26 verlangt eine gemeinsame Bestimmung von Zwecken und Mitteln. Der Einzelhändler ist dem Vergleichsvorhaben nicht beigetreten, daher ist der Anbieter für diese Tätigkeit allein Verantwortlicher."
+    d: "Empfänger bezeichnet eine Stelle, die eine Offenlegung erhält. Der Anbieter erhält hier keine Daten von einem Verantwortlichen; er entscheidet, Daten, die er bereits hält, für einen neuen Zweck zu nutzen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

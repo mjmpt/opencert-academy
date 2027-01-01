@@ -1,0 +1,24 @@
+id: cippe-q-0118
+exam: cippe
+lang: de
+scenario: "Die Website eines Softwareunternehmens zeigt ein Banner mit zwei Schaltern: Analyse-Cookies und Werbe-Cookies. Beide Schalter sind standardmäßig aus, aber das Banner sagt, das Unternehmen stütze sich für Analyse auf berechtigte Interessen, und lässt Besucher weiter scrollen, ohne eine Wahl zu treffen. Analyse-Tags feuern, sobald die Seite lädt."
+question: "Welche Aussage ist nach der ePrivacy-Richtlinie und der DSGVO korrekt?"
+options:
+- id: a
+  text: "Analyse-Cookies sind für die Websitesicherheit unbedingt erforderlich und dürfen daher laden, bevor Besucher eine Wahl treffen."
+- id: b
+  text: "Scrollen ist eine klare bestätigende Handlung, die Einwilligung zu Analyse-Cookies zeigt, sobald das Banner sichtbar ist."
+- id: c
+  text: "Berechtigte Interessen erlauben Analyse-Cookies, weil das Unternehmen einen gültigen geschäftlichen Grund hat, Traffic zu messen."
+- id: d
+  text: "Nicht wesentliche Analyse-Cookies brauchen vorherige Einwilligung, und eine Berufung auf berechtigte Interessen kann das Recht auf Ablehnung nicht ersetzen."
+explanation:
+  correct: "Artikel 5 Absatz 3 der ePrivacy-Richtlinie erlaubt Speicherung oder Zugriff auf Endeinrichtungen nur nach klaren und umfassenden Informationen und einem angebotenen Recht auf Ablehnung, abgesehen von der engen Ausnahme für unbedingt Erforderliches. Analyse-Cookies sind für den Dienst nicht unbedingt erforderlich, und Artikel 6 Absatz 1 Buchstabe f der DSGVO ersetzt die Geräteregel nicht."
+  wrong:
+    a: "Die Ausnahme für unbedingt Erforderliches ist eng und umfasst die Übertragung oder einen vom Nutzer ausdrücklich angeforderten Dienst der Informationsgesellschaft. Analyse ist keine Websitesicherheit."
+    b: "Scrollen oder Schweigen ist keine klare bestätigende Handlung. Einwilligung nach Artikel 4 Absatz 11 verlangt eine aktive Wahl."
+    c: "Berechtigte Interessen sind eine DSGVO-Rechtsgrundlage für die Datenverarbeitung. Sie können nicht wesentliche Speicherung oder Zugriff auf dem Gerät nach Artikel 5 Absatz 3 erlauben."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

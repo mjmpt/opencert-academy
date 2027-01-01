@@ -1,0 +1,24 @@
+id: cippe-q-0039
+exam: cippe
+lang: fr
+scenario: "Une association caritative prévoit d'externaliser la gestion de ses donateurs auprès d'un nouveau fournisseur. Le responsable des achats propose de signer le contrat standard du fournisseur parce qu'il inclut un certificat de sécurité et une clause de confidentialité. Personne n'a examiné où le fournisseur stocke les données, quels sous-traitants ultérieurs il utilise, ni comment il gère la suppression à la fin du contrat."
+question: "Quelle action reflète le mieux l'obligation du responsable du traitement au titre de l'article 28 avant la signature ?"
+options:
+- id: a
+  text: "Signer le contrat, car un certificat de sécurité transfère les obligations du responsable du traitement au fournisseur."
+- id: b
+  text: "Vérifier que le fournisseur présente des garanties suffisantes et mettre en place un contrat écrit couvrant les obligations de l'article 28(3)."
+- id: c
+  text: "Se fier au certificat de sécurité et à la clause de confidentialité du fournisseur comme garanties suffisantes, et signer sans autres vérifications."
+- id: d
+  text: "Signaler le fournisseur à l'autorité de contrôle et attendre ses orientations avant de choisir un fournisseur."
+explanation:
+  correct: "L'article 28(1) exige que le responsable du traitement ne fasse appel qu'à des sous-traitants dont les garanties sont suffisantes pour mettre en œuvre des mesures techniques et organisationnelles appropriées. L'article 28(3) exige ensuite un contrat écrit précisant l'objet, la durée, la nature et la finalité du traitement, les types de données, les personnes concernées et les obligations précises du sous-traitant. La diligence raisonnable sur le stockage, les sous-traitants ultérieurs et la suppression fait partie de cette vérification."
+  wrong:
+    a: "Un certificat ne transfère pas les obligations du responsable du traitement au fournisseur. Le responsable du traitement reste responsable du choix d'un sous-traitant présentant des garanties suffisantes et du contrat."
+    c: "Un certificat de sécurité et une clause de confidentialité ne sont pas en eux-mêmes des garanties suffisantes au titre de l'article 28(1), et ils ne remplacent pas la diligence raisonnable sur le stockage, les sous-traitants ultérieurs et la suppression."
+    d: "Il n'existe aucune obligation de signaler un fournisseur potentiel à l'autorité de contrôle avant la sélection. L'obligation du responsable du traitement est de mener la diligence raisonnable et de contracter correctement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

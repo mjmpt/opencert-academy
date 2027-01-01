@@ -1,0 +1,24 @@
+id: cippe-q-0029
+exam: cippe
+lang: de
+scenario: "Ein Softwareunternehmen betreibt ein Kundensupportportal mit personenbezogenen Daten von Nutzern aus der gesamten EU. Sein Sicherheitsplan nennt Firewalls, Verschlüsselung und Sicherungen, aber niemand hat geprüft, ob diese Kontrollen noch funktionieren, seit die Plattform vor zwei Jahren zu einem neuen Cloud-Anbieter umgezogen ist."
+question: "Welches Element nach Artikel 32 fehlt im Sicherheitsprogramm?"
+options:
+- id: a
+  text: "Pseudonymisierung jedes Kundendatensatzes, bevor er im Supportportal und seinen Sicherungen gespeichert wird."
+- id: b
+  text: "Annahme eines genehmigten Zertifizierungsmechanismus nach Artikel 42."
+- id: c
+  text: "Ein Verfahren, das regelmäßig prüft, bewertet und evaluiert, wie wirksam die Maßnahmen sind."
+- id: d
+  text: "Eine Regel, dass nur der Vorstand des Unternehmens Verschlüsselungsschlüssel genehmigen darf."
+explanation:
+  correct: "Artikel 32(1)(d) nennt ein Verfahren, das in regelmäßigen Abständen prüft, bewertet und evaluiert, wie wirksam die technischen und organisatorischen Maßnahmen sind. Der Umzug zu einem neuen Cloud-Anbieter hat das Umfeld verändert, und kein Test oder keine Überprüfung hat bestätigt, dass die bestehenden Kontrollen noch funktionieren."
+  wrong:
+    a: "Artikel 32(1)(a) nennt Pseudonymisierung und Verschlüsselung als je nach Eignung zu erwägende Maßnahmen. Er verlangt nicht, jeden Datensatz in jedem System zu pseudonymisieren, und das im Szenario beschriebene fehlende Element ist das Testen."
+    b: "Artikel 32(3) behandelt einen genehmigten Zertifizierungsmechanismus als einen Faktor, der die Einhaltung zeigen kann. Er ist optional und ersetzt keine regelmäßigen Tests."
+    d: "Artikel 32 legt keine Vorstandsgenehmigung für Verschlüsselungsschlüssel fest. Die Schlüsselverwaltung gehört zum Sicherheitsdesign, aber die konkrete Lücke im Szenario ist das Fehlen jeglicher Tests oder Evaluierung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

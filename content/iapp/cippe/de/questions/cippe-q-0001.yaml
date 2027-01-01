@@ -1,0 +1,24 @@
+id: cippe-q-0001
+exam: cippe
+lang: de
+scenario: "Ein regionaler Bibliotheksdienst entwirft seine erste Datenschutzrichtlinie. Die Leiterin fragt, warum die Richtlinie um ein Grundrecht herum und nicht nur um IT-Sicherheit aufgebaut werden sollte."
+question: "Was ist die wichtigste Folge davon, den Datenschutz in der EU als Grundrecht zu behandeln?"
+options:
+- id: a
+  text: "Verantwortliche dürfen personenbezogene Daten erst verarbeiten, nachdem eine Aufsichtsbehörde jedes neue System genehmigt hat."
+- id: b
+  text: "Die Verarbeitungsregeln schützen ein Recht, das mit anderen Rechten abgewogen werden muss."
+- id: c
+  text: "Organisationen können sich für jede Verarbeitung auf Einwilligung stützen, weil Einwilligung die Achtung der Person belegt."
+- id: d
+  text: "Das Recht gilt nur für öffentliche Stellen, weil nur Staaten in Grundrechte eingreifen können."
+explanation:
+  correct: "Artikel 8 der Charta begründet das Recht auf Schutz personenbezogener Daten, und die DSGVO setzt es in Artikel 1 und Artikel 5 um. Erwägungsgrund 4 bestimmt außerdem, dass das Recht nicht schrankenlos ist und über die Verhältnismäßigkeit mit anderen Grundrechten abgewogen werden muss."
+  wrong:
+    a: "Die DSGVO verlangt keine vorherige Genehmigung einer Aufsichtsbehörde für jedes neue System. Verantwortliche bewerten ihre eigene Verarbeitung und können bei hohem Risiko eine Folgenabschätzung brauchen, aber das ist kein allgemeines Genehmigungsregime."
+    c: "Einwilligung ist eine von mehreren Rechtsgrundlagen in Artikel 6. Sie ist nicht für jede Verarbeitung erforderlich, und die Einholung einer Einwilligung belegt nicht allein, dass die Verarbeitung nach Treu und Glauben oder notwendig ist."
+    d: "Die DSGVO bindet private Unternehmen, öffentliche Stellen und andere Organisationen. Das Recht der Charta wird durch Regeln umgesetzt, die für Verantwortliche allgemein gelten und nicht nur für den Staat."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

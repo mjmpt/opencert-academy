@@ -1,0 +1,24 @@
+id: cippe-q-0040
+exam: cippe
+lang: fr
+scenario: "Une entreprise de messagerie reçoit par courriel une demande d’accès le 3 mars. La boîte de protection des données manque de personnel et la demande touche quatre systèmes, dont des documents de livraison numérisés. La personne chargée du dossier demande quand l’entreprise doit répondre et si elle peut prendre plus de temps."
+question: "Que exige le RGPD pour le délai de réponse?"
+options:
+- id: a
+  text: "L’entreprise doit répondre dans les 14 jours suivant la réception et ne peut pas proroger le délai, même lorsque la demande couvre plusieurs systèmes."
+- id: b
+  text: "L’entreprise doit répondre dans un délai d’un mois à compter de la réception, prorogeable de deux mois supplémentaires pour les demandes complexes avec des raisons données à temps."
+- id: c
+  text: "L’entreprise doit répondre dans un délai d’un mois à compter de la réception et peut proroger d’un mois supplémentaire sans expliquer le retard au demandeur."
+- id: d
+  text: "L’entreprise doit répondre dans un délai de trois mois à compter de la réception dans tous les cas, car une demande qui touche des systèmes archivés est complexe par nature."
+explanation:
+  correct: "L’article 12, paragraphe 3, fixe un délai d’un mois à compter de la réception de la demande et permet une prorogation de deux mois supplémentaires pour les demandes complexes ou nombreuses, à condition que la personne soit informée dans le premier mois avec les raisons. Le guide du CEPD pour les petites entreprises donne la même règle d’un mois et indique d’informer la personne dans ce mois si plus de temps est nécessaire."
+  wrong:
+    a: "Le délai du RGPD est d’un mois, pas de 14 jours, et il peut être prorogé lorsque la demande est complexe ou répétitive."
+    c: "La prorogation est de deux mois supplémentaires, pas d’un seul, et le responsable du traitement doit donner ses raisons dans le premier mois."
+    d: "Trois mois n’est pas automatique. Une prorogation dépend de la complexité ou du nombre de demandes et exige un avis dans le premier mois."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

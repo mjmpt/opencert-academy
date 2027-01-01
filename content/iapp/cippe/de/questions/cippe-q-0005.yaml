@@ -1,0 +1,24 @@
+id: cippe-q-0005
+exam: cippe
+lang: de
+scenario: "Ein Branchenverband bereitet ein Treffen mit Beamten über eine geplante Aktualisierung der Datenschutzregeln vor. Eine neue Beschäftigte fragt, welches Organ einen Gesetzentwurf auf den Tisch legen kann."
+question: "Welches EU-Organ hat das Initiativrecht, neue Gesetze vorzuschlagen?"
+options:
+- id: a
+  text: "Das Europäische Parlament, handelnd auf Vorschlag des Rates."
+- id: b
+  text: "Die Europäische Kommission, die Gesetze zur Annahme durch Parlament und Rat vorschlägt."
+- id: c
+  text: "Der Europäische Rat, der Gesetzgebungsvorschläge auf seinen Gipfeln annimmt."
+- id: d
+  text: "Der Gerichtshof, der Regeln vorschlägt, wenn nationale Gerichte Fragen vorlegen."
+explanation:
+  correct: "Die Europäische Kommission ist das wichtigste Exekutivorgan der EU und nutzt ihr Initiativrecht, um neue Gesetze vorzuschlagen. Das Parlament und der Rat der Europäischen Union prüfen und verabschieden sie dann."
+  wrong:
+    a: "Das Parlament verabschiedet Gesetze gemeinsam mit dem Rat, aber es hat nicht das allgemeine Initiativrecht, sie vorzuschlagen."
+    c: "Der Europäische Rat legt die allgemeine politische Ausrichtung und die Prioritäten fest. Er verabschiedet keine Gesetze, außer bei möglichen Vertragsänderungen."
+    d: "Der Gerichtshof legt EU-Recht aus und entscheidet Fälle. Er schlägt keine Gesetzgebung vor."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0074
+exam: cippe
+lang: fr
+scenario: "Un groupe de médias exploite des bureaux de vente publicitaire dans quatre pays de l'Union européenne, au Brésil, au Japon et au Kenya. Le personnel de chaque bureau partage chaque jour des données d'audience et de contrats avec les autres. Le groupe veut un ensemble unique de règles internes qu'une autorité de contrôle peut approuver une fois et qui lie tous ses bureaux."
+question: "Quel outil de transfert convient à cette structure ?"
+options:
+- id: a
+  text: "Des clauses contractuelles types signées séparément par chaque paire de bureaux."
+- id: b
+  text: "Un mécanisme de certification approuvé pour chaque bureau de vente."
+- id: c
+  text: "Une dérogation de l'article 49 fondée sur le consentement des employés et des fournisseurs."
+- id: d
+  text: "Des règles d'entreprise contraignantes approuvées par l'autorité de contrôle compétente."
+explanation:
+  correct: "L'article 47 régit les règles d'entreprise contraignantes : l'autorité de contrôle compétente les approuve par le mécanisme de cohérence, et elles doivent être juridiquement contraignantes et appliquées par chaque membre du groupe, en conférant expressément des droits exécutoires aux personnes concernées. Le guide du CEPD pour les petites entreprises décrit les BCR comme adaptées à un groupe multinational qui effectue un grand nombre de transferts de données."
+  wrong:
+    a: "Les SCC peuvent couvrir des transferts, mais le scénario demande un instrument interne unique liant chaque entité. Des clauses par paires sont de nombreux contrats distincts et ne lient pas le groupe dans son ensemble."
+    b: "Une certification est un outil de l'article 46(2)(f) et exigerait encore des engagements contraignants et exécutoires. Elle est délivrée par organisation, pas comme un cadre interne commun au groupe."
+    c: "Les dérogations de l'article 49 sont exceptionnelles et ne peuvent pas devenir la règle pour des transferts intragroupe courants. Le consentement des employés est aussi rarement libre dans une relation de travail."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

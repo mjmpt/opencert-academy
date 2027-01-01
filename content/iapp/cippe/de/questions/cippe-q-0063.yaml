@@ -1,0 +1,24 @@
+id: cippe-q-0063
+exam: cippe
+lang: de
+scenario: "Eine Zahnarztgruppe möchte für jeden Beschäftigten die Gründe für Krankheitsabwesenheiten einschließlich Diagnosen erfassen, um Vertretungsplanung und arbeitsmedizinische Überweisungen zu steuern. Die Personalabteilung schlägt vor, sich auf den Arbeitsvertrag als Rechtsgrundlage zu stützen."
+question: "Was braucht die Gruppe sonst noch, bevor sie die Diagnosedaten verarbeiten kann?"
+options:
+- id: a
+  text: "Eine Bedingung nach Artikel 9(2), etwa die gesetzlich oder tariflich gestattete Beschäftigungsbedingung oder Arbeitsmedizin."
+- id: b
+  text: "Nur einen Hinweis in der Datenschutzerklärung, dass die Daten für Einsatzplanung, Abwesenheitsprüfung und arbeitsmedizinische Überweisungen genutzt werden."
+- id: c
+  text: "Eine Prüfung der berechtigten Interessen, weil die Gruppe ein geschäftliches Bedürfnis hat, Schichten zu besetzen und Abwesenheiten über sechs Kliniken zu steuern."
+- id: d
+  text: "Die gewöhnliche Einwilligung des Beschäftigten, weil die Daten direkt bei den Beschäftigten erhoben werden und sie die Antwort verweigern können."
+explanation:
+  correct: "Gesundheitsdaten sind eine besondere Kategorie nach Artikel 9(1). Der Verantwortliche braucht eine Grundlage nach Artikel 6 und eine Bedingung nach Artikel 9(2). Die Beschäftigungsbedingung verlangt eine Gestattung durch Unions- oder mitgliedstaatliches Recht oder eine Tarifvereinbarung mit Garantien, und Arbeitsmedizin fällt unter Artikel 9(2)(h)."
+  wrong:
+    b: "Ein Hinweis unterstützt die Transparenz, hebt aber das Verbot nach Artikel 9 nicht auf."
+    c: "Berechtigte Interessen sind eine Grundlage nach Artikel 6 und ersetzen die Bedingung nach Artikel 9 nicht. Ein geschäftliches Bedürfnis ist auch nicht der Maßstab."
+    d: "Die gewöhnliche Einwilligung reicht für Daten besonderer Kategorien nicht. Artikel 9(2)(a) verlangt eine ausdrückliche Einwilligung, und im Beschäftigungsverhältnis ist eine Einwilligung oft nicht freiwillig."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

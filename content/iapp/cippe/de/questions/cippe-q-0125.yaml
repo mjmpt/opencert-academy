@@ -1,0 +1,24 @@
+id: cippe-q-0125
+exam: cippe
+lang: de
+scenario: "Ein Online-Gartencenter nutzt ein KI-Werkzeug, das jeden Kunden nach der Wahrscheinlichkeit bewertet, ein Premium-Gewächshaus zu kaufen. Das Vertriebsteam ruft jede Woche die 50 besten Bewerter an; kein Kunde wird vom Werkzeug abgelehnt oder mit einem anderen Preis belastet. Die Datenschutzinformation erwähnt Scoring nicht."
+question: "Welche Aussage beschreibt die Compliance-Lage am besten?"
+options:
+- id: a
+  text: "Artikel 22 gilt automatisch, weil der Score ohne menschliche Beteiligung in der wöchentlichen Anrufliste erzeugt wird."
+- id: b
+  text: "Das Scoring ist Profiling, daher muss das Gartencenter Kunden informieren, Widerspruchsrechte beachten und Artikel 22 prüfen."
+- id: c
+  text: "Das Werkzeug ist ein Auftragsverarbeiter, daher hat das Gartencenter keine Transparenzpflicht für die Scores, die es erzeugt, oder die Anrufe, die es auslöst."
+- id: d
+  text: "Keine DSGVO-Regel gilt, bis das Werkzeug eine endgültige Entscheidung trifft, die die rechtlichen Rechte eines Kunden beeinflusst."
+explanation:
+  correct: "Ein Score, der das wahrscheinliche Verhalten eines Kunden bewertet, ist Profiling nach Artikel 4 Absatz 4, daher gilt die DSGVO. Das Gartencenter muss das Profiling in seiner Information beschreiben, das Widerspruchsrecht beachten und dokumentieren, warum Artikel 22 nicht gilt, wenn eine Person entscheidet, ob sie anruft, und die Wirkung nicht rechtlich oder ähnlich erheblich ist."
+  wrong:
+    a: "Artikel 22 verlangt eine Entscheidung, die ausschließlich auf automatisierter Verarbeitung beruht, mit rechtlicher oder ähnlich erheblicher Wirkung. Eine wöchentliche Anrufliste, die Vertriebsmitarbeiter prüfen, besteht diese Prüfung nicht automatisch."
+    c: "Die Nutzung eines Auftragsverarbeiters beseitigt nicht die Transparenzpflicht des Verantwortlichen. Das Gartencenter bleibt für die Information und die Rechte rechenschaftspflichtig."
+    d: "Die DSGVO gilt für Profiling und Scoring vor jeder endgültigen Entscheidung. Die Transparenz- und Widerspruchsregeln greifen bei Erhebung und Nutzung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0028
+exam: cippe
+lang: de
+scenario: "Das Einsatzsystem eines regionalen Rettungsdienstes ist nach einem fehlgeschlagenen Software-Update sechs Stunden lang offline. Kliniker können während des Ausfalls keine Patientendaten öffnen, und kein Angreifer ist beteiligt. Der IT-Leiter sagt dem Datenschutzbeauftragten, es liege keine Verletzung vor, weil nichts an eine unbefugte Person offengelegt wurde."
+question: "Wie sollte der Datenschutzbeauftragte den Vorfall nach der DSGVO einordnen?"
+options:
+- id: a
+  text: "Keine Verletzung personenbezogener Daten, weil keine personenbezogenen Daten offengelegt oder von einer unbefugten Stelle abgerufen wurden und kein Außenstehender den Ausfall verursacht hat."
+- id: b
+  text: "Eine Verletzung personenbezogener Daten, weil ein Sicherheitsvorfall, der den Verlust des Zugangs zu personenbezogenen Daten verursacht, eine Verletzung der Verfügbarkeit ist."
+- id: c
+  text: "Keine Verletzung personenbezogener Daten, es sei denn, der Ausfall dauerte länger als 72 Stunden."
+- id: d
+  text: "Eine Verletzung personenbezogener Daten nur, wenn das fehlgeschlagene Update die Datensätze dauerhaft zerstört hat."
+explanation:
+  correct: "Artikel 4(12) erfasst personenbezogene Daten, die zerstört, verloren oder verändert oder unbefugt offengelegt oder abgerufen werden, unabhängig davon, ob das Ereignis versehentlich oder unrechtmäßig ist. Der Verlust des Zugangs zu Datensätzen während des Ausfalls ist eine Verletzung der Verfügbarkeit, und Artikel 32 behandelt Verfügbarkeit und Belastbarkeit als Teil der Sicherheit. Ein Angreifer oder eine externe Offenlegung ist nicht erforderlich."
+  wrong:
+    a: "Die Definition ist nicht auf Vertraulichkeit beschränkt. Der sechsstündige Verlust des Zugangs zu personenbezogenen Daten ist ein Verfügbarkeitsereignis, auch wenn niemand außerhalb der Organisation die Datensätze gesehen hat."
+    c: "Die Frist von 72 Stunden ist das Meldefenster nach Artikel 33, nicht Teil der Definition einer Verletzung. Die Dauer des Ausfalls beeinflusst Schwere und Reaktion, nicht ob das Ereignis eine Verletzung ist."
+    d: "Ein vorübergehender Verlust des Zugangs zählt ebenfalls. Artikel 4(12) erfasst Verlust und Zugriffsausfälle ebenso wie dauerhafte Zerstörung, und die spätere Wiederherstellbarkeit der Daten beseitigt die Verletzung nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

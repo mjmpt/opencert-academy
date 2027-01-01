@@ -1,0 +1,43 @@
+id: cippe-q-0104
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A logistics firm keeps every personnel file for 20 years after an employee leaves, including full medical certificates and old application forms, because a manager says a claim might surface one day. The company has no written retention schedule.
+question: Which change best brings the personnel files into line with the storage limitation principle?
+options:
+- id: a
+  text: Keep every file but move records older than ten years to cheaper encrypted storage so that nothing is lost.
+- id: b
+  text: Keep all files indefinitely where the employee signs a consent form at the exit interview.
+- id: c
+  text: Set record-specific retention triggers, keep only what a legal minimum or live claim requires and delete or anonymise the rest.
+- id: d
+  text: Destroy all HR records as soon as employment ends, including payroll and tax records.
+answer:
+- c
+explanation:
+  correct: "Storage limitation requires data to be kept in a form that permits identification for no longer than necessary. A record-by-record schedule ties each file to a legal minimum or a claim period, then removes the rest."
+  wrong:
+    a: Cheaper storage does not change the retention period. Keeping everything for 20 years still fails the storage limitation principle.
+    b: Consent does not extend storage indefinitely, and exit consent is weak in an employment relationship. The retention period still needs a legal or operational justification.
+    d: Some records, such as payroll and tax, must be kept for statutory periods. Immediate destruction would breach those obligations.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - kept in a form which permits identification of data subjects for no longer than is necessary
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/principles-gdpr_en
+  title: Principles of personal data processing under the GDPR, European Commission
+  checked: '2027-01-01'
+  expect:
+  - personal data must be stored for the shortest time possible
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

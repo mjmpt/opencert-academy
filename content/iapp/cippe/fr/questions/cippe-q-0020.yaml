@@ -1,0 +1,24 @@
+id: cippe-q-0020
+exam: cippe
+lang: fr
+scenario: "Une société privée de sécurité recrute des agents pour une banque. La responsable RH propose de demander aux candidats présélectionnés de téléverser un extrait de casier judiciaire sur le portail des candidatures et de conserver les fichiers pendant cinq ans."
+question: "Quelle est la principale contrainte du RGPD pour ce projet ?"
+options:
+- id: a
+  text: "Les données relatives aux infractions pénales ne peuvent être traitées que sous le contrôle d'une autorité publique ou lorsque la loi l'autorise."
+- id: b
+  text: "Les données relatives aux infractions pénales sont des données de catégories particulières, de sorte que le consentement explicite de chaque candidat suffit."
+- id: c
+  text: "Les données relatives aux infractions pénales peuvent être traitées librement lorsqu'elles sont nécessaires à un contrat avec le candidat."
+- id: d
+  text: "Les données relatives aux infractions pénales sont hors du champ du RGPD parce qu'elles proviennent d'un registre public que tout le monde peut consulter."
+explanation:
+  correct: "L'article 10 n'autorise le traitement des données relatives aux condamnations pénales et aux infractions, fondé sur l'article 6, paragraphe 1, que sous le contrôle d'une autorité publique ou lorsque le droit de l'Union ou d'un État membre l'autorise et prévoit des garanties appropriées. Le consentement ne remplace pas cette voie."
+  wrong:
+    b: "L'article 10 fixe une règle de canal qui ne dépend pas du consentement. Traiter les données relatives aux infractions pénales comme des données de catégories particulières de l'article 9 oublie la condition distincte de l'article 10."
+    c: "La nécessité contractuelle est une base de l'article 6. Elle ne satisfait pas l'article 10, qui exige le contrôle d'une autorité publique ou une loi d'autorisation avec des garanties."
+    d: "Le RGPD s'applique à ces données. La source d'un document ne supprime pas la restriction de l'article 10."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

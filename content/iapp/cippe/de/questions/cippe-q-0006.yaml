@@ -1,0 +1,24 @@
+id: cippe-q-0006
+exam: cippe
+lang: de
+scenario: "Eine junge Beraterin liest einen Nachrichtenbericht, wonach eine Ministerin an einem Treffen in Brüssel teilnahm, bei dem die Regierungen der Mitgliedstaaten gemeinsam mit dem Europäischen Parlament eine neue Richtlinie vereinbarten. Sie will das Gremium in einem Vermerk richtig benennen."
+question: "Welches Gremium besucht die Ministerin?"
+options:
+- id: a
+  text: "Der Rat der Europäischen Union, der die Regierungen der Mitgliedstaaten vertritt."
+- id: b
+  text: "Der Europäische Rat, der die Staats- und Regierungschefs vertritt."
+- id: c
+  text: "Der Europarat, der die Regierungen des weiteren Kontinents vertritt."
+- id: d
+  text: "Die Europäische Kommission, die die gemeinsamen Interessen der Union vertritt."
+explanation:
+  correct: "Der Rat der Europäischen Union vertritt die Regierungen der Mitgliedstaaten. Nationale Minister treffen sich in unterschiedlichen Zusammensetzungen, um Gesetze gemeinsam mit dem Europäischen Parlament zu verabschieden und Politiken zu koordinieren."
+  wrong:
+    b: "Der Europäische Rat bringt Staats- und Regierungschefs zusammen, um die politische Richtung festzulegen. Er verabschiedet keine Gesetze, außer bei möglichen Vertragsänderungen."
+    c: "Der Europarat ist eine getrennte internationale Organisation und kein EU-Organ; er verabschiedet keine EU-Richtlinien."
+    d: "Die Kommission schlägt Gesetze vor und verwaltet EU-Politiken. Sie vertritt die Regierungen der Mitgliedstaaten nicht in der gesetzgebenden Kammer."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

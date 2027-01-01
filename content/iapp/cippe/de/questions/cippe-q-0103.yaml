@@ -1,0 +1,24 @@
+id: cippe-q-0103
+exam: cippe
+lang: de
+scenario: "Die Leiterin eines Pflegeheims möchte alle HR-Prozesse, von der Entgeltabrechnung bis zu Krankmeldungen, auf ein bei der Einarbeitung unterschriebenes Einwilligungsformular stützen. Der DSB fragt, warum dieser Plan riskant ist."
+question: "Warum ist die Einwilligung von Beschäftigten eine schwache Rechtsgrundlage für routinemäßige HR-Verarbeitungen?"
+options:
+- id: a
+  text: "Die Einwilligung ist für routinemäßige HR-Verarbeitungen gültig, sobald sie bei der Einarbeitung unterschrieben wurde, weil das Formular eine klare bestätigende Handlung festhält."
+- id: b
+  text: "Beschäftigte sehen sich möglicherweise nicht in der Lage, eine Anfrage ihres Arbeitgebers abzulehnen, sodass die Einwilligung bei einem klaren Ungleichgewicht nicht freiwillig ist."
+- id: c
+  text: "Die Einwilligung bleibt nach der Unterschrift für das gesamte Arbeitsverhältnis gültig, sodass der Arbeitgeber das Formular nur erneuert, wenn der Beschäftigte die Rolle wechselt."
+- id: d
+  text: "Die Einwilligung ist eine Vertragsklausel, sodass der Arbeitgeber sie gegenüber einem Beschäftigten durchsetzen kann, der später keine Entgeltdaten mehr teilen will."
+explanation:
+  correct: "Der Arbeitgeber legt Entgelt, Dienstplan und Beförderung fest, sodass eine Ablehnung riskant wirken kann. Die Leitlinien der Kommission sagen, dass die Einwilligung bei einem klaren Ungleichgewicht wie einem Verhältnis zwischen Arbeitgeber und Arbeitnehmer nicht freiwillig ist, und der EDSA-Leitfaden für kleine Unternehmen sagt dasselbe über Beschäftigte."
+  wrong:
+    a: "Ein unterschriebenes Einarbeitungsformular reicht allein nicht aus. Die Einwilligung muss freiwillig sein, und das Arbeitsverhältnis macht eine Ablehnung teuer, sodass routinemäßige Verarbeitung wie die Entgeltabrechnung auf Vertrag oder rechtlicher Verpflichtung beruhen sollte."
+    c: "Die Einwilligung ist keine einmalige lebenslange Erlaubnis. Sie kann widerrufen werden, die Umstände ändern sich, und der Arbeitgeber muss für jeden Zweck eine Rechtsgrundlage nachweisen, nicht nur eine Unterschrift vom ersten Tag."
+    d: "Die Einwilligung ist eine Rechtsgrundlage und keine Vertragsklausel, die Datenschutzrechte übergeht. Der Arbeitgeber bleibt Verantwortlicher und kann eine Unterschrift nicht als Ersatz für eine gültige Grundlage durchsetzen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

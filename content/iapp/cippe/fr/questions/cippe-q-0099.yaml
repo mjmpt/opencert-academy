@@ -1,0 +1,24 @@
+id: cippe-q-0099
+exam: cippe
+lang: fr
+scenario: "Un habitant de l'Irlande se plaint auprès de l'autorité de contrôle irlandaise d'un opérateur de télécommunications. Six mois passent sans aucune information de l'autorité sur l'état d'avancement ou l'issue de la plainte. L'habitant veut saisir un tribunal du défaut d'agir de l'autorité."
+question: "Quelle affirmation décrit la situation de l'habitant au titre de l'article 78 ?"
+options:
+- id: a
+  text: "L'habitant n'a aucun recours contre l'autorité elle-même et doit plutôt poursuivre l'opérateur de télécommunications au titre de l'article 79 pour la divulgation."
+- id: b
+  text: "L'habitant a droit à un recours juridictionnel si l'autorité ne traite pas la plainte ou ne l'informe pas dans un délai de trois mois."
+- id: c
+  text: "L'habitant doit demander au Comité européen de la protection des données d'ordonner à l'autorité irlandaise de statuer sur la plainte."
+- id: d
+  text: "L'habitant doit attendre que l'autorité rende une décision juridiquement contraignante avant toute action en justice."
+explanation:
+  correct: "L'article 78(2) donne à chaque personne concernée un recours juridictionnel effectif lorsque l'autorité de contrôle compétente ne traite pas une plainte ou ne communique pas à la personne concernée, dans un délai de trois mois, l'état d'avancement ou l'issue de la plainte."
+  wrong:
+    a: "L'article 79 prévoit un recours contre un responsable du traitement ou un sous-traitant. L'article 78 prévoit séparément un recours contre une autorité de contrôle qui ne traite pas une plainte ou n'informe pas à son sujet."
+    c: "Le Comité peut rendre des orientations et des décisions contraignantes dans les affaires de cohérence. Il ne supervise pas le traitement d'une plainte individuelle par une autorité à la place du recours juridictionnel de l'article 78."
+    d: "L'article 78(1) vise une décision contraignante, et l'article 78(2) vise un défaut d'agir ou d'informer dans un délai de trois mois. La seconde voie ne dépend pas d'une décision préalable."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

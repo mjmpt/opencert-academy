@@ -1,0 +1,24 @@
+id: cippe-q-0064
+exam: cippe
+lang: de
+scenario: "Ein regionaler Klinikverbund möchte Bewerber für Portierstellen überprüfen. Er plant, jeden Bewerber aufzufordern, ein Führungszeugnis zu beschaffen, und das Zeugnis einschließlich Angaben zu getilgten Verurteilungen acht Jahre in einem gemeinsamen Recruiting-Ordner zu speichern."
+question: "Was verlangt Artikel 10 für diese Verarbeitung?"
+options:
+- id: a
+  text: "Die ausdrückliche Einwilligung des Bewerbers, weil Daten zu Straftaten eine besondere Kategorie nach Artikel 9 sind und eine bestimmte Zustimmung brauchen."
+- id: b
+  text: "Eine Prüfung der berechtigten Interessen, weil der Verbund ein klares Interesse hat, Patienten und Eigentum vor Diebstahl durch Beschäftigte zu schützen."
+- id: c
+  text: "Eine Verarbeitung nur unter der Kontrolle einer amtlichen Stelle oder dann, wenn Unions- oder mitgliedstaatliches Recht sie mit geeigneten Garantien gestattet."
+- id: d
+  text: "Eine Anonymisierung des Zeugnisses vor der Speicherung, weil getilgte Verurteilungen nicht mit einem Namen im gemeinsamen Recruiting-Ordner verknüpft werden dürfen."
+explanation:
+  correct: "Artikel 10 erfasst personenbezogene Daten über strafrechtliche Verurteilungen und Straftaten sowie damit zusammenhängende Sicherungsmaßregeln. Eine Verarbeitung auf der Grundlage von Artikel 6(1) ist nur unter der Kontrolle einer amtlichen Stelle oder dann gestattet, wenn Unions- oder mitgliedstaatliches Recht sie erlaubt und geeignete Garantien vorsieht. Nur eine amtliche Stelle darf ein umfassendes Register von Verurteilungen führen."
+  wrong:
+    a: "Daten zu Straftaten fallen unter Artikel 10, nicht Artikel 9. Eine Einwilligung schafft keinen allgemeinen Weg."
+    b: "Berechtigte Interessen sind eine Grundlage nach Artikel 6. Sie erfüllen die gesonderte Bedingung nach Artikel 10 nicht."
+    d: "Das Anonymisieren des Zeugnisses würde seinen Zweck für die Prüfung beseitigen, und Artikel 10 verlangt keine Anonymisierung. Er verlangt einen gestatteten Weg und Garantien."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

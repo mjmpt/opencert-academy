@@ -1,0 +1,24 @@
+id: cippe-q-0111
+exam: cippe
+lang: de
+scenario: "Ein Cloud-Anbieter in Frankfurt erhält eine US-Gerichtsanordnung, die ihn verpflichtet, Kontodaten eines Kunden offenzulegen, die in Frankfurt gespeichert sind. Der Kunde ist ein deutsches Unternehmen."
+question: "Was ist der korrekte erste Schritt nach Artikel 48 der DSGVO?"
+options:
+- id: a
+  text: "Die Daten jetzt offenlegen, weil die Gerichtsanordnung verbindlich ist und Artikel 6(1)(c) die Einhaltung rechtlicher Verpflichtungen abdeckt."
+- id: b
+  text: "Nur den Namen und die Rechnungsanschrift des Teilnehmers offenlegen, um den Umfang der Anordnung zu prüfen."
+- id: c
+  text: "Prüfen, ob ein Abkommen wie ein Rechtshilfeabkommen die Anordnung vollstreckbar macht, und an die Rechtsberatung eskalieren."
+- id: d
+  text: "Den Kunden um Einwilligung bitten, die Daten an das US-Gericht offenzulegen, und fortfahren, wenn der Kunde zustimmt."
+explanation:
+  correct: "Artikel 48 bestimmt, dass ein Urteil oder eine Behördenentscheidung eines Drittstaats, das eine Offenlegung verlangt, nur vollstreckbar ist, wenn es auf einem geltenden internationalen Abkommen wie einem Rechtshilfevertrag beruht. Die Rechtsberatung sollte den Weg vor jeder Offenlegung bestätigen."
+  wrong:
+    a: "Eine Gerichtsanordnung eines Drittstaats ist in der EU nicht automatisch verbindlich. Artikel 48 verlangt ein geltendes internationales Abkommen, bevor die Anordnung anerkannt oder vollstreckt werden kann."
+    b: "Auch eine kleine Offenlegung ist eine Offenlegung personenbezogener Daten und kein sicherer Test des Umfangs der Anordnung. Der rechtliche Weg muss zuerst geprüft werden."
+    d: "Die Einwilligung des Kunden ist kein gültiger Abkürzungsweg um Artikel 48 und möglicherweise nicht freiwillig. Der Anbieter sollte dem Weg des internationalen Abkommens folgen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

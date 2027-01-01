@@ -1,0 +1,24 @@
+id: cippe-q-0118
+exam: cippe
+lang: fr
+scenario: "Le site web d'une société de logiciels affiche une bannière avec deux interrupteurs : cookies d'analyse et cookies publicitaires. Les deux interrupteurs sont désactivés par défaut, mais la bannière indique que la société s'appuie sur les intérêts légitimes pour l'analyse et laisse les visiteurs continuer à faire défiler sans faire de choix. Les balises d'analyse se déclenchent dès le chargement de la page."
+question: "Quelle affirmation est correcte au regard de la directive ePrivacy et du RGPD ?"
+options:
+- id: a
+  text: "Les cookies d'analyse sont strictement nécessaires à la sécurité du site, ils peuvent donc se charger avant que les visiteurs fassent un choix."
+- id: b
+  text: "Le défilement est une action affirmative claire qui manifeste le consentement aux cookies d'analyse dès que la bannière est visible."
+- id: c
+  text: "Les intérêts légitimes permettent aux cookies d'analyse de se charger car la société a une raison commerciale valable de mesurer le trafic."
+- id: d
+  text: "Les cookies d'analyse non essentiels ont besoin d'un consentement préalable, et une invocation des intérêts légitimes ne peut pas remplacer le droit de refus."
+explanation:
+  correct: "L'article 5, paragraphe 3 de la directive ePrivacy n'autorise le stockage ou l'accès sur l'équipement terminal qu'après une information claire et complète et l'offre d'un droit de refus, en dehors de l'étroite exception de stricte nécessité. Les cookies d'analyse ne sont pas strictement nécessaires au service, et l'article 6, paragraphe 1, point f du RGPD ne remplace pas la règle sur l'équipement."
+  wrong:
+    a: "L'exception de stricte nécessité est étroite et couvre l'acheminement ou un service de la société de l'information expressément demandé par l'utilisateur. L'analyse n'est pas de la sécurité du site."
+    b: "Faire défiler ou rester silencieux n'est pas une action affirmative claire. Le consentement au titre de l'article 4, paragraphe 11 exige un choix actif."
+    c: "Les intérêts légitimes sont une base juridique du RGPD pour le traitement des données. Ils ne peuvent pas autoriser un stockage ou un accès non essentiel sur l'équipement au titre de l'article 5, paragraphe 3."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

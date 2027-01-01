@@ -1,0 +1,24 @@
+id: cippe-q-0094
+exam: cippe
+lang: de
+scenario: "Nachdem ein Datenhändler ein neues Profiling-Produkt veröffentlicht hat, bittet eine nationale Behörde um Leitlinien auf EU-Ebene zur Anwendung der DSGVO. Getrennt davon sind zwei nationale Behörden über einen Entscheidungsentwurf in einem grenzüberschreitenden Fall uneins."
+question: "Welches Paar von Maßnahmen kann der Europäische Datenschutzausschuss ergreifen?"
+options:
+- id: a
+  text: "Leitlinien zur Anwendung der DSGVO herausgeben und eine verbindliche Entscheidung erlassen, um den Streit zwischen den Behörden beizulegen."
+- id: b
+  text: "Eine Untersuchung gegen den Datenhändler eröffnen und gegen die nationalen Behörden eine Geldbuße wegen der Verzögerung des Verfahrens verhängen."
+- id: c
+  text: "Den Datenhändler direkt beaufsichtigen und ihm die Einstellung der Verarbeitung in der gesamten Union anordnen."
+- id: d
+  text: "Den Streit an die Europäische Kommission verweisen, die entscheidet und die nationalen Behörden bindet."
+explanation:
+  correct: "Artikel 70 Absatz 1 Buchstabe e erlaubt dem Ausschuss, Leitlinien, Empfehlungen und bewährte Verfahren zu allen Fragen der Anwendung der Verordnung herauszugeben. Artikel 65 Absatz 1 erlaubt ihm, eine verbindliche Entscheidung zu erlassen, wenn Aufsichtsbehörden relevante und begründete Einwände erheben oder über die Zuständigkeit uneins sind."
+  wrong:
+    b: "Der Ausschuss untersucht keine Unternehmen und verhängt keine Geldbußen gegen Aufsichtsbehörden. Untersuchungen und Geldbußen liegen bei den Aufsichtsbehörden nach den Artikeln 58 und 83."
+    c: "Der Ausschuss hat keine direkten Durchsetzungsbefugnisse gegenüber Verantwortlichen. Er koordiniert die nationalen Behörden durch Leitlinien und Kohärenzentscheidungen."
+    d: "Die Kommission nimmt im Ausschuss ohne Stimmrecht teil und kann um Rat ersuchen, entscheidet aber keine Kohärenzstreitigkeiten. Artikel 65 gibt diese Entscheidung dem Ausschuss."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

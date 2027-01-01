@@ -1,0 +1,43 @@
+id: cippe-q-0015
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-1C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A controller tells its board that accountability is satisfied because it publishes a privacy notice and has recorded a lawful basis for each purpose. The new data protection officer asks what else the accountability principle requires."
+question: "What else does the accountability principle in Article 5(2) require?"
+options:
+- id: a
+  text: "Records and evidence showing how the principles were met."
+- id: b
+  text: "A registration certificate issued by the supervisory authority before processing starts."
+- id: c
+  text: "A clause in every contract that transfers all liability to the processor."
+- id: d
+  text: "A public statement that the organisation complies with the GDPR."
+answer:
+- a
+explanation:
+  correct: "Article 5(2) makes the controller responsible for compliance and for demonstrating it. The controller must be able to show how it applied the principles, through records, assessments, policies and decisions. Article 24 requires measures that ensure processing complies and that let the controller prove it."
+  wrong:
+    b: "The GDPR does not require a registration certificate or prior authorisation from a supervisory authority before processing starts."
+    c: "A contract can allocate processor obligations, but it cannot transfer the controller's own accountability to a processor. Article 28 contracts do not erase the controller's responsibility."
+    d: "A public statement is not evidence of compliance. Accountability requires the organisation to be able to demonstrate compliance, not merely to claim it."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - in order to be able to demonstrate compliance with this regulation
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/principles-gdpr_en
+  title: Principles of personal data processing under the GDPR, European Commission
+  checked: '2027-01-01'
+  expect:
+  - accountability
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

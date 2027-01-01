@@ -1,0 +1,24 @@
+id: cippe-q-0051
+exam: cippe
+lang: fr
+scenario: "Le service juridique d’un assureur santé veut refuser à une cliente l’accès à son dossier de sinistres pendant six mois, le temps qu’une fraude suspectée soit examinée. Il ajoute à sa politique une clause indiquant que les demandes d’accès peuvent être refusées pendant toute enquête interne, et invoque une lettre d’une unité de police lui demandant de conserver le dossier."
+question: "Quelle affirmation sur la restriction proposée est correcte?"
+options:
+- id: a
+  text: "La clause de la politique est valable car l’assureur poursuit une finalité légitime et la police lui a demandé de conserver le dossier."
+- id: b
+  text: "L’assureur peut restreindre l’accès chaque fois qu’une autorité publique le demande par écrit, sans loi ni mesure législative applicable."
+- id: c
+  text: "La cliente n’a aucun droit d’accès pendant une enquête sur une fraude, car l’article 23 les supprime automatiquement dans tous les cas."
+- id: d
+  text: "Une restriction exige une mesure législative, une finalité énumérée, ainsi que la nécessité et la proportionnalité dans le respect de l’essence des droits."
+explanation:
+  correct: "L’article 23, paragraphe 1, n’autorise les restrictions que par une mesure législative de l’Union ou d’un État membre, uniquement pour une finalité énumérée, et seulement lorsque la restriction respecte l’essence des droits fondamentaux et est nécessaire et proportionnée dans une société démocratique. L’article 23, paragraphe 2, exige des dispositions spécifiques dans cette loi."
+  wrong:
+    a: "Une clause de politique n’est pas une mesure législative, elle ne peut donc pas créer de restriction au titre de l’article 23, et la lettre de la police n’est pas une loi."
+    b: "Une demande écrite d’une autorité n’est pas une loi. La restriction a besoin d’une base législative."
+    c: "L’article 23 ne supprime pas les droits automatiquement. Il permet une restriction législative dans certaines limites et avec des garanties."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

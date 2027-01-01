@@ -1,0 +1,24 @@
+id: cippe-q-0060
+exam: cippe
+lang: fr
+scenario: "Une librairie en ligne a collecté les noms, les adresses et les historiques d'achat pour traiter les commandes. L'équipe marketing veut envoyer des courriels aux clients sur les nouveaux titres et soutient que le contrat de vente couvre tout usage des données d'achat. Les avocats de la librairie indiquent que les courriels ne sont pas nécessaires à l'exécution d'une commande."
+question: "Sur quelle base la librairie peut-elle s'appuyer pour les courriels marketing ?"
+options:
+- id: a
+  text: "Le contrat de vente, car le client a déjà fourni les données en passant commande et attend des informations sur des titres similaires."
+- id: b
+  text: "L'obligation légale, car la librairie doit tenir des dossiers clients exacts à des fins fiscales et contacter les clients à leur sujet."
+- id: c
+  text: "Le consentement ou les intérêts légitimes, car la finalité marketing n'est pas nécessaire à l'exécution du contrat de vente."
+- id: d
+  text: "La mission d'intérêt public, car les recommandations de la librairie soutiennent l'alphabétisation et l'éducation comme service public."
+explanation:
+  correct: "L'article 6(1)(b) couvre le traitement nécessaire à l'exécution d'un contrat ou à des mesures précontractuelles. Le guide du CEPD pour les petites entreprises donne l'exemple d'une librairie : recommander d'autres livres n'est pas nécessaire à l'exécution de la vente, la librairie a donc besoin du consentement ou peut s'appuyer sur les intérêts légitimes selon les circonstances."
+  wrong:
+    a: "Disposer des données n'est pas le test. Le test est la nécessité pour le contrat, et le marketing n'est pas nécessaire à l'exécution d'une commande."
+    b: "Une obligation de tenir des dossiers exacts ne crée pas de droit d'envoyer du marketing."
+    d: "La mission d'intérêt public exige une base légale et s'applique aux autorités publiques exerçant leurs fonctions. Le marketing d'une librairie privée ne remplit pas cette condition."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

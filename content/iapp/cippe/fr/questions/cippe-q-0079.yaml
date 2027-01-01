@@ -1,0 +1,24 @@
+id: cippe-q-0079
+exam: cippe
+lang: fr
+scenario: "Une société singapourienne de logiciels logistiques dispose d'un bureau d'assistance de deux personnes à Lyon. Le personnel répond aux tickets clients, réinitialise les comptes et utilise la même base de production hébergée à Singapour."
+question: "Le RGPD s'applique-t-il au traitement effectué par l'intermédiaire du bureau de Lyon ?"
+options:
+- id: a
+  text: "Non, car le traitement a lieu sur des serveurs situés hors de l'Union européenne."
+- id: b
+  text: "Oui, car le traitement relève du contexte des activités du bureau de Lyon."
+- id: c
+  text: "Non, car un petit bureau d'assistance ne constitue pas un arrangement stable au sens de l'article 3."
+- id: d
+  text: "Oui, mais seulement si les clients sont ressortissants d'un État membre de l'UE."
+explanation:
+  correct: "L'article 3, paragraphe 1, s'applique lorsque le traitement relève de ce que fait un établissement dans l'Union, quel que soit le lieu où le traitement lui-même a lieu. Un bureau stable exerçant une activité réelle d'assistance peut constituer un établissement."
+  wrong:
+    a: "L'emplacement des serveurs n'est pas déterminant. L'article 3, paragraphe 1, demande si le traitement relève du contexte des activités d'un établissement dans l'Union."
+    c: "La taille et la forme juridique ne sont pas déterminantes. Des arrangements stables exerçant une activité réelle peuvent créer un établissement, et un petit bureau peut suffire."
+    d: "L'article 3, paragraphe 1, ne dépend pas de la nationalité des clients. L'article 3, paragraphe 2, examine si les personnes concernées se trouvent dans l'Union, pas leur nationalité."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

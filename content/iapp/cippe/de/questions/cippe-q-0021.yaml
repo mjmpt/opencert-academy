@@ -1,0 +1,24 @@
+id: cippe-q-0021
+exam: cippe
+lang: de
+scenario: "Ein Lohnbüro ersetzt in dem Monatsbericht, den es an einen Pensionsverwalter sendet, die Steueridentifikationsnummer jedes Beschäftigten durch einen fortlaufenden Code. Die Zuordnungstabelle bewahrt es in einem getrennten, zugriffsgeschützten System auf."
+question: "Welcher Begriff beschreibt die Maßnahme mit dem fortlaufenden Code am besten?"
+options:
+- id: a
+  text: "Anonymisierung, weil die Steueridentifikationsnummer im Bericht nicht mehr erscheint."
+- id: b
+  text: "Pseudonymisierung, weil getrennt aufbewahrte Zusatzinformationen die Daten wieder zuordnen können."
+- id: c
+  text: "Verschlüsselung, weil der fortlaufende Code die Steueridentifikationsnummer vor dem Pensionsverwalter verbirgt."
+- id: d
+  text: "Datenminimierung, weil der Bericht jetzt weniger personenbezogene Angaben enthält."
+explanation:
+  correct: "Artikel 4 Absatz 5 definiert die Pseudonymisierung als Verarbeitung, bei der Daten ohne getrennt aufbewahrte und durch technische und organisatorische Maßnahmen geschützte Zusatzinformationen nicht mehr einer Person zugeordnet werden können. Die Zuordnungstabelle ist diese Zusatzinformation, daher bleiben die Daten personenbezogen."
+  wrong:
+    a: "Der Bericht ist nicht anonym, solange das Büro jeden fortlaufenden Code über die Zuordnungstabelle einem Beschäftigten zuordnen kann."
+    c: "Verschlüsselung wandelt Daten um, sodass sie ohne Schlüssel nicht lesbar sind. Hier ersetzt der Code die Kennung, und die Zuordnungstabelle erlaubt die Wiederzuordnung, was der Definition in Artikel 4 Absatz 5 entspricht."
+    d: "Datenminimierung begrenzt die erhobenen Daten auf das Notwendige. Eine Kennung durch ein Token zu ersetzen ist eine Pseudonymisierungsmaßnahme, keine Entscheidung über die Menge der erhobenen Daten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

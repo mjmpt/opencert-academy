@@ -1,0 +1,24 @@
+id: cippe-q-0027
+exam: cippe
+lang: de
+scenario: "Eine städtische Verkehrsbehörde veröffentlicht Fahrradverleih-Fahrten mit Startzeiten, Endstationen und Postleitzahlen der Nutzer. Sie entfernt Namen und Kartennummern und argumentiert, der Datensatz sei anonym. Eine Forscherin zeigt, dass die Kombination der Postleitzahlen mit öffentlichen Pendlerdaten einzelne Nutzer herauslösen kann."
+question: "Wie sollte die Behörde bewerten, ob der Datensatz personenbezogene Daten ist?"
+options:
+- id: a
+  text: "Er ist personenbezogen, wenn eine Person mit Mitteln identifiziert werden kann, die vernünftigerweise eingesetzt werden könnten."
+- id: b
+  text: "Er ist anonym, weil Namen und Kartennummern aus jedem veröffentlichten Datensatz entfernt wurden."
+- id: c
+  text: "Er ist pseudonymisiert, weil die Datensatznummern keine Namen sind und die Behörde keinen Schlüssel hält."
+- id: d
+  text: "Er ist anonym, sobald die Behörde ihre eigene Kopie der Kartennummern und Kontodaten löscht."
+explanation:
+  correct: "Erwägungsgrund 26 fragt, ob eine Person mit allen Mitteln identifiziert werden kann, die vernünftigerweise eingesetzt werden könnten, durch den Verantwortlichen oder eine andere Person, unter Berücksichtigung von Kosten, Zeit und verfügbarer Technologie. Die Kombination von Postleitzahlen mit anderen Daten kann Nutzer herauslösen, daher ist der Test nicht erfüllt."
+  wrong:
+    b: "Namen und Kartennummern zu entfernen entscheidet die Frage nicht. Die Behörde muss prüfen, ob andere Daten einen Nutzer reidentifizieren können."
+    c: "Die Pseudonymisierung nach Artikel 4 Absatz 5 verlangt getrennt aufbewahrte Zusatzinformationen. Die Behörde hat hier nicht gezeigt, dass eine Reidentifizierung unmöglich ist; die Demonstration der Forscherin deutet auf das Gegenteil hin."
+    d: "Die eigene Kopie zu löschen macht den veröffentlichten Datensatz nicht anonym, wenn Dritte daraus weiterhin Nutzer identifizieren können."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

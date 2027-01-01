@@ -1,0 +1,24 @@
+id: cippe-q-0016
+exam: cippe
+lang: de
+scenario: "Eine kleine Bäckereikette sendet Kunden, die ihrem Treueprogramm beigetreten sind, per E-Mail einen Rabattcode von 10 Prozent. Das Programm speichert eine Kundenkartennummer, den Vornamen des Kunden und die letzten vier Ziffern einer Mobilnummer. Der Inhaber fragt, ob die Datei personenbezogene Daten ist."
+question: "Welche Aussage beschreibt die Treuedatei nach der DSGVO richtig?"
+options:
+- id: a
+  text: "Sie ist anonym, weil keine vollständigen Kontaktdaten gespeichert werden."
+- id: b
+  text: "Sie ist pseudonymisiert und fällt erst dann unter die DSGVO, wenn dem Datensatz ein vollständiger Name hinzugefügt wird."
+- id: c
+  text: "Sie ist personenbezogen, weil die Treuenummer und Teilangaben einen Kunden identifizieren können."
+- id: d
+  text: "Sie ist eine Datei mit Daten einer besonderen Kategorie, weil sie das Kaufverhalten eines Kunden erfasst."
+explanation:
+  correct: "Artikel 4 Absatz 1 erfasst Informationen, die sich auf eine identifizierte oder identifizierbare Person beziehen. Eine Treuenummer, die mit einem Vornamen und einem Teil einer Telefonnummer verknüpft ist, kann auf einen Kunden zeigen. Daher ist die Datei personenbezogen, auch ohne vollständige Anschrift."
+  wrong:
+    a: "Das Entfernen vollständiger Kontaktdaten macht die Daten nicht anonym. Die Treuenummer und die Teilangaben erlauben weiterhin, den Kunden zu identifizieren."
+    b: "Die Pseudonymisierung ersetzt Identifikatoren, während ein getrennter Schlüssel die Zuordnung erlaubt. Diese Datei hat keinen solchen Schlüssel, und pseudonymisierte Daten wären ohnehin personenbezogen."
+    d: "Kaufgewohnheiten sind gewöhnliche personenbezogene Daten. Besondere Kategorien sind die feste Liste in Artikel 9 Absatz 1, wie Gesundheit, Religion oder Gewerkschaftszugehörigkeit."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

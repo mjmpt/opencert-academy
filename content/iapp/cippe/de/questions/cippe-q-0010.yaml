@@ -1,0 +1,24 @@
+id: cippe-q-0010
+exam: cippe
+lang: de
+scenario: "Eine Compliance-Analystin vergleicht die Rechtsform der frühen europäischen Datenschutzinstrumente für eine Schulungsfolie. Sie will zeigen, welches Instrument nationale Umsetzungsgesetzgebung verlangte."
+question: "Welches Instrument verlangt von den Mitgliedstaaten, seine Regeln in nationales Recht umzusetzen?"
+options:
+- id: a
+  text: "Die Richtlinie 95/46/EG, die die Umsetzung nationalem Recht überließ."
+- id: b
+  text: "Die DSGVO, die in allen Mitgliedstaaten unmittelbar anwendbar ist."
+- id: c
+  text: "Die Konvention 108, die der Europarat unmittelbar auf Unternehmen anwendet."
+- id: d
+  text: "Die OECD-Datenschutzleitlinien, die die Mitgliedsregierungen als Vertrag binden."
+explanation:
+  correct: "Die Richtlinie 95/46/EG war eine Richtlinie, also musste jeder Mitgliedstaat sie in nationales Recht umsetzen. Diese Umsetzung erzeugte Unterschiede bei Umsetzung und Anwendung."
+  wrong:
+    b: "Die DSGVO ist eine Verordnung. Sie ist in allen Teilen bindend und gilt unmittelbar in jedem Mitgliedstaat, braucht also keine nationale Umsetzung."
+    c: "Die Konvention 108 ist ein Vertrag des Europarats, der die ratifizierenden Staaten bindet. Sie wirkt über nationales Recht und gilt nicht unmittelbar für Unternehmen."
+    d: "Die OECD-Datenschutzleitlinien sind Empfehlungen. Sie sind kein Vertrag und binden Regierungen nicht so wie eine Richtlinie."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

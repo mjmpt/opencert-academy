@@ -1,0 +1,24 @@
+id: cippe-q-0116
+exam: cippe
+lang: de
+scenario: "Ein Fahrradausrüstungshändler hat die E-Mail-Adressen der Kunden beim Online-Checkout erhoben, um Auftragsbestätigungen zu liefern. Jetzt möchte er diese Kunden über eine neue Helmkollektion informieren, ohne eine neue Einwilligung einzuholen. Beim Checkout erwähnte die Datenschutzinformation Marketing nur in einer Fußnote, und ein gesondertes Widerspruchsangebot gab es nicht."
+question: "Welche Bedingung muss der Händler erfüllen, um sich auf das Soft-Opt-in nach ePrivacy zu stützen?"
+options:
+- id: a
+  text: "Die E-Mails dürfen Produkte jedes Lieferanten im Treueprogramm des Händlers bewerben, sofern jede Nachricht einen klaren Abmeldelink enthält und der Kunde beim Checkout zugestimmt hat."
+- id: b
+  text: "Die Adresse muss aus einem Verkauf stammen, eigene ähnliche Produkte des Händlers bewerben und eine klare, kostenlose und einfache Widerspruchsmöglichkeit bei der Erhebung und bei jeder Nachricht bieten."
+- id: c
+  text: "Der Kunde muss mindestens eine frühere Marketing-E-Mail des Händlers geöffnet haben, bevor die neue Kampagne beginnt."
+- id: d
+  text: "Der Händler muss vor der ersten Nachricht die vorherige Genehmigung seiner Aufsichtsbehörde für die Kundenmarketingliste einholen."
+explanation:
+  correct: "Artikel 13 Absatz 2 der ePrivacy-Richtlinie erlaubt das Soft-Opt-in, wenn elektronische Kontaktdaten von einem Kunden im Zusammenhang mit einem Verkauf erhoben werden, der Absender eigene ähnliche Produkte oder Dienstleistungen bewirbt und der Kunde eine klare und gesonderte Möglichkeit zur Ablehnung, kostenlos und über einen einfachen Weg, bei der Erhebung der Daten und bei jeder Nachricht erhält."
+  wrong:
+    a: "Das Soft-Opt-in ist auf die eigenen ähnlichen Produkte oder Dienstleistungen des Absenders beschränkt. Es deckt keine Produkte anderer Lieferanten in einem Treueprogramm."
+    c: "Das Öffnen einer früheren E-Mail ist keine Bedingung des Soft-Opt-ins. Die Regel hängt vom Verkaufskontext, den ähnlichen Produkten und der Widerspruchsmöglichkeit ab."
+    d: "Das Soft-Opt-in verlangt keine Genehmigung durch eine Aufsichtsbehörde. Der Absender braucht weiterhin eine DSGVO-Rechtsgrundlage und muss Widersprüche beachten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0047
+exam: cippe
+lang: fr
+scenario: "Une société de crédit à la consommation utilise un système automatisé pour accorder ou refuser de petits prêts. Elle s’appuie sur le consentement explicite pour la décision automatisée. La demande d’une cliente est refusée et celle-ci demande qu’une personne examine son dossier."
+question: "Quelle garantie l’entreprise doit-elle fournir?"
+options:
+- id: a
+  text: "Une explication écrite du code source du modèle et l’intégralité des données d’entraînement utilisées pour le construire."
+- id: b
+  text: "La garantie que la décision sera inversée si elle présente deux demandes auprès de l’équipe du service client."
+- id: c
+  text: "Rien de plus, car le consentement explicite supprime le besoin de garanties pour les décisions automatisées."
+- id: d
+  text: "Une intervention humaine, un moyen d’exprimer son point de vue et une voie de contestation de la décision."
+explanation:
+  correct: "L’article 22, paragraphe 2, point c), permet une décision fondée uniquement sur un traitement automatisé lorsque la personne a donné son consentement explicite, et l’article 22, paragraphe 3, exige alors des garanties appropriées: au moins une intervention humaine, un moyen d’exprimer son point de vue et une voie de contestation de la décision."
+  wrong:
+    a: "La garantie consiste en des informations utiles sur la logique utilisée, pas en la divulgation du code source et des données d’entraînement."
+    b: "Une deuxième demande n’est pas la garantie. La personne a besoin d’une intervention humaine et d’une voie de contestation de la décision."
+    c: "Le consentement explicite est une exception à l’interdiction mais ne supprime pas les garanties de l’article 22, paragraphe 3."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

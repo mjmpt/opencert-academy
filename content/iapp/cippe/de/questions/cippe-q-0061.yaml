@@ -1,0 +1,24 @@
+id: cippe-q-0061
+exam: cippe
+lang: de
+scenario: "Ein Logistikunternehmen möchte GPS-Ortung in Lieferwagen einführen und bittet Fahrer, ein Einwilligungsformular zu unterschreiben. Fahrern, die nicht unterschreiben, wird gesagt, dass ihre Routen geprüft und Überstunden gekürzt werden könnten."
+question: "Was ist das wahrscheinliche Problem damit, sich für die Ortung auf eine Einwilligung zu stützen?"
+options:
+- id: a
+  text: "Die Einwilligung ist unwirksam, weil die Ortung automatisierte Systeme nutzt und den Fahrern nicht gesagt wurde, welche Daten erhoben werden und wie lange sie aufbewahrt werden."
+- id: b
+  text: "Die Einwilligung ist unwirksam, weil die Fahrer keine Kunden des Unternehmens sind und keine Geschäftsbeziehung mit ihm haben."
+- id: c
+  text: "Die Einwilligung ist wirksam, weil das Formular unterschrieben ist und die Fahrer vor Inbetriebnahme des Ortungssystems über die Ortung informiert wurden."
+- id: d
+  text: "Die Einwilligung ist wahrscheinlich nicht freiwillig, weil zwischen Arbeitgeber und Arbeitnehmer ein Ungleichgewicht besteht und Druck zum Unterschreiben herrscht."
+explanation:
+  correct: "Eine Einwilligung muss freiwillig, bestimmt, informiert und unmissverständlich sein. Der EDSA-Leitfaden für kleine Unternehmen sagt, dass Beschäftigte im Allgemeinen nicht in der Lage sind, frei in eine Verarbeitung durch ihren Arbeitgeber einzuwilligen, weil sie sich möglicherweise nicht ablehnen können, und die Leitlinien der Kommission nennen das Arbeitgeber-Arbeitnehmer-Verhältnis als klares Ungleichgewicht."
+  wrong:
+    a: "Automatisierte Verarbeitung macht eine Einwilligung nicht unwirksam. Artikel 22 und Transparenzregeln gelten, aber die Einwilligung kann dennoch wirksam sein."
+    b: "Eine Einwilligung hängt nicht davon ab, Kunde zu sein. Beschäftigte können grundsätzlich einwilligen, aber die Beziehung darf keinen Druck erzeugen."
+    c: "Eine Unterschrift behebt das Ungleichgewicht nicht. Die Warnung vor gekürzten Überstunden zeigt, dass die Wahl nicht frei ist."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,38 @@
+id: cippe-q-0016
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A small bakery chain emails a 10 percent discount code to customers who joined its loyalty scheme. The scheme stores a loyalty card number, the customer's first name and the last four digits of a mobile number. The owner asks whether the file is personal data."
+question: "Which statement correctly describes the loyalty file under the GDPR?"
+options:
+- id: a
+  text: "It is anonymous data because no full contact details are stored."
+- id: b
+  text: "It is pseudonymised data and falls outside the GDPR until a full name is added to the record."
+- id: c
+  text: "It is personal data because the loyalty number and partial details can identify a customer."
+- id: d
+  text: "It is special category data because it records a customer's spending habits."
+answer:
+- c
+explanation:
+  correct: "Article 4(1) covers information relating to an identified or identifiable person. A loyalty number linked to a first name and part of a phone number can point to one customer, so the file is personal data even without a full address."
+  wrong:
+    a: "Removing full contact details does not make the data anonymous. The loyalty number and partial details still allow the customer to be identified."
+    b: "Pseudonymisation replaces identifiers while a separate key allows re-attribution. This file has no such key, and pseudonymised data would still be personal data in any case."
+    d: "Spending habits are ordinary personal data. Special category data is the fixed list in Article 9(1), such as health, religion or trade union membership."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - this regulation applies to the processing of personal data wholly or partly by automated means
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

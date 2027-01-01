@@ -1,0 +1,24 @@
+id: cippe-q-0121
+exam: cippe
+lang: fr
+scenario: "Un hôpital régional signe un contrat avec un éditeur de logiciels pour un système de prise de rendez-vous en nuage. Le contrat indique que l'éditeur traite les dossiers de rendez-vous uniquement sur les instructions documentées de l'hôpital, et que l'éditeur ne peut pas utiliser les dossiers pour ses propres finalités."
+question: "Quel est le rôle de l'éditeur au titre du RGPD ?"
+options:
+- id: a
+  text: "Responsable conjoint du traitement avec l'hôpital, parce que les deux organisations signent le contrat et fixent ensemble les règles de réservation."
+- id: b
+  text: "Sous-traitant, parce qu'il traite les dossiers de rendez-vous pour le compte de l'hôpital et suit ses instructions documentées."
+- id: c
+  text: "Responsable du traitement, parce qu'il héberge la base de données des rendez-vous et choisit les serveurs qui stockent les dossiers."
+- id: d
+  text: "Sous-traitant ultérieur, parce qu'il stocke les dossiers dans son nuage sur les instructions écrites de l'hôpital."
+explanation:
+  correct: "L'article 4, paragraphe 8 définit le sous-traitant comme une personne ou un organisme qui traite des données à caractère personnel pour le compte du responsable du traitement. L'éditeur traite uniquement sur les instructions documentées de l'hôpital, ce qui correspond à l'obligation de l'article 28, paragraphe 3, point a, et il ne décide pas de la finalité des dossiers de rendez-vous."
+  wrong:
+    a: "La responsabilité conjointe exige que les deux parties déterminent ensemble les finalités et les moyens. Signer un contrat et héberger un système ne créent pas un contrôle conjoint."
+    c: "Choisir les serveurs est un moyen de traitement sur instructions. Un sous-traitant ne devient responsable du traitement que lorsqu'il détermine lui-même les finalités et les moyens."
+    d: "Un sous-traitant ultérieur est engagé par un sous-traitant, pas directement par le responsable du traitement. L'hôpital contracte directement avec l'éditeur, qui est donc le sous-traitant."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

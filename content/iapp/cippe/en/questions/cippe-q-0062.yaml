@@ -1,0 +1,43 @@
+id: cippe-q-0062
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-3B
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A municipal housing authority wants to install cameras in a shared courtyard to deter vandalism. The legal team proposes relying on legitimate interests because the authority has a clear interest in protecting property and residents' safety."
+question: "Which statement is correct about the proposed basis?"
+options:
+- id: a
+  text: "Legitimate interests is available because the authority has a clear and present interest in reducing vandalism and protecting residents and can show the cameras are necessary."
+- id: b
+  text: "Legitimate interests is not available to a public authority performing its tasks, so the authority needs a basis in law or another Article 6 basis."
+- id: c
+  text: "Legitimate interests is available if the authority completes a balancing test and records the result before the cameras are installed."
+- id: d
+  text: "Legitimate interests is available only if the cameras record images without sound and the footage is kept for no more than thirty days."
+answer:
+- b
+explanation:
+  correct: "Article 6(1) states that the legitimate interests basis is not available to public authorities acting in the performance of their tasks. A housing authority acting as a public body needs a basis in law, such as a task in the public interest, or another Article 6 basis."
+  wrong:
+    a: "A clear interest is necessary for legitimate interests but does not remove the exclusion for public authorities."
+    c: "A balancing test is required where the basis is available, but the authority cannot use it for processing in the performance of its tasks."
+    d: "Sound is not the test. The exclusion depends on who is processing and whether the processing is in the performance of a public task."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - processing is necessary for the purposes of the legitimate interests
+- url: https://www.edpb.europa.eu/topics/key-gdpr-concepts/legal-basis_en
+  title: Legal basis, EDPB topic page
+  checked: '2027-01-01'
+  expect:
+  - the gdpr lists six legal bases
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

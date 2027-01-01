@@ -1,0 +1,38 @@
+id: cippe-q-0123
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A cloud backup provider authorised by its client uses a subcontractor to store encrypted backups. A misconfiguration at the subcontractor exposes client data. The provider tells the client that the subcontractor is a separate company and should be pursued directly."
+question: "Who is liable to the client for the subcontractor's failure under Article 28?"
+options:
+- id: a
+  text: "The subcontractor alone, because it caused the exposure through its own misconfiguration."
+- id: b
+  text: "The client, because it approved the provider's sub-processor list in the data processing agreement."
+- id: c
+  text: "The provider and the subcontractor share liability, because the subcontractor caused the exposure and the provider chose it."
+- id: d
+  text: "The cloud provider, because it remains fully liable to the client for the subcontractor's performance."
+answer:
+- d
+explanation:
+  correct: "Article 28(4) requires the processor to impose the same data protection obligations on the sub-processor by contract, and it states that where the sub-processor fails to fulfil its obligations, the initial processor remains fully liable to the controller for that performance."
+  wrong:
+    a: "The client contracted with the provider. Article 28(4) places liability for the sub-processor on the initial processor rather than leaving the client to chase the subcontractor."
+    b: "Approving a sub-processor list does not waive the provider's liability for how the sub-processor performs."
+    c: "Article 28(4) makes the initial processor fully liable to the controller for the sub-processor's performance. Liability is not shared with the client on that basis; the provider cannot point to the subcontractor to reduce its own responsibility."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the controller shall implement appropriate technical and organisational measures"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0029
+exam: cippe
+lang: fr
+scenario: "Une société de logiciels exploite un portail de support client contenant des données à caractère personnel d'utilisateurs de toute l'UE. Son plan de sécurité liste des pare-feu, du chiffrement et des sauvegardes, mais personne n'a vérifié si ces contrôles fonctionnent encore depuis le transfert de la plateforme vers un nouveau fournisseur cloud il y a deux ans."
+question: "Quel élément de l'article 32 manque au programme de sécurité ?"
+options:
+- id: a
+  text: "La pseudonymisation de chaque dossier client avant son stockage dans le portail de support et ses sauvegardes."
+- id: b
+  text: "L'adoption d'un mécanisme de certification approuvé au titre de l'article 42."
+- id: c
+  text: "Une procédure qui teste, évalue et analyse régulièrement l'efficacité des mesures."
+- id: d
+  text: "Une règle selon laquelle seul le conseil d'administration de la société peut approuver les clés de chiffrement."
+explanation:
+  correct: "L'article 32(1)(d) cite une procédure de test, d'évaluation et d'analyse, à intervalles réguliers, de l'efficacité des mesures techniques et organisationnelles. Le passage à un nouveau fournisseur cloud a changé l'environnement, et aucun test ni revue n'a confirmé que les contrôles existants fonctionnent encore."
+  wrong:
+    a: "L'article 32(1)(a) cite la pseudonymisation et le chiffrement comme des mesures à envisager le cas échéant. Il n'exige pas de pseudonymiser chaque dossier de chaque système, et l'élément manquant décrit dans le scénario est le test."
+    b: "L'article 32(3) traite un mécanisme de certification approuvé comme un élément pouvant aider à démontrer la conformité. Il est facultatif et ne remplace pas les tests réguliers."
+    d: "L'article 32 ne fixe pas de règle d'approbation par le conseil pour les clés de chiffrement. La gestion des clés fait partie de la conception de la sécurité, mais la lacune précise du scénario est l'absence de tout test ou de toute évaluation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

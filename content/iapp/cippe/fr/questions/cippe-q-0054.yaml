@@ -1,0 +1,24 @@
+id: cippe-q-0054
+exam: cippe
+lang: fr
+scenario: "Une école de langues détient des dossiers d'inscription et de présence collectés au titre de son contrat d'enseignement. Elle veut transmettre les mêmes dossiers d'étudiants à une société de voyage qui vendra des forfaits de vacances. La notice d'information indique que les données peuvent être partagées avec des partenaires à des fins de marketing, mais aucun étudiant n'a été invité à consentir."
+question: "Quelle est l'analyse correcte du partage proposé au titre du RGPD ?"
+options:
+- id: a
+  text: "Le contrat d'enseignement permet le partage, car le voyage est un service lié pour les étudiants qui étudient à l'étranger."
+- id: b
+  text: "Le partage est permis si l'école pseudonymise les dossiers avant de les envoyer et limite la société de voyage à une campagne."
+- id: c
+  text: "Le partage n'exige qu'une évaluation des intérêts légitimes, car l'école a un intérêt commercial à proposer des offres de partenaires en plus de ses cours."
+- id: d
+  text: "Le partage est une finalité ultérieure incompatible avec la finalité d'origine, il exige donc un consentement explicite ou une autre voie légale."
+explanation:
+  correct: "Les orientations de la Commission demandent si une nouvelle finalité est compatible avec la finalité d'origine, en examinant le lien, le contexte, les données et les conséquences. Transmettre des dossiers d'inscription à une société de voyage pour ses propres ventes de vacances est une finalité distante que les étudiants n'attendraient pas d'un cours de langue. Le contrat d'enseignement ne la couvre pas, l'école a donc besoin d'une nouvelle base, comme le consentement ou une autre voie licite."
+  wrong:
+    a: "Le voyage peut être lié aux études à l'étranger, mais l'école ne fournit pas ce service au titre du contrat d'enseignement. La nouvelle finalité commerciale n'est pas compatible."
+    b: "La pseudonymisation réduit le risque mais ne change pas la finalité du partage et ne lui fournit pas de base."
+    c: "Les intérêts légitimes ne priment pas la limitation des finalités, et un intérêt commercial seul ne rend pas licite un usage incompatible."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

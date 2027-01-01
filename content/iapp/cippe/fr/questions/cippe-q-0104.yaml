@@ -1,0 +1,24 @@
+id: cippe-q-0104
+exam: cippe
+lang: fr
+scenario: "Une société de logistique conserve chaque dossier du personnel pendant 20 ans après le départ d'un salarié, y compris des certificats médicaux complets et d'anciens formulaires de candidature, car un responsable affirme qu'une action pourrait surgir un jour. L'entreprise n'a pas de calendrier de conservation écrit."
+question: "Quel changement met le mieux les dossiers du personnel en conformité avec le principe de limitation de la conservation ?"
+options:
+- id: a
+  text: "Conserver chaque dossier mais déplacer les documents de plus de dix ans vers un stockage chiffré moins cher afin que rien ne soit perdu."
+- id: b
+  text: "Conserver tous les dossiers indéfiniment lorsque le salarié signe un formulaire de consentement lors de l'entretien de départ."
+- id: c
+  text: "Fixer des déclencheurs de conservation propres à chaque document, ne conserver que ce qu'un minimum légal ou une action en cours exige et supprimer ou anonymiser le reste."
+- id: d
+  text: "Détruire tous les dossiers RH dès la fin de l'emploi, y compris les dossiers de paie et fiscaux."
+explanation:
+  correct: "La limitation de la conservation exige que les données soient conservées sous une forme permettant l'identification pendant une durée n'excédant pas le nécessaire. Un calendrier document par document rattache chaque dossier à un minimum légal ou à un délai de prescription, puis retire le reste."
+  wrong:
+    a: "Un stockage moins cher ne change pas la durée de conservation. Tout conserver pendant 20 ans échoue encore au principe de limitation de la conservation."
+    b: "Le consentement ne prolonge pas la conservation indéfiniment, et le consentement donné au départ est faible dans une relation de travail. La durée de conservation a encore besoin d'une justification légale ou opérationnelle."
+    d: "Certains documents, comme la paie et les documents fiscaux, doivent être conservés pendant des durées légales. Une destruction immédiate violerait ces obligations."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0022
+exam: cippe
+lang: fr
+scenario: "Une marque de mode confie à une agence d'emailing l'envoi d'une newsletter aux abonnés de la marque. La marque choisit l'audience, l'offre et le calendrier d'envoi. L'agence sélectionne la plateforme d'envoi et suit les statistiques de livraison sur les instructions de la marque."
+question: "Quels sont les rôles de la marque et de l'agence ?"
+options:
+- id: a
+  text: "Les deux sont responsables conjointes du traitement parce que chacune traite les données des abonnés."
+- id: b
+  text: "L'agence est responsable du traitement parce qu'elle exploite la plateforme d'envoi."
+- id: c
+  text: "La marque est sous-traitante et l'agence est responsable du traitement parce que l'agence envoie les messages."
+- id: d
+  text: "La marque est responsable du traitement et l'agence est sous-traitante."
+explanation:
+  correct: "L'article 4, paragraphe 7, fait de l'organisme qui détermine les finalités et les moyens le responsable du traitement. La marque fixe l'audience, l'offre et le calendrier, elle est donc responsable du traitement. L'agence traite les données sur les instructions de la marque, ce qui en fait une sous-traitante au titre de l'article 4, paragraphe 8."
+  wrong:
+    a: "Le contrôle conjoint exige que deux responsables du traitement ou plus déterminent conjointement les finalités et les moyens. L'agence suit les instructions de la marque pour la campagne et ne partage pas le contrôle de la finalité."
+    b: "Exploiter une plateforme d'envoi est un choix opérationnel dans le cadre des instructions. L'implication technique ne fait pas de l'agence un responsable du traitement."
+    c: "La marque fixe la finalité et les moyens essentiels. L'envoi des messages est un traitement effectué pour le compte de la marque, de sorte que les rôles sont inverses de cette option."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

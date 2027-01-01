@@ -1,0 +1,43 @@
+id: cippe-q-0041
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A customer of a regional broadband provider requests access to her account data. She sends the request by email and asks for the answer by email. A week later she asks for a second copy of the same file. The provider wants to know what it may charge."
+question: "Which charging and format rule applies to the copies?"
+options:
+- id: a
+  text: "Both copies must be free of charge, and the provider may choose any format it finds convenient for the customer."
+- id: b
+  text: "The first copy may carry a reasonable fee, and any further copy requested by the customer must also be supplied free of charge."
+- id: c
+  text: "The first copy is free, further copies may carry a reasonable fee, and the answer should use a commonly used electronic form."
+- id: d
+  text: "The provider may charge an administrative fee for the first copy whenever the request arrives by email rather than through its online web form."
+answer:
+- c
+explanation:
+  correct: "Article 15(3) makes the first copy free and allows a reasonable fee based on administrative costs for further copies. It also says that where the request arrives electronically, the controller should supply the information in an electronic format that is commonly used, unless the person asks for something else."
+  wrong:
+    a: "The first copy is free, but the format is not the provider's free choice when the request arrives electronically."
+    b: "The first copy is free, not chargeable; only further copies may carry a reasonable fee."
+    d: "An email request does not create a fee for the first copy. The controller may charge only for further copies or for manifestly unfounded or excessive requests."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the data subject shall have the right to obtain from the controller confirmation"
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rights-citizens_en
+  title: "Information for individuals: rights under the GDPR, European Commission"
+  checked: '2027-01-01'
+  expect:
+  - "right of access"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

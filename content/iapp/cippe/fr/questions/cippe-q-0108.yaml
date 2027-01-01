@@ -1,0 +1,24 @@
+id: cippe-q-0108
+exam: cippe
+lang: fr
+scenario: "Un détaillant permet à 400 salariés du siège d'utiliser des téléphones personnels pour les courriels professionnels et les validations. L'IT propose une gestion des appareils mobiles qui peut voir chaque application installée et effacer tout le téléphone en cas de perte."
+question: "Quel changement répond le mieux à la minimisation des données et à la protection des données dès la conception ?"
+options:
+- id: a
+  text: "Conserver l'effacement complet de l'appareil mais ajouter un avertissement à la politique informatique et informer les nouveaux arrivants pendant leur première semaine."
+- id: b
+  text: "Collecter la liste complète des applications mais la supprimer automatiquement après douze mois."
+- id: c
+  text: "Utiliser un profil professionnel avec effacement sélectif des données de travail et collecter uniquement les informations de conformité de l'appareil."
+- id: d
+  text: "Demander aux salariés de signer un formulaire de consentement autorisant l'effacement complet et la collecte des applications avant leur enrôlement."
+explanation:
+  correct: "Un profil professionnel garde les applications personnelles hors du contrôle de l'employeur, l'effacement sélectif retire uniquement les données de travail, et les données de conformité sont le minimum nécessaire pour confirmer que l'appareil respecte la norme."
+  wrong:
+    a: "Avertir les salariés ne réduit ni la collecte ni l'impact de l'effacement des photos et messages personnels. La conception doit d'abord éviter l'intrusion."
+    b: "Collecter la liste complète des applications reste des données à caractère personnel inutiles sur le salarié, et une durée de conservation de douze mois ne corrige pas la collecte."
+    d: "Le consentement ne rend pas une collecte excessive proportionnée, et le consentement dans une relation de travail est une preuve faible d'un choix libre."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

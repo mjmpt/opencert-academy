@@ -1,0 +1,24 @@
+id: cippe-q-0064
+exam: cippe
+lang: fr
+scenario: "Un groupement hospitalier régional veut vérifier les antécédents des candidats à des postes de brancardier. Il prévoit de demander à chaque postulant d'obtenir un extrait de casier judiciaire et de conserver l'extrait, y compris les mentions de condamnations effacées, dans un dossier de recrutement partagé pendant huit ans."
+question: "Qu'exige l'article 10 pour ce traitement ?"
+options:
+- id: a
+  text: "Le consentement explicite du postulant, car les données de condamnation pénale sont une catégorie particulière de l'article 9 et exigent un accord spécifique."
+- id: b
+  text: "Une évaluation des intérêts légitimes, car le groupement a un intérêt clair à protéger les patients et les biens contre les vols commis par le personnel."
+- id: c
+  text: "Un traitement uniquement sous le contrôle d'une autorité publique, ou lorsque le droit de l'Union ou d'un État membre l'autorise avec des garanties appropriées."
+- id: d
+  text: "L'anonymisation de l'extrait avant son stockage, car les condamnations effacées ne doivent pas être liées à un nom dans le dossier de recrutement partagé."
+explanation:
+  correct: "L'article 10 couvre les données à caractère personnel relatives aux condamnations pénales et aux infractions, ainsi qu'aux mesures de sûreté connexes. Un traitement fondé sur l'article 6(1) n'est autorisé que sous le contrôle d'une autorité publique, ou lorsque le droit de l'Union ou d'un État membre l'autorise et fixe des garanties appropriées. Seule une autorité publique peut tenir un registre complet des condamnations."
+  wrong:
+    a: "Les données de condamnation pénale relèvent de l'article 10, pas de l'article 9. Le consentement ne crée pas de voie générale."
+    b: "Les intérêts légitimes sont une base de l'article 6. Ils ne satisfont pas la condition distincte de l'article 10."
+    d: "Anonymiser l'extrait supprimerait sa finalité pour la vérification des antécédents, et l'article 10 n'exige pas l'anonymisation. Il exige une voie autorisée et des garanties."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

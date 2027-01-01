@@ -1,0 +1,24 @@
+id: cippe-q-0045
+exam: cippe
+lang: fr
+scenario: "Une adhérente d’un service de remise en forme en ligne veut transférer son historique d’entraînement, enregistré automatiquement par l’application, vers un service concurrent. Elle a signé un contrat d’abonnement et l’application conserve chaque séance. Elle veut aussi obtenir le score de risque interne que le service calcule pour elle."
+question: "Quelles données le service doit-il fournir au titre du droit à la portabilité?"
+options:
+- id: a
+  text: "L’historique d’entraînement qu’elle a fourni ou que l’application a observé, dans un format structuré, couramment utilisé et lisible par machine."
+- id: b
+  text: "Toutes les données à caractère personnel la concernant, y compris le score de risque interne et toute autre évaluation dérivée détenue par le service."
+- id: c
+  text: "Uniquement les coordonnées de paiement qu’elle a saisies, car les données observées comme les journaux de séance appartiennent au service."
+- id: d
+  text: "Une exportation PDF de son profil, car tout format de fichier lisible satisfait le droit à la portabilité."
+explanation:
+  correct: "L’article 20, paragraphe 1, couvre les données fournies par la personne, ce qui, selon le guide du CEPD, inclut les données observées comme l’activité dans l’application, lorsque le traitement est fondé sur le consentement ou le contrat et qu’il est automatisé. Les données doivent être fournies dans un format structuré, couramment utilisé et lisible par machine."
+  wrong:
+    b: "Les données dérivées comme un score de risque interne n’ont pas été fournies par la personne et échappent à l’article 20, même si elles peuvent être accessibles au titre de l’article 15."
+    c: "Les données observées comptent comme fournies, limiter la portabilité aux coordonnées de paiement saisies est donc trop étroit."
+    d: "Un PDF n’est pas un format lisible par machine pour la réutilisation. Le guide du CEPD cite XML, JSON et CSV comme exemples."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

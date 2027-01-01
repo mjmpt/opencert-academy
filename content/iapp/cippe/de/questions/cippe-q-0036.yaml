@@ -1,0 +1,24 @@
+id: cippe-q-0036
+exam: cippe
+lang: de
+scenario: "Eine Reisebuchungsplattform unterzeichnet einen Vertrag mit einem Cloud-Kontaktcenter-Anbieter. Der Vertrag gibt dem Anbieter eine allgemeine schriftliche Genehmigung zur Einschaltung von Unterauftragsverarbeitern. Sechs Monate später sendet der Anbieter der Plattform eine E-Mail, dass er plant, die Transkriptspeicherung zu einem neuen Unterauftragnehmer in einem anderen Land zu verlagern, und die Migration in zehn Tagen beginnt."
+question: "Was verlangt Artikel 28 in dieser Situation?"
+options:
+- id: a
+  text: "Der Anbieter darf ohne weitere Mitteilung fortfahren, weil die allgemeine Genehmigung jeden Unterauftragsverarbeiter abdeckt."
+- id: b
+  text: "Der Anbieter darf fortfahren, weil Artikel 28 nur für Unterauftragsverarbeiter im EWR gilt."
+- id: c
+  text: "Die Plattform muss vor der Änderung eines Unterauftragsverarbeiters die Zustimmung der Aufsichtsbehörde einholen."
+- id: d
+  text: "Der Anbieter muss die Plattform über die beabsichtigte Änderung informieren und ihr die Möglichkeit zum Widerspruch geben."
+explanation:
+  correct: "Artikel 28(2) erlaubt eine allgemeine schriftliche Genehmigung, aber in diesem Fall muss der Auftragsverarbeiter den Verantwortlichen über jede geplante Änderung informieren, die das Hinzufügen oder Ersetzen eines anderen Auftragsverarbeiters betrifft, damit der Verantwortliche widersprechen kann. Die E-Mail des Anbieters ist der Beginn dieses Prozesses, nicht sein Ende."
+  wrong:
+    a: "Die allgemeine Genehmigung ist kein Blankoscheck. Artikel 28(2) fügt für beabsichtigte Änderungen bei Unterauftragsverarbeitern einen Mitteilungs- und Widerspruchsschritt hinzu."
+    b: "Artikel 28 gilt für Unterauftragsverarbeiter, wo sie auch ansässig sind, und ein Unterauftragsverarbeiter außerhalb des EWR bringt zudem Fragen der Übermittlung nach Kapitel V in die Prüfung."
+    c: "Die Zustimmung der Aufsichtsbehörde ist nicht Teil des Verfahrens nach Artikel 28(2) zwischen Verantwortlichem und Auftragsverarbeiter. Der Verantwortliche entscheidet über einen Widerspruch, und der Vertrag legt die Mitteilungsfrist fest."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

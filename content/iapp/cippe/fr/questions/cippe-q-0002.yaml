@@ -1,0 +1,24 @@
+id: cippe-q-0002
+exam: cippe
+lang: fr
+scenario: "Un hôtel installe des caméras dans un vestiaire du personnel et tient aussi un tableur des absences pour maladie des employés. Le comité d’entreprise soulève les deux questions dans la même réunion."
+question: "Quelle affirmation sépare correctement les droits de la Charte engagés par les caméras et par le tableur ?"
+options:
+- id: a
+  text: "L’article 7 protège les données à caractère personnel, tandis que l’article 8 protège la vie privée et familiale."
+- id: b
+  text: "Les articles 7 et 8 s’appliquent tous deux uniquement aux autorités publiques."
+- id: c
+  text: "L’article 7 protège la vie privée ; l’article 8 protège les données à caractère personnel."
+- id: d
+  text: "L’article 8 protège la vie privée et familiale, tandis que l’article 7 s’applique uniquement aux communications électroniques."
+explanation:
+  correct: "L’article 7 de la Charte protège le respect de la vie privée et familiale, du domicile et des communications. L’article 8 protège séparément le droit à la protection des données à caractère personnel. Les caméras engagent la vie privée, et le tableur des maladies engage la protection des données."
+  wrong:
+    a: "Cette réponse inverse les deux articles. L’article 7 couvre la vie privée et familiale, et l’article 8 couvre les données à caractère personnel."
+    b: "Les droits de la Charte s’appliquent aux institutions de l’UE et aux États membres lorsqu’ils agissent dans le champ du droit de l’UE. Le RGPD met en œuvre le droit à la protection des données pour les responsables du traitement privés aussi."
+    d: "L’article 8 est l’article sur la protection des données, pas celui sur la vie privée et familiale. L’article 7 n’est pas limité aux communications électroniques."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

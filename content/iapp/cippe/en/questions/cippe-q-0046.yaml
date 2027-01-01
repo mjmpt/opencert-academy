@@ -1,0 +1,44 @@
+id: cippe-q-0046
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A customer of a garden centre receives a promotional email every week after buying a lawnmower. He replies to one email asking the company to stop all marketing and never contact him for advertising again."
+question: "What must the garden centre do?"
+options:
+- id: a
+  text: "Run a balancing test between its marketing interests and the customer's interests before deciding on the request."
+- id: b
+  text: "Continue sending offers for similar products but stop sending offers for products that are unrelated to gardening."
+- id: c
+  text: "Stop processing his data for direct marketing, including related profiling, without a balancing test."
+- id: d
+  text: "Ask him to pay an administration fee before the objection is processed and his record is updated."
+answer:
+- c
+explanation:
+  correct: "Article 21(2) and (3) give an absolute right to object to processing for direct marketing, including profiling related to it. Once the person objects, the data must no longer be processed for that purpose, with no balancing test and no fee."
+  wrong:
+    a: "The balancing test applies to objections under Article 21(1) for public task or legitimate interest processing, not to direct marketing."
+    b: "An objection stops direct marketing generally; the controller cannot continue with similar offers."
+    d: "The controller may not charge a fee for handling the objection."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the data subject shall have the right to object at any time to processing"
+  - "where personal data are processed for the purposes of direct marketing"
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rights-citizens_en
+  title: "Information for individuals: rights under the GDPR, European Commission"
+  checked: '2027-01-01'
+  expect:
+  - "right to object"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0087
+exam: cippe
+lang: fr
+scenario: "Une société de logistique de 300 salariés traite des données de santé de conducteurs. Son responsable de la conformité demande ce que la société doit conserver au titre de l'article 30."
+question: "Quelle affirmation décrit l'obligation de l'article 30 ?"
+options:
+- id: a
+  text: "Seuls les sous-traitants doivent tenir un registre ; les responsables du traitement peuvent s'appuyer sur la déclaration de confidentialité qu'ils publient."
+- id: b
+  text: "Le responsable du traitement doit tenir un registre écrit des traitements et le mettre à disposition sur demande."
+- id: c
+  text: "Le registre doit être déposé auprès de l'autorité de contrôle chaque année."
+- id: d
+  text: "Le registre est exigé uniquement lorsqu'un délégué à la protection des données a été désigné."
+explanation:
+  correct: "L'article 30, paragraphe 1, exige de chaque responsable du traitement qu'il tienne un registre des activités de traitement avec le contenu énuméré. L'article 30, paragraphe 3, exige l'écrit, y compris sous forme électronique, et l'article 30, paragraphe 4, exige qu'il soit disponible pour l'autorité de contrôle sur demande."
+  wrong:
+    a: "Les responsables du traitement et les sous-traitants doivent tous deux tenir des registres. Une déclaration de confidentialité ne contient pas les champs de l'article 30 et ne sert pas de registre."
+    c: "L'article 30 ne prévoit aucune obligation de dépôt annuel. Le registre est tenu en interne et produit lorsque l'autorité de contrôle le demande."
+    d: "L'obligation de registre est indépendante du rôle de DPO. L'exemption des petites entreprises est conditionnelle et ne couvrirait pas ces données de santé."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

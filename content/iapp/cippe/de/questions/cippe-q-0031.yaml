@@ -1,0 +1,24 @@
+id: cippe-q-0031
+exam: cippe
+lang: de
+scenario: "Am Mittwoch um 09:00 entdeckt ein Onlinehändler, dass ein falsch konfigurierter Speicherbereich die Bestellhistorien von Kunden, einschließlich Namen und Lieferadressen, vier Tage lang für das öffentliche Internet offengelegt hat. Der Speicherbereich wird um 11:00 geschlossen. Der Datenschutzbeauftragte bestätigt, dass die Offenlegung wahrscheinlich ein Risiko für betroffene Kunden mit sich bringt."
+question: "Was muss der Händler nach Artikel 33 tun?"
+options:
+- id: a
+  text: "Die Aufsichtsbehörde so schnell wie möglich und, soweit möglich, spätestens 72 Stunden nach Kenntnis von der Verletzung benachrichtigen."
+- id: b
+  text: "Die Aufsichtsbehörde innerhalb von 72 Stunden nach Ende der Offenlegung benachrichtigen, also um 11:00 am Mittwoch."
+- id: c
+  text: "Jeden betroffenen Kunden innerhalb von 72 Stunden benachrichtigen und die Aufsichtsbehörde den Vorfall überwachen lassen."
+- id: d
+  text: "Die interne Untersuchung abschließen, bevor eine Behörde kontaktiert wird, und dann innerhalb von 30 Tagen melden."
+explanation:
+  correct: "Artikel 33(1) verlangt die Meldung an die zuständige Aufsichtsbehörde so schnell wie möglich und, soweit möglich, spätestens 72 Stunden nach Kenntnis des Verantwortlichen von der Verletzung, es sei denn, die Verletzung bringt voraussichtlich kein Risiko mit sich. Der Händler erlangte am Mittwoch um 09:00 Kenntnis, und das bestätigte Risiko bedeutet, dass die Ausnahme nicht greift."
+  wrong:
+    b: "Die Frist von 72 Stunden läuft ab Kenntnis von der Verletzung, nicht ab dem Moment, in dem die Offenlegung geschlossen wurde. Die Entdeckung am Mittwoch um 09:00 hat die Uhr gestartet."
+    c: "Artikel 33 legt die Meldefrist gegenüber der Behörde fest. Artikel 34 verwendet eine andere Prüfung für die Mitteilung an betroffene Personen, basierend auf einem hohen Risiko, und setzt für diese Mitteilung keine Frist von 72 Stunden."
+    d: "Ein Verantwortlicher sollte nicht auf eine vollständige Untersuchung warten. Artikel 33(4) erlaubt gestufte Informationen, und Artikel 33(1) verlangt Gründe für jede Verzögerung über 72 Stunden hinaus."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

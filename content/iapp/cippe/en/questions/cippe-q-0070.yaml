@@ -1,0 +1,43 @@
+id: cippe-q-0070
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-3C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A bank's privacy notice for a new savings account lists the controller, purposes, lawful bases, recipients and retention period. It says that optional account alerts rely on consent, but it says nothing about withdrawing that consent, and it refers to complaints only through the app's help centre."
+question: "Which two items must the notice add to meet Article 13?"
+options:
+- id: a
+  text: "The name of the bank's external auditor and the location of its data centre."
+- id: b
+  text: "The source of the data and the categories of personal data, because these are always required for every notice."
+- id: c
+  text: "The categories of recipients and the retention period for each savings product."
+- id: d
+  text: "The right to withdraw consent and the right to complain to a supervisory authority."
+answer:
+- d
+explanation:
+  correct: "The notice says the optional alerts rely on consent, so Article 13(2)(c) requires it to state that consent can be withdrawn whenever the person wishes. Article 13(2)(d) requires the right to complain to a supervisory authority. Both items belong in a notice for data collected directly from the customer."
+  wrong:
+    a: "An auditor's name and a data centre location are not Article 13 items unless they identify a recipient or a transfer, which the notice already covers."
+    b: "The source of the data and the categories of personal data are Article 14 items for data not obtained from the person. Article 13 does not list them."
+    c: "The scenario says the notice already lists recipients and the retention period, so these items are not the missing pair."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the right to lodge a complaint with a supervisory authority
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rights-citizens_en
+  title: "Information for individuals: rights under the GDPR, European Commission"
+  checked: '2027-01-01'
+  expect:
+  - right to be informed
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

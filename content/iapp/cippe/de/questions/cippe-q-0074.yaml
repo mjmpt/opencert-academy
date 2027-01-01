@@ -1,0 +1,24 @@
+id: cippe-q-0074
+exam: cippe
+lang: de
+scenario: "Eine Mediengruppe betreibt Werbeverkaufsbüros in vier EU-Ländern, Brasilien, Japan und Kenia. Beschäftigte in jedem Büro tauschen täglich Publikums- und Vertragsdaten mit den anderen aus. Die Gruppe möchte einen einzigen Satz interner Regeln, den eine Aufsichtsbehörde einmal genehmigen kann und der alle ihre Büros bindet."
+question: "Welches Übermittlungsinstrument passt zu dieser Struktur?"
+options:
+- id: a
+  text: "Standardvertragsklauseln, die jedes Büropaar separat unterzeichnet."
+- id: b
+  text: "Ein genehmigter Zertifizierungsmechanismus für jedes Werbebüro."
+- id: c
+  text: "Eine Ausnahme nach Artikel 49 auf der Grundlage der Einwilligung von Beschäftigten und Lieferanten."
+- id: d
+  text: "Verbindliche interne Datenschutzvorschriften, die die zuständige Aufsichtsbehörde genehmigt."
+explanation:
+  correct: "Artikel 47 regelt verbindliche interne Datenschutzvorschriften: Die zuständige Aufsichtsbehörde genehmigt sie über den Kohärenzmechanismus, und sie müssen rechtlich bindend sein und von jedem Gruppenmitglied durchgesetzt werden und betroffenen Personen ausdrücklich durchsetzbare Rechte verleihen. Der Leitfaden der EDSA für kleine Unternehmen beschreibt BCR als passend für eine multinationale Gruppe mit einer großen Zahl von Datenübermittlungen."
+  wrong:
+    a: "SCC können Übermittlungen abdecken, aber das Szenario verlangt ein internes Instrument, das jede Gesellschaft bindet. Klauseln zwischen einzelnen Paaren sind viele getrennte Verträge und binden die Gruppe nicht als Ganzes."
+    b: "Eine Zertifizierung ist ein Instrument nach Artikel 46(2)(f) und bräuchte weiterhin bindende und durchsetzbare Verpflichtungen. Sie wird pro Organisation ausgestellt, nicht als gruppenweiter interner Rahmen."
+    c: "Ausnahmen nach Artikel 49 sind außergewöhnlich und dürfen für routinemäßige konzerninterne Übermittlungen nicht zur Regel werden. Die Einwilligung von Beschäftigten ist in einem Beschäftigungsverhältnis zudem selten frei."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

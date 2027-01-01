@@ -1,0 +1,24 @@
+id: cippe-q-0084
+exam: cippe
+lang: fr
+scenario: "Deux détaillants conçoivent conjointement un programme de fidélité. Tous deux décident des finalités, des données à collecter et des partenaires marketing, et tous deux partagent les données clients."
+question: "Que doivent-ils faire au titre de l'article 26 ?"
+options:
+- id: a
+  text: "Définir leurs responsabilités dans un arrangement transparent et en mettre l'essence à disposition."
+- id: b
+  text: "Désigner un détaillant comme sous-traitant et l'autre comme responsable unique du traitement pour le programme."
+- id: c
+  text: "S'appuyer sur la déclaration de confidentialité du plus grand détaillant pour couvrir les deux organisations."
+- id: d
+  text: "Éviter un arrangement écrit afin que chacun reste responsable indépendamment."
+explanation:
+  correct: "L'article 26 s'applique lorsque deux responsables du traitement ou plus déterminent conjointement les finalités et les moyens. Ils doivent déterminer leurs responsabilités de manière transparente au moyen d'un arrangement, en mettre l'essence à disposition et permettre aux personnes concernées d'exercer leurs droits contre chacun."
+  wrong:
+    b: "Les deux détaillants déterminent les finalités et les moyens, donc tous deux sont responsables du traitement. Un sous-traitant agit pour le compte d'un responsable du traitement et ne décide pas de la finalité."
+    c: "Une seule déclaration de confidentialité ne remplace pas l'arrangement de l'article 26 ni l'obligation d'information de chaque responsable du traitement."
+    d: "L'article 26 exige un arrangement sauf si le droit de l'Union ou d'un État membre fixe la répartition. Le silence ne supprime pas la responsabilité conjointe."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

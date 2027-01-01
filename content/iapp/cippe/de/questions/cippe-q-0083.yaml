@@ -1,0 +1,24 @@
+id: cippe-q-0083
+exam: cippe
+lang: de
+scenario: "Eine regionale Zahnarztgruppe wird von einem Krankenhauspartner um Nachweise für ihre DSGVO-Steuerung gebeten. Die Praxismanagerin schlägt vor, auf der Website der Gruppe eine Erklärung zu veröffentlichen, dass sie die DSGVO einhält."
+question: "Welcher Schritt belegt die Rechenschaftspflicht nach Artikel 5(2) und 24 am besten?"
+options:
+- id: a
+  text: "Eine Datenschutzerklärung veröffentlichen, die besagt, dass das Unternehmen die DSGVO einhält."
+- id: b
+  text: "Aufzeichnungen über getroffene Maßnahmen führen, Zuständige benennen und sie regelmäßig überprüfen."
+- id: c
+  text: "Den Auftragsverarbeiter bitten, eine Erklärung zu unterzeichnen, in der er alle Haftung für Verletzungen übernimmt."
+- id: d
+  text: "Eine Zertifizierung annehmen und sie als Nachweis vollständiger Einhaltung behandeln."
+explanation:
+  correct: "Artikel 5(2) macht den Verantwortlichen für die Einhaltung verantwortlich und verlangt, dass er sie nachweisen kann. Artikel 24 verlangt geeignete Maßnahmen und Überprüfung, sodass Aufzeichnungen, Zuständige und regelmäßige Prüfung die Pflicht belegen."
+  wrong:
+    a: "Eine Datenschutzerklärung stützt die Transparenz. Sie zeigt nicht, welche technischen und organisatorischen Maßnahmen der Verantwortliche umgesetzt hat."
+    c: "Der Verantwortliche bleibt nach Artikel 24 rechenschaftspflichtig. Ein Auftragsverarbeitervertrag kann Aufgaben zuteilen, aber nicht die Verantwortung des Verantwortlichen übertragen."
+    d: "Eine Zertifizierung kann nach Artikel 24(3) als Element des Nachweises der Einhaltung genutzt werden. Sie ist kein Nachweis vollständiger Einhaltung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

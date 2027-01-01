@@ -1,0 +1,44 @@
+id: cippe-q-0091
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A translator working for an EU research agency in Luxembourg asks where to complain about the agency's handling of her recruitment file. The agency runs its recruitment system on a platform managed by an external IT firm."
+question: "Which body is the supervisory authority for the processing carried out by the EU agency?"
+options:
+- id: a
+  text: "The supervisory authority of the Member State where the agency's Brussels office is located."
+- id: b
+  text: "The European Data Protection Board, acting through its secretariat."
+- id: c
+  text: "The European Data Protection Supervisor."
+- id: d
+  text: "The European Commission's data protection unit."
+answer:
+- c
+explanation:
+  correct: "Regulation 2018/1725 makes the EDPS the independent supervisory authority that monitors how the Union institutions and bodies process personal data. A complaint about the agency's own payroll handling goes to the EDPS."
+  wrong:
+    a: "National supervisory authorities supervise GDPR processing by public and private bodies in their Member State. Processing by an EU institution or body falls under Regulation 2018/1725, not the authority of the host city."
+    b: "The EDPB coordinates national authorities and issues guidance and binding decisions in the consistency mechanism. It does not handle first-instance complaints about an EU agency."
+    d: "The Commission proposes legislation and monitors application at the political level. It has no role as an independent supervisory authority for complaints about an EU agency."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2018/1725/oj
+  title: Regulation (EU) 2018/1725 (EUDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - independent supervisory authority, the european data protection supervisor
+  - responsible for monitoring the processing of personal data by the union institutions and bodies
+- url: https://www.edps.europa.eu/data-protection_en
+  title: Data protection, European Data Protection Supervisor
+  checked: '2027-01-01'
+  expect:
+  - "the edps is the european union's independent data protection and ai authority"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

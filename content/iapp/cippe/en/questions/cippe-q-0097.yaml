@@ -1,0 +1,39 @@
+id: cippe-q-0097
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4D
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A mobile game studio learns that an unsecured backup exposed player contact details for ten days. Its incident log shows no notification to the supervisory authority, which opens a file after a player posts about the leak online. The authority finds that the studio failed to notify the breach within the required period."
+question: "Which maximum applies to an administrative fine for failing to notify the breach under Article 33?"
+options:
+- id: a
+  text: "Up to 10 million EUR or 2 percent of the undertaking's total annual worldwide turnover for the previous financial year, whichever is greater."
+- id: b
+  text: "Up to 20 million EUR or 4 percent of the undertaking's total annual worldwide turnover for the previous financial year, whichever is greater."
+- id: c
+  text: "Up to 10 million EUR or 4 percent of the undertaking's total annual worldwide turnover for the previous financial year, whichever is greater."
+- id: d
+  text: "Up to 20 million EUR or 2 percent of the undertaking's total annual worldwide turnover for the previous financial year, whichever is greater."
+answer:
+- a
+explanation:
+  correct: "Article 33 breach notification is among the controller and processor obligations listed in Article 83(4). Infringements in that tier attract fines of up to the larger of 10 million EUR and 2 percent of the undertaking's total annual worldwide turnover for the previous financial year."
+  wrong:
+    b: "The 20 million EUR or 4 percent tier in Article 83(5) covers principles, data subject rights, transfers and orders. A failure to notify a breach under Article 33 is not in that list."
+    c: "The fixed amount and the percentage must come from the same tier. Article 83(4) pairs 10 million EUR with 2 percent, not 4 percent."
+    d: "Article 83(4) pairs 10 million EUR with 2 percent. The 20 million EUR figure belongs to the upper tier in Article 83(5)."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - administrative fines
+  - not later than 72 hours after having become aware of it
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0009
+exam: cippe
+lang: fr
+scenario: "Une citoyenne affirme que le service de sécurité de son pays a violé ses droits à la vie privée et veut porter une affaire devant la Cour européenne des droits de l’homme. Une collègue confond cette cour avec la Cour de justice de l’Union européenne."
+question: "Quelle affirmation décrit correctement la Cour européenne des droits de l’homme ?"
+options:
+- id: a
+  text: "Elle applique le RGPD et peut imposer des amendes administratives à l’État."
+- id: b
+  text: "Elle statue sur les droits de la Convention à Strasbourg, hors du système de l’UE."
+- id: c
+  text: "Elle interprète le droit de l’UE par des renvois préjudiciels de juges nationaux."
+- id: d
+  text: "C’est le même organe que la Cour de justice, siégeant à Luxembourg."
+explanation:
+  correct: "La Cour européenne des droits de l’homme siège à Strasbourg et statue sur les violations alléguées de la Convention européenne des droits de l’homme par les États. Elle appartient au système du Conseil de l’Europe, pas à l’UE."
+  wrong:
+    a: "La cour de Strasbourg n’applique pas le RGPD et n’impose pas les amendes administratives du RGPD. Ces tâches relèvent des autorités de contrôle nationales et des juridictions de l’UE."
+    c: "Les renvois préjudiciels sur le droit de l’UE viennent de la Cour de justice de l’Union européenne, établie à Luxembourg, et non de la cour de Strasbourg."
+    d: "Les deux cours sont distinctes. La Cour de justice de l’Union européenne interprète le droit de l’UE ; la Cour européenne des droits de l’homme applique la Convention."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

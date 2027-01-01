@@ -1,0 +1,24 @@
+id: cippe-q-0093
+exam: cippe
+lang: de
+scenario: "Eine Aufsichtsbehörde prüft einen Einzelhändler und stellt fest, dass sein Kundenservice-Team gescannte Ausweisdokumente drei Jahre ohne Aufbewahrungsregel aufbewahrt. Die Behörde will den Einzelhändler verpflichten, die Praxis innerhalb von 60 Tagen zu ändern."
+question: "Welche Befugnis in Artikel 58 erlaubt der Behörde, den Einzelhändler zu verpflichten, seine Verarbeitung rechtskonform zu machen?"
+options:
+- id: a
+  text: "Die Untersuchungsbefugnis, eine Datenschutzprüfung durchzuführen."
+- id: b
+  text: "Die Genehmigungsbefugnis, Standardvertragsklauseln zu genehmigen."
+- id: c
+  text: "Die Beratungsbefugnis, dem nationalen Parlament oder der Regierung eine Stellungnahme zu Datenschutzfragen abzugeben."
+- id: d
+  text: "Die korrigierende Befugnis, dem Verantwortlichen die Herstellung der Rechtskonformität der Verarbeitungsvorgänge anzuordnen."
+explanation:
+  correct: "Artikel 58 Absatz 2 Buchstabe d gibt den Aufsichtsbehörden die korrigierende Befugnis, dem Verantwortlichen oder Auftragsverarbeiter die Herstellung der Rechtskonformität der Verarbeitungsvorgänge anzuordnen und gegebenenfalls zu bestimmen, wie und bis wann."
+  wrong:
+    a: "Eine Prüfung ist eine Untersuchungsbefugnis nach Artikel 58 Absatz 1 Buchstabe b. Sie liefert Feststellungen; sie ist nicht die Anordnung, die die Frist für die Abhilfe setzt."
+    b: "Die Genehmigung von Standardvertragsklauseln ist eine Genehmigungsbefugnis nach Artikel 58 Absatz 3 Buchstabe g, die für Übermittlungsinstrumente verwendet wird, nicht für die Anordnung einer Korrektur der Aufbewahrung."
+    c: "Die Abgabe von Stellungnahmen an ein Parlament ist eine Beratungsbefugnis nach Artikel 58 Absatz 3 Buchstabe b. Sie bindet den Einzelhändler nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

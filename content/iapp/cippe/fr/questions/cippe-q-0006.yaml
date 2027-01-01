@@ -1,0 +1,24 @@
+id: cippe-q-0006
+exam: cippe
+lang: fr
+scenario: "Une jeune conseillère lit un article de presse indiquant qu’un ministre a participé à une réunion à Bruxelles où les gouvernements des États membres ont adopté une nouvelle directive avec le Parlement européen. Elle veut nommer correctement l’organe dans une note de synthèse."
+question: "Quel organe le ministre a-t-il rejoint ?"
+options:
+- id: a
+  text: "Le Conseil de l’Union européenne, qui représente les gouvernements des États membres."
+- id: b
+  text: "Le Conseil européen, qui représente les chefs d’État ou de gouvernement."
+- id: c
+  text: "Le Conseil de l’Europe, qui représente les gouvernements du continent au sens large."
+- id: d
+  text: "La Commission européenne, qui représente les intérêts communs de l’Union."
+explanation:
+  correct: "Le Conseil de l’Union européenne représente les gouvernements des États membres. Les ministres nationaux se réunissent dans différentes formations pour adopter les lois conjointement avec le Parlement européen et coordonner les politiques."
+  wrong:
+    b: "Le Conseil européen réunit les chefs d’État ou de gouvernement pour fixer l’orientation politique. Il n’adopte pas de lois, sauf d’éventuelles modifications des traités."
+    c: "Le Conseil de l’Europe est une organisation internationale distincte, pas une institution de l’UE, et il n’adopte pas de directives de l’UE."
+    d: "La Commission propose les lois et gère les politiques de l’UE. Elle ne représente pas les gouvernements des États membres dans la chambre législative."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

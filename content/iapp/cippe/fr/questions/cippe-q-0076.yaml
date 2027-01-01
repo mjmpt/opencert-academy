@@ -1,0 +1,24 @@
+id: cippe-q-0076
+exam: cippe
+lang: fr
+scenario: "Un fabricant allemand utilise un prestataire de sauvegarde cloud américain qui participe au cadre de protection des données UE-États-Unis. L'ancien contrat faisait référence au bouclier de protection des données, et le prestataire stocke les sauvegardes via un sous-traitant en Inde."
+question: "Quelle affirmation sur le transfert vers la société américaine est correcte ?"
+options:
+- id: a
+  text: "La décision du cadre couvre le fournisseur uniquement si chaque client donne son consentement explicite au transfert."
+- id: b
+  text: "La décision du cadre couvre le transfert vers la société américaine participante, mais le transfert ultérieur vers l'Inde est distinct."
+- id: c
+  text: "La décision du cadre couvre le fournisseur et ses sous-traitants dans n'importe quel pays."
+- id: d
+  text: "La décision du cadre n'est pas une décision d'adéquation, des clauses contractuelles types restent donc nécessaires pour le transfert vers les États-Unis."
+explanation:
+  correct: "La Commission a adopté une décision d'adéquation pour le cadre de protection des données UE-États-Unis, et sur cette base les données à caractère personnel peuvent circuler librement hors de l'Union européenne vers des sociétés aux États-Unis qui participent au cadre. L'article 44 applique le chapitre V aux transferts ultérieurs, le transfert vers le sous-traitant en Inde est donc une question distincte qui doit être examinée au regard du chapitre V."
+  wrong:
+    a: "La décision du cadre est une décision d'adéquation au titre de l'article 45. Elle n'exige pas de consentement explicite de chaque client."
+    c: "La décision couvre les sociétés aux États-Unis qui participent au cadre. Elle ne s'étend pas à un sous-traitant situé dans un autre pays."
+    d: "La décision du cadre est une décision d'adéquation, des clauses contractuelles types ne sont donc pas nécessaires pour le transfert vers la société américaine participante."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

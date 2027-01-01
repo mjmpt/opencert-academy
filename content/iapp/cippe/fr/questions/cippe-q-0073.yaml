@@ -1,0 +1,24 @@
+id: cippe-q-0073
+exam: cippe
+lang: fr
+scenario: "Une association professionnelle demande comment une décision d'adéquation est prise et combien de temps elle dure. Un membre affirme que, dès que la Commission adopte une décision, le pays reste sur la liste de manière permanente sauf si la Commission agit sur plainte."
+question: "Quelle affirmation sur l'article 45 est correcte ?"
+options:
+- id: a
+  text: "Le Parlement européen adopte les décisions d'adéquation sur proposition du Comité européen de la protection des données, avec un vote au Conseil."
+- id: b
+  text: "La Commission décide après un avis du CEPD et l'approbation des États membres de l'Union européenne, et doit réexaminer la décision périodiquement."
+- id: c
+  text: "Une décision d'adéquation est valable dix ans et expire automatiquement si elle n'est pas renouvelée."
+- id: d
+  text: "La Commission ne peut retirer une décision qu'avec effet rétroactif pour les données déjà transférées."
+explanation:
+  correct: "L'article 45(3) exige que la Commission statue par acte d'exécution selon la procédure d'examen. La page de la Commission décrit les étapes : une proposition de la Commission, un avis du Comité européen de la protection des données, l'approbation des représentants des États membres de l'Union européenne et l'adoption par la Commission. L'article 45(3) exige aussi un mécanisme de réexamen périodique au moins tous les quatre ans, et l'article 45(4) exige une surveillance continue."
+  wrong:
+    a: "La Commission adopte la décision, pas le Parlement européen. Le Comité européen de la protection des données rend un avis."
+    c: "L'article 45 ne fixe pas de durée de dix ans. Il exige un réexamen périodique au moins tous les quatre ans et une surveillance continue des évolutions."
+    d: "L'article 45(5) permet l'abrogation, la modification ou la suspension sans effet rétroactif. L'effet rétroactif est l'inverse de ce que prévoit l'article."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0109
+exam: cippe
+lang: de
+scenario: "Die Hinweisgeber-Hotline eines Herstellers stellt jede Meldung in ein gemeinsames HR-Postfach. Führungskräfte können den Ordner öffnen und den Namen der meldenden Person in der Betreffzeile sehen."
+question: "Welche Änderung schützt die Identität der meldenden Person am besten?"
+options:
+- id: a
+  text: "Fälle in ein eingeschränktes System mit benannten Ermittlern, Konfliktprüfungen und nach Möglichkeit unkenntlich gemachter Identität der meldenden Person verschieben."
+- id: b
+  text: "Das Postfach in ein breiteres gemeinsames Compliance-Postfach verschieben, damit mehr Beschäftigte Meldungen beobachten können."
+- id: c
+  text: "Meldende Personen um eine Verzichtserklärung bitten, die erlaubt, ihren Namen mit der in der Meldung genannten Führungskraft und mit der Personalabteilung zu teilen."
+- id: d
+  text: "Das gemeinsame Postfach behalten, aber jede Meldung nach dreißig Tagen löschen."
+explanation:
+  correct: "Identitätsschutz braucht Zugriffskontrolle, eine Konfliktprüfung und Datenminimierung in der Fallakte. Ein getrenntes System mit benannten Ermittlern begrenzt, wer die Identität der meldenden Person sehen kann."
+  wrong:
+    b: "Ein breiteres gemeinsames Postfach erhöht die Exposition. Mehr Leser bedeuten eine höhere Wahrscheinlichkeit, dass die genannte Person oder eine Kollegin die Meldung sieht."
+    c: "Eine Verzichtserklärung löst das Designproblem nicht und kann Meldungen abschrecken. Die Organisation sollte die Identität standardmäßig schützen und nicht verlangen, dass die meldende Person sie aufgibt."
+    d: "Das Löschen von Meldungen nach dreißig Tagen kann Beweise entfernen, bevor eine Untersuchung endet, und verhindert nicht die erste Offenlegung gegenüber Führungskräften."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

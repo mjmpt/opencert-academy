@@ -1,0 +1,24 @@
+id: cippe-q-0094
+exam: cippe
+lang: fr
+scenario: "Après qu'un courtier en données a lancé un nouveau produit de profilage, une autorité nationale demande des orientations au niveau de l'Union sur l'application du RGPD. Séparément, deux autorités nationales s'opposent sur un projet de décision dans une affaire transfrontalière."
+question: "Quelle paire d'actions le Comité européen de la protection des données peut-il accomplir ?"
+options:
+- id: a
+  text: "Rendre des lignes directrices sur l'application du RGPD et adopter une décision contraignante pour régler le différend entre les autorités."
+- id: b
+  text: "Ouvrir une enquête sur le courtier en données et infliger une amende aux autorités nationales pour avoir retardé la procédure."
+- id: c
+  text: "Superviser directement le courtier en données et lui ordonner de cesser les traitements dans toute l'Union."
+- id: d
+  text: "Renvoyer le différend à la Commission européenne, qui décide et lie les autorités nationales."
+explanation:
+  correct: "L'article 70(1)(e) permet au Comité de publier des lignes directrices, des recommandations et des bonnes pratiques sur toute question portant sur l'application du règlement. L'article 65(1) lui permet d'adopter une décision contraignante lorsque les autorités de contrôle soulèvent une objection pertinente et motivée ou s'opposent sur la compétence."
+  wrong:
+    b: "Le Comité n'enquête pas sur les entreprises et n'inflige pas d'amendes aux autorités de contrôle. Les enquêtes et les amendes appartiennent aux autorités de contrôle au titre des articles 58 et 83."
+    c: "Le Comité n'a pas de pouvoirs de sanction directs sur les responsables du traitement. Il coordonne les autorités nationales par des orientations et des décisions de cohérence."
+    d: "La Commission participe au Comité sans droit de vote et peut demander un avis, mais elle ne tranche pas les différends de cohérence. L'article 65 confie cette décision au Comité."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

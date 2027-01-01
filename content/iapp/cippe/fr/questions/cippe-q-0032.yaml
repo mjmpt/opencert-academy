@@ -1,0 +1,24 @@
+id: cippe-q-0032
+exam: cippe
+lang: fr
+scenario: "Un sous-traitant de la paie découvre le lundi à 08:00 qu'une attaque d'hameçonnage a permis à un intrus d'accéder aux coordonnées bancaires des salariés d'un client. L'équipe de sécurité du sous-traitant contient l'incident à 12:00 et lance une analyse forensique. Le directeur des ressources humaines du client s'attend à ce que le sous-traitant dépose la notification auprès de l'autorité de contrôle, car le sous-traitant hébergeait les données."
+question: "Qu'exige l'article 33 du sous-traitant ?"
+options:
+- id: a
+  text: "Notifier l'autorité de contrôle dans les 72 heures et envoyer une copie au client."
+- id: b
+  text: "Notifier directement les salariés concernés et laisser le client décider s'il informe l'autorité de régulation."
+- id: c
+  text: "Notifier le responsable du traitement sans retard injustifié dès qu'il prend connaissance de la violation."
+- id: d
+  text: "Attendre la fin de l'analyse forensique, puis notifier le responsable du traitement avec le rapport final."
+explanation:
+  correct: "L'article 33(2) impose une obligation distincte au sous-traitant, qui doit alerter le responsable du traitement sans retard injustifié dès qu'il prend connaissance d'une violation de données à caractère personnel. Le responsable du traitement évalue ensuite le risque et décide s'il notifie l'autorité de contrôle au titre de l'article 33(1)."
+  wrong:
+    a: "Le sous-traitant ne notifie pas l'autorité de contrôle à la place du responsable du traitement. Son obligation au titre de l'article 33(2) s'adresse au responsable du traitement, qui possède la décision de notification."
+    b: "Le sous-traitant ne communique pas directement avec les salariés concernés pour le compte du responsable du traitement. Son rôle est d'alerter le responsable du traitement et de l'assister, y compris au titre de l'article 28(3)(f)."
+    d: "Attendre le rapport final manquerait à la norme du sans retard injustifié. Le sous-traitant doit signaler les faits dont il dispose lorsqu'il en prend connaissance, et peut les compléter plus tard."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

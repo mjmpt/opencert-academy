@@ -1,0 +1,24 @@
+id: cippe-q-0054
+exam: cippe
+lang: de
+scenario: "Eine Sprachschule führt Anmelde- und Anwesenheitsdaten, die sie aufgrund ihres Unterrichtsvertrags erhebt. Sie möchte dieselben Schülerdaten an ein Reiseunternehmen weitergeben, das Urlaubspakete verkauft. Die Datenschutzerklärung sagt, Daten könnten für Marketing mit Partnern geteilt werden, aber kein Schüler wurde um Einwilligung gebeten."
+question: "Wie ist die vorgeschlagene Weitergabe nach der DSGVO richtig zu beurteilen?"
+options:
+- id: a
+  text: "Der Unterrichtsvertrag erlaubt die Weitergabe, weil Reisen eine verwandte Leistung für Schüler sind, die im Ausland studieren."
+- id: b
+  text: "Die Weitergabe ist erlaubt, wenn die Schule die Datensätze vor dem Versand pseudonymisiert und das Reiseunternehmen auf eine Kampagne beschränkt."
+- id: c
+  text: "Die Weitergabe braucht nur eine Prüfung der berechtigten Interessen, weil die Schule ein kommerzielles Interesse an Partnerangeboten neben ihren Kursen hat."
+- id: d
+  text: "Die Weitergabe ist ein weiterer Zweck, der mit dem ursprünglichen Zweck nicht vereinbar ist, und braucht daher eine ausdrückliche Einwilligung oder einen anderen rechtlichen Weg."
+explanation:
+  correct: "Die Leitlinien der Kommission fragen, ob ein neuer Zweck mit dem ursprünglichen vereinbar ist, und betrachten die Verbindung, den Kontext, die Daten und die Folgen. Anmeldedaten an ein Reiseunternehmen für dessen eigenen Urlaubsverkauf weiterzugeben, ist ein ferner Zweck, den Schüler von einem Sprachkurs nicht erwarten würden. Der Unterrichtsvertrag deckt das nicht, daher braucht die Schule eine neue Grundlage, etwa eine Einwilligung oder einen anderen rechtmäßigen Weg."
+  wrong:
+    a: "Reisen kann mit einem Auslandsstudium zusammenhängen, aber die Schule erbringt diese Leistung nicht aufgrund des Unterrichtsvertrags. Der neue kommerzielle Zweck ist nicht vereinbar."
+    b: "Pseudonymisierung senkt das Risiko, ändert aber nicht den Zweck der Weitergabe und liefert keine Grundlage dafür."
+    c: "Berechtigte Interessen heben die Zweckbindung nicht auf, und ein kommerzielles Interesse allein macht eine unvereinbare Nutzung nicht rechtmäßig."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

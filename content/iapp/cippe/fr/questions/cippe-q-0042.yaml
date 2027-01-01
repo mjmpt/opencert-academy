@@ -1,0 +1,24 @@
+id: cippe-q-0042
+exam: cippe
+lang: fr
+scenario: "Une patiente d’une clinique privée demande l’effacement de tous les dossiers d’un traitement passé. Le droit national impose à la clinique de conserver les dossiers médicaux pendant dix ans après la dernière visite, et le traitement date de deux ans."
+question: "Quelle est la meilleure réponse de la clinique à la demande d’effacement?"
+options:
+- id: a
+  text: "Expliquer que les dossiers doivent être conservés pendant la période légale, donc que l’effacement ne s’applique pas, et supprimer tout ce qui échappe à cette obligation."
+- id: b
+  text: "Supprimer immédiatement le dossier médical complet, car une demande d’effacement de la patiente prime sur les obligations légales de la clinique."
+- id: c
+  text: "Conserver le dossier et informer la patiente que la demande est refusée, sans donner de motif ni mentionner ses autres droits."
+- id: d
+  text: "Transmettre le dossier à la patiente puis supprimer la copie de la clinique, puisque la patiente détient désormais elle-même les données."
+explanation:
+  correct: "L’article 17, paragraphe 3, point b), écarte l’obligation d’effacement lorsque le traitement est nécessaire au respect d’une obligation légale. La clinique doit conserver les dossiers pendant la période légale et devrait supprimer les données qu’elle détient en dehors de cette obligation."
+  wrong:
+    b: "Une demande d’effacement ne prime pas sur une obligation légale de conservation; l’article 17, paragraphe 3, est une exception expresse."
+    c: "Un refus doit être motivé dans le délai d’un mois, et la personne doit être informée du droit d’introduire une réclamation et de former un recours juridictionnel au titre de l’article 12, paragraphe 4."
+    d: "Remettre une copie à la patiente ne supprime pas l’obligation légale de la clinique de conserver le dossier."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

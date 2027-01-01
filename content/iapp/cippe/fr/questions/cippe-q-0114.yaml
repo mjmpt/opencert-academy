@@ -1,0 +1,24 @@
+id: cippe-q-0114
+exam: cippe
+lang: fr
+scenario: "Une société de livraison suit chaque camion en continu, y compris après le départ des conducteurs, et utilise les données pour classer la performance des conducteurs. Les conducteurs ont été informés du suivi par une clause du contrat."
+question: "Quel changement applique le mieux la minimisation des données au suivi ?"
+options:
+- id: a
+  text: "Conserver le suivi continu de chaque camion mais le divulguer dans le contrat du conducteur et la notice de confidentialité des salariés."
+- id: b
+  text: "Conserver le suivi après les heures de travail mais supprimer les données de localisation brutes après un an au lieu de les conserver plus longtemps."
+- id: c
+  text: "Suivre aussi le téléphone personnel du conducteur afin que le relevé de trajet soit complet pour les évaluations de performance."
+- id: d
+  text: "Suivre le véhicule pendant les postes avec des alertes d'événements et désactiver le suivi en dehors des heures de travail."
+explanation:
+  correct: "Les données de localisation doivent être limitées à ce que la finalité exige. Un suivi pendant les postes avec des alertes d'événements et un mode privé après le travail réduit les données collectées et évite d'enregistrer les déplacements privés du conducteur."
+  wrong:
+    a: "La divulgation ne réduit pas la collecte. Un suivi continu y compris après les heures de travail reste excessif pour des finalités de livraison et de sécurité."
+    b: "Raccourcir la conservation aide la limitation de la conservation mais ne corrige pas la collecte de données de localisation en dehors des heures de travail."
+    c: "Suivre un téléphone personnel ajoute des données à caractère personnel inutiles et étend la surveillance à la vie privée. Cela échoue à la minimisation des données."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

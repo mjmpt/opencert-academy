@@ -1,0 +1,24 @@
+id: cippe-q-0056
+exam: cippe
+lang: fr
+scenario: "Une agence de recrutement détient les CV de 40 000 candidats qui ont postulé à des postes temporaires au cours des dix dernières années. Les responsables veulent conserver chaque CV pendant dix ans parce qu'un candidat peut revenir. L'agence n'a pas de durée de conservation écrite ni de processus de suppression des anciens dossiers."
+question: "Quelle action répond le mieux au principe de limitation de la conservation ?"
+options:
+- id: a
+  text: "Déplacer les CV vers un stockage chiffré, restreindre l'accès à l'équipe de recrutement, journaliser chaque recherche et revoir qui ouvre les anciens dossiers afin que les données soient plus difficiles à détourner."
+- id: b
+  text: "Ajouter une clause à la notice d'information indiquant que les CV peuvent être conservés dix ans et expliquer comment les candidats peuvent demander la suppression."
+- id: c
+  text: "Fixer une durée de conservation pour chaque type de dossier, revoir les dossiers à la fin de la période et les supprimer ou les anonymiser sauf si une finalité ou une obligation légale exige de les conserver."
+- id: d
+  text: "Conserver les CV mais supprimer les numéros de téléphone et les adresses électroniques après deux ans afin que les dossiers restants soient moins identifiables."
+explanation:
+  correct: "L'article 5(1)(e) exige que les données soient conservées sous une forme permettant l'identification pendant une durée n'excédant pas celle nécessaire. Les orientations de la Commission indiquent que les données doivent être conservées pendant la période la plus courte possible et que les responsables du traitement devraient fixer des délais pour les effacer ou les réexaminer. Un calendrier de conservation avec un déclencheur et une action répond au principe."
+  wrong:
+    a: "Le chiffrement et le contrôle d'accès sont des mesures de sécurité. Ils ne limitent pas la durée de conservation des données."
+    b: "Une clause de notice ne crée pas de durée de conservation licite. La durée doit être justifiée par la finalité ou par une obligation légale."
+    d: "Supprimer certains champs réduit les données mais conserve le dossier pendant dix ans sans finalité définie, le problème de conservation demeure."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

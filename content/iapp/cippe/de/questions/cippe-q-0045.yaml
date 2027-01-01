@@ -1,0 +1,24 @@
+id: cippe-q-0045
+exam: cippe
+lang: de
+scenario: "Eine Nutzerin eines Online-Fitnessdienstes möchte ihre Trainingshistorie, die die App automatisch aufzeichnet, zu einem Wettbewerber übertragen. Sie hat einen Abonnementvertrag unterschrieben, und die App speichert jede Einheit. Sie möchte auch den internen Risikowert des Dienstes für sich."
+question: "Welche Daten muss der Dienst nach dem Recht auf Datenübertragbarkeit bereitstellen?"
+options:
+- id: a
+  text: "Die Trainingshistorie, die sie bereitgestellt hat oder die die App beobachtet hat, in einem strukturierten, gängigen, maschinenlesbaren Format."
+- id: b
+  text: "Alle personenbezogenen Daten über sie, einschließlich des internen Risikowerts und jeder anderen vom Dienst gehaltenen abgeleiteten Bewertung."
+- id: c
+  text: "Nur die von ihr eingegebenen Zahlungsdaten, weil beobachtete Daten wie Einheitenprotokolle dem Dienst gehören."
+- id: d
+  text: "Einen PDF-Export ihres Profils, weil jedes lesbare Dateiformat das Recht auf Datenübertragbarkeit erfüllt."
+explanation:
+  correct: "Artikel 20 Absatz 1 umfasst von der Person bereitgestellte Daten, zu denen nach dem EDSA-Leitfaden auch beobachtete Daten wie App-Aktivität gehören, wenn die Verarbeitung auf Einwilligung oder Vertrag beruht und automatisiert ist. Die Daten müssen in einem strukturierten, gängigen und maschinenlesbaren Format bereitgestellt werden."
+  wrong:
+    b: "Abgeleitete Daten wie ein interner Risikowert wurden nicht von der Person bereitgestellt und fallen nicht unter Artikel 20, können aber nach Artikel 15 zugänglich sein."
+    c: "Beobachtete Daten zählen als bereitgestellt, daher ist die Beschränkung der Datenübertragbarkeit auf eingegebene Zahlungsdaten zu eng."
+    d: "Ein PDF ist kein maschinenlesbares Format zur Wiederverwendung. Der EDSA-Leitfaden nennt XML, JSON und CSV als Beispiele."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0070
+exam: cippe
+lang: fr
+scenario: "La notice de confidentialité d'une banque pour un nouveau compte d'épargne indique le responsable du traitement, les finalités, les bases juridiques, les destinataires et la durée de conservation. Elle précise que les alertes de compte facultatives reposent sur le consentement, mais ne dit rien du retrait de ce consentement, et elle ne mentionne les réclamations que via le centre d'aide de l'application."
+question: "Quels deux éléments la notice doit-elle ajouter pour satisfaire l'article 13 ?"
+options:
+- id: a
+  text: "Le nom de l'auditeur externe de la banque et l'emplacement de son centre de données."
+- id: b
+  text: "La source des données et les catégories de données à caractère personnel, car elles sont toujours exigées pour toute notice."
+- id: c
+  text: "Les catégories de destinataires et la durée de conservation pour chaque produit d'épargne."
+- id: d
+  text: "Le droit de retirer le consentement et le droit d'introduire une réclamation auprès d'une autorité de contrôle."
+explanation:
+  correct: "La notice indique que les alertes facultatives reposent sur le consentement, l'article 13(2)(c) exige donc qu'elle précise que le consentement peut être retiré à tout moment. L'article 13(2)(d) exige le droit d'introduire une réclamation auprès d'une autorité de contrôle. Les deux éléments appartiennent à une notice pour des données collectées directement auprès du client."
+  wrong:
+    a: "Le nom d'un auditeur et l'emplacement d'un centre de données ne sont pas des éléments de l'article 13, sauf s'ils identifient un destinataire ou un transfert, ce que la notice couvre déjà."
+    b: "La source des données et les catégories de données à caractère personnel sont des éléments de l'article 14 pour les données non obtenues auprès de la personne. L'article 13 ne les énumère pas."
+    c: "Le scénario indique que la notice énumère déjà les destinataires et la durée de conservation, ces éléments ne sont donc pas la paire manquante."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

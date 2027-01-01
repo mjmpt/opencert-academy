@@ -1,0 +1,24 @@
+id: cippe-q-0059
+exam: cippe
+lang: fr
+scenario: "Un nouvel analyste de conformité rédige un registre des activités de traitement pour une clinique vétérinaire. Pour chaque activité, le registre comporte une colonne pour la base juridique."
+question: "Quelle liste donne les six bases juridiques de l'article 6(1) ?"
+options:
+- id: a
+  text: "Consentement, contrat, obligation légale, intérêts vitaux, mission d'intérêt public, intérêts légitimes."
+- id: b
+  text: "Consentement, contrat, obligation légale, intérêts vitaux, mission d'intérêt public, finalités de recherche."
+- id: c
+  text: "Consentement, contrat, obligation légale, intérêt commercial, mission d'intérêt public, intérêts légitimes."
+- id: d
+  text: "Consentement, contrat, demande d'un régulateur, intérêts vitaux, mission d'intérêt public, intérêts légitimes."
+explanation:
+  correct: "L'article 6(1) énumère le consentement, l'exécution d'un contrat, l'obligation légale, les intérêts vitaux, les missions d'intérêt public ou l'exercice de l'autorité publique, et les intérêts légitimes. La page thématique du CEPD décrit les mêmes six bases."
+  wrong:
+    b: "Les finalités de recherche ne sont pas une base juridique. La recherche peut influer sur la compatibilité des finalités et les conditions de l'article 9, mais elle ne fait pas partie des six."
+    c: "L'intérêt commercial n'est pas une base distincte. Un objectif commercial doit être évalué comme un intérêt légitime avec un test de mise en balance."
+    d: "Une demande d'un régulateur n'est pas une base en soi. Lorsqu'une obligation légale s'applique, elle doit être prévue par le droit de l'Union ou national et lier le responsable du traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

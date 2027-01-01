@@ -1,0 +1,24 @@
+id: cippe-q-0011
+exam: cippe
+lang: de
+scenario: "Eine Rechtsdirektorin einer Gruppe fragt, warum die EU die Richtlinie 95/46/EG durch die DSGVO ersetzt hat, wenn die Grundsätze der Richtlinie tragfähig waren. Sie will eine kurze Erklärung für die Vorstandsunterlage."
+question: "Warum ersetzte die EU die Richtlinie 95/46/EG durch eine Verordnung?"
+options:
+- id: a
+  text: "Weil die Richtlinie nie umgesetzt wurde und keine nationalen Behörden existierten."
+- id: b
+  text: "Weil die Richtlinie nur für öffentliche Stellen und nicht für private Unternehmen galt."
+- id: c
+  text: "Weil die nationale Umsetzung abwich und ein einziges Gesetz die Zersplitterung verringert."
+- id: d
+  text: "Weil die Richtlinie älter war als die Charta und keine Datenschutzgrundsätze enthielt."
+explanation:
+  correct: "Die Kommission erklärt, dass ein EU-Gesetz die Zersplitterung zwischen nationalen Systemen deutlich verringert und unnötigen Verwaltungsaufwand abbaut. Die Erwägungsgründe der DSGVO ergänzen, dass Unterschiede bei der Umsetzung Rechtsunsicherheit und Hindernisse für den freien Datenverkehr erzeugt hatten."
+  wrong:
+    a: "Die Mitgliedstaaten haben die Richtlinie umgesetzt und nationale Aufsichtsbehörden eingerichtet. Das Problem war, dass die Umsetzungsgesetze abwichen, nicht dass sie fehlten."
+    b: "Die Richtlinie 95/46/EG galt für private und öffentliche Verantwortliche. Ihr Anwendungsbereich war nicht auf öffentliche Stellen begrenzt."
+    d: "Die Richtlinie enthielt Datenschutzgrundsätze und war der Vorgänger der Grundsätze in Artikel 5 der DSGVO. Die Charta war nicht der Grund für ihren Ersatz."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0031
+exam: cippe
+lang: fr
+scenario: "Le mercredi à 09:00, un détaillant en ligne découvre qu'un espace de stockage mal configuré a exposé les historiques de commandes de clients, y compris des noms et des adresses de livraison, à l'internet public pendant quatre jours. L'espace est fermé à 11:00. Le délégué à la protection des données confirme que l'exposition est susceptible d'engendrer un risque pour les clients concernés."
+question: "Que doit faire le détaillant au titre de l'article 33 ?"
+options:
+- id: a
+  text: "Notifier l'autorité de contrôle dans les meilleurs délais et, si possible, au plus tard 72 heures après avoir pris connaissance de la violation."
+- id: b
+  text: "Notifier l'autorité de contrôle dans les 72 heures suivant la fin de l'exposition, soit le mercredi à 11:00."
+- id: c
+  text: "Notifier chaque client concerné dans les 72 heures et laisser l'autorité de contrôle surveiller l'incident."
+- id: d
+  text: "Attendre la fin de l'enquête interne avant de contacter une autorité de régulation, puis notifier sous 30 jours."
+explanation:
+  correct: "L'article 33(1) exige une notification à l'autorité de contrôle compétente dans les meilleurs délais et, si possible, au plus tard 72 heures après que le responsable du traitement a pris connaissance de la violation, sauf si celle-ci n'est pas susceptible d'engendrer un risque. Le détaillant en a pris connaissance le mercredi à 09:00, et le risque confirmé écarte l'exception."
+  wrong:
+    b: "Le délai de 72 heures court à partir de la connaissance de la violation, pas du moment où l'exposition a été fermée. La découverte le mercredi à 09:00 a déclenché le délai."
+    c: "L'article 33 fixe le délai de notification à l'autorité. L'article 34 utilise un critère différent pour la communication aux personnes concernées, fondé sur un risque élevé, et ne fixe pas de délai de 72 heures pour cette communication."
+    d: "Un responsable du traitement ne doit pas attendre une enquête complète. L'article 33(4) permet de fournir les informations par phases, et l'article 33(1) exige les raisons de tout retard au-delà de 72 heures."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

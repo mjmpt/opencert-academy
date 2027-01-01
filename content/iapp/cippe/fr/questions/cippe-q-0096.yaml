@@ -1,0 +1,24 @@
+id: cippe-q-0096
+exam: cippe
+lang: fr
+scenario: "Un fabricant de meubles suédois a son administration centrale à Stockholm, un centre logistique en Espagne et des clients dans toute l'Union. Une cliente en Italie se plaint auprès de l'autorité italienne de la manière dont son historique de commandes a été partagé. Les décisions sur les finalités et les moyens du marketing sont prises à Stockholm, qui a le pouvoir de les mettre en œuvre."
+question: "Quelle autorité agit comme autorité de contrôle chef de file pour la plainte ?"
+options:
+- id: a
+  text: "L'autorité italienne, parce que la plaignante vit en Italie et y a déposé la plainte."
+- id: b
+  text: "L'autorité suédoise, parce que l'établissement principal du fabricant est en Suède."
+- id: c
+  text: "L'autorité espagnole, parce que le centre logistique où les données ont été traitées se trouve en Espagne."
+- id: d
+  text: "Le Comité européen de la protection des données, parce que la plainte concerne plus d'un État membre."
+explanation:
+  correct: "L'article 56(1) fait de l'autorité de contrôle de l'établissement principal l'autorité chef de file pour le traitement transfrontalier. Au titre de l'article 4(16), l'établissement principal est le lieu de l'administration centrale et le lieu où sont prises les décisions sur les finalités et les moyens, avec le pouvoir de les mettre en œuvre, soit Stockholm."
+  wrong:
+    a: "L'autorité italienne est une autorité de contrôle concernée parce que des personnes concernées en Italie sont affectées. Elle participe à la procédure et peut objecter, mais elle ne mène pas la procédure."
+    c: "Le centre logistique effectue des traitements pour le fabricant. Un établissement qui exécute des instructions n'est pas l'établissement principal lorsque les décisions sur les finalités et les moyens sont prises ailleurs."
+    d: "Le Comité coordonne et tranche les différends dans le mécanisme de cohérence. Il n'agit pas comme autorité chef de file dans une plainte individuelle."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0112
+exam: cippe
+lang: de
+scenario: "Ein Fitnessstudio installiert Kameras, die den Freihantelbereich abdecken. Das einzige Schild steht im Korridor hinter dem Drehkreuz, und der Mitgliedsvertrag erwähnt Sicherheitskameras allgemein."
+question: "Was ist die wichtigste Transparenzmaßnahme für das Kamerasystem?"
+options:
+- id: a
+  text: "Einen klaren Hinweis vor dem überwachten Bereich anzeigen, mit Verantwortlichem, Zweck, Kontakt und Rechten."
+- id: b
+  text: "Ein zweites kleines Schild am hinteren Ende des Fitnessstudios anbringen, damit Mitglieder, die danach suchen, denselben Text finden."
+- id: c
+  text: "Den vollständigen Kamerahinweis auf die Website des Unternehmens stellen und die Schilder im Gebäude entfernen."
+- id: d
+  text: "Sich auf den Mitgliedsvertrag verlassen, weil er Sicherheitskameras bereits allgemein erwähnt."
+explanation:
+  correct: "Menschen müssen wissen, dass sie einen überwachten Bereich betreten, bevor die Kamera sie sieht. Ein klares Schild am Eingang mit Verantwortlichem, Zweck, Kontakt und Rechten, verknüpft mit dem vollständigen Hinweis, erfüllt den Transparenzgrundsatz."
+  wrong:
+    b: "Ein zweites Schild im Fitnessstudio kommt zu spät und enthält weiterhin nicht die Informationen, die Menschen vor dem Betreten brauchen. Ort und Inhalt zählen beide."
+    c: "Ein Website-Hinweis ist nicht an dem Punkt sichtbar, an dem Menschen über das Betreten entscheiden. Eine Beschilderung am Eingang bleibt erforderlich."
+    d: "Eine allgemeine Vertragsklausel ersetzt keinen klaren Hinweis am Eingang. Die Transparenz verlangt konkrete Informationen in zugänglicher Form."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

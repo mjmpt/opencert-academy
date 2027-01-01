@@ -1,0 +1,24 @@
+id: cippe-q-0070
+exam: cippe
+lang: de
+scenario: "Der Datenschutzhinweis einer Bank für ein neues Sparkonto nennt den Verantwortlichen, Zwecke, Rechtsgrundlagen, Empfänger und Speicherdauer. Er sagt, optionale Kontobenachrichtigungen beruhen auf Einwilligung, sagt aber nichts über den Widerruf dieser Einwilligung und verweist bei Beschwerden nur auf das Hilfe-Center der App."
+question: "Welche zwei Angaben muss der Hinweis ergänzen, um Artikel 13 zu erfüllen?"
+options:
+- id: a
+  text: "Den Namen des externen Wirtschaftsprüfers der Bank und den Standort ihres Rechenzentrums."
+- id: b
+  text: "Die Quelle der Daten und die Kategorien personenbezogener Daten, weil diese bei jedem Hinweis immer erforderlich sind."
+- id: c
+  text: "Die Kategorien von Empfängern und die Speicherdauer für jedes Sparprodukt."
+- id: d
+  text: "Das Recht auf Widerruf der Einwilligung und das Recht auf Beschwerde bei einer Aufsichtsbehörde."
+explanation:
+  correct: "Der Hinweis sagt, optionale Benachrichtigungen beruhen auf Einwilligung, daher verlangt Artikel 13(2)(c), dass er angibt, dass die Einwilligung jederzeit widerrufen werden kann. Artikel 13(2)(d) verlangt das Recht auf Beschwerde bei einer Aufsichtsbehörde. Beide Angaben gehören in einen Hinweis für Daten, die direkt bei der Kundin erhoben werden."
+  wrong:
+    a: "Der Name eines Wirtschaftsprüfers und der Standort eines Rechenzentrums sind keine Angaben nach Artikel 13, es sei denn, sie bezeichnen einen Empfänger oder eine Übermittlung, die der Hinweis bereits abdeckt."
+    b: "Die Quelle der Daten und die Kategorien personenbezogener Daten sind Angaben nach Artikel 14 für Daten, die nicht bei der Person erhoben wurden. Artikel 13 listet sie nicht auf."
+    c: "Das Szenario sagt, der Hinweis liste Empfänger und Speicherdauer bereits auf, diese Angaben sind also nicht das fehlende Paar."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

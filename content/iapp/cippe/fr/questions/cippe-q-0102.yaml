@@ -1,0 +1,24 @@
+id: cippe-q-0102
+exam: cippe
+lang: fr
+scenario: "Une association de consommateurs veut agir pour 300 clients affectés par le tableur envoyé à la mauvaise adresse par un service des eaux. L'association est un organisme à but non lucratif, dûment constitué au titre du droit national, avec des objectifs d'intérêt public et une activité dans la protection des données. Elle n'a pas de mandat des clients. Le droit national autorise ces organismes à agir indépendamment pour les plaintes et les actions en justice, mais ne prévoit pas qu'ils demandent réparation sans mandat."
+question: "Que peut faire l'association au titre de l'article 80 ?"
+options:
+- id: a
+  text: "Elle peut demander réparation pour les clients sans mandat, car l'article 80 crée une action collective en réparation valable dans toute l'Union."
+- id: b
+  text: "Elle peut demander réparation seulement si l'autorité de contrôle la désigne comme représentante dans la décision."
+- id: c
+  text: "Elle ne peut rien faire sans mandat, car l'article 80 exige un mandat pour chaque action qu'elle engage."
+- id: d
+  text: "Elle peut déposer une plainte et exercer les droits des articles 78 et 79 de manière indépendante, mais ne peut pas demander réparation sans mandat."
+explanation:
+  correct: "L'article 80(2) permet à un État membre d'autoriser un organisme remplissant les conditions à agir indépendamment du mandat d'une personne concernée pour déposer une plainte et exercer les droits des articles 78 et 79. L'article 80(1) subordonne la voie de réparation à un mandat et à une disposition du droit de l'État membre, absente en l'espèce."
+  wrong:
+    a: "L'article 80 ne crée pas d'action collective en réparation valable dans toute l'Union. Il fixe des conditions de représentation, et la réparation de l'article 80(1) dépend d'un mandat et du droit de l'État membre."
+    b: "Une autorité de contrôle ne désigne pas de représentant pour une demande de réparation. La représentation de l'article 80 découle du mandat de la personne concernée ou de la voie du droit national de l'article 80(2)."
+    c: "L'article 80(2) permet expressément aux États membres d'autoriser une action indépendante d'un mandat pour les plaintes et les droits des articles 78 et 79. L'absence de mandat ne bloque pas ces étapes."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

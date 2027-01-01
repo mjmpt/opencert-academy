@@ -1,0 +1,24 @@
+id: cippe-q-0115
+exam: cippe
+lang: fr
+scenario: "Un détaillant de bricolage achète une liste de 5,000 adresses e-mail auprès d'un organisateur de salon. La liste contient des particuliers qui se sont inscrits à un tirage au sort sur le stand de l'organisateur, et le formulaire ne mentionnait que le tirage. Le détaillant prévoit d'envoyer son premier e-mail promotionnel à la liste la semaine prochaine."
+question: "Que doit obtenir le détaillant avant d'envoyer un e-mail promotionnel à ces adresses ?"
+options:
+- id: a
+  text: "Le consentement préalable de chaque abonné pour la prospection par courrier électronique, et une base juridique au titre du RGPD."
+- id: b
+  text: "Une analyse des intérêts légitimes montrant que la promotion est pertinente pour le bricolage."
+- id: c
+  text: "Une mention dans le premier e-mail expliquant comment les destinataires peuvent se désinscrire des messages futurs."
+- id: d
+  text: "Une autorisation écrite de l'organisateur du salon confirmant que la liste est exacte et à jour."
+explanation:
+  correct: "L'article 13, paragraphe 1 de la directive ePrivacy n'autorise le courrier électronique à des fins de prospection directe que pour les abonnés qui ont donné leur consentement préalable, et l'article 13, paragraphe 5 applique cette règle aux personnes physiques. Le détaillant a aussi besoin d'une base juridique au titre de l'article 6 du RGPD et doit pouvoir démontrer le consentement."
+  wrong:
+    b: "Les intérêts légitimes sont une base juridique du RGPD pour le traitement, pas un substitut à la règle de consentement préalable de la directive ePrivacy pour la prospection par e-mail auprès de particuliers."
+    c: "Une mention de désinscription et un lien soutiennent le droit d'opposition, mais ne remplacent pas le consentement qui devait être obtenu avant le premier message."
+    d: "L'organisateur peut confirmer que la liste est exacte, mais l'exactitude ne prouve pas que les particuliers ont consenti à une prospection par le détaillant."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

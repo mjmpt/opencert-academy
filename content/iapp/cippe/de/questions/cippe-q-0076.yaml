@@ -1,0 +1,24 @@
+id: cippe-q-0076
+exam: cippe
+lang: de
+scenario: "Ein deutscher Hersteller nutzt einen US-amerikanischen Cloud-Backup-Anbieter, der am EU-US Data Privacy Framework teilnimmt. Der alte Vertrag verwies auf das Privacy Shield, und der Anbieter speichert Sicherungen über einen Unterauftragsverarbeiter in Indien."
+question: "Welche Aussage zur Übermittlung an das US-Unternehmen ist richtig?"
+options:
+- id: a
+  text: "Der Beschluss zum Rahmenwerk deckt den Anbieter nur, wenn jeder Kunde ausdrücklich in die Übermittlung einwilligt."
+- id: b
+  text: "Der Beschluss zum Rahmenwerk deckt die Übermittlung an das teilnehmende US-Unternehmen, die Weiterübermittlung nach Indien ist aber separat."
+- id: c
+  text: "Der Beschluss zum Rahmenwerk deckt den Anbieter und seine Unterauftragsverarbeiter in jedem Land."
+- id: d
+  text: "Der Beschluss zum Rahmenwerk ist kein Angemessenheitsbeschluss, daher sind für die US-Übermittlung weiterhin Standardvertragsklauseln nötig."
+explanation:
+  correct: "Die Kommission hat einen Angemessenheitsbeschluss zum EU-US Data Privacy Framework erlassen, und auf dieser Grundlage können personenbezogene Daten frei aus der EU zu Unternehmen in den Vereinigten Staaten fließen, die am Rahmenwerk teilnehmen. Artikel 44 wendet Kapitel V auf Weiterübermittlungen an, daher ist die Übermittlung an den Unterauftragsverarbeiter in Indien eine separate Frage, die gegen Kapitel V geprüft werden muss."
+  wrong:
+    a: "Der Beschluss zum Rahmenwerk ist ein Angemessenheitsbeschluss nach Artikel 45. Er verlangt keine ausdrückliche Einwilligung jedes Kunden."
+    c: "Der Beschluss deckt Unternehmen in den Vereinigten Staaten, die am Rahmenwerk teilnehmen. Er erstreckt sich nicht auf einen Unterauftragsverarbeiter in einem anderen Land."
+    d: "Der Beschluss zum Rahmenwerk ist ein Angemessenheitsbeschluss, daher sind für die Übermittlung an das teilnehmende US-Unternehmen keine Standardvertragsklauseln nötig."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0032
+exam: cippe
+lang: de
+scenario: "Ein Lohnauftragsverarbeiter entdeckt am Montag um 08:00, dass ein Phishing-Angriff einem Eindringling Zugriff auf die Bankdaten der Beschäftigten eines Kunden verschafft hat. Das Sicherheitsteam des Auftragsverarbeiters enthält den Vorfall bis 12:00 und beginnt eine forensische Prüfung. Die HR-Leiterin des Kunden erwartet, dass der Auftragsverarbeiter die Meldung an die Aufsichtsbehörde einreicht, weil er die Daten gehostet hat."
+question: "Was verlangt Artikel 33 vom Auftragsverarbeiter?"
+options:
+- id: a
+  text: "Die Aufsichtsbehörde innerhalb von 72 Stunden benachrichtigen und eine Kopie an den Kunden senden."
+- id: b
+  text: "Die betroffenen Beschäftigten direkt benachrichtigen und den Kunden entscheiden lassen, ob die Behörde informiert wird."
+- id: c
+  text: "Den Verantwortlichen unverzüglich benachrichtigen, sobald er von der Verletzung Kenntnis erlangt."
+- id: d
+  text: "Warten, bis die forensische Prüfung endet, und dann den Verantwortlichen mit dem Abschlussbericht benachrichtigen."
+explanation:
+  correct: "Artikel 33(2) legt dem Auftragsverarbeiter eine eigene Pflicht auf: Er muss den Verantwortlichen unverzüglich informieren, sobald er von einer Verletzung des Schutzes personenbezogener Daten Kenntnis erlangt. Der Verantwortliche bewertet dann das Risiko und entscheidet, ob er die Aufsichtsbehörde nach Artikel 33(1) benachrichtigt."
+  wrong:
+    a: "Der Auftragsverarbeiter meldet nicht anstelle des Verantwortlichen an die Aufsichtsbehörde. Seine Pflicht nach Artikel 33(2) läuft zum Verantwortlichen, und der Verantwortliche entscheidet über die Meldung."
+    b: "Der Auftragsverarbeiter kommuniziert nicht im Namen des Verantwortlichen direkt mit betroffenen Beschäftigten. Seine Rolle ist, den Verantwortlichen zu warnen und zu unterstützen, auch nach Artikel 28(3)(f)."
+    d: "Das Warten auf den Abschlussbericht würde den Standard der unverzüglichen Benachrichtigung verletzen. Der Auftragsverarbeiter muss die Fakten melden, die er bei Kenntnis hat, und kann sie später ergänzen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0021
+exam: cippe
+lang: fr
+scenario: "Un cabinet de paie remplace le numéro de dossier fiscal de chaque employé par un code séquentiel dans le rapport mensuel qu'il envoie à un administrateur de retraite. Il conserve la table de correspondance dans un système distinct à accès contrôlé."
+question: "Quel terme décrit le mieux la mesure appliquée au code séquentiel ?"
+options:
+- id: a
+  text: "Une anonymisation, parce que le numéro de dossier fiscal n'apparaît plus dans le rapport."
+- id: b
+  text: "Une pseudonymisation, parce que des informations supplémentaires conservées séparément permettent de réattribuer les données."
+- id: c
+  text: "Un chiffrement, parce que le code séquentiel masque le numéro de dossier fiscal à l'administrateur de retraite."
+- id: d
+  text: "Une minimisation des données, parce que le rapport contient désormais moins de détails personnels."
+explanation:
+  correct: "L'article 4, paragraphe 5, définit la pseudonymisation comme un traitement dans lequel les données ne peuvent plus être attribuées à une personne sans des informations supplémentaires conservées séparément et protégées par des mesures techniques et organisationnelles. La table de correspondance constitue cette information supplémentaire, de sorte que les données restent des données à caractère personnel."
+  wrong:
+    a: "Le rapport n'est pas anonyme tant que le cabinet peut relier chaque code séquentiel à un employé au moyen de la table de correspondance."
+    c: "Le chiffrement transforme les données pour qu'elles ne puissent pas être lues sans clé. Ici, le code remplace l'identifiant et la table de correspondance permet la réattribution, ce qui correspond à la définition de l'article 4, paragraphe 5."
+    d: "La minimisation des données limite les données collectées à ce qui est nécessaire. Remplacer un identifiant par un jeton est une mesure de pseudonymisation, pas une décision sur le volume de données à collecter."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

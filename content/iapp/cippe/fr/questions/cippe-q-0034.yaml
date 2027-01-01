@@ -1,0 +1,24 @@
+id: cippe-q-0034
+exam: cippe
+lang: fr
+scenario: "Un associé d'un petit cabinet d'architecture envoie par courriel une facture de projet au mauvais client. La facture contient les noms et les adresses de chantier de deux sous-traitants. Les destinataires confirment la suppression et rien n'indique une divulgation ultérieure. Le cabinet conclut que la violation n'est pas susceptible d'engendrer un risque et ne notifie donc pas l'autorité de contrôle."
+question: "Que doit encore faire le cabinet au titre de l'article 33 ?"
+options:
+- id: a
+  text: "Rien de plus, car aucune notification n'était requise et l'incident est clos."
+- id: b
+  text: "Documenter la violation, y compris les faits, ses effets et les mesures correctives prises."
+- id: c
+  text: "Demander à l'autorité de contrôle une dispense écrite avant de clôturer le ticket d'incident interne."
+- id: d
+  text: "Publier un résumé de l'incident sur son site web pendant douze mois."
+explanation:
+  correct: "L'article 33(5) exige que le responsable du traitement tienne un registre de chaque violation de données à caractère personnel, indiquant ce qui s'est passé, ses effets et les mesures correctives prises, afin que l'autorité de contrôle puisse vérifier la conformité. L'obligation s'applique même lorsque la notification de l'article 33(1) n'était pas requise parce que la violation n'était pas susceptible d'engendrer un risque."
+  wrong:
+    a: "L'absence d'obligation de notification ne supprime pas l'obligation de documentation. L'article 33(5) emploie le mot « toute » et couvre aussi les violations non notifiables."
+    c: "Le RGPD ne crée pas de procédure de dispense pour les registres de violations. Le responsable du traitement tient le registre et peut le présenter à l'autorité sur demande."
+    d: "Il n'existe pas d'obligation générale de publier un résumé de violation sur un site web. L'article 34(3)(c) mentionne la communication publique uniquement dans le cas précis où informer les personnes concernées exigerait des efforts disproportionnés."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

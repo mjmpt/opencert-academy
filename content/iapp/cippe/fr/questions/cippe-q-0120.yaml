@@ -1,0 +1,24 @@
+id: cippe-q-0120
+exam: cippe
+lang: fr
+scenario: "Une application de vente au détail intègre un kit de développement logiciel qui lit l'identifiant publicitaire de l'appareil et écrit une clé utilisateur hachée dans le stockage local du téléphone. Le fournisseur soutient que l'article 5, paragraphe 3 de la directive ePrivacy ne s'applique pas parce que l'application ne stocke aucun cookie et que la clé ne contient aucun nom."
+question: "Comment l'équipe de conformité doit-elle évaluer le SDK au regard de l'article 5, paragraphe 3 et des lignes directrices du CEPD ?"
+options:
+- id: a
+  text: "L'article 5, paragraphe 3 s'applique uniquement aux cookies HTTP, le SDK échappe donc à la règle tant qu'il n'écrit pas de cookie dans le navigateur."
+- id: b
+  text: "L'article 5, paragraphe 3 s'applique uniquement lorsque la clé stockée identifie une personne nommée, une clé hachée échappe donc à la règle."
+- id: c
+  text: "L'article 5, paragraphe 3 couvre tout stockage ou accès sur l'équipement terminal, y compris le stockage local et les identifiants d'appareil."
+- id: d
+  text: "L'article 5, paragraphe 3 s'applique au SDK seulement si l'application envoie aussi la clé à un partenaire publicitaire hors de l'UE."
+explanation:
+  correct: "Les lignes directrices 2/2023 du CEPD sur la portée technique de l'article 5, paragraphe 3 confirment que la disposition ne se limite pas aux cookies. Elle couvre le stockage ou l'accès à des informations sur l'équipement terminal par le stockage local, les SDK, les identifiants d'appareil et des moyens similaires, et elle protège l'équipement que l'information soit ou non une donnée à caractère personnel."
+  wrong:
+    a: "L'article 5, paragraphe 3 est neutre technologiquement. Une lecture limitée aux cookies manque le stockage local, les SDK, les pixels et les identifiants d'appareil."
+    b: "La règle n'exige pas une personne nommée. Elle protège l'équipement terminal, et une clé hachée liée à un appareil reste dans son champ."
+    d: "L'applicabilité de l'article 5, paragraphe 3 ne dépend pas d'un transfert hors de l'UE. L'accès à l'équipement déclenche la règle."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

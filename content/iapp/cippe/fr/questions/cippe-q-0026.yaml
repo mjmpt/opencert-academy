@@ -1,0 +1,24 @@
+id: cippe-q-0026
+exam: cippe
+lang: fr
+scenario: "Une clinique de fertilité veut envoyer à d'anciens patients une enquête sur leur expérience de traitement. La clinique prévoit de s'appuyer sur le consentement pour l'enquête et pour le traitement des données de santé contenues dans les réponses."
+question: "Que doit établir la clinique pour traiter les données de santé de manière licite ?"
+options:
+- id: a
+  text: "Uniquement le consentement explicite, parce que les données de santé ne peuvent être traitées par aucune autre voie légale au titre du RGPD."
+- id: b
+  text: "Uniquement une évaluation des intérêts légitimes, parce que l'enquête est volontaire."
+- id: c
+  text: "Un contrat avec chaque patient, parce que l'enquête est un service offert aux anciens patients."
+- id: d
+  text: "Une base valide de l'article 6 et une condition distincte de l'article 9, paragraphe 2, qui peut être le consentement explicite."
+explanation:
+  correct: "Les données de santé sont une catégorie particulière au titre de l'article 9, paragraphe 1. La clinique a besoin d'une base juridique de l'article 6 et d'une condition distincte de l'article 9, paragraphe 2. Le consentement explicite de l'article 9, paragraphe 2, point a, peut fournir la condition, mais il s'ajoute à la base de l'article 6."
+  wrong:
+    a: "Le consentement explicite est une condition de l'article 9, paragraphe 2, parmi plusieurs. Les données de santé peuvent être traitées sur d'autres conditions, comme la médecine du travail ou la recherche au titre de l'article 89, paragraphe 1, lorsque la loi les soutient."
+    b: "Les intérêts légitimes sont une base de l'article 6. Ils ne satisfont pas l'article 9, de sorte que la clinique a encore besoin d'une condition de l'article 9, paragraphe 2."
+    c: "La nécessité contractuelle est une base de l'article 6. Elle ne lève pas l'interdiction de l'article 9 pour les données de santé."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0015
+exam: cippe
+lang: fr
+scenario: "Un responsable du traitement dit à son conseil que la responsabilité est satisfaite parce qu’il publie une déclaration de confidentialité et a consigné une base juridique pour chaque finalité. Le nouveau délégué à la protection des données demande ce que le principe de responsabilité exige d’autre."
+question: "Qu’exige d’autre le principe de responsabilité de l’article 5, paragraphe 2 ?"
+options:
+- id: a
+  text: "Des registres et des éléments de preuve montrant comment les principes ont été respectés."
+- id: b
+  text: "Un certificat d’enregistrement délivré par l’autorité de contrôle avant le début du traitement."
+- id: c
+  text: "Une clause dans chaque contrat qui transfère toute la responsabilité au sous-traitant."
+- id: d
+  text: "Une déclaration publique indiquant que l’organisation respecte le RGPD."
+explanation:
+  correct: "L’article 5, paragraphe 2, rend le responsable du traitement redevable de la conformité et de sa démonstration. Le responsable du traitement doit pouvoir montrer comment il a appliqué les principes, par des registres, des analyses, des politiques et des décisions. L’article 24 exige des mesures qui garantissent la conformité du traitement et permettent au responsable du traitement de la prouver."
+  wrong:
+    b: "Le RGPD n’exige ni certificat d’enregistrement ni autorisation préalable d’une autorité de contrôle avant le début du traitement."
+    c: "Un contrat peut attribuer des obligations de sous-traitant, mais il ne peut pas transférer au sous-traitant la responsabilité propre du responsable du traitement. Les contrats de l’article 28 n’effacent pas la responsabilité du responsable du traitement."
+    d: "Une déclaration publique n’est pas une preuve de conformité. La responsabilité exige que l’organisation puisse démontrer la conformité, et pas seulement l’affirmer."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

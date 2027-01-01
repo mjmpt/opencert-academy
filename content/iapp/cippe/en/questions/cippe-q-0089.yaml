@@ -1,0 +1,43 @@
+id: cippe-q-0089
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "An online advertising company's core activity is behavioural profiling of millions of users across the Union. Its managers ask whether a DPO is mandatory."
+question: "Which statement is correct under Article 37?"
+options:
+- id: a
+  text: "A DPO is required only if the company is a public authority."
+- id: b
+  text: "A DPO is required only if the company employs more than 250 people across the Union."
+- id: c
+  text: "A DPO is required only if the company processes health data."
+- id: d
+  text: "A DPO is required because the core activity monitors people on a large scale."
+answer:
+- d
+explanation:
+  correct: "Article 37(1)(b) requires a DPO where core activities involve systematic, regular monitoring of data subjects on a large scale. Behavioural profiling of millions of users fits that trigger, as the EDPB small business guide confirms with its advertising example."
+  wrong:
+    a: "A public authority is one Article 37 trigger. Private companies can also be required to appoint a DPO."
+    b: "Article 37 sets no headcount threshold. The trigger is the nature of the core processing, not the number of employees."
+    c: "Health data is one trigger, not the only one. Large-scale monitoring also requires a DPO."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the controller and the processor shall designate a data protection officer
+- url: https://www.edpb.europa.eu/sme/be-compliant/data-protection-officer_en
+  title: Data protection officer, EDPB data protection guide for small business
+  checked: '2027-01-01'
+  expect:
+  - what is a dpo and does your organisation need one
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

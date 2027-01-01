@@ -1,0 +1,24 @@
+id: cippe-q-0103
+exam: cippe
+lang: fr
+scenario: "La responsable d'une maison de retraite veut que chaque processus RH, de la paie aux dossiers d'arrêt de travail, repose sur un formulaire de consentement signé lors de l'intégration. Le DPO demande pourquoi ce plan est risqué."
+question: "Pourquoi le consentement des salariés est-il une base juridique faible pour les traitements RH courants ?"
+options:
+- id: a
+  text: "Le consentement est valable pour les traitements RH courants dès qu'il est signé lors de l'intégration, car le formulaire constate une action positive claire."
+- id: b
+  text: "Les salariés peuvent se sentir incapables de refuser une demande de leur employeur, de sorte que le consentement n'est pas libre en cas de déséquilibre manifeste."
+- id: c
+  text: "Le consentement reste valable pendant toute la relation de travail une fois signé, si bien que l'employeur ne renouvelle le formulaire que lorsque le salarié change de poste."
+- id: d
+  text: "Le consentement est une clause contractuelle, de sorte que l'employeur peut l'imposer à un salarié qui refuse ensuite de communiquer ses données de paie."
+explanation:
+  correct: "L'employeur fixe la rémunération, le planning et la promotion, de sorte qu'un refus peut sembler risqué. Les lignes directrices de la Commission indiquent que le consentement n'est pas libre en cas de déséquilibre manifeste comme une relation entre employeur et salarié, et le guide du CEPD pour les petites entreprises dit la même chose à propos des salariés."
+  wrong:
+    a: "Un formulaire signé à l'intégration ne suffit pas à lui seul. Le consentement doit être libre, et la relation de travail rend le refus coûteux ; un traitement courant comme la paie doit donc reposer sur le contrat ou l'obligation légale."
+    c: "Le consentement n'est pas une autorisation unique à vie. Il peut être retiré, la situation change, et l'employeur doit montrer une base juridique pour chaque finalité, pas seulement une signature du premier jour."
+    d: "Le consentement est une base juridique, pas une clause contractuelle qui prime sur les droits de protection des données. L'employeur reste le responsable du traitement et ne peut pas imposer une signature comme substitut à une base valide."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,49 @@
+id: cippe-q-0105
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A hospital's occupational health team sends a fit note to HR about a nurse's back injury. HR wants to record the health detail in the main personnel file and asks which condition under Article 9 allows the processing.
+question: Which Article 9 condition best fits this processing?
+options:
+- id: a
+  text: An employment law or collective agreement obligation that authorises the processing with safeguards, under Article 9(2)(b).
+- id: b
+  text: The employee's explicit consent alone, because explicit consent always overrides the Article 9 prohibition on special categories.
+- id: c
+  text: The employer's legitimate interests, because sickness absence affects rota planning.
+- id: d
+  text: The contract basis, because health data is necessary to perform every employment contract.
+answer:
+- a
+explanation:
+  correct: "Health data is a special category. Article 9(2)(b) permits processing needed for employment, social security or social protection obligations where Union or Member State law, or a collective agreement with safeguards, authorises it. The organisation must identify that law or agreement."
+  wrong:
+    b: Explicit consent is an Article 9 condition, but it is not reliable in an employment relationship and it does not override the prohibition in every case. National law may also restrict it.
+    c: Legitimate interests is an Article 6 basis and does not supply an Article 9 condition for health data.
+    d: Contract is an Article 6 basis and does not lift the Article 9 prohibition. Not every employment contract requires health data.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - processing of personal data revealing racial or ethnic origin
+- url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
+  title: Legal grounds for processing data, European Commission
+  checked: '2027-01-01'
+  expect:
+  - special categories of personal data
+  - explicit consent
+- url: https://www.edpb.europa.eu/sme/be-compliant/process-personal-data-lawfully_en
+  title: Process personal data lawfully, EDPB data protection guide for small business
+  checked: '2027-01-01'
+  expect:
+  - processing of sensitive personal data
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0058
+exam: cippe
+lang: fr
+scenario: "Le directeur commercial d'un détaillant de meubles demande de conserver toutes les commandes clients, les adresses de livraison et les dossiers de paiement pendant dix ans au cas où un futur projet d'analyse en aurait besoin. Aucun projet n'a été défini, et les règles comptables exigent de conserver les factures pendant six ans."
+question: "Que doit décider le responsable du traitement au sujet de la demande ?"
+options:
+- id: a
+  text: "Tout conserver pendant dix ans, car le client a accepté les conditions générales au moment de la commande et le magasin possède les dossiers qu'il crée."
+- id: b
+  text: "Tout conserver pendant dix ans mais restreindre l'accès à l'équipe d'analyse et revoir la liste d'accès chaque trimestre avec le DPO."
+- id: c
+  text: "Supprimer tous les dossiers après six ans, car une durée légale de conservation est un maximum et conserver des données plus longtemps est toujours une violation du RGPD."
+- id: d
+  text: "Ne conserver que ce que chaque finalité définie et chaque obligation légale exigent, fixer un point de revue et supprimer le reste à la fin de cette période."
+explanation:
+  correct: "La limitation de la conservation exige une finalité définie et une durée de conservation qui y est liée, et la minimisation des données limite les champs à ce que la finalité exige. Un futur projet d'analyse non défini n'est pas une finalité déterminée, le détaillant peut donc conserver les factures pour la durée comptable et ne doit pas garder le reste indéfiniment."
+  wrong:
+    a: "L'acceptation des conditions ne crée pas un droit de conservation illimité. La finalité doit tout de même être déterminée et la durée justifiée."
+    b: "Restreindre l'accès est une mesure de sécurité et ne corrige pas la durée de conservation."
+    c: "Une durée légale de conservation est une obligation de conserver les dossiers pendant cette période, pas un plafond qui interdit de conserver d'autres dossiers pour une finalité définie."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

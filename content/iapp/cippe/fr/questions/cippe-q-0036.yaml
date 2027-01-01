@@ -1,0 +1,24 @@
+id: cippe-q-0036
+exam: cippe
+lang: fr
+scenario: "Une plateforme de réservation de voyages signe un contrat avec un fournisseur de centre de contact cloud. Le contrat donne au fournisseur une autorisation écrite générale de recourir à des sous-traitants ultérieurs. Six mois plus tard, le fournisseur écrit à la plateforme pour dire qu'il prévoit de déplacer le stockage des transcriptions vers un nouveau sous-traitant dans un autre pays et qu'il commencera la migration dans dix jours."
+question: "Qu'exige l'article 28 dans cette situation ?"
+options:
+- id: a
+  text: "Le fournisseur peut procéder sans autre préavis, car l'autorisation générale couvre tout sous-traitant ultérieur."
+- id: b
+  text: "Le fournisseur peut procéder, car l'article 28 ne s'applique qu'aux sous-traitants ultérieurs situés dans l'EEE."
+- id: c
+  text: "La plateforme doit obtenir l'approbation de l'autorité de contrôle avant que le fournisseur puisse changer de sous-traitant ultérieur."
+- id: d
+  text: "Le fournisseur doit informer la plateforme du changement envisagé et lui donner la possibilité de s'y opposer."
+explanation:
+  correct: "L'article 28(2) autorise l'autorisation écrite générale, mais dans ce cas le sous-traitant doit informer le responsable du traitement de tout changement prévu, ajout ou remplacement d'un autre sous-traitant, afin que celui-ci ait la possibilité de s'y opposer. Le courriel du fournisseur marque le début de ce processus, pas sa fin."
+  wrong:
+    a: "L'autorisation générale n'est pas un chèque en blanc. L'article 28(2) ajoute une étape d'information et d'opposition pour les changements envisagés de sous-traitants ultérieurs."
+    b: "L'article 28 s'applique aux sous-traitants ultérieurs où qu'ils soient situés, et un sous-traitant ultérieur hors de l'EEE introduit aussi les questions de transfert du chapitre V dans la revue."
+    c: "L'approbation de l'autorité de contrôle ne fait pas partie du processus de l'article 28(2) entre le responsable du traitement et le sous-traitant. Le responsable du traitement décide s'il s'oppose, et le contrat fixe le délai de préavis."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0057
+exam: cippe
+lang: de
+scenario: "Ein mittelgroßes Logistikunternehmen hat eine Datenschutzrichtlinie auf seiner Website. Als ein Kunde fragt, wie das Unternehmen die Einhaltung der DSGVO-Grundsätze nachweist, verweist die Büroleiterin auf die Richtlinie und sagt, das Unternehmen habe sie immer befolgt."
+question: "Was verlangt die Rechenschaftspflicht nach Artikel 5(2) von dem Unternehmen?"
+options:
+- id: a
+  text: "Die Datenschutzrichtlinie in jeder Amtssprache der Europäischen Union veröffentlichen, jedem anfragenden Kunden eine schriftliche Kopie senden und Anfragen protokollieren."
+- id: b
+  text: "Für die Einhaltung der Grundsätze verantwortlich sein und sie durch Aufzeichnungen, Richtlinien und dokumentierte Entscheidungen nachweisen können."
+- id: c
+  text: "Jede Verarbeitungstätigkeit vor Beginn beim Europäischen Datenschutzausschuss registrieren und die Registrierung jedes Jahr erneuern."
+- id: d
+  text: "Einen Datenschutzbeauftragten unabhängig vom Umfang seiner Verarbeitung ernennen und die Kontaktdaten des Beauftragten auf der Website veröffentlichen."
+explanation:
+  correct: "Artikel 5(2) macht den Verantwortlichen für die Einhaltung von Artikel 5(1) verantwortlich und verlangt, dass er die Einhaltung nachweisen kann. Nachweise umfassen Verarbeitungsverzeichnisse, Richtlinien, Aufbewahrungspläne und dokumentierte Entscheidungen über neue Nutzungen."
+  wrong:
+    a: "Die Übersetzung einer Datenschutzerklärung ist in manchen Kontexten eine Transparenzfrage, nicht die Anforderung der Rechenschaftspflicht."
+    c: "Die DSGVO verlangt keine vorherige Registrierung jeder Verarbeitungstätigkeit beim EDSA. Verantwortliche führen interne Aufzeichnungen nach Artikel 30."
+    d: "Ein Datenschutzbeauftragter ist nur in den in Artikel 37 genannten Fällen erforderlich, nicht für jede Verarbeitung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

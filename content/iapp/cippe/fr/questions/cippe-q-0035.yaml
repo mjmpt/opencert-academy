@@ -1,0 +1,24 @@
+id: cippe-q-0035
+exam: cippe
+lang: fr
+scenario: "Le portail client d'une entreprise de services publics est compromis un vendredi soir. L'entreprise notifie l'autorité de contrôle le samedi matin, dans le délai de 72 heures, mais l'équipe d'investigation numérique n'a pas encore confirmé combien de comptes sont concernés ni ce que l'attaquant a fait des données."
+question: "Comment l'entreprise peut-elle gérer les informations manquantes dans sa notification ?"
+options:
+- id: a
+  text: "Fournir les informations dont elle dispose maintenant et communiquer les détails restants par phases sans retard injustifié supplémentaire."
+- id: b
+  text: "Retarder la notification jusqu'à la fin du rapport forensique, à condition d'expliquer le retard."
+- id: c
+  text: "Notifier l'autorité sans aucun détail et promettre un rapport complet dans douze mois."
+- id: d
+  text: "Demander à l'autorité d'obtenir les faits manquants directement auprès du prestataire forensique."
+explanation:
+  correct: "L'article 33(4) permet de fournir les informations par phases sans retard injustifié supplémentaire lorsqu'il n'est pas possible de les fournir en même temps. L'article 33(3) accepte aussi des nombres approximatifs lorsque c'est possible, de sorte que l'entreprise peut notifier avec ce qu'elle sait et compléter le dossier plus tard."
+  wrong:
+    b: "Attendre le rapport forensique complet irait à l'encontre de l'objectif du délai de 72 heures. Le responsable du traitement notifie dans le délai et utilise des informations par phases au titre de l'article 33(4)."
+    c: "Une notification doit au moins contenir les éléments de l'article 33(3). Promettre un rapport un an plus tard ne satisfait pas les règles de contenu ni de délai."
+    d: "L'obligation de notification appartient au responsable du traitement. L'autorité ne collecte pas pour lui les faits manquants auprès du prestataire forensique du responsable du traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

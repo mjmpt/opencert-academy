@@ -1,0 +1,24 @@
+id: cippe-q-0073
+exam: cippe
+lang: de
+scenario: "Ein Branchenverband fragt, wie ein Angemessenheitsbeschluss zustande kommt und wie lange er gilt. Ein Mitglied behauptet, ein Land bleibe dauerhaft auf der Liste, sobald die Kommission einen Beschluss erlassen hat, es sei denn, die Kommission werde aufgrund einer Beschwerde tätig."
+question: "Welche Aussage zu Artikel 45 ist richtig?"
+options:
+- id: a
+  text: "Das Europäische Parlament erlässt Angemessenheitsbeschlüsse auf Vorschlag des Europäischen Datenschutzausschusses, mit einer Abstimmung im Rat."
+- id: b
+  text: "Die Kommission entscheidet nach einer Stellungnahme der EDSA und der Zustimmung der EU-Länder und muss den Beschluss regelmäßig überprüfen."
+- id: c
+  text: "Ein Angemessenheitsbeschluss gilt zehn Jahre und verliert automatisch seine Wirkung, wenn er nicht erneuert wird."
+- id: d
+  text: "Die Kommission kann einen Beschluss nur mit Rückwirkung für bereits übermittelte Daten zurücknehmen."
+explanation:
+  correct: "Artikel 45(3) verlangt, dass die Kommission durch Durchführungsrechtsakt im Prüfverfahren entscheidet. Die Seite der Kommission beschreibt die Schritte: ein Vorschlag der Kommission, eine Stellungnahme des Europäischen Datenschutzausschusses, die Zustimmung der Vertreter der EU-Länder und der Erlass durch die Kommission. Artikel 45(3) verlangt außerdem einen Mechanismus zur regelmäßigen Überprüfung mindestens alle vier Jahre, und Artikel 45(4) verlangt eine fortlaufende Beobachtung."
+  wrong:
+    a: "Die Kommission erlässt den Beschluss, nicht das Europäische Parlament. Der Europäische Datenschutzausschuss gibt eine Stellungnahme ab."
+    c: "Artikel 45 setzt keine Frist von zehn Jahren. Er verlangt eine regelmäßige Überprüfung mindestens alle vier Jahre und die fortlaufende Beobachtung von Entwicklungen."
+    d: "Artikel 45(5) erlaubt Aufhebung, Änderung oder Aussetzung ohne Rückwirkung. Die Rückwirkung ist das Gegenteil dessen, was der Artikel vorsieht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

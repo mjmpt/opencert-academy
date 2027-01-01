@@ -1,0 +1,24 @@
+id: cippe-q-0011
+exam: cippe
+lang: fr
+scenario: "Une directrice juridique de groupe demande pourquoi l’UE a remplacé la directive 95/46/CE par le RGPD si les principes de la directive étaient solides. Elle veut une brève explication pour la note au conseil."
+question: "Pourquoi l’UE a-t-elle remplacé la directive 95/46/CE par un règlement ?"
+options:
+- id: a
+  text: "Parce que la directive n’avait jamais été transposée et qu’aucune autorité nationale n’existait."
+- id: b
+  text: "Parce que la directive s’appliquait seulement aux organismes publics et pas aux entreprises privées."
+- id: c
+  text: "Parce que la mise en œuvre nationale a divergé et qu’une loi unique réduit la fragmentation."
+- id: d
+  text: "Parce que la directive était antérieure à la Charte et ne contenait aucun principe de protection des données."
+explanation:
+  correct: "La Commission explique qu’une loi unique de l’UE réduit fortement la fragmentation entre les systèmes nationaux et allège la charge administrative inutile. Les considérants du RGPD ajoutent que les différences de mise en œuvre avaient produit une insécurité juridique et des obstacles à la libre circulation des données."
+  wrong:
+    a: "Les États membres ont bien transposé la directive et établi des autorités de contrôle nationales. Le problème était que les lois de mise en œuvre divergeaient, pas qu’elles étaient absentes."
+    b: "La directive 95/46/CE s’appliquait aux responsables du traitement privés et publics. Son champ n’était pas limité aux organismes publics."
+    d: "La directive contenait des principes de protection des données et était la prédécesseure des principes de l’article 5 du RGPD. La Charte n’était pas la raison du remplacement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

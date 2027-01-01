@@ -1,0 +1,24 @@
+id: cippe-q-0110
+exam: cippe
+lang: de
+scenario: "Eine Bank plant, Anrufe und Bildschirmaktivitäten von Filialbeschäftigten dauerhaft aufzuzeichnen, um Betrug zu erkennen, und möchte nächsten Monat beginnen. Der Anbieter ist bereits ausgewählt."
+question: "Welcher Schritt ist erforderlich, bevor die Überwachung in Betrieb geht?"
+options:
+- id: a
+  text: "Ein von jedem Beschäftigten unterschriebenes Einwilligungsformular, weil die Überwachung für Beschäftigte ohne Kundenkontakt im Zahlungsverkehr freiwillig ist."
+- id: b
+  text: "Ein Sicherheitsfragebogen für den Anbieter, weil das Werkzeug bei einem Auftragsverarbeiter gehostet wird."
+- id: c
+  text: "Ein Eintrag im Beschäftigtenhandbuch, weil die Transparenz durch einen Hinweis erfüllt ist."
+- id: d
+  text: "Eine dokumentierte Folgenabschätzung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Alternativen und Schutzmaßnahmen."
+explanation:
+  correct: "Die dauerhafte Überwachung von Beschäftigten ist eine Verarbeitung mit hohem Risiko. Artikel 35 verlangt eine Abschätzung vor Beginn der Verarbeitung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Risiken und Schutzmaßnahmen, mit Rat des DSB und Anhörung, wo erforderlich."
+  wrong:
+    a: "Die Einwilligung von Beschäftigten ersetzt die Folgenabschätzung nicht, und die Überwachung ist für die Beschäftigten, deren Anrufe und Bildschirme aufgezeichnet werden, nicht wirklich freiwillig."
+    b: "Ein Anbieterfragebogen ist sinnvolle Sorgfalt, bewertet aber nicht das Risiko für Beschäftigte oder die Verhältnismäßigkeit der Überwachung."
+    c: "Ein Eintrag im Handbuch kann die Transparenz unterstützen, erfüllt aber nicht die Pflicht, die Verarbeitung vor ihrem Beginn zu bewerten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

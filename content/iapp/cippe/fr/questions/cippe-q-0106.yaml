@@ -1,0 +1,24 @@
+id: cippe-q-0106
+exam: cippe
+lang: fr
+scenario: "L'outil de prévention des pertes de données d'une société de logiciels prend des captures d'écran lorsqu'une règle de mot-clé se déclenche. Un responsable des opérations demande à l'équipe de sécurité d'utiliser les captures d'écran pour vérifier qui était à son poste pendant l'équipe de nuit."
+question: "Quelle est la meilleure réponse à la demande du responsable ?"
+options:
+- id: a
+  text: "L'accepter, car l'employeur possède l'ordinateur portable et la capture d'écran existe déjà comme document de l'entreprise."
+- id: b
+  text: "L'accepter si le responsable signe un accord de confidentialité avant de visionner les captures d'écran."
+- id: c
+  text: "L'accepter après avoir ajouté une ligne sur le suivi des présences à la politique informatique générale."
+- id: d
+  text: "La refuser ; les données de sécurité ne doivent pas être réutilisées pour les présences sans une nouvelle évaluation de la finalité et une base juridique."
+explanation:
+  correct: "L'outil a été déployé pour une finalité de sécurité, et la limitation des finalités empêche un passage discret au suivi des présences. La réutilisation exige une nouvelle évaluation de la nécessité, de la proportionnalité, de la transparence et de la base juridique."
+  wrong:
+    a: "La propriété de l'ordinateur portable et l'existence de la capture d'écran ne créent pas un droit de réaffecter les données de surveillance. L'accès reste limité à la finalité de sécurité."
+    b: "Un accord de confidentialité encadre l'accès mais n'autorise pas une nouvelle finalité. La question de la limitation des finalités demeure."
+    c: "Ajouter une ligne à une politique ne rend pas la réutilisation proportionnée ou licite. Une nouvelle finalité a besoin de sa propre évaluation et d'une notice."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

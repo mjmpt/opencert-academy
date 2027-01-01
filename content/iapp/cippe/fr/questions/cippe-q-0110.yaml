@@ -1,0 +1,24 @@
+id: cippe-q-0110
+exam: cippe
+lang: fr
+scenario: "Une banque prévoit d'enregistrer en continu les appels et l'activité d'écran du personnel d'agence pour détecter la fraude, et veut démarrer le mois prochain. Le fournisseur est déjà choisi."
+question: "Quelle étape est requise avant la mise en service de la surveillance ?"
+options:
+- id: a
+  text: "Un formulaire de consentement signé par chaque salarié, car la surveillance est facultative pour le personnel qui ne traite pas de paiements clients."
+- id: b
+  text: "Un questionnaire de sécurité du fournisseur, car l'outil est hébergé par un sous-traitant."
+- id: c
+  text: "Une entrée dans le manuel du salarié, car la transparence est satisfaite par la notice."
+- id: d
+  text: "Une analyse d'impact documentée couvrant la finalité, la nécessité, la proportionnalité, les solutions de rechange et les garanties."
+explanation:
+  correct: "La surveillance continue des salariés est un traitement à haut risque. L'article 35 exige une analyse avant le début du traitement, couvrant la finalité, la nécessité, la proportionnalité, les risques et les garanties, avec l'avis du DPO et la consultation lorsque c'est requis."
+  wrong:
+    a: "Le consentement des salariés ne remplace pas l'analyse d'impact, et la surveillance n'est pas réellement facultative pour le personnel dont les appels et les écrans sont enregistrés."
+    b: "Un questionnaire fournisseur est une diligence utile, mais il n'évalue pas le risque pour les salariés ni la proportionnalité de la surveillance."
+    c: "Une entrée dans le manuel peut soutenir la transparence, mais elle ne satisfait pas l'exigence d'évaluer le traitement avant son début."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

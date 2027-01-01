@@ -1,0 +1,24 @@
+id: cippe-q-0125
+exam: cippe
+lang: fr
+scenario: "Un centre de jardinage en ligne utilise un outil d'IA qui note chaque client selon sa probabilité d'acheter une serre premium. L'équipe commerciale appelle les 50 meilleurs scores chaque semaine ; aucun client ne se voit refuser un service ni facturer un prix différent par l'outil. L'information sur la protection des données ne mentionne pas la notation."
+question: "Quelle affirmation décrit le mieux la situation au regard de la conformité ?"
+options:
+- id: a
+  text: "L'article 22 s'applique automatiquement parce que le score est généré sans intervention humaine dans la liste d'appels hebdomadaire."
+- id: b
+  text: "La notation est du profilage, le centre doit donc informer les clients, respecter le droit d'opposition et évaluer l'article 22."
+- id: c
+  text: "L'outil est un sous-traitant, le centre n'a donc aucune obligation de transparence pour les scores qu'il produit ou les appels qu'il suscite."
+- id: d
+  text: "Aucune règle du RGPD ne s'applique tant que l'outil ne prend pas une décision finale affectant les droits juridiques d'un client."
+explanation:
+  correct: "Un score qui évalue le comportement probable d'un client est du profilage au titre de l'article 4, paragraphe 4, de sorte que le RGPD s'applique. Le centre doit décrire le profilage dans son information, respecter le droit d'opposition et documenter pourquoi l'article 22 ne s'applique pas lorsqu'une personne décide d'appeler ou non et que l'effet n'est ni juridique ni similaire significatif."
+  wrong:
+    a: "L'article 22 exige une décision fondée uniquement sur un traitement automatisé avec des effets juridiques ou similaires significatifs. Une liste d'appels hebdomadaire examinée par le personnel commercial ne remplit pas ce critère automatiquement."
+    c: "Le recours à un sous-traitant ne supprime pas l'obligation de transparence du responsable du traitement. Le centre de jardinage reste responsable de l'information et des droits."
+    d: "Le RGPD s'applique au profilage et à la notation avant toute décision finale. Les règles de transparence et d'opposition s'appliquent dès la collecte et l'utilisation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

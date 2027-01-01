@@ -1,0 +1,24 @@
+id: cippe-q-0081
+exam: cippe
+lang: fr
+scenario: "Une application de voyage américaine sans bureau dans l'UE suit la localisation et la navigation de ses utilisateurs pendant qu'ils voyagent en France et construit des profils de préférences."
+question: "Quelle condition de l'article 3, paragraphe 2, est remplie dans ces faits ?"
+options:
+- id: a
+  text: "L'application est offerte gratuitement à des utilisateurs physiquement situés dans l'Union."
+- id: b
+  text: "La société utilise des moyens automatisés pour collecter et stocker les données."
+- id: c
+  text: "Les utilisateurs détiennent des passeports d'États membres de l'UE."
+- id: d
+  text: "Le comportement surveillé se produit dans l'Union."
+explanation:
+  correct: "L'article 3, paragraphe 2, point b), couvre la surveillance du comportement des personnes concernées lorsque ce comportement se produit dans l'Union. Le suivi de la localisation et de la navigation en France remplit cette condition."
+  wrong:
+    a: "Le scénario n'indique pas que l'application est offerte gratuitement aux utilisateurs dans l'Union. En tout état de cause, la branche surveillance ne dépend pas du caractère payant ou gratuit du service. Le suivi en France est le déclencheur."
+    b: "Les moyens automatisés sont une question de champ matériel au titre de l'article 2. Ils n'établissent pas le champ territorial au titre de l'article 3, paragraphe 2."
+    c: "La nationalité n'est pas le critère. L'article 3, paragraphe 2, examine les personnes concernées dans l'Union et, pour la surveillance, le lieu où le comportement se produit."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,48 @@
+id: cippe-q-0037
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2B
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: A chain of dental clinics hires a payment processing firm to handle appointment deposits. The clinics set the purpose, choose the fields and approve the patient notice. The payment firm later uses the same patient contact details, without instructions, to build a marketing list for a dental insurance broker that pays it a fee. The clinics' procurement team calls the firm a processor in the contract.
+question: How should the payment firm be treated for the marketing list?
+options:
+- id: a
+  text: As a processor, because the contract uses that label and the clinics chose the fields.
+- id: b
+  text: As a processor, because it received the data from the clinics rather than collecting it directly.
+- id: c
+  text: As a controller for the marketing use, because it determines the purpose and means of that processing.
+- id: d
+  text: As a joint controller with the clinics for every use of the data, because both handle the same dataset.
+answer:
+- c
+explanation:
+  correct: Article 4(7) defines a controller by who determines purposes and means. Article 28(10) states that a processor that determines the purposes and means of processing is regarded as a controller in respect of that processing. For the marketing list, the payment firm sets its own purpose without instructions, so it is a controller for that use whatever the contract label says.
+  wrong:
+    a: A contract label does not decide the role. The firm is a processor for the deposit service it runs on instructions, but it steps outside that role when it sets its own purpose for the marketing list.
+    b: Receiving data from another organisation does not make a party a processor. The question is whether it processes on the controller's behalf or for its own purpose.
+    d: Joint control requires two or more controllers to jointly determine the purpose and means. The clinics did not shape the marketing list or its sale to the insurance broker, so the marketing use is not a joint controller arrangement.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the controller shall implement appropriate technical and organisational measures
+- url: https://www.edpb.europa.eu/topics/key-gdpr-concepts/controllerprocessor_en
+  title: Controller/processor, EDPB topic page
+  checked: '2027-01-01'
+  expect:
+  - the controller, alone or jointly with other controllers, decides the purpose and means
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en
+  title: Guidelines 07/2020 on the concepts of controller and processor in the GDPR, EDPB
+  checked: '2027-01-01'
+  expect:
+  - guidelines 07/2020 on the concepts of controller and processor in the gdpr
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

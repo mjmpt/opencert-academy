@@ -1,0 +1,24 @@
+id: cippe-q-0007
+exam: cippe
+lang: fr
+scenario: "Une juridiction nationale statuant en dernier ressort doit trancher une affaire sur la compatibilité d’une règle nationale de conservation avec le RGPD. Les juges ne savent pas comment interpréter la disposition du RGPD et la réponse est nécessaire pour trancher l’affaire."
+question: "Quelle étape est ouverte à la juridiction nationale ?"
+options:
+- id: a
+  text: "Demander à la Cour européenne des droits de l’homme un arrêt sur la Convention."
+- id: b
+  text: "Demander à la Commission une décision contraignante sur la règle nationale."
+- id: c
+  text: "Poser une question à la Cour de justice dans le cadre d’un renvoi préjudiciel."
+- id: d
+  text: "Attendre que le parlement national modifie la règle avant d’appliquer le droit de l’UE."
+explanation:
+  correct: "Le droit de l’UE fait partie du droit national de chaque État membre. Une juridiction nationale dont les décisions ne peuvent pas faire l’objet d’un recours doit saisir la Cour de justice si la réponse est incertaine et nécessaire pour trancher l’affaire. Cet arrêt sur le droit de l’UE lie la juridiction nationale."
+  wrong:
+    a: "La Cour européenne des droits de l’homme statue sur la Convention européenne des droits de l’homme. Elle n’interprète pas le RGPD pour les juridictions nationales."
+    b: "La Commission surveille l’application du droit de l’UE, mais elle ne rend pas d’interprétations contraignantes du RGPD dans une affaire nationale. C’est le rôle de la Cour de justice."
+    d: "Une juridiction nationale applique directement le droit de l’UE. Elle n’a pas à attendre une loi nationale avant de donner effet à un règlement directement applicable."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

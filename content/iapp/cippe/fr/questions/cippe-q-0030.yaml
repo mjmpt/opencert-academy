@@ -1,0 +1,24 @@
+id: cippe-q-0030
+exam: cippe
+lang: fr
+scenario: "Un groupe de cliniques vétérinaires prévoit de transférer sa base de rendez-vous et de propriétaires d'animaux vers une plateforme partagée de gestion de cabinet. Le fournisseur propose du chiffrement au repos et des accès fondés sur les rôles. Le propriétaire de la clinique objecte que le fournisseur ne propose pas le même module de sécurité matériel qu'une grande banque, et demande au délégué à la protection des données si l'article 32 l'exige."
+question: "Quelle est la bonne façon d'évaluer si les mesures proposées satisfont l'article 32 ?"
+options:
+- id: a
+  text: "Comparer les contrôles du fournisseur à ceux de la plus grande organisation du secteur et exiger le même niveau de référence."
+- id: b
+  text: "Exiger du fournisseur qu'il adopte un code de conduite approuvé au titre de l'article 40 ou une certification au titre de l'article 42 avant tout début de traitement."
+- id: c
+  text: "Accepter les mesures du contrat standard du fournisseur, car un sous-traitant porte l'obligation de l'article 32 pour les systèmes hébergés."
+- id: d
+  text: "Peser les mesures au regard de l'état de l'art, du coût, de la nature, de la portée, du contexte, des finalités et de la probabilité et de la gravité du risque pour les personnes."
+explanation:
+  correct: "L'article 32(1) fixe une norme d'adéquation plutôt qu'une liste universelle de produits. Le responsable du traitement et le sous-traitant pèsent l'état de l'art, les coûts de mise en œuvre, la nature, la portée, le contexte et les finalités du traitement, ainsi que la probabilité et la gravité du risque pour les personnes. Un petit groupe de cliniques n'a pas à égaler le matériel d'une banque si les mesures choisies sont appropriées à son propre risque."
+  wrong:
+    a: "Copier la plus grande organisation du secteur n'est pas le critère. L'article 32 demande ce qui est approprié à ce traitement et à ses risques, pas ce qu'achète une organisation plus grande."
+    b: "L'article 32(3) permet d'utiliser un code de conduite ou une certification comme élément de démonstration de la conformité. Ce n'est pas une condition préalable au traitement, et cela ne répond pas à la question de savoir si les contrôles proposés correspondent au risque."
+    c: "L'article 32 place l'obligation de sécurité sur le responsable du traitement et le sous-traitant. Un contrat de fournisseur ne permet pas au responsable du traitement d'accepter les conditions présentées sans évaluer leur adéquation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0023
+exam: cippe
+lang: de
+scenario: "Eine Fluggesellschaft und ein Kreditkartenherausgeber starten eine gemeinsame Reisekarte. Beide Unternehmen stimmen Zielgruppe der Kampagne, zu erhebende Daten und Aufbewahrungsfrist ab und nutzen dasselbe Anmeldeformular. Sie unterzeichnen eine Vereinbarung, die Pflichten zuweist und eine Kontaktstelle für Kunden benennt."
+question: "Welche Aussage beschreibt ihre Beziehung und Pflichten am besten?"
+options:
+- id: a
+  text: "Sie sind gemeinsame Verantwortliche und müssen den wesentlichen Inhalt ihrer Vereinbarung den betroffenen Personen zur Verfügung stellen."
+- id: b
+  text: "Die Fluggesellschaft ist Auftragsverarbeiter für den Herausgeber, weil der Herausgeber das Kartenkonto führt."
+- id: c
+  text: "Sie sind gemeinsame Verantwortliche und dürfen eine Kundenanfrage ablehnen, solange nicht beide Unternehmen zustimmen."
+- id: d
+  text: "Sie sind getrennte Verantwortliche, weil jedes Unternehmen seine eigene Datenschutzerklärung und einen eigenen Kontakt veröffentlicht."
+explanation:
+  correct: "Artikel 26 Absatz 1 gilt, wenn zwei oder mehr Verantwortliche Zwecke und Mittel gemeinsam bestimmen. Sie müssen Pflichten durch eine Vereinbarung zuweisen, und Artikel 26 Absatz 2 verlangt, dass der wesentliche Inhalt den betroffenen Personen zur Verfügung gestellt wird."
+  wrong:
+    b: "Die Fluggesellschaft entscheidet Zielgruppe, Daten und Aufbewahrung mit, daher teilt sie die Kontrolle und handelt nicht nur nach Weisung des Herausgebers."
+    c: "Artikel 26 Absatz 3 sagt, dass eine betroffene Person ihre Rechte gegenüber jedem der Verantwortlichen geltend machen kann, unabhängig davon, was die Vereinbarung vorsieht. Eine gemeinsame Ablehnungspflicht widerspricht dieser Regel."
+    d: "Getrennte Hinweise entscheiden nicht über die Rolle. Die Fakten zeigen, dass beide Unternehmen Zweck und Mittel der Kampagne gemeinsam bestimmen, was sie zu gemeinsamen Verantwortlichen macht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0012
+exam: cippe
+lang: fr
+scenario: "Une formatrice compare les Lignes directrices de l’OCDE sur la protection de la vie privée avec le RGPD pour un atelier. Elle demande quel principe de l’article 5 prolonge la règle ancienne selon laquelle les données doivent être collectées pour une finalité énoncée."
+question: "Quel principe du RGPD prolonge la règle des premiers instruments selon laquelle les données doivent être collectées pour une finalité énoncée ?"
+options:
+- id: a
+  text: "La limitation de la conservation, qui encadre la durée de conservation des données."
+- id: b
+  text: "L’intégrité et la confidentialité, qui encadrent la sécurité."
+- id: c
+  text: "La minimisation des données, qui encadre la quantité collectée."
+- id: d
+  text: "La limitation des finalités, qui fixe la finalité énoncée."
+explanation:
+  correct: "Les lignes directrices de l’OCDE demandaient une spécification des finalités, et la Convention 108 exigeait que les données soient conservées pour des finalités déterminées. L’article 5, paragraphe 1, point b), du RGPD prolonge cette idée sous la forme de la limitation des finalités : les données doivent être collectées pour des finalités déterminées, explicites et légitimes."
+  wrong:
+    a: "La limitation de la conservation concerne la durée de conservation des données, pas la raison de leur collecte. C’est un principe distinct de l’article 5, paragraphe 1, point e)."
+    b: "L’intégrité et la confidentialité concernent la sécurité du traitement. Elles n’abordent pas la finalité de la collecte."
+    c: "La minimisation des données concerne la quantité de données collectées et leur nécessité. Elle fonctionne avec la limitation des finalités mais n’est pas la règle sur les finalités énoncées."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

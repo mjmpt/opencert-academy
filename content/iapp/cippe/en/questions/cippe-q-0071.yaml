@@ -1,0 +1,43 @@
+id: cippe-q-0071
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-3D
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A German furniture maker sends customer order data to a subsidiary in a country for which the European Commission has adopted an adequacy decision. The subsidiary processes the data on the maker's instructions."
+question: "What does the adequacy decision allow?"
+options:
+- id: a
+  text: "The transfer still needs authorisation from the German supervisory authority before it starts."
+- id: b
+  text: "The transfer is exempt from the GDPR's security and contract requirements."
+- id: c
+  text: "The transfer may take place without specific authorisation or further transfer safeguards."
+- id: d
+  text: "The transfer may proceed only if each customer gives explicit consent."
+answer:
+- c
+explanation:
+  correct: "Article 45(1) provides that a transfer is allowed when the Commission has decided that the country, territory, sector or international organisation ensures an adequate level of protection, and that such a transfer shall not require any specific authorisation. The Commission's page on adequacy says the effect is that data can flow without any further safeguard being necessary."
+  wrong:
+    a: "An adequacy decision removes the need for specific authorisation from a supervisory authority."
+    b: "Adequacy is a transfer route. The processor contract, security measures and other GDPR rules still apply to the processing."
+    d: "Explicit consent is an Article 49 derogation and is not needed where an adequacy decision covers the transfer."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - transfers on the basis of an adequacy decision
+- url: https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en
+  title: Data protection adequacy for non-EU countries, European Commission
+  checked: '2027-01-01'
+  expect:
+  - the effect of such a decision is that personal data can flow from the eu
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0117
+exam: cippe
+lang: de
+scenario: "Ein Kunde eines Mobilfunkanbieters klickt den Abmeldelink in einer Werbe-E-Mail und ergänzt: „Hören Sie auf, meine Anruf- und Surfhistorie zu nutzen, um zu entscheiden, welche Angebote Sie mir senden.“ Der Anbieter stoppt die E-Mails, hält aber das Marketingprofil des Kunden für künftige Kampagnen aktiv."
+question: "Was verlangt die DSGVO vom Anbieter?"
+options:
+- id: a
+  text: "Das Profil aktiv zu halten, wenn eine Bewertung berechtigter Interessen zeigt, dass die Angebote für den Kunden weiterhin relevant sind."
+- id: b
+  text: "Das Profil für 30 Tage pausieren, während der Widerspruch des Kunden vom Datenschutzbeauftragten geprüft wird."
+- id: c
+  text: "Die Verarbeitung der Kundendaten für Direktmarketing einschließlich des zusammenhängenden Profilings zu beenden."
+- id: d
+  text: "Nur die E-Mail-Adresse zu entfernen und den Kunden über die gespeicherte Telefonnummer weiter zu profilieren."
+explanation:
+  correct: "Artikel 21 Absatz 2 gibt der betroffenen Person das Recht, jederzeit Widerspruch gegen die Verarbeitung für Direktmarketing einzulegen, einschließlich des Profilings, das mit diesem Marketing zusammenhängt. Artikel 21 Absatz 3 bestimmt, dass die Daten nicht mehr für diese Zwecke verarbeitet werden dürfen, daher gilt keine Abwägung."
+  wrong:
+    a: "Die Abwägung gehört zu Widersprüchen nach Artikel 21 Absatz 1 auf Grundlage berechtigter Interessen. Ein Direktmarketing-Widerspruch nach Artikel 21 Absatz 2 ist absolut."
+    b: "Die DSGVO kennt keine Pause von 30 Tagen. Sobald die Person dem Direktmarketing widerspricht, muss die Verarbeitung für diesen Zweck aufhören."
+    d: "Das Löschen einer Kennung erfüllt den Widerspruch nicht. Das zusammenhängende Profiling muss ebenso aufhören wie die E-Mails."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

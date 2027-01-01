@@ -1,0 +1,24 @@
+id: cippe-q-0089
+exam: cippe
+lang: de
+scenario: "Die Kerntätigkeit eines Online-Werbeunternehmens ist das Verhaltensprofiling von Millionen Nutzern in der gesamten Union. Die Geschäftsführung fragt, ob ein DSB obligatorisch ist."
+question: "Welche Aussage ist nach Artikel 37 richtig?"
+options:
+- id: a
+  text: "Ein DSB ist nur erforderlich, wenn das Unternehmen eine Behörde ist."
+- id: b
+  text: "Ein DSB ist nur erforderlich, wenn das Unternehmen mehr als 250 Personen in der Union beschäftigt."
+- id: c
+  text: "Ein DSB ist nur erforderlich, wenn das Unternehmen Gesundheitsdaten verarbeitet."
+- id: d
+  text: "Ein DSB ist erforderlich, weil die Kerntätigkeit Menschen in großem Umfang überwacht."
+explanation:
+  correct: "Artikel 37(1)(b) verlangt einen DSB, wenn Kerntätigkeiten eine systematische regelmäßige Überwachung betroffener Personen in großem Umfang umfassen. Das Verhaltensprofiling von Millionen Nutzern erfüllt diesen Auslöser, wie der Kleinunternehmensleitfaden des EDSA mit seinem Werbebeispiel bestätigt."
+  wrong:
+    a: "Eine Behörde ist einer der Auslöser des Artikels 37. Auch private Unternehmen können verpflichtet sein, einen DSB zu benennen."
+    b: "Artikel 37 nennt keine Beschäftigtenzahl als Schwelle. Der Auslöser ist die Art der Kernverarbeitung und nicht die Zahl der Beschäftigten."
+    c: "Gesundheitsdaten sind ein Auslöser, nicht der einzige. Auch die umfangreiche Überwachung verlangt einen DSB."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

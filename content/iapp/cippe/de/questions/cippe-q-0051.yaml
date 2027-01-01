@@ -1,0 +1,24 @@
+id: cippe-q-0051
+exam: cippe
+lang: de
+scenario: "Die Rechtsabteilung einer Krankenversicherung möchte einer Kundin sechs Monate lang den Zugang zu ihrer Schadensakte verweigern, während ein Betrugsverdacht untersucht wird. Sie fügt eine Klausel in ihre Richtlinie ein, wonach Auskunftsanfragen während jeder internen Untersuchung abgelehnt werden dürfen, und verweist auf ein Schreiben einer Polizeieinheit, das sie bittet, die Akte zurückzuhalten."
+question: "Welche Aussage zur vorgeschlagenen Beschränkung ist richtig?"
+options:
+- id: a
+  text: "Die Richtlinienklausel ist wirksam, weil die Versicherung ein berechtigtes Ziel hat und die Polizei sie gebeten hat, die Akte zurückzuhalten."
+- id: b
+  text: "Die Versicherung darf den Zugang beschränken, wann immer eine öffentliche Stelle schriftlich darum bittet, ohne einschlägiges Gesetz oder eine gesetzgeberische Maßnahme."
+- id: c
+  text: "Die Kundin hat während einer Betrugsuntersuchung keine Auskunftsrechte, weil Artikel 23 sie in jedem Fall automatisch beseitigt."
+- id: d
+  text: "Eine Beschränkung braucht eine gesetzgeberische Maßnahme, ein aufgeführtes Ziel sowie Notwendigkeit und Verhältnismäßigkeit unter Achtung des Wesensgehalts der Rechte."
+explanation:
+  correct: "Artikel 23 Absatz 1 erlaubt Beschränkungen nur durch eine gesetzgeberische Maßnahme der Union oder eines Mitgliedstaats, nur für ein aufgeführtes Ziel und nur, wenn die Beschränkung den Wesensgehalt der Grundrechte achtet und in einer demokratischen Gesellschaft notwendig und verhältnismäßig ist. Artikel 23 Absatz 2 verlangt spezifische Bestimmungen in diesem Gesetz."
+  wrong:
+    a: "Eine Richtlinienklausel ist keine gesetzgeberische Maßnahme und kann daher keine Beschränkung nach Artikel 23 schaffen, und das Polizeischreiben ist kein Gesetz."
+    b: "Eine schriftliche Anfrage einer Behörde ist kein Gesetz. Die Beschränkung braucht eine gesetzliche Grundlage."
+    c: "Artikel 23 beseitigt Rechte nicht automatisch. Er erlaubt eine gesetzliche Beschränkung in Grenzen und mit Garantien."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

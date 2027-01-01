@@ -1,0 +1,24 @@
+id: cippe-q-0004
+exam: cippe
+lang: fr
+scenario: "Un éditeur de presse prévoit de publier un article fondé sur des dossiers de paie divulgués concernant un haut responsable public. L’éditeur soutient que le traitement est licite parce qu’il a un intérêt légitime et que la protection des données doit être respectée de manière absolue dans tous les cas."
+question: "Comment évaluer l’argument de l’éditeur ?"
+options:
+- id: a
+  text: "La base de l’intérêt légitime tranche la question ; dès qu’une base existe, d’autres droits ne peuvent pas la supplanter."
+- id: b
+  text: "Le caractère absolu du droit signifie que la publication est interdite dès que des données à caractère personnel sont en cause."
+- id: c
+  text: "Les droits fondamentaux ne s’appliquent jamais au journalisme, donc l’éditeur n’a besoin d’aucune analyse juridique."
+- id: d
+  text: "Le droit à la protection des données n’est pas absolu et doit être mis en balance avec la liberté d’expression et la proportionnalité."
+explanation:
+  correct: "Le considérant 4 du RGPD indique que la protection des données n’est pas un droit absolu. Le droit doit être mis en balance avec son rôle dans la société et concilié avec d’autres droits fondamentaux, y compris la liberté d’expression, conformément au principe de proportionnalité. Une base juridique est nécessaire mais ne résout pas en soi cette mise en balance."
+  wrong:
+    a: "Une base juridique autorise le traitement au seuil. Elle ne supplante pas les autres droits fondamentaux ni les principes de loyauté, de minimisation et de proportionnalité."
+    b: "Le RGPD ne traite pas la protection des données comme un droit absolu, et il reconnaît la liberté d’expression et d’information parmi les droits qu’il respecte."
+    c: "Le journalisme n’est pas hors du droit. Le RGPD comporte des dispositions spécifiques pour le traitement à des fins journalistiques, qui exigent une analyse juridique plutôt qu’une exemption de toutes les règles."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

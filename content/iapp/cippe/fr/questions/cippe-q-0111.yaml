@@ -1,0 +1,24 @@
+id: cippe-q-0111
+exam: cippe
+lang: fr
+scenario: "Un fournisseur de cloud à Francfort reçoit une ordonnance d'un tribunal américain l'obligeant à divulguer les données de compte d'un client stockées à Francfort. Le client est une société allemande."
+question: "Quelle est la première étape correcte au titre de l'article 48 du RGPD ?"
+options:
+- id: a
+  text: "Divulguer les données maintenant, car l'ordonnance est contraignante et l'article 6(1)(c) couvre le respect des obligations légales."
+- id: b
+  text: "Divulguer uniquement le nom et l'adresse de facturation de l'abonné pour tester la portée de l'ordonnance."
+- id: c
+  text: "Vérifier si un traité comme un accord d'entraide judiciaire rend l'ordonnance exécutoire, et escalader vers un conseil juridique."
+- id: d
+  text: "Demander au client son consentement pour divulguer les données au tribunal américain et poursuivre si le client accepte."
+explanation:
+  correct: "L'article 48 prévoit qu'un jugement ou une décision d'autorité d'un pays tiers exigeant une divulgation n'est exécutoire que s'il repose sur un accord international en vigueur, comme un traité d'entraide judiciaire. Un conseil juridique doit confirmer la voie avant toute divulgation."
+  wrong:
+    a: "Une ordonnance d'un pays tiers n'est pas automatiquement contraignante dans l'Union. L'article 48 exige un accord international en vigueur avant que l'ordonnance puisse être reconnue ou exécutée."
+    b: "Même une petite divulgation est une divulgation de données à caractère personnel et n'est pas un test sûr de la portée de l'ordonnance. La voie juridique doit être vérifiée d'abord."
+    d: "Le consentement du client n'est pas un raccourci valide autour de l'article 48 et peut ne pas être libre. Le fournisseur doit suivre la voie de l'accord international."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

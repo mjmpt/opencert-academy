@@ -1,0 +1,24 @@
+id: cippe-q-0122
+exam: cippe
+lang: de
+scenario: "Die Auftragsverarbeitungsvereinbarung eines Lohnabrechnungsanbieters mit seinem Kunden enthält eine allgemeine schriftliche Genehmigung für Unterauftragsverarbeiter. Der Anbieter will die Lohnberechnungen auf einen neuen Unterauftragsverarbeiter in einem anderen Mitgliedstaat verlagern und hat es dem Kunden noch nicht mitgeteilt."
+question: "Was muss der Anbieter nach Artikel 28 tun?"
+options:
+- id: a
+  text: "Er muss den Kunden über die beabsichtigte Ergänzung informieren und ihm vor der Änderung die Gelegenheit zum Widerspruch geben."
+- id: b
+  text: "Er muss vor jeder Änderung eines Unterauftragsverarbeiters eine neue, besondere schriftliche Genehmigung jedes betroffenen Kunden einholen."
+- id: c
+  text: "Er muss die Aufsichtsbehörde bitten, den neuen Unterauftragsverarbeiter im Namen des Kunden vor der Änderung zu genehmigen."
+- id: d
+  text: "Er muss die Haftung für den neuen Unterauftragsverarbeiter im Rahmen der bestehenden Vereinbarung vor der Änderung auf den Kunden übertragen."
+explanation:
+  correct: "Artikel 28 Absatz 2 erlaubt eine allgemeine schriftliche Genehmigung, aber dann muss der Auftragsverarbeiter dem Verantwortlichen jede geplante Änderung mitteilen, die einen Unterauftragsverarbeiter hinzufügt oder austauscht, und ihm die Gelegenheit zum Widerspruch geben. Dieselben Pflichten müssen dann auf den neuen Unterauftragsverarbeiter übertragen werden."
+  wrong:
+    b: "Eine allgemeine schriftliche Genehmigung ist ausdrücklich erlaubt. Die besondere Genehmigung ist der alternative Weg, keine Zusatzanforderung neben einer allgemeinen."
+    c: "Die Aufsichtsbehörde genehmigt keine einzelnen Unterauftragsverarbeiter für den Vertrag eines Verantwortlichen. Das ist Sache zwischen Verantwortlichem und Auftragsverarbeiter."
+    d: "Artikel 28 Absatz 4 hält den ursprünglichen Auftragsverarbeiter gegenüber dem Verantwortlichen für die Erfüllung durch den Unterauftragsverarbeiter voll haftbar. Die Haftung kann nicht auf den Kunden verschoben werden."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

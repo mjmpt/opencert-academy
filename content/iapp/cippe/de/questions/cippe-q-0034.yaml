@@ -1,0 +1,24 @@
+id: cippe-q-0034
+exam: cippe
+lang: de
+scenario: "Der Partner einer kleinen Architekturfirma sendet eine Projektrechnung per E-Mail an den falschen Kunden. Die Rechnung enthält Namen und Standortadressen von zwei Nachunternehmern. Die Empfänger bestätigen die Löschung, und es gibt keine Anzeichen für eine weitere Offenlegung. Die Firma entscheidet, dass die Verletzung voraussichtlich kein Risiko mit sich bringt, und meldet sie daher nicht der Aufsichtsbehörde."
+question: "Was muss die Firma nach Artikel 33 außerdem tun?"
+options:
+- id: a
+  text: "Nichts weiter, weil keine Meldung erforderlich war und der Vorfall abgeschlossen ist."
+- id: b
+  text: "Die Verletzung dokumentieren, einschließlich der Fakten, ihrer Auswirkungen und der ergriffenen Abhilfemaßnahme."
+- id: c
+  text: "Die Aufsichtsbehörde vor dem Schließen des internen Vorfallstickets um einen schriftlichen Verzicht bitten."
+- id: d
+  text: "Eine Zusammenfassung des Vorfalls zwölf Monate lang auf ihrer Website veröffentlichen."
+explanation:
+  correct: "Artikel 33(5) verlangt vom Verantwortlichen, ein Verzeichnis jeder Verletzung des Schutzes personenbezogener Daten zu führen, das den Vorfall, seine Auswirkungen und die ergriffene Abhilfemaßnahme umfasst, damit die Aufsichtsbehörde die Einhaltung überprüfen kann. Die Pflicht gilt auch dann, wenn eine Meldung nach Artikel 33(1) nicht erforderlich war, weil die Verletzung voraussichtlich kein Risiko mit sich brachte."
+  wrong:
+    a: "Das Fehlen einer Meldepflicht beseitigt nicht die Dokumentationspflicht. Artikel 33(5) verwendet das Wort jede und erfasst auch nicht meldepflichtige Verletzungen."
+    c: "Die DSGVO schafft kein Verzichtsverfahren für Verletzungsregister. Der Verantwortliche führt das Verzeichnis und kann es der Behörde auf Anfrage zeigen."
+    d: "Es gibt keine allgemeine Pflicht, eine Zusammenfassung einer Verletzung auf einer Website zu veröffentlichen. Artikel 34(3)(c) erwähnt eine öffentliche Kommunikation nur für den besonderen Fall, dass die Mitteilung an betroffene Personen einen unverhältnismäßigen Aufwand erfordern würde."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

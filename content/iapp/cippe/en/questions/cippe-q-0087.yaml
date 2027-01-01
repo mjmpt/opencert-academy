@@ -1,0 +1,38 @@
+id: cippe-q-0087
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A logistics company with 300 employees processes driver health data. Its compliance officer asks what the company must keep under Article 30."
+question: "Which statement describes the Article 30 duty?"
+options:
+- id: a
+  text: "Only processors must keep a record; controllers may rely on the privacy notice they publish."
+- id: b
+  text: "The controller must keep a written record of processing and make it available on request."
+- id: c
+  text: "The record must be filed with the supervisory authority every year."
+- id: d
+  text: "The record is required only when a data protection officer has been appointed."
+answer:
+- b
+explanation:
+  correct: "Article 30(1) requires each controller to maintain a record of processing activities with the listed content. Article 30(3) requires writing, including electronic form, and Article 30(4) requires it to be available to the supervisory authority on request."
+  wrong:
+    a: "Both controllers and processors must keep records. A privacy notice does not contain the Article 30 fields or serve as the record."
+    c: "Article 30 has no annual filing requirement. The record is kept internally and produced when the supervisory authority requests it."
+    d: "The record duty is independent of the DPO role. The small-enterprise exemption is conditional and would not cover this health data."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - each controller and, where applicable, the controller's representative, shall maintain a record
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

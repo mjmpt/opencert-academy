@@ -1,0 +1,24 @@
+id: cippe-q-0033
+exam: cippe
+lang: fr
+scenario: "Une université perd un portable chiffré contenant des copies d'examen et des numéros d'étudiants. La clé de chiffrement était conservée dans un jeton matériel séparé qui ne se trouvait pas dans le sac et ne présente aucun signe de compromission. Le délégué à la protection des données conclut que la violation n'est pas susceptible d'engendrer un risque élevé pour les étudiants. Le responsable de la scolarité demande si les étudiants doivent tout de même être informés."
+question: "Quelle est l'évaluation correcte au titre de l'article 34 ?"
+options:
+- id: a
+  text: "Les étudiants doivent être informés, car toute violation de données à caractère personnel exige une communication directe sans retard injustifié."
+- id: b
+  text: "Les étudiants doivent être informés, sauf si l'autorité de contrôle confirme par écrit que la communication est inutile."
+- id: c
+  text: "Les étudiants doivent être informés, mais l'université peut attendre l'année universitaire suivante pour envoyer l'avis."
+- id: d
+  text: "Les étudiants n'ont pas à être informés, car les données étaient chiffrées, la clé n'était pas compromise et un risque élevé est improbable."
+explanation:
+  correct: "L'article 34(1) n'exige la communication aux personnes concernées que lorsque la violation est susceptible d'engendrer un risque élevé pour leurs droits et libertés. L'article 34(3)(a) supprime aussi cette obligation lorsque des mesures de protection appropriées ont été appliquées aux données concernées, en particulier des mesures qui rendent les données incompréhensibles pour les personnes non autorisées, comme le chiffrement. Le portable était chiffré et la clé n'était pas compromise."
+  wrong:
+    a: "L'article 34 ne s'applique pas à toute violation. Il est déclenché par un risque élevé probable, et l'article 34(3) prévoit des motifs qui suppriment l'obligation."
+    b: "Le responsable du traitement évalue d'abord si la communication est requise. L'autorité de contrôle peut exiger la communication au titre de l'article 34(4), mais une confirmation écrite n'est pas la condition générale pour informer les personnes concernées."
+    c: "Même lorsque la communication est requise, l'article 34 prévoit un délai sans retard injustifié. Attendre l'année universitaire suivante ne satisferait pas la règle de délai."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0080
+exam: cippe
+lang: fr
+scenario: "Un détaillant canadien d'accessoires de vélo n'a pas de bureau dans l'UE. Son site est en anglais, mais il fait de la publicité en français et en allemand, affiche ses prix en euros et livre des commandes à des adresses de l'UE."
+question: "Quel fait étaye le mieux l'offre de biens à des personnes concernées dans l'Union au titre de l'article 3, paragraphe 2, point a) ?"
+options:
+- id: a
+  text: "Son site web peut être ouvert depuis n'importe quel État membre de l'UE sans restriction régionale."
+- id: b
+  text: "Il accepte le paiement en dollars canadiens de clients qui le contactent par courriel."
+- id: c
+  text: "Il fait de la publicité en français et en allemand et livre des commandes à des adresses de l'UE."
+- id: d
+  text: "Il utilise un nom de domaine .com et publie une page d'aide en anglais."
+explanation:
+  correct: "L'article 3, paragraphe 2, point a), s'applique à un responsable du traitement hors UE qui offre des biens ou des services à des personnes concernées dans l'Union, que le paiement soit requis ou non. Une publicité en langue locale et la livraison à des adresses de l'UE indiquent une offre dirigée."
+  wrong:
+    a: "La simple accessibilité d'un site web depuis l'Union ne suffit pas. Les lignes directrices 3/2018 du CEPD recherchent des indices que l'offre est dirigée vers des personnes dans l'Union."
+    b: "Accepter le paiement en dollars canadiens de personnes qui écrivent à la société ne montre pas que l'offre est dirigée vers des personnes concernées dans l'Union."
+    d: "Un nom de domaine mondial et une page d'aide en anglais ne montrent pas de ciblage. Les indices de langue, de monnaie, de livraison et de marketing doivent être lus ensemble."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

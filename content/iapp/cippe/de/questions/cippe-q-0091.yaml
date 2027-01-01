@@ -1,0 +1,24 @@
+id: cippe-q-0091
+exam: cippe
+lang: de
+scenario: "Eine Übersetzerin, die für eine EU-Forschungsagentur in Luxemburg arbeitet, fragt, wo sie sich über die Behandlung ihrer Einstellungsakte durch die Agentur beschweren kann. Die Agentur betreibt ihr Einstellungssystem auf einer Plattform, die ein externes IT-Unternehmen verwaltet."
+question: "Welche Stelle ist die Aufsichtsbehörde für die Verarbeitung durch die EU-Agentur?"
+options:
+- id: a
+  text: "Die Aufsichtsbehörde des Mitgliedstaats, in dem das Brüsseler Büro der Agentur liegt."
+- id: b
+  text: "Der Europäische Datenschutzausschuss, handelnd über sein Sekretariat."
+- id: c
+  text: "Der Europäische Datenschutzbeauftragte."
+- id: d
+  text: "Die Datenschutzeinheit der Europäischen Kommission."
+explanation:
+  correct: "Die Verordnung 2018/1725 macht den EDSB zur unabhängigen Aufsichtsbehörde, die überwacht, wie die Organe und Einrichtungen der Union personenbezogene Daten verarbeiten. Eine Beschwerde über die Bearbeitung der Gehaltsabrechnung durch die Agentur selbst geht an den EDSB."
+  wrong:
+    a: "Nationale Aufsichtsbehörden beaufsichtigen Verarbeitungen nach der DSGVO durch öffentliche und private Stellen in ihrem Mitgliedstaat. Die Verarbeitung durch ein EU-Organ oder eine EU-Einrichtung fällt unter die Verordnung 2018/1725, nicht unter die Behörde der Gaststadt."
+    b: "Der EDSA koordiniert nationale Behörden und gibt Leitlinien und verbindliche Entscheidungen im Kohärenzverfahren heraus. Er bearbeitet keine erstinstanzlichen Beschwerden über eine EU-Agentur."
+    d: "Die Kommission schlägt Rechtsvorschriften vor und überwacht die Anwendung auf politischer Ebene. Sie hat keine Rolle als unabhängige Aufsichtsbehörde für Beschwerden über eine EU-Agentur."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

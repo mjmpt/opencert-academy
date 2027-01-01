@@ -1,0 +1,43 @@
+id: cippe-q-0081
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A US travel app with no EU office tracks users' location and browsing while they travel in France and builds preference profiles."
+question: "Which condition of Article 3(2) is met on these facts?"
+options:
+- id: a
+  text: "The app is offered free of charge to users who are physically located in the Union."
+- id: b
+  text: "The company uses automated means to collect and store the data."
+- id: c
+  text: "The users hold passports from EU Member States."
+- id: d
+  text: "The behaviour being monitored takes place within the Union."
+answer:
+- d
+explanation:
+  correct: "Article 3(2)(b) covers monitoring of the behaviour of data subjects where that behaviour takes place within the Union. Tracking location and browsing in France meets that condition."
+  wrong:
+    a: "The scenario does not state that the app is offered free of charge to users in the Union. In any event, the monitoring limb does not depend on whether the service is paid or free. The tracking in France is the trigger."
+    b: "Automated means is a material scope question under Article 2. It does not establish territorial scope under Article 3(2)."
+    c: "Nationality is not the test. Article 3(2) looks at data subjects in the Union and, for monitoring, at where the behaviour occurs."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the monitoring of their behaviour as far as their behaviour takes place within the union
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en
+  title: Guidelines 3/2018 on the territorial scope of the GDPR (Article 3), EDPB
+  checked: '2027-01-01'
+  expect:
+  - guidelines 3/2018 on the territorial scope of the gdpr (article 3)
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

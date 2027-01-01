@@ -1,0 +1,24 @@
+id: cippe-q-0005
+exam: cippe
+lang: fr
+scenario: "Une association professionnelle prépare une réunion avec des responsables sur une proposition de mise à jour des règles de protection des données. Une nouvelle collaboratrice demande quelle institution peut déposer un projet de loi."
+question: "Quelle institution de l’UE dispose du droit d’initiative pour proposer de nouvelles lois ?"
+options:
+- id: a
+  text: "Le Parlement européen, agissant sur proposition du Conseil."
+- id: b
+  text: "La Commission européenne, qui propose les lois pour adoption par le Parlement et le Conseil."
+- id: c
+  text: "Le Conseil européen, qui adopte les propositions législatives lors de ses sommets."
+- id: d
+  text: "La Cour de justice, qui propose des règles lorsque les juridictions nationales lui renvoient des questions."
+explanation:
+  correct: "La Commission européenne est l’organe exécutif principal de l’UE et exerce son droit d’initiative pour proposer de nouvelles lois. Le Parlement et le Conseil de l’Union européenne les examinent ensuite et les adoptent."
+  wrong:
+    a: "Le Parlement adopte les lois conjointement avec le Conseil, mais il ne détient pas le droit d’initiative général pour les proposer."
+    c: "Le Conseil européen fixe l’orientation politique générale et les priorités. Il n’adopte pas de lois, sauf d’éventuelles modifications des traités."
+    d: "La Cour de justice interprète le droit de l’UE et connaît des affaires. Elle ne propose pas de législation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

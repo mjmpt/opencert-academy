@@ -1,0 +1,24 @@
+id: cippe-q-0101
+exam: cippe
+lang: fr
+scenario: "Le système de réservation d'un hôpital est exploité par un fournisseur de logiciels dans le cadre d'un contrat écrit. Un ingénieur du fournisseur utilise la liste des patients pour tester une fonctionnalité destinée à un autre client, hors des instructions de l'hôpital. Des patients subissent une détresse lorsque la liste est exposée. L'hôpital et le fournisseur sont tous deux désignés dans une demande de réparation."
+question: "Au titre de l'article 82(2), quand le fournisseur est-il responsable du dommage ?"
+options:
+- id: a
+  text: "Lorsqu'il n'a pas respecté des obligations adressées spécifiquement aux sous-traitants ou a agi hors des instructions licites du responsable du traitement."
+- id: b
+  text: "Dès qu'un responsable du traitement participe au même traitement, car la responsabilité est automatiquement partagée avec chaque fournisseur de la chaîne."
+- id: c
+  text: "Seulement lorsque l'autorité de contrôle a déjà infligé une amende au fournisseur pour le même incident."
+- id: d
+  text: "Jamais, car un sous-traitant n'est pas une personne juridique au sens de l'article 82."
+explanation:
+  correct: "L'article 82(2) rend le responsable du traitement responsable des dommages causés par un traitement violant le règlement et ne rend le sous-traitant responsable que s'il a manqué aux obligations que le règlement adresse directement aux sous-traitants, ou s'il a agi au-delà des instructions licites du responsable du traitement ou contre elles."
+  wrong:
+    b: "La responsabilité ne passe pas automatiquement à chaque fournisseur. La responsabilité du sous-traitant est déclenchée par sa propre violation des obligations de sous-traitant ou par une action hors des instructions ou contre elles."
+    c: "La réparation de l'article 82 est indépendante de l'amende administrative. Une amende antérieure n'est pas une condition d'une demande civile contre un sous-traitant."
+    d: "L'article 82(1) vise la réparation par le responsable du traitement ou le sous-traitant, et l'article 82(2) fixe expressément une règle de responsabilité pour les sous-traitants. Un sous-traitant peut être poursuivi."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

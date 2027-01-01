@@ -1,0 +1,24 @@
+id: cippe-q-0001
+exam: cippe
+lang: fr
+scenario: "Un service de bibliothèque régional rédige sa première politique de protection des données. Le responsable du service demande pourquoi la politique devrait être centrée sur un droit fondamental plutôt que sur la sécurité informatique seule."
+question: "Quelle est la principale conséquence du fait de traiter la protection des données comme un droit fondamental dans l’UE ?"
+options:
+- id: a
+  text: "Les responsables du traitement ne peuvent traiter des données à caractère personnel qu’après l’approbation de chaque nouveau système par une autorité de contrôle."
+- id: b
+  text: "Les règles de traitement protègent un droit qui doit être mis en balance avec d’autres droits."
+- id: c
+  text: "Les organisations peuvent s’appuyer sur le consentement pour chaque opération de traitement, car le consentement prouve le respect de la personne."
+- id: d
+  text: "Le droit ne s’applique qu’aux autorités publiques, car seul l’État peut porter atteinte aux droits fondamentaux."
+explanation:
+  correct: "L’article 8 de la Charte consacre le droit à la protection des données à caractère personnel, et le RGPD le met en œuvre aux articles 1 et 5. Le considérant 4 précise aussi que ce droit n’est pas absolu et doit être mis en balance avec d’autres droits fondamentaux selon le principe de proportionnalité."
+  wrong:
+    a: "Le RGPD n’exige pas d’autorisation préalable d’une autorité de contrôle pour chaque nouveau système. Les responsables du traitement évaluent eux-mêmes leur traitement et peuvent avoir besoin d’une analyse d’impact dans les cas à risque élevé, mais il ne s’agit pas d’un régime général d’approbation."
+    c: "Le consentement est l’une des différentes bases juridiques de l’article 6. Il n’est pas requis pour chaque opération de traitement, et obtenir le consentement ne prouve pas en soi que le traitement est loyal ou nécessaire."
+    d: "Le RGPD lie les entreprises privées, les organismes publics et d’autres organisations. Le droit de la Charte est mis en œuvre par des règles qui s’appliquent aux responsables du traitement en général, et pas seulement à l’État."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

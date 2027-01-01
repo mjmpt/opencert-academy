@@ -1,0 +1,24 @@
+id: cippe-q-0078
+exam: cippe
+lang: de
+scenario: "Eine US-Bundesbehörde sendet einem europäischen Cloud-Anbieter eine schriftliche Anordnung, die die Offenlegung von Kundendaten verlangt, die in Frankfurt gespeichert sind. Die Anordnung beruft sich auf US-Recht. Die Rechtsabteilung des Anbieters fragt, ob die Anordnung befolgt werden muss."
+question: "Welche Aussage gibt Artikel 48 wieder?"
+options:
+- id: a
+  text: "Die Anordnung ist in der EU automatisch vollstreckbar, weil sie von einer Behörde stammt."
+- id: b
+  text: "Die Anordnung schafft eine wirksame Ausnahme nach Artikel 49 aus öffentlichem Interesse für jede Offenlegung."
+- id: c
+  text: "Die Anordnung beseitigt die Prüfung der DSGVO, weil der Kunde US-Bürger ist."
+- id: d
+  text: "Eine Anordnung aus einem Drittland kann nur aufgrund einer geltenden internationalen Vereinbarung vollstreckt werden."
+explanation:
+  correct: "Artikel 48 bestimmt, dass ein Urteil eines Gerichts oder ein Beschluss einer Verwaltungsbehörde eines Drittlands, das oder der einem Verantwortlichen oder Auftragsverarbeiter aufgibt, personenbezogene Daten herauszugeben oder offenzulegen, nur anerkannt oder vollstreckt werden kann, wenn eine internationale Vereinbarung es trägt. Eine solche Vereinbarung kann ein Rechtshilfevertrag sein, der zwischen dem ersuchenden Land und der Union oder einem Mitgliedstaat in Kraft ist. Andere Übermittlungsgründe nach Kapitel V bleiben verfügbar."
+  wrong:
+    a: "Artikel 48 verleiht einer Anordnung aus einem Drittland keine automatische Wirkung."
+    b: "Artikel 48 ist von Artikel 49 getrennt. Eine Anordnung einer Drittlandsbehörde schafft nicht von sich aus eine Ausnahme aus öffentlichem Interesse, die im Recht der Union oder eines Mitgliedstaats anerkannt sein muss."
+    c: "Die DSGVO schützt betroffene Personen in der Union unabhängig von ihrer Staatsangehörigkeit, und Artikel 48 gilt für Verantwortliche und Auftragsverarbeiter, die der DSGVO unterliegen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

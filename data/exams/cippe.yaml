@@ -1,0 +1,71 @@
+# Facts checked on IAPP's CIPP/E certification page, exam store page, certification FAQs
+# and CIPP/E Body of Knowledge 1.3.3 on 2027-01-01.
+exams:
+  - id: cippe
+    vendor: IAPP
+    name: "Certified Information Privacy Professional/Europe"
+    code: CIPP/E
+    archetype: gov-mgmt
+    level: professional
+    version: "body of knowledge 1.3.3 effective 2025-09-01"
+    target_for_content: true
+    checked: 2027-01-01
+    version_notes: "The CIPP/E Body of Knowledge version 1.3.3 was approved on 4 March 2025 and takes effect on 1 September 2025. The exam blueprint gives minimum and maximum question counts per domain out of 90 questions: I 7-13, II 18-28, III 13-21, IV 8-18, V 8-16. The weights below are the midpoint percentages of those ranges."
+    exam_languages: [en, fr, de]
+    language_notes: "The IAPP store lists English, German and French as the CIPP/E exam languages. The IAPP certification FAQs state that the CIPP/E and CIPM exams have been translated into French and German. The CIPP/E certification page states that the French and German versions were translated from the English exam with no machine translation. Checked 2027-01-01."
+    question_count: 90
+    question_types: [multiple choice]
+    duration_minutes: 150
+    passing_score: "300 on a scale of 100 to 500"
+    aliases: ["CIPP/E", "CIPP Europe", "Certified Information Privacy Professional Europe", "IAPP CIPP/E", "European privacy certification"]
+    practice: { questions: 90, minutes: 150, scale_min: 100, scale_max: 500, pass: 300, estimated: [], note: "The exam allows 2.5 hours with a 15-minute break. The practice simulation follows the 90-question length and 150-minute limit. The scaled score is an estimate; IAPP does not publish a raw percentage that passes." }
+    price_usd: "US$550"
+    retirement: not stated
+    test_delivery: "Pearson VUE test centers or OnVUE remote proctoring"
+    sources:
+      - https://iapp.org/certify/cippe
+      - https://store.iapp.org/cipp-e-exam
+      - https://iapp.org/certify/faqs
+      - https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blte39ae9567661b3d2/IAPP_Training-CIPPE_BOK.pdf
+      - https://prod.iapp.org/media/pdf/certification/CIPP_E_EBP_2.3.0_19May2025.pdf
+      - https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blteb8b5d531fd78971/IAPP-Certification_Handbook.pdf
+    objectives_checked: 2027-01-01
+    domains:
+      - id: cippe-1
+        name: Introduction to European Data Protection
+        weight: "8-14%"
+        objectives:
+          - { id: cippe-1A, name: "Understand the origins and historical context of European data protection laws" }
+          - { id: cippe-1B, name: "Understand the roles and functions of European Union institutions" }
+          - { id: cippe-1C, name: "Understand early pieces of data protection legislation and the framework underpinning the principles of European data protection" }
+      - id: cippe-2
+        name: European Data Protection Law and Regulation
+        weight: "20-31%"
+        objectives:
+          - { id: cippe-2A, name: "Understand basic GDPR data protection concepts" }
+          - { id: cippe-2B, name: "Understand the requirements involved in maintaining the security of personal data" }
+          - { id: cippe-2C, name: "Understand data subjects' rights" }
+      - id: cippe-3
+        name: European Data Processing
+        weight: "14-23%"
+        objectives:
+          - { id: cippe-3A, name: "Understand the principles of European data processing" }
+          - { id: cippe-3B, name: "Know what constitutes a lawful processing basis" }
+          - { id: cippe-3C, name: "Understand information provision obligations" }
+          - { id: cippe-3D, name: "Understand the principles of, and the risks involved in, international data transfers" }
+      - id: cippe-4
+        name: "European Data Protection: Scope and Accountability"
+        weight: "9-20%"
+        objectives:
+          - { id: cippe-4A, name: "Understand issues related to the territorial and material scope of the GDPR" }
+          - { id: cippe-4B, name: "Understand the various accountability requirements under the GDPR" }
+          - { id: cippe-4C, name: "Understand the European data protection supervision and enforcement structure" }
+          - { id: cippe-4D, name: "Understand the consequences for GDPR violations" }
+      - id: cippe-5
+        name: Compliance with European Data Protection Law and Regulation
+        weight: "9-18%"
+        objectives:
+          - { id: cippe-5A, name: "Understand how to comply with European data protection laws and regulations in the workplace, specifically as they relate to employment relationships" }
+          - { id: cippe-5B, name: "Understand how to comply with European data protection laws and regulations related to surveillance activities" }
+          - { id: cippe-5C, name: "Understand how to comply with European data protection laws and regulations related to direct marketing" }
+          - { id: cippe-5D, name: "Understand how to comply with European data protection laws and regulations related to internet technology and communications" }

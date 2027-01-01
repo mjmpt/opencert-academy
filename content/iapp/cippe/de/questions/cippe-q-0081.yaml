@@ -1,0 +1,24 @@
+id: cippe-q-0081
+exam: cippe
+lang: de
+scenario: "Eine US-Reise-App ohne Büro in der EU verfolgt Standort und Surfverhalten der Nutzer, während diese in Frankreich reisen, und bildet Vorliebenprofile."
+question: "Welche Bedingung des Artikels 3(2) ist nach diesem Sachverhalt erfüllt?"
+options:
+- id: a
+  text: "Die App wird Nutzern, die sich körperlich in der Union befinden, kostenlos angeboten."
+- id: b
+  text: "Das Unternehmen nutzt automatisierte Mittel, um die Daten zu erheben und zu speichern."
+- id: c
+  text: "Die Nutzer besitzen Pässe von EU-Mitgliedstaaten."
+- id: d
+  text: "Das beobachtete Verhalten findet innerhalb der Union statt."
+explanation:
+  correct: "Artikel 3(2)(b) erfasst die Beobachtung des Verhaltens betroffener Personen, wenn dieses Verhalten innerhalb der Union stattfindet. Die Verfolgung von Standort und Surfverhalten in Frankreich erfüllt diese Bedingung."
+  wrong:
+    a: "Der Sachverhalt sagt nicht, dass die App Nutzern in der Union kostenlos angeboten wird. Ohnehin hängt die Alternative der Beobachtung nicht davon ab, ob der Dienst bezahlt ist oder kostenlos. Die Verfolgung in Frankreich ist der Auslöser."
+    b: "Automatisierte Mittel sind eine Frage des sachlichen Anwendungsbereichs nach Artikel 2. Sie begründen keinen räumlichen Anwendungsbereich nach Artikel 3(2)."
+    c: "Die Staatsangehörigkeit ist nicht die Prüfung. Artikel 3(2) stellt auf betroffene Personen in der Union ab und bei der Beobachtung darauf, wo das Verhalten stattfindet."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

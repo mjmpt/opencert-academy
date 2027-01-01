@@ -1,0 +1,24 @@
+id: cippe-q-0069
+exam: cippe
+lang: de
+scenario: "Eine Fitness-App hat Mitgliederdaten zwei Jahre lang auf der Grundlage verarbeitet, dass Mitglieder den Nutzungsbedingungen zugestimmt haben. Ein Schreiben einer Aufsichtsbehörde stellt die Rechtsgrundlage infrage. Die Produktmanagerin entwirft einen neuen Datenschutzhinweis, der angibt, die App stütze sich auf berechtigte Interessen, und ergänzt ein Cookie-Banner."
+question: "Was erreicht der neue Hinweis?"
+options:
+- id: a
+  text: "Er kann die Transparenzpflicht erfüllen, aber jeder Zweck braucht weiterhin eine Grundlage nach Artikel 6."
+- id: b
+  text: "Er macht die Verarbeitung ab dem Tag rechtmäßig, an dem der neue Hinweis veröffentlicht wird."
+- id: c
+  text: "Er ersetzt die Pflicht, ein Verzeichnis der Verarbeitungstätigkeiten für die App zu führen."
+- id: d
+  text: "Er wandelt die früheren Nutzungsbedingungen in eine wirksame Einwilligung für jeden Zweck um."
+explanation:
+  correct: "Artikel 5(1)(a) nennt Rechtmäßigkeit, Treu und Glauben und Transparenz als getrennte Anforderungen, und Artikel 13(1)(c) verlangt, dass der Hinweis die Rechtsgrundlage nennt. Ein Hinweis beschreibt die Grundlage; er schafft keine. Der Verantwortliche muss bestimmen, welcher Grund nach Artikel 6(1) für jeden Zweck gilt, und die Einhaltung nachweisen können."
+  wrong:
+    b: "Die Veröffentlichung eines Hinweises liefert keine Rechtsgrundlage. Der Verantwortliche muss sich auf einen der Gründe nach Artikel 6(1) stützen, und der Hinweis muss ihn zutreffend beschreiben."
+    c: "Artikel 30 verlangt Verzeichnisse der Verarbeitungstätigkeiten. Ein Datenschutzhinweis ist eine Mitteilung an betroffene Personen, kein Ersatz für das Verzeichnis."
+    d: "Eine Einwilligung muss freiwillig, bestimmt, informiert und unmissverständlich sein. Die allgemeine Zustimmung zu Nutzungsbedingungen ist keine Einwilligung für neue Zwecke, und ein Hinweis kann sie nicht rückwirkend umwandeln."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

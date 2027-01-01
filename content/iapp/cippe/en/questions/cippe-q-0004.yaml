@@ -1,0 +1,39 @@
+id: cippe-q-0004
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-1A
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A newspaper publisher plans to publish a story based on leaked payroll records about a senior public official. The publisher argues that the processing is lawful because it has a legitimate interest and that data protection must be obeyed absolutely in every case."
+question: "How should the publisher's argument be assessed?"
+options:
+- id: a
+  text: "The legitimate interest basis settles the question; once a basis exists, other rights cannot outweigh it."
+- id: b
+  text: "The absolute nature of the right means publication is prohibited whenever personal data is involved."
+- id: c
+  text: "Fundamental rights never apply to journalism, so the publisher needs no legal analysis."
+- id: d
+  text: "The right to data protection is not absolute and must be balanced against freedom of expression and proportionality."
+answer:
+- d
+explanation:
+  correct: "Recital 4 of the GDPR says data protection is not an absolute right. The right has to be weighed against its role in society and balanced against other fundamental rights, including freedom of expression, in accordance with proportionality. A lawful basis is necessary but does not by itself resolve that balance."
+  wrong:
+    a: "A lawful basis authorises processing at the threshold. It does not override other fundamental rights or the principles of fairness, minimisation and proportionality."
+    b: "The GDPR does not treat data protection as an absolute right, and it recognises freedom of expression and information among the rights it respects."
+    c: "Journalism is not outside the law. The GDPR includes specific provisions for processing for journalistic purposes, which require a legal analysis rather than an exemption from all rules."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - this regulation protects fundamental rights and freedoms of natural persons
+  - this regulation lays down rules relating to the protection of natural persons
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

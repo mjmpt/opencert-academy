@@ -1,0 +1,24 @@
+id: cippe-q-0004
+exam: cippe
+lang: de
+scenario: "Ein Zeitungsverlag plant eine Geschichte auf der Grundlage durchgesickerter Entgeltunterlagen über eine hohe Beamtin. Der Verlag argumentiert, die Verarbeitung sei rechtmäßig, weil er ein berechtigtes Interesse habe, und der Datenschutz müsse in jedem Fall absolut befolgt werden."
+question: "Wie ist das Argument des Verlags zu bewerten?"
+options:
+- id: a
+  text: "Die Grundlage des berechtigten Interesses entscheidet die Frage; sobald eine Grundlage besteht, können andere Rechte sie nicht überwiegen."
+- id: b
+  text: "Die absolute Natur des Rechts bedeutet, dass eine Veröffentlichung verboten ist, sobald personenbezogene Daten betroffen sind."
+- id: c
+  text: "Grundrechte gelten nie für Journalismus, daher braucht der Verlag keine rechtliche Analyse."
+- id: d
+  text: "Das Recht auf Datenschutz ist nicht schrankenlos und muss mit der Meinungsfreiheit und der Verhältnismäßigkeit abgewogen werden."
+explanation:
+  correct: "Erwägungsgrund 4 der DSGVO sagt, dass der Datenschutz kein absolutes Recht ist. Das Recht muss mit seiner Rolle in der Gesellschaft abgewogen und nach dem Grundsatz der Verhältnismäßigkeit mit anderen Grundrechten einschließlich der Meinungsfreiheit in Einklang gebracht werden. Eine Rechtsgrundlage ist notwendig, entscheidet aber diese Abwägung nicht allein."
+  wrong:
+    a: "Eine Rechtsgrundlage erlaubt die Verarbeitung an der Schwelle. Sie überlagert nicht andere Grundrechte oder die Grundsätze von Treu und Glauben, Minimierung und Verhältnismäßigkeit."
+    b: "Die DSGVO behandelt den Datenschutz nicht als absolutes Recht und erkennt die Freiheit der Meinungsäußerung und der Information unter den Rechten an, die sie achtet."
+    c: "Journalismus steht nicht außerhalb des Gesetzes. Die DSGVO enthält besondere Bestimmungen für die Verarbeitung zu journalistischen Zwecken, die eine rechtliche Analyse verlangen und keine Befreiung von allen Regeln."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

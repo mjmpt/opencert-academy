@@ -1,0 +1,24 @@
+id: cippe-q-0124
+exam: cippe
+lang: de
+scenario: "Ein europäisches E-Commerce-Unternehmen lädt eine gehashte Liste von 20.000 Kunden-E-Mail-Adressen auf eine Social-Media-Plattform hoch, um eine Custom Audience für einen Sommerverkauf zu bilden. Den Kunden wurde in der Datenschutzinformation E-Mail-Marketing mitgeteilt, aber nicht die Weitergabe von Daten an die Plattform."
+question: "Welche Aussage ist korrekt?"
+options:
+- id: a
+  text: "Das Hashen der E-Mail-Adressen macht die Liste anonym, daher fällt der Upload völlig aus dem Anwendungsbereich der DSGVO."
+- id: b
+  text: "Die Plattform ist alleiniger Verantwortlicher für die Zielgruppe und trägt alle Transparenzpflichten gegenüber den Kunden."
+- id: c
+  text: "Die gehashte Liste bleibt personenbezogene Daten, und das Unternehmen braucht weiterhin eine Grundlage, eine Information und eine Rollenanalyse."
+- id: d
+  text: "Custom Audiences sind von der Einwilligung befreit, weil die Plattform die Datensätze in ihrem eigenen System abgleicht."
+explanation:
+  correct: "Hashing ist Pseudonymisierung nach Artikel 4 Absatz 5, nicht Anonymisierung, solange das Unternehmen die Originaladressen hält und die Plattform den Hash einem Konto zuordnen kann. Das Unternehmen braucht eine Rechtsgrundlage für den Upload, muss Kunden über die Weitergabe informieren und analysieren, ob es gemeinsam Verantwortlicher mit der Plattform ist."
+  wrong:
+    a: "Ein Hash macht die Liste nicht anonym, wenn die Originaladressen existieren und ein Abgleich möglich ist. Die DSGVO gilt weiterhin."
+    b: "Die EDSA-Leitlinien zum Targeting von Nutzern sozialer Medien untersuchen die gemeinsame Verantwortlichkeit zwischen Plattform und Targeter. Die Plattform ist nicht automatisch alleiniger Verantwortlicher."
+    d: "Es gibt keine Ausnahme für Custom Audiences. Das Hochladen und Abgleichen von Kundendaten braucht eine Rechtsgrundlage und Transparenz."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

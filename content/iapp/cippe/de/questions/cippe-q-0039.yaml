@@ -1,0 +1,24 @@
+id: cippe-q-0039
+exam: cippe
+lang: de
+scenario: "Eine Wohltätigkeitsorganisation plant, die Spenderverwaltung an einen neuen Anbieter auszulagern. Die Beschaffungsleitung schlägt vor, den Standardvertrag des Anbieters zu unterzeichnen, weil er ein Sicherheitszertifikat und eine Vertraulichkeitsklausel enthält. Niemand hat geprüft, wo der Anbieter Daten speichert, welche Unterauftragnehmer er nutzt oder wie er die Löschung am Vertragsende handhabt."
+question: "Welche Handlung gibt die Pflicht des Verantwortlichen nach Artikel 28 vor der Unterschrift am besten wieder?"
+options:
+- id: a
+  text: "Den Vertrag unterzeichnen, weil ein Sicherheitszertifikat die Pflichten des Verantwortlichen auf den Anbieter überträgt."
+- id: b
+  text: "Prüfen, dass der Anbieter ausreichende Garantien bietet, und einen schriftlichen Vertrag mit den Pflichten nach Artikel 28(3) abschließen."
+- id: c
+  text: "Sich auf das Sicherheitszertifikat und die Vertraulichkeitsklausel des Anbieters als ausreichende Garantien verlassen und ohne weitere Prüfungen unterzeichnen."
+- id: d
+  text: "Den Anbieter der Aufsichtsbehörde melden und vor der Auswahl eines Lieferanten auf Anleitung warten."
+explanation:
+  correct: "Artikel 28(1) verlangt vom Verantwortlichen, nur Auftragsverarbeiter zu nutzen, deren Garantien stark genug sind, um geeignete technische und organisatorische Maßnahmen zu tragen. Artikel 28(3) verlangt dann einen schriftlichen Vertrag, der Gegenstand, Dauer, Art und Zweck, Datenarten, betroffene Personen und die konkreten Pflichten des Auftragsverarbeiters festlegt. Die Sorgfaltsprüfung zu Speicherung, Unterauftragsverarbeitern und Löschung ist Teil dieser Prüfung."
+  wrong:
+    a: "Ein Zertifikat überträgt die Pflichten des Verantwortlichen nicht auf den Anbieter. Der Verantwortliche bleibt dafür verantwortlich, einen Auftragsverarbeiter mit ausreichenden Garantien zu wählen und den Vertrag zu schließen."
+    c: "Ein Sicherheitszertifikat und eine Vertraulichkeitsklausel sind für sich genommen keine ausreichenden Garantien nach Artikel 28(1) und ersetzen keine Sorgfaltsprüfung zu Speicherung, Unterauftragsverarbeitern und Löschung."
+    d: "Es besteht keine Pflicht, einen potenziellen Lieferanten vor der Auswahl der Aufsichtsbehörde zu melden. Die Pflicht des Verantwortlichen ist, die Sorgfaltsprüfung durchzuführen und die Pflichten ordnungsgemäß vertraglich zu regeln."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0026
+exam: cippe
+lang: de
+scenario: "Eine Fruchtbarkeitsklinik möchte früheren Patientinnen eine Umfrage zu Behandlungserfahrungen senden. Die Klinik will sich für die Umfrage und für die Verarbeitung der Gesundheitsdaten in den Antworten auf eine Einwilligung stützen."
+question: "Was muss die Klinik feststellen, um die Gesundheitsdaten rechtmäßig zu verarbeiten?"
+options:
+- id: a
+  text: "Nur die ausdrückliche Einwilligung, weil Gesundheitsdaten nach der DSGVO auf keinem anderen rechtlichen Weg verarbeitet werden dürfen."
+- id: b
+  text: "Nur eine Abwägung berechtigter Interessen, weil die Umfrage freiwillig ist."
+- id: c
+  text: "Einen Vertrag mit jeder Patientin, weil die Umfrage eine den früheren Patientinnen angebotene Leistung ist."
+- id: d
+  text: "Eine gültige Rechtsgrundlage nach Artikel 6 und eine getrennte Bedingung nach Artikel 9 Absatz 2, die eine ausdrückliche Einwilligung sein kann."
+explanation:
+  correct: "Gesundheitsdaten sind eine besondere Kategorie nach Artikel 9 Absatz 1. Die Klinik braucht eine Rechtsgrundlage nach Artikel 6 und eine getrennte Bedingung nach Artikel 9 Absatz 2. Die ausdrückliche Einwilligung nach Artikel 9 Absatz 2 Buchstabe a kann die Bedingung liefern, doch sie steht zusätzlich zur Rechtsgrundlage nach Artikel 6."
+  wrong:
+    a: "Die ausdrückliche Einwilligung ist eine Bedingung nach Artikel 9 Absatz 2 unter mehreren. Gesundheitsdaten können auf anderen Bedingungen verarbeitet werden, etwa Arbeitsmedizin oder Forschung nach Artikel 89 Absatz 1, wo das Recht sie stützt."
+    b: "Berechtigte Interessen sind eine Rechtsgrundlage nach Artikel 6. Sie erfüllen Artikel 9 nicht, daher braucht die Klinik weiterhin eine Bedingung nach Artikel 9 Absatz 2."
+    c: "Vertragserforderlichkeit ist eine Rechtsgrundlage nach Artikel 6. Sie hebt das Verbot für Gesundheitsdaten nach Artikel 9 nicht auf."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

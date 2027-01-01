@@ -1,0 +1,24 @@
+id: cippe-q-0113
+exam: cippe
+lang: de
+scenario: "Eine Bäckerei mit 80 Beschäftigten möchte Fingerabdruck-Zeiterfassung, um Stempelfälschung zu verhindern. Ein Ausweissystem ist bereits vorhanden, und nationales Recht erlaubt keine biometrische Zeiterfassung."
+question: "Was ist der beste Rat zum Fingerabdruckvorschlag?"
+options:
+- id: a
+  text: "Mit ausdrücklichen Einwilligungsformularen fortfahren, die bei der Einstellung unterschrieben werden, weil die ausdrückliche Einwilligung eine Bedingung nach Artikel 9 ist, die biometrische Verarbeitung immer erlaubt."
+- id: b
+  text: "Das Ausweissystem nutzen; Fingerabdruckvorlagen sind besondere Kategorien personenbezogener Daten, und die Bedingung nach Artikel 9 sowie die Erforderlichkeit sind nicht erfüllt."
+- id: c
+  text: "Fortfahren, weil die Zeiterfassung zur Erfüllung des Arbeitsvertrags erforderlich ist und der Arbeitgeber die Methode festlegen kann."
+- id: d
+  text: "Fortfahren, wenn die Vorlagen verschlüsselt und nach jeder Schicht gelöscht werden."
+explanation:
+  correct: "Eine Fingerabdruckvorlage zur eindeutigen Identifizierung ist ein biometrisches Datum nach Artikel 9. Ohne nationales Recht, das sie erlaubt, und mit einem milderen Ausweissystem ist dem Arbeitgeber eine Bedingung nach Artikel 9 und der Nachweis der Erforderlichkeit verwehrt."
+  wrong:
+    a: "Die ausdrückliche Einwilligung ist eine Bedingung nach Artikel 9, aber sie ist im Arbeitsverhältnis unzuverlässig und nationales Recht kann biometrische Verarbeitung beschränken. Sie erlaubt die Verarbeitung nicht immer."
+    c: "Die Vertragsgrundlage hebt das Verbot nach Artikel 9 nicht auf, und der Arbeitgeber kann keine biometrische Methode vorschreiben, wenn ein Ausweissystem denselben Zeiterfassungszweck erreicht."
+    d: "Verschlüsselung und Löschung senken das Sicherheitsrisiko, liefern aber keine Bedingung nach Artikel 9 und machen die Verarbeitung nicht erforderlich."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

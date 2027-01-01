@@ -1,0 +1,24 @@
+id: cippe-q-0059
+exam: cippe
+lang: de
+scenario: "Ein neuer Compliance-Analyst erstellt ein Verarbeitungsverzeichnis für eine Tierklinik. Für jede Tätigkeit hat das Verzeichnis eine Spalte für die Rechtsgrundlage."
+question: "Welche Liste nennt die sechs Rechtsgrundlagen in Artikel 6(1)?"
+options:
+- id: a
+  text: "Einwilligung, Vertrag, rechtliche Verpflichtung, lebenswichtige Interessen, öffentliche Aufgabe, berechtigte Interessen."
+- id: b
+  text: "Einwilligung, Vertrag, rechtliche Verpflichtung, lebenswichtige Interessen, öffentliche Aufgabe, Forschungszwecke."
+- id: c
+  text: "Einwilligung, Vertrag, rechtliche Verpflichtung, kommerzielles Interesse, öffentliche Aufgabe, berechtigte Interessen."
+- id: d
+  text: "Einwilligung, Vertrag, behördliche Anfrage, lebenswichtige Interessen, öffentliche Aufgabe, berechtigte Interessen."
+explanation:
+  correct: "Artikel 6(1) nennt Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, lebenswichtige Interessen, Aufgaben im öffentlichen Interesse oder Ausübung öffentlicher Gewalt und berechtigte Interessen. Die Themenseite des EDSA beschreibt dieselben sechs Grundlagen."
+  wrong:
+    b: "Forschungszwecke sind keine Rechtsgrundlage. Forschung kann die Zweckvereinbarkeit und Bedingungen nach Artikel 9 beeinflussen, ist aber nicht eine der sechs."
+    c: "Ein kommerzielles Interesse ist keine eigenständige Grundlage. Ein kommerzielles Ziel muss als berechtigtes Interesse mit einer Abwägung geprüft werden."
+    d: "Eine behördliche Anfrage ist für sich keine Grundlage. Wo eine rechtliche Verpflichtung gilt, muss sie durch Unions- oder nationales Recht festgelegt sein und den Verantwortlichen binden."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

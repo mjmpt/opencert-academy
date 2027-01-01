@@ -1,0 +1,24 @@
+id: cippe-q-0104
+exam: cippe
+lang: de
+scenario: "Ein Logistikunternehmen bewahrt jede Personalakte 20 Jahre nach dem Ausscheiden eines Beschäftigten auf, einschließlich vollständiger ärztlicher Bescheinigungen und alter Bewerbungsformulare, weil eine Führungskraft sagt, eines Tages könnte ein Anspruch auftauchen. Das Unternehmen hat keinen schriftlichen Aufbewahrungsplan."
+question: "Welche Änderung bringt die Personalakten am besten mit dem Grundsatz der Speicherbegrenzung in Einklang?"
+options:
+- id: a
+  text: "Jede Akte behalten, aber Unterlagen, die älter als zehn Jahre sind, in günstigeren verschlüsselten Speicher verschieben, damit nichts verloren geht."
+- id: b
+  text: "Alle Akten unbegrenzt behalten, wenn der Beschäftigte im Austrittsgespräch ein Einwilligungsformular unterschreibt."
+- id: c
+  text: "Unterlagenspezifische Aufbewahrungsauslöser festlegen, nur das behalten, was ein gesetzliches Minimum oder ein laufender Anspruch verlangt, und den Rest löschen oder anonymisieren."
+- id: d
+  text: "Alle HR-Unterlagen sofort mit Ende der Beschäftigung vernichten, einschließlich Entgelt- und Steuerunterlagen."
+explanation:
+  correct: "Die Speicherbegrenzung verlangt, dass Daten in einer Form aufbewahrt werden, die die Identifizierung nicht länger als nötig ermöglicht. Ein Plan für jede Unterlage verknüpft jede Akte mit einem gesetzlichen Minimum oder einer Anspruchsfrist und entfernt dann den Rest."
+  wrong:
+    a: "Günstigerer Speicher ändert die Aufbewahrungsfrist nicht. Alles 20 Jahre zu behalten scheitert weiterhin am Grundsatz der Speicherbegrenzung."
+    b: "Die Einwilligung verlängert die Speicherung nicht unbegrenzt, und eine Einwilligung beim Austritt ist in einem Arbeitsverhältnis schwach. Die Aufbewahrungsfrist braucht weiterhin eine rechtliche oder betriebliche Rechtfertigung."
+    d: "Einige Unterlagen, etwa Entgelt- und Steuerunterlagen, müssen für gesetzliche Fristen aufbewahrt werden. Die sofortige Vernichtung würde diese Pflichten verletzen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

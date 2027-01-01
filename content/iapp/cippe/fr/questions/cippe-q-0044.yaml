@@ -1,0 +1,24 @@
+id: cippe-q-0044
+exam: cippe
+lang: fr
+scenario: "Un client d’un opérateur de télécommunications envoie par courriel une demande d’accès depuis une adresse électronique nouvellement créée, en demandant une copie des relevés d’appels d’un numéro associé au compte. Le compte est enregistré sous une autre adresse électronique et le message ne contient aucun numéro de compte."
+question: "Que peut faire le responsable du traitement avant de répondre?"
+options:
+- id: a
+  text: "Refuser définitivement la demande, car l’expéditeur ne peut pas être identifié à partir de la seule adresse électronique."
+- id: b
+  text: "Demander les informations supplémentaires nécessaires pour confirmer l’identité, puis répondre une fois l’identité établie."
+- id: c
+  text: "Demander à l’expéditeur une copie complète de son passeport et une facture de services publics dans tous les cas, quelles que soient les circonstances."
+- id: d
+  text: "Répondre à la demande malgré tout, car le droit d’accès ne dépend pas de l’identité du demandeur."
+explanation:
+  correct: "L’article 12, paragraphe 6, permet au responsable du traitement, lorsqu’il a des doutes raisonnables sur l’identité, de demander les informations supplémentaires nécessaires pour la confirmer. Une demande envoyée depuis une adresse électronique non reconnue au sujet d’un compte enregistré ailleurs crée ce doute raisonnable; le responsable du traitement peut donc vérifier avant de répondre."
+  wrong:
+    a: "Le refus n’est pas la première étape. Le responsable du traitement peut demander des informations pour confirmer l’identité avant de décider."
+    c: "Le responsable du traitement ne peut demander que les informations nécessaires pour confirmer l’identité, pas un ensemble fixe de documents dans tous les cas."
+    d: "L’identité compte. L’article 12, paragraphe 6, existe pour que le responsable du traitement puisse rattacher une demande à une personne concernée avant de divulguer des données à caractère personnel."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

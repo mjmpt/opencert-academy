@@ -1,0 +1,24 @@
+id: cippe-q-0065
+exam: cippe
+lang: fr
+scenario: "Une clinique dentaire collecte sur une tablette à l'accueil le nom, la date de naissance, le numéro d'assurance et les antécédents médicaux d'un nouveau patient. La clinique publie sa notice de confidentialité sous forme de PDF sur son site web."
+question: "Au titre de l'article 13, quand la clinique doit-elle fournir au patient les informations requises ?"
+options:
+- id: a
+  text: "Uniquement si le patient demande ensuite à la clinique une copie de la notice."
+- id: b
+  text: "Au moment où la clinique obtient les données à caractère personnel du patient."
+- id: c
+  text: "Dans le mois suivant le premier rendez-vous du patient à la clinique."
+- id: d
+  text: "Lorsque la clinique communique pour la première fois le dossier du patient à un assureur."
+explanation:
+  correct: "L'article 13(1) s'applique lorsque les données à caractère personnel sont collectées auprès de la personne concernée et exige que le responsable du traitement fournisse les informations au moment où les données sont obtenues. Un PDF sur le site web n'est pas disponible au point de collecte, la clinique doit donc placer la notice sur la tablette avant que le patient valide le formulaire."
+  wrong:
+    a: "Le droit d'être informé est fourni de manière proactive. Une demande ultérieure est traitée au titre du droit d'accès de l'article 15 et ne remplace pas l'obligation de l'article 13."
+    c: "Le délai d'un mois appartient à l'article 14 pour les données non obtenues auprès de la personne, et aux réponses au titre de l'article 12(3). La collecte directe n'ouvre aucun délai de grâce d'un mois."
+    d: "La communication à un assureur est un événement ultérieur. Le déclencheur de la première divulgation de l'article 14(3)(c) s'applique à la collecte indirecte, pas aux données collectées directement auprès du patient."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0083
+exam: cippe
+lang: fr
+scenario: "Un groupe dentaire régional est interrogé par un hôpital partenaire sur les preuves de sa gouvernance RGPD. Le responsable du cabinet propose de publier sur le site du groupe une déclaration indiquant qu'il respecte le RGPD."
+question: "Quelle étape démontre le mieux la responsabilité au titre des articles 5, paragraphe 2, et 24 ?"
+options:
+- id: a
+  text: "Publier une déclaration de confidentialité indiquant que la société respecte le RGPD."
+- id: b
+  text: "Conserver des registres des mesures prises, attribuer des responsables et les réexaminer régulièrement."
+- id: c
+  text: "Demander au sous-traitant de signer une déclaration acceptant toute responsabilité en cas de violation."
+- id: d
+  text: "Adopter une certification et la considérer comme la preuve d'une conformité complète."
+explanation:
+  correct: "L'article 5, paragraphe 2, rend le responsable du traitement responsable de la conformité et capable de la démontrer. L'article 24 exige des mesures appropriées et un réexamen, de sorte que les registres, les responsables et le réexamen périodique sont la preuve de l'obligation."
+  wrong:
+    a: "Une déclaration de confidentialité soutient la transparence. Elle ne montre pas quelles mesures techniques et organisationnelles le responsable du traitement a mises en place."
+    c: "Le responsable du traitement reste responsable au titre de l'article 24. Un contrat de sous-traitance peut répartir les tâches mais ne peut pas transférer la responsabilité du responsable du traitement."
+    d: "La certification peut être utilisée comme élément de preuve de la conformité au titre de l'article 24, paragraphe 3. Elle n'est pas la preuve d'une conformité complète."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

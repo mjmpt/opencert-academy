@@ -1,0 +1,24 @@
+id: cippe-q-0124
+exam: cippe
+lang: fr
+scenario: "Une société européenne de commerce électronique téléverse une liste hachée de 20,000 adresses e-mail de clients sur une plateforme de médias sociaux pour constituer une audience personnalisée en vue d'une vente d'été. Les clients ont été informés de la prospection par e-mail dans l'information sur la protection des données, mais pas du partage de données avec la plateforme."
+question: "Quelle affirmation est correcte ?"
+options:
+- id: a
+  text: "Le hachage des adresses e-mail rend la liste anonyme, le téléversement échappe donc entièrement au champ du RGPD."
+- id: b
+  text: "La plateforme est seule responsable du traitement pour l'audience et porte toutes les obligations de transparence envers les clients."
+- id: c
+  text: "La liste hachée reste une donnée à caractère personnel, et la société a encore besoin d'une base, d'une information et d'une analyse des rôles."
+- id: d
+  text: "Les audiences personnalisées sont exemptées de consentement parce que la plateforme associe les enregistrements dans son propre système."
+explanation:
+  correct: "Le hachage est une pseudonymisation au titre de l'article 4, paragraphe 5, pas une anonymisation, tant que la société détient les adresses d'origine et que la plateforme peut associer le hachage à un compte. La société a besoin d'une base juridique pour le téléversement, doit informer les clients du partage et doit analyser si elle agit comme responsable conjointe du traitement avec la plateforme."
+  wrong:
+    a: "Un hachage ne rend pas la liste anonyme lorsque les adresses d'origine existent et que l'association est possible. Le RGPD s'applique toujours."
+    b: "Les lignes directrices du CEPD sur le ciblage des utilisateurs des médias sociaux examinent la responsabilité conjointe entre la plateforme et la partie qui cible. La plateforme n'est pas automatiquement la seule responsable du traitement."
+    d: "Il n'existe pas d'exemption pour les audiences personnalisées. Le téléversement et l'association de données clients ont besoin d'une base juridique et de transparence."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

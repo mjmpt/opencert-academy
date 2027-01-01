@@ -1,0 +1,43 @@
+id: cippe-q-0040
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A courier company receives a subject access request by email on 3 March. The privacy mailbox is short staffed and the request touches four systems, including archived delivery scans. The request handler asks when the company must respond and whether it can take longer."
+question: "What does the GDPR require for the response period?"
+options:
+- id: a
+  text: "The company must respond within 14 days of receipt and cannot extend the period, even when the request covers several systems."
+- id: b
+  text: "The company must respond within one month of receipt, extendable by two further months for complex requests with reasons given in time."
+- id: c
+  text: "The company must respond within one month of receipt and may extend by one further month without explaining the delay to the requester."
+- id: d
+  text: "The company must respond within three months of receipt in every case, because a request that touches archived systems is complex by nature."
+answer:
+- b
+explanation:
+  correct: "Article 12(3) sets one month from receipt of the request and allows an extension of two further months for complex or numerous requests, provided the person is told within the first month with reasons. The EDPB guide for small business gives the same one-month rule and says to tell the person within that month if more time is needed."
+  wrong:
+    a: "The GDPR period is one month, not 14 days, and it can be extended when the request is complex or repeated."
+    c: "The extension is two further months, not one, and the controller must give reasons within the first month."
+    d: "Three months is not automatic. An extension depends on complexity or number of requests and requires notice within the first month."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the data subject shall have the right to obtain from the controller confirmation"
+- url: https://www.edpb.europa.eu/sme/be-compliant/respect-individuals-rights_en
+  title: "Respect individuals' rights, EDPB data protection guide for small business"
+  checked: '2027-01-01'
+  expect:
+  - "the data controller is under an obligation to respond to requests of data subjects"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0079
+exam: cippe
+lang: de
+scenario: "Ein Softwareunternehmen für Logistik aus Singapur betreibt ein Supportbüro mit zwei Personen in Lyon. Die Beschäftigten beantworten Kundentickets, setzen Konten zurück und nutzen dieselbe Produktionsdatenbank, die in Singapur gehostet wird."
+question: "Gilt die DSGVO für die Verarbeitung, die über das Büro in Lyon erfolgt?"
+options:
+- id: a
+  text: "Nein, weil die Verarbeitung auf Servern außerhalb der Europäischen Union stattfindet."
+- id: b
+  text: "Ja, weil die Verarbeitung im Kontext der Tätigkeiten des Büros in Lyon erfolgt."
+- id: c
+  text: "Nein, weil ein kleines Supportbüro keine stabile Einrichtung im Sinne von Artikel 3 ist."
+- id: d
+  text: "Ja, aber nur, wenn die Kunden Staatsangehörige eines EU-Mitgliedstaats sind."
+explanation:
+  correct: "Artikel 3(1) gilt, wenn die Verarbeitung zu dem gehört, was eine Niederlassung in der Union tut, gleichgültig, wo die Verarbeitung selbst stattfindet. Ein stabiles Büro, das tatsächliche Supporttätigkeit ausübt, kann eine Niederlassung sein."
+  wrong:
+    a: "Der Standort der Server ist nicht entscheidend. Artikel 3(1) fragt, ob die Verarbeitung im Kontext der Tätigkeiten einer Niederlassung in der Union erfolgt."
+    c: "Größe und Rechtsform sind nicht entscheidend. Stabile Einrichtungen mit echter Tätigkeit können eine Niederlassung begründen, und ein kleines Büro kann ausreichen."
+    d: "Artikel 3(1) hängt nicht von der Staatsangehörigkeit der Kunden ab. Artikel 3(2) stellt darauf ab, ob sich betroffene Personen in der Union befinden, nicht auf die Staatsangehörigkeit."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

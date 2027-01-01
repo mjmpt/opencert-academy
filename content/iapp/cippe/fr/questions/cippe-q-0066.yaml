@@ -1,0 +1,24 @@
+id: cippe-q-0066
+exam: cippe
+lang: fr
+scenario: "Un détaillant de vélos reçoit d'une cliente un courriel demandant quelles données à caractère personnel la société détient à son sujet et comment elles sont utilisées. La demande arrive le 3 mars et l'équipe du support demande combien de temps elle a pour répondre."
+question: "Quel calendrier satisfait l'article 12 pour répondre à cette demande ?"
+options:
+- id: a
+  text: "Répondre dans un délai de trois mois, car la cliente est informée de la complexité seulement lorsque la réponse est envoyée."
+- id: b
+  text: "Répondre dans un délai de deux semaines, car la demande est arrivée par courriel et non par écrit."
+- id: c
+  text: "Répondre sans retard injustifié et dans un délai d'un mois, avec une prolongation possible de deux mois pour les demandes complexes ou nombreuses."
+- id: d
+  text: "Répondre dans un délai d'un mois uniquement si la cliente prouve d'abord son identité par une copie de son passeport."
+explanation:
+  correct: "L'article 12(3) exige que le responsable du traitement indique ce qu'il a fait à la suite d'une demande, sans délai et au plus tard un mois après sa réception. Le délai peut être prolongé de deux mois supplémentaires lorsque des demandes complexes ou nombreuses le justifient, et le responsable du traitement doit informer la personne dans le premier mois et motiver sa décision."
+  wrong:
+    a: "Un mois plus deux mois supplémentaires peuvent totaliser trois mois, la durée n'est donc pas le défaut. L'option a échoue parce qu'elle n'exige pas que le responsable du traitement informe la cliente de la prolongation dans le mois suivant la réception et motive le retard."
+    b: "L'article 12 ne raccourcit pas le délai pour une demande envoyée par courriel. Lorsque la demande est présentée sous forme électronique, la réponse doit être fournie par voie électronique lorsque c'est possible."
+    d: "L'article 12(6) permet au responsable du traitement de demander des informations supplémentaires pour confirmer l'identité uniquement lorsqu'il a des doutes raisonnables. Ce n'est pas une condition préalable universelle, et un doute ne supprime pas le délai d'un mois."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

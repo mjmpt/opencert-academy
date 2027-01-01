@@ -1,0 +1,24 @@
+id: cippe-q-0037
+exam: cippe
+lang: de
+scenario: "Eine Kette von Zahnkliniken beauftragt ein Zahlungsabwicklungsunternehmen mit der Bearbeitung von Terminanzahlungen. Die Kliniken legen den Zweck fest, wählen die Felder und genehmigen die Patienteninformation. Das Zahlungsunternehmen nutzt später dieselben Patientenkontaktdaten ohne Weisung, um eine Marketingliste für einen Dentalversicherungsmakler aufzubauen, der ihm dafür ein Entgelt zahlt. Das Beschaffungsteam der Kliniken bezeichnet das Unternehmen im Vertrag als Auftragsverarbeiter."
+question: "Wie ist das Zahlungsunternehmen für die Marketingliste zu behandeln?"
+options:
+- id: a
+  text: "Als Auftragsverarbeiter, weil der Vertrag diese Bezeichnung verwendet und die Kliniken die Felder gewählt haben."
+- id: b
+  text: "Als Auftragsverarbeiter, weil es die Daten von den Kliniken erhalten und nicht selbst erhoben hat."
+- id: c
+  text: "Als Verantwortlicher für die Marketingnutzung, weil es Zweck und Mittel dieser Verarbeitung bestimmt."
+- id: d
+  text: "Als gemeinsamer Verantwortlicher mit den Kliniken für jede Nutzung der Daten, weil beide denselben Datensatz verarbeiten."
+explanation:
+  correct: "Artikel 4(7) definiert den Verantwortlichen danach, wer Zwecke und Mittel bestimmt. Artikel 28(10) stellt fest, dass ein Auftragsverarbeiter, der die Zwecke und Mittel der Verarbeitung bestimmt, für diese Verarbeitung als Verantwortlicher gilt. Für die Marketingliste setzt das Zahlungsunternehmen ohne Weisung einen eigenen Zweck und ist daher für diese Nutzung Verantwortlicher, unabhängig von der Bezeichnung im Vertrag."
+  wrong:
+    a: "Eine Vertragsbezeichnung entscheidet nicht über die Rolle. Das Unternehmen ist Auftragsverarbeiter für den Einzahlungsdienst, den es auf Weisung betreibt, verlässt diese Rolle aber, wenn es für die Marketingliste einen eigenen Zweck festlegt."
+    b: "Daten von einer anderen Organisation zu erhalten macht eine Partei nicht zum Auftragsverarbeiter. Die Frage ist, ob sie im Auftrag des Verantwortlichen oder für eigene Zwecke verarbeitet."
+    d: "Gemeinsame Verantwortung verlangt, dass zwei oder mehr Verantwortliche Zweck und Mittel gemeinsam bestimmen. Die Kliniken haben die Marketingliste oder ihren Verkauf an den Versicherungsmakler nicht gestaltet, daher ist die Marketingnutzung keine Vereinbarung über gemeinsame Verantwortung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

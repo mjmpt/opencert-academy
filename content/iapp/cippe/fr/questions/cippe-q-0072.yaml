@@ -1,0 +1,24 @@
+id: cippe-q-0072
+exam: cippe
+lang: fr
+scenario: "Un éditeur néerlandais envoie des données d'abonnés à un sous-traitant à Toronto. Le sous-traitant prévoit qu'une équipe de support située dans un pays hors de l'EEE ouvre les enregistrements à distance."
+question: "Quelle affirmation décrit la position du chapitre V pour l'accès de l'équipe de support ?"
+options:
+- id: a
+  text: "Les transferts ultérieurs et l'accès à distance depuis un pays tiers doivent aussi satisfaire le chapitre V."
+- id: b
+  text: "Le chapitre V s'applique uniquement au premier transfert vers Toronto."
+- id: c
+  text: "L'accès à distance n'est pas un transfert car aucune donnée n'est envoyée par transfert de fichier."
+- id: d
+  text: "Le chapitre V s'applique uniquement lorsque les données sont stockées hors de l'EEE."
+explanation:
+  correct: "L'article 44 applique le chapitre V aux transferts et inclut expressément les transferts ultérieurs d'un pays tiers vers un autre pays tiers. Les trois critères cumulatifs du guide du CEPD pour les petites entreprises couvrent la mise à disposition de données à caractère personnel à une autre organisation hors de l'EEE, l'accès à distance par une équipe de support d'un pays tiers relève donc du chapitre V."
+  wrong:
+    b: "L'article 44 couvre les transferts ultérieurs et la mise à disposition de données à une autre organisation, pas seulement le premier transfert."
+    c: "Les critères du CEPD incluent la communication par transmission ou toute autre mise à disposition de données à caractère personnel. Un transfert de fichier n'est pas requis."
+    d: "Le lieu de stockage n'est pas le test. L'accès aux données depuis un pays tiers suffit à déclencher le chapitre V."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

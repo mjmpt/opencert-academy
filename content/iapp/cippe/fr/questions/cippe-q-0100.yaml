@@ -1,0 +1,24 @@
+id: cippe-q-0100
+exam: cippe
+lang: fr
+scenario: "Un grand assureur dont le chiffre d'affaires mondial annuel total atteint 600 millions d'EUR pour l'exercice précédent est déclaré coupable d'une violation des principes de base du traitement au titre de l'article 5. L'autorité de contrôle décide d'infliger l'amende maximale permise pour cette violation."
+question: "Quelle est l'amende administrative maximale pour cette violation ?"
+options:
+- id: a
+  text: "20 millions d'EUR, parce que le montant fixe est le seul plafond dont dispose l'autorité."
+- id: b
+  text: "44 millions d'EUR, parce que l'autorité ajoute le montant fixe de 20 millions d'EUR à 4 pour cent du chiffre d'affaires."
+- id: c
+  text: "24 millions d'EUR, parce que 4 pour cent de 600 millions d'EUR dépassent le montant fixe de 20 millions d'EUR."
+- id: d
+  text: "60 millions d'EUR, parce que l'autorité applique un taux de 10 pour cent au chiffre d'affaires mondial."
+explanation:
+  correct: "Une violation des principes de base de l'article 5 relève de l'article 83(5), dont le plafond est le montant le plus élevé entre 20 millions d'EUR et 4 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent. Quatre pour cent de 600 millions d'EUR font 24 millions d'EUR, ce qui dépasse le montant fixe."
+  wrong:
+    a: "L'article 83(5) applique un test du montant le plus élevé. L'autorité doit comparer le montant fixe au pourcentage du chiffre d'affaires, et 24 millions d'EUR dépassent 20 millions d'EUR."
+    b: "L'article 83(5) retient le chiffre le plus élevé, pas la somme du montant fixe et du pourcentage. Additionner 20 millions d'EUR à 24 millions d'EUR n'est pas le test."
+    d: "Le RGPD ne contient aucun plafond de 10 pour cent du chiffre d'affaires. L'article 83(5) utilise 4 pour cent et l'article 83(4) utilise 2 pour cent."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

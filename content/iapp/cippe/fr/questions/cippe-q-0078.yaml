@@ -1,0 +1,24 @@
+id: cippe-q-0078
+exam: cippe
+lang: fr
+scenario: "Une agence fédérale américaine envoie à un fournisseur de cloud européen une ordonnance écrite exigeant la communication des données d'un client stockées à Francfort. L'ordonnance invoque le droit américain. L'équipe juridique du fournisseur demande si l'ordonnance doit être respectée."
+question: "Quelle affirmation reflète l'article 48 ?"
+options:
+- id: a
+  text: "L'ordonnance est automatiquement exécutoire dans l'Union européenne car elle émane d'une autorité publique."
+- id: b
+  text: "L'ordonnance crée une dérogation valide d'intérêt public de l'article 49 pour toute communication."
+- id: c
+  text: "L'ordonnance supprime la nécessité de vérifier le RGPD car le client est un citoyen américain."
+- id: d
+  text: "Une ordonnance d'un pays tiers ne peut être exécutée que dans le cadre d'un accord international en vigueur."
+explanation:
+  correct: "L'article 48 prévoit qu'un jugement d'une cour ou d'un tribunal, ou une décision d'une autorité administrative d'un pays tiers, qui ordonne à un responsable du traitement ou à un sous-traitant de remettre ou de révéler des données à caractère personnel, ne peut être reconnu ou exécuté que lorsqu'un accord international le soutient. Un tel accord peut être un traité d'entraide judiciaire, en vigueur entre le pays demandeur et l'Union ou un État membre. D'autres motifs de transfert du chapitre V restent disponibles."
+  wrong:
+    a: "L'article 48 ne donne pas d'effet automatique à une ordonnance d'un pays tiers."
+    b: "L'article 48 est distinct de l'article 49. Une ordonnance d'une autorité d'un pays tiers ne crée pas en soi une dérogation d'intérêt public, qui doit être reconnue par le droit de l'Union ou d'un État membre."
+    c: "Le RGPD protège les personnes concernées dans l'Union indépendamment de leur nationalité, et l'article 48 s'applique aux responsables du traitement et aux sous-traitants soumis au RGPD."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

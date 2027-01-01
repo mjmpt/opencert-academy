@@ -608,5 +608,20 @@
   "US$575 for ISACA members, US$760 for nonmembers": {
     "es": "US$575 para miembros de ISACA, US$760 para no miembros",
     "ja": "ISACA 会員 US$575、非会員 US$760"
+  },
+  "body of knowledge 1.3.3 effective 2025-09-01": {
+    "*": "BoK 1.3.3 (2025-09-01)"
+  },
+  "300 on a scale of 100 to 500": {
+    "es": "300 en una escala de 100 a 500",
+    "fr": "300 sur une échelle de 100 à 500",
+    "de": "300 auf einer Skala von 100 bis 500",
+    "pt-br": "300 em uma escala de 100 a 500",
+    "ja": "100～500 の換算スコアで 300 点"
+  },
+  "Pearson VUE test centers or OnVUE remote proctoring": {
+    "fr": "centres de test Pearson VUE ou surveillance à distance OnVUE",
+    "de": "Pearson-VUE-Testzentren oder OnVUE-Fernüberwachung",
+    "es": "centros de pruebas Pearson VUE o supervisión remota OnVUE"
   }
 }

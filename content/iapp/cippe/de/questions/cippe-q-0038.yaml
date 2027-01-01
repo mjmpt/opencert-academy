@@ -1,0 +1,24 @@
+id: cippe-q-0038
+exam: cippe
+lang: de
+scenario: "Ein deutscher Hersteller speichert HR-Daten in einem EU-Rechenzentrum, das von einem Softwareanbieter mit Hauptsitz in den USA betrieben wird. Die Supportingenieure des Anbieters in Indien können remote auf die HR-Datensätze zugreifen, um Tickets zu lösen. Der Vertrag enthält die EU-Standardvertragsklauseln des Anbieters für Übermittlungen, aber keine Verarbeitungsbedingungen nach Artikel 28."
+question: "Welche Aussage beschreibt am besten, was der Hersteller einrichten muss?"
+options:
+- id: a
+  text: "Einen Auftragsverarbeitungsvertrag nach Artikel 28 für den Supportzugriff sowie eine Bewertung des Bestimmungslands und ergänzende Maßnahmen."
+- id: b
+  text: "Allein einen Auftragsverarbeitungsvertrag nach Artikel 28, weil die HR-Datensätze selbst in einem Rechenzentrum in der EU gespeichert bleiben."
+- id: c
+  text: "Allein Standardvertragsklauseln, weil ein Übermittlungswerkzeug die Notwendigkeit eines separaten Auftragsverarbeitungsvertrags beseitigt."
+- id: d
+  text: "Allein die Sicherheitszertifizierung des Anbieters, weil der Anbieter als Auftragsverarbeiter und nicht als Verantwortlicher handelt."
+explanation:
+  correct: "Der Anbieter verarbeitet HR-Daten im Namen des Herstellers, daher verlangt Artikel 28 einen Auftragsverarbeitungsvertrag mit den Pflichten aus Artikel 28(3). Der Fernzugriff von Supportpersonal in Indien macht die Daten für eine Organisation außerhalb des EWR verfügbar, daher gilt auch Kapitel V. Die Standardvertragsklauseln des Anbieters liefern bereits das Übermittlungswerkzeug, aber der Exporteur muss weiterhin das Recht des Bestimmungslands bewerten und bei Bedarf ergänzende Maßnahmen hinzufügen."
+  wrong:
+    b: "Die Datenbank in der EU zu halten klärt die Übermittlungsfrage nicht, wenn Supportpersonal außerhalb des EWR auf die Datensätze zugreifen kann. Der Auftragsverarbeitungsvertrag ist erforderlich, und ebenso ein Übermittlungsmechanismus."
+    c: "Standardvertragsklauseln regeln die Übermittlungsbedingung nach Kapitel V. Sie legen dem Anbieter nicht die Verarbeitungspflichten nach Artikel 28(3) anstelle eines Auftragsverarbeitungsvertrags auf."
+    d: "Eine Sicherheitszertifizierung ist höchstens ein Element des Nachweises der Einhaltung. Sie liefert weder den Vertrag nach Artikel 28 noch das Übermittlungswerkzeug nach Kapitel V."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

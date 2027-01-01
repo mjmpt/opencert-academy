@@ -1,0 +1,24 @@
+id: cippe-q-0052
+exam: cippe
+lang: de
+scenario: "Eine regionale Buchhandlung hat Kundennamen, Lieferadressen und Bestellhistorien erhoben, um Onlinebestellungen abzuwickeln. Der Marketingleiter schlägt nun vor, dieselben Datensätze zu nutzen, um ein Modell zu trainieren, das jedem Kunden Bücher empfiehlt, und fragt, ob die ursprüngliche Erhebung die neue Nutzung deckt."
+question: "Was muss die Buchhandlung bewerten, bevor sie die Bestellhistorien für das Empfehlungsmodell nutzt?"
+options:
+- id: a
+  text: "Ob die Kunden mit ihren letzten Bestellungen zufrieden sind und den Laden Freunden empfehlen würden."
+- id: b
+  text: "Ob das Modell die Kosten jeder Marketing-E-Mail senkt und die Antwortraten der Kampagnen erhöht."
+- id: c
+  text: "Ob der neue Zweck mit dem Zweck vereinbar ist, für den die Daten erhoben wurden."
+- id: d
+  text: "Ob das Empfehlungsmodell in der Europäischen Union gehostet und von Beschäftigten aufgerufen werden kann."
+explanation:
+  correct: "Artikel 5(1)(b) verlangt, dass Daten nur für festgelegte, eindeutige und rechtmäßige Zwecke erhoben werden und jede spätere Verarbeitung mit ihnen vereinbar bleiben muss. Artikel 6(4) nennt die Faktoren für die Vereinbarkeitsprüfung, darunter die Verbindung zwischen den Zwecken, den Kontext, die Art der Daten, die Folgen und die Garantien."
+  wrong:
+    a: "Kundenzufriedenheit ist kommerziell nützlich, aber nicht der rechtliche Maßstab. Die Frage ist, ob die neue Nutzung zum ursprünglichen Zweck passt."
+    b: "Kosten sind kein Faktor der Vereinbarkeitsprüfung. Eine günstigere Kampagne macht einen unvereinbaren Zweck nicht rechtmäßig."
+    d: "Der Hostingort wirft getrennte Fragen zu Sicherheit und Übermittlungen auf. Er beantwortet nicht, ob der neue Zweck erlaubt ist."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

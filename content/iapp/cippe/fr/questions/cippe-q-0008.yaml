@@ -1,0 +1,24 @@
+id: cippe-q-0008
+exam: cippe
+lang: fr
+scenario: "Une employée d’une agence de l’UE se plaint que l’agence a partagé son évaluation de performance avec un contractant sans base juridique appropriée. Elle demande à sa représentante syndicale quel régulateur peut enquêter sur l’agence."
+question: "Quel organe supervise le traitement des données à caractère personnel par l’agence ?"
+options:
+- id: a
+  text: "L’autorité de contrôle de l’État membre où l’agence a son bureau."
+- id: b
+  text: "Le Comité européen de la protection des données, parce qu’il coordonne toute la protection des données de l’UE."
+- id: c
+  text: "La Commission européenne, parce qu’elle est l’organe exécutif principal de l’Union."
+- id: d
+  text: "Le Contrôleur européen de la protection des données, au titre du règlement 2018/1725."
+explanation:
+  correct: "Le règlement 2018/1725 s’applique au traitement par les institutions, organes, bureaux et agences de l’UE. Il établit le Contrôleur européen de la protection des données comme autorité de contrôle indépendante chargée de surveiller ce traitement."
+  wrong:
+    a: "Les autorités de contrôle nationales supervisent les responsables du traitement et les sous-traitants dans leur État membre au titre du RGPD. Elles ne supervisent pas les institutions et agences de l’UE."
+    b: "Le Comité européen de la protection des données assure une application cohérente entre les autorités nationales et conseille la Commission. Il n’est pas le superviseur quotidien d’une agence de l’UE en particulier."
+    c: "La Commission est l’organe exécutif principal de l’UE, mais elle n’est pas l’autorité de contrôle indépendante des institutions de l’UE. L’EDPS exerce ce rôle."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

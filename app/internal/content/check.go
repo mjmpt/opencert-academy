@@ -88,6 +88,10 @@ var AllowedSourceDomains = []string{
 	"docs.sigstore.dev", "falco.org", "kubernetes-sigs.github.io", "trivy.dev", "netfilter.org", "slsa.dev", "spdx.dev",
 	// FinOps Foundation framework, exam and FOCUS specification pages used by the FOCP track.
 	"finops.org",
+	// IAPP certification, exam store and FAQ pages used by the CIPP/E track.
+	"iapp.org",
+	// Council of Europe and European Court of Human Rights pages used by the CIPP/E track.
+	"coe.int",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course

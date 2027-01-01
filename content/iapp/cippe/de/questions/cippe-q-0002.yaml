@@ -1,0 +1,24 @@
+id: cippe-q-0002
+exam: cippe
+lang: de
+scenario: "Ein Hotel installiert Kameras in einer Umkleidekabine für Beschäftigte und führt außerdem eine Tabelle über Krankheitsabwesenheiten. Der Betriebsrat spricht beide Themen in derselben Sitzung an."
+question: "Welche Aussage trennt die durch die Kameras und die Tabelle berührten Rechte der Charta korrekt?"
+options:
+- id: a
+  text: "Artikel 7 schützt personenbezogene Daten, während Artikel 8 das Privat- und Familienleben schützt."
+- id: b
+  text: "Artikel 7 und Artikel 8 gelten beide nur für öffentliche Stellen."
+- id: c
+  text: "Artikel 7 schützt das Privatleben; Artikel 8 schützt personenbezogene Daten."
+- id: d
+  text: "Artikel 8 schützt das Privat- und Familienleben, während Artikel 7 nur für elektronische Kommunikation gilt."
+explanation:
+  correct: "Artikel 7 der Charta schützt die Achtung des Privat- und Familienlebens, der Wohnung und der Kommunikation. Artikel 8 schützt getrennt das Recht auf Schutz personenbezogener Daten. Die Kameras berühren das Privatleben, und die Krankheitstabelle berührt den Datenschutz."
+  wrong:
+    a: "Das vertauscht die beiden Artikel. Artikel 7 deckt das Privat- und Familienleben, Artikel 8 die personenbezogenen Daten."
+    b: "Die Rechte der Charta gelten für EU-Organe und für Mitgliedstaaten im Anwendungsbereich des EU-Rechts. Die DSGVO setzt das Datenschutzrecht auch für private Verantwortliche um."
+    d: "Artikel 8 ist der Datenschutzartikel, nicht der Artikel zum Privat- und Familienleben. Artikel 7 ist nicht auf elektronische Kommunikation beschränkt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

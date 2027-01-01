@@ -1,0 +1,24 @@
+id: cippe-q-0046
+exam: cippe
+lang: fr
+scenario: "Un client d’une jardinerie reçoit un courriel promotionnel chaque semaine depuis l’achat d’une tondeuse. Il répond à un courriel en demandant à l’entreprise de cesser toute prospection et de ne plus jamais le contacter à des fins publicitaires."
+question: "Que doit faire la jardinerie?"
+options:
+- id: a
+  text: "Réaliser une mise en balance entre ses intérêts de prospection et ceux du client avant de statuer sur la demande."
+- id: b
+  text: "Continuer à envoyer des offres pour des produits similaires mais cesser les offres pour des produits sans lien avec le jardinage."
+- id: c
+  text: "Cesser de traiter ses données à des fins de prospection directe, y compris le profilage associé, sans mise en balance."
+- id: d
+  text: "Lui demander de payer des frais administratifs avant que l’opposition soit traitée et que son dossier soit mis à jour."
+explanation:
+  correct: "L’article 21, paragraphes 2 et 3, accorde un droit absolu d’opposition au traitement à des fins de prospection directe, y compris au profilage lié à celle-ci. Dès que la personne s’oppose, les données ne doivent plus être traitées pour cette finalité, sans mise en balance ni frais."
+  wrong:
+    a: "La mise en balance s’applique aux oppositions au titre de l’article 21, paragraphe 1, pour un traitement fondé sur une mission d’intérêt public ou l’intérêt légitime, pas à la prospection directe."
+    b: "Une opposition met fin à la prospection en général; le responsable du traitement ne peut pas poursuivre avec des offres similaires."
+    d: "Le responsable du traitement ne peut pas facturer des frais pour traiter l’opposition."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

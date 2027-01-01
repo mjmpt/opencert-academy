@@ -1,0 +1,24 @@
+id: cippe-q-0105
+exam: cippe
+lang: de
+scenario: "Der betriebsärztliche Dienst eines Krankenhauses sendet eine Arbeitsunfähigkeitsbescheinigung über eine Rückenverletzung einer Pflegekraft an die Personalabteilung. Die Personalabteilung möchte die Gesundheitsangabe in der Hauptpersonalakte erfassen und fragt, welche Bedingung nach Artikel 9 die Verarbeitung erlaubt."
+question: "Welche Bedingung nach Artikel 9 passt am besten zu dieser Verarbeitung?"
+options:
+- id: a
+  text: "Eine Pflicht aus Arbeitsrecht oder Tarifvertrag, die die Verarbeitung mit Garantien erlaubt, nach Artikel 9(2)(b)."
+- id: b
+  text: "Allein die ausdrückliche Einwilligung der Beschäftigten, weil die ausdrückliche Einwilligung das Verbot besonderer Kategorien nach Artikel 9 immer übergeht."
+- id: c
+  text: "Die berechtigten Interessen des Arbeitgebers, weil Krankheitszeiten die Schichtplanung betreffen."
+- id: d
+  text: "Die Vertragsgrundlage, weil Gesundheitsdaten zur Erfüllung jedes Arbeitsvertrags erforderlich sind."
+explanation:
+  correct: "Gesundheitsdaten sind eine besondere Kategorie. Artikel 9(2)(b) erlaubt eine Verarbeitung, die für Pflichten im Bereich Beschäftigung, soziale Sicherheit oder Sozialschutz erforderlich ist, wenn Unions- oder mitgliedstaatliches Recht oder ein Tarifvertrag mit Garantien sie erlaubt. Die Organisation muss dieses Gesetz oder diesen Tarifvertrag benennen."
+  wrong:
+    b: "Die ausdrückliche Einwilligung ist eine Bedingung nach Artikel 9, aber sie ist in einem Arbeitsverhältnis unzuverlässig und übergeht das Verbot nicht in jedem Fall. Nationales Recht kann sie ebenfalls beschränken."
+    c: "Berechtigte Interessen sind eine Grundlage nach Artikel 6 und liefern keine Bedingung nach Artikel 9 für Gesundheitsdaten."
+    d: "Der Vertrag ist eine Grundlage nach Artikel 6 und hebt das Verbot nach Artikel 9 nicht auf. Nicht jeder Arbeitsvertrag verlangt Gesundheitsdaten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

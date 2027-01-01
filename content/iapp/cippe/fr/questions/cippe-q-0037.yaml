@@ -1,0 +1,24 @@
+id: cippe-q-0037
+exam: cippe
+lang: fr
+scenario: "Une chaîne de cliniques dentaires engage une société de traitement des paiements pour gérer les acomptes de rendez-vous. Les cliniques fixent la finalité, choisissent les champs et approuvent l'avis aux patients. La société de paiement utilise ensuite les mêmes coordonnées de patients, sans instructions, pour constituer une liste marketing destinée à un courtier en assurance dentaire qui la rémunère. L'équipe des achats des cliniques qualifie la société de sous-traitant dans le contrat."
+question: "Comment la société de paiement doit-elle être qualifiée pour la liste marketing ?"
+options:
+- id: a
+  text: "Comme un sous-traitant, car le contrat utilise cette étiquette et les cliniques ont choisi les champs."
+- id: b
+  text: "Comme un sous-traitant, car elle a reçu les données des cliniques au lieu de les collecter directement."
+- id: c
+  text: "Comme un responsable du traitement pour l'usage marketing, car elle détermine la finalité et les moyens de ce traitement."
+- id: d
+  text: "Comme un responsable conjoint du traitement avec les cliniques pour chaque usage des données, car les deux traitent le même ensemble de données."
+explanation:
+  correct: "L'article 4(7) définit le responsable du traitement par celui qui détermine les finalités et les moyens. L'article 28(10) énonce qu'un sous-traitant qui détermine les finalités et les moyens du traitement est considéré comme responsable du traitement pour ce traitement. Pour la liste marketing, la société de paiement fixe sa propre finalité sans instructions : elle est donc responsable du traitement pour cet usage, quelle que soit l'étiquette du contrat."
+  wrong:
+    a: "L'étiquette d'un contrat ne décide pas du rôle. La société est sous-traitant pour le service d'acomptes qu'elle exécute sur instructions, mais elle sort de ce rôle lorsqu'elle fixe sa propre finalité pour la liste marketing."
+    b: "Recevoir des données d'une autre organisation ne fait pas d'une partie un sous-traitant. La question est de savoir si elle traite pour le compte du responsable du traitement ou pour sa propre finalité."
+    d: "La responsabilité conjointe exige que deux responsables du traitement ou plus déterminent conjointement la finalité et les moyens. Les cliniques n'ont pas façonné la liste marketing ni sa vente au courtier en assurance, l'usage marketing n'est donc pas un arrangement de responsables conjoints."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

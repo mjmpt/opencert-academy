@@ -1,0 +1,24 @@
+id: cippe-q-0098
+exam: cippe
+lang: fr
+scenario: "Une autorité constate qu'un détaillant, dans un ensemble lié d'opérations de traitement, a manqué à son obligation de transparence, à sa règle de conservation et à ses mesures de sécurité. Les violations relèvent de parties différentes de l'article 83."
+question: "Comment l'article 83(3) limite-t-il l'amende totale ?"
+options:
+- id: a
+  text: "L'autorité additionne le maximum de chaque violation et inflige la somme."
+- id: b
+  text: "L'autorité applique seulement le maximum le plus bas et ignore les autres violations."
+- id: c
+  text: "L'autorité inflige une amende par violation, chacune plafonnée au niveau supérieur."
+- id: d
+  text: "Le total ne peut dépasser le montant fixé pour la violation la plus grave."
+explanation:
+  correct: "L'article 83(3) dispose que, lorsqu'un responsable du traitement ou un sous-traitant viole intentionnellement ou par négligence plusieurs dispositions pour les mêmes opérations de traitement ou des opérations liées, le montant total de l'amende administrative ne peut dépasser le montant fixé pour la violation la plus grave."
+  wrong:
+    a: "L'article 83(3) empêche d'empiler les plafonds pour des opérations liées. Le total est plafonné par la violation la plus grave, pas par la somme de chaque maximum."
+    b: "L'autorité évalue tout de même les violations au titre de l'article 83(2). L'article 83(3) fixe un plafond ; il n'oblige pas l'autorité à ignorer les autres violations."
+    c: "L'article 83(3) traite les opérations liées comme un total unique plafonné. Il ne crée pas d'amendes distinctes au niveau supérieur pour chaque violation."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

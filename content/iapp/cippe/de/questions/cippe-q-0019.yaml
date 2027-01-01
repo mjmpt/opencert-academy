@@ -1,0 +1,24 @@
+id: cippe-q-0019
+exam: cippe
+lang: de
+scenario: "Ein Elektronikhersteller muss der nationalen Arbeitsaufsicht Statistiken über Arbeitsunfälle melden. Nationales Recht verlangt, dass der Arbeitgeber die Diagnose jedes verletzten Beschäftigten erfasst, und legt Garantien für die Verarbeitung fest."
+question: "Welche Bedingung nach Artikel 9 Absatz 2 stützt die Erfassung der Diagnosen am besten?"
+options:
+- id: a
+  text: "Ausdrückliche Einwilligung jedes verletzten Beschäftigten, weil Gesundheitsdaten immer eine Einwilligung erfordern."
+- id: b
+  text: "Berechtigte Interessen des Arbeitgebers, weil die Sicherheitsmeldung Unfälle verringert."
+- id: c
+  text: "Beschäftigungsrechtliche Pflichten, die durch nationales Recht mit Garantien gestattet sind."
+- id: d
+  text: "Lebenswichtige Interessen, weil ein Arbeitsunfall ein medizinischer Notfall werden kann."
+explanation:
+  correct: "Artikel 9 Absatz 2 Buchstabe b erfasst die Verarbeitung, die zur Erfüllung von Pflichten und Rechten aus dem Beschäftigungsrecht, der sozialen Sicherheit oder dem Sozialschutz erforderlich ist, wenn das Recht der Union oder eines Mitgliedstaats oder eine Tarifvereinbarung sie mit Garantien gestattet. Die gesetzliche Unfallmeldung passt zu diesem Weg, zusätzlich zu einer Rechtsgrundlage nach Artikel 6."
+  wrong:
+    a: "Die ausdrückliche Einwilligung ist ein Weg nach Artikel 9 Absatz 2 Buchstabe a, nicht der einzige. Verlangt das Gesetz die Erfassung der Diagnose, passt die Einwilligung nicht."
+    b: "Berechtigte Interessen sind eine Rechtsgrundlage nach Artikel 6, keine Bedingung nach Artikel 9. Sie können das Verbot nach Artikel 9 nicht allein aufheben."
+    d: "Lebenswichtige Interessen nach Artikel 9 Absatz 2 Buchstabe c gelten, wenn die Person körperlich oder rechtlich nicht in der Lage ist, einzuwilligen. Die Erfassung einer Diagnose für einen gesetzlichen Bericht ist diese Lage nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

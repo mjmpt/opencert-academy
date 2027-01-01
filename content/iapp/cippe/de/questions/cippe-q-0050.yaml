@@ -1,0 +1,24 @@
+id: cippe-q-0050
+exam: cippe
+lang: de
+scenario: "Eine Sprachlern-App bietet ihren Dienst Kindern direkt auf der Grundlage einer Einwilligung nach Artikel 6 Absatz 1 Buchstabe a an. Sie ist in mehreren Mitgliedstaaten tätig und möchte einen Anmeldeablauf für alle Nutzer von 13 bis 17 Jahren."
+question: "Welcher Ansatz entspricht Artikel 8?"
+options:
+- id: a
+  text: "Das Standardalter auf 16 setzen, das niedrigere Alter jedes Mitgliedstaats prüfen und unterhalb dieses Alters die Einwilligung der Eltern überprüfen."
+- id: b
+  text: "Jeden Nutzer unter 18 als Kind behandeln und in jedem Mitgliedstaat, in dem die App angeboten wird, eine überprüfte Einwilligung der Eltern verlangen."
+- id: c
+  text: "Die selbst erklärte Einwilligung jedes Nutzers ab 13 Jahren akzeptieren, weil 13 das von der DSGVO festgelegte Mindestalter ist."
+- id: d
+  text: "Das Kind auf dem Bildschirm bestätigen lassen, dass ein Elternteil zustimmt, ohne weitere Überprüfung der Identität des Elternteils."
+explanation:
+  correct: "Artikel 8 legt 16 als Standardalter für die Einwilligung zu Diensten der Informationsgesellschaft fest, die einem Kind direkt angeboten werden. Die Mitgliedstaaten können es senken, aber nicht unter 13, und der Verantwortliche muss angemessene Anstrengungen unternehmen, um die Einwilligung der Eltern unterhalb des anwendbaren Alters zu überprüfen."
+  wrong:
+    b: "Artikel 8 verwendet 16 als Standard, nicht 18, und die Mitgliedstaaten können ein niedrigeres Alter festlegen."
+    c: "13 ist das niedrigste Alter, das ein Mitgliedstaat einführen darf, kein EU-weites Einwilligungsalter für alle Kinder."
+    d: "Artikel 8 Absatz 2 verlangt angemessene Anstrengungen zur Überprüfung der Einwilligung der Eltern, sodass eine Selbstbestätigung nicht genügt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

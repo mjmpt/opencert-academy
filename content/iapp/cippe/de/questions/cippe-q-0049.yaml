@@ -1,0 +1,24 @@
+id: cippe-q-0049
+exam: cippe
+lang: de
+scenario: "Ein Streamingdienst fügt bei der Anmeldung einen Einwilligungsbildschirm hinzu. Er bittet Kunden, ein Kästchen anzukreuzen, mit dem sie den Nutzungsbedingungen, der Datenschutzmitteilung und der Nutzung ihrer Sehhistorie für personalisierte Werbung zustimmen. Das Kästchen ist beim Laden des Bildschirms bereits angekreuzt."
+question: "Was ist das Hauptproblem dieser Einwilligungsanfrage?"
+options:
+- id: a
+  text: "Der Einwilligungsbildschirm ist wirksam, weil der Link zur Datenschutzmitteilung sichtbar ist und der Kunde die Einstellung später in den Kontoeinstellungen ändern kann."
+- id: b
+  text: "Die Einwilligung für Werbung ist wirksam, sobald der Kunde den Bildschirm zur Zahlungsseite weitergeht."
+- id: c
+  text: "Ein vorangekreuztes Kästchen ist keine eindeutige bestätigende Handlung, und die Einwilligung ist mit den Dienstbedingungen gebündelt."
+- id: d
+  text: "Für Werbung ist keine Einwilligung nötig, sodass der Bildschirm entfernt und die personalisierte Werbung wie bisher fortgesetzt werden kann."
+explanation:
+  correct: "Artikel 4 Nummer 11 verlangt eine eindeutige bestätigende Handlung, sodass ein vorangekreuztes Kästchen keine Zustimmung zeigt. Artikel 7 Absatz 4 verlangt außerdem Aufmerksamkeit dafür, ob ein Vertrag von der Einwilligung zu nicht erforderlicher Verarbeitung abhängig ist, was das Problem der gekoppelten Einwilligung durch die Bündelung der Werbe-Einwilligung mit den Dienstbedingungen schafft."
+  wrong:
+    a: "Eine sichtbare Mitteilung und eine spätere Einstellungsseite heilen kein vorangekreuztes Kästchen und keine gebündelte Einwilligung. Artikel 4 Nummer 11 verlangt eine eindeutige bestätigende Handlung im Zeitpunkt der Einwilligung."
+    b: "Das Weitergehen über den Bildschirm ist keine wirksame Einwilligung für Werbung, wenn das Kästchen bereits angekreuzt und mit den Bedingungen gebündelt war."
+    d: "Personalisierte Werbung auf der Grundlage der Sehhistorie braucht eine Rechtsgrundlage, und der Dienst sagt, dass er sich für diese Verarbeitung auf Einwilligung stützt."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

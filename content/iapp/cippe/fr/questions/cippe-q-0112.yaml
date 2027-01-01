@@ -1,0 +1,24 @@
+id: cippe-q-0112
+exam: cippe
+lang: fr
+scenario: "Une salle de sport installe des caméras couvrant la zone des poids libres. Le seul panneau se trouve dans le couloir après le tourniquet, et le contrat d'adhésion mentionne des caméras de sécurité en termes généraux."
+question: "Quelle est la principale correction de transparence pour le système de caméras ?"
+options:
+- id: a
+  text: "Afficher une notice claire avant la zone surveillée avec le responsable du traitement, la finalité, le contact et les droits."
+- id: b
+  text: "Ajouter un second petit panneau au fond de la salle pour que les membres qui le cherchent trouvent le même texte."
+- id: c
+  text: "Mettre la notice complète des caméras sur le site web de l'entreprise et retirer les panneaux du bâtiment."
+- id: d
+  text: "S'appuyer sur le contrat d'adhésion car il mentionne déjà des caméras de sécurité en termes généraux."
+explanation:
+  correct: "Les personnes doivent savoir qu'elles entrent dans une zone surveillée avant que la caméra les voie. Un panneau clair à l'entrée avec le responsable du traitement, la finalité, le contact et les droits, relié à la notice complète, satisfait au principe de transparence."
+  wrong:
+    b: "Un second panneau à l'intérieur de la salle arrive trop tard et ne fournit toujours pas les informations nécessaires avant l'entrée. L'emplacement et le contenu comptent tous les deux."
+    c: "Une notice sur un site web n'est pas visible au point où les personnes décident d'entrer. Une signalisation à l'entrée reste nécessaire."
+    d: "Une clause contractuelle générale ne remplace pas une notice claire à l'entrée. La transparence exige des informations spécifiques sous une forme accessible."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

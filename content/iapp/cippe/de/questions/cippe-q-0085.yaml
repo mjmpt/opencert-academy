@@ -1,0 +1,24 @@
+id: cippe-q-0085
+exam: cippe
+lang: de
+scenario: "Der Auftragsverarbeiter für die Entgeltabrechnung eines Versicherers will eine Supportfunktion an einen Unterauftragnehmer verlagern. Der Hauptvertrag sagt nichts über Unterauftragsvergabe."
+question: "Was verlangt Artikel 28, bevor der Unterauftragnehmer beginnt?"
+options:
+- id: a
+  text: "Der Auftragsverarbeiter darf den Unterauftragnehmer wählen, weil der Verantwortliche den Entgeltabrechnungsdienst im Vertrag genehmigt hat."
+- id: b
+  text: "Der Verantwortliche muss vor jeder Änderung eine neue DSFA durchführen und die Aufsichtsbehörde konsultieren."
+- id: c
+  text: "Der Auftragsverarbeiter braucht eine vorherige schriftliche Genehmigung oder eine Mitteilung im Rahmen einer allgemeinen Genehmigung."
+- id: d
+  text: "Der Auftragsverarbeiter muss den Namen des Unterauftragnehmers veröffentlichen und dreißig Tage auf Widersprüche warten."
+explanation:
+  correct: "Artikel 28(2) hindert einen Auftragsverarbeiter daran, einen weiteren Auftragsverarbeiter ohne vorherige schriftliche spezifische oder allgemeine Genehmigung einzusetzen. Bei einer allgemeinen Genehmigung muss der Auftragsverarbeiter den Verantwortlichen über beabsichtigte Änderungen informieren, damit dieser widersprechen kann."
+  wrong:
+    a: "Die Genehmigung des Hauptdienstes für die Entgeltabrechnung ist keine Genehmigung für einen Unterauftragnehmer. Artikel 28(2) verlangt einen gesonderten Genehmigungsweg."
+    b: "Eine DSFA ist das Werkzeug des Verantwortlichen für Verarbeitungen mit hohem Risiko, nicht der Mechanismus zur Genehmigung von Unterauftragnehmern. Eine vorherige Konsultation gilt nur bei hohem Restrisiko."
+    d: "Artikel 28 sieht keine Veröffentlichung und keine dreißigtägige Widerspruchsfrist vor. Das Widerspruchsrecht des Verantwortlichen ergibt sich aus den Bedingungen der allgemeinen Genehmigung."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

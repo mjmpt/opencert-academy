@@ -1,0 +1,43 @@
+id: cippe-q-0121
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-5D
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: "A regional hospital signs a contract with a software vendor for a cloud appointment booking system. The contract says the vendor processes appointment records only on the hospital's documented instructions, and the vendor cannot use the records for its own purposes."
+question: "What is the vendor's role under the GDPR?"
+options:
+- id: a
+  text: "Joint controller with the hospital, because both organisations sign the contract and set the booking rules together."
+- id: b
+  text: "Processor, because it handles the appointment records on the hospital's behalf and follows its documented instructions."
+- id: c
+  text: "Controller, because it hosts the appointment database and chooses which servers store the records."
+- id: d
+  text: "Sub-processor, because it stores the records in its cloud under the hospital's written instructions."
+answer:
+- b
+explanation:
+  correct: "Article 4(8) defines a processor as a person or body that processes personal data on behalf of the controller. The vendor processes only on the hospital's documented instructions, which is the Article 28(3)(a) duty, and it does not decide the purpose of the appointment records."
+  wrong:
+    a: "Joint controllership requires both parties to determine the purposes and means together. Signing a contract and hosting a system do not create joint control."
+    c: "Choosing servers is a means of processing under instructions. A processor becomes a controller only when it determines purposes and means itself."
+    d: "A sub-processor is engaged by a processor, not directly by the controller. The hospital contracts with the vendor directly, so the vendor is the processor."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the controller shall implement appropriate technical and organisational measures"
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en
+  title: "Guidelines 07/2020 on the concepts of controller and processor in the GDPR, EDPB"
+  checked: '2027-01-01'
+  expect:
+  - "guidelines 07/2020 on the concepts of controller and processor in the gdpr"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

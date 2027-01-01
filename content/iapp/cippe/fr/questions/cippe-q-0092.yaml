@@ -1,0 +1,24 @@
+id: cippe-q-0092
+exam: cippe
+lang: fr
+scenario: "Une autorité nationale de contrôle enquête sur une banque. Pendant l'enquête, un fonctionnaire du ministère appelle le président de l'autorité et demande que l'affaire soit ralentie jusqu'après une élection. Le président refuse, et l'autorité rend ensuite une décision."
+question: "Quelle affirmation décrit l'obligation du président au titre du RGPD ?"
+options:
+- id: a
+  text: "Le président doit consulter le ministère avant de rendre une décision, mais peut poursuivre si le ministère ne s'oppose pas par écrit."
+- id: b
+  text: "Le président doit agir en toute indépendance et ne peut ni solliciter ni accepter d'instructions de quiconque."
+- id: c
+  text: "Le président doit transférer l'affaire au Comité européen de la protection des données lorsqu'un ministre contacte l'autorité."
+- id: d
+  text: "Le président peut suivre la demande du ministère si le budget de l'autorité est fixé par ce ministère."
+explanation:
+  correct: "L'article 52 exige que chaque autorité de contrôle agisse en toute indépendance. Ses membres doivent rester à l'abri de toute influence extérieure, directe ou indirecte, et ne peuvent ni solliciter ni accepter d'instructions de quiconque."
+  wrong:
+    a: "L'article 52 ne crée pas de rôle de consultation pour les ministères. L'indépendance signifie que l'autorité décide sans solliciter ni accepter d'instructions."
+    c: "Le CEPD traite les différends de cohérence entre autorités de contrôle. Un contact ministériel ne déclenche pas le transfert d'une affaire au Comité."
+    d: "Les modalités budgétaires ne doivent pas affecter l'indépendance. L'article 52 exige des budgets annuels distincts et publics et interdit les instructions, même lorsqu'un ministère contrôle le financement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0055
+exam: cippe
+lang: de
+scenario: "Ein Carsharing-Unternehmen gestaltet sein Anmeldeformular. Es fragt nach Name, Adresse, Zahlungskarte, ob der Kunde eine Behinderung hat, damit ein barrierefreies Fahrzeug bereitgestellt werden kann, und nach rassischer oder ethnischer Herkunft."
+question: "Welches Feld ist nach dem Grundsatz der Datenminimierung am wenigsten vertretbar?"
+options:
+- id: a
+  text: "Rassische oder ethnische Herkunft, weil der Dienst sie nutzt, um lokale Marketingangebote anzupassen."
+- id: b
+  text: "Wohnadresse, weil der Dienst sie braucht, um Fahrzeugabholung und Versicherung zu regeln."
+- id: c
+  text: "Kartennummer, weil der Dienst sie braucht, um Zahlungen entgegenzunehmen und jede Buchung abzusichern."
+- id: d
+  text: "Behinderungsstatus, weil der Dienst ihn brauchen kann, um ein barrierefreies Fahrzeug bereitzustellen."
+explanation:
+  correct: "Artikel 5(1)(c) verlangt, dass Daten angemessen und erheblich sind und nicht mehr umfassen, als der Zweck braucht. Das Carsharing-Beispiel der Kommission nennt Name, Adresse und Kartendaten als möglicherweise nötig und Behinderungsangaben als möglicherweise nötig für ein barrierefreies Fahrzeug, aber die rassische Herkunft ist für den Dienst nicht nötig. Das Anpassen von Marketingangeboten macht sie nicht nötig."
+  wrong:
+    b: "Eine Adresse kann für Buchung, Versicherung und Fahrzeugzugang nötig sein und liegt daher innerhalb des Zwecks."
+    c: "Eine Kartennummer ist nötig, um Zahlungen entgegenzunehmen und die Buchung abzusichern."
+    d: "Der Behinderungsstatus kann nötig sein, um ein barrierefreies Fahrzeug bereitzustellen, was ein rechtmäßiger Zweck des Dienstes ist."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

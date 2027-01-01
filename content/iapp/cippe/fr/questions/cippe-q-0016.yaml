@@ -1,0 +1,24 @@
+id: cippe-q-0016
+exam: cippe
+lang: fr
+scenario: "Une petite chaîne de boulangeries envoie un code de réduction de 10 pour cent aux clients inscrits à son programme de fidélité. Le programme conserve un numéro de carte de fidélité, le prénom du client et les quatre derniers chiffres d'un numéro de mobile. Le propriétaire demande si le fichier constitue des données à caractère personnel."
+question: "Quelle affirmation décrit correctement le fichier de fidélité au regard du RGPD ?"
+options:
+- id: a
+  text: "Il s'agit de données anonymes parce qu'aucune coordonnée complète n'est conservée."
+- id: b
+  text: "Il s'agit de données pseudonymisées, hors du champ du RGPD tant qu'un nom complet n'est pas ajouté à la fiche."
+- id: c
+  text: "Il s'agit de données à caractère personnel parce que le numéro de fidélité et des détails partiels permettent d'identifier un client."
+- id: d
+  text: "Il s'agit de données de catégories particulières parce qu'elles enregistrent les habitudes de dépenses d'un client."
+explanation:
+  correct: "L'article 4, paragraphe 1, couvre les informations se rapportant à une personne identifiée ou identifiable. Un numéro de fidélité lié à un prénom et à une partie d'un numéro de téléphone peut désigner un client précis, de sorte que le fichier constitue des données à caractère personnel même sans adresse complète."
+  wrong:
+    a: "Supprimer les coordonnées complètes ne rend pas les données anonymes. Le numéro de fidélité et les détails partiels permettent encore d'identifier le client."
+    b: "La pseudonymisation remplace des identifiants tandis qu'une clé distincte permet la réattribution. Ce fichier n'a pas une telle clé, et des données pseudonymisées resteraient en tout état de cause des données à caractère personnel."
+    d: "Les habitudes de dépenses sont des données à caractère personnel ordinaires. Les données de catégories particulières sont la liste fixe de l'article 9, paragraphe 1, comme la santé, la religion ou l'appartenance syndicale."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

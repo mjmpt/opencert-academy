@@ -1,0 +1,24 @@
+id: cippe-q-0119
+exam: cippe
+lang: fr
+scenario: "Une agence de voyages mène une campagne programmatique sur un site d'actualités. La bannière de consentement du site demande aux visiteurs d'accepter des cookies pour la publicité personnalisée du site uniquement. Le fournisseur de technologies publicitaires de l'agence reçoit une demande d'enchère contenant l'identifiant de cookie du visiteur et ses préférences de vacances déduites, puis partage ces données avec deux autres fournisseurs non listés dans la bannière."
+question: "Où la chaîne de consentement se rompt-elle dans ce scénario ?"
+options:
+- id: a
+  text: "Le consentement ne couvrait que le site, pas les fournisseurs de l'agence ni les destinataires supplémentaires, de sorte que le partage ultérieur manque de base valable."
+- id: b
+  text: "Le site d'actualités avait besoin d'un contrat écrit de traitement des données avec l'agence avant que la bannière puisse demander aux visiteurs leur consentement à la publicité."
+- id: c
+  text: "L'agence doit s'appuyer sur les intérêts légitimes pour les fournisseurs car le site a obtenu le consentement pour ses propres cookies."
+- id: d
+  text: "Les préférences de vacances déduites des visiteurs deviennent des données anonymes dès qu'elles quittent le domaine propre du site d'actualités."
+explanation:
+  correct: "Le consentement doit être spécifique et éclairé sur les finalités et les destinataires concernés. La bannière ne couvrait que les cookies propres au site d'actualités, de sorte que les fournisseurs de l'agence et les deux destinataires non listés n'avaient pas de consentement valable pour le stockage, l'accès ou le partage ultérieur des données liées au cookie."
+  wrong:
+    b: "Un contrat de traitement entre le site et l'agence est une bonne pratique, mais ce n'est pas ce qui rend le consentement de la bannière valable ou invalide dans ce scénario."
+    c: "Les intérêts légitimes ne remplacent pas l'exigence de consentement de l'article 5, paragraphe 3 pour un accès non essentiel à l'équipement, et le consentement du site ne couvre pas des fournisseurs sans lien."
+    d: "Les préférences déduites liées à un identifiant de cookie restent des données à caractère personnel. Quitter le domaine du site ne les anonymise pas."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

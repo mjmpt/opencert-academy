@@ -1,0 +1,24 @@
+id: cippe-q-0095
+exam: cippe
+lang: fr
+scenario: "Dans une enquête transfrontalière, l'autorité de contrôle chef de file envoie un projet de décision aux autorités de contrôle concernées. Une autorité concernée soulève une objection pertinente et motivée. L'autorité chef de file estime l'objection non motivée et refuse de modifier le projet."
+question: "Que se passe-t-il ensuite au titre du RGPD ?"
+options:
+- id: a
+  text: "L'autorité concernée rend sa propre décision pour son État membre, et les deux décisions coexistent en parallèle."
+- id: b
+  text: "L'autorité chef de file doit adopter le projet tel quel, car elle est l'interlocuteur unique du responsable du traitement."
+- id: c
+  text: "L'autorité chef de file soumet la question au mécanisme de cohérence, et le Comité peut adopter une décision contraignante."
+- id: d
+  text: "La Commission examine le projet et indique à l'autorité chef de file quelle version adopter."
+explanation:
+  correct: "Au titre de l'article 60(4), lorsque l'autorité chef de file ne suit pas une objection pertinente et motivée, ou l'estime non pertinente ou non motivée, elle doit soumettre la question au mécanisme de cohérence de l'article 63. L'article 65(1)(a) permet alors au Comité d'adopter une décision contraignante sur les points soulevés."
+  wrong:
+    a: "L'article 56(6) fait de l'autorité chef de file l'interlocuteur unique, et l'article 60 produit une seule décision pour le traitement transfrontalier. Une autorité concernée ne peut pas rendre une décision parallèle sur le même objet."
+    b: "L'autorité chef de file doit tenir dûment compte des objections. Si elle rejette une objection pertinente et motivée, elle ne peut pas adopter simplement le projet ; elle doit saisir le Comité."
+    d: "La Commission n'a pas le pouvoir de régler le différend. Elle participe au Comité sans droit de vote, et la décision contraignante appartient au Comité au titre de l'article 65."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

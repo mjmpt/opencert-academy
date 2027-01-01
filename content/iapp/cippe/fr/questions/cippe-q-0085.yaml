@@ -1,0 +1,24 @@
+id: cippe-q-0085
+exam: cippe
+lang: fr
+scenario: "Le sous-traitant en charge de la paie d'un assureur veut transférer une fonction d'assistance à un sous-traitant ultérieur. Le contrat principal ne dit rien de la sous-traitance ultérieure."
+question: "Que exige l'article 28 avant que le sous-traitant ultérieur ne commence ?"
+options:
+- id: a
+  text: "Le sous-traitant peut choisir le sous-traitant ultérieur car le responsable du traitement a approuvé le service de paie dans le contrat."
+- id: b
+  text: "Le responsable du traitement doit réaliser une nouvelle AIPD et consulter l'autorité de contrôle avant tout changement."
+- id: c
+  text: "Le sous-traitant a besoin d'une autorisation écrite préalable ou d'une notification dans le cadre d'une autorisation générale."
+- id: d
+  text: "Le sous-traitant doit publier le nom du sous-traitant ultérieur et attendre trente jours pour les objections."
+explanation:
+  correct: "L'article 28, paragraphe 2, interdit à un sous-traitant de recourir à un autre sous-traitant sans autorisation écrite préalable spécifique ou générale. Dans le cadre d'une autorisation générale, le sous-traitant doit informer le responsable du traitement des changements prévus afin que celui-ci puisse s'y opposer."
+  wrong:
+    a: "L'approbation du service de paie principal ne vaut pas autorisation pour un sous-traitant ultérieur. L'article 28, paragraphe 2, exige une voie d'autorisation distincte."
+    b: "Une AIPD est l'outil du responsable du traitement pour les traitements à haut risque, pas le mécanisme d'approbation d'un sous-traitant ultérieur. La consultation préalable s'applique seulement au risque résiduel élevé."
+    d: "L'article 28 ne fixe aucun délai de publication ou d'opposition de trente jours. Le droit d'opposition du responsable du traitement découle des termes de l'autorisation générale."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0018
+exam: cippe
+lang: de
+scenario: "Ein Logistikunternehmen führt für sein Lager vier Personallisten: Uniformhemdengrößen, Gewerkschaftszugehörigkeit, Parkausweisnummern und Telefonnummern für Notfallkontakte."
+question: "Welche Liste enthält Daten einer besonderen Kategorie nach Artikel 9?"
+options:
+- id: a
+  text: "Die Liste der Uniformhemdengrößen"
+- id: b
+  text: "Die Liste der Parkausweisnummern"
+- id: c
+  text: "Die Liste der Telefonnummern für Notfallkontakte"
+- id: d
+  text: "Die Liste der Angaben zur Gewerkschaftszugehörigkeit"
+explanation:
+  correct: "Artikel 9 Absatz 1 nennt die Gewerkschaftszugehörigkeit unter den besonderen Kategorien. Ihre Verarbeitung ist verboten, sofern keine Bedingung nach Artikel 9 Absatz 2 greift."
+  wrong:
+    a: "Hemdengrößen sind gewöhnliche personenbezogene Daten über einen Beschäftigten. Sie offenbaren keine Überzeugung, keinen Gesundheitszustand und keine andere Kategorie nach Artikel 9."
+    b: "Eine Parkausweisnummer zeigt die Fahrzeugzuordnung eines Beschäftigten, keine besondere Kategorie."
+    c: "Eine Notfall-Telefonnummer ist gewöhnliches personenbezogenes Datum über den Beschäftigten und eine dritte Person. Sie ist keine besondere Kategorie."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

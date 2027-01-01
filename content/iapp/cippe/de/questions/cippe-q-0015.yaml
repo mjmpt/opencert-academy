@@ -1,0 +1,24 @@
+id: cippe-q-0015
+exam: cippe
+lang: de
+scenario: "Ein Verantwortlicher sagt seinem Vorstand, die Rechenschaftspflicht sei erfüllt, weil er eine Datenschutzerklärung veröffentlicht und für jeden Zweck eine Rechtsgrundlage festgehalten hat. Die neue Datenschutzbeauftragte fragt, was der Grundsatz der Rechenschaftspflicht sonst verlangt."
+question: "Was verlangt der Grundsatz der Rechenschaftspflicht in Artikel 5 Absatz 2 außerdem?"
+options:
+- id: a
+  text: "Nachweise und Belege, die zeigen, wie die Grundsätze erfüllt wurden."
+- id: b
+  text: "Ein von der Aufsichtsbehörde ausgestelltes Registrierungszertifikat vor Beginn der Verarbeitung."
+- id: c
+  text: "Eine Klausel in jedem Vertrag, die die gesamte Haftung auf den Auftragsverarbeiter überträgt."
+- id: d
+  text: "Eine öffentliche Erklärung, dass die Organisation die DSGVO einhält."
+explanation:
+  correct: "Artikel 5 Absatz 2 macht den Verantwortlichen für die Einhaltung und für deren Nachweis verantwortlich. Der Verantwortliche muss zeigen können, wie er die Grundsätze angewendet hat, durch Nachweise, Bewertungen, Richtlinien und Entscheidungen. Artikel 24 verlangt Maßnahmen, die sicherstellen, dass die Verarbeitung die Verordnung einhält, und die es dem Verantwortlichen ermöglichen, dies zu belegen."
+  wrong:
+    b: "Die DSGVO verlangt kein Registrierungszertifikat und keine vorherige Genehmigung einer Aufsichtsbehörde vor Beginn der Verarbeitung."
+    c: "Ein Vertrag kann Pflichten des Auftragsverarbeiters zuordnen, aber er kann die eigene Rechenschaftspflicht des Verantwortlichen nicht auf einen Auftragsverarbeiter übertragen. Verträge nach Artikel 28 beseitigen die Verantwortung des Verantwortlichen nicht."
+    d: "Eine öffentliche Erklärung ist kein Nachweis der Einhaltung. Die Rechenschaftspflicht verlangt von der Organisation, die Einhaltung nachweisen zu können, nicht nur sie zu behaupten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0099
+exam: cippe
+lang: de
+scenario: "Eine Einwohnerin Irlands beschwert sich bei der irischen Aufsichtsbehörde über einen Telekommunikationsanbieter. Sechs Monate vergehen, ohne dass die Behörde über Fortgang oder Ergebnis der Beschwerde informiert. Die Einwohnerin will wegen des Untätigbleibens der Behörde vor Gericht ziehen."
+question: "Welche Aussage beschreibt die Position der Einwohnerin nach Artikel 78?"
+options:
+- id: a
+  text: "Die Einwohnerin hat keinen Rechtsbehelf gegen die Behörde selbst und muss stattdessen den Telekommunikationsanbieter nach Artikel 79 wegen der Offenlegung verklagen."
+- id: b
+  text: "Die Einwohnerin hat einen Anspruch auf einen gerichtlichen Rechtsbehelf, wenn die Behörde die Beschwerde nicht bearbeitet oder sie nicht innerhalb von drei Monaten informiert."
+- id: c
+  text: "Die Einwohnerin muss den Europäischen Datenschutzausschuss bitten, die irische Behörde anzuweisen, die Beschwerde zu entscheiden."
+- id: d
+  text: "Die Einwohnerin muss warten, bis die Behörde eine rechtlich bindende Entscheidung erlässt, bevor eine Klage möglich ist."
+explanation:
+  correct: "Artikel 78 Absatz 2 gibt jeder betroffenen Person einen wirksamen gerichtlichen Rechtsbehelf, wenn die zuständige Aufsichtsbehörde eine Beschwerde nicht bearbeitet oder der betroffenen Person nicht innerhalb von drei Monaten mitteilt, wie sie voranschreitet oder wie sie geendet hat."
+  wrong:
+    a: "Artikel 79 sieht einen Rechtsbehelf gegen einen Verantwortlichen oder Auftragsverarbeiter vor. Artikel 78 sieht getrennt einen Rechtsbehelf gegen eine Aufsichtsbehörde vor, die eine Beschwerde nicht bearbeitet oder nicht informiert."
+    c: "Der Ausschuss kann in Kohärenzfällen Leitlinien und verbindliche Entscheidungen erlassen. Er überwacht die Bearbeitung einer einzelnen Beschwerde durch eine Behörde nicht anstelle des gerichtlichen Rechtsbehelfs nach Artikel 78."
+    d: "Artikel 78 Absatz 1 betrifft eine bindende Entscheidung, und Artikel 78 Absatz 2 betrifft ein Untätigbleiben oder eine fehlende Information innerhalb von drei Monaten. Der zweite Weg hängt nicht von einer vorherigen Entscheidung ab."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

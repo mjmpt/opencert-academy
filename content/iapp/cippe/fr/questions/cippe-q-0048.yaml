@@ -1,0 +1,24 @@
+id: cippe-q-0048
+exam: cippe
+lang: fr
+scenario: "Un courtier en assurance utilise un logiciel pour regrouper les demandeurs en tranches de risque selon l’âge, le code postal et les sinistres passés. Un analyste des risques humain examine chaque tranche et peut fixer une prime différente ou refuser la couverture. Une demandeuse se plaint qu’un ordinateur a fixé sa prime."
+question: "Comment le courtier doit-il qualifier le traitement?"
+options:
+- id: a
+  text: "Une décision fondée uniquement sur un traitement automatisé, car le logiciel a calculé la tranche de risque utilisée pour fixer la prime."
+- id: b
+  text: "Du profilage, car le logiciel évalue des aspects personnels, mais pas une décision fondée uniquement sur un traitement automatisé car une personne décide."
+- id: c
+  text: "Ni du profilage ni une décision automatisée, car un être humain fixe la prime finale dans tous les cas."
+- id: d
+  text: "Une décision fondée uniquement sur un traitement automatisé, car l’analyste des risques suit généralement la tranche calculée par le logiciel."
+explanation:
+  correct: "Le profilage au sens de l’article 4, paragraphe 4, est un traitement automatisé qui évalue des aspects personnels, ce que fait le classement par tranches de risque. L’article 22 ne s’applique qu’à une décision fondée uniquement sur un traitement automatisé; comme un analyste des risques humain a l’autorité de modifier le résultat ou de refuser la couverture, la décision n’est pas uniquement automatisée."
+  wrong:
+    a: "Le logiciel a calculé une tranche, mais une personne a pris la décision, la décision n’est donc pas uniquement automatisée."
+    c: "Le profilage existe toujours car le logiciel évalue des aspects personnels, même lorsqu’un humain décide."
+    d: "Le fait que l’analyste des risques suive généralement la tranche ne rend pas la décision uniquement automatisée s’il peut s’en écarter."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

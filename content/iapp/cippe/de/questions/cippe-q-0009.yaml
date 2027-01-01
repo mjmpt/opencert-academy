@@ -1,0 +1,24 @@
+id: cippe-q-0009
+exam: cippe
+lang: de
+scenario: "Eine Bürgerin sagt, der Sicherheitsdienst ihres Landes habe ihre Privatsphärenrechte verletzt, und will beim Europäischen Gerichtshof für Menschenrechte klagen. Eine Kollegin verwechselt diesen Gerichtshof mit dem Gerichtshof der Europäischen Union."
+question: "Welche Aussage beschreibt den Europäischen Gerichtshof für Menschenrechte korrekt?"
+options:
+- id: a
+  text: "Er wendet die DSGVO an und kann dem Staat Bußgelder auferlegen."
+- id: b
+  text: "Er entscheidet in Straßburg über Konventionsrechte, außerhalb des EU-Systems."
+- id: c
+  text: "Er legt EU-Recht durch Vorabentscheidungen nationaler Richter aus."
+- id: d
+  text: "Er ist dasselbe Gremium wie der Gerichtshof mit Sitz in Luxemburg."
+explanation:
+  correct: "Der Europäische Gerichtshof für Menschenrechte sitzt in Straßburg und entscheidet über behauptete Verletzungen der Europäischen Menschenrechtskonvention durch Staaten. Er gehört zum System des Europarats, nicht zur EU."
+  wrong:
+    a: "Der Straßburger Gerichtshof setzt die DSGVO nicht durch und verhängt keine Bußgelder nach der DSGVO. Diese Aufgaben liegen bei nationalen Aufsichtsbehörden und den EU-Gerichten."
+    c: "Vorabentscheidungen zum EU-Recht kommen vom Gerichtshof der Europäischen Union mit Sitz in Luxemburg, nicht vom Straßburger Gerichtshof."
+    d: "Die beiden Gerichte sind getrennt. Der Gerichtshof der Europäischen Union legt EU-Recht aus; der Europäische Gerichtshof für Menschenrechte wendet die Konvention an."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

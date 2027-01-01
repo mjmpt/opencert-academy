@@ -1,0 +1,39 @@
+id: cippe-q-0095
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-4C
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "In a cross-border investigation, the lead supervisory authority sends a draft decision to the supervisory authorities concerned. One concerned authority raises a relevant and reasoned objection. The lead authority considers the objection not reasoned and refuses to change the draft."
+question: "What happens next under the GDPR?"
+options:
+- id: a
+  text: "The concerned authority issues its own decision for its Member State, and the two decisions stand side by side in parallel."
+- id: b
+  text: "The lead authority must adopt the draft as written because it is the sole interlocutor for the controller."
+- id: c
+  text: "The lead authority submits the matter to the consistency mechanism, and the Board may adopt a binding decision."
+- id: d
+  text: "The Commission reviews the draft and tells the lead authority which version to adopt."
+answer:
+- c
+explanation:
+  correct: "Under Article 60(4), where the lead authority does not follow a relevant and reasoned objection, or considers it not relevant or reasoned, it must submit the matter to the consistency mechanism in Article 63. Article 65(1)(a) then allows the Board to adopt a binding decision on the matters raised."
+  wrong:
+    a: "Article 56(6) makes the lead authority the sole interlocutor, and Article 60 produces one decision for the cross-border processing. A concerned authority cannot issue a parallel decision on the same subject matter."
+    b: "The lead authority must take due account of objections. If it rejects a relevant and reasoned objection, it cannot simply adopt the draft; it must go to the Board."
+    d: "The Commission has no power to settle the dispute. It participates in the Board without a vote, and the binding decision belongs to the Board under Article 65."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - the supervisory authority of the member state where the controller has its main establishment
+  - the european data protection board
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

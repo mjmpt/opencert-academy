@@ -1,0 +1,24 @@
+id: cippe-q-0038
+exam: cippe
+lang: fr
+scenario: "Un fabricant allemand stocke des données RH dans un centre de données de l'UE exploité par un fournisseur de logiciels dont le siège est aux États-Unis. Les ingénieurs du support du fournisseur en Inde peuvent accéder à distance aux dossiers RH pour résoudre des tickets. Le contrat inclut les clauses contractuelles types UE du fournisseur pour les transferts, mais aucune clause de traitement de l'article 28."
+question: "Quelle affirmation décrit le mieux ce que le fabricant doit mettre en place ?"
+options:
+- id: a
+  text: "Un contrat de sous-traitance de l'article 28 pour l'accès du support, plus une évaluation du droit de destination et des mesures supplémentaires."
+- id: b
+  text: "Un contrat de sous-traitance de l'article 28 seul, car les dossiers RH eux-mêmes restent stockés dans un centre de données situé dans l'UE."
+- id: c
+  text: "Des clauses contractuelles types seules, car un outil de transfert supprime le besoin d'un contrat de sous-traitance distinct."
+- id: d
+  text: "La certification de sécurité du fournisseur seule, car le fournisseur agit comme sous-traitant et non comme responsable du traitement."
+explanation:
+  correct: "Le fournisseur traite les données RH pour le compte du fabricant, donc l'article 28 exige un contrat de sous-traitance comportant les obligations de l'article 28(3). L'accès à distance par le personnel de support en Inde rend les données disponibles à une organisation hors de l'EEE, donc le chapitre V s'applique aussi. Les clauses contractuelles types du fournisseur fournissent déjà l'outil de transfert, mais l'exportateur doit tout de même évaluer le droit de destination et ajouter des mesures supplémentaires si nécessaire."
+  wrong:
+    b: "Conserver la base de données dans l'UE ne règle pas la question du transfert lorsque du personnel de support hors de l'EEE peut accéder aux dossiers. Le contrat de sous-traitance est nécessaire, et un mécanisme de transfert aussi."
+    c: "Les clauses contractuelles types répondent à la condition de transfert du chapitre V. Elles n'imposent pas au fournisseur les obligations de traitement de l'article 28(3) à la place d'un contrat de sous-traitance."
+    d: "Une certification de sécurité est au mieux un élément de démonstration de la conformité. Elle ne fournit ni le contrat de l'article 28 ni l'outil de transfert du chapitre V."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

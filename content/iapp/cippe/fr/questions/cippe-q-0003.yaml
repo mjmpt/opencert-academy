@@ -1,0 +1,24 @@
+id: cippe-q-0003
+exam: cippe
+lang: fr
+scenario: "Une avocate stagiaire lit que la Cour de justice considère les droits de la Convention européenne des droits de l’homme comme faisant partie du droit de l’UE. Elle demande quelle disposition du traité sur l’Union européenne étaye cette affirmation."
+question: "Quelle disposition du traité sur l’Union européenne fait des droits de la Convention des principes généraux du droit de l’Union ?"
+options:
+- id: a
+  text: "L’article 6 du TUE traite les droits de la Convention et les traditions constitutionnelles communes comme des principes généraux du droit de l’Union."
+- id: b
+  text: "L’article 2 du TUE énumère les valeurs de l’Union et remplace la Convention européenne des droits de l’homme dans le droit de l’UE."
+- id: c
+  text: "L’article 16 du TFUE exige du Conseil de l’Europe qu’il interprète les règles de l’Union en matière de protection des données."
+- id: d
+  text: "L’article 8 de la Charte transfère à la Cour de justice la supervision de la Convention."
+explanation:
+  correct: "L’article 6, paragraphe 3, du TUE dispose que les droits fondamentaux tels qu’ils sont garantis par la Convention européenne des droits de l’homme et tels qu’ils résultent des traditions constitutionnelles communes aux États membres constituent des principes généraux du droit de l’Union."
+  wrong:
+    b: "L’article 2 du TUE énonce les valeurs sur lesquelles l’Union est fondée, notamment la dignité humaine et le respect des droits de l’homme. Il ne remplace pas la Convention."
+    c: "L’article 16 du TFUE est la base juridique de la protection des données. Il ne donne aucun rôle au Conseil de l’Europe dans l’interprétation des règles de l’Union."
+    d: "L’article 8 de la Charte énonce le droit à la protection des données. Il ne transfère pas à la Cour de justice la supervision de la Convention."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

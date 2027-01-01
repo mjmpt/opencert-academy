@@ -1,0 +1,24 @@
+id: cippe-q-0107
+exam: cippe
+lang: de
+scenario: "Ein Mobilfunkanbieter erhält eine E-Mail von einem Polizeibeamten mit der Bitte um die Verbindungsdaten eines Teilnehmers für eine Betrugsermittlung. Beigefügt ist keine Gerichtsanordnung und keine gesetzliche Verfügung, nur eine Vorgangsnummer."
+question: "Was muss der Anbieter prüfen, bevor er die Aufzeichnungen offenlegt?"
+options:
+- id: a
+  text: "Ob der Teilnehmer der Offenlegung von Verbindungsdaten im Mobilfunkvertrag und im Datenschutzhinweis bereits eingewilligt hat."
+- id: b
+  text: "Ob nationales Recht, das nach Artikel 15(1) der ePrivacy-Richtlinie erlassen wurde, die Offenlegung rechtlich erlaubt."
+- id: c
+  text: "Ob die E-Mail-Adresse des Beamten offiziell aussieht und die Vorgangsnummer dem üblichen Polizeiformat folgt."
+- id: d
+  text: "Ob die Rechtsgrundlage der berechtigten Interessen nach der DSGVO die Zusammenarbeit mit Polizeiermittlungen abdeckt."
+explanation:
+  correct: "Kommunikation und Verkehrsdaten sind nach Artikel 5 der ePrivacy-Richtlinie vertraulich, und die Offenlegung ist verboten, sofern der Nutzer nicht einwilligt oder nationales Recht sie nach Artikel 15(1) erlaubt. Erforderlich ist ein überprüftes rechtliches Instrument, nicht nur eine E-Mail."
+  wrong:
+    a: "Eine allgemeine Vertragsklausel oder ein Datenschutzhinweis ist keine Einwilligung des Teilnehmers für diese Offenlegung, und die Einwilligung ist nicht der Weg, auf den sich ein Anbieter bei einem Polizeiersuchen stützen sollte."
+    c: "Das Prüfen des E-Mail-Formats ist ein Sicherheitsschritt, begründet aber keine Rechtsgrundlage. Behörde und rechtliches Instrument müssen über einen offiziellen Kanal überprüft werden."
+    d: "Berechtigte Interessen können die Vertraulichkeitsregel der ePrivacy-Richtlinie nicht übergehen. Der Anbieter braucht die gesetzliche Erlaubnis, die Artikel 15(1) und nationales Recht erfüllen."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

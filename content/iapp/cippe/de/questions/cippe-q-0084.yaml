@@ -1,0 +1,24 @@
+id: cippe-q-0084
+exam: cippe
+lang: de
+scenario: "Zwei Einzelhändler gestalten gemeinsam ein Kundenbindungsprogramm. Beide entscheiden über die Zwecke, die zu erhebenden Daten und die Marketingpartner, und beide teilen Kundendaten."
+question: "Was müssen sie nach Artikel 26 tun?"
+options:
+- id: a
+  text: "Ihre Pflichten in einer transparenten Vereinbarung festlegen und deren wesentlichen Inhalt zugänglich machen."
+- id: b
+  text: "Einen Einzelhändler als Auftragsverarbeiter und den anderen als alleinigen Verantwortlichen für das Programm benennen."
+- id: c
+  text: "Sich auf die Datenschutzerklärung des größeren Einzelhändlers verlassen, um beide Organisationen abzudecken."
+- id: d
+  text: "Eine schriftliche Vereinbarung vermeiden, damit jeder unabhängig haftet."
+explanation:
+  correct: "Artikel 26 gilt, wenn zwei oder mehr Verantwortliche gemeinsam über Zwecke und Mittel entscheiden. Sie müssen ihre Pflichten transparent in einer Vereinbarung festlegen, deren wesentlichen Inhalt zugänglich machen und betroffenen Personen die Rechteausübung gegenüber jedem Einzelnen ermöglichen."
+  wrong:
+    b: "Beide Einzelhändler entscheiden über Zwecke und Mittel und sind daher beide Verantwortliche. Ein Auftragsverarbeiter handelt im Auftrag eines Verantwortlichen und entscheidet nicht über den Zweck."
+    c: "Eine Datenschutzerklärung ersetzt weder die Vereinbarung nach Artikel 26 noch die Informationspflicht jedes Verantwortlichen."
+    d: "Artikel 26 verlangt eine Vereinbarung, sofern nicht Unionsrecht oder Recht eines Mitgliedstaats die Aufteilung festlegt. Schweigen beseitigt die gemeinsame Verantwortung nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

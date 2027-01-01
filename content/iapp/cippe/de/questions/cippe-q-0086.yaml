@@ -1,0 +1,24 @@
+id: cippe-q-0086
+exam: cippe
+lang: de
+scenario: "Eine Fitness-App startet mit neuen Konten, die für alle Nutzer sichtbar sind, eingeschalteter Standortfreigabe und vorausgewählten Marketingnachrichten. Das Produktteam plant, diese Einstellungen in der Datenschutzerklärung zu erklären."
+question: "Welche Anforderung stellt Artikel 25(2) an diese Voreinstellungen?"
+options:
+- id: a
+  text: "Die App darf die Voreinstellungen behalten, wenn die Datenschutzerklärung sie neuen Nutzern klar erklärt."
+- id: b
+  text: "Die App muss vor der ersten Anmeldung für jede Voreinstellung eine Einwilligung einholen."
+- id: c
+  text: "Die App muss alle Kontodaten nach dem ersten Nutzungsjahr anonymisieren."
+- id: d
+  text: "Standardmäßig dürfen nur die für den jeweiligen Zweck notwendigen Daten verarbeitet und zugänglich gemacht werden."
+explanation:
+  correct: "Artikel 25(2) verlangt vom Verantwortlichen, dass standardmäßig nur die für den jeweiligen Zweck notwendigen personenbezogenen Daten verarbeitet werden, einschließlich Erhebung, Umfang, Speicherung und Zugänglichkeit. Öffentliche Profile und dauerhaft eingeschalteter Standort bestehen diese Prüfung nicht."
+  wrong:
+    a: "Eine Erklärung beschreibt die Verarbeitung. Sie heilt keine freizügige Voreinstellung, die Daten offenlegt, bevor der Nutzer handelt."
+    b: "Einwilligung ist nicht der Maßstab des Artikels 25(2). Die Gestaltung selbst muss auf die minimal notwendigen Daten und Zugriffe voreingestellt sein."
+    c: "Eine Anonymisierung nach einem Jahr behebt die übermäßige Erhebung, Offenlegung oder Aufbewahrung in diesem Jahr nicht."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

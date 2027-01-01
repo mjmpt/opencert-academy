@@ -1,0 +1,24 @@
+id: cippe-q-0063
+exam: cippe
+lang: fr
+scenario: "Un groupe dentaire veut consigner les motifs d'absence pour maladie de chaque employé, y compris les diagnostics, afin de gérer la continuité des plannings et les orientations vers la médecine du travail. Les RH proposent de s'appuyer sur le contrat de travail comme base juridique."
+question: "De quoi le groupe a-t-il encore besoin avant de pouvoir traiter les données de diagnostic ?"
+options:
+- id: a
+  text: "Une condition de l'article 9(2), comme la condition d'emploi autorisée par la loi ou une convention collective, ou la médecine du travail."
+- id: b
+  text: "Seulement une mention dans la notice d'information expliquant que les données servent à la gestion des plannings, à la revue des absences et aux orientations vers la médecine du travail."
+- id: c
+  text: "Une évaluation des intérêts légitimes, car le groupe a un besoin commercial de pourvoir les postes et de gérer les absences dans six cliniques."
+- id: d
+  text: "Le consentement ordinaire de l'employé, car les données sont collectées directement auprès du personnel et celui-ci peut refuser de répondre."
+explanation:
+  correct: "Les données de santé sont une catégorie particulière au titre de l'article 9(1). Le responsable du traitement a besoin d'une base de l'article 6 et d'une condition de l'article 9(2). La condition d'emploi exige une autorisation par le droit de l'Union ou d'un État membre ou par une convention collective avec des garanties, et la médecine du travail relève de l'article 9(2)(h)."
+  wrong:
+    b: "Une notice soutient la transparence mais ne lève pas l'interdiction de l'article 9."
+    c: "Les intérêts légitimes sont une base de l'article 6 et ne remplacent pas la condition de l'article 9. Un besoin commercial n'est pas non plus le test."
+    d: "Le consentement ordinaire ne suffit pas pour des données de catégorie particulière. L'article 9(2)(a) exige un consentement explicite, et le consentement dans l'emploi n'est souvent pas donné librement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0013
+exam: cippe
+lang: fr
+scenario: "Une entreprise privée de logistique reçoit une demande écrite d’une unité de police concernant des dossiers sur un chauffeur soupçonné de vol. Le responsable de la conformité de l’entreprise demande quel instrument de protection des données gouverne la divulgation par l’entreprise."
+question: "Quelle affirmation décrit correctement les instruments applicables ?"
+options:
+- id: a
+  text: "L’entreprise traite la divulgation au titre de la LED parce que la demande concerne une enquête pénale."
+- id: b
+  text: "L’entreprise gère sa divulgation au titre du RGPD ; l’autorité de police est liée par la LED."
+- id: c
+  text: "Aucun instrument ne s’applique parce que la demande vient d’une autorité publique."
+- id: d
+  text: "L’entreprise doit refuser toute divulgation parce que la LED interdit la coopération avec le secteur privé."
+explanation:
+  correct: "La directive sur la protection des données en matière pénale s’applique aux autorités compétentes lorsqu’elles traitent des données à caractère personnel à des fins de justice pénale. L’entreprise privée n’est pas une autorité compétente, donc son propre traitement de la demande relève du RGPD, tandis que l’utilisation des données par l’unité de police est régie par la LED par le droit national."
+  wrong:
+    a: "L’entreprise n’est pas une autorité compétente traitant à des fins de justice pénale. La LED lie l’autorité de police, pas l’entreprise privée qui traite la demande."
+    c: "Une demande d’une autorité publique ne retire pas le traitement du champ du droit de la protection des données. L’entreprise a encore besoin d’une base juridique au titre du RGPD pour la divulgation."
+    d: "La LED n’interdit pas la coopération du secteur privé avec les autorités compétentes. Elle fixe des règles pour les autorités elles-mêmes, tandis que la divulgation par l’entreprise est évaluée au titre du RGPD et du droit national applicable."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0115
+exam: cippe
+lang: de
+scenario: "Ein Baumarkt kauft eine Liste mit 5.000 E-Mail-Adressen von einem Messeveranstalter. Die Liste enthält Privatpersonen, die am Stand des Veranstalters an einer Verlosung teilgenommen haben, und das Formular nannte nur die Verlosung. Der Händler will nächste Woche die erste Werbe-E-Mail an die Liste senden."
+question: "Was muss der Händler einholen, bevor er Werbe-E-Mails an diese Adressen sendet?"
+options:
+- id: a
+  text: "Vorherige Einwilligung jedes Teilnehmers für E-Mail-Marketing und eine Rechtsgrundlage nach der DSGVO."
+- id: b
+  text: "Eine Bewertung berechtigter Interessen, die zeigt, dass die Werbung für Heimwerken relevant ist."
+- id: c
+  text: "Eine Information in der ersten E-Mail, die erklärt, wie Empfänger sich von weiteren Nachrichten abmelden können."
+- id: d
+  text: "Eine schriftliche Bestätigung des Messeveranstalters, dass die Liste korrekt und aktuell ist."
+explanation:
+  correct: "Artikel 13 Absatz 1 der ePrivacy-Richtlinie erlaubt elektronische Post für Direktmarketing nur für Teilnehmer, die vorher eingewilligt haben, und Artikel 13 Absatz 5 wendet diese Regel auf natürliche Personen an. Der Händler braucht außerdem eine Rechtsgrundlage nach Artikel 6 der DSGVO und muss die Einwilligung nachweisen können."
+  wrong:
+    b: "Berechtigte Interessen sind eine DSGVO-Rechtsgrundlage für die Verarbeitung, kein Ersatz für die ePrivacy-Regel zur vorherigen Einwilligung bei E-Mail-Marketing an Privatpersonen."
+    c: "Ein Abmeldehinweis und -link unterstützen das Widerspruchsrecht, ersetzen aber nicht die Einwilligung, die vor der ersten Nachricht eingeholt werden musste."
+    d: "Der Veranstalter kann die Richtigkeit der Liste bestätigen, aber Richtigkeit zeigt nicht, dass die Personen in Marketing durch den Händler eingewilligt haben."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

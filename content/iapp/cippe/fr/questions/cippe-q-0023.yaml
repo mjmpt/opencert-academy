@@ -1,0 +1,24 @@
+id: cippe-q-0023
+exam: cippe
+lang: fr
+scenario: "Une compagnie aérienne et un émetteur de cartes de crédit lancent une carte de voyage commune. Les deux sociétés s'accordent sur l'audience de la campagne, les données à collecter et la durée de conservation, et utilisent le même formulaire d'inscription. Elles signent un accord qui attribue les responsabilités et désigne un point de contact pour les clients."
+question: "Quelle affirmation décrit le mieux leur relation et leurs obligations ?"
+options:
+- id: a
+  text: "Elles sont responsables conjointes du traitement et doivent mettre l'essence de leur accord à la disposition des personnes concernées."
+- id: b
+  text: "La compagnie aérienne est sous-traitante de l'émetteur parce que l'émetteur détient le compte de la carte."
+- id: c
+  text: "Elles sont responsables conjointes du traitement et peuvent refuser une demande d'un client sauf si les deux sociétés sont d'accord."
+- id: d
+  text: "Elles sont responsables distinctes du traitement parce que chaque société publie sa propre notice de confidentialité et un contact dédié."
+explanation:
+  correct: "L'article 26, paragraphe 1, s'applique lorsque deux responsables du traitement ou plus déterminent conjointement les finalités et les moyens. Ils doivent répartir leurs responsabilités par un accord, et l'article 26, paragraphe 2, exige que l'essence de cet accord soit mise à la disposition des personnes concernées."
+  wrong:
+    b: "La compagnie aérienne décide conjointement de l'audience, des données et de la conservation, elle partage donc le contrôle au lieu d'agir uniquement sur les instructions de l'émetteur."
+    c: "L'article 26, paragraphe 3, prévoit qu'une personne concernée peut exercer ses droits à l'encontre de chacun des responsables du traitement, quoi que prévoie l'accord. Une exigence de refus conjoint contredit cette règle."
+    d: "Des notices distinctes ne décident pas du rôle. Les faits montrent que les deux sociétés déterminent conjointement la finalité et les moyens de la campagne, ce qui en fait des responsables conjointes du traitement."
+review:
+  expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes French editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0097
+exam: cippe
+lang: de
+scenario: "Ein Mobile-Game-Studio erfährt, dass ein ungesichertes Backup zehn Tage lang Kontaktdaten von Spielern offengelegt hat. Sein Vorfallprotokoll zeigt keine Meldung an die Aufsichtsbehörde, die eine Akte eröffnet, nachdem ein Spieler das Leck online gepostet hat. Die Behörde stellt fest, dass das Studio die Verletzung nicht innerhalb der vorgeschriebenen Frist gemeldet hat."
+question: "Welcher Höchstbetrag gilt für eine Geldbuße wegen der fehlenden Meldung der Verletzung nach Artikel 33?"
+options:
+- id: a
+  text: "Bis zu 10 Millionen EUR oder 2 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr, je nachdem, welcher Wert höher ist."
+- id: b
+  text: "Bis zu 20 Millionen EUR oder 4 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr, je nachdem, welcher Wert höher ist."
+- id: c
+  text: "Bis zu 10 Millionen EUR oder 4 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr, je nachdem, welcher Wert höher ist."
+- id: d
+  text: "Bis zu 20 Millionen EUR oder 2 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr, je nachdem, welcher Wert höher ist."
+explanation:
+  correct: "Die Meldung einer Verletzung nach Artikel 33 gehört zu den Pflichten des Verantwortlichen und des Auftragsverarbeiters, die in Artikel 83 Absatz 4 aufgeführt sind. Verstöße in dieser Stufe ziehen Geldbußen von bis zu dem höheren Wert aus 10 Millionen EUR und 2 Prozent des gesamten weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr nach sich."
+  wrong:
+    b: "Die Stufe mit 20 Millionen EUR oder 4 Prozent in Artikel 83 Absatz 5 umfasst Grundsätze, Betroffenenrechte, Übermittlungen und Anordnungen. Eine fehlende Meldung einer Verletzung nach Artikel 33 steht nicht in dieser Liste."
+    c: "Der feste Betrag und der Prozentsatz müssen aus derselben Stufe stammen. Artikel 83 Absatz 4 verbindet 10 Millionen EUR mit 2 Prozent, nicht mit 4 Prozent."
+    d: "Artikel 83 Absatz 4 verbindet 10 Millionen EUR mit 2 Prozent. Der Betrag von 20 Millionen EUR gehört zur oberen Stufe in Artikel 83 Absatz 5."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

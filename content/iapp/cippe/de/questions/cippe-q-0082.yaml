@@ -1,0 +1,24 @@
+id: cippe-q-0082
+exam: cippe
+lang: de
+scenario: "Eine Rentnerin installiert eine Türklingelkamera, die nur den Flur und den Weg zu ihrer Wohnungstür aufzeichnet, alles innerhalb ihrer eigenen Wohnung. Sie erfasst keinen gemeinsamen Korridor, keinen Aufzug und keine Straße, und sie teilt Aufnahmen nur mit der Familie."
+question: "Welche Aussage beschreibt die Rechtslage nach der DSGVO am besten?"
+options:
+- id: a
+  text: "Die Verarbeitung liegt wahrscheinlich außerhalb der DSGVO als rein persönliche oder Haushaltstätigkeit."
+- id: b
+  text: "Die Verarbeitung fällt unter die DSGVO, weil Kameraaufnahmen immer eine bestimmte Person erkennen lassen."
+- id: c
+  text: "Die Verarbeitung fällt unter die DSGVO, weil automatische Aufzeichnung immer erfasst ist."
+- id: d
+  text: "Die Verarbeitung liegt außerhalb der DSGVO, weil Bilder keine personenbezogenen Daten sind."
+explanation:
+  correct: "Artikel 2(2)(c) nimmt Verarbeitungen aus, die eine natürliche Person im Rahmen ihres Privatlebens oder ihrer familiären Tätigkeiten ohne beruflichen oder geschäftlichen Bezug durchführt. Der Sachverhalt beschreibt eine auf die Wohnung begrenzte Nutzung im Haushalt."
+  wrong:
+    b: "Bilder identifizierbarer Personen können personenbezogene Daten sein, aber die Haushaltsausnahme nimmt diese Verarbeitung aus dem Anwendungsbereich."
+    c: "Automatische Aufzeichnung erfüllt den Zugang nach Artikel 2(1), aber ein Ausschluss nach Artikel 2(2) kann dennoch greifen."
+    d: "Bilder können personenbezogene Daten sein. Der Grund, warum diese Verarbeitung außerhalb des Anwendungsbereichs liegt, ist die Haushaltstätigkeit und nicht die Art der Daten."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0003
+exam: cippe
+lang: de
+scenario: "Eine Referendarin liest, dass der Gerichtshof Rechte aus der Europäischen Menschenrechtskonvention als Teil des EU-Rechts behandelt. Sie fragt, welche Bestimmung des Vertrags über die Europäische Union diese Aussage stützt."
+question: "Welche Bestimmung des Vertrags über die Europäische Union macht Konventionsrechte zu allgemeinen Grundsätzen des Unionsrechts?"
+options:
+- id: a
+  text: "Artikel 6 EUV behandelt Konventionsrechte und gemeinsame Verfassungstraditionen als allgemeine Grundsätze des Unionsrechts."
+- id: b
+  text: "Artikel 2 EUV nennt die Werte der Union und ersetzt die Europäische Menschenrechtskonvention im EU-Recht."
+- id: c
+  text: "Artikel 16 AEUV verlangt, dass der Europarat die Datenschutzregeln der Union auslegt."
+- id: d
+  text: "Artikel 8 der Charta überträgt die Aufsicht über die Konvention auf den Gerichtshof."
+explanation:
+  correct: "Artikel 6 Absatz 3 EUV bestimmt, dass die Grundrechte, wie sie in der Europäischen Menschenrechtskonvention gewährleistet sind, und die Grundrechte aus den gemeinsamen Verfassungstraditionen der Mitgliedstaaten allgemeine Grundsätze des Unionsrechts bilden."
+  wrong:
+    b: "Artikel 2 EUV legt die Werte fest, auf denen die Union beruht, einschließlich der Menschenwürde und der Achtung der Menschenrechte. Er ersetzt die Konvention nicht."
+    c: "Artikel 16 AEUV ist die Rechtsgrundlage des Datenschutzes. Er gibt dem Europarat keine Rolle bei der Auslegung von EU-Regeln."
+    d: "Artikel 8 der Charta nennt das Datenschutzrecht. Er überträgt die Aufsicht über die Konvention nicht auf den Gerichtshof."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

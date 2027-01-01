@@ -1,0 +1,43 @@
+id: cippe-q-0051
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: "A health insurer's legal team wants to deny a customer access to her claims file for six months while a suspected fraud is investigated. It adds a clause to its policy saying access requests may be refused during any internal investigation, and cites a letter from a police unit asking it to hold the file."
+question: "Which statement about the proposed restriction is correct?"
+options:
+- id: a
+  text: "The policy clause is valid because the insurer has a legitimate aim and the police asked it to hold the file."
+- id: b
+  text: "The insurer may restrict access whenever a public authority asks in writing, without any law or legislative measure on point."
+- id: c
+  text: "The customer has no access rights during a fraud investigation, because Article 23 removes them automatically in every case."
+- id: d
+  text: "A restriction needs a legislative measure, a listed aim, and necessity and proportionality that respects the essence of rights."
+answer:
+- d
+explanation:
+  correct: "Article 23(1) allows restrictions only by a Union or Member State legislative measure, only for a listed aim, and only where the restriction respects the essence of fundamental rights and is necessary and proportionate in a democratic society. Article 23(2) requires specific provisions in that law."
+  wrong:
+    a: "A policy clause is not a legislative measure, so it cannot create an Article 23 restriction, and the police letter is not law."
+    b: "A written request from an authority is not law. The restriction needs a legislative basis."
+    c: "Article 23 does not remove rights automatically. It permits a legislative restriction within limits and with safeguards."
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
+  checked: '2027-01-01'
+  expect:
+  - "the data subject shall have the right to obtain from the controller confirmation"
+- url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-102020-restrictions-under-article-23-gdpr_en
+  title: "Guidelines 10/2020 on restrictions under Article 23 GDPR, EDPB"
+  checked: '2027-01-01'
+  expect:
+  - "guidelines 10/2020 on restrictions under article 23 gdpr"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0068
+exam: cippe
+lang: de
+scenario: "Eine Betrugspräventionsstelle erhält Transaktionsdaten von Banken und Versorgungsunternehmen, um Anträge zu prüfen. Jede Person einzeln zu informieren würde bedeuten, jedes Jahr Millionen Menschen zu kontaktieren. Die Stelle veröffentlicht eine Zusammenfassung ihrer Verarbeitung auf ihrer Website und setzt strenge Zugriffskontrollen ein."
+question: "Welche Aussage beschreibt die Informationspflicht der Stelle nach Artikel 14 richtig?"
+options:
+- id: a
+  text: "Die Pflicht ist absolut, daher muss die Stelle jede Person innerhalb eines Monats nach Erhalt der Daten kontaktieren."
+- id: b
+  text: "Die Pflicht entfällt, weil die Daten von anderen Organisationen und nicht von den betroffenen Personen kamen."
+- id: c
+  text: "Die Pflicht geht auf die Banken und Versorgungsunternehmen über, die die Daten geliefert haben."
+- id: d
+  text: "Unverhältnismäßiger Aufwand kann die Pflicht entschuldigen, aber die Stelle muss weiterhin Rechte schützen und einen Hinweis veröffentlichen."
+explanation:
+  correct: "Artikel 14(5)(b) bestimmt, dass die Absätze des Artikels 14 nicht gelten, wenn die Bereitstellung der Informationen sich als unmöglich erweist oder unverhältnismäßigen Aufwand verursacht oder wenn sie die Ziele der Verarbeitung wahrscheinlich unmöglich macht oder ernsthaft beeinträchtigt. In diesen Fällen muss der Verantwortliche geeignete Garantien für die Rechte, Freiheiten und berechtigten Interessen der betroffenen Person treffen und die Informationen öffentlich machen."
+  wrong:
+    a: "Die Pflicht ist nicht absolut. Artikel 14(5) nennt Ausnahmen, und die Monatsfrist in Artikel 14(3)(a) ist eine Höchstgrenze, die innerhalb einer angemessenen Frist unter Berücksichtigung der Umstände gilt."
+    b: "Die indirekte Erhebung ist genau die Situation, die Artikel 14 regelt. Die Quelle der Daten beseitigt die Pflicht nicht; sie fügt die Anforderung hinzu, die Quelle zu nennen."
+    c: "Der Verantwortliche, der die Daten erhält und nutzt, schuldet die Pflicht nach Artikel 14. Die liefernden Banken bleiben Verantwortliche für ihre eigene Verarbeitung, erfüllen aber nicht die Pflicht der Stelle."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

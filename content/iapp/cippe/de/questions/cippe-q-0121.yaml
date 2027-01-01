@@ -1,0 +1,24 @@
+id: cippe-q-0121
+exam: cippe
+lang: de
+scenario: "Ein Regionalkrankenhaus schließt einen Vertrag mit einem Softwareanbieter für ein Cloud-Terminbuchungssystem. Der Vertrag sagt, der Anbieter verarbeite Terminunterlagen nur nach dokumentierten Weisungen des Krankenhauses, und der Anbieter dürfe die Unterlagen nicht für eigene Zwecke nutzen."
+question: "Welche Rolle hat der Anbieter nach der DSGVO?"
+options:
+- id: a
+  text: "Gemeinsam Verantwortlicher mit dem Krankenhaus, weil beide Organisationen den Vertrag unterschreiben und die Buchungsregeln gemeinsam festlegen."
+- id: b
+  text: "Auftragsverarbeiter, weil er die Terminunterlagen im Auftrag des Krankenhauses verarbeitet und dessen dokumentierten Weisungen folgt."
+- id: c
+  text: "Verantwortlicher, weil er die Termindatenbank hostet und auswählt, auf welchen Servern die Unterlagen gespeichert werden."
+- id: d
+  text: "Unterauftragsverarbeiter, weil er die Unterlagen in seiner Cloud nach schriftlichen Weisungen des Krankenhauses speichert."
+explanation:
+  correct: "Artikel 4 Nummer 8 definiert den Auftragsverarbeiter als Person oder Stelle, die personenbezogene Daten im Auftrag des Verantwortlichen verarbeitet. Der Anbieter verarbeitet nur nach dokumentierten Weisungen des Krankenhauses, was der Pflicht nach Artikel 28 Absatz 3 Buchstabe a entspricht, und er entscheidet nicht über den Zweck der Terminunterlagen."
+  wrong:
+    a: "Gemeinsame Verantwortlichkeit verlangt, dass beide Parteien die Zwecke und Mittel gemeinsam bestimmen. Das Unterschreiben eines Vertrags und das Hosten eines Systems begründen keine gemeinsame Verantwortlichkeit."
+    c: "Die Wahl der Server ist ein Mittel der Verarbeitung nach Weisung. Ein Auftragsverarbeiter wird nur Verantwortlicher, wenn er Zwecke und Mittel selbst bestimmt."
+    d: "Ein Unterauftragsverarbeiter wird von einem Auftragsverarbeiter eingeschaltet, nicht direkt vom Verantwortlichen. Das Krankenhaus schließt den Vertrag direkt mit dem Anbieter, daher ist der Anbieter der Auftragsverarbeiter."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

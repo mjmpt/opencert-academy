@@ -1,0 +1,24 @@
+id: cippe-q-0095
+exam: cippe
+lang: de
+scenario: "In einer grenzüberschreitenden Untersuchung sendet die federführende Aufsichtsbehörde den betroffenen Aufsichtsbehörden einen Entscheidungsentwurf. Eine betroffene Behörde erhebt relevante und begründete Einwände. Die federführende Behörde hält die Einwände für nicht begründet und weigert sich, den Entwurf zu ändern."
+question: "Was geschieht danach nach der DSGVO?"
+options:
+- id: a
+  text: "Die betroffene Behörde erlässt ihre eigene Entscheidung für ihren Mitgliedstaat, und die beiden Entscheidungen bestehen parallel nebeneinander."
+- id: b
+  text: "Die federführende Behörde muss den Entwurf unverändert annehmen, weil sie der einzige Ansprechpartner für den Verantwortlichen ist."
+- id: c
+  text: "Die federführende Behörde legt die Angelegenheit dem Kohärenzverfahren vor, und der Ausschuss kann eine verbindliche Entscheidung erlassen."
+- id: d
+  text: "Die Kommission prüft den Entwurf und teilt der federführenden Behörde mit, welche Fassung sie annehmen soll."
+explanation:
+  correct: "Nach Artikel 60 Absatz 4 muss die federführende Behörde die Angelegenheit dem Kohärenzverfahren nach Artikel 63 vorlegen, wenn sie relevante und begründete Einwände nicht befolgt oder sie für nicht relevant oder begründet hält. Artikel 65 Absatz 1 Buchstabe a erlaubt dem Ausschuss dann, eine verbindliche Entscheidung zu den aufgeworfenen Fragen zu erlassen."
+  wrong:
+    a: "Artikel 56 Absatz 6 macht die federführende Behörde zum einzigen Ansprechpartner, und Artikel 60 führt zu einer Entscheidung für die grenzüberschreitende Verarbeitung. Eine betroffene Behörde kann keine parallele Entscheidung in derselben Angelegenheit erlassen."
+    b: "Die federführende Behörde muss Einwände gebührend berücksichtigen. Weist sie relevante und begründete Einwände zurück, kann sie den Entwurf nicht einfach annehmen; sie muss den Ausschuss anrufen."
+    d: "Die Kommission hat keine Befugnis, den Streit beizulegen. Sie nimmt im Ausschuss ohne Stimme teil, und die verbindliche Entscheidung liegt nach Artikel 65 beim Ausschuss."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

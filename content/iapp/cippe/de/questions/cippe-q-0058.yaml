@@ -1,0 +1,24 @@
+id: cippe-q-0058
+exam: cippe
+lang: de
+scenario: "Der Vertriebsleiter eines Möbelhändlers bittet darum, alle Kundenbestellungen, Lieferadressen und Zahlungsdaten zehn Jahre aufzubewahren, falls ein künftiges Analyseprojekt sie braucht. Kein Projekt wurde definiert, und Buchhaltungsregeln verlangen, Rechnungen sechs Jahre aufzubewahren."
+question: "Was sollte der Verantwortliche über den Antrag entscheiden?"
+options:
+- id: a
+  text: "Alles zehn Jahre behalten, weil der Kunde den Allgemeinen Geschäftsbedingungen an der Kasse zugestimmt hat und der Laden die von ihm erstellten Datensätze besitzt."
+- id: b
+  text: "Alles zehn Jahre behalten, aber den Zugriff auf das Analyseteam beschränken und die Zugriffsliste jedes Quartal mit dem DSB prüfen."
+- id: c
+  text: "Alle Datensätze nach sechs Jahren löschen, weil eine gesetzliche Aufbewahrungsfrist ein Höchstmaß ist und längeres Behalten immer einen Verstoß gegen die DSGVO darstellt."
+- id: d
+  text: "Nur das behalten, was jeder festgelegte Zweck und jede gesetzliche Pflicht verlangt, einen Prüfzeitpunkt setzen und den Rest löschen, wenn diese Frist endet."
+explanation:
+  correct: "Die Speicherbegrenzung verlangt einen festgelegten Zweck und eine daran gebundene Aufbewahrungsfrist, und die Datenminimierung begrenzt Felder auf das, was der Zweck braucht. Ein nicht definiertes künftiges Analyseprojekt ist kein festgelegter Zweck, daher kann der Händler Rechnungsdaten für die Buchhaltungsfrist behalten und sollte den Rest nicht unbegrenzt halten."
+  wrong:
+    a: "Die Zustimmung zu Bedingungen schafft kein unbeschränktes Aufbewahrungsrecht. Der Zweck muss weiterhin festgelegt und die Frist gerechtfertigt sein."
+    b: "Die Beschränkung des Zugriffs ist eine Sicherheitsmaßnahme und behebt die Aufbewahrungsfrist nicht."
+    c: "Eine gesetzliche Aufbewahrungsfrist ist eine Pflicht, Datensätze für diese Zeit zu behalten, keine Obergrenze, die das Behalten anderer Datensätze für einen festgelegten Zweck verbietet."
+review:
+  expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes German editorial review AI", date: "2027-01-01" }
+status: published

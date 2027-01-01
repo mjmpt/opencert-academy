@@ -1,0 +1,39 @@
+id: cippe-q-0022
+exam: cippe
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+lang: en
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: "A fashion brand hires an email marketing agency to send a newsletter to the brand's subscribers. The brand chooses the audience, the offer and the send schedule. The agency selects the sending platform and tracks delivery statistics on the brand's instructions."
+question: "What are the roles of the brand and the agency?"
+options:
+- id: a
+  text: "Both are joint controllers because each of them handles subscriber data."
+- id: b
+  text: "The agency is the controller because it operates the sending platform."
+- id: c
+  text: "The brand is the processor and the agency is the controller because the agency sends the messages."
+- id: d
+  text: "The brand is the controller and the agency is the processor."
+answer:
+- d
+explanation:
+  correct: "Article 4(7) makes the body that determines the purposes and means the controller. The brand sets the audience, offer and schedule, so it is the controller. The agency processes the data on the brand's instructions, which makes it a processor under Article 4(8)."
+  wrong:
+    a: "Joint control requires two or more controllers to jointly determine purposes and means. The agency follows the brand's instructions on the campaign and does not share control of the purpose."
+    b: "Operating a sending platform is an operational choice within the instructions. Technical involvement does not make the agency a controller."
+    c: "The brand sets the purpose and the essential means. Sending the messages is processing carried out on the brand's behalf, so the roles are the reverse of this option."
+sources:
+- url: https://www.edpb.europa.eu/topics/key-gdpr-concepts/controllerprocessor_en
+  title: Controller/processor, EDPB topic page
+  checked: '2027-01-01'
+  expect:
+  - the controller, alone or jointly with other controllers, decides the purpose and means
+  - the processor processes personal data on behalf of the controller
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-01" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-01" }
+status: published
