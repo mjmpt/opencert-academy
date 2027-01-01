@@ -7,7 +7,7 @@ objective_ids: [cippe-5B]
 title: "Surveillance by public authorities and interception of communications"
 summary: "Explains the confidentiality of communications under the ePrivacy Directive, the Article 15 route for lawful interception, the Charter and ECHR rights behind the rule, and how a private organisation should triage a public authority request for data."
 sources:
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
     expect: ["confidentiality of the communications", "traffic data", "location data"]
@@ -23,6 +23,10 @@ sources:
     title: "Legal framework of EU data protection, European Commission"
     checked: 2027-01-01
     expect: ["data protection is a fundamental right in the eu", "this right is enshrined in article 8 of the eu charter of fundamental rights", "the law enforcement directive (led)"]
+  - url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-022024-article-48-gdpr_en
+    title: "Guidelines 02/2024 on Article 48 GDPR, EDPB"
+    checked: 2027-01-01
+    expect: ["guidelines 02/2024 on article 48 gdpr"]
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }
@@ -44,9 +48,9 @@ The rule covers traffic data as well as content. Traffic data includes routing, 
 
 Article 5(2) preserves a narrow business practice: a legally authorised recording of communications and related traffic data made during lawful business activity, to provide evidence of a commercial transaction or another business communication. A recorded sales call for contract evidence fits that description better than routine recording of every employee call.
 
-Article 5(3) covers storing information on, or gaining access to information held on, a subscriber's or user's terminal equipment, such as cookies and similar technologies. It requires clear and comprehensive information about the purposes and the right to refuse, with an exception for storage or access strictly necessary to transmit a communication or provide an information society service explicitly requested by the user.
+Article 5(3) covers storing information on, or gaining access to information held on, a subscriber’s or user’s terminal equipment, such as cookies and similar technologies. The subscriber or user must first give consent after receiving clear and comprehensive information about the purposes. Consent is not required where storage or access is solely for carrying out the transmission of a communication, or is strictly necessary for a service explicitly requested by the subscriber or user.
 
-Article 6 adds retention rules for traffic data held by providers. Providers must erase traffic data or make it anonymous once it is no longer required for transmitting a communication, subject to limited exceptions for billing, interconnection payments, marketing or value added services with consent, and the Article 15(1) route. Billing data can be kept only until the bill may lawfully be challenged or payment pursued. This is why a provider cannot keep call detail records indefinitely for convenience.
+Article 6 adds retention rules for traffic data held by providers. Providers must erase traffic data or make it anonymous once it is no longer required for transmitting a communication, subject to limited exceptions for billing, interconnection payments, marketing or value added services with consent, and the Article 15(1) route. Billing permits use of necessary traffic data only while the customer can legally challenge the bill or the provider can pursue payment. This is why a provider cannot keep call detail records indefinitely for convenience.
 
 ## Article 15: the narrow door for restrictions
 
@@ -105,11 +109,11 @@ Use a request log with fields for the requester, authority, instrument, scope, d
 
 Transparency reports are a useful accountability tool. Where national law permits, publish aggregate figures on the number of requests received, the number complied with and the categories of authority. Do not publish information that would compromise an investigation or breach a non-disclosure order. Review the process once a year with legal, security and the DPO, and update it when national law or a court decision changes the rules.
 
-If a disclosure turns out to be excessive or mistaken, treat it as a potential personal data breach. Article 33 and Article 34 may require notification to the supervisory authority and to the affected subscriber, subject to any legal restriction. Document the correction and the lessons learned.
+If Bracken releases records by mistake, start its breach procedure immediately. For publicly available electronic communications services, check ePrivacy Article 4(3), the applicable implementing rules and deadlines. Notify the competent national authority without undue delay and assess likely adverse effects on the subscriber for individual notification. Apply GDPR Article 95 to avoid duplicating equivalent obligations. Check Articles 33 and 34 separately for processing outside that specific regime.
 
 :::exam-lens Separating the instruments in a surveillance request
 
-This objective asks you to distinguish four layers: the ePrivacy confidentiality rule in Article 5, the Article 15 national restriction that authorises interception, the Charter and ECHR rights that constrain that restriction, and the GDPR or Law Enforcement Directive regime that governs the controller doing the processing. Common confusions are treating a police email as a legal obligation, assuming the GDPR alone authorises disclosure of call records, forgetting that ePrivacy is implemented through national law, and applying Article 48 to a domestic court order. A scenario on this objective may ask for the first step when a request arrives: verify the authority and the legal instrument before touching the data.
+Bracken should verify the police request through an independent channel. The incident number and requested 24-hour turnaround establish no power to compel disclosure. Ask for the statutory authority, date range and scope for traffic data. Check the tax authority's powers separately. For an order from a third country, check recognition under Article 48, a lawful basis and a Chapter V route before disclosing anything.
 
 :::
 

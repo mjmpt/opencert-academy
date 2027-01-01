@@ -1,0 +1,24 @@
+id: cippe-q-0158
+exam: cippe
+lang: de
+scenario: Eine Genossenschaft stellt fest, dass beim Import die aktuellen Lieferadressen zweier Mitglieder vertauscht wurden. Der Versand nutzt heute Abend die Importdatei. Die unterschriebenen Bestellungen enthalten die richtigen Adressen.
+question: Welche Maßnahme setzt den Grundsatz der Richtigkeit um?
+options:
+- id: a
+  text: Beide Adressen für den nächsten Monatsabgleich vormerken.
+- id: b
+  text: Beide Adressen sofort berichtigen und den Export prüfen.
+- id: c
+  text: Das Mitgliederverzeichnis nach dem heutigen Versand aktualisieren.
+- id: d
+  text: Von beiden Mitgliedern einen Berichtigungsantrag abwarten.
+explanation:
+  correct: Artikel 5 Absatz 1 Buchstabe d verlangt, bekannte Fehler unverzüglich anzugehen. Vor dem Versand müssen die geprüften Adressen in der Datei stehen.
+  wrong:
+    a: Der nächste Versand würde bekannte Fehler übernehmen.
+    c: Eine spätere Änderung schützt die aktuelle Lieferung nicht.
+    d: Die Pflicht des Verantwortlichen besteht auch ohne Antrag.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

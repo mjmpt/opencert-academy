@@ -12,15 +12,15 @@ status: published
 
 :::brief Une boutique en ligne de Rotterdam et un entrepôt en Pologne
 
-Un détaillant en ligne néerlandais vend des outils de jardin dans toute l'Union. Son siège de Rotterdam définit la stratégie marketing, choisit les outils d'analyse et décide de la durée de conservation des dossiers clients. Un centre de distribution et une équipe de service client en Pologne exécutent ces décisions. Une cliente en France se plaint que son adresse de livraison a été communiquée à un partenaire marketing. Le même mois, un ancien employé de l'entrepôt se plaint auprès de l'autorité polonaise de l'accès à son dossier du personnel. L'équipe juridique du détaillant veut savoir quelle autorité mène chaque plainte et ce qui se passe si les autorités française et néerlandaise sont en désaccord.
+Un détaillant en ligne néerlandais vend des outils de jardin dans toute l'Union. Son siège de Rotterdam définit la stratégie marketing, choisit les outils d'analyse et décide de la durée de conservation des dossiers clients. Un centre de distribution et une équipe de service client en Pologne exécutent ces décisions. Une cliente en France se plaint auprès de l’autorité française que son adresse de livraison a été communiquée à un partenaire marketing. Le même mois, un ancien employé de l'entrepôt se plaint auprès de l'autorité polonaise de l'accès à son dossier du personnel. Rotterdam fixe et fait appliquer les règles d’accès dans les deux pays. La plainte vise uniquement un abus du chef de l’entrepôt polonais dont les effets se limitent au personnel en Pologne. L'équipe juridique du détaillant veut savoir quelle autorité mène chaque plainte et ce qui se passe si les autorités française et néerlandaise sont en désaccord.
 
 :::
 
 ## Le guichet unique en un paragraphe
 
-L'article 56(1) dispose que, sous réserve de l'article 55, l'autorité de contrôle chef de file d'un responsable du traitement ou d'un sous-traitant est l'autorité de l'État membre où se situe son établissement principal ou son établissement unique. Cette autorité traite les traitements transfrontaliers effectués par le responsable du traitement ou le sous-traitant. L'article 56(6) fait de l'autorité chef de file l'interlocuteur unique du responsable du traitement ou du sous-traitant pour ce traitement. Une entreprise présente dans plusieurs États membres traite avec une seule autorité chef de file, un seul projet de décision et une seule procédure au lieu d'un dossier distinct dans chaque capitale.
+L'article 56(1) dispose que, sous réserve de l'article 55, l'autorité de contrôle chef de file d'un responsable du traitement ou d'un sous-traitant est l'autorité de l'État membre où se situe son établissement principal ou son établissement unique. Cette autorité traite les traitements transfrontaliers effectués par le responsable du traitement ou le sous-traitant. L'article 56(6) fait de l'autorité chef de file l'interlocuteur unique du responsable du traitement ou du sous-traitant pour ce traitement. D’autres autorités peuvent participer et contester le projet.
 
-Le guichet unique ne s'applique qu'aux traitements transfrontaliers. L'article 4(23) définit le traitement transfrontalier comme un traitement qui a lieu dans le cadre des activités d'établissements dans plusieurs États membres d'un responsable du traitement ou d'un sous-traitant, ou un traitement effectué depuis un établissement unique qui a un effet substantiel, ou pourrait en avoir un, sur des personnes concernées dans plusieurs États membres. Un traitement purement national reste de la compétence de l'autorité de cet État membre au titre de l'article 55(1).
+Le guichet unique ne s'applique qu'aux traitements transfrontaliers. L'article 4(23) définit le traitement transfrontalier comme un traitement qui a lieu dans le cadre des activités d'établissements dans plusieurs États membres d'un responsable du traitement ou d'un sous-traitant, ou un traitement effectué depuis un établissement unique qui a un effet substantiel, ou est susceptible d’en avoir un, sur des personnes concernées dans plusieurs États membres. Un traitement purement national reste de la compétence de l'autorité de cet État membre au titre de l'article 55(1).
 
 ## Quand le guichet unique ne s'applique pas
 
@@ -32,7 +32,7 @@ Deuxièmement, l'article 55(2) exclut certains traitements d'intérêt public du
 
 Troisièmement, l'article 55(3) dispose que les autorités de contrôle ne sont pas compétentes pour les traitements effectués par les tribunaux dans l'exercice de leur fonction juridictionnelle.
 
-Un responsable du traitement sans établissement dans l'Union n'a pas non plus d'établissement principal. L'article 56 vise un établissement principal ou un établissement unique ; un responsable du traitement d'un pays tiers qui s'appuie sur l'article 3(2) ne peut donc pas utiliser le guichet unique. Les autorités des États membres où se trouvent les personnes concernées peuvent agir, et le responsable du traitement doit désigner un représentant au titre de l'article 27.
+Un responsable du traitement sans établissement dans l'Union n'a pas non plus d'établissement principal. L'article 56 vise un établissement principal ou un établissement unique ; un responsable du traitement d'un pays tiers qui s'appuie sur l'article 3(2) ne peut donc pas utiliser le guichet unique. Les autorités des États membres où se trouvent les personnes concernées peuvent agir, et le responsable du traitement doit désigner un représentant par écrit sauf dérogation selon l’article 27(2).
 
 ## Identifier l'établissement principal
 
@@ -64,28 +64,28 @@ L'article 60 décrit la procédure de coopération.
 
 ## Assistance mutuelle, opérations conjointes et urgence
 
-L'article 61 exige que les autorités se communiquent les informations pertinentes et s'accordent une assistance mutuelle. L'autorité qui reçoit une demande doit répondre rapidement et en tout état de cause dans un délai d'un mois à compter de sa réception. Elle ne peut refuser que si elle n'est pas compétente pour l'objet de la demande ou si y donner suite enfreindrait le droit de l'Union ou le droit national. Elle ne peut facturer des frais. Si elle ne fournit pas les informations dans un délai d'un mois, l'autorité requérante peut adopter une mesure provisoire sur son propre territoire, et l'urgence d'agir au titre de l'article 66 est présumée.
+L'article 61 exige que les autorités se communiquent les informations pertinentes et s'accordent une assistance mutuelle. L'autorité qui reçoit une demande doit répondre rapidement et en tout état de cause dans un délai d'un mois à compter de sa réception. Elle ne peut refuser que si elle n'est pas compétente pour l'objet de la demande ou si y donner suite enfreindrait le droit de l'Union ou le droit national. La facturation est interdite, mais les autorités peuvent convenir du remboursement de dépenses précises dans des cas exceptionnels. Si elle ne fournit pas les informations dans un délai d'un mois, l'autorité requérante peut adopter une mesure provisoire sur son propre territoire, et l'urgence d'agir au titre de l’article 66 est présumée si elle le fait. Dans ce cas précis de défaut d’assistance mutuelle, l’article 61(8) exige une décision contraignante urgente du Comité selon l’article 66(2).
 
-L'article 62 autorise les opérations conjointes, y compris des enquêtes conjointes et des mesures d'application conjointes, avec le personnel de plusieurs autorités travaillant ensemble. Une autorité dont l'État membre abrite un établissement du responsable du traitement, ou dans lequel un nombre significatif de personnes concernées risque d'être substantiellement affecté, a le droit de participer. L'État membre d'accueil assume la responsabilité des actions du personnel détaché.
+L’article 62 prévoit des enquêtes ou des actions de contrôle conjointes lorsque cela se justifie. Si le responsable ou le sous-traitant a des établissements dans plusieurs États membres ou si un nombre important de personnes dans plusieurs États risque d’être sensiblement affectées, les autorités de ces États ont le droit de participer. L’État d’accueil répond des dommages causés par les agents détachés selon son droit, sous réserve du remboursement prévu à l’article 62(5).
 
-L'article 66 permet à une autorité concernée d'adopter des mesures provisoires sur son propre territoire pour une durée déterminée ne dépassant pas trois mois lorsqu'une action urgente est nécessaire pour protéger les personnes concernées. Elle doit en informer sans délai les autres autorités, le Comité et la Commission, et elle peut demander au Comité un avis urgent ou une décision contraignante. L'article 66(4) exige que le Comité adopte cet avis urgent ou cette décision contraignante dans un délai de deux semaines à compter de la date d'adoption de la mesure provisoire.
+L'article 66 permet à une autorité concernée d'adopter des mesures provisoires sur son propre territoire pour une durée déterminée ne dépassant pas trois mois lorsqu'une action urgente est nécessaire pour protéger les personnes concernées. Elle doit en informer sans délai les autres autorités, le Comité et la Commission, et elle peut demander au Comité un avis urgent ou une décision contraignante. Selon l’article 66(4), le Comité dispose de deux semaines pour adopter l’avis urgent ou la décision contraignante urgente à la majorité simple. Une demande est aussi possible au titre de l’article 66(3) en cas d’inaction de l’autorité compétente.
 
 ## Un cas transfrontalier travaillé
 
 Revenons au détaillant de Rotterdam.
 
-1. Le traitement est-il transfrontalier ? Oui. Le détaillant a des établissements aux Pays-Bas et en Pologne, et des clients dans plusieurs États membres sont affectés.
+1. Le traitement est-il transfrontalier ? Oui. Le siège néerlandais prépare la campagne et l’équipe polonaise la met en œuvre. Les deux établissements participent au traitement.
 2. Où se situe l'établissement principal ? Les finalités et les moyens sont décidés à Rotterdam et Rotterdam peut les appliquer ; l'autorité néerlandaise est donc l'autorité chef de file.
-3. Quel est le rôle de l'autorité française ? Les personnes concernées en France sont substantiellement affectées ; l'autorité française est donc une autorité concernée. Elle reçoit le projet et peut soulever une objection pertinente et motivée dans un délai de quatre semaines.
-4. Que se passe-t-il si l'autorité française objecte et que l'autorité néerlandaise n'est pas d'accord ? L'autorité néerlandaise soumet la question au mécanisme de cohérence. Au titre de l'article 65(1)(a), le Comité adopte une décision contraignante. L'autorité néerlandaise adopte ensuite la décision finale, qui lie toutes les autorités concernées.
+3. La plainte a été déposée en France. Cela suffit à faire de l’autorité française une autorité concernée selon l’article 4(22)(c). Elle peut formuler une objection pertinente et motivée dans les quatre semaines suivant la consultation sur le premier projet.
+4. Si l’autorité néerlandaise écarte l’objection française, elle saisit le Comité. Sa décision selon l’article 65(1)(a) lie les autorités. Si la plainte aboutit, l’autorité néerlandaise adopte la décision finale. En cas de rejet intégral, cette tâche revient à l’autorité française.
 5. Qu'en est-il de la plainte de l'employé polonais ? L'objet ne concerne que l'établissement polonais et n'affecte substantiellement que des personnes concernées en Pologne. L'autorité polonaise peut la traiter au titre de l'article 56(2). Elle doit informer l'autorité chef de file néerlandaise, qui dispose de trois semaines pour décider si elle prend l'affaire. Si l'autorité néerlandaise refuse, l'autorité polonaise poursuit au titre des articles 61 et 62.
 
 | Scénario | Qui agit | Règle |
 |---|---|---|
 | Le détaillant vend dans toute l'Union, établissement principal aux Pays-Bas | L'autorité néerlandaise mène, les autorités française et autres sont concernées | Article 56(1) |
-| Plainte portant uniquement sur le personnel de l'entrepôt polonais | L'autorité polonaise peut traiter après avoir informé l'autorité chef de file | Article 56(2) |
+| Plainte portant uniquement sur le personnel de l'entrepôt polonais | L’autorité polonaise traite le dossier si le chef de file le lui laisse | Article 56(2) |
 | Traitement fondé sur une obligation légale, succursales dans trois États membres | L'autorité de chaque État membre concerné | Article 55(2) |
-| Responsable du traitement hors de l'Union ciblant des clients de l'Union | Les autorités où se trouvent les personnes concernées | Article 3(2), pas d'autorité chef de file au titre de l'article 56 |
+| Responsable du traitement hors de l'Union ciblant des clients de l'Union | Autorités des pays où se trouvent les personnes concernées | Article 3(2), pas d'autorité chef de file au titre de l'article 56 |
 
 :::predict Qui traite la plainte polonaise ?
 
@@ -97,6 +97,6 @@ Non. L'article 56(2) permet à l'autorité polonaise de traiter une plainte dont
 
 :::exam-lens Qui mène, qui objecte, qui décide
 
-Cet objectif vous demande de séparer trois questions : le traitement est-il transfrontalier, où se situe l'établissement principal, et s'agit-il d'une affaire locale ? Les confusions courantes consistent à traiter le pays du siège comme l'établissement principal sans vérifier où sont prises les décisions sur les finalités et les moyens, à supposer que le guichet unique s'applique aux traitements d'intérêt public ou à un responsable du traitement sans établissement dans l'Union, et à penser qu'une autorité concernée peut opposer un veto à elle seule à un projet. Une autorité concernée soulève une objection pertinente et motivée. Si l'autorité chef de file ne la suit pas, le Comité décide au titre de l'article 65, et l'autorité chef de file reste l'interlocuteur unique et adopte la décision finale.
+Distinguez trois délais. Le chef de file a trois semaines pour décider de prendre en charge la plainte locale. Les autorités concernées ont quatre semaines pour contester le premier projet, puis deux semaines pour contester le projet révisé. Ces délais commencent à des étapes différentes.
 
 :::

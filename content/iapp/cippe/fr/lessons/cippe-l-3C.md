@@ -51,7 +51,7 @@ L’article 13(3) et l’article 14(4) traitent d’un changement de finalité. 
 
 ## Calendrier : quand l’information doit parvenir
 
-Pour une collecte directe, l’article 13(1) fixe le moment de la collecte. La tablette de Caldera collecte les données lorsque le patient les saisit, la notice doit donc figurer sur cet écran, avant que le patient valide le formulaire.
+Pour une collecte directe, l’article 13(1) fixe le moment de la collecte. La tablette de Caldera collecte les données au fur et à mesure que le patient les saisit ; la notice doit être disponible avant qu’il commence à remplir les champs ou dans le parcours de collecte au moment où chaque champ est saisi.
 
 Pour une collecte indirecte, l’article 14(3) prévoit trois déclencheurs et le responsable du traitement doit respecter le premier qui s’applique :
 
@@ -61,9 +61,9 @@ Pour une collecte indirecte, l’article 14(3) prévoit trois déclencheurs et l
 
 Le délai d’un mois de l’article 14 est un maximum, pas un droit acquis. Le guide du CEPD pour les petites entreprises indique que ce maximum ne peut pas être prolongé et que, lorsque les données servent à communiquer ou sont communiquées à un destinataire, le déclencheur antérieur s’applique. Cela compte pour une liste marketing achetée en janvier et utilisée en février : le premier courriel est le déclencheur, pas la fin du mois.
 
-## Traiter une demande d’information
+## Traiter une demande d’accès
 
-Le droit d’être informé est l’un des droits que la Commission énumère pour les personnes concernées. Lorsqu’une personne demande ce que le responsable du traitement détient ou comment les données sont utilisées, l’article 12 fixe le processus. Le guide du CEPD pour les petites entreprises énonce clairement l’obligation essentielle : un responsable du traitement doit répondre aux demandes des personnes concernées et doit leur faciliter l’exercice de ces droits.
+Le droit d’être informé est l’un des droits que la Commission énumère pour les personnes concernées. Lorsqu’une personne demande quelles données à caractère personnel le responsable du traitement détient ou comment il les utilise, il s’agit généralement d’une demande d’accès au titre de l’article 15. L’article 12 fixe le processus de réponse à cette demande et aux demandes relatives à d’autres droits. Le guide du CEPD pour les petites entreprises énonce clairement l’obligation essentielle : un responsable du traitement doit répondre aux demandes des personnes concernées et doit leur faciliter l’exercice de ces droits.
 
 Le responsable du traitement doit répondre sans délai et au plus tard un mois après la réception de la demande. Ce délai peut être prolongé de deux mois supplémentaires lorsque la complexité et le nombre des demandes le justifient, mais le responsable du traitement doit informer la personne dans le premier mois et expliquer pourquoi. Lorsque la demande a été adressée sous forme électronique, la réponse doit l’être aussi lorsque c’est possible.
 
@@ -75,7 +75,7 @@ Si le responsable du traitement décide de ne pas donner suite, l’article 12(4
 
 La transparence et la base juridique sont deux examens distincts, et une notice ne réussit que le premier. L’article 6(1) exige une base juridique pour le traitement : consentement, contrat, obligation légale, intérêts vitaux, mission d’intérêt public ou intérêts légitimes. L’article 13(1)(c) exige ensuite que la notice indique cette base. Écrire « nous traitons vos données pour améliorer nos services » dans une notice ne crée pas de base, et ajouter une case marketing ne rend pas le traitement licite pour les dossiers patients essentiels de la clinique.
 
-Le consentement obéit à ses propres conditions. Le guide du CEPD pour les petites entreprises indique que le consentement doit être libre, spécifique, éclairé et univoque, et qu’un responsable du traitement doit identifier la base appropriée car ce choix influe sur les droits de la personne. Le droit de retirer le consentement prévu à l’article 13(2)(c) existe lorsque le consentement est la base, pas comme échappatoire générale. Une notice de confidentialité qui invoque les intérêts légitimes alors que la finalité réelle est le marketing direct auprès des patients, ou qui mentionne le consentement alors que le patient n’a pas de véritable choix, décrit une base sur laquelle l’organisation ne peut pas s’appuyer.
+Le consentement obéit à ses propres conditions. Le guide du CEPD pour les petites entreprises indique que le consentement doit être libre, spécifique, éclairé et univoque, et qu’un responsable du traitement doit identifier la base appropriée car ce choix influe sur les droits de la personne. Le droit de retirer le consentement prévu à l’article 13(2)(c) existe lorsque le consentement est la base, pas comme échappatoire générale. Même lorsque les intérêts légitimes constituent une base valable au titre du RGPD pour le marketing direct, le marketing électronique doit aussi respecter les règles nationales applicables transposant l’article 13 de la directive ePrivacy. L’article 21(2) accorde à la personne un droit inconditionnel de s’opposer au marketing direct. Mentionner le consentement alors que le patient n’a pas de véritable choix décrit aussi une base sur laquelle l’organisation ne peut pas s’appuyer.
 
 L’ordre pratique est le suivant : déterminer la finalité, choisir et consigner la base juridique, vérifier toute condition de l’article 9, puis rédiger la notice de façon qu’elle décrive ce qui se passe réellement. Une notice rédigée d’abord et utilisée ensuite pour justifier le traitement est un constat d’audit fréquent, et il s’accompagne généralement d’un second constat sur le registre des activités de traitement.
 
@@ -84,8 +84,8 @@ L’ordre pratique est le suivant : déterminer la finalité, choisir et consign
 1. Lister chaque champ de la tablette et la finalité de chacun. Le nom, la date de naissance et le numéro d’assurance servent au rendez-vous et à la facturation ; le motif de la visite en texte libre peut révéler des données de santé au sens de l’article 9.
 2. Identifier la base juridique de chaque finalité. Le rendez-vous et la facturation peuvent reposer sur le contrat ou sur une obligation légale en droit de la santé ; le marketing repose sur le consentement ou les intérêts légitimes, et le consentement au marketing de la clinique doit être séparable des soins.
 3. Confirmer la condition de l’article 9 pour le champ du motif de la visite. Dans une clinique, il s’agit généralement de la fourniture de soins de santé, pas du consentement.
-4. Rédiger la notice de l’article 13 pour le moment de la collecte : identité et coordonnées du responsable du traitement, coordonnées du DPO, finalités et bases juridiques, destinataires, critères de conservation, droits, voie de réclamation et droit de retirer le consentement si celui-ci est utilisé.
-5. Placer la notice sur l’écran avant la validation, avec un lien vers le texte intégral et une première couche courte qui nomme le responsable du traitement, les finalités et les droits.
+4. Rédiger la notice de l’article 13 pour le moment de la collecte : identité et coordonnées du responsable du traitement, coordonnées du DPO le cas échéant, finalités et bases juridiques, destinataires, critères de conservation, droits, voie de réclamation et droit de retirer le consentement si celui-ci est utilisé.
+5. Rendre la notice disponible avant la saisie du premier champ ou à chaque point de collecte, avec un lien vers le texte intégral et une première couche courte qui nomme le responsable du traitement, les finalités et les droits.
 6. Consigner la décision dans le registre des activités de traitement et planifier une revue lorsqu’un nouveau destinataire ou un nouveau transfert est ajouté.
 
 La case marketing reste en place, mais elle devient un choix distinct avec sa propre trace. Elle ne remplace pas la notice et ne peut pas justifier le traitement essentiel.

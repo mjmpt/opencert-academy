@@ -11,7 +11,7 @@ scenario: "A trainee lawyer reads that the Court of Justice treats rights from t
 question: "Which provision of the Treaty on European Union makes Convention rights general principles of Union law?"
 options:
 - id: a
-  text: "Article 6 TEU treats Convention rights and common constitutional traditions as general principles of Union law."
+  text: "Article 6 TEU makes ECHR rights and shared constitutional traditions general principles of Union law."
 - id: b
   text: "Article 2 TEU lists the values of the Union and replaces the European Convention on Human Rights in EU law."
 - id: c

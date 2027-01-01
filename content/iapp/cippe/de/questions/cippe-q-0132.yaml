@@ -1,0 +1,24 @@
+id: cippe-q-0132
+exam: cippe
+lang: de
+scenario: Auf einem Gipfel erklären die Staats- und Regierungschefs der EU die Privatsphäre von Kindern zur politischen Priorität. Ein Anbieter behandelt den Beschluss wie eine verabschiedete Verordnung.
+question: Wie ist das Ergebnis einzuordnen?
+options:
+- id: a
+  text: Eine Verordnung, die noch in die Landessprachen übersetzt wird.
+- id: b
+  text: Eine politische Vorgabe des Europäischen Rates.
+- id: c
+  text: Eine verbindliche Auslegung durch den Gerichtshof.
+- id: d
+  text: Eine Richtlinie, die national umgesetzt werden muss.
+explanation:
+  correct: Artikel 15 EUV weist dem Europäischen Rat die politischen Prioritäten zu und schließt Gesetzgebungsaufgaben aus. Der Gipfel hat keine Verordnung erlassen.
+  wrong:
+    a: Eine Übersetzung macht aus einem Gipfelergebnis kein Gesetz.
+    c: Regierungschefs entscheiden auf einem Gipfel nicht als Richter.
+    d: In diesem Fall haben die Gesetzgeber keine Richtlinie erlassen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -48,7 +48,7 @@ Die unmittelbare Geltung verändert die praktische Frage. Ein Unternehmen kann n
 
 Die DSGVO hat zwei Ziele in Artikel 1. Sie legt Regeln zum Schutz natürlicher Personen bei der Verarbeitung und Regeln für den freien Verkehr personenbezogener Daten fest. Sie schützt die Grundrechte und Grundfreiheiten natürlicher Personen, insbesondere ihr Recht auf Schutz personenbezogener Daten. Die beiden Ziele sind darauf angelegt, zusammen zu wirken.
 
-Die DSGVO wurde in das EWR-Abkommen aufgenommen. Das bedeutet, die Verordnung gilt im gesamten Europäischen Wirtschaftsraum und nicht nur in den EU-Mitgliedstaaten. Ein norwegischer oder isländischer Verantwortlicher ist zu denselben Bedingungen gebunden wie ein deutscher oder französischer.
+Die DSGVO wurde in das EWR-Abkommen aufgenommen. Sie gilt daher im gesamten Europäischen Wirtschaftsraum, einschließlich der EWR-EFTA-Staaten, vorbehaltlich der EWR-Anpassungen und der nationalen Maßnahmen zur Umsetzung des Abkommens.
 
 ## Die Richtlinie zur Strafverfolgung
 
@@ -75,7 +75,7 @@ Die Richtlinie deckt mehrere Bereiche ab, die die DSGVO nicht auf dieselbe Weise
 | ePrivacy-Regel | Was sie schützt |
 |---|---|
 | Artikel 5 Vertraulichkeit der Kommunikation | Verbietet Abhören, Mitschneiden, Speichern oder Abfangen von Kommunikation und zugehörigen Verkehrsdaten ohne Einwilligung oder gesetzliche Ermächtigung |
-| Artikel 5 Absatz 3 Endgeräte | Verlangt Information und das Recht zur Ablehnung, wenn eine Website Informationen auf dem Gerät eines Nutzers speichert oder darauf zugreift; das ist die Regel hinter der Cookie-Einwilligung |
+| Artikel 5 Absatz 3 Endgeräte | Verlangt eine vorherige Einwilligung nach klarer und umfassender Information über die Zwecke, bevor Informationen auf dem Gerät eines Nutzers gespeichert oder abgerufen werden, außer bei Speicherung oder Zugriff ausschließlich zur Übertragung einer Kommunikation oder soweit für einen ausdrücklich angeforderten Dienst unbedingt erforderlich |
 | Verkehrs- und Standortdaten | Regelt die Verarbeitung und Aufbewahrung von Daten, die elektronische Kommunikationsnetze erzeugen |
 | Artikel 13 unverlangte Kommunikation | Kontrolliert automatische Anrufe, Fax und E-Mail für Direktwerbung |
 
@@ -83,7 +83,7 @@ Die Richtlinie ersetzt die DSGVO nicht. Sie steht neben ihr. Artikel 95 der DSGV
 
 Die praktische Folge ist, dass ein Cookie-Banner oder eine E-Mail-Kampagne beide Instrumente berühren kann. Die ePrivacy-Regel kann Einwilligung oder Information für das Speichern von Daten auf einem Gerät verlangen. Die DSGVO liefert die Definition der Einwilligung, die allgemeinen Regeln zur Rechtsgrundlage, die Transparenzpflichten und den Durchsetzungsrahmen. Ein Team, das nur die DSGVO liest, verpasst die spezifische ePrivacy-Anforderung. Ein Team, das nur ePrivacy liest, verpasst die DSGVO-Bedingungen für die folgende Verarbeitung.
 
-Die DSGVO ersetzte ePrivacy aus zwei Gründen nicht. Die DSGVO ist eine allgemeine Verordnung, während ePrivacy bereichsspezifisch ist: Sie behandelt die Vertraulichkeit der Kommunikation und die Nutzung von Endgeräten. Außerdem ist ePrivacy eine Richtlinie, die die Mitgliedstaaten in nationales Recht umgesetzt haben, und diese Umsetzungen weichen ab. Die Kommission schlug 2017 eine ePrivacy-Verordnung vor, die nicht angenommen wurde, und die Richtlinie bleibt in Kraft.
+Die DSGVO ersetzte ePrivacy aus zwei Gründen nicht. Die DSGVO ist eine allgemeine Verordnung, während ePrivacy bereichsspezifisch ist: Sie behandelt die Vertraulichkeit der Kommunikation und die Nutzung von Endgeräten. Außerdem ist ePrivacy eine Richtlinie, die die Mitgliedstaaten in nationales Recht umgesetzt haben, und diese Umsetzungen weichen ab. Die Kommission schlug 2017 eine ePrivacy-Verordnung vor und zog den Vorschlag 2025 zurück. Die ePrivacy-Richtlinie bleibt in Kraft.
 
 :::warning Ein Gesetz deckt nicht jede Verarbeitung ab
 
@@ -95,6 +95,6 @@ Ein häufiger Fehler ist, die DSGVO als das einzige anwendbare Datenschutzgesetz
 
 :::exam-lens Jedes Instrument in seinen Anwendungsbereich einordnen
 
-Diese Kompetenz verlangt von Ihnen, ein Instrument einem Anwendungsbereich zuzuordnen und zu erklären, warum DSGVO und ePrivacy-Richtlinie nebeneinander bestehen. Ein Szenario kann fragen, welches Gesetz für eine Polizeibehörde, eine EU-Agentur, ein Cookie-Banner oder die allgemeine Kundendatenbank eines Unternehmens gilt. Häufige Verwechslungen sind, zu glauben, die DSGVO habe die ePrivacy-Richtlinie ersetzt, die LED auf private Arbeitgeber anzuwenden, die EUDPR auf Behörden der Mitgliedstaaten anzuwenden, die Charta als detailliertes Regelwerk zu behandeln und anzunehmen, die DSGVO decke jede Verarbeitung in der EU ab. Eine nützliche Reihenfolge: Bestimmen Sie den Akteur, bestimmen Sie den Gegenstand, dann bestimmen Sie das Instrument. Ist der Akteur eine Strafverfolgungsbehörde, die zu Strafzwecken handelt, denken Sie an die LED. Ist der Akteur ein EU-Organ, denken Sie an die EUDPR. Ist der Gegenstand elektronische Kommunikation oder Endgeräte, denken Sie an ePrivacy. Andernfalls denken Sie an die DSGVO.
+Diese Kompetenz verlangt von Ihnen, ein Instrument einem Anwendungsbereich zuzuordnen und zu erklären, warum DSGVO und ePrivacy-Richtlinie nebeneinander bestehen. Ordnen Sie Akteur und Gegenstand dem geltenden Instrument zu: Die LED gilt für zuständige Behörden bei Strafverfolgungszwecken, die EUDPR für EU-Organe und ePrivacy für bestimmte Fragen elektronischer Kommunikation neben der DSGVO. Häufige Verwechslungen sind, zu glauben, die DSGVO habe die ePrivacy-Richtlinie ersetzt, die LED auf private Arbeitgeber anzuwenden, die EUDPR auf Behörden der Mitgliedstaaten anzuwenden, die Charta als detailliertes Regelwerk zu behandeln und anzunehmen, die DSGVO decke jede Verarbeitung in der EU ab. Eine nützliche Reihenfolge: Bestimmen Sie den Akteur, bestimmen Sie den Gegenstand, dann bestimmen Sie das Instrument. Ist der Akteur eine Strafverfolgungsbehörde, die zu Strafzwecken handelt, denken Sie an die LED. Ist der Akteur ein EU-Organ, denken Sie an die EUDPR. Ist der Gegenstand elektronische Kommunikation oder Endgeräte, denken Sie an ePrivacy. Andernfalls denken Sie an die DSGVO.
 
 :::

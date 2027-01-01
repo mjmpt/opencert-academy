@@ -32,7 +32,7 @@ origin: ai-draft
 
 :::brief Harbor Bank voice biometrics and credit scoring
 
-Harbor Bank plans to replace branch identity checks with voice biometrics and to score loan applicants with an automated model that can decline an application without human review. The compliance manager asks four questions: is a data protection impact assessment required, can the bank launch if residual risk stays high, must a data protection officer be appointed, and what records must be kept for the supervisor. Each question has its own trigger and its own output.
+Harbor Bank makes nationwide lending and identity checks part of its core service. It plans to identify millions of customers by voiceprint and systematically evaluate every applicant’s income, debts and repayment history. Its model can refuse credit without human review. Which assessments, officers and records must be in place before a live pilot? What if risk stays high?
 
 :::
 
@@ -58,7 +58,7 @@ A useful DPIA is not a compliance essay. It should let a reader trace a risk to 
 
 Article 36(1) requires the controller to consult the supervisory authority before processing where a DPIA shows that the processing would pose a high risk if no mitigating measures are taken. Prior consultation is not required for every DPIA. It follows a DPIA that leaves high residual risk.
 
-The supervisory authority must provide written advice within up to eight weeks of receiving the request, a period that may be extended by six weeks for complex processing. If the authority extends the period, it must inform the controller, and where applicable the processor, within one month of receiving the request for consultation and give the reasons for the delay. The authority may use its powers under Article 58 if it considers the intended processing would infringe the regulation.
+If the authority considers that the plan would breach the GDPR, it must advise in writing within eight weeks of receipt and may act under Article 58. Complexity can justify six extra weeks. It must explain the extension within one month to the controller and any relevant processor. The clock may pause pending requested information.
 
 When consulting, Article 36(3) requires the controller to provide the responsibilities of the controller, joint controllers and processors, the purposes and means, the safeguards, the DPO contact details where applicable, the DPIA and any other information the authority requests. Member State law may impose prior authorisation for public interest processing under Article 36(5).
 
@@ -68,9 +68,9 @@ Article 37(1) requires a DPO in three situations: processing by a public authori
 
 The EDPB's small business guide on the DPO explains the same three triggers and unpacks the terms. Core activities are the operations key to achieving the controller's objectives, not ancillary functions such as payroll or standard IT support. Large scale depends on the volume of data, the number of individuals, the duration and the geographic scope. Regular and systematic monitoring includes tracking and profiling online, behavioural advertising and location tracking, and also offline monitoring such as CCTV.
 
-The guide gives examples that help calibrate. A hospital processing patient records as part of its day-to-day care is large scale. A single general practitioner processing patient data is not. A search engine running behavioural advertising is large scale. A processor whose core service is website analytics and targeted advertising must appoint a DPO.
+Compare a hospital processing patient records across its wards with an individual doctor treating patients alone. The hospital normally processes health data on a large scale. The individual doctor ordinarily does not. A processor whose core advertising service requires regular, systematic tracking of millions of users also needs a DPO.
 
-A group may appoint a single DPO if the person is easily accessible from each establishment. The DPO may be a staff member or work under a service contract. Article 37(5) requires designation based on professional qualities, especially a strong grasp of data protection law and practice plus the capacity to carry out the tasks. Article 37(7) requires the controller to publish the contact details and communicate them to the supervisory authority.
+A group may appoint a single DPO if the person is easily accessible from each establishment. The DPO may be a staff member or work under a service contract. Article 37(5) requires designation based on professional qualities, especially a strong grasp of data protection law and practice plus the capacity to carry out the tasks. Article 37(7) requires the controller or processor to publish the contact details and communicate them to the supervisory authority.
 
 ## Independence, tasks and conflicts
 
@@ -78,13 +78,13 @@ Article 38(1) requires the controller and processor to ensure the DPO takes part
 
 Article 38(5) binds the DPO by secrecy or confidentiality. Article 38(6) allows other duties but forbids conflicts of interest. The EDPB guide explains that the DPO cannot hold a position that determines the purposes and means of processing. It lists management roles such as chief executive, chief operating officer, chief financial officer, head of human resources, head of IT and managing director as examples of conflicting functions.
 
-Article 39 lists the tasks: inform and advise the organisation and its employees; monitor compliance, including awareness, training and audits; advise on the DPIA and monitor its performance; cooperate with the supervisory authority; and act as the contact point for the authority and for individuals. The EDPB guide also notes that the DPO is often assigned the record of processing operations in practice.
+Article 39 lists the tasks: inform and advise the organisation and its employees; monitor compliance, including awareness, training and audits; advise on the DPIA and monitor its performance; cooperate with the supervisory authority; and act as the contact point for the authority. Individuals can contact the DPO under Article 38(4). The EDPB guide also notes that the DPO is often assigned the record of processing operations in practice.
 
 ## Records of processing and audits
 
 Article 30(1) requires each controller and, where applicable, its representative to maintain a record of processing activities. The record includes the controller and DPO contact details, the purposes, categories of data subjects and data, recipients, transfers and safeguards, retention periods where possible, and a general description of security measures where possible. Article 30(2) requires processors to keep a record of the processing carried out on behalf of each controller. Article 30(3) requires writing, including electronic form, and Article 30(4) requires the record to be available to the supervisory authority on request.
 
-Article 30(5) exempts organisations employing fewer than 250 people only if the processing is occasional, does not likely result in risk, and does not include special categories or criminal conviction data. The exemption is narrow and conditional.
+Article 30(5) exempts organisations employing fewer than 250 people only if the processing is occasional, does not likely result in risk, and does not include special categories or data on convictions and offences. The exemption is narrow and conditional.
 
 Audits connect the instruments. Article 32(1)(d) requires a process for regularly testing and evaluating security measures. Article 39(1)(b) includes audits in the DPO's monitoring task. Article 24(1) requires measures to be reviewed and updated. Article 35(11) requires the DPIA to be reviewed when the risk changes.
 
@@ -92,7 +92,7 @@ Audits connect the instruments. Article 32(1)(d) requires a process for regularl
 |---|---|---|
 | DPIA | Likely high risk, including the Article 35(3) cases | Risk assessment, controls, DPO advice, review date |
 | Prior consultation | Residual high risk after mitigation | Supervisory authority advice before go-live |
-| DPO | Public authority, large-scale monitoring or large-scale sensitive data | Designated role, published contact, independent reporting |
+| DPO | Article 37(1) or additional legal duty under Article 37(4) | Designated role, published contact, independent reporting |
 | Article 30 record | Processing within scope, subject to the narrow exemption | Written record available to the authority on request |
 
 :::warning A DPIA is not a one-time form
@@ -112,6 +112,6 @@ A DPIA is a process and a record. It must be done before processing and reviewed
 
 :::exam-lens Triggers, outputs and independence
 
-This objective asks you to match each accountability tool to its trigger. A DPIA is triggered by likely high risk and by the Article 35(3) categories. Prior consultation follows only when the DPIA shows high residual risk. A DPO is mandatory on the three Article 37 triggers, not on headcount alone. Records under Article 30 are separate from the DPIA and the DPO role. Common confusions include consulting the supervisory authority for every DPIA, treating the DPO as the person who decides processing, and assuming the small-enterprise exemption always removes the record duty. A scenario may give a fact pattern and ask which step comes next; identify the trigger before choosing the document or the authority.
+The bank needs a DPO under Article 37(1)(c) because identifying customers at scale by voiceprint is a core activity. Article 37(4) also allows further legal requirements. Neither the DPO nor a completed DPIA authorises processing. Establish an Article 6 basis for each operation, an Article 9 condition for biometric identification and an Article 22 exception with safeguards for automated refusal.
 
 :::

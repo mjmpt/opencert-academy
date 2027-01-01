@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: Article 28(1) requires the controller to rely only on processors whose guarantees are strong enough to support suitable technical and organisational measures. Article 28(3) then requires a written contract setting out the subject matter, duration, nature and purpose, data types, data subjects, and the processor's specific duties. Due diligence on storage, sub-processors and deletion is part of that check.
+  correct: Article 28(1) requires the controller to rely only on processors whose guarantees are strong enough to support suitable technical and organisational measures. Article 28(9) requires writing, including electronic form. Under Article 28(3) the binding terms must cover the subject matter, duration, nature and purpose, data types, data subjects, and the processor's specific duties. Due diligence on storage, sub-processors and deletion is part of that check.
   wrong:
     a: A certificate does not transfer the controller's obligations to the vendor. The controller remains responsible for choosing a processor with sufficient guarantees and for the contract.
     c: A security certificate and a confidentiality clause are not by themselves sufficient guarantees under Article 28(1), and they do not replace due diligence on storage, sub-processors and deletion.

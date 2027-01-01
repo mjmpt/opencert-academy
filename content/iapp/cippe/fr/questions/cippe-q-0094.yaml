@@ -5,7 +5,7 @@ scenario: "Après qu'un courtier en données a lancé un nouveau produit de prof
 question: "Quelle paire d'actions le Comité européen de la protection des données peut-il accomplir ?"
 options:
 - id: a
-  text: "Rendre des lignes directrices sur l'application du RGPD et adopter une décision contraignante pour régler le différend entre les autorités."
+  text: "Publier des lignes directrices et trancher le différend entre autorités par une décision contraignante."
 - id: b
   text: "Ouvrir une enquête sur le courtier en données et infliger une amende aux autorités nationales pour avoir retardé la procédure."
 - id: c

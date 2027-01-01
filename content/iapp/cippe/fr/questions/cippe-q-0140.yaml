@@ -1,0 +1,24 @@
+id: cippe-q-0140
+exam: cippe
+lang: fr
+scenario: Une application de bien-être conserve le journal des symptômes d’une membre et un score de risque sanitaire calculé à partir de ces entrées. Le compte est lié à son nom, mais aucun professionnel de santé n’a examiné le score.
+question: Comment la plateforme doit-elle traiter ce score ?
+options:
+- id: a
+  text: Comme une donnée ordinaire de profil jusqu’à ce qu’un médecin confirme l’affection.
+- id: b
+  text: Comme une donnée anonyme, car le score exprime une probabilité et non une certitude.
+- id: c
+  text: Comme une donnée de catégorie particulière seulement s’il contient un diagnostic formel.
+- id: d
+  text: 'Donnée de santé : le score lui est lié et révèle son état de santé.'
+explanation:
+  correct: L’article 4(15) couvre les données personnelles liées à la santé physique ou mentale. Un journal de symptômes et un score rattachés à une personne révèlent son état de santé, même sans diagnostic médical.
+  wrong:
+    a: La catégorie juridique ne dépend pas de la confirmation d’un diagnostic par un médecin.
+    b: Un score probabiliste lié à une personne n’est pas anonyme pour cette seule raison.
+    c: Une information peut concerner la santé et révéler l’état de santé sans diagnostic formel.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

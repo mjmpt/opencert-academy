@@ -1,0 +1,24 @@
+id: cippe-q-0166
+exam: cippe
+lang: fr
+scenario: L’application d’un club scientifique demande à des enfants de dix ans d’envoyer leurs observations. La notice affichée avant l’envoi emploie un vocabulaire juridique pour adultes. Lors des tests, les enfants ne savent pas dire qui voit leurs observations.
+question: Quelle modification répond le mieux à l’exigence de transparence de l’article 12 ?
+options:
+- id: a
+  text: Imposer un temps de lecture plus long pour le même texte.
+- id: b
+  text: Ajouter une confirmation parentale sur l’écran actuel.
+- id: c
+  text: Placer tout le texte juridique dans un fichier téléchargeable.
+- id: d
+  text: Expliquer le partage avec des mots compris des enfants.
+explanation:
+  correct: L’article 12, paragraphe 1, impose un langage clair adapté aux enfants quand on s’adresse à eux. Vérifiez qu’ils identifient les destinataires des envois.
+  wrong:
+    a: Plus de temps ne simplifie pas le vocabulaire.
+    b: La confirmation parentale ne rend pas la notice compréhensible pour l’enfant.
+    c: Changer de format ne modifie pas le langage.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

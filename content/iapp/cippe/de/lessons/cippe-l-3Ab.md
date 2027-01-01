@@ -18,9 +18,9 @@ Brightwater Recruitment führt eine Datenbank mit Bewerbern, die sich auf Zeitar
 
 ## Vier Grundsätze, die Menge und Dauer begrenzen
 
-Artikel 5(1) ergänzt vier Grenzen für die Gestaltung einer Verarbeitungstätigkeit jenseits von Rechtmäßigkeit, Treu und Glauben und Zweck. Daten müssen angemessen und erheblich sein und dürfen nicht mehr umfassen, als der Zweck erfordert. Sie müssen richtig sein und bei Bedarf auf dem neuesten Stand gehalten werden. Sie müssen in einer Form aufbewahrt werden, die eine Identifizierung nicht länger ermöglicht als nötig. Sie müssen mit angemessener Sicherheit verarbeitet werden. Artikel 5(2) ergänzt die Rechenschaftspflicht: Der Verantwortliche muss die Einhaltung aller dieser Grundsätze nachweisen können.
+Artikel 5(1) ergänzt vier Grenzen für die Gestaltung einer Verarbeitungstätigkeit jenseits von Rechtmäßigkeit, Treu und Glauben und Zweck. Daten müssen angemessen und erheblich sein und dürfen nicht mehr umfassen, als der Zweck erfordert. Sie müssen richtig sein und bei Bedarf auf dem neuesten Stand gehalten werden. Sie müssen in einer Form aufbewahrt werden, die eine Identifizierung nur so lange ermöglicht, wie es nötig ist. Sie müssen mit angemessener Sicherheit verarbeitet werden. Artikel 5(2) ergänzt die Rechenschaftspflicht: Der Verantwortliche muss die Einhaltung aller dieser Grundsätze nachweisen können.
 
-Diese Grundsätze sind der Ort, an dem die meisten alltäglichen Compliance-Fehler passieren. Eine Rechtsgrundlage kann korrekt und die Datenschutzerklärung vollständig sein, während die Datenbank weiterhin zehn Jahre Lebensläufe und eine Tabelle mit Bankdaten enthält, die die Lohnabrechnung nicht braucht. Eine Prüferin kann den Aufbewahrungsplan und das Datenmodell sehen. Gute Absichten kann sie nicht sehen.
+Diese Grundsätze betreffen häufige praktische Compliance-Fragen. Eine Rechtsgrundlage kann korrekt und die Datenschutzerklärung vollständig sein, während die Datenbank weiterhin zehn Jahre Lebensläufe und eine Tabelle mit Bankdaten enthält, die die Lohnabrechnung nicht braucht. Eine Prüferin kann den Aufbewahrungsplan und das Datenmodell sehen. Gute Absichten kann sie nicht sehen.
 
 ## Datenminimierung: Was der Zweck tatsächlich braucht
 
@@ -49,14 +49,14 @@ Ein Prozess für Richtigkeit braucht drei einfache Teile: einen Weg für die Per
 
 ## Speicherbegrenzung: Uhr und Auslöser festlegen
 
-Artikel 5(1)(e) verlangt, dass Daten in einer Form aufbewahrt werden, die eine Identifizierung nicht länger ermöglicht als nötig. Die Leitlinien der Kommission sagen es klar: Personenbezogene Daten nur so kurz aufbewahren, wie der Zweck es erlaubt. Der Zeitraum hängt davon ab, warum die Organisation die Daten hält, und von gesetzlichen Aufbewahrungspflichten, etwa aus Arbeits-, Steuer- oder Betrugsbekämpfungsrecht.
+Artikel 5(1)(e) verlangt, dass Daten in einer Form aufbewahrt werden, die eine Identifizierung nur so lange ermöglicht, wie es nötig ist. Die Leitlinien der Kommission sagen es klar: Personenbezogene Daten nur so kurz aufbewahren, wie der Zweck es erlaubt. Der Zeitraum hängt davon ab, warum die Organisation die Daten hält, und von gesetzlichen Aufbewahrungspflichten, etwa aus Arbeits-, Steuer- oder Betrugsbekämpfungsrecht.
 
 Ein Aufbewahrungsplan macht diese Anforderung zu etwas, dem Beschäftigte folgen können. Jede Datensatzart braucht einen Zweck, eine Aufbewahrungsfrist, einen Auslöser, der die Frist startet, und eine Aktion am Ende.
 
 | Datensatzart | Aufbewahrungsfrist | Auslöser | Aktion am Ende |
 |---|---|---|---|
-| Lebenslauf abgelehnter Bewerber | Sechs Monate | Entscheidung zur Ablehnung | Löschen, sofern der Bewerber nicht einer Aufnahme in die Datei zustimmt |
-| Vermittlungsunterlagen | Sechs Jahre | Ende der Vermittlung | Löschen, vorbehaltlich steuer- und vertragsrechtlicher Ansprüche |
+| Lebenslauf abgelehnter Bewerber | Frist nach Rekrutierungszweck und anwendbarem nationalem Recht | Entscheidung zur Ablehnung | Nach Ende der begründeten Frist löschen; ein Bewerberpool braucht einen eigenen bestimmten Zweck und eine Rechtsgrundlage |
+| Vermittlungsunterlagen | Frist nach Prüfung geltender Steuer-, Beschäftigungs- und Anspruchsfristen | Ende der Vermittlung | Nach Ende der anwendbaren Frist löschen |
 | Nachweis der Arbeitsberechtigung | Wie nach nationalem Recht erforderlich | Ende der Vermittlung | Löschen oder zurückgeben |
 | Lohndaten | Frist nach Steuerrecht | Ende des Steuerjahres | Löschen oder wie erforderlich archivieren |
 
@@ -78,7 +78,7 @@ Artikel 5(2) macht den Verantwortlichen für die Einhaltung verantwortlich und v
 
 Die Leitlinien der Kommission merken an, dass Verantwortliche auch freiwillige Instrumente wie genehmigte Verhaltenskodizes und Zertifizierungsmechanismen nutzen können, um die Einhaltung nachzuweisen. Diese Instrumente sind freiwillig und ersetzen die gesetzlichen Pflichten nicht. Sie können in einer Untersuchung nützliche Nachweise sein, weil ein genehmigter Kodex zeigt, dass eine unabhängige Stelle die Regelungen der Organisation geprüft hat.
 
-Für Brightwater bedeutet Rechenschaftspflicht, dass der Aufbewahrungsplan vom DSB abgezeichnet wird, die Lohndaten in ein System mit beschränktem Zugriff verschoben werden und dem Zehnjahresvorschlag des Managers schriftlich mit dem Zweck und der gesetzlichen Pflicht für jede Datensatzart geantwortet wird.
+Für Brightwater bedeutet Rechenschaftspflicht, dass die zuständige Geschäftsleitung den Aufbewahrungsplan genehmigt und der DSB bei Bedarf berät, die Lohndaten in ein System mit beschränktem Zugriff verschoben werden und der Zehnjahresvorschlag schriftlich mit Zweck und gesetzlicher Pflicht für jede Datensatzart beantwortet wird.
 
 ## Wenn das Geschäft darum bittet, Daten für einen künftigen Zweck zu behalten
 

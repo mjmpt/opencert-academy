@@ -1,0 +1,24 @@
+id: cippe-q-0166
+exam: cippe
+lang: de
+scenario: Die App eines Forscherclubs bittet Zehnjährige, Beobachtungen hochzuladen. Vorher erscheint ein Datenschutzhinweis in juristischer Fachsprache. Im Test können die Kinder nicht erklären, wer ihre Beobachtungen sieht.
+question: Welche Änderung erfüllt das Transparenzgebot aus Artikel 12 am besten?
+options:
+- id: a
+  text: Für denselben Text eine längere Lesezeit vorgeben.
+- id: b
+  text: Auf dem bisherigen Bildschirm eine Elternbestätigung einfügen.
+- id: c
+  text: Den vollständigen Rechtstext zum Herunterladen anbieten.
+- id: d
+  text: Die Weitergabe in kindgerechter Sprache erklären.
+explanation:
+  correct: Artikel 12 Absatz 1 verlangt bei direkter Ansprache von Kindern verständliche Informationen. Prüfen Sie, ob die Kinder die Empfänger jetzt benennen können.
+  wrong:
+    a: Mehr Zeit erklärt die Fachbegriffe nicht.
+    b: Die Bestätigung der Eltern macht den Hinweis für Kinder nicht verständlich.
+    c: Das Dateiformat ändert die Sprache nicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

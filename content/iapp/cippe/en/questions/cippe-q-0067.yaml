@@ -7,13 +7,13 @@ objective_ids:
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A home insurance broker buys a marketing list from a data broker on 10 April. The list contains names, addresses and renewal dates, and the broker plans to email the contacts in May. The broker has no prior relationship with the people on the list."
+scenario: "A home insurance broker buys a marketing list from a data broker on 10 April. The list contains names, addresses and renewal dates. The broker plans its first email for 3 May and will not disclose the list to another recipient first. It has no prior relationship with the people on the list."
 question: "When must the broker provide the Article 14 information to these contacts?"
 options:
 - id: a
-  text: "At the latest when it first emails them, because the data will be used to communicate with them."
+  text: "By the first email on 3 May, before the one-month limit expires."
 - id: b
-  text: "At the latest one month after the purchase, in every case without exception."
+  text: "By 10 May in every case, even if a first contact or disclosure happens sooner."
 - id: c
   text: "Only when a contact asks where the broker obtained the data."
 - id: d
@@ -21,9 +21,9 @@ options:
 answer:
 - a
 explanation:
-  correct: "Article 14(3) sets three triggers: within a reasonable period and at the latest one month after obtaining the data, at the latest at the first communication with the person, or at the latest when the data are first disclosed. Where the data will be used to communicate with the person, the first communication is the deadline. The EDPB guide for small business confirms that the earlier trigger governs."
+  correct: "Article 14(3)(a) sets a reasonable period capped at one month. If the data will be used to communicate, point (b) sets the first communication as another deadline; point (c) does the same for first disclosure. The earliest applicable trigger governs. The first email is on 3 May, before one month after 10 April, and there is no earlier disclosure, so the information is due by that email."
   wrong:
-    b: "One month is the outer limit for the reasonable period. It does not override the first communication trigger, which arrives earlier in this scenario."
+    b: "The one-month deadline is not unconditional in this scenario. The first email on 3 May occurs before 10 May, so the first-communication deadline arrives sooner."
     c: "Article 14 requires the controller to provide the information proactively. A request from the contact is not the trigger for the duty."
     d: "Article 14 sets no one week deadline. Its triggers are a reasonable period with a one month maximum, first communication and first disclosure."
 sources:

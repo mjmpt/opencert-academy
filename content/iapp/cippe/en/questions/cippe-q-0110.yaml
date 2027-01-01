@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: hard
 origin: ai-draft
-scenario: A bank plans to record branch staff calls and screen activity continuously to detect fraud, and wants to start next month. The vendor is already selected.
+scenario: A bank's risk screening finds that continuous recording of branch staff calls and screen activity is likely to create high risk to employee rights. The bank wants to start next month and has already selected the vendor.
 question: Which step is required before the monitoring goes live?
 options:
 - id: a
@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "Continuous monitoring of employees is high-risk processing. Article 35 requires an assessment before processing starts, covering the purpose, necessity, proportionality, risks and safeguards, with DPO advice and consultation where required."
+  correct: "Because the controller's screening identifies likely high risk, Article 35(1) requires a DPIA before processing starts, covering purpose, necessity, proportionality, risks and safeguards. Under Article 35(2), the controller seeks DPO advice where a DPO has been designated. Article 36 consultation applies if high residual risk remains."
   wrong:
     a: Employee consent is not a substitute for the impact assessment, and the monitoring is not genuinely optional for the staff whose calls and screens are recorded.
     b: A vendor questionnaire is useful due diligence, but it does not assess the risk to employees or the proportionality of the monitoring.
@@ -33,11 +33,11 @@ sources:
   expect:
   - where a type of processing in particular using new technologies
   - a data protection impact assessment
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
   checked: '2027-01-01'
   expect:
-  - confidentiality of the communications
+  - the confidentiality of communications
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }

@@ -48,7 +48,7 @@ Für Northwind kann die Agentur, die Kundensegmente auswählt und das Angebot ge
 
 1. Listen Sie jede Partei auf, die Daten erhält oder berührt.
 2. Halten Sie für jede Partei fest, wer Zweck und wesentliche Mittel gewählt hat: Zielgruppe, Felder, Aufbewahrung, Empfänger.
-3. Bestimmen Verantwortliche diese Elemente gemeinsam, wenden Sie Artikel 26 an und veröffentlichen Sie den wesentlichen Inhalt.
+3. Bestimmen Verantwortliche diese Elemente gemeinsam, wenden Sie Artikel 26 an und stellen Sie dessen wesentlichen Inhalt den betroffenen Personen zur Verfügung.
 4. Verarbeitet eine Partei nur nach Weisung, wenden Sie Artikel 28 in einem schriftlichen Vertrag an.
 5. Verarbeitet eine Partei für einen eigenen Zweck, behandeln Sie sie als Verantwortlichen mit eigener Rechtsgrundlage nach Artikel 6.
 

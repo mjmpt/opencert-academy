@@ -1,0 +1,24 @@
+id: cippe-q-0129
+exam: cippe
+lang: fr
+scenario: Un ministère veut réserver le contrôle de ses traitements de données personnelles à son équipe interne de conformité. Celle-ci relève du ministre et ne peut agir indépendamment.
+question: Quelle garantie de la Charte manquerait à ce dispositif ?
+options:
+- id: a
+  text: L’approbation annuelle de chaque finalité par le Parlement.
+- id: b
+  text: Une autorisation judiciaire avant chaque collecte.
+- id: c
+  text: Le contrôle par une autorité indépendante.
+- id: d
+  text: L’accord préalable d’un comité de personnes concernées.
+explanation:
+  correct: L’article 8, paragraphe 3, exige un contrôle indépendant. Le lien hiérarchique empêche l’équipe de fournir seule cette garantie.
+  wrong:
+    a: L’article 8 ne prévoit pas de validation parlementaire annuelle.
+    b: La Charte n’exige pas une décision judiciaire pour chaque collecte.
+    d: Consulter les personnes concernées ne remplace pas un contrôle indépendant.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -36,7 +36,7 @@ Brightwater Recruitment keeps a database of candidates who applied for temporary
 
 Article 5(1) adds four limits on the shape of a processing operation beyond lawfulness, fairness and purpose. Data must be adequate and relevant, and no more than the purpose needs. It must be accurate and kept up to date where needed. It must be kept in a form that permits identification for no longer than necessary. It must be processed with appropriate security. Article 5(2) adds accountability: the controller must be able to demonstrate compliance with all of them.
 
-These principles are where most everyday compliance failures happen. A lawful basis can be correct and the notice can be complete, while the database still holds ten years of CVs and a table of bank details that payroll does not need. An auditor can see the retention schedule and the data model. The auditor cannot see good intentions.
+These principles address frequent operational compliance issues. A lawful basis can be correct and the notice can be complete, while the database still holds ten years of CVs and a table of bank details that payroll does not need. An auditor can see the retention schedule and the data model. The auditor cannot see good intentions.
 
 ## Data minimisation: what the purpose actually needs
 
@@ -71,8 +71,8 @@ A retention schedule turns that requirement into something staff can follow. Eac
 
 | Record type | Retention period | Trigger | Action at the end |
 |---|---|---|---|
-| Unsuccessful candidate CV | Six months | Decision to reject | Delete, unless the candidate agrees to be kept on file |
-| Placement records | Six years | End of placement | Delete, subject to tax and contract claims |
+| Unsuccessful candidate CV | Period set by the recruitment purpose and applicable national law | Decision to reject | Delete when the justified period ends; a talent-pool use needs its own defined purpose and lawful basis |
+| Placement records | Period set after reviewing applicable tax, employment and claim periods | End of placement | Delete when the applicable period ends |
 | Right to work evidence | As required by national law | End of placement | Delete or return |
 | Payroll records | Period set by tax law | End of tax year | Delete or archive as required |
 
@@ -94,7 +94,7 @@ Article 5(2) makes the controller responsible for compliance and requires it to 
 
 The Commission's guidance notes that controllers may also use voluntary tools such as approved codes of conduct and certification mechanisms to demonstrate compliance. Those tools are optional and do not replace the legal duties. They can be useful evidence in an investigation, because an approved code shows that an independent body has assessed the organisation's arrangements.
 
-For Brightwater, accountability means the retention schedule is signed off by the DPO, the payroll data is moved to a system with restricted access, and the manager's ten-year proposal is answered in writing with the purpose and the legal duty for each record type.
+For Brightwater, accountability means the responsible business owner approves the retention schedule, the DPO advises where appropriate, payroll data moves to a system with restricted access, and the manager's ten-year proposal is answered in writing with the purpose and legal duty for each record type.
 
 ## When the business asks to keep data for a future purpose
 

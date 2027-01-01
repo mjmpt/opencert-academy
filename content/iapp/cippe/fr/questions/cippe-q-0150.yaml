@@ -1,0 +1,24 @@
+id: cippe-q-0150
+exam: cippe
+lang: fr
+scenario: Une agente peut consulter les dossiers clients pour résoudre les tickets attribués. Elle veut utiliser un dossier réel pour une démonstration de formation sans rapport avec ces tickets. Aucune instruction du responsable du traitement ni obligation légale ne le prévoit.
+question: Que doit-elle faire au titre de l’article 29 ?
+options:
+- id: a
+  text: Remplacer le dossier réel par des exemples fictifs.
+- id: b
+  text: Ouvrir le dossier avec ses droits actuels.
+- id: c
+  text: Montrer le dossier aux seuls collègues tenus au secret.
+- id: d
+  text: Afficher le dossier sans distribuer de copie.
+explanation:
+  correct: L’article 29 limite le traitement aux instructions reçues, sauf obligation légale. Des exemples fictifs évitent l’usage non autorisé des dossiers.
+  wrong:
+    b: Les droits liés aux tickets ne couvrent pas la formation.
+    c: La confidentialité n’élargit pas les instructions reçues.
+    d: Afficher le dossier est un traitement même sans copie.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

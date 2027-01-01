@@ -7,25 +7,25 @@ objective_ids:
 type: single
 difficulty_target: hard
 origin: ai-draft
-scenario: A German manufacturer stores HR data in an EU data centre run by a US-headquartered software vendor. The vendor's support engineers in India can access the HR records remotely to resolve tickets. The contract includes the vendor's EU standard contractual clauses for transfers, but no Article 28 processing terms.
-question: Which statement best describes what the manufacturer must put in place?
+scenario: A German manufacturer stores HR records in an EU data centre run by an EU-established platform provider. The provider's separately incorporated Indian affiliate, engaged as a sub-processor, will receive remote access to resolve support tickets. The provider and affiliate have signed the 2021 standard contractual clauses, Module 3, but the manufacturer's service agreement lacks Article 28 processing terms.
+question: Which statement best describes what the manufacturer must ensure?
 options:
 - id: a
-  text: An Article 28 processor contract for the support access, plus a destination law assessment and supplementary measures.
+  text: Article 28 terms with the EU provider; it must assess Indian law and add any needed Module 3 safeguards.
 - id: b
-  text: An Article 28 processor contract alone, because the HR records themselves remain stored in a data centre inside the EU.
+  text: An Article 28 contract alone, because the HR records remain stored in an EU data centre.
 - id: c
-  text: Standard contractual clauses alone, because a transfer tool removes the need for a separate processor contract.
+  text: The Module 3 clauses alone, because they replace the Article 28 terms between the manufacturer and provider.
 - id: d
-  text: The vendor's security certification alone, because the vendor acts as a processor rather than a controller.
+  text: The provider's security certification alone, because the provider acts as a processor, not a controller.
 answer:
 - a
 explanation:
-  correct: The vendor processes HR data on the manufacturer's behalf, so Article 28 requires a processor contract with the Article 28(3) duties. Remote access by support staff in India makes the data available to an organisation outside the EEA, so Chapter V also applies. The vendor's standard contractual clauses already provide the transfer tool, but the exporter must still assess the destination law and add supplementary measures if needed.
+  correct: The manufacturer needs Article 28 terms with its EU processor. The separately incorporated Indian affiliate is a different recipient, so access is a Chapter V transfer from the EU provider as exporter to the affiliate as importer. The Module 3 clauses supply a transfer tool, but the provider must assess Indian law and add safeguards if needed.
   wrong:
-    b: Keeping the database in the EU does not settle the transfer question when support staff outside the EEA can access the records. The processor contract is needed, and so is a transfer mechanism.
-    c: Standard contractual clauses address the transfer condition under Chapter V. They do not impose the Article 28(3) processing duties on the vendor in place of a processor contract.
-    d: A security certification is at most an element of demonstrating compliance. It does not supply the Article 28 contract or the Chapter V transfer tool.
+    b: Storage in the EU does not resolve access by a separate recipient in India. The affiliate is a separate sub-processor, so the transfer analysis still applies.
+    c: The Module 3 clauses address the transfer to the Indian sub-processor. They do not replace the Article 28 terms the manufacturer needs with its EU provider.
+    d: Processor status does not remove the need for Article 28 terms or a transfer mechanism. A security certification alone supplies neither requirement.
 sources:
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
@@ -43,6 +43,17 @@ sources:
   checked: '2027-01-01'
   expect:
   - guidelines 07/2020 on the concepts of controller and processor in the gdpr
+- url: https://www.edpb.europa.eu/documents/guideline/guidelines-052021-on-the-interplay-between-the-application-of-article-3-and-the_en
+  title: EDPB Guidelines 05/2021 on Article 3 and Chapter V of the GDPR, document page
+  checked: '2027-01-01'
+  expect:
+  - guidelines 05/2021 on the interplay between the application of article 3
+- url: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj/eng
+  title: Commission Implementing Decision (EU) 2021/914, Module Three and Clause 14
+  checked: 2027-01-01
+  expect:
+  - transfer processor to processor
+  - local laws and practices affecting compliance with the clauses
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }

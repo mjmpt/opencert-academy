@@ -1,0 +1,24 @@
+id: cippe-q-0136
+exam: cippe
+lang: de
+scenario: Eine Prüfung umfasst den Übergang von der Richtlinie 95/46/EG zur DSGVO. Gesucht ist der Beginn der Anwendung der DSGVO, getrennt von Verabschiedung und Inkrafttreten.
+question: Welches Datum gehört in die Spalte „Geltungsbeginn“?
+options:
+- id: a
+  text: 27. April 2016.
+- id: b
+  text: 24. Mai 2016.
+- id: c
+  text: 25. Mai 2018.
+- id: d
+  text: 4. Mai 2016.
+explanation:
+  correct: Artikel 99 Absatz 2 legt den Anwendungsbeginn auf den 25. Mai 2018 fest. Artikel 94 hebt die frühere Richtlinie mit Wirkung von diesem Tag auf.
+  wrong:
+    a: An diesem Tag wurde die Verordnung verabschiedet.
+    b: Die Verordnung trat zwanzig Tage nach Veröffentlichung in Kraft.
+    d: An diesem Tag erschien die Verordnung im Amtsblatt.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

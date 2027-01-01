@@ -1932,6 +1932,12 @@
       var queues = shuffle(Object.keys(byObj).sort()).map(function (k) {
         return shuffle(byObj[k].slice()).sort(function (a, b) { return (seen[a.id] || 0) - (seen[b.id] || 0); });
       });
+      // Prefer a fresh form if it can still cover all objectives in this domain.
+      var fresh = queues.map(function (queue) {
+        return queue.filter(function (q) { return !seen[q.id] && !used[q.id]; });
+      });
+      if (fresh.every(function (q) { return q.length; }) &&
+          fresh.reduce(function (sum, q) { return sum + q.length; }, 0) >= n) queues = fresh;
       while (n > 0) {
         var progress = false;
         for (var i = 0; i < queues.length && n > 0; i++) {

@@ -5,7 +5,7 @@ scenario: "Un hôpital prévoit un outil de triage par IA qui traitera à grande
 question: "Quelle obligation s'applique avant le début du traitement ?"
 options:
 - id: a
-  text: "Réaliser une analyse d'impact relative à la protection des données en raison des données de santé à grande échelle."
+  text: "Réaliser une analyse d'impact, car l'outil traite des données de santé à grande échelle."
 - id: b
   text: "Obtenir une autorisation préalable du Comité européen de la protection des données pour l'outil."
 - id: c
@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Obtenir le consentement explicite de chaque patient avant que l'outil ne traite le moindre dossier."
 explanation:
-  correct: "L'article 35, paragraphe 1, exige une AIPD avant un traitement susceptible d'engendrer un risque élevé, et l'article 35, paragraphe 3, point b), cite le traitement à grande échelle de données sensibles. Les données de santé à l'échelle d'un hôpital remplissent ce cas, et l'article 35, paragraphe 2, exige l'avis du DPO."
+  correct: "L'article 35, paragraphe 1, exige une AIPD avant un traitement susceptible d'engendrer un risque élevé, et l'article 35, paragraphe 3, point b), cite le traitement à grande échelle de catégories particulières de données. Les données de santé à l'échelle d'un hôpital remplissent ce cas. Au titre de l'article 35, paragraphe 2, le responsable du traitement demande l'avis du DPO lorsqu'un DPO a été désigné."
   wrong:
     b: "La consultation préalable se fait auprès de l'autorité de contrôle nationale, pas du CEPD, et s'applique seulement si un risque élevé subsiste après atténuation."
     c: "Un code de conduite n'est pas une condition préalable au traitement. L'article 35 exige du responsable du traitement qu'il évalue lui-même le risque."

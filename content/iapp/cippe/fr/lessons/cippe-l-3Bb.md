@@ -43,8 +43,8 @@ Une erreur courante consiste à chercher une condition de l’article 9 et à ou
 
 | Traitement | Base de l’article 6 | Condition de l’article 9 |
 |---|---|---|
-| Une clinique dentaire consigne le traitement d’un patient | Fourniture de soins de santé au titre d’un contrat avec le patient | Article 9(2)(h), soins de santé et traitement |
-| Un employeur déduit les cotisations syndicales à la demande écrite de l’employé | Contrat ou obligation légale, selon le dispositif | Article 9(2)(b) uniquement si autorisé par la loi ou une convention collective ; sinon consentement explicite |
+| Une clinique dentaire consigne le traitement d’un patient | Contrat, obligation légale ou mission d’intérêt public selon les faits et le droit applicable | Article 9(2)(h), soins de santé et traitement |
+| Un employeur déduit les cotisations syndicales à la demande écrite de l’employé | Contrat ou obligation légale, selon le dispositif | Article 9(2)(b) uniquement si la loi ou une convention collective l’autorise avec des garanties appropriées ; sinon, évaluer une autre condition de l’article 9(2). Le consentement explicite n’est possible que s’il peut être donné librement |
 | Une clinique envoie des rappels de dépistage de santé aux patients | Mission d’intérêt public ou intérêts légitimes, selon la clinique | Article 9(2)(h) ou (i), avec le droit applicable |
 | Un projet de recherche utilise des totaux anonymisés de cliniques | Pas des données à caractère personnel si réellement anonymes | Aucune nécessaire ; revérifier l’identifiabilité |
 
@@ -56,7 +56,7 @@ L’article 9(2)(a) exige un consentement explicite. Les orientations de la Comm
 
 Le reste des règles du consentement s’applique toujours. Le consentement doit être libre, spécifique, éclairé et univoque, et il doit être possible de le retirer. Les orientations de la Commission mettent en garde contre le consentement lié : un service de cinéma qui demande des données sur l’orientation sexuelle ou l’origine ethnique en même temps que les données nécessaires au contrat n’obtient pas un consentement libre, car les clients peuvent croire qu’ils doivent accepter pour obtenir le service.
 
-Pour Bayside, demander aux patients de consentir à la consignation des besoins alimentaires religieux pour la planification de la sédation est possible, mais la clinique devrait d’abord demander si le plan de sédation a besoin du détail religieux. Si le détail est réellement nécessaire aux soins, l’article 9(2)(h) peut être disponible sous réserve de la garantie de l’article 9(3) ; le consentement explicite de l’article 9(2)(a) est l’autre voie. Si un patient ne pouvait pas être sédaté sans l’information, le consentement n’est pas libre.
+Pour Bayside, demander aux patients de consentir à la consignation des besoins alimentaires religieux pour la planification de la sédation est possible, mais la clinique devrait d’abord demander si le plan de sédation a besoin du détail religieux. Si le détail est réellement nécessaire aux soins, l’article 9(2)(h) peut être disponible sous réserve de la garantie de l’article 9(3) ; le consentement explicite de l’article 9(2)(a) est l’autre voie. Si les soins sont subordonnés au consentement à un traitement qui n’est pas nécessaire aux soins, le consentement peut ne pas être librement donné. Si le détail religieux est nécessaire aux soins, évaluer les articles 9(2)(h) et 9(3).
 
 ## Conditions d’emploi, de santé et de recherche
 
@@ -84,7 +84,7 @@ La note alimentaire religieuse révèle une conviction religieuse, une catégori
 
 La déduction syndicale demande de la prudence. Si le droit national ou une convention collective autorise la déduction et fixe des garanties, l’article 9(2)(b) peut s’appliquer. Sinon, le groupe a besoin d’un consentement explicite, et il devrait demander si le dispositif de déduction peut fonctionner sans stocker l’appartenance syndicale dans une table RH générale.
 
-Le téléversement pour audiences similaires échoue. La liste des patients contient des données de santé. La téléverser sur une plateforme de médias sociaux pour du marketing est une nouvelle finalité, un transfert à un tiers et un usage de catégorie particulière. Aucune condition de l’article 9 ne couvre le marketing, et le consentement devrait être explicite et spécifique. L’assistant devrait utiliser des totaux agrégés et non identifiants si l’objectif est seulement de comprendre la demande.
+Le téléversement pour audiences similaires échoue. La liste des patients peut révéler des données de santé ; la clinique doit évaluer ce que la liste et son contexte révèlent. La téléverser sur une plateforme de médias sociaux pour du marketing est une nouvelle finalité, un transfert à un tiers et un traitement de catégorie particulière si les données révèlent l’état de santé. Aucune condition de l’article 9 fondée sur autre chose que le consentement ne justifie cet usage marketing. L’article 9(2)(a) peut s’appliquer uniquement si la personne donne un consentement explicite, spécifique et libre. L’assistant devrait utiliser des totaux agrégés et non identifiants si l’objectif est seulement de comprendre la demande.
 
 :::warning Les données de catégorie particulière se cachent dans des champs ordinaires
 

@@ -1,0 +1,43 @@
+id: cippe-q-0171
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A Member State's competent police authority uses identifiable incident files solely to investigate suspected criminal offences under national law.
+question: How does the GDPR's material scope apply to this processing?
+options:
+- id: a
+  text: The GDPR applies because the police authority is established in a Member State.
+- id: b
+  text: The processing falls outside all EU data protection law because criminal investigations are exempt.
+- id: c
+  text: The GDPR does not apply because police records can never contain personal data.
+- id: d
+  text: The Law Enforcement Directive applies to this investigation instead.
+answer:
+- d
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 2(2)(d))
+  checked: '2027-01-01'
+  expect:
+  - the processing of personal data by competent authorities for the purposes of the prevention, investigation, detection or prosecution of criminal offences
+- url: https://eur-lex.europa.eu/eli/dir/2016/680/oj
+  title: Directive (EU) 2016/680, Articles 1 and 2, EUR-Lex
+  checked: 2027-01-01
+  expect:
+  - this directive applies to the processing of personal data by competent authorities
+explanation:
+  correct: Article 2(2)(d) excludes processing by competent authorities for criminal-offence prevention, investigation, detection or prosecution from this Regulation; Directive 2016/680 governs that field.
+  wrong:
+    a: The establishment of the authority does not override Article 2(2)(d)'s purpose-based exclusion.
+    b: The GDPR exclusion does not mean that no EU data protection law applies; Directive 2016/680 is the relevant instrument.
+    c: The exclusion concerns the legal regime, not whether police records can identify people.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

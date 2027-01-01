@@ -88,7 +88,7 @@ Eine Organisation, die jeden Punkt einer allgemeinen Sicherheitscheckliste über
 
 :::exam-lens Was Ziel 2B von Ihnen zu trennen verlangt
 
-Ein Szenario zu diesem Ziel kann von Ihnen verlangen zu beurteilen, ob eine gewählte Maßnahme Artikel 32 erfüllt, oder den nächsten Schritt zu wählen, wenn eine Sicherheitsprüfung eine Lücke findet. Trennen Sie den risikobasierten Standard von einer festen Checkliste: Die Frage ist, ob die Maßnahme dem Risiko, dem Stand der Technik und den Kosten angemessen ist, nicht ob ein benanntes Produkt vorhanden ist. Häufige Verwechslungen sind, Artikel 32 als nur für den Verantwortlichen geltend zu behandeln, einen Verhaltenskodex oder eine Zertifizierung als vollständigen Beweis statt als Element zu behandeln und "technisch und organisatorisch" als "nur technisch" zu lesen. Prüfen Sie jedes universelle Werkzeug gegen die vier Faktoren in Artikel 32(1).
+Bewerten Sie jede Maßnahme anhand von Artikel 32: Angemessenheit im Verhältnis zum Risiko, Stand der Technik, Implementierungskosten sowie Art, Umfang, Kontext und Zwecke der Verarbeitung. Trennen Sie den risikobasierten Standard von einer festen Checkliste: Die Frage ist, ob die Maßnahme dem Risiko, dem Stand der Technik und den Kosten angemessen ist, nicht ob ein benanntes Produkt vorhanden ist. Häufige Verwechslungen sind, Artikel 32 als nur für den Verantwortlichen geltend zu behandeln, einen Verhaltenskodex oder eine Zertifizierung als vollständigen Beweis statt als Element zu behandeln und "technisch und organisatorisch" als "nur technisch" zu lesen. Prüfen Sie jedes universelle Werkzeug gegen die vier Faktoren in Artikel 32(1).
 
 :::
 

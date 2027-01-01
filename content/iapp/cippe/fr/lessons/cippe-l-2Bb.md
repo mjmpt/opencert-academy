@@ -20,7 +20,7 @@ Une travailleuse sociale de Ternfield Housing laisse un portable dans une voitur
 
 L’article 4(12) définit une violation de données à caractère personnel comme un manquement à la sécurité qui entraîne la destruction, la perte, l’altération, la divulgation non autorisée ou l’accès non autorisé à des données à caractère personnel. L’événement peut être accidentel ou illicite, et les données peuvent être en transit, stockées ou en cours d’utilisation. Lisez la définition lentement. Elle couvre les accidents autant que les attaques, et elle va au-delà de la divulgation. Le guide du CEPD pour les petites entreprises décrit trois composantes de la sécurité des données : confidentialité, intégrité et disponibilité, et une violation peut nuire à n’importe laquelle.
 
-Un courriel mal adressé contenant une liste de clients est une violation de confidentialité. Une modification des journaux d’accès qui masque qui a ouvert un dossier est une violation d’intégrité. Un portable non chiffré volé ou un blocage par rançongiciel est une violation de disponibilité, et souvent aussi une violation de confidentialité. L’article 4(12) n’exige ni un tiers, ni une copie des données, ni un préjudice prouvé.
+Un courriel mal adressé contenant une liste de clients est une violation de confidentialité. Une modification des journaux d’accès qui masque qui a ouvert un dossier est une violation d’intégrité. Le vol d’un portable non chiffré constitue une perte de données à caractère personnel et peut aussi compromettre leur confidentialité ; un blocage par rançongiciel peut constituer une violation de disponibilité et peut aussi compromettre la confidentialité. L’article 4(12) n’exige ni un tiers, ni une copie des données, ni un préjudice prouvé.
 
 ## Le délai de 72 heures et qui le déclenche
 
@@ -28,7 +28,7 @@ L’article 33(1) fixe la règle principale. En cas de violation de données à 
 
 Le délai appartient au responsable du traitement, pas au sous-traitant. L’article 33(2) impose une obligation distincte au sous-traitant : il doit alerter le responsable du traitement sans retard injustifié dès qu’il prend connaissance d’une violation. Le sous-traitant ne notifie pas l’autorité de contrôle pour le compte du responsable du traitement. Un sous-traitant qui découvre un incident le vendredi et prévient le responsable du traitement le lundi a déjà retardé l’évaluation de celui-ci.
 
-Pour Ternfield, la connaissance commence lorsque l’organisation dispose de suffisamment d’informations pour traiter l’incident comme une violation possible, pas lorsque le rapport d’expertise est terminé. Attendre une enquête complète avant la première évaluation mettrait en péril la fenêtre de 72 heures.
+Pour Ternfield, la connaissance commence lorsque l’organisation a un degré raisonnable de certitude qu’une violation de données à caractère personnel s’est produite ; elle n’a pas à attendre le rapport d’expertise final. Attendre une enquête complète avant la première évaluation mettrait en péril la fenêtre de 72 heures.
 
 ## Ce que contient une notification
 
@@ -61,7 +61,7 @@ Utilisez les seuils des articles 33 et 34 comme des questions distinctes. La not
 
 | Situation | Notifier l’autorité de contrôle ? | Informer les personnes concernées ? | Consigner ? |
 |---|---|---|---|
-| Portable chiffré volé, clé non compromise | Non, risque improbable | Non, risque élevé improbable et chiffrement applicable | Oui |
+| Portable chiffré volé, clé non compromise | En principe non, si les données sont inintelligibles et qu’aucun autre fait ne crée de risque | En principe non, si un risque élevé est improbable et le chiffrement efficace | Oui |
 | Feuille de calcul non chiffrée envoyée par erreur à un destinataire externe | Oui, risque probable | Évaluer s’il y a risque élevé | Oui |
 | Rançongiciel bloquant un système de réservation contenant des données de santé | Oui | Probablement oui, risque élevé pour les personnes | Oui |
 | Courriel interne unique envoyé à un mauvais collègue, sans divulgation supplémentaire | Évaluer ; si risque improbable, pas de notification | Non | Oui |
@@ -89,7 +89,7 @@ Non. Le responsable du traitement en a pris connaissance le lundi à 09:00 ; la 
 
 :::exam-lens Distinguer le risque, le risque élevé et le registre
 
-Un scénario sur cet objectif peut vous demander de choisir entre notifier l’autorité, communiquer avec les personnes concernées et consigner l’événement. Distinguez les trois seuils. La notification de l’article 33 s’applique sauf si la violation n’est pas susceptible d’engendrer un risque. La communication de l’article 34 s’applique lorsque la violation est susceptible d’engendrer un risque élevé. La documentation de l’article 33(5) s’applique à toute violation de données à caractère personnel. Les confusions courantes consistent à appliquer le délai de 72 heures aux personnes concernées, à attendre d’un sous-traitant qu’il notifie l’autorité, à traiter l’exemption de chiffrement de l’article 34(3)(a) comme un motif d’omettre l’évaluation par l’autorité, et à supposer qu’un incident non notifiable n’a pas besoin de registre.
+Appliquez trois tests distincts : notifier l’autorité sauf si le risque est improbable, informer les personnes si un risque élevé est probable et documenter toute violation de données à caractère personnel. Distinguez les trois seuils. La notification de l’article 33 s’applique sauf si la violation n’est pas susceptible d’engendrer un risque. La communication de l’article 34 s’applique lorsque la violation est susceptible d’engendrer un risque élevé. La documentation de l’article 33(5) s’applique à toute violation de données à caractère personnel. Les confusions courantes consistent à appliquer le délai de 72 heures aux personnes concernées, à attendre d’un sous-traitant qu’il notifie l’autorité, à traiter l’exemption de chiffrement de l’article 34(3)(a) comme un motif d’omettre l’évaluation par l’autorité, et à supposer qu’un incident non notifiable n’a pas besoin de registre.
 
 :::
 

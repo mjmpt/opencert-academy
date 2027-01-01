@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"maps"
 	"math/rand/v2"
 	"path/filepath"
 	"slices"
@@ -239,5 +240,34 @@ func TestSignature(t *testing.T) {
 	}
 	if Verify(secret, "att", []string{"q1", "q3"}, sig) || Verify(secret, "other", ids, sig) || Verify([]byte("x"), "att", ids, sig) {
 		t.Fatal("tampered set accepted")
+	}
+}
+
+// A domain with uneven objective sizes still supports disjoint attempts.
+func TestCIPPEFreshSecondForm(t *testing.T) {
+	lib := loadLib(t)
+	exam := lib.Exam("cippe")
+	pool := lib.QuestionPool("cippe", true)
+	want := Allocate(exam.Domains, 90)
+	for seed := uint64(1); seed <= 25; seed++ {
+		rng := rand.New(rand.NewPCG(seed, 7))
+		seen := map[string]int{}
+		for form := 1; form <= 2; form++ {
+			plan := Build(lib, exam, pool, rng, seen)
+			domains := map[string]int{}
+			topics := map[string]bool{}
+			for _, id := range plan.QuestionIDs {
+				if seen[id] > 0 || id == "cippe-q-0122" || id == "cippe-q-0123" {
+					t.Fatalf("seed %d form %d drew repeated or replay-only item %s", seed, form, id)
+				}
+				seen[id]++
+				domain, topic := topicOf(lib, lib.Question(id, "en"))
+				domains[domain]++
+				topics[topic] = true
+			}
+			if len(plan.QuestionIDs) != 90 || len(topics) != 18 || !maps.Equal(domains, want) {
+				t.Fatalf("seed %d form %d: %d topics, domains %v, want %v", seed, form, len(topics), domains, want)
+			}
+		}
 	}
 }

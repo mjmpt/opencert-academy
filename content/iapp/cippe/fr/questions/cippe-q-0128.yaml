@@ -1,0 +1,24 @@
+id: cippe-q-0128
+exam: cippe
+lang: fr
+scenario: Un opérateur de communications a acheminé un appel. Il conserve la donnée de trafic pour la facturation pendant que le client peut contester la facture ou que l'opérateur peut réclamer le paiement, puis ce délai expire.
+question: Que prévoit l’article 6 de la directive ePrivacy à l’expiration de ce délai ?
+options:
+- id: a
+  text: Conserver la donnée pendant une année fixe après chaque appel, indépendamment du délai de contestation.
+- id: b
+  text: La conserver jusqu'à la demande de suppression de l'abonné, car les données de facturation sont toujours nécessaires.
+- id: c
+  text: Cesser cet usage et effacer ou anonymiser les données sauf règle distincte.
+- id: d
+  text: Conserver indéfiniment toutes les données de trafic si l'opérateur remplace les noms par des codes de compte.
+explanation:
+  correct: L'article 6(2) n'autorise les données de trafic pour la facturation que jusqu'à la fin du délai légal de contestation de la facture ou de recouvrement.
+  wrong:
+    a: L'article 6(2) ne fixe pas une année ; le terme dépend du délai légal applicable de contestation ou de paiement.
+    b: La dérogation prend fin de plein droit. L'opérateur ne peut attendre une demande d'effacement.
+    d: Remplacer les noms par des codes ne prolonge pas le délai de facturation prévu à l'article 6(2).
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

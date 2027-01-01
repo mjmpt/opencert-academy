@@ -1,0 +1,24 @@
+id: cippe-q-0178
+exam: cippe
+lang: de
+scenario: Eine Behörde prüft nach dem ersten Transparenzverstoß eines Verantwortlichen ein Bußgeld. Er handelte fahrlässig, korrigierte den Hinweis rasch und arbeitete bei der Untersuchung mit.
+question: Welche Vorgehensweise entspricht Artikel 83 Absatz 2?
+options:
+- id: a
+  text: Die Behörde muss das Höchstbußgeld verhängen, weil jeder Transparenzverstoß gleich schwer wiegt.
+- id: b
+  text: Die Behörde darf nur Umsatz und Zahl der betroffenen Personen berücksichtigen.
+- id: c
+  text: Eine rasche Korrektur entzieht der Behörde automatisch die Befugnis, ein Bußgeld zu verhängen.
+- id: d
+  text: Die Behörde wägt Schwere, Fahrlässigkeit, Schadensminderung und Kooperation ab.
+explanation:
+  correct: Artikel 83 Absatz 2 verlangt die Berücksichtigung der Umstände, darunter Art, Schwere und Dauer, Fahrlässigkeit, Minderung und Kooperation.
+  wrong:
+    a: Die Behörde muss den Einzelfall bewerten und darf nicht bei jedem Verstoß automatisch das Höchstbußgeld verhängen.
+    b: Umsatz und Personenzahl allein berücksichtigen weder Fahrlässigkeit noch Schadensminderung.
+    c: Rasche Korrektur und Kooperation sind relevant, schließen ein Bußgeld aber nicht automatisch aus.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

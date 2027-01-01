@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Anonyme Daten, weil Namen und Anschriften aus jeder Zeile des Datensatzes entfernt wurden."
 - id: b
-  text: "Pseudonymisierte personenbezogene Daten, weil der Schlüssel den Studiocode noch mit einem Patienten verknüpfen kann."
+  text: "Pseudonymisierte personenbezogene Daten: Ein Schlüssel kann den Code einer Person zuordnen."
 - id: c
   text: "Anonyme Daten, weil der Studiocode keine echte Kennung ist."
 - id: d

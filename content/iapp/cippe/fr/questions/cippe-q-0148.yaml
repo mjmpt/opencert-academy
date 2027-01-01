@@ -1,0 +1,24 @@
+id: cippe-q-0148
+exam: cippe
+lang: fr
+scenario: La sauvegarde d’un centre de dialyse est chiffrée et complète. Un exercice montre que le personnel ne peut pas rétablir le planning avant la prochaine séance, délai fixé par l’analyse des risques.
+question: Quel changement corrige la lacune constatée au regard de l’article 32 ?
+options:
+- id: a
+  text: Conserver davantage de versions antérieures.
+- id: b
+  text: Changer plus souvent les clés de sauvegarde.
+- id: c
+  text: Limiter les agents autorisés à exporter le planning.
+- id: d
+  text: Accélérer et tester la restauration.
+explanation:
+  correct: L’article 32, paragraphe 1, point c), vise le rétablissement dans un délai approprié. Refaites le test avant la prochaine séance. Ce délai résulte des risques du centre.
+  wrong:
+    a: Plus de versions ne réduisent pas le temps de restauration.
+    b: La rotation réduit l’exposition des clés. L’exercice révèle un retard.
+    c: Les droits d’export régissent les accès sans corriger le retard.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

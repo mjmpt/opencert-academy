@@ -1,0 +1,24 @@
+id: cippe-q-0182
+exam: cippe
+lang: fr
+scenario: Une application permet de créer des albums familiaux privés. Tout nouvel album apparaît dans les résultats publics jusqu’à modification d’un réglage. Le partage public est facultatif.
+question: Quel réglage par défaut respecte le mieux l’article 25, paragraphe 2 ?
+options:
+- id: a
+  text: Publier les albums et envoyer un rappel de confidentialité.
+- id: b
+  text: Garder les albums privés jusqu’au choix de partage du titulaire.
+- id: c
+  text: Publier les albums un jour avant de restreindre l’accès.
+- id: d
+  text: Afficher les albums publiquement sous des noms aléatoires.
+explanation:
+  correct: Le stockage privé n’exige aucune audience publique. L’article 25, paragraphe 2, protège contre l’accès par défaut d’un public indéterminé sans intervention de l’utilisateur.
+  wrong:
+    a: Le rappel arrive après le début de l’exposition inutile.
+    c: Même une journée de publication automatique expose les photos.
+    d: Les noms aléatoires laissent visibles les personnes identifiables sur les photos.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

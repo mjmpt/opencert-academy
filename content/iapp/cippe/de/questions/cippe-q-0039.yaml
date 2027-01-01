@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Den Anbieter der Aufsichtsbehörde melden und vor der Auswahl eines Lieferanten auf Anleitung warten."
 explanation:
-  correct: "Artikel 28(1) verlangt vom Verantwortlichen, nur Auftragsverarbeiter zu nutzen, deren Garantien stark genug sind, um geeignete technische und organisatorische Maßnahmen zu tragen. Artikel 28(3) verlangt dann einen schriftlichen Vertrag, der Gegenstand, Dauer, Art und Zweck, Datenarten, betroffene Personen und die konkreten Pflichten des Auftragsverarbeiters festlegt. Die Sorgfaltsprüfung zu Speicherung, Unterauftragsverarbeitern und Löschung ist Teil dieser Prüfung."
+  correct: "Artikel 28(1) verlangt vom Verantwortlichen, nur Auftragsverarbeiter zu nutzen, deren Garantien stark genug sind, um geeignete technische und organisatorische Maßnahmen zu tragen. Artikel 28(9) verlangt die Schriftform, auch elektronisch. Artikel 28(3) verlangt eine bindende Regelung, die Gegenstand, Dauer, Art und Zweck, Datenarten, betroffene Personen und die konkreten Pflichten des Auftragsverarbeiters festlegt. Die Sorgfaltsprüfung zu Speicherung, Unterauftragsverarbeitern und Löschung ist Teil dieser Prüfung."
   wrong:
     a: "Ein Zertifikat überträgt die Pflichten des Verantwortlichen nicht auf den Anbieter. Der Verantwortliche bleibt dafür verantwortlich, einen Auftragsverarbeiter mit ausreichenden Garantien zu wählen und den Vertrag zu schließen."
     c: "Ein Sicherheitszertifikat und eine Vertraulichkeitsklausel sind für sich genommen keine ausreichenden Garantien nach Artikel 28(1) und ersetzen keine Sorgfaltsprüfung zu Speicherung, Unterauftragsverarbeitern und Löschung."

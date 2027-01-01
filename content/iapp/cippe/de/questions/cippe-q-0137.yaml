@@ -1,0 +1,24 @@
+id: cippe-q-0137
+exam: cippe
+lang: de
+scenario: Ein Anbieter öffentlich zugänglicher elektronischer Kommunikationsdienste in der EU unterliegt für einen Vorgang einer besonderen ePrivacy-Pflicht. Ein Prüfer will für denselben Vorgang eine zusätzliche DSGVO-Pflicht mit demselben Ziel ansetzen.
+question: Wie regelt Artikel 95 diese Überschneidung?
+options:
+- id: a
+  text: Diese Pflicht nicht verdoppeln und andere DSGVO-Pflichten gesondert prüfen.
+- id: b
+  text: Beide Pflichten kumulieren, weil einer der Rechtsakte eine Verordnung ist.
+- id: c
+  text: Die gesamte Geschäftstätigkeit des Anbieters von der DSGVO ausnehmen.
+- id: d
+  text: Den Anbieter das Regelwerk für sämtliche Dienste selbst wählen lassen.
+explanation:
+  correct: Artikel 95 vermeidet zusätzliche Pflichten mit demselben Ziel in diesem konkreten Fall. Andere Pflichten bleiben gesondert zu prüfen.
+  wrong:
+    b: Die Rechtsform verdrängt die ausdrückliche Überschneidungsregel nicht.
+    c: Die Begrenzung betrifft einzelne Pflichten und keine ganze Branche.
+    d: Der Anbieter hat kein Wahlrecht zwischen den Regelwerken.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

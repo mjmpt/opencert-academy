@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Données anonymes, parce que les noms et les adresses ont été supprimés de chaque ligne du jeu de données."
 - id: b
-  text: "Données à caractère personnel pseudonymisées, parce que la clé peut encore relier le code d'étude à un patient."
+  text: "Données personnelles pseudonymisées : la clé peut relier le code d'étude à un patient."
 - id: c
   text: "Données anonymes, parce que le code d'étude n'est pas un véritable identifiant."
 - id: d

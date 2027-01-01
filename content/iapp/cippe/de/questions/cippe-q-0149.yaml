@@ -1,0 +1,24 @@
+id: cippe-q-0149
+exam: cippe
+lang: de
+scenario: Der Vertrag mit einem Auftragsverarbeiter für die Lohnabrechnung endet. Der Verantwortliche wählt die Rückgabe aller Dateien. Weder Unionsrecht noch nationales Recht verlangt die Aufbewahrung von Kopien.
+question: Welcher Abschlussplan entspricht Artikel 28 Absatz 3 Buchstabe g?
+options:
+- id: a
+  text: Die Dateien anstelle der Rückgabe löschen.
+- id: b
+  text: Alle Dateien zurückgeben und verbliebene Kopien löschen.
+- id: c
+  text: Dateien zurückgeben, aber ein verschlüsseltes Archiv behalten.
+- id: d
+  text: Für eine mögliche Rückkehr des Kunden eine Kopie behalten.
+explanation:
+  correct: Nach Artikel 28 Absatz 3 Buchstabe g entscheidet der Verantwortliche. Nach der Rückgabe muss der Auftragsverarbeiter seine Kopien mangels gesetzlicher Aufbewahrungspflicht löschen.
+  wrong:
+    a: Der Auftragsverarbeiter darf die gewählte Rückgabe nicht übergehen.
+    c: Verschlüsselung schützt die Kopie, erlaubt aber keine Aufbewahrung.
+    d: Ein möglicher Folgeauftrag begründet keine gesetzliche Aufbewahrungspflicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

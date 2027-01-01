@@ -11,10 +11,10 @@ sources:
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
     checked: 2027-01-01
     expect: ["processing shall be lawful only if and to the extent that at least one of the following applies", "the data subject shall have the right not to be subject to a decision based solely on automated processing"]
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
-    expect: ["to store information or to gain access to information stored in the terminal equipment", "electronic mail for the purposes of direct marketing"]
+    expect: ["the gaining of access to information already stored", "electronic mail for the purposes of direct marketing"]
   - url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
     title: "Legal grounds for processing data, European Commission"
     checked: 2027-01-01
@@ -50,7 +50,7 @@ Article 7 adds the record-keeping and presentation rules. The controller must be
 
 ## Withdrawal and the limits of a consent record
 
-Withdrawal stops future processing. It does not undo processing that was lawful before the withdrawal. The person must be told about the right before giving consent. A consent record that captures a tick box but cannot show which purpose, which version of the notice and which date was agreed is weak evidence. The EDPB guide for small business adds that a controller should be able to show the individual consented, and that consent covers only the purposes for which it was given.
+Withdrawal stops processing that relies on consent. It does not undo processing that was lawful before withdrawal, and it does not prevent processing on a separate lawful basis that already applied to the same purpose. The person must be told about the right before giving consent. A consent record that captures a tick box but cannot show which purpose, which version of the notice and which date was agreed is weak evidence. The EDPB guide for small business adds that a controller should be able to show the individual consented, and that consent covers only the purposes for which it was given.
 
 For Linden Learning, a pre-ticked box is not a clear affirmative action. A separate, unticked box for the analytics emails, with the purpose stated next to it and an unsubscribe route as easy as the sign-up, fits Article 4(11) and Article 7. Bundling that consent into the terms of service that a school needs to use the app would raise the tied consent problem.
 
@@ -76,7 +76,7 @@ The Commission's guidance on marketing lists makes the link plain: a company usi
 
 ## Restrictions under Article 23
 
-Article 23 lets Union or Member State law restrict the scope of obligations and rights in Articles 12 to 22 and Article 34, and the corresponding parts of Article 5. The restriction must be made by a legislative measure. It must respect the essence of fundamental rights and freedoms and be necessary and proportionate in a democratic society. The permitted aims are listed: national security, defence, public security, prevention and investigation of crime, other important public interests such as economic or financial interests, protection of judicial independence and proceedings, ethics for regulated professions, monitoring or regulatory functions, protection of the data subject or others, and enforcement of civil law claims.
+Article 23 lets Union or Member State law restrict the scope of obligations and rights in Articles 12 to 22 and Article 34, and the corresponding parts of Article 5. The restriction must be made by a legislative measure. It must respect the essence of fundamental rights and freedoms and be necessary and proportionate in a democratic society. The permitted aims are listed: national security, defence, public security, prevention, investigation, detection or prosecution of criminal offences, execution of criminal penalties, other important public interests such as economic or financial interests, protection of judicial independence and proceedings, ethics for regulated professions, monitoring or regulatory functions, protection of the data subject or others, and enforcement of civil law claims.
 
 Article 23(2) requires the law to contain specific provisions, where relevant, on the purposes, categories of data, scope of the restriction, safeguards against abuse, controllers, storage periods, risks and the right to be informed about the restriction. A restriction written as a general clause in an internal policy or a contract fails the legislative measure test. A valid restriction must also be foreseeable, and the law must be precise enough for people to understand the limits.
 
@@ -84,7 +84,7 @@ For Linden Learning, the court order is not a licence to ignore the parent's req
 
 ## Limits that are not restrictions
 
-Some limits are built into the rights themselves. Article 11(2) provides that a controller unable to identify the person is not required to act on Articles 15 to 20; it does not disapply Articles 21 and 22. A copy must not harm the rights of others. Erasure yields to a legal retention duty. Portability excludes public task processing. These are not general exemptions and they do not let a controller refuse a request because it is inconvenient.
+Some limits are built into the rights themselves. Article 11(2) says that a controller unable to identify the person is not required to acquire additional information solely to comply with Articles 15 to 20; if the person provides additional information that enables identification, those rights apply. This rule does not disapply Articles 21 and 22. A copy must not harm the rights of others. Erasure yields to a legal retention duty. Portability excludes public task processing. These are not general exemptions and they do not let a controller refuse a request because it is inconvenient.
 
 :::warning Policies are not restrictions
 
@@ -102,6 +102,6 @@ A private company cannot create an Article 23 restriction through its privacy no
 
 :::exam-lens Consent, restriction and the edge of rights
 
-This objective asks you to separate consent as a lawful basis from consent as a cookie or marketing gate, and to recognise when a right is limited by law rather than by preference. Check the four consent qualities, the Article 7 duties, the Article 8 age rules and the Article 23 test. Common confusions are treating a pre-ticked box as consent, assuming parental consent is always required below 18, using consent as the only route for marketing, and treating a policy or a police request as an Article 23 restriction. A scenario may ask whether a restriction is valid: look for a legislative measure, a listed aim, necessity and proportionality, and specific provisions in the law.
+This objective asks you to separate consent as a lawful basis from consent as a cookie or marketing gate, and to recognise when a right is limited by law rather than by preference. Check the four consent qualities, the Article 7 duties, the Article 8 age rules and the Article 23 test. Common confusions are treating a pre-ticked box as consent, assuming parental consent is always required below 18, using consent as the only route for marketing, and treating a policy or a police request as an Article 23 restriction. Test a proposed restriction for a legislative measure, a listed aim, necessity and proportionality, and the specific provisions required by Article 23(2).
 
 :::

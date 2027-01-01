@@ -12,7 +12,7 @@ status: published
 
 :::brief Northwind Analytics: der Messekontakt mit Verkaufspotenzial
 
-Northwind Analytics ist ein Softwareunternehmen aus Boston ohne Büro in Europa. Seine App für Arbeitssicherheit wird online verkauft, das Vertriebsteam stellt auf einer Messe in Amsterdam aus, und das Marketingteam führt Kampagnen auf Deutsch und Französisch. Die App verfolgt außerdem, wie sich Kunden in Lagerhallen bewegen, und zeichnet deren Surfen innerhalb der App auf. Eine niederländische Kundin stellt einen Löschantrag. Die Rechtsabteilung stellt zwei Fragen: Gilt die DSGVO überhaupt für Northwind, und falls ja, muss das Unternehmen jemanden in der Union benennen, der Anträge wie diesen beantwortet? Die Antworten beginnen bei Artikel 3 und den Leitlinien 3/2018 des EDSA.
+Northwind Analytics ist ein privates Unternehmen aus Boston ohne stabile Einrichtungen in Europa. Nach einem einmaligen Messeauftritt in Amsterdam bewirbt es seine Sicherheits-App direkt bei Personen, die in Frankreich oder Deutschland ein Lager betreiben, in ihrer jeweiligen Sprache. Als Verantwortlicher analysiert Northwind täglich ihre Bewegungen in EU-Lagern und ihre App-Nutzung. Ein Kunde in den Niederlanden verlangt Löschung. Prüfen Sie den räumlichen Anwendungsbereich und die Pflicht zur Benennung eines EU-Vertreters.
 
 :::
 
@@ -28,7 +28,7 @@ Vergleichen Sie das mit einem ausländischen Unternehmen, dessen Produkte nur vo
 
 ## Waren oder Dienstleistungen für Personen in der Union anbieten
 
-Artikel 3(2)(a) erfasst einen Verantwortlichen oder Auftragsverarbeiter außerhalb der Union, der betroffenen Personen in der Union Waren oder Dienstleistungen anbietet, ob eine Zahlung erfolgt oder nicht. Kostenlose Dienste fallen darunter. Staatsangehörigkeit oder Wohnsitz der betroffenen Person sind für sich genommen nicht der Auslöser; entscheidend ist, ob die Person sich bei der Verarbeitung in der Union befindet und ob das Angebot auf Personen dort gerichtet ist.
+Artikel 3(2)(a) erfasst einen Verantwortlichen oder Auftragsverarbeiter außerhalb der Union, der betroffenen Personen in der Union Waren oder Dienstleistungen anbietet, ob eine Zahlung erfolgt oder nicht. Kostenlose Dienste fallen darunter. Staatsangehörigkeit oder Wohnsitz der betroffenen Person sind für sich genommen nicht der Auslöser; entscheidend ist, ob die Person sich zum Zeitpunkt des Angebots in der Union befindet und ob das Angebot auf Personen dort gerichtet ist.
 
 Die Leitlinien 3/2018 nennen Merkmale, die eine Ausrichtung belegen können. Dazu gehören Werbe- oder Marketingkampagnen für betroffene Personen in der Union, Hinweise auf Kunden oder Nutzer in der Union, Preise in der Währung eines Mitgliedstaats, Lieferoptionen in Mitgliedstaaten sowie Kundendienst oder Bedingungen in einer Landessprache. Kein einzelnes Merkmal entscheidet einen Fall. Betrachten Sie sie zusammen.
 
@@ -67,7 +67,7 @@ Die Benennung eines Vertreters verlagert die rechtliche Verantwortung nicht auf 
 
 Ein Unternehmen kann nach Artikel 3 in den Anwendungsbereich fallen und trotzdem eine gesonderte Frage zu internationalen Datenübermittlungen nach Kapitel V haben. Die Leitlinien 05/2021 des EDSA zum Zusammenspiel zwischen Artikel 3 und Kapitel V behandeln, wann Übermittlungsregeln neben dem räumlichen Anwendungsbereich greifen. Der praktische Punkt ist einfach: Dass Sie der DSGVO unterliegen, weil Sie Personen in der Union ansprechen, befreit Sie nicht von Kapitel V, wenn Sie personenbezogene Daten einem anderen Verantwortlichen oder Auftragsverarbeiter in einem Drittland zugänglich machen.
 
-Northwind erhebt Daten von Kunden in der EU und sendet sie an sein Plattformteam in Boston und an einen Support-Anbieter in Indien. Die Erhebung wird nach Artikel 3(2) beurteilt. Die Weitergabe nach Boston und Indien wird nach Kapitel V beurteilt, mit einem Angemessenheitsbeschluss, geeigneten Garantien oder einer Ausnahme als möglichem Weg. Fassen Sie die beiden Prüfungen nicht zu einer zusammen.
+Als privates Unternehmen mit regelmäßiger Beobachtung muss Northwind nach Artikel 27 schriftlich einen Vertreter benennen. Personen, die ihre eigenen Daten direkt in die App eingeben, sind keine Exporteure. Die Beschäftigten in Boston handeln innerhalb derselben juristischen Person. Bei beiden Schritten fehlt ein gesonderter Importeur. Der Zugriff eines eigenständigen Support-Auftragsverarbeiters in Indien ist hingegen eine Übermittlung. Prüfen Sie vor der Freigabe die Grundlage nach Kapitel V.
 
 :::warning Ein einzelner Beschäftigter ist kein Schlupfloch
 

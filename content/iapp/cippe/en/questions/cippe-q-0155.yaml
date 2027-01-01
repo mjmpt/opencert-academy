@@ -1,0 +1,38 @@
+id: cippe-q-0155
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A theatre receives a second access request in six months. Several new bookings were added. The manager proposes charging a fee solely because this is a repeat request.
+question: Who must justify treating the request as manifestly excessive?
+options:
+- id: a
+  text: The customer must prove a need for fresh information.
+- id: b
+  text: The ticketing processor must set the annual request limit.
+- id: c
+  text: The theatre as controller must demonstrate excessiveness.
+- id: d
+  text: The authority must set a fee for the second request.
+answer:
+- c
+explanation:
+  correct: Article 12(5) puts the burden on the controller. A second request alone does not establish excessiveness, particularly after new bookings.
+  wrong:
+    a: The person has no general duty to explain why access is sought.
+    b: Article 12 sets no quota for a processor to administer.
+    d: The authority does not set a routine second-request tariff.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 12(5) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - the controller shall bear the burden of demonstrating the manifestly unfounded or excessive character of the request
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

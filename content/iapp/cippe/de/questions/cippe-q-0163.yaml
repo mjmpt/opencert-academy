@@ -1,0 +1,24 @@
+id: cippe-q-0163
+exam: cippe
+lang: de
+scenario: Eine Klinik wird wegen eines Behandlungsfehlers verklagt. Ihre Anwältin benötigt zur Verteidigung einen kurzen Auszug aus der Patientenakte des Klägers. Eine Grundlage nach Artikel 6 liegt vor. Weder Einwilligung noch eine Maßnahme der öffentlichen Gesundheit liegt vor.
+question: Welche Bedingung aus Artikel 9 passt zu dieser Nutzung?
+options:
+- id: a
+  text: Schutz lebenswichtiger Interessen in einer Notlage.
+- id: b
+  text: Medizinische Behandlung des Klägers.
+- id: c
+  text: Schutz vor einer grenzüberschreitenden Gesundheitsgefahr.
+- id: d
+  text: Erforderliche Verteidigung gegen einen Rechtsanspruch.
+explanation:
+  correct: Artikel 9 Absatz 2 Buchstabe f erlaubt die erforderliche Nutzung zur Rechtsverteidigung. Beschränken Sie den Auszug auf die dafür nötigen Belege.
+  wrong:
+    a: Ein Rechtsstreit belegt keine Lebensgefahr.
+    b: Die Akte stammt aus der Behandlung. Die Anwältin nutzt sie zur Verteidigung.
+    c: Der Einzelfall lässt keine Gefahr für die öffentliche Gesundheit erkennen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

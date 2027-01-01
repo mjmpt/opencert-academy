@@ -1,0 +1,24 @@
+id: cippe-q-0132
+exam: cippe
+lang: fr
+scenario: Lors d’un sommet, les chefs d’État ou de gouvernement de l’Union font de la vie privée des enfants une priorité politique. Un prestataire traite cette conclusion comme un règlement adopté.
+question: Comment qualifier cette conclusion ?
+options:
+- id: a
+  text: Un règlement en attente de traduction dans les langues nationales.
+- id: b
+  text: Une orientation politique du Conseil européen.
+- id: c
+  text: Une interprétation contraignante de la Cour de justice.
+- id: d
+  text: Une directive nécessitant une transposition nationale.
+explanation:
+  correct: L’article 15 du TUE confie les priorités politiques au Conseil européen et exclut la fonction législative. Le sommet n’a pas adopté de règlement.
+  wrong:
+    a: La traduction ne transforme pas une conclusion en acte législatif.
+    c: Au sommet, les chefs de gouvernement n’agissent pas comme juges.
+    d: Les législateurs n’ont adopté aucune directive dans ce cas.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

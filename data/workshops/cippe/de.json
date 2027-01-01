@@ -1,163 +1,172 @@
 [
   [
-    "Die gekaufte Marketingliste",
-    "Ein Baumarkt kauft 5.000 E-Mail-Adressen von einem Messeveranstalter und plant einen Werbeversand. Der CRM-Verantwortliche möchte die gekaufte Liste außerdem als Einwilligung für spätere Analysen behandeln. Korrigieren Sie beide Entscheidungen, bevor die Kampagne startet.",
+    "Die erste Kampagne",
+    "Ein Werkzeughändler kauft auf einer Messe 5.000 private E-Mail-Adressen. Niemand auf der Liste hat beim Händler gekauft oder in seine Werbung eingewilligt. Auch Bestellbestätigungen für bestehende Kunden sollen Angebote enthalten. Prüfen Sie beide Versandwege vor dem Start.",
     [
       [
         "cippe-q-0115",
-        "Rechtsgrundlage für die erste E-Mail",
-        "Versenden, weil die Liste in der EU gekauft wurde",
-        "Vorherige Einwilligung jedes Abonnenten für E-Mail-Werbung einholen und eine Rechtsgrundlage bestätigen",
-        "Für die erste E-Mail auf berechtigte Interessen setzen",
-        "E-Mail-Werbung an natürliche Personen braucht vorherige Einwilligung, und die DSGVO verlangt zusätzlich eine Rechtsgrundlage.",
-        "Die ePrivacy-Richtlinie verlangt vorherige Einwilligung für E-Mail-Werbung an natürliche Personen, und die DSGVO verlangt eine Rechtsgrundlage. Der Kauf einer Liste liefert beides nicht."
+        "Erstes Angebot an die Messebesucher",
+        "Einmalig ein Angebot mit Abmeldelink versenden und Widersprüche erfassen",
+        "Versand bis zur Einwilligung und Prüfung der DSGVO-Rechtsgrundlage sperren",
+        "Den Kauf der Liste als Verkauf des Händlers an jeden Besucher behandeln",
+        "Wer hat dem Empfänger etwas verkauft?",
+        "Dem Händler fehlt eine Kundenbeziehung, die eine Ausnahme erlauben würde. Nach Artikel 13 der ePrivacy-Richtlinie kommt eine Abmeldung in der ersten Werbung zu spät. Schließen Sie die Liste vom Versand aus."
       ],
       [
         "cippe-q-0060",
-        "Rechtsgrundlage für Werbung nach einer Online-Bestellung",
-        "Vertragserfüllung, weil der Kunde bereits gekauft hat",
-        "Einwilligung oder berechtigte Interessen, weil Werbung nicht zur Erfüllung des Kaufvertrags erforderlich ist",
-        "Lebenswichtige Interessen, weil der Laden Wiederholungskäufe braucht",
-        "Fragen Sie, ob die E-Mail zur Lieferung der Bestellung nötig ist.",
-        "Werbung ist ein eigener Zweck neben der Lieferung der Bestellung und wird daher nicht von der Vertragserfüllung gedeckt. Einwilligung oder berechtigte Interessen können sie unter den üblichen Bedingungen decken."
+        "Deckt der Kaufvertrag die Angebote ab?",
+        "Den Kaufvertrag auch auf ähnliche Angebote anwenden",
+        "Werberecht und DSGVO gesondert prüfen",
+        "Den Vertrag für beide Teile nutzen, wenn Kunden die Angebote später abbestellen können",
+        "Lässt sich die Bestellung ohne das Angebot erfüllen?",
+        "Die Bestätigung funktioniert ohne Angebot. Artikel 6 Absatz 1 Buchstabe b deckt diesen zusätzlichen Zweck nicht ab. Prüfen Sie, ob die Bestätigung auch bei gesperrter Werbung versandt wird."
       ]
     ]
   ],
   [
-    "Entscheidungen zur Meldung von Datenschutzverletzungen",
-    "Am Mittwoch um 9 Uhr entdeckt ein Onlinehändler einen falsch konfigurierten Speicherbereich, der Kundenbestellungen offenlegt. In derselben Woche meldet eine Universität den Diebstahl eines verschlüsselten Laptops mit Prüfungsarbeiten. Entscheiden Sie die Melde- und Dokumentationspflichten.",
+    "Zwei Datenschutzverletzungen an einer Hochschule",
+    "Am Mittwoch um 09:00 Uhr UTC bestätigt die Hochschule, dass ein Außenstehender Bankdaten von Studierenden aus einem öffentlichen Ordner heruntergeladen hat. Betrug ist wahrscheinlich. Außerdem wurde ein Laptop mit Prüfungsarbeiten gestohlen. Die starke Verschlüsselung war aktiv, der Schlüssel ist sicher, die Sicherungen funktionieren und weitere Risiken sind unwahrscheinlich. Planen Sie die Behördenmeldung zum Download, prüfen Sie die Benachrichtigung zum Diebstahl und aktualisieren Sie das Verzeichnis.",
     [
       [
         "cippe-q-0031",
-        "Meldung an die Aufsichtsbehörde",
-        "Innerhalb von 30 Tagen nach dem Vorfall melden",
-        "Die Aufsichtsbehörde unverzüglich und, soweit möglich, innerhalb von 72 Stunden nach Kenntnisnahme melden",
-        "Auf den forensischen Bericht warten, bevor Kontakt aufgenommen wird",
-        "Artikel 33 setzt 72 Stunden ab Kenntnisnahme.",
-        "Artikel 33 verlangt eine Meldung unverzüglich und, soweit möglich, innerhalb von 72 Stunden, nachdem der Verantwortliche die Verletzung kennt."
+        "Behördenmeldung zum Download",
+        "Am Montag nach drei Arbeitstagen melden",
+        "Unverzüglich melden, möglichst bis Samstag um 09:00 Uhr UTC",
+        "Vor der Meldung an die Behörde den abschließenden Untersuchungsbericht abwarten",
+        "Zählen Sie die Stunden ab Kenntnis.",
+        "Nach Artikel 33 zählen 72 Stunden ab Kenntnis, auch am Wochenende. Melden Sie die bekannten Fakten, reichen Sie bei Bedarf Angaben nach und begründen Sie jede Überschreitung der 72 Stunden."
       ],
       [
         "cippe-q-0033",
-        "Information der Studierenden zum Laptop",
-        "Sofort alle Studierenden informieren, weil personenbezogene Daten betroffen sind",
-        "Keine Mitteilung erforderlich, wenn die Daten stark verschlüsselt waren und der Schlüssel nicht kompromittiert wurde",
-        "Nur die Aufsichtsbehörde informieren und niemals die Studierenden",
-        "Prüfen Sie die Hochrisikoschwelle in Artikel 34 und die Verschlüsselungsausnahme.",
-        "Artikel 34 verlangt eine Mitteilung nur, wenn die Verletzung wahrscheinlich ein hohes Risiko zur Folge hat. Verschlüsselte Daten mit nicht kompromittiertem Schlüssel erreichen diese Schwelle selten."
+        "Studierende mit Prüfungsarbeiten auf dem Laptop",
+        "Alle Personen benachrichtigen, deren Daten auf dem Laptop lagen",
+        "Begründen, warum hier keine Benachrichtigung nötig ist",
+        "Beide Gruppen vor dem gleichen Betrugsrisiko warnen",
+        "Prüfen Sie Lesbarkeit und Verfügbarkeit getrennt.",
+        "Der Dieb kann die Arbeiten nicht lesen und die Hochschule kann sie wiederherstellen. Artikel 34 verlangt unter diesen Umständen keine Benachrichtigung zum Diebstahl. Bewerten Sie die offengelegten Bankdaten gesondert."
+      ],
+      [
+        "cippe-q-0034",
+        "Verzeichnis der Datenschutzverletzungen",
+        "Nur den meldepflichtigen Download im Verzeichnis dokumentieren",
+        "Beide Vorfälle, Folgen und Abhilfemaßnahmen dokumentieren",
+        "Beide Vorfälle erfassen, die Folgen aber erst nach einer Beschwerde untersuchen",
+        "Welche Pflicht besteht auch unterhalb der Meldeschwelle?",
+        "Artikel 33 Absatz 5 gilt für jede Verletzung des Schutzes personenbezogener Daten. Prüfen Sie je Eintrag Sachverhalt, Folgen, Abhilfemaßnahmen und die Begründung der Meldeentscheidung."
       ]
     ]
   ],
   [
-    "Übermittlungsanalyse für einen US-Support",
-    "Ein deutscher Hersteller speichert HR-Daten bei einem US-amerikanischen Softwareanbieter, dessen Support-Team Tickets aus Indien liest. Eine US-Bundesbehörde sendet außerdem eine schriftliche Anordnung für Cloud-Aufzeichnungen. Korrigieren Sie die Übermittlungsanalyse.",
+    "Zugriff auf Personalanfragen",
+    "Ein deutscher Arbeitgeber will eine eigenständige Supportfirma in Indien Personalanfragen nach seinen Weisungen bearbeiten lassen. Die Daten bleiben in Frankfurt. Für diesen regelmäßigen Zugriff gilt weder ein Angemessenheitsbeschluss noch eine Ausnahme. Eine US-Behörde fordert außerdem auf Grundlage von US-Recht Auszüge an. Entscheiden Sie, wer die Daten lesen darf.",
     [
       [
         "cippe-q-0038",
-        "Vertragspaket für den Supportzugriff",
-        "Ein Auftragsverarbeitungsvertrag nach Artikel 28 genügt allein",
-        "Ein Auftragsverarbeitungsvertrag nach Artikel 28 und ein Übermittlungsinstrument nach Kapitel V für den Supportzugriff",
-        "Ein Hinweis in der Datenschutzerklärung, der die Beschäftigten über den Anbieter informiert",
-        "Zugriff aus einem Drittland ist eine Übermittlung.",
-        "Der Anbieter braucht einen Vertrag nach Artikel 28, und der Fernzugriff von außerhalb des EWR braucht zusätzlich einen Angemessenheitsbeschluss oder Garantien nach Artikel 46."
+        "Freigabe des Supportkontos",
+        "Nur den Auftragsverarbeitungsvertrag prüfen, da die Daten in Frankfurt bleiben",
+        "Den Vertrag nach Artikel 28 und die praktische Wirksamkeit der Garantien nach Artikel 46 überprüfen",
+        "Leserechte mit einer Vertraulichkeitsklausel erteilen und lokale Kopien untersagen",
+        "Bestimmen Sie die juristische Person, die Zugriff erhält.",
+        "Die indische Firma ist ein eigener Empfänger. Schon Leserechte machen die Daten im Ausland zugänglich. Lassen Sie das Konto gesperrt, bis Vertragsbedingungen und Übermittlungsgarantien geprüft sind."
       ],
       [
         "cippe-q-0078",
-        "Antwort auf die Anordnung der US-Behörde",
-        "Sofort offenlegen, weil eine Gerichtsanordnung überall bindend ist",
-        "Prüfen, ob ein internationales Abkommen wie ein Rechtshilfevertrag gilt, bevor die Anordnung anerkannt wird",
-        "Die Anordnung ignorieren, weil die DSGVO für die Daten gilt",
-        "Artikel 48 regelt Anordnungen aus Drittländern.",
-        "Artikel 48 bestimmt, dass eine Entscheidung eines Drittlandgerichts oder einer Verwaltungsbehörde nur vollstreckbar ist, wenn sie auf einem geltenden internationalen Abkommen beruht, und sie allein keine Offenlegung erlaubt."
+        "Herausgabeanordnung der US-Behörde",
+        "Auszüge versenden, sobald die Behörde die schriftliche Anordnung bestätigt",
+        "Abkommen, Rechtsgrundlage und Übermittlungsvoraussetzungen prüfen",
+        "Die Garantien der Supportfirma auch für diese Behördenanfrage verwenden",
+        "Trennen Sie die Anerkennung der Anordnung von der Befugnis zur Offenlegung.",
+        "Artikel 48 verlangt für die Anerkennung oder Vollstreckung ein einschlägiges internationales Abkommen. Die Anordnung allein erlaubt keine Weitergabe. Dokumentieren Sie vor jeder Herausgabe die rechtliche Prüfung."
       ]
     ]
   ],
   [
-    "Ein Cookie-Einwilligungsbanner korrigieren",
-    "Die Website eines Fahrradhändlers zeigt ein Banner mit Countdown, vorausgewählten Analyse-Cookies und einem kleinen Ablehnen-Link. Die programmatische Kampagne teilt außerdem Zielgruppen mit mehreren Anbietern. Korrigieren Sie die Einwilligungsgestaltung.",
+    "Das Banner eines Fahrradhändlers testen",
+    "Die Seite eines Fahrradhändlers setzt schon vor der Auswahl nicht erforderliche Analyse-Cookies. Die gesonderte Werbeeinwilligung nennt nur den Händler. Laut Netzwerkprotokoll erhalten zwei ungenannte Werbefirmen Cookie-IDs für eigene Zielgruppenanalysen. Beide stützen sich allein auf diese Einwilligung. Legen Sie die Freigabetests fest.",
     [
       [
         "cippe-q-0118",
-        "Analyse-Cookies im Banner",
-        "Berechtigte Interessen decken Analysen, daher ist keine Einwilligung nötig",
-        "Nicht notwendige Analyse-Cookies brauchen vorherige Einwilligung, und berechtigte Interessen ersetzen sie nicht",
-        "Ein Hinweis im Banner genügt, wenn der Nutzer weiter scrollt",
-        "Artikel 5 Absatz 3 der ePrivacy-Richtlinie gilt.",
-        "Das Speichern oder der Zugriff auf Informationen im Endgerät verlangt für nicht notwendige Zwecke vorherige Einwilligung; die DSGVO-Grundlage hebt diese Anforderung nicht auf."
+        "Erster Besuch mit leerem Browserprofil",
+        "Die Cookies erst nach ausdrücklicher Ablehnung löschen",
+        "Analyse erst nach aktiver Einwilligung starten",
+        "Analyse starten, sobald der Besucher über einen gut sichtbaren Hinweis scrollt",
+        "Prüfen Sie den Speicher vor jeder Eingabe und nach einer Ablehnung.",
+        "Artikel 5 Absatz 3 verlangt hier eine vorherige Einwilligung. Beim ersten Besuch und nach Ablehnung darf kein Analyse-Cookie vorhanden sein. Scrollen bedeutet keine Zustimmung."
       ],
       [
         "cippe-q-0119",
-        "Einwilligungskette für die programmatische Kampagne",
-        "Das Website-Banner deckt jeden Anbieter und Empfänger der Kette",
-        "Jeden Anbieter und Empfänger benennen und für jeden eine spezifische Einwilligung einholen oder das Teilen beenden",
-        "Die Agentur kann für ihre eigenen Tags berechtigte Interessen nutzen",
-        "Prüfen Sie, wem die Einwilligung erteilt wurde.",
-        "Die Einwilligung gegenüber der Nachrichtenwebsite deckte weder die Anbieter der Agentur noch die zusätzlichen Empfänger; an dieser Stelle bricht die Kette."
+        "Anfragen an beide Werbefirmen",
+        "Beide Anfragen nach Zustimmung zur Eigenwerbung des Händlers freigeben",
+        "Beide Datenflüsse bis zur informierten Einwilligung ins jeweilige Targeting sperren",
+        "Nach Aufnahme der Firmen in die Datenschutzhinweise die IDs ohne erneute Zustimmung senden",
+        "Vergleichen Sie den Einwilligungsnachweis mit dem Netzwerkprotokoll.",
+        "Die Einwilligung für den Händler umfasst diese eigenständigen Zwecke nicht. Nennen Sie beide Firmen und ihre Zwecke vor der Abfrage. Prüfen Sie, dass bei Zustimmung nur zur Eigenwerbung keine ID an die Firmen geht."
       ]
     ]
   ],
   [
-    "Überwachung und DLP vor dem Start",
-    "Eine Bank will Anrufe und Bildschirme des Filialpersonals kontinuierlich aufzeichnen, um Betrug zu erkennen. Das DLP-Werkzeug eines Krankenhauses speichert Screenshots, wenn Schlüsselwortregeln auslösen, und ein Manager möchte sie für die Anwesenheitskontrolle wiederverwenden. Korrigieren Sie die Schritte vor dem Start.",
+    "Überwachung in der Bank",
+    "Eine Bank plant, zur Betrugsaufklärung in allen Filialen fortlaufend Gespräche und Bildschirme aufzuzeichnen. Das vorhandene System zur Verhinderung von Datenverlusten erstellt Bildschirmfotos nur bei Sicherheitsalarmen. Die Personalabteilung will damit die Anwesenheit prüfen. Die Vorprüfung ergibt für die Daueraufzeichnung voraussichtlich ein hohes Risiko. Beide Vorhaben warten auf Freigabe. Legen Sie die Freigabebedingungen fest.",
     [
       [
         "cippe-q-0110",
-        "Vor dem Start der Banküberwachung",
-        "Im Handbuch ankündigen und die Aufzeichnung beginnen",
-        "Eine dokumentierte Folgenabschätzung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Alternativen und Schutzmaßnahmen durchführen",
-        "Jede beschäftigte Person um Einwilligung bitten und beginnen",
-        "Kontinuierliche Überwachung ist hochriskant.",
-        "Die kontinuierliche Überwachung von Anrufen und Bildschirmen hat wahrscheinlich ein hohes Risiko zur Folge; vor Beginn der Verarbeitung ist eine DSFA erforderlich."
+        "Laufende Aufzeichnung",
+        "Nach Kenntnisnahme der Überwachungsrichtlinie durch die Belegschaft starten",
+        "Zuerst Risiken und mildere Mittel in einer DSFA prüfen",
+        "Nach einem Monat laufender Aufzeichnung entscheiden, ob eine Risikoprüfung nötig ist",
+        "Beachten Sie Umfang, Dauer und Machtgefälle im Arbeitsverhältnis.",
+        "Eine derart umfassende systematische Überwachung birgt voraussichtlich ein hohes Risiko. Artikel 35 verlangt eine vorherige Prüfung. Vergleichen Sie gezielte Alarme mit Daueraufnahmen und dokumentieren Sie Schutzmaßnahmen."
       ],
       [
         "cippe-q-0106",
-        "Wiederverwendung der DLP-Screenshots für Anwesenheit",
-        "Die Screenshots mit der Personalabteilung teilen, weil dem Arbeitgeber das Werkzeug gehört",
-        "Ablehnen; Sicherheitsdaten dürfen ohne neuen Zweck und rechtliche Prüfung nicht für Anwesenheit wiederverwendet werden",
-        "Die Screenshots unbegrenzt aufbewahren, falls sie nützlich sind",
-        "Die Zweckbindung gilt für Daten, die ein Sicherheitswerkzeug erfasst.",
-        "Die Screenshots wurden zu Sicherheitszwecken erfasst. Eine Wiederverwendung für Anwesenheit braucht einen kompatiblen Zweck oder eine neue Rechtsgrundlage und eine neue Transparenzprüfung."
+        "Zugriff der Personalabteilung auf vorhandene Bilder",
+        "Zugriff erlauben, weil beide Teams derselben Bankleitung unterstehen",
+        "Den Zugriff der Personalabteilung bis zur gesonderten Prüfung der Zweckänderung sperren",
+        "Nur die Bilder der Vorwoche teilen und die zeitliche Begrenzung als ausreichenden Schutz ansehen",
+        "Vergleichen Sie den mitgeteilten Zweck mit der geplanten Nutzung.",
+        "Anwesenheitskontrollen dienen einem anderen Zweck. Prüfen Sie vor jeder weiteren Nutzung Vereinbarkeit, Rechtmäßigkeit und Transparenz. Testen Sie, dass die Personalabteilung bis zur Entscheidung keine Sicherheitsbilder öffnen kann."
       ]
     ]
   ],
   [
-    "Grenzüberschreitende Analyseplattform",
-    "Ein niederländischer Onlinehändler mit Lager in Polen und Kunden in der ganzen Union startet eine Analyseplattform, die Kunden profiliert, einen US-Cloudanbieter nutzt, dessen Analyseanbieter Daten an einen Unterauftragsverarbeiter in Vietnam sendet, und ein KI-Modell einsetzt, das Bewerber bewertet. Der weltweite Jahresumsatz des Händlers beträgt 600 Millionen EUR. Der Vorstand verlangt einen Compliance-Plan zu Übermittlungen, DSFA, federführender Behörde und Bußgeldern.",
+    "Grenzüberschreitende Einführung prüfen",
+    "Die Amsterdamer Zentrale eines Onlinehändlers entscheidet über das EU-weite Kundenprofiling und setzt die Entscheidungen um. Das polnische Lager versendet nur Waren. Der US-Analysedienst ist für diesen Dienst gültig nach dem EU-US Data Privacy Framework zertifiziert und nutzt einen eigenständigen Unterauftragsverarbeiter in Vietnam. Der Händler hat einen Datenschutzbeauftragten benannt. Ein geplantes Modell soll alle Bewerbungen in der EU systematisch bewerten und bei niedrigen Werten automatisch ablehnen. Eine Prüfung ergab zudem rechtswidriges Kundenprofiling entgegen Artikel 5. Der weltweite Umsatz des Unternehmens im vorigen Geschäftsjahr betrug 600 Millionen Euro. Prüfen Sie Übermittlung, Bewerbungsauswahl, federführende Behörde für das Profiling und Bußgeldobergrenze.",
     [
       [
         "cippe-q-0076",
-        "Übermittlung an den US-Analyseanbieter",
-        "Der Angemessenheitsbeschluss deckt den Anbieter und seine Unterauftragsverarbeiter in jedem Land",
-        "Der Angemessenheitsbeschluss deckt die Übermittlung an das teilnehmende US-Unternehmen, die Weiterübermittlung nach Vietnam ist jedoch separat",
-        "Der Beschluss ist kein Angemessenheitsbeschluss, daher sind für die Übermittlung in die USA weiterhin Standardvertragsklauseln nötig",
-        "Prüfen Sie, wer zertifiziert ist und wohin die Daten danach gehen.",
-        "Die Kommission hat einen Angemessenheitsbeschluss für das EU-US Data Privacy Framework erlassen, sodass Daten an teilnehmende US-Unternehmen fließen können. Artikel 44 wendet Kapitel V weiterhin auf die Weiterübermittlung an den Unterauftragsverarbeiter in Vietnam an."
+        "Zwei Zielländer",
+        "Die US-Zertifizierung auf die Firma in Vietnam ausdehnen",
+        "Den Rahmen für den US-Dienst nutzen und Garantien für die Weiterübermittlung nach Vietnam prüfen",
+        "Beide Empfänger zu identischen Standardklauseln verpflichten, auch für den zertifizierten US-Dienst",
+        "Prüfen Sie das zertifizierte Unternehmen und den Geltungsbereich.",
+        "Die Angemessenheit gilt für diesen Dienst des teilnehmenden US-Anbieters. Prüfen Sie vor der Weitergabe an die vietnamesische Firma gesondert die Pflichten für Weiterübermittlungen. Die US-Zertifizierung begründet keine Angemessenheit für Vietnam."
       ],
       [
         "cippe-q-0126",
-        "Vor dem Start des KI-Bewertungsmodells",
-        "Nur eine Bias-Prüfung durchführen und die Bewertungslogik veröffentlichen",
-        "Eine Datenschutz-Folgenabschätzung durchführen, den Rat des DSB einholen und die Risiken angehen",
-        "Die Aufsichtsbehörde benachrichtigen und 30 Tage auf die Genehmigung warten",
-        "Auslöser nach Artikel 35 sind unter anderem systematische und umfangreiche automatisierte Bewertungen.",
-        "Artikel 35 verlangt eine DSFA vor einer Verarbeitung mit neuen Technologien, die wahrscheinlich ein hohes Risiko zur Folge hat, einschließlich systematischer und umfangreicher Bewertung durch automatisierte Verarbeitung. Artikel 35 Absatz 2 verlangt den Rat des DSB."
+        "Bewerbungsmodell vor dem Start",
+        "Auf Verzerrungen testen und dem Datenschutzbeauftragten nach Einführung berichten",
+        "Automatische Absagen vorab in einer DSFA mit Rat des DSB prüfen",
+        "Die Folgenabschätzung durch den Datenschutzhinweis für Bewerber und das Anbieteraudit ersetzen",
+        "Was folgt auf einen niedrigen Wert?",
+        "Die systematische Bewertung entscheidet über den Ausschluss vom Bewerbungsverfahren. Artikel 35 verlangt eine vorherige DSFA mit Beratung durch den benannten Datenschutzbeauftragten. Prüfen Sie auch Artikel 22. Die DSFA allein erlaubt keine automatische Ablehnung."
       ],
       [
         "cippe-q-0096",
-        "Federführende Aufsichtsbehörde für eine Beschwerde",
-        "Die polnische Behörde, weil das Lager in Polen liegt",
-        "Die niederländische Behörde, weil die Hauptniederlassung des Händlers in den Niederlanden liegt",
-        "Die Behörde jedes Kundenlandes handelt allein",
-        "Die Hauptniederlassung bestimmt die federführende Behörde.",
-        "Bei grenzüberschreitender Verarbeitung handelt die Aufsichtsbehörde der Hauptniederlassung als federführende Aufsichtsbehörde."
+        "Federführung beim EU-weiten Kundenprofiling",
+        "Polen, wo das Lager die Bestellungen bearbeitet",
+        "Die Niederlande als Entscheidungsort für das Profiling",
+        "Der Staat der ersten Beschwerde, unabhängig vom Sitz der Geschäftsleitung",
+        "Ermitteln Sie die Niederlassung mit tatsächlicher Entscheidungsbefugnis.",
+        "Amsterdam steuert diese grenzüberschreitende Verarbeitung. Nach Artikel 4 Nummer 16 und Artikel 56 führt die niederländische Behörde. Eine örtliche Behörde kann weiterhin Beschwerden entgegennehmen."
       ],
       [
         "cippe-q-0100",
-        "Höchstes Bußgeld für den Verstoß",
-        "20 Millionen EUR, weil das der feste Höchstbetrag ist",
-        "24 Millionen EUR, weil 4 Prozent von 600 Millionen EUR über der Untergrenze von 20 Millionen EUR liegen",
-        "12 Millionen EUR, weil die Skala bei Erstverstößen halbiert wird",
-        "Vergleichen Sie den Festbetrag mit dem Prozentsatz des Umsatzes.",
-        "Für die obere Stufe ist der Höchstbetrag der größere Wert aus 20 Millionen EUR und 4 Prozent des weltweiten Jahresumsatzes. Vier Prozent von 600 Millionen EUR sind 24 Millionen EUR."
+        "Verstoß gegen Artikel 5, höchstes Bußgeld",
+        "20 Millionen Euro nach dem Festbetrag der höheren Stufe",
+        "24 Millionen Euro nach der höheren Grenze von 4 %",
+        "12 Millionen Euro nach der Umsatzgrenze von 2 %",
+        "Bestimmen Sie vor dem Vergleich die einschlägige Stufe nach Artikel 83.",
+        "Artikel 83 Absatz 5 erfasst die Grundsätze. 4 % von 600 Millionen Euro ergeben 24 Millionen und übersteigen 20 Millionen. Das ist die Obergrenze. Die Behörde muss das tatsächliche Bußgeld gesondert bestimmen."
       ]
     ]
   ]

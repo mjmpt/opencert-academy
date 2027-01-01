@@ -1,5 +1,7 @@
 # CIPP/E review, 2027-01-01
 
+See the [correction review](corrections.md) for the current release. The original release evidence follows.
+
 The release adds the IAPP CIPP/E course (Certified Information Privacy Professional/Europe) in English, French and German, built from the CIPP/E Body of Knowledge version 1.3.3 effective 2025-09-01. The item records identify independent AI review roles. Human sign-off remains separate. The review covers the introduction, 41 lessons, 126 questions with their alternatives and explanations, and six projects in each language.
 
 - [Technical review of the English material](technical.tsv)

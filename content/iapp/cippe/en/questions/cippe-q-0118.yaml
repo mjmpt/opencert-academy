@@ -17,21 +17,21 @@ options:
 - id: c
   text: "Legitimate interests allow analytics cookies to load because the company has a valid business reason to measure traffic."
 - id: d
-  text: "Non-essential analytics cookies need prior consent, and a legitimate interests claim cannot replace the right to refuse."
+  text: "Non-essential analytics cookies need prior consent after clear information; legitimate interests cannot replace it."
 answer:
 - d
 explanation:
-  correct: "Article 5(3) of the ePrivacy Directive permits storage or access on terminal equipment only after clear and comprehensive information and an offered right to refuse, apart from the narrow strictly necessary exception. Analytics cookies are not strictly necessary for the service, and Article 6(1)(f) of the GDPR does not replace the device rule."
+  correct: "Consolidated Article 5(3) of the ePrivacy Directive permits storage or access on terminal equipment only after the user has given consent and received clear and comprehensive information, apart from the narrow strictly necessary exception. Analytics cookies are not strictly necessary for the service, and Article 6(1)(f) of the GDPR does not replace that device rule."
   wrong:
     a: "The strictly necessary exception is narrow and covers transmission or an information society service explicitly requested by the user. Analytics is not website security."
     b: "Scrolling or staying silent is not a clear affirmative action. Consent under Article 4(11) needs an active choice."
     c: "Legitimate interests is a GDPR lawful basis for the data processing. It cannot authorise non-essential storage or access on the device under Article 5(3)."
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
   checked: '2027-01-01'
   expect:
-  - "to store information or to gain access to information stored in the terminal equipment"
+  - "the gaining of access to information already stored"
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
   checked: '2027-01-01'

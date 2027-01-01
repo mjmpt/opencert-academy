@@ -1,0 +1,38 @@
+id: cippe-q-0127
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-5D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A telecom provider is preparing to list a new subscriber in its public online directory. The subscriber has not been told how search features use the entry.
+question: What must the provider ensure before the listing?
+options:
+- id: a
+  text: It may list every subscriber by default if the contract mentions the directory.
+- id: b
+  text: Explain purposes and search functions first. Let people choose listings free of charge.
+- id: c
+  text: It needs consent only for reverse search, while a name and number may be listed without choice.
+- id: d
+  text: It may charge for removing the entry because directory changes create administrative work.
+answer:
+- b
+sources:
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
+  title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex consolidated text (Article 12)
+  checked: '2027-01-01'
+  expect:
+  - subscribers are informed, free of charge and before they are included in the directory
+explanation:
+  correct: Article 12 requires advance free information about the directory's purposes and search features, and a free choice to include, correct or withdraw personal data.
+  wrong:
+    a: A contract mention does not replace the required information and choice before inclusion.
+    c: Article 12's choice concerns more than reverse-search consent; it covers whether and which personal data appear in a public directory.
+    d: The directive requires inclusion, correction and withdrawal from a public directory to be free of charge.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

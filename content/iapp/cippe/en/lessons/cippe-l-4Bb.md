@@ -28,7 +28,7 @@ origin: ai-draft
 
 :::brief Trellis Health booking app
 
-Trellis Health runs 12 clinics and is launching a patient booking app. In the first build, new patient profiles are visible to other patients by default, the app keeps location tracking on after check-in, and marketing messages are pre-selected. The product manager says the team will add a privacy notice at launch and a settings page in the next release. The data protection officer asks for a design review before the pilot, because the default settings already decide how much data the app collects and who can see it.
+Trellis Health runs 12 clinics and is launching a patient appointment app. In the first build, new patient profiles are visible to other patients by default, the app keeps location tracking on after check-in, and marketing messages are pre-selected. The product manager says the team will add a privacy notice at launch and a settings page in the next release. The data protection officer asks for a design review before the pilot, because the default settings already decide how much data the app collects and who can see it.
 
 :::
 
@@ -44,7 +44,7 @@ The EDPB's Guidelines 4/2019 on Article 25 explain that data protection by desig
 
 Article 25(2) addresses what happens when the individual does nothing. The controller must implement measures so that, by default, only personal data necessary for each specific purpose are processed. That applies to the amount of data collected, the extent of processing, the storage period and accessibility. In particular, by default personal data must not be made accessible to an indefinite number of people without the individual's intervention.
 
-This is where many product reviews find the real problem. A settings page that lets a patient hide their profile does not satisfy Article 25(2) if the profile is public until the patient acts. The default must be the protective setting. Location tracking must stop when it is no longer needed, marketing choices must be unticked, and retention must run on a schedule rather than on a manual cleanup.
+A patient should not have to hide a new profile. Leave marketing consent unchecked. Stop navigation on arrival and enforce retention limits, including any statutory minimum. Trellis chooses automated deletion to prevent missed deadlines.
 
 Defaults also affect security and access. A staff portal that shows every patient record to every receptionist until someone changes a role is not privacy by default. Role-based access, minimum necessary fields and short default retention periods are design measures that apply without user action.
 
@@ -52,7 +52,7 @@ Defaults also affect security and access. A staff portal that shows every patien
 
 The EDPB Guidelines 4/2019 treat Article 25 as a continuous obligation across the lifecycle. Controllers should act at the design stage, before processing starts, and keep reviewing when the processing or the risk changes. The guidelines connect Article 25 to the accountability principle: the controller must be able to show why a measure was chosen and how it works.
 
-Two distinctions matter. By design concerns the capability of the system: what it can collect, link, disclose or retain. By default concerns the actual configuration a user encounters: what is collected, visible and retained when no choice is made. A well-designed system can still fail by default if the shipped settings are permissive.
+Design determines whether the app can limit access by role. Defaults determine which records a new receptionist can see on first login. Test both.
 
 Article 25(3) allows an approved certification mechanism under Article 42 to be used as an element in demonstrating compliance with Article 25(1) and (2). Certification does not replace the controller's own assessment. It adds evidence.
 
@@ -63,8 +63,8 @@ The table turns the first build into specific decisions. Each row names the prin
 | Feature | Default in first build | Principle at stake | Required change |
 |---|---|---|---|
 | Patient profile visibility | Visible to all patients | Data minimisation, confidentiality | Private by default, sharing opt-in per contact |
-| Location tracking | On after check-in | Data minimisation, storage limitation | Ask on demand, stop after appointment, short retention |
-| Marketing messages | Pre-selected | Fairness, consent | Unticked, separate choice from service messages |
+| Location tracking | On after check-in | Data minimisation, storage limitation | Use only on request for directions and stop on arrival |
+| Marketing messages | Pre-selected | Fairness, consent | Leave the box empty and separate from service messages |
 | Appointment history | Kept indefinitely | Storage limitation | Retention schedule with automated deletion |
 | Analytics SDK | Collects contacts and device IDs | Data minimisation | Remove contact access, minimise identifiers |
 
@@ -99,6 +99,6 @@ No. By default, personal data should not be accessible to an indefinite number o
 
 :::exam-lens Design, default and evidence
 
-This objective asks you to separate by design from by default and to spot when a setting, not a policy, creates the problem. By design is about how the system is built and which principles the measures implement. By default is about what happens when the user does nothing: how much is collected, how long it is kept and who can see it. Common confusions include treating a privacy notice or a settings page as a substitute for a protective default, assuming consent cures excessive collection, and treating Article 25 as a one-time launch task. A scenario may give you a product decision and ask which change satisfies Article 25; choose the change to the system or default, not the change to the wording.
+Create two test accounts. If the second account can see the first patient's appointments without permission, that disclosure is unnecessary for booking even in a closed group. Correct the default and repeat the test. Before sharing health data, verify both an Article 6 basis and an Article 9 condition.
 
 :::

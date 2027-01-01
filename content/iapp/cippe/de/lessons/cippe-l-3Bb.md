@@ -43,8 +43,8 @@ Ein häufiger Fehler ist, eine Bedingung nach Artikel 9 zu suchen und Artikel 6 
 
 | Verarbeitung | Grundlage nach Artikel 6 | Bedingung nach Artikel 9 |
 |---|---|---|
-| Zahnklinik dokumentiert Patientenbehandlung | Gesundheitsversorgung aufgrund eines Vertrags mit dem Patienten | Artikel 9(2)(h), Gesundheitsversorgung und Behandlung |
-| Arbeitgeber zieht Gewerkschaftsbeiträge auf schriftlichen Wunsch des Beschäftigten ab | Vertrag oder rechtliche Verpflichtung, je nach System | Artikel 9(2)(b) nur bei gesetzlicher oder tariflicher Gestattung; sonst ausdrückliche Einwilligung |
+| Zahnklinik dokumentiert Patientenbehandlung | Vertrag, rechtliche Verpflichtung oder öffentliche Aufgabe, je nach Tatsachen und anwendbarem Recht | Artikel 9(2)(h), Gesundheitsversorgung und Behandlung |
+| Arbeitgeber zieht Gewerkschaftsbeiträge auf schriftlichen Wunsch des Beschäftigten ab | Vertrag oder rechtliche Verpflichtung, je nach System | Artikel 9(2)(b) nur bei gesetzlicher oder tariflicher Gestattung mit geeigneten Garantien; andernfalls eine andere Bedingung nach Artikel 9(2) prüfen. Ausdrückliche Einwilligung kommt nur in Betracht, wenn sie frei erteilt werden kann |
 | Klinik sendet Patienten E-Mails mit Erinnerungen an Gesundheitsuntersuchungen | Öffentliche Aufgabe oder berechtigte Interessen, je nach Klinik | Artikel 9(2)(h) oder (i), mit dem anwendbaren Gesetz |
 | Forschungsprojekt nutzt anonymisierte Kliniksummen | Keine personenbezogenen Daten, wenn wirklich anonym | Keine nötig; Identifizierbarkeit erneut prüfen |
 
@@ -56,7 +56,7 @@ Artikel 9(2)(a) verlangt eine ausdrückliche Einwilligung. Die Leitlinien der Ko
 
 Die übrigen Einwilligungsregeln gelten weiter. Die Einwilligung muss freiwillig, bestimmt, informiert und unmissverständlich sein, und ihr Widerruf muss möglich sein. Die Leitlinien der Kommission warnen vor gekoppelter Einwilligung: Ein Film-Dienst, der neben den für den Vertrag nötigen Daten auch Daten zur sexuellen Orientierung oder ethnischen Herkunft verlangt, holt keine freiwillige Einwilligung ein, weil Kunden glauben könnten, sie müssten zustimmen, um den Dienst zu erhalten.
 
-Für Bayside ist es möglich, Patienten um Einwilligung in die Erfassung religiöser Ernährungsbedürfnisse für die Sedierungsplanung zu bitten, aber die Klinik sollte zuerst fragen, ob der Sedierungsplan das religiöse Detail überhaupt braucht. Ist das Detail für die Versorgung wirklich nötig, kann Artikel 9(2)(h) vorbehaltlich der Garantie nach Artikel 9(3) verfügbar sein; die ausdrückliche Einwilligung nach Artikel 9(2)(a) ist der andere Weg. Könnte ein Patient ohne die Information nicht sediert werden, ist die Einwilligung nicht freiwillig.
+Für Bayside ist es möglich, Patienten um Einwilligung in die Erfassung religiöser Ernährungsbedürfnisse für die Sedierungsplanung zu bitten, aber die Klinik sollte zuerst fragen, ob der Sedierungsplan das religiöse Detail überhaupt braucht. Ist das Detail für die Versorgung wirklich nötig, kann Artikel 9(2)(h) vorbehaltlich der Garantie nach Artikel 9(3) verfügbar sein; die ausdrückliche Einwilligung nach Artikel 9(2)(a) ist der andere Weg. Ist die Versorgung davon abhängig, dass die Person einer für die Versorgung nicht erforderlichen Verarbeitung zustimmt, ist die Einwilligung möglicherweise nicht freiwillig. Ist die religiöse Angabe für die Versorgung erforderlich, Artikel 9(2)(h) und Artikel 9(3) prüfen.
 
 ## Beschäftigungs-, Gesundheits- und Forschungsbedingungen
 
@@ -84,7 +84,7 @@ Die Notiz zu religiöser Ernährung legt religiöse Überzeugungen offen, eine K
 
 Der Gewerkschaftsabzug braucht Sorgfalt. Wenn nationales Recht oder eine Tarifvereinbarung den Abzug erlaubt und Garantien setzt, kann Artikel 9(2)(b) gelten. Wenn nicht, braucht die Gruppe eine ausdrückliche Einwilligung, und sie sollte fragen, ob das Abzugssystem ohne Speicherung des Mitgliedsstatus in einer allgemeinen Personal-Tabelle betrieben werden kann.
 
-Der Upload für ähnliche Zielgruppen scheitert. Die Patientenliste enthält Gesundheitsdaten. Sie auf eine Social-Media-Plattform für Marketing hochzuladen, ist ein neuer Zweck, eine Übermittlung an Dritte und eine Nutzung besonderer Kategorien. Keine Bedingung nach Artikel 9 deckt Marketing, und eine Einwilligung müsste ausdrücklich und bestimmt sein. Der Mitarbeiter sollte aggregierte, nicht identifizierende Summen nutzen, wenn das Ziel nur ist, die Nachfrage zu verstehen.
+Der Upload für ähnliche Zielgruppen scheitert. Die Patientenliste kann Gesundheitsdaten offenlegen; die Klinik muss bewerten, was die Liste und ihr Kontext erkennen lassen. Sie für Marketing auf eine Social-Media-Plattform hochzuladen, ist ein neuer Zweck, eine Übermittlung an Dritte und eine Verarbeitung besonderer Kategorien, wenn die Daten den Gesundheitsstatus offenlegen. Keine nicht auf Einwilligung beruhende Bedingung nach Artikel 9 trägt diese Marketingnutzung. Artikel 9(2)(a) kann nur gelten, wenn die Person ausdrücklich, bestimmt und freiwillig einwilligt. Der Mitarbeiter sollte aggregierte, nicht identifizierende Summen nutzen, wenn das Ziel nur ist, die Nachfrage zu verstehen.
 
 :::warning Daten besonderer Kategorien verstecken sich in gewöhnlichen Feldern
 

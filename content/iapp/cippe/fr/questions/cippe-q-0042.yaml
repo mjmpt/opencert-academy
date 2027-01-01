@@ -5,7 +5,7 @@ scenario: "Une patiente d’une clinique privée demande l’effacement de tous 
 question: "Quelle est la meilleure réponse de la clinique à la demande d’effacement?"
 options:
 - id: a
-  text: "Expliquer que les dossiers doivent être conservés pendant la période légale, donc que l’effacement ne s’applique pas, et supprimer tout ce qui échappe à cette obligation."
+  text: "Expliquer que la loi impose de conserver les dossiers, puis supprimer les données hors de cette obligation."
 - id: b
   text: "Supprimer immédiatement le dossier médical complet, car une demande d’effacement de la patiente prime sur les obligations légales de la clinique."
 - id: c

@@ -12,13 +12,13 @@ status: published
 
 :::brief Kestrel Lettings: die Kamera im Flur
 
-Kestrel Lettings verwaltet 200 Mietwohnungen in einer mittelgroßen Stadt. Ein Vermieter, der in einer der Wohnungen lebt, installiert eine Türklingelkamera, die den gemeinsamen Flur und die Straße davor aufzeichnet. Eine Mieterin beschwert sich. Unabhängig davon hat Kestrels eigene Eingangshalle eine Kamera, und die örtliche Polizei bittet um Aufnahmen aus einer Nacht, in der ein Auto beschädigt wurde. Die Betriebsleitung fragt außerdem, ob eine Tabelle mit früheren Mietern aufbewahrt werden muss. Bevor jemand zu Artikel 6 greift, muss das Team entscheiden, ob die DSGVO für jede Tätigkeit gilt oder ob ein anderes Instrument oder gar keines greift.
+Kestrel Lettings verwaltet 200 Mietwohnungen in einer Stadt in der EU. Ein gewerblicher Vermieter, der in einer der Wohnungen lebt, installiert eine Türklingelkamera, die den gemeinsamen Flur und die Straße davor aufzeichnet. Eine Mieterin beschwert sich. Unabhängig davon hat Kestrels eigene Eingangshalle eine Kamera, und die örtliche Polizei bittet um Aufnahmen aus einer Nacht, in der ein Auto beschädigt wurde. Die Betriebsleitung fragt außerdem, ob eine Tabelle mit früheren Mietern aufbewahrt werden muss. Bevor jemand zu Artikel 6 greift, muss das Team entscheiden, ob die DSGVO für jede Tätigkeit gilt oder ob ein anderes Instrument oder gar keines greift.
 
 :::
 
 ## Die zwei Zugänge in Artikel 2(1)
 
-Artikel 2(1) wendet die DSGVO auf personenbezogene Daten an, die ganz oder teilweise automatisiert verarbeitet werden, und auf nichtautomatisierte Verarbeitung, wenn die Daten in einem Dateisystem gespeichert sind oder gespeichert werden sollen. Fast jedes digitale System erfüllt den ersten Zugang. Papierakten erfüllen den zweiten nur, wenn sie strukturiert genug sind, um ein Dateisystem zu sein.
+Artikel 2(1) wendet die DSGVO auf personenbezogene Daten an, die ganz oder teilweise automatisiert verarbeitet werden, und auf nichtautomatisierte Verarbeitung, wenn die Daten in einem Dateisystem gespeichert sind oder gespeichert werden sollen. Fast jedes digitale System erfüllt den ersten Zugang. Auch Papierformulare, die in ein Dateisystem aufgenommen werden sollen, sind erfasst.
 
 Artikel 4(6) definiert ein Dateisystem als jede strukturierte Sammlung personenbezogener Daten, die nach bestimmten Kriterien zugänglich ist, ob sie nun an einem Ort, an mehreren Orten oder über mehrere Orte verteilt gehalten wird. Ein Karton mit unsortierten Rechnungen ist kein Dateisystem. Ein Schrank, der nach Kundenname und Jahr geordnet ist, ist eines. Lose Notizen, die nie abgelegt werden sollen, liegen außerhalb des sachlichen Anwendungsbereichs der DSGVO, auch wenn Pflichten zu Sicherheit und Vertraulichkeit nach anderen Regeln weiter gelten können.
 
@@ -30,7 +30,7 @@ Artikel 2(2)(c) nimmt Verarbeitungen aus, die eine natürliche Person im Rahmen 
 
 Die Ausnahme ist eng und sachverhaltsbezogen. Sie gehört einer natürlichen Person, nicht einem Unternehmen. Ein Vermieter, der Wohnungen vermietet, betreibt ein Geschäft, auch wenn die Wohnung früher sein eigenes Zuhause war. Ein Einzelunternehmer, der Kundendaten im selben Adressbuch führt, verarbeitet diese Daten beruflich. Ein Familienfotoalbum ist privat; die Kundengalerie eines Fotografen ist geschäftlich.
 
-Kameras brauchen Sorgfalt. Eine Kamera, die nur im Inneren einer privaten Wohnung zur Haussicherheit aufzeichnet, ist der klassische Fall für die Ausnahme. Eine Türklingelkamera, die auf einen gemeinsamen Flur, eine Nachbartür oder eine öffentliche Straße gerichtet ist, geht über den Haushalt hinaus. Im Fall Kestrel ist der Vermieter eine natürliche Person, aber die Kamera zeichnet einen gemeinsamen Raum auf, den Mieter nutzen, und der Vermieter vermietet gewerblich. Die Ausnahme dürfte kaum greifen. Die Verarbeitung kann je nach Sachverhalt unter die DSGVO oder unter nationales Recht zur Videoüberwachung fallen.
+Vergleichen Sie eine Innenkamera ausschließlich zum Schutz der Familie mit dieser Türklingelkamera. Sie erfasst erkennbare Passanten auf der Straße und den gemeinsamen Flur der Mieter. Das geht über eine rein häusliche Nutzung hinaus. Wenden Sie die DSGVO an und prüfen Sie ergänzende nationale Vorschriften.
 
 ## Tätigkeiten außerhalb des Unionsrechts und Strafverfolgung
 
@@ -57,7 +57,7 @@ Das Recht der Mitgliedstaaten prägt auch die DSGVO selbst. Artikel 9(4) erlaubt
 | Tätigkeit | Voraussichtliches Instrument | Grund |
 |---|---|---|
 | Videoüberwachung in Kestrels Eingangshalle für die Gebäudesicherheit | DSGVO | Privater Verantwortlicher, automatisierte Verarbeitung personenbezogener Daten |
-| Türklingelkamera des Vermieters mit Blick auf den gemeinsamen Flur | DSGVO oder nationales Recht | Gemeinsamer Raum und gewerbliche Vermietung, außerhalb des Haushalts |
+| Türklingelkamera des Vermieters mit Blick auf den gemeinsamen Flur | DSGVO und einschlägiges nationales Recht | Gemeinsamer Raum und gewerbliche Vermietung, außerhalb des Haushalts |
 | Polizei bei der Auswertung von Aufnahmen nach einer Anzeige | LED und nationales Recht | Zuständige Behörde für Strafverfolgung |
 | EU-Agentur bei der Verarbeitung von Personalakten | EUDPR | Verarbeitung durch ein EU-Organ oder eine Einrichtung |
 | Familienadressbuch, zu Hause aufbewahrt | Außerhalb der DSGVO | Rein persönliche oder Haushaltstätigkeit |
@@ -67,7 +67,7 @@ Das Recht der Mitgliedstaaten prägt auch die DSGVO selbst. Artikel 9(4) erlaubt
 Verwenden Sie diese Reihenfolge. Sie spart Nacharbeit, wenn ein Team bereits eine Datenschutzerklärung für eine Verarbeitung entworfen hat, die nicht in den Anwendungsbereich fällt.
 
 1. Gibt es personenbezogene Daten einer lebenden natürlichen Person? Sind die Daten wirklich anonym, halten Sie an und dokumentieren Sie die Prüfung.
-2. Ist die Verarbeitung automatisiert oder nichtautomatisiert in einem Dateisystem? Trifft keines zu, gilt die DSGVO nicht, andere Regeln können aber gelten.
+2. Ist die Verarbeitung automatisiert oder sind die manuellen Daten für ein Dateisystem bestimmt oder bereits darin erfasst? Trifft keines zu, gilt die DSGVO nicht, andere Regeln können aber gelten.
 3. Handelt eine natürliche Person ausschließlich zu persönlichen oder Haushaltszwecken ohne beruflichen oder geschäftlichen Bezug? Wenn ja, kann Artikel 2(2)(c) die Verarbeitung ausnehmen.
 4. Verarbeitet eine zuständige Behörde zu Strafverfolgungszwecken? Wenn ja, prüfen Sie die LED und nationales Recht.
 5. Verarbeitet ein EU-Organ oder eine Einrichtung? Wenn ja, prüfen Sie die EUDPR.
@@ -88,6 +88,6 @@ Die Polizeianfrage ändert Kestrels eigene Rolle nicht. Kestrel entscheidet, ob 
 
 :::exam-lens Anwendungsbereich, Ausnahme und Instrument
 
-Dieses Lernziel verlangt, vor der Prüfung der Rechtsgrundlage zu entscheiden, ob die DSGVO gilt. Trennen Sie drei Schritte: Liegt die Verarbeitung im sachlichen Anwendungsbereich (automatisierte Mittel oder Dateisystem), greift ein Ausschluss (Haushalt, außerhalb des Unionsrechts, Strafverfolgung, EU-Organe), und welches Instrument gilt dann (DSGVO, LED, EUDPR, nationales Recht). Häufige Verwechslungen sind: einen Vermieter oder Einzelunternehmer als Haushalt zu behandeln, jede Videoüberwachung unabhängig vom häuslichen Umfeld als erfasst anzusehen, die DSGVO auf polizeiliche Verarbeitung anzuwenden, die zur LED gehört, und anonymisierte Daten wie pseudonymisierte zu behandeln. Ein Fall kann fragen, welches Instrument gilt; beantworten Sie das zuerst und erklären Sie dann die Folge.
+Bestimmen Sie Akteur, Zweck und Daten. Kestrel bleibt für die Offenlegung gegenüber der Polizei verantwortlich. Für die strafrechtlichen Ermittlungen gelten eigene Regeln. Der Wechsel des Empfängers macht die private Hausverwaltung nicht zur Strafverfolgungsbehörde.
 
 :::

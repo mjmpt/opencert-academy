@@ -1,0 +1,24 @@
+id: cippe-q-0144
+exam: cippe
+lang: fr
+scenario: Un sous-traitant de paie héberge les dossiers du personnel. Avant de déployer un modèle d’analyse, le responsable du traitement lance une AIPD et demande au sous-traitant de décrire les accès et les contrôles des prestataires.
+question: Que doit faire le sous-traitant au titre de l’article 28(3)(f) ?
+options:
+- id: a
+  text: Aider le responsable pour les articles 32 à 36 avec les informations disponibles.
+- id: b
+  text: Réaliser et approuver l’analyse d’impact, car le sous-traitant héberge les dossiers et exploite le modèle d’analyse.
+- id: c
+  text: Refuser d’aider tant que le responsable n’a pas publié toutes les informations de sécurité demandées.
+- id: d
+  text: Remplacer l’analyse d’impact du responsable par le certificat de sécurité valide du sous-traitant.
+explanation:
+  correct: L’article 28(3)(f) impose au sous-traitant d’aider le responsable à respecter les obligations des articles 32 à 36, compte tenu de la nature du traitement et des informations disponibles. Le responsable demeure chargé de décider et de documenter son analyse d’impact.
+  wrong:
+    b: Le contrat doit prévoir une assistance, sans transférer la responsabilité du responsable du traitement.
+    c: L’assistance dépend du traitement et des informations disponibles, pas de leur publication préalable.
+    d: La certification n’évalue pas les effets particuliers de ce modèle sur les salariés.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

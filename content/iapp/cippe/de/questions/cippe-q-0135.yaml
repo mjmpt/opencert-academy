@@ -1,0 +1,24 @@
+id: cippe-q-0135
+exam: cippe
+lang: de
+scenario: Ein EU-Rechtsakt verweist noch auf die Gruppe nach Artikel 29 der Richtlinie 95/46/EG. Eine Analystin prüft, welches Gremium nach der DSGVO heute gemeint ist.
+question: Welches Gremium ersetzt die Gruppe in diesem Verweis?
+options:
+- id: a
+  text: Der Europäische Datenschutzbeauftragte.
+- id: b
+  text: Der Europäische Datenschutzausschuss.
+- id: c
+  text: Die Europäische Kommission.
+- id: d
+  text: Der Rat der Europäischen Union.
+explanation:
+  correct: Nach Artikel 94 Absatz 2 gelten Verweise auf die ehemalige Artikel-29-Gruppe als Verweise auf den Europäischen Datenschutzausschuss.
+  wrong:
+    a: Der Beauftragte beaufsichtigt die Unionsorgane und ist nicht das Nachfolgegremium.
+    c: Die Verweise auf diese Gruppe gingen nicht auf die Kommission über.
+    d: Der Rat ist als Gesetzgeber kein Nachfolger der Gruppe.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

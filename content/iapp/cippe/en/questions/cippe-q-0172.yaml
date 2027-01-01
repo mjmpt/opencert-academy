@@ -1,0 +1,38 @@
+id: cippe-q-0172
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4A
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: An EU school keeps identifiable paper counselling forms in a structured file organised by each student's name. The school has never scanned the forms.
+question: Does the GDPR cover this manual processing?
+options:
+- id: a
+  text: No. The GDPR applies only to records processed by computer.
+- id: b
+  text: No. Paper records are excluded unless the school later scans them.
+- id: c
+  text: Yes. The name index makes this a filing system.
+- id: d
+  text: Yes, but only because the school provides a public service.
+answer:
+- c
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 2(1))
+  checked: '2027-01-01'
+  expect:
+  - automated means
+explanation:
+  correct: Article 2(1) covers non-automated processing when personal data form part of or are intended to form part of a filing system.
+  wrong:
+    a: Article 2(1) is not limited to computer records; it also covers structured manual files.
+    b: Unscanned records can still be within scope when organised as a filing system.
+    d: A public-service role is not the condition in Article 2(1); the structured manual file brings these records within scope.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

@@ -10,7 +10,7 @@ review:
 status: published
 ---
 
-:::brief Bracken Telecom erhält ein Teilnehmerersuchen
+:::brief Bracken Telecom erhält ein Ersuchen um Teilnehmerdaten
 
 Bracken Telecom bietet Mobilfunk- und Breitbanddienste für 2,4 Millionen Teilnehmer an. Eine Polizeieinheit sendet ein schriftliches Ersuchen um Name, Anschrift, IP-Sitzungsdaten und Verbindungsdaten eines Teilnehmers und beruft sich auf eine Ermittlung gegen einen Betrugsring. Das Ersuchen kommt per E-Mail von der dienstlichen Adresse eines Beamten, nennt eine Vorgangsnummer und verlangt eine Antwort innerhalb von 24 Stunden. In derselben Woche verlangt eine Steuerbehörde Teilnehmerdaten für einen anderen Kunden, und eine ausländische Gerichtsanordnung erreicht Bracken für Daten in seinem Rechenzentrum in Dublin. Das Rechtsteam fragt, wie es die Ersuchen einordnen soll.
 
@@ -24,9 +24,9 @@ Die Regel deckt Verkehrsdaten ebenso ab wie Inhalte. Verkehrsdaten umfassen Rout
 
 Artikel 5 Absatz 2 erhält eine enge Geschäftspraxis: eine gesetzlich erlaubte Aufzeichnung von Kommunikation und zugehörigen Verkehrsdaten während einer rechtmäßigen Geschäftstätigkeit, um einen Nachweis über eine geschäftliche Transaktion oder eine andere geschäftliche Kommunikation zu führen. Ein aufgezeichnetes Verkaufsgespräch als Vertragsnachweis passt besser zu dieser Beschreibung als die Routineaufzeichnung jedes Beschäftigtenanrufs.
 
-Artikel 5 Absatz 3 erfasst das Speichern von Informationen auf oder den Zugriff auf Informationen in der Endeinrichtung eines Teilnehmers oder Nutzers, etwa Cookies und ähnliche Technologien. Er verlangt klare und umfassende Informationen über die Zwecke und das Recht, abzulehnen, mit einer Ausnahme für Speicherung oder Zugriff, die unbedingt erforderlich sind, um eine Kommunikation zu übertragen oder einen vom Nutzer ausdrücklich angeforderten Dienst der Informationsgesellschaft zu erbringen.
+Artikel 5 Absatz 3 erfasst das Speichern von Informationen auf oder den Zugriff auf Informationen in der Endeinrichtung eines Teilnehmers oder Nutzers, etwa Cookies und ähnliche Technologien. Der Teilnehmer oder Nutzer muss zuvor nach klarer und umfassender Information über die Zwecke eingewilligt haben. Eine Einwilligung ist nicht erforderlich, wenn die Speicherung oder der Zugriff allein der Übertragung einer Kommunikation dient oder für einen vom Teilnehmer oder Nutzer ausdrücklich angeforderten Dienst unbedingt erforderlich ist.
 
-Artikel 6 ergänzt Aufbewahrungsregeln für Verkehrsdaten, die Anbieter halten. Anbieter müssen Verkehrsdaten löschen oder anonymisieren, sobald sie für die Übertragung einer Kommunikation nicht mehr erforderlich sind, vorbehaltlich enger Ausnahmen für Abrechnung, Zusammenschaltungszahlungen, Marketing oder Mehrwertdienste mit Einwilligung und den Weg nach Artikel 15 Absatz 1. Abrechnungsdaten können nur aufbewahrt werden, bis die Rechnung rechtmäßig angefochten oder die Zahlung verfolgt werden kann. Deshalb kann ein Anbieter Verbindungsdaten nicht auf unbestimmte Zeit aus Bequemlichkeit aufbewahren.
+Artikel 6 ergänzt Aufbewahrungsregeln für Verkehrsdaten, die Anbieter halten. Anbieter müssen Verkehrsdaten löschen oder anonymisieren, sobald sie für die Übertragung einer Kommunikation nicht mehr erforderlich sind, vorbehaltlich enger Ausnahmen für Abrechnung, Zusammenschaltungszahlungen, Marketing oder Mehrwertdienste mit Einwilligung und den Weg nach Artikel 15 Absatz 1. Zur Abrechnung darf der Anbieter die erforderlichen Verkehrsdaten nur verarbeiten, solange die Rechnung rechtmäßig angefochten oder die Zahlung eingefordert werden kann. Deshalb kann ein Anbieter Verbindungsdaten nicht auf unbestimmte Zeit aus Bequemlichkeit aufbewahren.
 
 ## Artikel 15: Die schmale Tür für Beschränkungen
 
@@ -61,8 +61,8 @@ Ersuchen von außerhalb der EU brauchen eine eigene Prüfung. Artikel 48 der DSG
 Ein verteidigbares Verfahren behandelt jedes Ersuchen gleich, bis die Fakten einen anderen Weg rechtfertigen.
 
 1. Überprüfen Sie die ersuchende Stelle. Bestätigen Sie Behörde, Identität des Beamten und offiziellen Kanal. Rufen Sie die veröffentlichte Nummer an oder nutzen Sie das offizielle Portal. Antworten Sie nicht an eine nicht überprüfte E-Mail-Adresse und senden Sie keine Daten an ein persönliches Postfach.
-2. Bestimmen Sie das rechtliche Instrument. Ist es eine Gerichtsanordnung, ein Haftbefehl, eine gesetzliche Herausgabeverfügung oder ein dringendes Ersuchen nach einer bestimmten Vorschrift? Prüfen Sie, ob das Instrument die Datenkategorien und den verlangten Zeitraum abdeckt.
-3. Prüfen Sie Umfang und Verhältnismäßigkeit. Bitten Sie um Klarstellung, wenn das Ersuchen breit ist, und widersprechen Sie schriftlich, wenn es eine Fishing Expedition ist. Ein Ersuchen zu einem Teilnehmer und zwei Wochen lässt sich leichter bewerten als eine Forderung nach jedem Teilnehmer einer Region.
+2. Bestimmen Sie das rechtliche Instrument. Ist es eine Gerichtsanordnung, eine Durchsuchungsanordnung, eine gesetzliche Herausgabeverfügung oder ein dringendes Ersuchen nach einer bestimmten Vorschrift? Prüfen Sie, ob das Instrument die Datenkategorien und den verlangten Zeitraum abdeckt.
+3. Prüfen Sie Umfang und Verhältnismäßigkeit. Bitten Sie um Klarstellung, wenn das Ersuchen breit ist, und widersprechen Sie schriftlich, bei einer ungezielten Ausforschung. Ein Ersuchen zu einem Teilnehmer und zwei Wochen lässt sich leichter bewerten als eine Forderung nach jedem Teilnehmer einer Region.
 4. Klassifizieren Sie die Daten. Trennen Sie Teilnehmerdaten, Verkehrsdaten und Inhalte. Inhalte und Verkehrsdaten brauchen die stärkste Befugnis. Behandeln Sie IP-Sitzungsdaten nicht als gewöhnliche Teilnehmerdaten, ohne nationales Recht zu prüfen.
 5. Prüfen Sie die Vertraulichkeit. Darf der Teilnehmer benachrichtigt werden? Nationales Recht oder die Anordnung kann eine Mitteilung verbieten. Dokumentieren Sie den Grund, wenn eine Benachrichtigung unterbleibt.
 6. Minimieren und sichern Sie die Offenlegung. Stellen Sie nur die erlaubten Aufzeichnungen in einem sicheren Format an einen überprüften Empfänger bereit. Senden Sie keine Massenexporte.
@@ -71,7 +71,7 @@ Ein verteidigbares Verfahren behandelt jedes Ersuchen gleich, bis die Fakten ein
 
 | Ersuchen | Üblicher Rechtsweg | Was zu prüfen ist | Darf der Kunde informiert werden? |
 |---|---|---|---|
-| Inländische Polizei, Betrugsermittlung | Gerichtsanordnung, Haftbefehl oder gesetzliche Herausgabeverfügung nach nationalem Recht zur Umsetzung von Artikel 15 | Benanntes Konto, Zeitraum, Datenkategorien, erlassende Stelle | Oft durch Anordnung oder nationales Recht beschränkt |
+| Inländische Polizei, Betrugsermittlung | Gerichtsanordnung, Durchsuchungsanordnung oder gesetzliche Herausgabeverfügung nach nationalem Recht zur Umsetzung von Artikel 15 | Benanntes Konto, Zeitraum, Datenkategorien, erlassende Stelle | Oft durch Anordnung oder nationales Recht beschränkt |
 | Ersuchen einer Steuerbehörde | Gesetzliche steuerliche Auskunftsbefugnis | Rechtsgrundlage, Umfang, Verhältnismäßigkeit, Steuergeheimnisregeln | Nationale Steuerregeln prüfen |
 | Ausländische Gerichtsanordnung | Internationales Abkommen oder Rechtshilfe; Artikel 48 DSGVO | Ob ein Abkommen gilt und was es abdeckt | Vor rechtlicher Prüfung nicht offenlegen |
 | Dringendes Ersuchen, vermisste Person | Nationales Notfallverfahren | Unmittelbare Gefahr für Leben, Mindestdaten, nachträgliche Prüfung | Entscheidung dokumentieren und benachrichtigen, wenn erlaubt |
@@ -85,11 +85,11 @@ Nutzen Sie ein Ersuchenprotokoll mit Feldern für ersuchende Stelle, Behörde, I
 
 Transparenzberichte sind ein nützliches Rechenschaftsinstrument. Wo nationales Recht es erlaubt, veröffentlichen Sie aggregierte Zahlen zu eingegangenen Ersuchen, erfüllten Ersuchen und Kategorien der Behörden. Veröffentlichen Sie keine Informationen, die eine Ermittlung beeinträchtigen oder eine Geheimhaltungsanordnung verletzen würden. Prüfen Sie das Verfahren einmal im Jahr mit Rechtsabteilung, Sicherheit und DSB und aktualisieren Sie es, wenn nationales Recht oder eine Gerichtsentscheidung die Regeln ändert.
 
-Wenn sich eine Offenlegung als übermäßig oder irrtümlich erweist, behandeln Sie sie als mögliche Datenschutzverletzung. Artikel 33 und Artikel 34 können eine Benachrichtigung der Aufsichtsbehörde und des betroffenen Teilnehmers verlangen, vorbehaltlich gesetzlicher Beschränkungen. Dokumentieren Sie die Korrektur und die Lehren.
+Gibt Bracken Daten versehentlich heraus, leiten Sie sofort das Verfahren für Datenschutzverletzungen ein. Prüfen Sie für öffentlich zugängliche elektronische Kommunikationsdienste Artikel 4 Absatz 3 der ePrivacy-Richtlinie sowie die geltenden Durchführungsregeln und Fristen. Melden Sie die Verletzung unverzüglich der zuständigen nationalen Behörde. Prüfen Sie für die individuelle Benachrichtigung wahrscheinliche nachteilige Folgen für den Teilnehmer. Vermeiden Sie nach Artikel 95 DSGVO doppelte Pflichten mit gleichem Ziel. Prüfen Sie für andere Verarbeitungsvorgänge die Artikel 33 und 34 gesondert.
 
 :::exam-lens Die Instrumente in einem Überwachungsersuchen trennen
 
-Dieses Ziel verlangt von Ihnen, vier Ebenen zu unterscheiden: die Vertraulichkeitsregel der ePrivacy-Richtlinie in Artikel 5, die nationale Beschränkung nach Artikel 15, die Abfangen erlaubt, die Rechte der Charta und der EMRK, die diese Beschränkung begrenzen, und das DSGVO- oder Strafverfolgungsregime, das den verarbeitenden Verantwortlichen regelt. Häufige Verwechslungen sind, eine Polizei-E-Mail als rechtliche Verpflichtung zu behandeln, anzunehmen, die DSGVO allein erlaube die Offenlegung von Verbindungsdaten, zu vergessen, dass ePrivacy durch nationales Recht umgesetzt wird, und Artikel 48 auf eine inländische Gerichtsanordnung anzuwenden. Ein Szenario zu diesem Ziel kann nach dem ersten Schritt fragen, wenn ein Ersuchen eintrifft: Behörde und rechtliches Instrument überprüfen, bevor Daten berührt werden.
+Bracken sollte das Polizeiersuchen über einen unabhängigen Kanal prüfen. Weder die Vorgangsnummer noch die verlangte Antwort binnen 24 Stunden begründen eine Herausgabepflicht. Klären Sie Rechtsgrundlage, Zeitraum und Umfang der Verkehrsdaten. Prüfen Sie die Befugnisse der Steuerbehörde gesondert. Bei einer Anordnung aus einem Drittstaat prüfen Sie vor jeder Offenlegung die Anerkennung nach Artikel 48, die Rechtsgrundlage und die Übermittlungsgrundlage nach Kapitel V.
 
 :::
 

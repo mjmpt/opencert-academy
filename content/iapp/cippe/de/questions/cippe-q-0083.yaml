@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Eine Datenschutzerklärung veröffentlichen, die besagt, dass das Unternehmen die DSGVO einhält."
 - id: b
-  text: "Aufzeichnungen über getroffene Maßnahmen führen, Zuständige benennen und sie regelmäßig überprüfen."
+  text: "Maßnahmen dokumentieren, Verantwortliche benennen und die Maßnahmen regelmäßig überprüfen."
 - id: c
   text: "Den Auftragsverarbeiter bitten, eine Erklärung zu unterzeichnen, in der er alle Haftung für Verletzungen übernimmt."
 - id: d

@@ -73,8 +73,8 @@ A map of the regulation helps you find the rule you need. The chapter headings a
 | VII | 60 to 76 | Cooperation and consistency |
 | VIII | 77 to 84 | Remedies, liability and penalties |
 | IX | 85 to 91 | Provisions relating to specific processing situations |
-| X | 92 to 95 | Delegated acts and implementing acts |
-| XI | 96 to 99 | Final provisions |
+| X | 92 to 93 | Delegated acts and implementing acts |
+| XI | 94 to 99 | Final provisions |
 
 The order is a reading order. Start with the definitions in Article 4, check scope under Articles 2 and 3, apply Article 5, find a lawful basis in Article 6 and an Article 9 condition if needed, then check rights, controller obligations, transfers and enforcement. The order prevents the common mistake of jumping to a lawful basis before checking scope.
 
@@ -87,7 +87,7 @@ Orchard Energy wants to launch a home energy insights feature. The feature uses 
 3. Minimisation. Does the score need payment history? Does it need the full postcode? If the feature works with a postcode sector and no payment data, drop the extra fields. The test is necessity, not usefulness.
 4. Lawful basis. The feature is part of the service the customer signed up for, which may point to contract under Article 6(1)(b). The tariff upgrade is direct marketing, which may point to consent or legitimate interests depending on the channel and national ePrivacy rules. The basis must be chosen per purpose.
 5. Special category check. Energy usage can reveal health, religion or household composition in some cases. If the feature infers a health condition from usage patterns, Article 9 is engaged and an Article 9(2) condition is needed. Otherwise the inference risk still needs a fairness review.
-6. Rights and transparency. The customer has a right of access to the readings and the score, a right to rectification if the data is wrong, a right to portability where the basis is consent or contract, and a right to object to processing based on legitimate interests and to direct marketing. The privacy notice must explain the purposes, basis, recipients, retention period and rights.
+6. Rights and transparency. The customer has a right of access to the readings and the score, a right to rectification if the data is wrong, a right to data portability for personal data they provided where processing is automated and based on consent or contract, and a right to object to processing based on legitimate interests and to direct marketing. The privacy notice must explain the purposes, basis, recipients, retention period and rights.
 7. Accountability. Record the purpose, the basis, the minimisation decision, the retention period and the balancing test. If the feature uses new technology and is likely to result in high risk, carry out a data protection impact assessment under Article 35 before launch.
 
 The chain shows why the GDPR is not one checklist. Each step asks a different question and produces a different record. The lawful basis does not answer the minimisation question. The privacy notice does not cure an unfair design. The impact assessment does not replace the basis.
@@ -118,6 +118,6 @@ No. Disclosure and an opt-out help with transparency and the right to object, bu
 
 :::exam-lens Separating principles, bases, rights and accountability
 
-This objective asks you to read the GDPR as an integrated structure rather than a list of rules. A scenario may ask which principle is engaged by a design choice, which chapter contains a rule, how accountability differs from a lawful basis, or why the regulation is a regulation rather than a directive. Common confusions include treating consent as the default basis for all processing, treating accountability as only a documentation task, assuming the risk-based approach makes the principles optional, and thinking the Charter or the ePrivacy Directive is part of the GDPR. A useful check: a principle describes how processing must be done; a lawful basis describes why it is allowed; a right describes what the person can demand; accountability describes what the controller must be able to show.
+This objective asks you to read the GDPR as an integrated structure rather than a list of rules. Apply the structure to the decision: principles govern how processing is done, a lawful basis explains why it is permitted, rights describe what a person can request, and accountability concerns what the controller must show. Common confusions include treating consent as the default basis for all processing, treating accountability as only a documentation task, assuming the risk-based approach makes the principles optional, and thinking the Charter or the ePrivacy Directive is part of the GDPR. A useful check: a principle describes how processing must be done; a lawful basis describes why it is allowed; a right describes what the person can demand; accountability describes what the controller must be able to show.
 
 :::

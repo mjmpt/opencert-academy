@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Die Kundin hat während einer Betrugsuntersuchung keine Auskunftsrechte, weil Artikel 23 sie in jedem Fall automatisch beseitigt."
 - id: d
-  text: "Eine Beschränkung braucht eine gesetzgeberische Maßnahme, ein aufgeführtes Ziel sowie Notwendigkeit und Verhältnismäßigkeit unter Achtung des Wesensgehalts der Rechte."
+  text: "Eine Beschränkung braucht ein Gesetz, ein zulässiges Ziel sowie notwendige und verhältnismäßige Maßnahmen unter Wahrung des Wesensgehalts der Rechte."
 explanation:
   correct: "Artikel 23 Absatz 1 erlaubt Beschränkungen nur durch eine gesetzgeberische Maßnahme der Union oder eines Mitgliedstaats, nur für ein aufgeführtes Ziel und nur, wenn die Beschränkung den Wesensgehalt der Grundrechte achtet und in einer demokratischen Gesellschaft notwendig und verhältnismäßig ist. Artikel 23 Absatz 2 verlangt spezifische Bestimmungen in diesem Gesetz."
   wrong:

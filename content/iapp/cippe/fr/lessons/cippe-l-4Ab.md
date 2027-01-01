@@ -12,13 +12,13 @@ status: published
 
 :::brief Caméra de couloir de Kestrel Lettings
 
-Kestrel Lettings gère 200 appartements en location dans une ville de taille moyenne. Un propriétaire qui habite l'un des appartements installe une sonnette-caméra qui filme le couloir partagé et la rue devant l'immeuble. Un locataire se plaint. Par ailleurs, le hall de Kestrel dispose de sa propre caméra et la police locale demande les images d'une nuit où une voiture a été vandalisée. La responsable des opérations demande aussi si un tableur d'anciens locataires doit être conservé. Avant que quiconque se tourne vers l'article 6, l'équipe doit décider si le RGPD s'applique à chaque activité, ou si un autre instrument, voire aucun, s'applique.
+Kestrel Lettings gère 200 appartements en location dans une ville de l'Union. Un bailleur professionnel qui habite l'un des appartements installe une sonnette-caméra qui filme le couloir partagé et la rue devant l'immeuble. Un locataire se plaint. Par ailleurs, le hall de Kestrel dispose de sa propre caméra et la police locale demande les images d'une nuit où une voiture a été vandalisée. La responsable des opérations demande aussi si un tableur d'anciens locataires doit être conservé. Avant que quiconque se tourne vers l'article 6, l'équipe doit décider si le RGPD s'applique à chaque activité, ou si un autre instrument, voire aucun, s'applique.
 
 :::
 
 ## Les deux portes d'entrée de l'article 2, paragraphe 1
 
-L'article 2, paragraphe 1, applique le RGPD aux données à caractère personnel traitées par des moyens automatisés en tout ou en partie, et au traitement manuel lorsque ces données appartiennent à un fichier ou sont destinées à en faire partie. Presque tout système numérique satisfait à la première porte. Les dossiers papier satisfont à la seconde uniquement lorsqu'ils sont assez structurés pour constituer un fichier.
+L'article 2, paragraphe 1, applique le RGPD aux données à caractère personnel traitées par des moyens automatisés en tout ou en partie, et au traitement manuel lorsque ces données appartiennent à un fichier ou sont destinées à en faire partie. Presque tout système numérique satisfait à la première porte. Les formulaires papier destinés à intégrer un fichier structuré sont également concernés.
 
 L'article 4, point 6), définit un fichier comme toute collection structurée de données à caractère personnel pouvant être consultée selon des critères spécifiques, qu'elle soit conservée en un seul endroit, en plusieurs endroits ou répartie sur différents sites. Une boîte de factures non triées n'est pas un fichier. Une armoire organisée par nom de client et par année en est un. Des notes en vrac qui ne sont jamais destinées à être classées échappent au champ matériel du RGPD, même si des obligations de sécurité et de confidentialité peuvent s'appliquer au titre d'autres règles.
 
@@ -30,7 +30,7 @@ L'article 2, paragraphe 2, point c), exclut le traitement qu'une personne effect
 
 L'exemption est étroite et dépend des faits. Elle appartient à une personne physique, pas à une société. Un propriétaire qui loue un bien exerce une activité commerciale, même si le bien était son ancien domicile. Un travailleur indépendant qui conserve des dossiers clients dans le même carnet d'adresses traite ces dossiers à titre professionnel. Un album photo de famille est personnel ; la galerie clients d'un photographe est commerciale.
 
-Les caméras demandent de l'attention. Une caméra qui filme uniquement l'intérieur d'un domicile privé pour la sécurité familiale est le cas classique de l'exemption. Une sonnette-caméra pointée vers un couloir partagé, la porte d'un voisin ou une rue publique dépasse le cadre familial. Dans le cas de Kestrel, le propriétaire est une personne physique, mais la caméra filme un espace partagé utilisé par des locataires et le propriétaire loue le bien à titre commercial. L'exemption ne couvre probablement pas cette situation. Le traitement peut relever du RGPD ou du droit national sur la vidéosurveillance, selon les faits.
+Comparez une caméra intérieure réservée à la sécurité familiale avec cette sonnette. Elle filme des passants identifiables dans la rue et un couloir commun aux locataires. Cette surveillance dépasse le cadre purement familial. Appliquez le RGPD et vérifiez les règles nationales complémentaires.
 
 ## Activités hors du droit de l'Union et application de la loi
 
@@ -57,7 +57,7 @@ Le droit des États membres façonne aussi le RGPD lui-même. L'article 9, parag
 | Activité | Instrument probable | Raison |
 |---|---|---|
 | Vidéosurveillance du hall de Kestrel pour la sécurité de l'immeuble | RGPD | Responsable du traitement privé, traitement automatisé de données à caractère personnel |
-| Sonnette-caméra du propriétaire filmant le couloir partagé | RGPD ou droit national | Espace partagé et location commerciale, hors du cadre familial |
+| Sonnette-caméra du propriétaire filmant le couloir partagé | RGPD et règles nationales applicables | Espace partagé et location commerciale, hors du cadre familial |
 | Analyse par la police des images après un signalement | LED et droit national | Autorité compétente pour une enquête pénale |
 | Traitement des dossiers du personnel par une agence de l'UE | EUDPR | Traitement par une institution ou un organe de l'UE |
 | Carnet d'adresses familial conservé à la maison | Hors du RGPD | Activité purement personnelle ou familiale |
@@ -67,7 +67,7 @@ Le droit des États membres façonne aussi le RGPD lui-même. L'article 9, parag
 Utilisez cet ordre. Il évite de refaire le travail lorsqu'une équipe a déjà rédigé une déclaration de confidentialité pour un traitement qui n'entre pas dans le champ.
 
 1. Y a-t-il des données à caractère personnel concernant une personne physique vivante ? Si les données sont réellement anonymes, arrêtez et consignez le test.
-2. Le traitement est-il automatisé, ou manuel au sein d'un fichier ? Si aucun des deux, le RGPD ne s'applique pas, même si d'autres règles peuvent s'appliquer.
+2. Le traitement est-il automatisé, ou les données manuelles font-elles partie d’un fichier ou sont-elles destinées à y figurer ? Si aucun des deux, le RGPD ne s'applique pas, même si d'autres règles peuvent s'appliquer.
 3. Une personne physique agit-elle uniquement à des fins personnelles ou familiales, sans lien professionnel ou commercial ? Si oui, l'article 2, paragraphe 2, point c), peut l'exclure.
 4. Une autorité compétente traite-t-elle des données à des fins répressives ? Si oui, référez-vous à la LED et au droit national.
 5. Une institution ou un organe de l'UE traite-t-il des données ? Si oui, référez-vous à l'EUDPR.
@@ -88,6 +88,6 @@ La demande de la police ne change pas le rôle propre de Kestrel. Kestrel décid
 
 :::exam-lens Champ, exemption et instrument
 
-Cet objectif vous demande de décider si le RGPD s'applique avant d'analyser la base juridique. Distinguez trois mouvements : le traitement relève-t-il du champ matériel (moyens automatisés ou fichier), une exclusion s'applique-t-elle (cadre familial, hors du droit de l'Union, application de la loi, institutions de l'UE), et quel instrument le régit alors (RGPD, LED, EUDPR, droit national). Les confusions fréquentes consistent à traiter un propriétaire ou un travailleur indépendant comme un ménage, à supposer que toute vidéosurveillance entre automatiquement dans le champ quel que soit le cadre familial, à appliquer le RGPD au traitement par la police qui relève de la LED et à confondre données anonymisées et données pseudonymisées. Un scénario peut demander quel instrument s'applique ; répondez d'abord à cette question, puis expliquez la conséquence.
+Identifiez l'acteur, la finalité et les données. Kestrel reste responsable de la communication à la police. L'enquête pénale relève de son propre régime. Le changement de destinataire ne transforme pas le gestionnaire privé en autorité répressive.
 
 :::

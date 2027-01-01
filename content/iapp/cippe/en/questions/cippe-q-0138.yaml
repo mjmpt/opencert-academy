@@ -1,0 +1,38 @@
+id: cippe-q-0138
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A customer asks a retailer to erase an old account. The privacy team has approved the erasure and schedules removal from the live database and routine backups.
+question: Which statement about the scheduled deletion is correct under the GDPR?
+options:
+- id: a
+  text: It is not processing because the record will no longer exist afterward.
+- id: b
+  text: Erasure itself is processing under the GDPR.
+- id: c
+  text: It is processing only if a staff member first reads each stored field.
+- id: d
+  text: It is processing only when the retailer discloses the record to someone else.
+answer:
+- b
+explanation:
+  correct: Processing includes erasure. The deletion itself is an operation performed on personal data, even when it removes the record from the system.
+  wrong:
+    a: The GDPR definition covers erasure as well as collection, storage and use.
+    c: Reading the fields is not required for an operation to be processing.
+    d: Disclosure is one processing operation, but it is not the only one.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - erasure or destruction
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

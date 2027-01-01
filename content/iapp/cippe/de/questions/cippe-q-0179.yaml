@@ -1,0 +1,24 @@
+id: cippe-q-0179
+exam: cippe
+lang: de
+scenario: Eine Hotelkette plant eine einheitliche Richtlinie für Beschäftigtendaten in drei EU-Staaten. Vor der Freigabe prüft die Datenschutzleitung mögliche Sonderregeln für das Arbeitsverhältnis.
+question: Welche Quellen nennt Artikel 88 ausdrücklich für spezifischere Vorschriften?
+options:
+- id: a
+  text: Nationale Gesetze und Kollektivvereinbarungen.
+- id: b
+  text: Firmenhandbücher und interne Prüfpläne.
+- id: c
+  text: Einzelne Stellenangebote und persönliche Schulungspläne.
+- id: d
+  text: Auftragsverarbeitungsverträge und Leistungspläne.
+explanation:
+  correct: Artikel 88 ermöglicht spezifischere Beschäftigtenregeln durch Gesetze oder Kollektivvereinbarungen. Prüfen Sie die jeweils geltenden Garantien.
+  wrong:
+    b: Interne Unterlagen setzen Regeln um, schaffen aber kein nationales Recht.
+    c: Ein Einzelangebot ist keine Kollektivvereinbarung.
+    d: Anbieterbedingungen verteilen Verarbeitungspflichten zwischen den Parteien.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

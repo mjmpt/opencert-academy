@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: A hospital's occupational health team sends a fit note to HR about a nurse's back injury. HR wants to record the health detail in the main personnel file and asks which condition under Article 9 allows the processing.
+scenario: A hospital's occupational health team sends HR a fit note about a nurse's back injury. Applicable national employment law requires the employer to record the functional work restriction needed for a safety accommodation, with safeguards. HR wants to record only that limited detail in a restricted file and asks which Article 9 condition fits.
 question: Which Article 9 condition best fits this processing?
 options:
 - id: a
@@ -32,6 +32,8 @@ sources:
   checked: '2027-01-01'
   expect:
   - processing of personal data revealing racial or ethnic origin
+  - authorised by Union or Member State law or a collective agreement
+  - providing for appropriate safeguards for the fundamental rights and the interests of the data subject
 - url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
   title: Legal grounds for processing data, European Commission
   checked: '2027-01-01'

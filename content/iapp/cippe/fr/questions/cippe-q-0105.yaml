@@ -1,7 +1,7 @@
 id: cippe-q-0105
 exam: cippe
 lang: fr
-scenario: "L'équipe de santé au travail d'un hôpital envoie aux RH un avis d'aptitude concernant une lésion dorsale d'une infirmière. Les RH veulent enregistrer le détail de santé dans le dossier du personnel principal et demandent quelle condition de l'article 9 autorise le traitement."
+scenario: "L'équipe de santé au travail d'un hôpital envoie aux RH un avis concernant une lésion dorsale d'une infirmière. Le droit national du travail applicable exige que l'employeur consigne, avec des garanties, la restriction fonctionnelle nécessaire à un aménagement de sécurité. Les RH veulent enregistrer ce seul détail limité dans un dossier à accès restreint et demandent quelle condition de l'article 9 convient."
 question: "Quelle condition de l'article 9 convient le mieux à ce traitement ?"
 options:
 - id: a

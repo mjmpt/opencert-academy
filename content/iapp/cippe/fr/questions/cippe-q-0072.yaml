@@ -1,23 +1,23 @@
 id: cippe-q-0072
 exam: cippe
 lang: fr
-scenario: "Un éditeur néerlandais envoie des données d'abonnés à un sous-traitant à Toronto. Le sous-traitant prévoit qu'une équipe de support située dans un pays hors de l'EEE ouvre les enregistrements à distance."
-question: "Quelle affirmation décrit la position du chapitre V pour l'accès de l'équipe de support ?"
+scenario: "Un éditeur néerlandais soumis au RGPD pour ce traitement est responsable des données d'abonnés d'une base dans l'EEE. Il donne déjà un accès à distance à son sous-traitant de Toronto. L'éditeur fournit maintenant un compte de consultation distinct à une société indienne engagée par ce sous-traitant comme sous-traitant ultérieur."
+question: "Quelle affirmation décrit la position du chapitre V pour cet accès ?"
 options:
 - id: a
-  text: "Les transferts ultérieurs et l'accès à distance depuis un pays tiers doivent aussi satisfaire le chapitre V."
+  text: "L'éditeur donne accès à un sous-traitant ultérieur distinct dans un pays tiers ; cet accès relève du chapitre V."
 - id: b
-  text: "Le chapitre V s'applique uniquement au premier transfert vers Toronto."
+  text: "Le chapitre V couvre le premier transfert vers Toronto, mais pas l'accès ultérieur du prestataire du sous-traitant."
 - id: c
-  text: "L'accès à distance n'est pas un transfert car aucune donnée n'est envoyée par transfert de fichier."
+  text: "Il n'y a pas de transfert de fichier, donc l'accès à distance ne constitue pas un transfert au titre du chapitre V."
 - id: d
-  text: "Le chapitre V s'applique uniquement lorsque les données sont stockées hors de l'EEE."
+  text: "Le lieu de stockage est déterminant ; le chapitre V ne s'applique que si la base est déplacée hors de l'EEE."
 explanation:
-  correct: "L'article 44 applique le chapitre V aux transferts et inclut expressément les transferts ultérieurs d'un pays tiers vers un autre pays tiers. Les trois critères cumulatifs du guide du CEPD pour les petites entreprises couvrent la mise à disposition de données à caractère personnel à une autre organisation hors de l'EEE, l'accès à distance par une équipe de support d'un pays tiers relève donc du chapitre V."
+  correct: "Les trois critères du CEPD incluent la mise à disposition de données à caractère personnel par un exportateur soumis au RGPD à un responsable du traitement ou à un sous-traitant distinct dans un pays tiers. Ici, l'éditeur est l'exportateur et le sous-traitant ultérieur, constitué en société distincte, est l'importateur. L'accès à distance suffit ; les données n'ont pas besoin d'être copiées sur un autre serveur."
   wrong:
-    b: "L'article 44 couvre les transferts ultérieurs et la mise à disposition de données à une autre organisation, pas seulement le premier transfert."
-    c: "Les critères du CEPD incluent la communication par transmission ou toute autre mise à disposition de données à caractère personnel. Un transfert de fichier n'est pas requis."
-    d: "Le lieu de stockage n'est pas le test. L'accès aux données depuis un pays tiers suffit à déclencher le chapitre V."
+    b: "Le chapitre V s'applique aussi lorsqu'un exportateur soumis au RGPD met des données à disposition d'un sous-traitant distinct d'un pays tiers plus loin dans la chaîne."
+    c: "Le critère du CEPD porte sur la mise à disposition de données à un importateur. Il ne dépend pas d'une copie de fichier ni du lieu d'hébergement de la base source."
+    d: "Le stockage de la base dans l'EEE n'empêche pas la communication à un destinataire distinct en Inde. La société indienne peut déjà consulter les données."
 review:
   expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
   second: { by: "Hermes French editorial review AI", date: "2027-01-01" }

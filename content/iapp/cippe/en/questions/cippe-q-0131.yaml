@@ -1,0 +1,38 @@
+id: cippe-q-0131
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-1A
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: A proposed statute implementing EU law would limit a Charter right to protect public safety. The drafting team has established a recognised public interest and a legal basis. It has not tested the scope of the restriction.
+question: What further assessment does Article 52(1) require?
+options:
+- id: a
+  text: Whether all Member States apply equivalent restrictions.
+- id: b
+  text: Whether the measure reduces the authority’s operating costs.
+- id: c
+  text: Whether a majority of affected people support the proposal.
+- id: d
+  text: Whether it preserves the right’s essence and is necessary and proportionate.
+answer:
+- d
+explanation:
+  correct: Article 52(1) protects the essence of each right and requires a proportionate, necessary limitation. Consider whether a narrower measure would meet the aim.
+  wrong:
+    a: Uniform national approaches are not a condition of this test.
+    b: Administrative savings cannot establish necessity on their own.
+    c: Popular approval cannot substitute for protecting the right.
+sources:
+- url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012P/TXT
+  title: EU Charter of Fundamental Rights, Article 52(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - respect the essence of those rights and freedoms
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

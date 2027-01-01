@@ -1,0 +1,38 @@
+id: cippe-q-0182
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-5D
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A photography app lets people create private family albums. A new album currently appears in public search results until the owner changes a setting. Public sharing is optional.
+question: Which default best implements Article 25(2)?
+options:
+- id: a
+  text: Make albums public and email a privacy reminder.
+- id: b
+  text: Keep albums private until the owner chooses to share.
+- id: c
+  text: Publish albums for one day before restricting access.
+- id: d
+  text: Show albums publicly under randomly generated names.
+answer:
+- b
+explanation:
+  correct: Private storage needs no public audience. Article 25(2) protects against default access by an indefinite audience without user intervention.
+  wrong:
+    a: A reminder arrives after unnecessary exposure has begun.
+    c: Even a day of automatic publication discloses the photos.
+    d: Random names still expose identifiable people in the images.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 25(2) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - an indefinite number of natural persons
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

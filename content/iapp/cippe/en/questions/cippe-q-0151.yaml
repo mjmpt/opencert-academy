@@ -1,0 +1,38 @@
+id: cippe-q-0151
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A college records only the first half of a student’s two-part qualification. Both parts were passed. The file is used to establish eligibility for advanced classes.
+question: What can the student seek under Article 16?
+options:
+- id: a
+  text: An automatic place on every advanced course.
+- id: b
+  text: Deletion of all accurate course results.
+- id: c
+  text: Completion of the record with the missing result.
+- id: d
+  text: Compensation without showing any damage.
+answer:
+- c
+explanation:
+  correct: Article 16 covers incomplete data in light of their purpose. The student can supply a supplementary statement to complete the qualification record.
+  wrong:
+    a: Rectification addresses the record, not automatic admission.
+    b: The accurate first result is needed for the stated purpose.
+    d: Compensation is a separate remedy with its own conditions.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 16 (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - providing a supplementary statement
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

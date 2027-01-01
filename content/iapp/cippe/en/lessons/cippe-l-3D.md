@@ -32,7 +32,7 @@ origin: ai-draft
 
 :::brief A payroll migration in Lisbon
 
-Mercado Sul is a Portuguese supermarket group with 4,200 employees. Its payroll team plans to move the monthly payroll run to a shared service centre in Manila. The vendor's contract says the platform is hosted in the Philippines, with support staff in the United States and backups in Ireland. The HR director asks whether the Ireland copy settles the question. The privacy lead explains that the transfer question starts with who receives the data and where, that Ireland is inside the EEA, and that the Philippines and the United States each need a Chapter V route before the first employee record moves.
+Mercado Sul is a Portuguese supermarket group with 4,200 employees. Its payroll team plans to move the monthly payroll run to a shared service centre in Manila. The vendor's contract says the platform is hosted in the Philippines, with support staff in the United States and backups in Ireland. The HR director asks whether the Ireland copy settles the question. The privacy lead explains that the transfer analysis must identify the legal entity that receives the data and where it is established. If the platform operator or another recipient is in the Philippines, a Chapter V route is needed before access. The US support access needs separate analysis only if a distinct US organisation receives the data; employees of the same legal entity accessing it from the US do not create a second transfer under the EDPB's three criteria, although the access location still belongs in the risk and security assessment.
 
 :::
 
@@ -50,7 +50,7 @@ The GDPR does not define a transfer. The EDPB has identified three cumulative cr
 2. That controller or processor passes personal data to another organisation, or otherwise gives that organisation access to it.
 3. That other organisation is in a country outside the EEA or is an international organisation.
 
-All three must be present. A processor in Frankfurt is not a transfer. A support engineer in the Philippines who can open a ticket containing employee data is a transfer even if no file is sent, because the data are made available to another organisation. The EEA for this purpose is the EU plus Iceland, Liechtenstein and Norway.
+All three must be present. A processor in Frankfurt is not a transfer. A support engineer in the Philippines who can open a ticket containing employee data is a transfer even if no file is sent, because the data are made available to another organisation. Access by employees of the same legal entity from a third country does not by itself meet the separate-organisation criterion, so it is not a second transfer under this test. The access location still matters for security and the risk assessment. The EEA for this purpose is the EU plus Iceland, Liechtenstein and Norway.
 
 ## Adequacy under Article 45
 
@@ -85,7 +85,7 @@ Adequacy also removes the need to negotiate a transfer clause for each relations
 
 1. Map the recipients and locations. Payroll data goes to the platform in the Philippines, may be accessed by support staff in the United States, and is backed up in Ireland. Ireland is inside the EEA and raises no Chapter V question.
 2. Check the Philippines. Is there an adequacy decision? The Commission list does not include it, so Article 45 is not available.
-3. Check the United States. Is the vendor a commercial organisation participating in the EU-US Data Privacy Framework? If yes, the adequacy decision covers that recipient; if no, another route is needed for the support access.
+3. Identify the legal entity that receives or accesses the data from the United States. If a separate US affiliate is the importer and participates in the EU-US Data Privacy Framework, the adequacy decision covers that recipient. If US support is provided by employees of the same Philippine recipient, their location alone does not create another transfer, but assess the access location and the applicable legal and security risks.
 4. Choose a tool for the Philippines. Standard contractual clauses between Mercado Sul and the vendor are the usual route, with a transfer impact assessment and any supplementary measures the assessment shows are needed.
 5. Confirm that the Article 28 processor contract covers the same flow, and that the security measures and retention match the payroll purpose.
 6. Record the decision in the record of processing activities and in the transfer inventory, and review it when the vendor changes hosting or the adequacy list changes.

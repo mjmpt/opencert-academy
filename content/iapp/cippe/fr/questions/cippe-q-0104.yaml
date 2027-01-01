@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Conserver tous les dossiers indéfiniment lorsque le salarié signe un formulaire de consentement lors de l'entretien de départ."
 - id: c
-  text: "Fixer des déclencheurs de conservation propres à chaque document, ne conserver que ce qu'un minimum légal ou une action en cours exige et supprimer ou anonymiser le reste."
+  text: "Fixer une durée par type de dossier, garder ce qu'exige la loi ou un litige en cours, puis supprimer ou anonymiser le reste."
 - id: d
   text: "Détruire tous les dossiers RH dès la fin de l'emploi, y compris les dossiers de paie et fiscaux."
 explanation:

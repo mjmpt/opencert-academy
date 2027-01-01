@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Keines gilt für Cookies, weil Cookie-Kennungen nach EU-Recht keine personenbezogenen Daten sind."
 explanation:
-  correct: "Artikel 5 Absatz 3 der ePrivacy-Richtlinie verlangt Information und das Recht zur Ablehnung, wenn eine Website Informationen auf dem Endgerät eines Nutzers speichert oder darauf zugreift; das ist die Regel hinter der Cookie-Einwilligung. Die DSGVO gilt daneben für die Verarbeitung personenbezogener Daten, einschließlich Rechtsgrundlage, Transparenz und Rechte."
+  correct: "Artikel 5 Absatz 3 verlangt grundsätzlich die Einwilligung des Nutzers, nachdem er klare und umfassende Informationen erhalten hat, bevor Informationen auf seinem Endgerät gespeichert oder abgerufen werden. Ausgenommen sind Speicherung oder Zugriff allein zur Übermittlung einer Kommunikation sowie was unbedingt erforderlich ist, um einen vom Nutzer ausdrücklich angeforderten Dienst bereitzustellen. Die DSGVO gilt für die damit verbundene Verarbeitung personenbezogener Daten, einschließlich Rechtsgrundlage, Transparenz und Betroffenenrechten."
   wrong:
     a: "Die DSGVO hat die ePrivacy-Richtlinie nicht ersetzt. Artikel 95 der DSGVO bestätigt, dass die beiden Instrumente zusammenwirken, wobei die DSGVO keine Pflichten hinzufügt, wo spezifische ePrivacy-Pflichten mit demselben Ziel gelten."
     b: "Die DSGVO spielt eine Rolle, sobald personenbezogene Daten durch Cookies verarbeitet werden, etwa für Analysen. Sie liefert die allgemeinen Regeln zu Rechtsgrundlage, Transparenz und Betroffenenrechten."

@@ -20,7 +20,7 @@ Brightwater Recruitment tient une base de données de candidats ayant postulé �
 
 L’article 5(1) ajoute quatre limites à la forme d’une opération de traitement au-delà de la licéité, de la loyauté et de la finalité. Les données doivent être adéquates et pertinentes, et pas plus nombreuses que la finalité ne l’exige. Elles doivent être exactes et tenues à jour lorsque c’est nécessaire. Elles doivent être conservées sous une forme permettant l’identification pendant une durée n’excédant pas celle nécessaire. Elles doivent être traitées avec une sécurité appropriée. L’article 5(2) ajoute la responsabilité : le responsable du traitement doit pouvoir démontrer sa conformité avec tous ces principes.
 
-C’est sur ces principes que se produisent la plupart des défaillances quotidiennes de conformité. Une base juridique peut être correcte et la notice complète, alors que la base de données contient encore dix ans de CV et une table de coordonnées bancaires dont la paie n’a pas besoin. Un auditeur peut voir le calendrier de conservation et le modèle de données. L’auditeur ne voit pas les bonnes intentions.
+Ces principes portent sur des problèmes fréquents de conformité opérationnelle. Une base juridique peut être correcte et la notice complète, alors que la base de données contient encore dix ans de CV et une table de coordonnées bancaires dont la paie n’a pas besoin. Un auditeur peut voir le calendrier de conservation et le modèle de données. L’auditeur ne voit pas les bonnes intentions.
 
 ## Minimisation des données : ce que la finalité exige réellement
 
@@ -55,8 +55,8 @@ Un calendrier de conservation transforme cette exigence en quelque chose que le 
 
 | Type de dossier | Durée de conservation | Déclencheur | Action à la fin |
 |---|---|---|---|
-| CV d’un candidat non retenu | Six mois | Décision de rejet | Supprimer, sauf si le candidat accepte d’être conservé en fichier |
-| Dossiers de placement | Six ans | Fin du placement | Supprimer, sous réserve des créances fiscales et contractuelles |
+| CV d’un candidat non retenu | Durée fixée selon la finalité de recrutement et le droit national applicable | Décision de rejet | Supprimer à la fin de la durée justifiée ; un vivier de candidats a besoin de sa propre finalité et base juridique définies |
+| Dossiers de placement | Durée fixée après examen des délais fiscaux, du travail et des actions en justice applicables | Fin du placement | Supprimer à la fin de la durée applicable |
 | Justificatif de droit de travailler | Selon le droit national | Fin du placement | Supprimer ou restituer |
 | Dossiers de paie | Durée fixée par le droit fiscal | Fin de l’année fiscale | Supprimer ou archiver selon les exigences |
 
@@ -78,7 +78,7 @@ L’article 5(2) rend le responsable du traitement responsable de la conformité
 
 Les orientations de la Commission notent que les responsables du traitement peuvent aussi utiliser des outils volontaires, comme des codes de conduite approuvés et des mécanismes de certification, pour démontrer leur conformité. Ces outils sont facultatifs et ne remplacent pas les obligations légales. Ils peuvent constituer des preuves utiles dans une enquête, car un code approuvé montre qu’un organisme indépendant a évalué les dispositions de l’organisation.
 
-Pour Brightwater, la responsabilité signifie que le calendrier de conservation est validé par le DPO, que les données de paie sont déplacées vers un système à accès restreint, et que la proposition de dix ans du responsable reçoit une réponse écrite avec la finalité et l’obligation légale pour chaque type de dossier.
+Pour Brightwater, la responsabilité signifie que le responsable métier approuve le calendrier de conservation, que le DPO conseille lorsque c’est pertinent, que les données de paie sont déplacées vers un système à accès restreint, et que la proposition de dix ans reçoit une réponse écrite indiquant la finalité et l’obligation légale pour chaque type de dossier.
 
 ## Quand l’entreprise demande de conserver des données pour une finalité future
 

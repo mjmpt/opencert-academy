@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Die Bewertung an den Betriebsrat senden und den Betriebsrat bitten, den Streit im Namen des Arbeitgebers zu entscheiden."
 - id: d
-  text: "Die Verarbeitung der Bewertung einschränken, während die Prüfung der Richtigkeit läuft, die Daten gespeichert lassen und die normale Nutzung blockieren."
+  text: "Die Bewertung während der Prüfung nur speichern und ihre normale Nutzung blockieren."
 explanation:
   correct: "Artikel 18 Absatz 1 Buchstabe a lässt die Person die Einschränkung verlangen, während die Richtigkeit der Daten bestritten wird. Während der Einschränkung erlaubt Artikel 18 Absatz 2 die Speicherung, beschränkt aber andere Verarbeitung, sodass der Arbeitgeber die Bewertung markieren und die normale Nutzung blockieren sollte, bis die Prüfung endet."
   wrong:

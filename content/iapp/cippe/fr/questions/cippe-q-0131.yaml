@@ -1,0 +1,24 @@
+id: cippe-q-0131
+exam: cippe
+lang: fr
+scenario: Un projet de loi mettant en œuvre le droit de l’Union limiterait un droit de la Charte pour protéger la sécurité publique. L’équipe a identifié un intérêt général reconnu et une base légale. Elle n’a pas évalué la portée de la restriction.
+question: Quel examen complémentaire impose l’article 52, paragraphe 1 ?
+options:
+- id: a
+  text: Si tous les États membres appliquent des restrictions équivalentes.
+- id: b
+  text: Si la mesure réduit les frais de fonctionnement de l’autorité.
+- id: c
+  text: Si une majorité des personnes concernées approuve le projet.
+- id: d
+  text: Si elle respecte le contenu essentiel du droit et reste nécessaire et proportionnée.
+explanation:
+  correct: L’article 52, paragraphe 1, protège le contenu essentiel du droit et exige une limitation nécessaire et proportionnée. Examinez si une mesure plus ciblée suffirait.
+  wrong:
+    a: Ce contrôle n’exige pas l’uniformité des approches nationales.
+    b: Les économies administratives ne suffisent pas à établir la nécessité.
+    c: Un vote favorable ne remplace pas la protection du droit.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

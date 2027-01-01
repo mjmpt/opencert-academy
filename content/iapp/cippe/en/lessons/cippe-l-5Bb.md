@@ -32,7 +32,7 @@ origin: ai-draft
 
 :::brief Cobalt Warehousing camera and clock-in review
 
-Cobalt Warehousing operates a 40,000 square metre distribution centre with a yard, loading docks and a staff entrance. An internal audit found that a proposed canteen camera covers the first aid room door and that the security team wants to keep footage for 90 days. Security also proposes 60 cameras across every aisle and a live feed to the operations desk. HR wants fingerprint clock-in to stop buddy punching at shift start, and the operations director asks why card clock-in is not enough. The CCTV notice and retention schedule are due before the next shift change.
+Cobalt Warehousing operates a 40,000 square metre distribution centre with a yard, loading docks and a staff entrance. An internal audit found that a proposed canteen camera covers the first aid room door and that the security team wants to keep footage for 90 days. Security also proposes 60 cameras across all staff-only aisles and a live feed to the operations desk. HR wants fingerprint clock-in to stop buddy punching at shift start, and the operations director asks why card clock-in is not enough. The CCTV notice and retention schedule are due before the next shift change.
 
 :::
 
@@ -46,13 +46,13 @@ The EDPB's Guidelines 3/2019, which cover processing of personal data with video
 
 Article 5 principles translate into camera design choices. Purpose limitation means a camera installed for loading bay security should not be repurposed to monitor break times. Data minimisation means the field of view, resolution and frame rate should be no greater than the purpose requires, and audio should be off unless there is a specific justified need. Storage limitation means recordings should overwrite on a short cycle unless a clip is preserved for a real investigation. Integrity and confidentiality means the recording system is access controlled and logged.
 
-Special category data can be captured by accident. A camera covering a first aid room, a prayer room, a health screening area or the edge of a changing room may record health, religious belief or union activity. Article 9 then applies, and the processing is hard to justify. Reposition or mask the camera. If the area cannot be covered without capturing that data, remove the camera and use another control.
+Passing a first aid room does not by itself establish a health condition. Examine what the footage reveals and how it is used. Processing images to infer a health condition engages Article 9 and requires both an exception and an Article 6 basis. Keep the doorway out of view. If masking fails, reposition or remove the camera.
 
 ## CCTV notices, access and retention
 
 Transparency for CCTV starts before the monitored area. Signs at the entrance, the yard gate and the loading dock should tell people that cameras are operating, who the controller is, the purpose, the contact point for rights and where to find the full notice. The full notice should explain the legal basis, the retention period, who can view recordings, how to request access and how to complain. A sign the size of a business card behind a door is not meaningful transparency.
 
-Retention should follow the purpose. A warehouse that keeps 90 days of footage by default needs a reason for 90 days. If the purpose is investigating incidents, a short cycle of days or weeks is usually enough, with a hold process for clips connected to a specific incident. The hold should have an owner, an expiry date and a deletion action. Access should be limited to named security staff, with an audit trail of who viewed or exported a clip. Live feeds should not sit on a shared screen in the operations office where anyone can watch employees at work.
+Challenge the proposed 90 days. Check when incidents normally come to light. EDPB Guidelines 3/2019 recommend deletion after a few days in most cases. Longer periods, especially beyond 72 hours, require stronger justification. This is guidance, not a universal statutory cutoff. Preserve specific incident clips separately with an owner and expiry. Restrict and log viewing and exports.
 
 | Element | Good practice | Common failure |
 |---|---|---|
@@ -70,7 +70,7 @@ Location data is personal data under the GDPR, which lists location data as an i
 
 The purpose decides the design. Route optimisation needs the vehicle's position during a shift. Insurance or safety needs event data such as harsh braking, speeding or a geofence breach. Payroll needs start and end times at a site, not a continuous trail. Tracking a vehicle rather than a driver is less intrusive where the vehicle is shared. Event-based reporting is less intrusive than a continuous map, and a privacy mode outside working hours prevents a record of where an employee goes after the shift.
 
-The legal basis is usually legitimate interests or contract, with a documented balancing test for the monitoring element. Consent is rarely free in employment. Works councils and employee representatives often have consultation rights over tracking, especially where it can be used for discipline. Drivers should know what is recorded, who sees it, how long it is kept and whether it is used for performance scoring. Customers may also need notice when a delivery tracker shows a driver's location.
+For legitimate interests, document necessity and balancing. A contract requires objective necessity for performance. Consent is rarely free in employment. Works councils and employee representatives often have consultation rights over tracking, especially where it can be used for discipline. Drivers should know what is recorded, who sees it, how long it is kept and whether it is used for performance scoring. Customers may also need notice when a delivery tracker shows a driver's location.
 
 Retention should be short for raw location traces. Keep the trip record long enough to resolve a delivery dispute or an insurance claim, then aggregate or delete. If the telematics provider hosts data outside the EEA, check the transfer route before the service starts.
 
@@ -80,7 +80,7 @@ Article 4(14) defines biometric data as personal data produced by specific techn
 
 The conditions are narrow in an employment context. Explicit consent under Article 9(2)(a) is unreliable because of the imbalance between employer and employee. The employment condition in Article 9(2)(b) requires a law or collective agreement that authorises the processing and provides safeguards. The substantial public interest condition in Article 9(2)(g) needs a supporting law. Article 9(4) allows Member States to add further conditions for biometric data, and several countries restrict or prohibit employer fingerprint systems. Check national law and any collective agreement before choosing biometrics.
 
-A less intrusive alternative should be tested first. A badge, PIN or QR code can prevent buddy punching without collecting biometric data. If biometrics is still justified, store a template rather than the fingerprint image, match on the device where possible, encrypt the template, avoid a central database that links the template to other records, and delete it when employment ends. Complete an impact assessment and consult the works council.
+A colleague can borrow a badge or learn a PIN. Test supervised badge checks at shift change and measure whether they reduce false entries. If they work, HR lacks a necessity case for fingerprint matching. If biometrics remain under consideration, check the legal conditions first. Protect templates with encryption, limit access and delete them when the purpose ends.
 
 Facial recognition raises the risk further. A private employer using live facial recognition for access control or attendance is processing biometric data for unique identification, often through a systematic monitoring system. It needs an Article 9 condition, a lawful basis, national law that permits it and a compelling necessity case where less intrusive controls fail. The EDPB's Guidelines 05/2022, which deal with facial recognition technology used by law enforcement, address police use rather than private employers, but they show how closely the regulator examines necessity and proportionality. The EDPB technology page notes that facial recognition, connected vehicles, AI and the internet of things bring numerous benefits and also new risks and challenges, and that EU data protection law interacts with other rules such as the AI Act. For a warehouse, the practical answer is usually no facial recognition when a badge works.
 
@@ -97,7 +97,7 @@ Run the review in order, because each step narrows the next.
 7. Reject fingerprint clock-in in favour of badge or PIN clock-in. If HR still wants biometrics, require the Article 9 condition, the national law check and a less intrusive alternative assessment in writing.
 8. Review the camera map, retention and access log once a year and after any incident.
 
-For Cobalt, the review removes the canteen and smoking area cameras, disables audio, cuts retention from 90 days to a justified short period, restricts the live feed and keeps card clock-in. The works council receives the assessment summary and the camera map. The outcome is a system that still protects the yard and loading docks without turning every break into a recorded event.
+Cobalt should reject the canteen camera and the 90-day default. Test a narrower field at the loading docks and restrict the live feed. Withhold approval for blanket aisle coverage and fingerprints until necessity is demonstrated. Check the first aid door is invisible in both live images and recordings.
 
 ## Deciding whether a camera or biometric is necessary
 
@@ -105,7 +105,7 @@ Use four questions before adding any sensor. What risk are you addressing, and i
 
 :::exam-lens Separating video, location and biometric controls
 
-This objective asks you to separate three technologies that often sit in one security proposal and match each to its rule. Video surveillance turns on the GDPR principles, transparency signage, retention, access controls, impact assessment for large-scale systematic monitoring and care over special category data captured incidentally. Geolocation turns on purpose limitation, data minimisation, transparency and consultation. Biometrics turns on the Article 9 prohibition and condition, national law restrictions, less intrusive alternatives and an impact assessment. Common confusions are assuming workplace CCTV falls outside the GDPR, treating a 90-day retention period as a legal requirement, treating a fingerprint template as ordinary data, and assuming the EDPB facial recognition guidelines apply directly to a private employer. A scenario on this objective may ask for the first step: identify the purpose and the least intrusive means before choosing a technology.
+Compare the legal triggers. Article 35(3)(c) covers systematic large-scale monitoring of a publicly accessible area. A staff-only aisle does not meet the public-access condition. Monitoring workers across the warehouse can still create likely high risk under Article 35(1). Record the assessment before deployment. Consult the DPO if designated and check local representation rules.
 
 :::
 

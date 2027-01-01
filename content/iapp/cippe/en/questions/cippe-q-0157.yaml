@@ -1,0 +1,38 @@
+id: cippe-q-0157
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A former client requests erasure. Only two signed receipts are necessary for the firm to defend a pending claim. The other records have no remaining purpose or retention requirement and meet the erasure conditions.
+question: How far does the legal claims exception extend?
+options:
+- id: a
+  text: Keep the entire file until the case ends.
+- id: b
+  text: Erase the receipts as soon as the request arrives.
+- id: c
+  text: Keep every record until the client agrees to deletion.
+- id: d
+  text: Retain only the necessary receipts and erase the rest.
+answer:
+- d
+explanation:
+  correct: Article 17(3)(e) protects necessary evidence only to the extent needed. Review the two receipts again when the claim ends.
+  wrong:
+    a: A pending case does not justify keeping unrelated personal data.
+    b: The receipts remain necessary evidence for the defence.
+    c: An additional agreement is unnecessary for the requested erasure.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 17(3)(e) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - for the establishment, exercise or defence of legal claims
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

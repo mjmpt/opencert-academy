@@ -2,7 +2,7 @@ id: cippe-q-0085
 exam: cippe
 lang: fr
 scenario: "Le sous-traitant en charge de la paie d'un assureur veut transférer une fonction d'assistance à un sous-traitant ultérieur. Le contrat principal ne dit rien de la sous-traitance ultérieure."
-question: "Que exige l'article 28 avant que le sous-traitant ultérieur ne commence ?"
+question: "Qu'exige l'article 28 avant que le sous-traitant ultérieur ne commence ?"
 options:
 - id: a
   text: "Le sous-traitant peut choisir le sous-traitant ultérieur car le responsable du traitement a approuvé le service de paie dans le contrat."

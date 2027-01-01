@@ -1,0 +1,38 @@
+id: cippe-q-0160
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3A
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: A public archive lawfully holds named records. For a separate historical study, yearly totals with no identifiable individuals answer every research question. Researchers request named working copies.
+question: Which research dataset meets Article 89(1)?
+options:
+- id: a
+  text: Annual totals that prevent identification.
+- id: b
+  text: Coded individual records with a separate key.
+- id: c
+  text: Named copies subject to a confidentiality pledge.
+- id: d
+  text: Named extracts limited to the study period.
+answer:
+- a
+explanation:
+  correct: Article 89(1) requires the non-identifying approach where it achieves the purpose. This decision concerns the study copy, leaving the lawful archive intact.
+  wrong:
+    b: A separate key still allows reidentification that this study does not need.
+    c: A pledge restricts conduct but leaves unnecessary names visible.
+    d: A shorter time range still exposes unnecessary identities.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 89(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - where those purposes can be fulfilled by further processing
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

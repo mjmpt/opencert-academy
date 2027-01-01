@@ -1,0 +1,24 @@
+id: cippe-q-0156
+exam: cippe
+lang: fr
+scenario: Un festival a publié le profil d’un participant. Une demande d’effacement valable impose son retrait. Deux autres responsables du traitement ont copié le profil dans des annuaires consultables. Leurs coordonnées sont disponibles et la notification coûte peu.
+question: Quelle mesure supplémentaire exige l’article 17, paragraphe 2 ?
+options:
+- id: a
+  text: Garantir la suppression dans chaque annuaire indépendant.
+- id: b
+  text: Informer les autres responsables par des mesures raisonnables.
+- id: c
+  text: Confier au participant l’ensemble des notifications.
+- id: d
+  text: Avertir uniquement les sous-traitants du site du festival.
+explanation:
+  correct: Le festival a publié les données. Signalez aux responsables des annuaires la demande d’effacement des liens et copies, en tenant compte des moyens techniques et du coût.
+  wrong:
+    a: La règle exige des mesures raisonnables sans garantir les actes d’autrui.
+    c: Le responsable à l’origine de la publication doit agir lui-même.
+    d: Les annuaires indépendants sont ici les autres responsables concernés.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

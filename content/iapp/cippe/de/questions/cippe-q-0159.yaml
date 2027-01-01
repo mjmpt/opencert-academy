@@ -1,0 +1,24 @@
+id: cippe-q-0159
+exam: cippe
+lang: de
+scenario: Ein Laborportal verlangt eine gültige Anmeldung. Wer die Berichtsnummer ändert, sieht jedoch fremde Befunde. Alle Messwerte sind korrekt.
+question: Welchen Grundsatz aus Artikel 5 verletzt dieser Zugriffsmangel unmittelbar?
+options:
+- id: a
+  text: Richtigkeit der personenbezogenen Daten.
+- id: b
+  text: Begrenzung der Speicherdauer.
+- id: c
+  text: Minimierung der erhobenen Daten.
+- id: d
+  text: Integrität und Vertraulichkeit.
+explanation:
+  correct: Artikel 5 Absatz 1 Buchstabe f verlangt Schutz vor unbefugtem Zugriff. Eine Anmeldung berechtigt nicht zum Lesen fremder Befunde.
+  wrong:
+    a: Auch richtige Werte können Unbefugten angezeigt werden.
+    b: Der Fehler betrifft die Leseberechtigung unabhängig vom Alter des Berichts.
+    c: Es gibt keinen Hinweis auf unnötig erhobene Befunde.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

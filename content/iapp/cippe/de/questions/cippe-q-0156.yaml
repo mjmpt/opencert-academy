@@ -1,0 +1,24 @@
+id: cippe-q-0156
+exam: cippe
+lang: de
+scenario: Ein Festival veröffentlichte ein Teilnehmerprofil. Ein begründeter Löschantrag verlangt dessen Entfernung. Zwei weitere Verantwortliche kopierten es in durchsuchbare Verzeichnisse. Die Kontakte sind bekannt und die Benachrichtigung kostet wenig.
+question: Welchen weiteren Schritt verlangt Artikel 17 Absatz 2?
+options:
+- id: a
+  text: Löschung in jedem unabhängigen Verzeichnis garantieren.
+- id: b
+  text: Angemessene Schritte zur Unterrichtung der anderen Verantwortlichen einleiten.
+- id: c
+  text: Alle Mitteilungen dem betroffenen Teilnehmer überlassen.
+- id: d
+  text: Nur die Auftragsverarbeiter der Festivalwebsite informieren.
+explanation:
+  correct: Das Festival veröffentlichte die Daten. Teilen Sie den Verzeichnisbetreibern unter Berücksichtigung von Technik und Kosten den Löschwunsch zu Links und Kopien mit.
+  wrong:
+    a: Verlangt sind angemessene Maßnahmen, keine Garantie für das Handeln Dritter.
+    c: Der veröffentlichende Verantwortliche hat eine eigene Handlungspflicht.
+    d: Die eigenständigen Verzeichnisse sind hier die weiteren Verantwortlichen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -85,14 +85,14 @@ The GDPR recitals describe the problem in plain terms. They say the 1995 directi
 
 The European Commission makes the same point in its own summary. It calls the GDPR a vital step to reinforce people's fundamental rights in the digital era and to help businesses by making the rules clearer for companies and public bodies across the single market. The Commission adds that one EU law cuts fragmentation across national systems and reduces unnecessary administrative burden. That is the harmonisation argument in one sentence.
 
-For Vantage Group, the fragmentation is concrete. One Member State may require a controller to keep payroll records for a longer period under employment law. Another may allow deletion sooner. A third may impose a different rule for sickness data because it treats health data as a special category with national conditions. The payroll vendor cannot write one retention rule for the group unless the group first maps the national requirements and then applies the strictest applicable rule or separates the data by country. A regulation helps because it sets the same baseline in every Member State, but it does not remove national law entirely. The GDPR itself allows Member States to specify certain rules, especially in employment and health.
+For Vantage Group, the fragmentation is concrete. One Member State may require a controller to keep payroll records for a longer period under employment law. Another may allow deletion sooner. A third may impose a different rule for sickness data because it treats health data as a special category with national conditions. The payroll vendor should not assume that one retention period fits the group. The group must map the legal basis, required retention and any maximum period in each country, then use a common rule only if it satisfies all applicable requirements; otherwise it needs country-specific retention logic. A regulation helps because it sets the same baseline in every Member State, but it does not remove national law entirely. The GDPR itself allows Member States to specify certain rules, especially in employment and health.
 
 | Feature | Directive 95/46/EC | GDPR |
 |---|---|---|
 | Legal form | Directive, transposed by each Member State | Regulation, directly applicable |
 | Effect on national law | National implementing acts vary | Single text, with some Member State options |
 | Supervisory structure | National authorities plus Article 29 Working Party | National authorities plus EDPB and consistency mechanism |
-| Transfer rules | Prior authorisation and adequacy under the directive | Adequacy decisions, appropriate safeguards, derogations |
+| Transfer rules | Adequacy and limited derogations; some safeguards required national authorisation | Adequacy decisions, appropriate safeguards, derogations |
 | Enforcement | Left largely to national law | Administrative fines and a common enforcement framework |
 
 :::warning A directive is not a regulation
@@ -105,6 +105,6 @@ A directive binds Member States as to the result to be achieved and leaves the c
 
 :::exam-lens Separating the first generation of instruments
 
-This objective asks you to match each early instrument to its legal force and its organisation, and to explain why the directive produced divergent national rules. A scenario may ask whether the OECD guidelines bind a company, whether Convention 108 is EU law, whether Directive 95/46/EC applies directly, or why the EU moved from a directive to a regulation. Common confusions include treating the OECD guidelines as a treaty, treating Convention 108 as an EU instrument, thinking Directive 95/46/EC was directly applicable, and assuming the GDPR repealed Convention 108. A reliable test: if the instrument was a recommendation, it does not bind; if it came from the Council of Europe, it is not EU law; if it is a directive, look for national transposition; if it is a regulation, it applies directly.
+This objective asks you to match each early instrument to its legal force and its organisation, and to explain why the directive produced divergent national rules. Focus on each instrument’s legal force and organisation: the OECD guidelines are recommendations, Convention 108 belongs to the Council of Europe, Directive 95/46/EC required national transposition, and the GDPR applies directly. Common confusions include treating the OECD guidelines as a treaty, treating Convention 108 as an EU instrument, thinking Directive 95/46/EC was directly applicable, and assuming the GDPR repealed Convention 108. A reliable test: if the instrument was a recommendation, it does not bind; if it came from the Council of Europe, it is not EU law; if it is a directive, look for national transposition; if it is a regulation, it applies directly.
 
 :::

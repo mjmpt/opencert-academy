@@ -1,0 +1,38 @@
+id: cippe-q-0176
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: Two national authorities investigate a social platform whose processing affects people in both countries. One authority proposes that staff from both authorities take part in the same investigation.
+question: Does Article 62 permit this cooperation?
+options:
+- id: a
+  text: No. Each authority must conduct a separate investigation without staff from the other authority.
+- id: b
+  text: No. Only the European Data Protection Board may conduct a cross-border investigation.
+- id: c
+  text: Yes, but only after the controller agrees to the joint operation.
+- id: d
+  text: Yes. Joint investigations may involve staff from both authorities.
+answer:
+- d
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 62(1))
+  checked: '2027-01-01'
+  expect:
+  - conduct joint operations including joint investigations
+explanation:
+  correct: Article 62(1) authorises appropriate joint operations, including joint investigations and enforcement measures involving members or staff of other Member States' supervisory authorities.
+  wrong:
+    a: Article 62 expressly provides for joint operations; separate investigations are not the only permitted form.
+    b: The Board has a consistency role, but Article 62 assigns joint operations to supervisory authorities.
+    c: Article 62 does not make the controller's agreement a precondition for supervisory cooperation.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

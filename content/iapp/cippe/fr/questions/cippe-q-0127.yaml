@@ -1,0 +1,24 @@
+id: cippe-q-0127
+exam: cippe
+lang: fr
+scenario: Un opérateur télécom s'apprête à inscrire une nouvelle abonnée dans son annuaire public en ligne. Elle n'a pas été informée de l'usage de son inscription par les fonctions de recherche.
+question: Que doit garantir l'opérateur avant l'inscription ?
+options:
+- id: a
+  text: Il peut inscrire chaque abonné par défaut si le contrat mentionne l'annuaire.
+- id: b
+  text: Expliquer les finalités et les recherches possibles, puis laisser choisir sans frais les données à publier.
+- id: c
+  text: Il n'a besoin d'un consentement que pour la recherche inversée ; nom et numéro peuvent être inscrits sans choix.
+- id: d
+  text: Il peut facturer le retrait de l'entrée, car les modifications de l'annuaire entraînent des frais administratifs.
+explanation:
+  correct: L'article 12 exige une information préalable gratuite sur les finalités et les fonctions de recherche, ainsi qu'un choix gratuit d'inclusion, de correction ou de retrait des données.
+  wrong:
+    a: La mention de l'annuaire dans le contrat ne remplace ni l'information préalable ni le choix de l'abonnée.
+    c: Le choix de l'article 12 ne concerne pas seulement la recherche inversée ; il porte sur l'inscription et les données incluses.
+    d: La directive exige que l'inscription, la correction et le retrait d'un annuaire public soient gratuits.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

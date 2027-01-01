@@ -7,10 +7,10 @@ objective_ids: [cippe-5C]
 title: "Online behavioural targeting and ad tech"
 summary: "Explains how Article 5(3) of the ePrivacy Directive, the EDPB guidance on technical scope and social media targeting, and the GDPR profiling rules apply to cookies, SDKs and programmatic advertising, and where the consent chain breaks."
 sources:
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
-    expect: ["to store information or to gain access to information stored in the terminal equipment", "data relating to subscribers and users"]
+    expect: ["the gaining of access to information already stored", "data relating to subscribers and users"]
   - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
     checked: 2027-01-01
@@ -42,9 +42,9 @@ Wren News publishes a free news site supported by advertising. Its consent banne
 
 ## Where Article 5(3) starts
 
-Article 5(3) of the ePrivacy Directive is the entry point for cookies and similar technologies. Member States must ensure that storing information on, or gaining access to information held on, the terminal equipment of subscribers and users is permitted only where the person has received clear and comprehensive information about the purposes and has been offered the right to refuse. The rule also has a narrow exception for storage or access that is solely for carrying out the transmission of a communication, or strictly necessary for an information society service that the user has expressly asked for.
+Article 5(3) of the ePrivacy Directive is the entry point for cookies and similar technologies. Member States must ensure that storing information on, or gaining access to information held on, the terminal equipment of subscribers and users is allowed only after the subscriber or user has given consent after receiving clear and comprehensive information about the purposes. Consent is not required for storage or access solely to carry out the transmission of a communication, or where it is strictly necessary for the provider of an information society service explicitly requested by the subscriber or user.
 
-The rule is about the device, not only about personal data. The EDPB's Guidelines 2/2023 on the technical scope of Article 5(3) confirm that the provision reaches beyond HTTP cookies. Local storage, tracking pixels, software development kits, device identifiers and other means of reading or writing information on a phone, laptop or connected device can all fall within it. That matters for an ad tech audit: a team that inventories only browser cookies will miss the app SDK and the server side pixel.
+The rule is about the device, not only about personal data. The EDPB's Guidelines 2/2023 on the technical scope of Article 5(3) confirm that the provision reaches beyond HTTP cookies. Local storage, tracking pixels, software development kits, device identifiers and other means of reading or writing information on a phone, laptop or connected device can all fall within it. That matters for an ad tech audit: a team that inventories only browser cookies will miss the app SDK and tracking pixels.
 
 Where the information is personal data, the GDPR applies as well. Consent for non-essential storage or access must meet Article 4(11) and Article 7: freely given, specific, informed and unambiguous, shown by a clear affirmative action, demonstrable, and as easy to withdraw as to give. The banner is the interface, not the legal basis.
 
@@ -52,11 +52,11 @@ Where the information is personal data, the GDPR applies as well. Consent for no
 
 Programmatic advertising moves data through a chain of actors. A publisher sells space on its page. A consent management platform records the visitor's choices. A supply side platform packages the opportunity and sends a bid request to an ad exchange. Demand side platforms bid on behalf of advertisers, often using audience segments supplied by data management platforms. Measurement vendors count impressions and conversions. Each link may store or read information on the device, and each recipient that processes personal data needs a lawful basis and a transparent description.
 
-The chain breaks in predictable places. The banner asks for consent to the publisher's own cookies but the bid request goes to a dozen vendors that the visitor never saw. A tag fires before the consent platform returns a signal. A vendor appears in the bid stream but not in the vendor list shown in the banner. A withdrawal updates the publisher's cookie but not the identifiers already shared with partners. The app SDK tracks the advertising identifier while the website banner is the only consent surface. A new sub vendor is added to the stack without a new notice. Any of these turns a valid first layer into an invalid chain.
+Wren saw two unlisted recipients and an early bid request. Trace the identifier back to the device read. Verify the browser had no prior permission on file. If the advertising tag reads the cookie on that first visit, stop it before the next auction. Scrolling and continued reading cannot establish consent.
 
 ## Consent must name the scope of sharing
 
-Consent is specific. It must cover the purposes, the categories of data and the recipients or categories of recipients that the person is agreeing to. A vague line about partners is weak when the data flows to hundreds of companies for profiling, measurement and cross site tracking. Article 7(1) adds a record keeping duty: the controller must be able to show that the person consented. A useful record includes the banner version, the purposes and vendors shown, the timestamp, the language, the device and the choice made.
+Name every controller relying on the same consent. Show the data involved and let visitors choose separately for distinct purposes. A generic reference to partners leaves visitors guessing who will profile them. For Article 7(1), keep evidence of the choice, time, banner version, purposes and controllers shown. Minimise identifiers in the log.
 
 Withdrawal is part of the same duty. Article 7(3) requires withdrawal to be as easy as giving consent, and the person must be told about that right before consenting. For ad tech, withdrawal has to travel. If a visitor withdraws on Tuesday, the consent signal sent to every vendor on Wednesday should reflect that choice, and the publisher should be able to show which vendors received the update.
 
@@ -64,13 +64,13 @@ Withdrawal is part of the same duty. Article 7(3) requires withdrawal to be as e
 
 Social media adds a second layer of roles. An advertiser that uploads a customer list to build a custom audience is a controller for that list and for the targeting criteria it chooses. The platform is a controller for its own advertising system and, in the analysis of the EDPB's Guidelines 8/2020 about targeting social media users, the platform and the targeter can be joint controllers for the targeting operation. Joint controllership brings an Article 26 arrangement and transparency about who does what.
 
-Hashing email addresses before upload does not change the legal status of the list. A hash is pseudonymisation under Article 4(5) while the advertiser keeps the original addresses and the platform can match the hash to an account. The advertiser still needs a lawful basis for the upload, must inform customers under Articles 13 or 14, and must check that the audience criteria do not single out special categories of data. A lookalike audience built from customers who bought a health product can expand the reach of health related targeting beyond the people who gave consent for it.
+The platform can match hashed addresses to accounts, so the list remains personal data. Article 4(5) pseudonymisation also requires separate, protected additional information. Check the upload basis and notice under Articles 13 or 14. If a segment reveals health information, an Article 9 exception is also needed. Consent from existing customers cannot speak for people in a lookalike audience.
 
 ## Profiling and Article 22
 
 Profiling under Article 4(4) is automated processing that evaluates personal aspects of a person, such as interests, behaviour, location or preferences. Ad targeting is usually profiling. Article 22 is narrower: it shields a person from a decision made solely by automated means, profiling included, that produces legal effects or similarly significant consequences for them. Building an audience segment is not, by itself, an Article 22 decision. The EDPB guidance on automated decision-making and profiling examines that boundary.
 
-The boundary matters when the system starts deciding something for the person rather than describing them. An automated decision that sets a price, refuses an offer, blocks access or ranks someone in a way that determines a service can cross the threshold. Article 22(2) then permits the decision only where it is necessary for a contract, authorised by law or based on explicit consent. Article 22(3) requires safeguards, including human intervention, a chance to express a view and a route to contest the outcome. Article 22(4) restricts decisions based on special categories of data.
+A system that automatically denies access to an essential service can cross this threshold. For contractual necessity or explicit consent, Article 22(3) safeguards include the right to obtain human intervention, express a view and contest the decision. For authorisation by Union or Member State law, that law must provide safeguards under Article 22(2)(b). Article 22(4) further restricts decisions involving special categories.
 
 ## Checkpoints in the consent chain
 
@@ -89,9 +89,9 @@ The table turns the chain into audit checkpoints. Use it when a client asks wher
 ## Audit sequence for Wren News
 
 1. Inventory every tag, pixel, SDK and storage key on the site and in the app. Classify each as strictly necessary or non-essential, and record who receives the data.
-2. Test the first layer in a clean browser. Confirm that no non-essential tag fires before a choice, including tags loaded through the app SDK.
+2. Test a fresh browser profile and a fresh app installation separately. Verify that advertising cookies and SDK tracking stay off before consent and after refusal.
 3. Read the banner as a visitor would. Check whether information about purposes is clear, whether refusal is as easy as acceptance and whether any wording implies consent by scrolling.
-4. Compare the vendor list in the consent platform with the recipients seen in bid requests and server logs. Add missing recipients or block their tags.
+4. Block both unlisted recipients. Before allowing any traffic, verify roles, notices, legal bases and fresh consent wherever the existing choice falls short.
 5. Inspect the consent records. Confirm that the purposes, vendors, version and timestamp are stored and that the record can be linked to the signal sent downstream.
 6. Test withdrawal. Withdraw consent, then check that the signal changes for every vendor and that a later visit does not restore tracking by default.
 7. Review roles and contracts. Identify controller and joint controller relationships, put an Article 26 arrangement in place where needed and keep Article 28 terms for processors.
@@ -99,14 +99,14 @@ The table turns the chain into audit checkpoints. Use it when a client asks wher
 
 ## Where the chain most often fails
 
-:::warning Legitimate interest is not a key to the cookie jar
+:::warning Advertising cookies before consent
 
-Some consent banners offer a switch that lets the site rely on legitimate interests for advertising cookies instead of consent. That switch does not satisfy Article 5(3) of the ePrivacy Directive. The provision requires clear information and the right to refuse storage or access on the device, and the GDPR standard for consent applies where consent is the route. Article 6(1)(f) is a lawful basis for processing personal data after the device rule is satisfied; it cannot replace the device rule itself. Remove the switch, or limit it to processing that does not involve storage or access on the terminal equipment.
+Some consent banners offer a switch that lets the site rely on legitimate interests for advertising cookies instead of consent. That switch cannot replace consent required by Article 5(3) of the ePrivacy Directive. The provision requires consent after clear and comprehensive information about the purposes, except for its narrow transmission and strictly necessary service exceptions. The GDPR standard for consent applies where consent is the route. Article 6(1)(f) may be a lawful basis for later processing of personal data if its conditions are met, but it cannot replace required terminal-equipment consent. Remove the switch, or limit it to processing that does not involve storage or access on terminal equipment.
 
 :::
 
 :::exam-lens Separating device rules, data rules and decision rules
 
-This objective asks you to distinguish three layers. Article 5(3) ePrivacy governs access to the terminal equipment and requires information and a right to refuse, with a narrow strictly necessary exception. The GDPR governs the personal data that flows after that: lawful basis, transparency, roles and rights. Article 22 governs solely automated decisions with legal or similarly significant effects, which is a narrower category than profiling. Common confusions include limiting Article 5(3) to cookies, treating a legitimate interest switch as valid consent, ignoring SDKs and pixels, assuming the publisher's consent covers every downstream vendor, and treating every ad segment as an Article 22 decision. In a scenario, trace the data flow first, then test the consent at each link.
+This objective asks you to distinguish three layers. Article 5(3) ePrivacy governs access to terminal equipment and requires prior consent after clear and comprehensive information about the purposes, subject to narrow exceptions for transmission and a strictly necessary service explicitly requested by the user. The GDPR governs the personal data that flows after that: lawful basis, transparency, roles and rights. Article 22 governs solely automated decisions with legal or similarly significant effects, which is a narrower category than profiling. Common confusions include limiting Article 5(3) to cookies, treating a legitimate interest switch as valid consent, ignoring SDKs and pixels, assuming the publisher’s consent covers every downstream vendor, and treating every ad segment as an Article 22 decision. In a scenario, trace the data flow first, then test the consent at each link.
 
 :::

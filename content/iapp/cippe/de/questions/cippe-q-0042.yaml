@@ -5,7 +5,7 @@ scenario: "Eine Kundin einer Privatklinik verlangt die Löschung aller Unterlage
 question: "Was ist die beste Antwort der Klinik auf die Löschungsanfrage?"
 options:
 - id: a
-  text: "Erklären, dass die Unterlagen für die gesetzliche Frist aufbewahrt werden müssen, die Löschung also nicht greift, und alles außerhalb dieser Pflicht löschen."
+  text: "Die gesetzliche Aufbewahrung erklären und alles löschen, was nicht unter diese Pflicht fällt."
 - id: b
   text: "Die vollständige medizinische Akte sofort löschen, weil eine Löschungsanfrage der Patientin die gesetzlichen Pflichten der Klinik übergeht."
 - id: c

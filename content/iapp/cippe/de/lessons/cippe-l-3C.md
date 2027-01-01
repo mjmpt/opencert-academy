@@ -51,7 +51,7 @@ Artikel 13(3) und Artikel 14(4) behandeln einen Zweckwechsel. Will der Verantwor
 
 ## Zeitpunkt: wann die Informationen eintreffen müssen
 
-Bei der direkten Erhebung legt Artikel 13(1) den Zeitpunkt der Erhebung fest. Das Tablet von Caldera erhebt die Daten, wenn die Patientin sie eintippt, also gehört der Hinweis auf diesen Bildschirm, bevor die Patientin das Formular absendet.
+Bei der direkten Erhebung legt Artikel 13(1) den Zeitpunkt der Erhebung fest. Das Tablet von Caldera erhebt Daten, während die Patientin sie eintippt. Der Hinweis sollte daher verfügbar sein, bevor sie mit der Eingabe beginnt, oder im Erhebungsablauf, während sie jedes Feld ausfüllt.
 
 Bei der indirekten Erhebung nennt Artikel 14(3) drei Auslöser, und der Verantwortliche muss den frühesten einhalten, der einschlägig ist:
 
@@ -63,7 +63,7 @@ Der eine Monat in Artikel 14 ist eine Höchstgrenze, kein Anspruch. Der Leitfade
 
 ## Eine Auskunftsanfrage bearbeiten
 
-Das Recht auf Information ist eines der Rechte, die die Kommission für betroffene Personen auflistet. Fragt eine Person, welche Daten der Verantwortliche hat oder wie sie genutzt werden, regelt Artikel 12 das Verfahren. Der Leitfaden der EDSA für kleine Unternehmen formuliert die Kernpflicht klar: Ein Verantwortlicher muss Anfragen betroffener Personen beantworten und es ihnen leicht machen, ihre Rechte auszuüben.
+Das Recht auf Information ist eines der Rechte, die die Kommission für betroffene Personen auflistet. Fragt eine Person, welche personenbezogenen Daten der Verantwortliche hat oder wie er sie nutzt, ist dies in der Regel eine Auskunftsanfrage nach Artikel 15. Artikel 12 regelt die Antwort auf diese und andere Rechteanfragen. Der Leitfaden der EDSA für kleine Unternehmen formuliert die Kernpflicht klar: Ein Verantwortlicher muss Anfragen betroffener Personen beantworten und es ihnen leicht machen, ihre Rechte auszuüben.
 
 Der Verantwortliche muss unverzüglich antworten, spätestens einen Monat nach Eingang der Anfrage. Diese Frist kann um weitere zwei Monate verlängert werden, wenn die Komplexität und die Zahl der Anfragen es rechtfertigen, aber der Verantwortliche muss die Person innerhalb des ersten Monats informieren und die Gründe erläutern. Kam die Anfrage elektronisch, sollte die Antwort möglichst ebenfalls elektronisch erfolgen.
 
@@ -75,7 +75,7 @@ Entscheidet der Verantwortliche, nicht tätig zu werden, verlangt Artikel 12(4),
 
 Transparenz und Rechtsgrundlage sind getrennte Prüfungen, und ein Hinweis besteht nur die erste. Artikel 6(1) verlangt eine Rechtsgrundlage für die Verarbeitung: Einwilligung, Vertrag, rechtliche Verpflichtung, lebenswichtige Interessen, öffentliche Aufgabe oder berechtigte Interessen. Artikel 13(1)(c) verlangt dann, dass der Hinweis diese Grundlage nennt. Wer in einen Hinweis schreibt „Wir verarbeiten Ihre Daten, um unsere Dienste zu verbessern“, schafft damit keine Grundlage, und ein Marketing-Kontrollkästchen macht die Verarbeitung der zentralen Patientenakten der Klinik nicht rechtmäßig.
 
-Die Einwilligung hat eigene Bedingungen. Der Leitfaden der EDSA für kleine Unternehmen sagt, dass eine Einwilligung freiwillig, bestimmt, informiert und unmissverständlich sein muss und dass ein Verantwortlicher die passende Grundlage bestimmen muss, weil die Wahl die Rechte der Person beeinflusst. Das Recht, die Einwilligung nach Artikel 13(2)(c) zu widerrufen, besteht, wenn die Einwilligung die Grundlage ist, nicht als allgemeiner Ausweg. Ein Datenschutzhinweis, der berechtigte Interessen nennt, obwohl der eigentliche Zweck Direktmarketing an Patienten ist, oder der Einwilligung aufführt, obwohl die Patientin keine echte Wahl hat, beschreibt eine Grundlage, auf die sich die Organisation nicht stützen kann.
+Die Einwilligung hat eigene Bedingungen. Der Leitfaden der EDSA für kleine Unternehmen sagt, dass eine Einwilligung freiwillig, bestimmt, informiert und unmissverständlich sein muss und dass ein Verantwortlicher die passende Grundlage bestimmen muss, weil die Wahl die Rechte der Person beeinflusst. Das Recht, die Einwilligung nach Artikel 13(2)(c) zu widerrufen, besteht, wenn die Einwilligung die Grundlage ist, nicht als allgemeiner Ausweg. Auch wenn berechtigte Interessen eine gültige Grundlage nach der DSGVO für Direktmarketing sind, muss elektronisches Marketing zusätzlich die anwendbaren nationalen Vorschriften zur Umsetzung von Artikel 13 der ePrivacy-Richtlinie erfüllen. Artikel 21(2) gibt der Person ein uneingeschränktes Recht, Direktmarketing zu widersprechen. Eine Einwilligung aufzuführen, obwohl die Patientin keine echte Wahl hat, beschreibt ebenfalls eine Grundlage, auf die sich die Organisation nicht stützen kann.
 
 Die praktische Reihenfolge lautet: den Zweck festlegen, die Rechtsgrundlage wählen und dokumentieren, jede Bedingung nach Artikel 9 prüfen und dann den Hinweis so schreiben, dass er beschreibt, was tatsächlich geschieht. Ein zuerst geschriebener Hinweis, der später zur Rechtfertigung der Verarbeitung dient, ist eine häufige Audit-Feststellung, und meist kommt eine zweite Feststellung zum Verzeichnis der Verarbeitungstätigkeiten hinzu.
 
@@ -84,8 +84,8 @@ Die praktische Reihenfolge lautet: den Zweck festlegen, die Rechtsgrundlage wäh
 1. Jedes Feld auf dem Tablet und seinen Zweck auflisten. Name, Geburtsdatum und Versicherungsnummer dienen dem Termin und der Abrechnung; der Freitext zum Besuchsgrund kann Gesundheitsdaten nach Artikel 9 offenlegen.
 2. Die Rechtsgrundlage für jeden Zweck bestimmen. Termin und Abrechnung können auf Vertrag oder einer gesetzlichen Pflicht im Gesundheitsrecht beruhen; Marketing beruht auf Einwilligung oder berechtigten Interessen, und die Einwilligung für das Klinikmarketing muss von der Behandlung trennbar sein.
 3. Die Bedingung nach Artikel 9 für das Feld zum Besuchsgrund bestätigen. In einer Klinik ist das meist die Erbringung von Gesundheitsleistungen, nicht die Einwilligung.
-4. Den Hinweis nach Artikel 13 für den Zeitpunkt der Erhebung schreiben: Identität und Kontaktdaten des Verantwortlichen, Kontakt des DSB, Zwecke und Rechtsgrundlagen, Empfänger, Speicherkriterien, Rechte, Beschwerdeweg und das Recht auf Widerruf der Einwilligung, wenn eine Einwilligung genutzt wird.
-5. Den Hinweis vor dem Absenden auf den Bildschirm setzen, mit einem Link zum vollständigen Text und einer kurzen ersten Ebene, die den Verantwortlichen, die Zwecke und die Rechte nennt.
+4. Den Hinweis nach Artikel 13 für den Zeitpunkt der Erhebung schreiben: Identität und Kontaktdaten des Verantwortlichen, Kontakt des DSB soweit einschlägig, Zwecke und Rechtsgrundlagen, Empfänger, Speicherkriterien, Rechte, Beschwerdeweg und das Recht auf Widerruf der Einwilligung, wenn eine Einwilligung genutzt wird.
+5. Den Hinweis verfügbar machen, bevor die Patientin das erste Feld eingibt, oder jeweils am Erhebungsort anzeigen, mit einem Link zum vollständigen Text und einer kurzen ersten Ebene, die den Verantwortlichen, die Zwecke und die Rechte nennt.
 6. Die Entscheidung im Verzeichnis der Verarbeitungstätigkeiten festhalten und eine Überprüfung vormerken, wenn ein neuer Empfänger oder eine neue Übermittlung hinzukommt.
 
 Das Marketing-Kontrollkästchen bleibt, wird aber eine eigene Wahl mit eigenem Nachweis. Es ersetzt den Hinweis nicht und kann die zentrale Verarbeitung nicht rechtfertigen.

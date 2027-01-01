@@ -7,13 +7,13 @@ objective_ids:
 type: single
 difficulty_target: medium
 origin: ai-draft
-scenario: "A utility company uses smart meter readings to bill customers, as energy rules require. Its analytics team also uses the readings to flag households that run washing machines late at night, and the company sends those households a leaflet about a night tariff. The privacy notice mentions billing and service improvement. A customer complains that the company is watching the daily routine of the household."
+scenario: "A utility company uses smart meter readings to bill customers. Its notice explains that readings may also support tailored tariff recommendations, and the company has identified a lawful basis for that use. The analytics team reviews household-level, time-stamped readings to infer when a household runs appliances, then sends a night-tariff leaflet. A customer says the analysis of her household's routine is intrusive."
 question: "Which principle best explains why the company's use of the meter data may be a problem even though a lawful basis exists?"
 options:
 - id: a
   text: "Storage limitation, because the readings are only needed for billing and should be deleted once each bill is issued."
 - id: b
-  text: "Fairness, because the use may go beyond what customers would reasonably expect from a billing relationship."
+  text: "Fairness, because detailed inferences about household routines can be intrusive even with a lawful basis."
 - id: c
   text: "Data minimisation, because the meter readings are collected automatically without any manual input from the customer."
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "Article 5(1)(a) requires processing to be lawful, fair and transparent. Fairness looks at how the processing affects individuals and what they could reasonably expect. Using billing data to monitor a household's daily routine and market a tariff to it can be unfair even where the billing basis is valid."
+  correct: "Article 5(1)(a) requires processing to be lawful, fair and transparent. These are separate requirements. Even with notice and a lawful basis for tariff recommendations, analyzing fine-grained readings to infer household routines may be intrusive or unfair in context."
   wrong:
     a: "Storage limitation concerns how long data is kept. The scenario does not state a retention period, and the complaint is about how the readings are reused, not how long they are stored."
     c: "Minimisation concerns whether the data is adequate and necessary. The readings are needed for billing. The issue is how they are reused, not how they are collected."

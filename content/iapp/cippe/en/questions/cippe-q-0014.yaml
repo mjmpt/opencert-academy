@@ -21,18 +21,17 @@ options:
 answer:
 - c
 explanation:
-  correct: "Article 5(3) of the ePrivacy Directive requires information and the right to refuse when a site stores or accesses information on a user's terminal equipment, which is the rule behind cookie consent. The GDPR applies alongside it to the processing of personal data, including lawful basis, transparency and rights."
+  correct: "Article 5(3) generally requires the user's consent, after clear and comprehensive information, before storing or accessing information on terminal equipment. It excludes storage or access solely to transmit a communication and what is strictly necessary to provide a service the user explicitly requested. The GDPR applies to associated personal data processing, including lawful basis, transparency and rights."
   wrong:
     a: "The GDPR did not replace the ePrivacy Directive. Article 95 of the GDPR confirms that the two instruments operate together, with the GDPR not adding obligations where specific ePrivacy obligations with the same objective apply."
     b: "The GDPR has a role once personal data is processed through cookies, for example for analytics. It supplies the general rules on lawful basis, transparency and data subject rights."
     d: "Cookie identifiers and online identifiers can relate to an identifiable person, so they can be personal data. The GDPR applies to that processing, alongside the ePrivacy rule for terminal equipment."
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
-  title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
+  title: Consolidated Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
   checked: '2027-01-01'
   expect:
-  - to store information or to gain access to information stored in the terminal equipment
-  - confidentiality of the communications
+  - only allowed on condition that the subscriber or user concerned has given his or her consent
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
   checked: '2027-01-01'

@@ -1,0 +1,24 @@
+id: cippe-q-0171
+exam: cippe
+lang: de
+scenario: Die zuständige Polizeibehörde eines Mitgliedstaats nutzt identifizierbare Vorgangsakten ausschließlich zur Untersuchung mutmaßlicher Straftaten nach nationalem Recht.
+question: Wie gilt der sachliche Anwendungsbereich der DSGVO für diese Verarbeitung?
+options:
+- id: a
+  text: Die DSGVO gilt, weil die Polizeibehörde in einem Mitgliedstaat niedergelassen ist.
+- id: b
+  text: Die Verarbeitung fällt aus jedem EU-Datenschutzrecht heraus, weil Ermittlungen ausgenommen sind.
+- id: c
+  text: Die DSGVO gilt nicht, weil Polizeidaten nie personenbezogen sein können.
+- id: d
+  text: Diese Ermittlung fällt unter die JI-Richtlinie statt unter die DSGVO.
+explanation:
+  correct: Artikel 2 Absatz 2 Buchstabe d nimmt Verarbeitungen zuständiger Behörden zur Verhütung, Ermittlung, Aufdeckung oder Verfolgung von Straftaten von der Verordnung aus; dafür gilt Richtlinie 2016/680.
+  wrong:
+    a: Der Sitz der Behörde hebt die zweckbezogene Ausnahme in Artikel 2 Absatz 2 Buchstabe d nicht auf.
+    b: Der Ausschluss aus der DSGVO bedeutet nicht, dass kein EU-Datenschutzrecht gilt; maßgeblich ist Richtlinie 2016/680.
+    c: Die Ausnahme betrifft das anwendbare Regelwerk, nicht die Frage, ob Polizeidaten Personen identifizieren.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

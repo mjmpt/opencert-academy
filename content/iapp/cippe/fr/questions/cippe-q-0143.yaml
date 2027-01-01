@@ -1,0 +1,24 @@
+id: cippe-q-0143
+exam: cippe
+lang: fr
+scenario: Une banque transmet des relevés d’opérations à l’autorité nationale de contrôle en vertu d’une loi, en réponse à une enquête précise sur un compte précis. Son registre de traitement comporte un champ « destinataires ».
+question: Comment l’article 4(9) qualifie-t-il l’autorité dans cette communication ?
+options:
+- id: a
+  text: L’autorité est toujours un destinataire, car elle reçoit des informations sur une personne.
+- id: b
+  text: Aucune autorité publique ne peut jamais être un destinataire au sens du RGPD.
+- id: c
+  text: Le terme destinataire vise seulement les organisations privées, pas les personnes physiques.
+- id: d
+  text: Cette enquête légale précise relève de l’exception à la définition.
+explanation:
+  correct: L’article 4(9) exclut de la définition les autorités publiques qui peuvent recevoir des données en vertu du droit de l’Union ou d’un État membre dans le cadre d’une enquête particulière. Cette exception est limitée. Elle ne signifie pas que les autorités ne sont jamais destinataires.
+  wrong:
+    a: Le texte prévoit une exception précise pour certaines enquêtes d’autorités publiques.
+    b: L’exception ne couvre pas toute communication à une autorité publique.
+    c: La définition inclut les personnes physiques, les organisations et les autorités.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

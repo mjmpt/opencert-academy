@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Alle Akten unbegrenzt behalten, wenn der Beschäftigte im Austrittsgespräch ein Einwilligungsformular unterschreibt."
 - id: c
-  text: "Unterlagenspezifische Aufbewahrungsauslöser festlegen, nur das behalten, was ein gesetzliches Minimum oder ein laufender Anspruch verlangt, und den Rest löschen oder anonymisieren."
+  text: "Fristen je Aktenart festlegen, gesetzliche Mindestbestände und Unterlagen zu laufenden Ansprüchen behalten, den Rest löschen oder anonymisieren."
 - id: d
   text: "Alle HR-Unterlagen sofort mit Ende der Beschäftigung vernichten, einschließlich Entgelt- und Steuerunterlagen."
 explanation:

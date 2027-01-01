@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Accepter les mesures du contrat standard du fournisseur, car un sous-traitant porte l'obligation de l'article 32 pour les systèmes hébergés."
 - id: d
-  text: "Peser les mesures au regard de l'état de l'art, du coût, de la nature, de la portée, du contexte, des finalités et de la probabilité et de la gravité du risque pour les personnes."
+  text: "Évaluer les mesures au regard de l'état de l'art et du coût, selon la nature, la portée, le contexte, les finalités et la probabilité et la gravité du risque."
 explanation:
   correct: "L'article 32(1) fixe une norme d'adéquation plutôt qu'une liste universelle de produits. Le responsable du traitement et le sous-traitant pèsent l'état de l'art, les coûts de mise en œuvre, la nature, la portée, le contexte et les finalités du traitement, ainsi que la probabilité et la gravité du risque pour les personnes. Un petit groupe de cliniques n'a pas à égaler le matériel d'une banque si les mesures choisies sont appropriées à son propre risque."
   wrong:

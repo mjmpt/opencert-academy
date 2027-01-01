@@ -1,0 +1,38 @@
+id: cippe-q-0180
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-5B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A transport operator plans continuous video surveillance of identifiable passengers throughout a large network of public station concourses. Cameras will record no sound and footage will be overwritten after one day.
+question: Which fact triggers the specific DPIA requirement in Article 35(3)(c)?
+options:
+- id: a
+  text: The decision to overwrite recordings after just one day.
+- id: b
+  text: The operator’s use of cameras without sound.
+- id: c
+  text: Systematic large-scale monitoring of public areas.
+- id: d
+  text: The commercial status of the transport operator.
+answer:
+- c
+explanation:
+  correct: Continuous coverage across the station network meets the scale, systematic observation and public accessibility criteria. Complete the DPIA before recording.
+  wrong:
+    a: Short retention limits exposure without removing the stated trigger.
+    b: The provision does not depend on audio capture.
+    d: The trigger concerns the monitoring activity regardless of commercial status.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 35(3)(c) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - systematic monitoring of a publicly accessible area on a large scale
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

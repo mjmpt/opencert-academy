@@ -11,10 +11,10 @@ sources:
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
     checked: 2027-01-01
     expect: ["processed lawfully, fairly and in a transparent manner", "adequate, relevant and limited to what is necessary", "a data protection impact assessment"]
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
-    expect: ["confidentiality of the communications", "to store information or to gain access to information stored in the terminal equipment", "traffic data"]
+    expect: ["confidentiality of the communications", "the gaining of access to information already stored", "traffic data"]
   - url: https://www.edpb.europa.eu/sme/be-compliant/secure-personal-data_en
     title: "Secure personal data, EDPB data protection guide for small business"
     checked: 2027-01-01
@@ -36,19 +36,19 @@ Halden Manufacturing runs three plants and a shared service centre. After a near
 
 Security monitoring exists to detect a defined risk: data leaving the network, malware, unauthorised access, misuse of privileged accounts or theft of designs and customer lists. A data loss prevention tool can serve that purpose well when its rules match the risk and its output goes to a named investigator. The same tool becomes surveillance when it records everything, keeps content indefinitely and feeds performance reviews.
 
-The GDPR principles in Article 5 set the frame. Personal data must be processed lawfully, fairly and in a transparent manner. It must be collected for specified, explicit and legitimate purposes, limited to what is necessary, kept only as long as needed and protected with appropriate security. Fairness is the principle that fails first in monitoring projects, because employees often learn about a tool from a colleague rather than from their employer.
+Article 5 requires lawful, fair and transparent processing. Specify a legitimate purpose, keep records accurate, limit collection and retention, and protect the data. A hidden change in what the tool records can undermine both fairness and transparency.
 
 Function creep is the practical risk. A rule built to catch a leaked price list starts flagging union newsletters. A screenshot captured on a fraud alert ends up in a disciplinary file about attendance. The organisation should write down the permitted uses of monitoring data and make a second use require a fresh assessment, not a quiet change to the tool configuration.
 
 ## Legal bases for monitoring
 
-Employee consent is rarely a reliable basis for monitoring. The Commission's guidance names the employer and employee relationship as an example of a clear imbalance, and the EDPB small business guide says employees are in principle not in a position to freely provide consent to their employer's processing. A consent form attached to a laptop rollout does not fix that problem.
+Can staff refuse without losing access to the equipment they need for work? If the answer is no, the signature on the laptop receipt cannot demonstrate free consent to monitoring under Articles 4(11) and 7.
 
 For a private employer, legitimate interests under Article 6(1)(f) is the usual basis. It needs a documented assessment. The interest must be real and lawful, such as protecting intellectual property or preventing fraud. The processing must be necessary, which means a less intrusive control will not do the job. The balancing step must weigh the employee's reasonable expectations, the sensitivity of the data, the scope and duration of monitoring, and the consequences for the employee.
 
 Legal obligation under Article 6(1)(c) can cover logging required by sector rules, such as records that a regulated firm must keep or safety checks required in a plant. Identify the specific law and the record it demands. Contract under Article 6(1)(b) rarely fits monitoring, because watching an employee is not necessary to perform the employment contract. Public sector employers may rely on public task under Article 6(1)(e) where the law provides for it.
 
-Special category data can appear in monitoring output. A screenshot may show a medical appointment, a religious observance or a trade union message. A DLP alert may quote a customer's health information. Avoid capturing that material where possible, and do not process it further without an Article 9 condition. The safest design keeps content out of the log unless an alert is confirmed.
+A screenshot can reveal a medical appointment or trade union membership. Collection itself is processing. Exclude such content unless the employer has both an Article 6 basis and an applicable Article 9 condition before collection.
 
 ## Proportionality in practice: designing the control
 
@@ -71,15 +71,15 @@ Access design matters as much as data collection. Name the investigators, limit 
 
 The ePrivacy Directive adds a separate rule for communications. Article 5 requires Member States to ensure that communications and related traffic data on public communications networks and publicly available electronic communications services stay confidential. It prohibits listening, tapping, storage or other interception or surveillance of communications and related traffic data by anyone other than the users, without the users' consent, except where legally authorised in accordance with Article 15(1).
 
-Whether an employer's own email and telephony systems fall inside that provider relationship depends on the national law that transposed the directive. Many Member States apply confidentiality rules to employer communications as well. Do not assume that ownership of the mail server gives the employer a free hand to read mailboxes. Check the national implementing law and any sector rules before monitoring email content, call recordings or messaging traffic.
+Check whether the employer provides a publicly available service, how national law protects workplace communications and which sector rules apply. Owning the mail server does not by itself authorise reading mailboxes.
 
-Article 5(3) of the directive covers storing information or gaining access to information stored in terminal equipment, such as a laptop, phone or shop floor terminal. A device management agent, a browser extension or a local cache can fall within that rule, which requires clear and comprehensive information and the right to refuse, except for storage strictly necessary to transmit a communication or provide a service explicitly requested by the user. Deploying an agent on employee devices therefore needs both a GDPR basis and a check of the terminal equipment rule.
+Article 5(3) of the directive covers storing information or gaining access to information stored in terminal equipment, such as a laptop, phone or shop floor terminal. A device management agent, a browser extension or a local cache can fall within that rule. Storage or access is allowed only after the user has given consent and received clear and comprehensive information about the purposes, except where it is solely for transmitting a communication or strictly necessary for a service explicitly requested by the user. Deploying an agent on employee devices therefore needs both a GDPR basis and a check of the terminal equipment rule.
 
 Article 15(1) allows Member States to adopt legislative measures that restrict the scope of the confidentiality rule when the restriction is necessary, appropriate and proportionate in a democratic society to safeguard national security, defence, public security, or the prevention, investigation, detection and prosecution of criminal offences. National law varies. For an employer, the practical question is whether national employment or communications law permits the specific monitoring, and what consultation or approval it requires.
 
 ## Telling employees what happens
 
-Transparency is not a page on the intranet that nobody reads. Employees need to understand what is monitored, why, how the data is used, who can see it and how long it is kept. Article 13 of the GDPR sets the content for data collected from the person: the identity of the controller, the purposes and legal basis, recipients, retention, rights, and any automated decision-making. Article 14 adds the categories of personal data and the source when data comes from someone else. Article 5(1)(a) adds the fairness standard, which means the notice should be intelligible to the people it affects.
+Under Articles 12 and 13, explain in clear language what is monitored, by whom, why, on what basis and for how long. Include recipients, rights and any applicable information about automated decisions under Article 22. For data from other sources, check Article 14, including data categories and origin.
 
 A workable notice answers concrete questions. Is email content read, or only attachments that trigger a rule? Does the tool record every website, or only blocked categories? Can a manager see an individual's alert history? What happens if an alert is a false positive? Who decides whether an alert goes to HR? Employees should also know how to ask for access to their data and how to complain.
 
@@ -102,7 +102,7 @@ The assessment should cover the following sequence:
 7. Define safeguards: access roles, review, retention, transparency, training and a complaint route.
 8. Record the decision, the approver, the consultation outcome and a review date.
 
-If the assessment leaves a residual high risk that safeguards cannot reduce, Article 36 requires prior consultation with the supervisory authority before processing starts. That step is rare, but the assessment should state explicitly whether the residual risk is acceptable.
+Seek the advice of the DPO if one has been designated. If a high risk remains despite the planned measures, consult the supervisory authority under Article 36 before starting the processing.
 
 ## Handling alerts and investigations
 
@@ -116,7 +116,7 @@ Finally, review the monitoring every year. Look at the rules that fired, the fal
 
 :::exam-lens Separating security monitoring from surveillance
 
-This objective asks you to separate a security control from workplace surveillance and to name the instrument that governs each layer. The GDPR covers the processing of employee personal data: purpose, legal basis, proportionality, transparency and impact assessment. The ePrivacy Directive and its national implementation cover confidentiality of communications and access to terminal equipment. Article 88 and national employment law add workplace-specific conditions and consultation rights. Common confusions are assuming the employer owns the mail server and can read everything, treating consent as the usual basis, calling a tool proportionate because it is security, and forgetting that a screenshot can contain a third party's special category data. A scenario may ask for the first missing step, which is usually a documented purpose and proportionality test before the tool goes live.
+Halden should first test whether blocking unapproved USB devices stops the identified leak. Use a dummy design file. Verify that copying fails, an authorised investigator receives only the necessary metadata and no screenshot is stored. If that works, the USB incident alone does not justify scanning everyone’s mail or taking screenshots.
 
 :::
 

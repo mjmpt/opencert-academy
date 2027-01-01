@@ -1,0 +1,24 @@
+id: cippe-q-0167
+exam: cippe
+lang: de
+scenario: Eine Reiseplattform erhebt Daten direkt und übermittelt sie mit Standardklauseln nach Artikel 46 in ein Land ohne Angemessenheitsbeschluss. Der Hinweis nennt Zielstaat, fehlende Angemessenheit und Klauseln. Kunden finden die Garantien nicht und können keine Kopie anfordern.
+question: Was sollte die Plattform im Hinweis ergänzen?
+options:
+- id: a
+  text: Den internen Prüfplan des Datenimporteurs.
+- id: b
+  text: Einen Zugang zu den Garantien oder eine Möglichkeit, sie anzufordern.
+- id: c
+  text: Eine Übersicht des Übermittlungsvolumens im Vorjahr.
+- id: d
+  text: Eine Bestätigung der Unterzeichnung der Klauseln durch den Exporteur.
+explanation:
+  correct: Artikel 13 Absatz 1 Buchstabe f verlangt Angaben zum Erhalt einer Kopie oder zum Fundort der Garantien. Eine erreichbare Kontaktadresse kann diese Lücke schließen.
+  wrong:
+    a: Ein Prüfplan eröffnet keinen Zugang zu den Garantien.
+    c: Die Mengen beschreiben den Umfang, eröffnen aber keinen Zugang zu den Bedingungen.
+    d: Die Unterschriftsbestätigung zeigt den Kunden weiterhin keinen Zugangsweg.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

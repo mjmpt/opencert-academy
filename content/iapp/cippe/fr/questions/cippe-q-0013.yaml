@@ -7,13 +7,13 @@ options:
 - id: a
   text: "L’entreprise traite la divulgation au titre de la LED parce que la demande concerne une enquête pénale."
 - id: b
-  text: "L’entreprise gère sa divulgation au titre du RGPD ; l’autorité de police est liée par la LED."
+  text: "L’entreprise applique le RGPD à sa divulgation ; la police applique le droit national mettant en œuvre la LED."
 - id: c
   text: "Aucun instrument ne s’applique parce que la demande vient d’une autorité publique."
 - id: d
   text: "L’entreprise doit refuser toute divulgation parce que la LED interdit la coopération avec le secteur privé."
 explanation:
-  correct: "La directive sur la protection des données en matière pénale s’applique aux autorités compétentes lorsqu’elles traitent des données à caractère personnel à des fins de justice pénale. L’entreprise privée n’est pas une autorité compétente, donc son propre traitement de la demande relève du RGPD, tandis que l’utilisation des données par l’unité de police est régie par la LED par le droit national."
+  correct: "La directive sur la protection des données en matière pénale s’applique aux autorités compétentes qui traitent des données à des fins répressives. L’entreprise privée n’est pas une telle autorité, elle évalue donc sa divulgation au titre du RGPD. La police applique le droit national mettant en œuvre la LED à son utilisation des données."
   wrong:
     a: "L’entreprise n’est pas une autorité compétente traitant à des fins de justice pénale. La LED lie l’autorité de police, pas l’entreprise privée qui traite la demande."
     c: "Une demande d’une autorité publique ne retire pas le traitement du champ du droit de la protection des données. L’entreprise a encore besoin d’une base juridique au titre du RGPD pour la divulgation."

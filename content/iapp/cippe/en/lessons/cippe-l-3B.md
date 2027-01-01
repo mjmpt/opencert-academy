@@ -23,6 +23,14 @@ sources:
     title: "Process personal data lawfully, EDPB data protection guide for small business"
     checked: 2027-01-01
     expect: ["consent must be free, specific, informed and unambiguous", "the right to portability only applies when the legal basis is consent or a contract"]
+  - url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
+    title: "Guidelines 05/2020 on consent under Regulation 2016/679, EDPB"
+    checked: 2027-01-01
+    expect: ["guidelines 05/2020 on consent under regulation 2016/679"]
+  - url: https://www.edpb.europa.eu/documents/guidelines/guidelines-22019-on-the-processing-of-personal-data-under-article-61b-gdpr-in_en
+    title: "Guidelines 2/2019 on contractual necessity for online services, EDPB"
+    checked: 2027-01-01
+    expect: ["guidelines 2/2019"]
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }
@@ -32,7 +40,7 @@ origin: ai-draft
 
 :::brief Harbour Fitness app relaunch
 
-Harbour Fitness runs 22 gyms and a membership app. The app stores member names, payment details, class bookings and entry logs. For the relaunch, the product team wants to send class recommendations by email, add a sleep tracking feature that members may switch on, and share anonymised visit totals with a city planning team. The team asks the privacy lead to sign off a single basis for the whole app. The lead explains that each use needs its own answer, and that the basis chosen changes what members can demand later.
+Harbour Fitness runs 22 gyms and a membership app. The app stores member names, payment details, class bookings and entry logs. For the relaunch, the product team wants to send class recommendations by email, add a sleep tracking feature that members may switch on, and share anonymised visit totals with a city planning team. The team asks the privacy lead to sign off a single basis for the whole app. The lead explains that each use needs its own answer, and that the basis chosen changes what members can demand later. Genuinely anonymous totals fall outside the GDPR; the team must verify that individuals cannot be identified, including by combining the totals with other information.
 
 :::
 
@@ -40,7 +48,7 @@ Harbour Fitness runs 22 gyms and a membership app. The app stores member names, 
 
 Article 6(1) states the rule: processing is lawful only where at least one of the six bases applies, and only as far as that basis reaches. The EDPB topic page makes the same point in plain terms: an organisation has to name a legal basis under the GDPR before it starts processing people's data, and the GDPR sets out six legal bases. The six are consent, performance of a contract, legal obligation, vital interests, public task and legitimate interests.
 
-A controller does not pick a favourite basis for the organisation. It picks a basis for each processing purpose. The membership contract may cover billing and class bookings. It does not automatically cover marketing emails, sleep data or a research export. Treating one basis as the answer for every use in a product is the most common design error in a privacy review.
+A controller does not pick a favourite basis for the organisation. It picks a basis for each processing purpose. The membership contract may cover billing and class bookings. It does not automatically cover marketing emails, sleep data or a research export. Treating one basis as the answer for every use in a product is a common design error in a privacy review.
 
 The choice must be made before processing starts, and it must be documented. A basis invented after a complaint is weak evidence, and a basis that changes without a change in the facts is difficult to defend.
 
@@ -61,7 +69,7 @@ The table is a starting point, not a decision. The next four sections explain th
 
 Consent under the GDPR must be freely given, specific, informed and unambiguous, expressed by a statement or a clear affirmative action. The EDPB small business guide uses those four words as the test. Pre-ticked boxes fail. Silence fails. A general acceptance buried in the terms of service fails for anything that is not necessary to the service.
 
-Free means the person can refuse or withdraw without a penalty. An employer asking staff to consent to monitoring sits in a clear imbalance, and the guide treats that as a reason consent is usually not available. A gym asking members to consent to sleep tracking is in a better position, because the feature is optional and the member can decline and still train.
+Free means the person can refuse or withdraw without a penalty. An employer asking staff to consent to monitoring sits in a clear imbalance, and the guide treats that as a reason consent is usually not available. A gym asking members to consent to sleep tracking is in a better position, because the feature is optional and the member can decline and still train. If the feature processes health data, the controller also needs an Article 9 condition.
 
 Specific means the request names the purpose. If the purpose changes, the controller asks again. The EDPB guide gives a streaming service example: collecting viewing data to recommend programmes does not cover sharing that data with third parties for targeted advertising, so the service needs fresh consent for the new purpose.
 
@@ -79,7 +87,7 @@ Article 6(1)(b) covers processing necessary to perform a contract with the data 
 
 The EDPB Guidelines 2/2019 on Article 6(1)(b) address online services directly. The test is necessity, not usefulness: the controller must be able to show that it cannot deliver the service without the data. The guidelines warn against using the contract to expand the categories of data or the types of processing, and they give examples of purposes that fall outside the contract basis, including marketing, fraud prevention and targeted advertising. Those purposes need consent or legitimate interests.
 
-For Harbour Fitness, the contract basis covers the membership, billing and class bookings. It does not cover the recommendation emails, the sleep feature or the city planning export. The product team's request for one basis for the app fails at this point.
+For Harbour Fitness, the contract basis covers the membership, billing and class bookings. It does not cover the recommendation emails, the sleep feature or the city planning export. For electronic marketing, the applicable national rules implementing the ePrivacy Directive may impose separate conditions; a GDPR basis does not displace them. The product team's request for one basis for the app fails at this point.
 
 ## Legal obligation and public task: the law carries the weight
 
@@ -105,12 +113,12 @@ The basis is not a label that can be swapped quietly. Each basis carries differe
 
 | Change | What the controller must do |
 |---|---|
-| Consent to legitimate interests | Check that the new basis passes the balancing test, tell the person before the change, and stop on objection unless compelling legitimate grounds override it |
+| Consent to another basis | Do not switch silently or use a new basis to sidestep withdrawal. If an independently justified basis supports continued processing, explain the change under Articles 13 or 14 and stop the operation that relied on consent when consent is withdrawn |
 | Contract to consent | Ask for consent for the new purpose; existing contract data can continue under the contract only for contract purposes |
 | Legitimate interests to contract | Recheck necessity; the data must be needed to deliver the contract |
 | Any basis to legal obligation | Identify the legal provision and confirm that it binds the controller |
 
-The consequences also affect rights. The EDPB small business guide notes that the right to portability applies only where the basis is consent or a contract. The right to object applies to legitimate interests and public task processing. A person who is told the basis is legitimate interests can object, and the controller must stop unless it can show compelling grounds.
+The consequences also affect rights. Article 20 portability applies only to data the person has provided, where processing is automated and based on consent or contract. The right to object applies to processing based on legitimate interests or public task, on grounds relating to the person's particular situation; the controller must stop unless it shows compelling legitimate grounds or needs the data for legal claims. A person can object at any time to processing for direct marketing.
 
 A change of basis is sometimes necessary, for example when a product moves from a contract basis to a legitimate interests basis for fraud checks. The controller should record the reason, update the notice, and check that the new basis is not being used to keep data that the old basis would have required it to delete.
 

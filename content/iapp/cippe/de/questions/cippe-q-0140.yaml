@@ -1,0 +1,24 @@
+id: cippe-q-0140
+exam: cippe
+lang: de
+scenario: Eine Wellness-App speichert das Symptomtagebuch einer Nutzerin und einen daraus errechneten Gesundheitsrisikowert. Das Konto ist mit ihrem Namen verknüpft, aber keine medizinische Fachkraft hat den Wert geprüft.
+question: Wie muss die Plattform den Wert behandeln?
+options:
+- id: a
+  text: Als gewöhnliches Profildatum, bis eine Ärztin die Erkrankung bestätigt.
+- id: b
+  text: Als anonyme Daten, weil der Wert eine Wahrscheinlichkeit und keine Gewissheit ausdrückt.
+- id: c
+  text: Als Daten einer besonderen Kategorie nur dann, wenn der Wert eine formelle Diagnose enthält.
+- id: d
+  text: 'Gesundheitsdaten: Der Wert ist ihr zugeordnet und offenbart ihren Gesundheitszustand.'
+explanation:
+  correct: Artikel 4 Nummer 15 erfasst personenbezogene Daten zur körperlichen oder geistigen Gesundheit. Ein verknüpftes Symptomtagebuch und ein Wert, der den Gesundheitszustand erkennen lässt, bleiben Gesundheitsdaten, auch ohne ärztliche Diagnose.
+  wrong:
+    a: Die rechtliche Einordnung hängt nicht davon ab, ob eine Ärztin eine Diagnose bestätigt.
+    b: Ein einer Person zugeordneter Wahrscheinlichkeitswert ist deshalb nicht anonym.
+    c: Gesundheitsdaten können den Gesundheitszustand auch ohne formelle Diagnose erkennen lassen.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

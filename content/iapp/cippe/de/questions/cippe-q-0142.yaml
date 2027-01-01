@@ -1,0 +1,24 @@
+id: cippe-q-0142
+exam: cippe
+lang: de
+scenario: Ein städtisches Gesundheitsamt will Diagnosedaten von Einwohnern zusammenführen, um bei einer Hitzewarnung mobile Kliniken einzusetzen. Die Leitung verweist auf den öffentlichen Nutzen, hat aber kein Unions- oder Mitgliedstaatengesetz gefunden, das diese Nutzung erlaubt.
+question: Was muss das Amt nach Artikel 9 Absatz 2 Buchstabe g nachweisen?
+options:
+- id: a
+  text: Ein Zweck im öffentlichen Interesse genügt, wenn eine Behörde den Dienst betreibt.
+- id: b
+  text: Verhältnismäßiges EU- oder nationales Recht, Garantien und ein erhebliches öffentliches Interesse.
+- id: c
+  text: Ein allgemeiner Hinweis und eine Abwägung nach Artikel 6 Absatz 1 Buchstabe f, ohne besondere gesetzliche Erlaubnis.
+- id: d
+  text: Eine interne Dienstanweisung, sofern die Datensätze in Behördensystemen bleiben.
+explanation:
+  correct: Artikel 9 Absatz 2 Buchstabe g verlangt ein erhebliches öffentliches Interesse auf Grundlage von Unions- oder Mitgliedstaatenrecht. Das Gesetz muss verhältnismäßig sein, den Wesensgehalt des Datenschutzrechts wahren und geeignete Garantien vorsehen. Ein allgemeiner öffentlicher Nutzen reicht nicht.
+  wrong:
+    a: Auch eine Behörde braucht für Daten besonderer Kategorien eine Bedingung nach Artikel 9 Absatz 2.
+    c: Ein Hinweis und eine Abwägung berechtigter Interessen ersetzen nicht die erforderliche Bedingung nach Artikel 9.
+    d: Die Speicherung in Behördensystemen ersetzt weder eine gesetzliche Erlaubnis noch die Garantien.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

@@ -1,7 +1,7 @@
 id: cippe-q-0124
 exam: cippe
 lang: fr
-scenario: "Une société européenne de commerce électronique téléverse une liste hachée de 20,000 adresses e-mail de clients sur une plateforme de médias sociaux pour constituer une audience personnalisée en vue d'une vente d'été. Les clients ont été informés de la prospection par e-mail dans l'information sur la protection des données, mais pas du partage de données avec la plateforme."
+scenario: "Une société européenne de commerce électronique téléverse une liste hachée de 20 000 adresses e-mail de clients sur une plateforme de médias sociaux pour constituer une audience personnalisée en vue d'une vente d'été. Les clients ont été informés de la prospection par e-mail dans l'information sur la protection des données, mais pas du partage de données avec la plateforme."
 question: "Quelle affirmation est correcte ?"
 options:
 - id: a
@@ -9,7 +9,7 @@ options:
 - id: b
   text: "La plateforme est seule responsable du traitement pour l'audience et porte toutes les obligations de transparence envers les clients."
 - id: c
-  text: "La liste hachée reste une donnée à caractère personnel, et la société a encore besoin d'une base, d'une information et d'une analyse des rôles."
+  text: "La liste hachée reste personnelle ; la société doit justifier sa base, informer les clients et analyser les rôles."
 - id: d
   text: "Les audiences personnalisées sont exemptées de consentement parce que la plateforme associe les enregistrements dans son propre système."
 explanation:

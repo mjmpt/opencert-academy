@@ -12,7 +12,7 @@ status: published
 
 :::brief Harbor Bank: Stimmbiometrie und Kreditbewertung
 
-Harbor Bank plant, Identitätsprüfungen in der Filiale durch Stimmbiometrie zu ersetzen und Kreditantragsteller mit einem automatisierten Modell zu bewerten, das einen Antrag ohne menschliche Prüfung ablehnen kann. Die Compliance-Managerin stellt vier Fragen: Ist eine Datenschutz-Folgenabschätzung erforderlich, darf die Bank starten, wenn das Restrisiko hoch bleibt, muss ein Datenschutzbeauftragter benannt werden, und welche Aufzeichnungen müssen für die Aufsicht geführt werden. Jede Frage hat ihren eigenen Auslöser und ihr eigenes Ergebnis.
+Die landesweite Kreditvergabe und Identitätsprüfung gehören zu den Kerntätigkeiten der Harbor Bank. Sie will Millionen Kunden anhand ihres Stimmprofils eindeutig identifizieren und Einkommen, Schulden und Tilgungsverlauf aller Antragsteller systematisch bewerten. Das Modell kann Kredite ohne menschliche Prüfung ablehnen. Welche Prüfungen, Benennungen und Einträge braucht die Bank vor dem Test mit echten Kundendaten? Was gilt bei hohem Restrisiko?
 
 :::
 
@@ -38,7 +38,7 @@ Eine nützliche DSFA ist kein Aufsatz über Compliance. Sie sollte es einer Lese
 
 Artikel 36(1) verlangt vom Verantwortlichen, die Aufsichtsbehörde vor der Verarbeitung zu konsultieren, wenn eine DSFA zeigt, dass die Verarbeitung ein hohes Risiko darstellen würde, wenn keine Minderungsmaßnahmen getroffen werden. Eine vorherige Konsultation ist nicht für jede DSFA erforderlich. Sie folgt auf eine DSFA, die ein hohes Restrisiko hinterlässt.
 
-Die Aufsichtsbehörde muss innerhalb von bis zu acht Wochen nach Eingang des Antrags eine schriftliche Stellungnahme abgeben; diese Frist kann bei komplexer Verarbeitung um sechs Wochen verlängert werden. Verlängert die Behörde die Frist, muss sie den Verantwortlichen und gegebenenfalls den Auftragsverarbeiter innerhalb eines Monats nach Eingang des Konsultationsersuchens darüber informieren und die Gründe für die Verzögerung angeben. Die Behörde kann ihre Befugnisse nach Artikel 58 nutzen, wenn sie der Auffassung ist, dass die beabsichtigte Verarbeitung gegen die Verordnung verstößt.
+Hält die Behörde das Vorhaben für rechtswidrig, muss sie innerhalb von acht Wochen ab Eingang schriftlich beraten und kann nach Artikel 58 handeln. Bei komplexen Fällen sind sechs weitere Wochen möglich. Die Behörde muss die Verlängerung binnen eines Monats gegenüber dem Verantwortlichen und gegebenenfalls dem Auftragsverarbeiter begründen. Bis zum Eingang angeforderter Informationen kann die Frist ausgesetzt werden.
 
 Bei der Konsultation verlangt Artikel 36(3) vom Verantwortlichen, die Zuständigkeiten von Verantwortlichem, gemeinsamen Verantwortlichen und Auftragsverarbeitern, die Zwecke und Mittel, die Garantien, die Kontaktdaten des DSB, soweit einschlägig, die DSFA und alle weiteren Informationen bereitzustellen, die die Behörde verlangt. Das Recht der Mitgliedstaaten kann nach Artikel 36(5) eine vorherige Genehmigung für Verarbeitungen im öffentlichen Interesse vorsehen.
 
@@ -48,9 +48,9 @@ Artikel 37(1) verlangt einen DSB in drei Situationen: Verarbeitung durch eine Be
 
 Der Kleinunternehmensleitfaden des EDSA zum DSB erklärt dieselben drei Auslöser und entschlüsselt die Begriffe. Kerntätigkeiten sind die Vorgänge, die für das Erreichen der Ziele des Verantwortlichen wesentlich sind, nicht Nebenfunktionen wie die Entgeltabrechnung oder üblicher IT-Support. Umfangreich hängt von der Datenmenge, der Zahl der Personen, der Dauer und dem geografischen Bereich ab. Regelmäßige und systematische Überwachung umfasst Tracking und Profiling online, Verhaltenswerbung und Standortverfolgung sowie auch Offline-Überwachung wie Videoüberwachung.
 
-Der Leitfaden nennt Beispiele, die beim Einordnen helfen. Ein Krankenhaus, das Patientenakten im Rahmen seiner täglichen Versorgung verarbeitet, handelt umfangreich. Eine einzelne Hausarztpraxis, die Patientendaten verarbeitet, nicht. Eine Suchmaschine mit Verhaltenswerbung handelt umfangreich. Ein Auftragsverarbeiter, dessen Kerndienst Webanalyse und gezielte Werbung ist, muss einen DSB benennen.
+Vergleichen Sie ein Krankenhaus, das Patientenakten aller Stationen verarbeitet, mit einem einzelnen Arzt. Im Krankenhaus ist die Verarbeitung von Gesundheitsdaten in der Regel umfangreich, beim einzelnen Arzt meist nicht. Auch ein Auftragsverarbeiter, dessen Kerntätigkeit Werbung die regelmäßige und systematische Beobachtung von Millionen Nutzern erfordert, braucht einen DSB.
 
-Eine Gruppe kann einen einzigen DSB benennen, wenn die Person von jeder Niederlassung aus leicht erreichbar ist. Der DSB kann Beschäftigter sein oder auf Grundlage eines Dienstleistungsvertrags tätig sein. Artikel 37(5) verlangt eine Benennung aufgrund beruflicher Qualifikation, insbesondere fundierter Kenntnisse des Datenschutzrechts und der Praxis sowie der Fähigkeit, die Aufgaben durchzuführen. Artikel 37(7) verlangt, dass der Verantwortliche die Kontaktdaten veröffentlicht und der Aufsichtsbehörde mitteilt.
+Eine Gruppe kann einen einzigen DSB benennen, wenn die Person von jeder Niederlassung aus leicht erreichbar ist. Der DSB kann Beschäftigter sein oder auf Grundlage eines Dienstleistungsvertrags tätig sein. Artikel 37(5) verlangt eine Benennung aufgrund beruflicher Qualifikation, insbesondere fundierter Kenntnisse des Datenschutzrechts und der Praxis sowie der Fähigkeit, die Aufgaben durchzuführen. Artikel 37(7) verlangt, dass der Verantwortliche oder Auftragsverarbeiter die Kontaktdaten veröffentlicht und der Aufsichtsbehörde mitteilt.
 
 ## Unabhängigkeit, Aufgaben und Interessenkonflikte
 
@@ -58,13 +58,13 @@ Artikel 38(1) verlangt von Verantwortlichem und Auftragsverarbeiter, dass der DS
 
 Artikel 38(5) verpflichtet den DSB zur Geheimhaltung oder Vertraulichkeit. Artikel 38(6) erlaubt andere Aufgaben, verbietet aber Interessenkonflikte. Der Leitfaden des EDSA erklärt, dass der DSB keine Position innehaben kann, die über Zwecke und Mittel der Verarbeitung entscheidet. Er nennt Führungsrollen wie Chief Executive, Chief Operating Officer, Chief Financial Officer, Leiter Personal, Leiter IT und Geschäftsführer als Beispiele für konfliktbehaftete Funktionen.
 
-Artikel 39 nennt die Aufgaben: die Organisation und ihre Beschäftigten informieren und beraten; die Einhaltung überwachen, einschließlich Sensibilisierung, Schulung und Audits; zur DSFA beraten und ihre Durchführung überwachen; mit der Aufsichtsbehörde zusammenarbeiten; und als Ansprechstelle für die Behörde und für natürliche Personen dienen. Der Leitfaden des EDSA merkt außerdem an, dass dem DSB in der Praxis oft das Verzeichnis der Verarbeitungstätigkeiten zugewiesen wird.
+Artikel 39 nennt die Aufgaben: die Organisation und ihre Beschäftigten informieren und beraten; die Einhaltung überwachen, einschließlich Sensibilisierung, Schulung und Audits; zur DSFA beraten und ihre Durchführung überwachen; mit der Aufsichtsbehörde zusammenarbeiten; und als Ansprechstelle für die Behörde dienen. Betroffene können sich nach Artikel 38(4) an den DSB wenden. Der Leitfaden des EDSA merkt außerdem an, dass dem DSB in der Praxis oft das Verzeichnis der Verarbeitungstätigkeiten zugewiesen wird.
 
 ## Verarbeitungsverzeichnisse und Audits
 
 Artikel 30(1) verlangt von jedem Verantwortlichen und gegebenenfalls seinem Vertreter, ein Verzeichnis der Verarbeitungstätigkeiten zu führen. Das Verzeichnis enthält die Kontaktdaten des Verantwortlichen und des DSB, die Zwecke, Kategorien betroffener Personen und personenbezogener Daten, Empfänger, Übermittlungen und Garantien, Speicherdauern, soweit möglich, und eine allgemeine Beschreibung der Sicherheitsmaßnahmen, soweit möglich. Artikel 30(2) verlangt von Auftragsverarbeitern, ein Verzeichnis der im Auftrag jedes Verantwortlichen durchgeführten Verarbeitungen zu führen. Artikel 30(3) verlangt Schriftlichkeit, auch in elektronischer Form, und Artikel 30(4) verlangt, dass das Verzeichnis der Aufsichtsbehörde auf Anfrage zur Verfügung steht.
 
-Artikel 30(5) befreit Organisationen mit weniger als 250 Beschäftigten nur, wenn die Verarbeitung gelegentlich erfolgt, voraussichtlich kein Risiko mit sich bringt und keine besonderen Kategorien oder Daten über strafrechtliche Verurteilungen umfasst. Die Ausnahme ist eng und an Bedingungen geknüpft.
+Artikel 30(5) befreit Organisationen mit weniger als 250 Beschäftigten nur, wenn die Verarbeitung gelegentlich erfolgt, voraussichtlich kein Risiko mit sich bringt und keine besonderen Kategorien oder Daten über strafrechtliche Verurteilungen und Straftaten umfasst. Die Ausnahme ist eng und an Bedingungen geknüpft.
 
 Audits verbinden die Instrumente. Artikel 32(1)(d) verlangt ein Verfahren für die regelmäßige Überprüfung und Bewertung der Sicherheitsmaßnahmen. Artikel 39(1)(b) schließt Audits in die Überwachungsaufgabe des DSB ein. Artikel 24(1) verlangt, dass Maßnahmen überprüft und aktualisiert werden. Artikel 35(11) verlangt, dass die DSFA überprüft wird, wenn sich das Risiko ändert.
 
@@ -72,7 +72,7 @@ Audits verbinden die Instrumente. Artikel 32(1)(d) verlangt ein Verfahren für d
 |---|---|---|
 | DSFA | Wahrscheinlich hohes Risiko, einschließlich der Fälle nach Artikel 35(3) | Risikobeurteilung, Kontrollen, Rat des DSB, Prüfdatum |
 | Vorherige Konsultation | Hohes Restrisiko nach Minderung | Stellungnahme der Aufsichtsbehörde vor dem Start |
-| DSB | Behörde, umfangreiche Überwachung oder umfangreiche sensible Daten | Benannte Rolle, veröffentlichte Kontaktdaten, unabhängige Berichterstattung |
+| DSB | Artikel 37(1) oder zusätzliche Pflicht nach Artikel 37(4) | Benannte Rolle, veröffentlichte Kontaktdaten, unabhängige Berichterstattung |
 | Verzeichnis nach Artikel 30 | Verarbeitung im Anwendungsbereich, vorbehaltlich der engen Ausnahme | Schriftliches Verzeichnis, der Behörde auf Anfrage verfügbar |
 
 :::warning Eine DSFA ist kein einmaliges Formular
@@ -92,6 +92,6 @@ Eine DSFA ist ein Prozess und eine Aufzeichnung. Sie muss vor der Verarbeitung d
 
 :::exam-lens Auslöser, Ergebnisse und Unabhängigkeit
 
-Dieses Lernziel verlangt, jedes Rechenschaftsinstrument seinem Auslöser zuzuordnen. Eine DSFA wird durch ein wahrscheinlich hohes Risiko und durch die Kategorien des Artikels 35(3) ausgelöst. Eine vorherige Konsultation folgt nur, wenn die DSFA ein hohes Restrisiko zeigt. Ein DSB ist bei den drei Auslösern des Artikels 37 obligatorisch, nicht allein wegen der Zahl der Beschäftigten. Verzeichnisse nach Artikel 30 sind von der DSFA und der DSB-Rolle getrennt. Häufige Verwechslungen sind: die Aufsichtsbehörde für jede DSFA zu konsultieren, den DSB als die Person zu behandeln, die über die Verarbeitung entscheidet, und anzunehmen, die Ausnahme für kleine Unternehmen hebe die Pflicht zum Verzeichnis immer auf. Ein Fall kann einen Sachverhalt nennen und fragen, welcher Schritt als nächster folgt; bestimmen Sie den Auslöser, bevor Sie das Dokument oder die Behörde wählen.
+Die Bank braucht nach Artikel 37(1)(c) einen DSB, weil die umfangreiche biometrische Identifizierung zur Kerntätigkeit gehört. Artikel 37(4) lässt weitere gesetzliche Pflichten zu. Weder der DSB noch die DSFA erlauben die Verarbeitung. Prüfen Sie für jeden Vorgang die Grundlage nach Artikel 6, für die Biometrie eine Ausnahme nach Artikel 9 und für die automatisierte Ablehnung eine Ausnahme mit Garantien nach Artikel 22.
 
 :::

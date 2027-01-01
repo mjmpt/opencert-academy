@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Ein neuer Angemessenheitsbeschluss, der den Sektor des Auftragsverarbeiters abdeckt."
 - id: c
-  text: "Bindende und durchsetzbare Verpflichtungen des Auftragsverarbeiters, die Garantien anzuwenden."
+  text: "Bindende und durchsetzbare Zusagen des Auftragsverarbeiters zur Anwendung der Garantien."
 - id: d
   text: "Die Einwilligung jedes Kunden in die Übermittlung, jährlich erneuert."
 explanation:

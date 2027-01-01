@@ -1,0 +1,24 @@
+id: cippe-q-0147
+exam: cippe
+lang: de
+scenario: Ein Verantwortlicher weist seinen Auftragsverarbeiter an, vollständige Kundendatensätze für eine dringende Analyse an ein privates E-Mail-Konto zu senden. Der Auftragsverarbeiter hält die Weisung für einen Verstoß gegen Datenschutzrecht.
+question: Was muss der Auftragsverarbeiter nach Artikel 28 Absatz 3 tun?
+options:
+- id: a
+  text: Die Weisung befolgen, weil der Verantwortliche Zwecke und Mittel im Verarbeitungsvertrag festlegt.
+- id: b
+  text: Die Datensätze löschen, ohne den Verantwortlichen zu informieren, um weitere Offenlegung zu verhindern.
+- id: c
+  text: Bis zur nächsten geplanten Vertragsprüfung warten, da noch keine Datenschutzverletzung gemeldet wurde.
+- id: d
+  text: Den Verantwortlichen sofort über den vermuteten Verstoß informieren.
+explanation:
+  correct: Artikel 28 Absatz 3 verpflichtet den Auftragsverarbeiter, den Verantwortlichen unverzüglich zu informieren, wenn eine Weisung seiner Ansicht nach gegen die DSGVO oder andere Datenschutzvorschriften der Union oder eines Mitgliedstaats verstößt. Er darf nicht schweigend fortfahren oder eine geplante Prüfung abwarten.
+  wrong:
+    a: Die Rolle des Verantwortlichen hebt die Pflicht des Auftragsverarbeiters nicht auf, eine rechtswidrige Weisung zu melden.
+    b: Der Auftragsverarbeiter muss den Verantwortlichen informieren und nicht heimlich Datensätze löschen.
+    c: Die Verordnung verlangt eine unverzügliche Information, nicht erst bei der nächsten Vertragsprüfung.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

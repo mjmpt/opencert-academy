@@ -1,0 +1,24 @@
+id: cippe-q-0164
+exam: cippe
+lang: de
+scenario: Eine Bibliothek erhob die Daten ihrer Leser direkt für die Ausleihe. Die Rechtmäßigkeit einer neuen Forschungsnutzung hat sie gesondert geprüft. Die Leser wissen noch nichts davon. Die erste Auswertung ist am 12. Juni.
+question: Wann muss sie nach Artikel 13 Absatz 3 über den neuen Zweck informieren?
+options:
+- id: a
+  text: Bei Veröffentlichung der Studienergebnisse.
+- id: b
+  text: Innerhalb eines Monats nach Studienbeginn.
+- id: c
+  text: Vor der ersten Nutzung der Daten für die Forschung.
+- id: d
+  text: Bei der nächsten Leihfristverlängerung des jeweiligen Lesers.
+explanation:
+  correct: Artikel 13 Absatz 3 verlangt vorab Angaben zum neuen Zweck und weitere relevante Informationen. Geben Sie diese vor der ersten Forschungsnutzung am 12. Juni.
+  wrong:
+    a: Die Veröffentlichung folgt erst auf die Auswertung.
+    b: Die Frist für indirekte Erhebung gilt hier nicht.
+    d: Eine Verlängerung kann zu spät kommen oder ausbleiben.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

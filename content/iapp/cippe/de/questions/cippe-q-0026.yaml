@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Einen Vertrag mit jeder Patientin, weil die Umfrage eine den früheren Patientinnen angebotene Leistung ist."
 - id: d
-  text: "Eine gültige Rechtsgrundlage nach Artikel 6 und eine getrennte Bedingung nach Artikel 9 Absatz 2, die eine ausdrückliche Einwilligung sein kann."
+  text: "Eine Grundlage nach Artikel 6 und zusätzlich eine Bedingung nach Artikel 9 Absatz 2, etwa ausdrückliche Einwilligung."
 explanation:
   correct: "Gesundheitsdaten sind eine besondere Kategorie nach Artikel 9 Absatz 1. Die Klinik braucht eine Rechtsgrundlage nach Artikel 6 und eine getrennte Bedingung nach Artikel 9 Absatz 2. Die ausdrückliche Einwilligung nach Artikel 9 Absatz 2 Buchstabe a kann die Bedingung liefern, doch sie steht zusätzlich zur Rechtsgrundlage nach Artikel 6."
   wrong:

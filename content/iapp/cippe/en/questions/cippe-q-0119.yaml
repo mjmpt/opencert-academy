@@ -11,7 +11,7 @@ scenario: "A travel agency runs a programmatic campaign on a news site. The site
 question: "Where does the consent chain break in this scenario?"
 options:
 - id: a
-  text: "Consent covered only the site, not the agency's vendors or the additional recipients, so the onward sharing lacks a valid basis."
+  text: "Consent covered the site's named purpose, not the agency's vendors or added recipients, so it cannot authorize those disclosures."
 - id: b
   text: "The news site needed a written data processing contract with the agency before the banner could ask visitors for consent to advertising."
 - id: c
@@ -21,17 +21,17 @@ options:
 answer:
 - a
 explanation:
-  correct: "Consent must be specific and informed about the purposes and recipients involved. The banner covered only the news site's own cookies, so the agency's vendors and the two unlisted recipients had no valid consent for the storage, access or onward sharing of the cookie linked data."
+  correct: "Consent must be specific and informed about the purposes and recipients involved. The banner covered only the news site's own advertising, not the agency's vendors or the two unlisted recipients. Consent for non-essential storage or access on a device under Article 5(3) is distinct from the GDPR lawful basis and transparency required for profiling and sharing the linked data."
   wrong:
     b: "A processing contract between the site and the agency is good practice, but it is not what makes the banner consent valid or invalid in this scenario."
-    c: "Legitimate interests does not replace the Article 5(3) requirement for consent to non-essential device access, and the site's consent does not cover unrelated vendors."
+    c: "Legitimate interests does not replace Article 5(3) consent for non-essential device storage or access. The site's consent also does not extend to unrelated vendors."
     d: "Inferred preferences linked to a cookie identifier remain personal data. Leaving the site's domain does not anonymise them."
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
   checked: '2027-01-01'
   expect:
-  - "to store information or to gain access to information stored in the terminal equipment"
+  - "the gaining of access to information already stored"
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
   checked: '2027-01-01'

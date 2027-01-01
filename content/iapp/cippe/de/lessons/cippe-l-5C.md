@@ -34,15 +34,15 @@ Artikel 13 der DSGVO verlangt Transparenz zum Zeitpunkt der Erhebung. Die Inform
 
 ## Die ePrivacy-Schicht: vorherige Einwilligung und Soft-Opt-in
 
-Artikel 13 Absatz 1 der ePrivacy-Richtlinie erfasst automatisierte Anrufsysteme ohne menschliches Eingreifen, Faxgeräte und elektronische Post für Direktmarketing. Er erlaubt diese Kanäle nur für Teilnehmer, die vorher eingewilligt haben. Die Einwilligung hat hier die Bedeutung aus der DSGVO: freiwillig, für den konkreten Fall, in Kenntnis der Sachlage und unmissverständlich, ausgedrückt durch eine Erklärung oder eine klare bestätigende Handlung, und ebenso leicht zu widerrufen wie zu erteilen. Ein vorausgewähltes Kästchen, ein stilles Opt-out oder eine Bedingung, die in allgemeinen Geschäftsbedingungen versteckt ist, erfüllt diesen Standard nicht.
+Artikel 13 Absatz 1 der ePrivacy-Richtlinie erfasst automatisierte Anrufsysteme ohne menschliches Eingreifen, Faxgeräte und elektronische Post für Direktmarketing. Er erlaubt diese Kanäle grundsätzlich nur für Teilnehmer oder Nutzer, die vorher eingewilligt haben. Die Einwilligung hat hier die Bedeutung aus der DSGVO: freiwillig, für den konkreten Fall, in Kenntnis der Sachlage und unmissverständlich, ausgedrückt durch eine Erklärung oder eine klare bestätigende Handlung, und ebenso leicht zu widerrufen wie zu erteilen. Ein vorausgewähltes Kästchen, ein stilles Opt-out oder eine Bedingung, die in allgemeinen Geschäftsbedingungen versteckt ist, erfüllt diesen Standard nicht.
 
 Artikel 13 Absatz 2 der ePrivacy-Richtlinie sieht das Soft-Opt-in für E-Mail vor. Wer elektronische Kontaktdaten von einem Kunden im Zusammenhang mit einem Verkauf erhält, darf sie nutzen, um eigene ähnliche Produkte oder Dienstleistungen zu bewerben. Der Kunde muss eine klare und gesonderte Möglichkeit gehabt haben, abzulehnen, kostenlos und über einen einfachen Weg, bei der Erhebung der Daten und bei jeder gesendeten Nachricht. Das Soft-Opt-in ist eine ePrivacy-Erlaubnis. Es liefert keine DSGVO-Rechtsgrundlage, daher braucht der Absender weiterhin Artikel 6 und die dazugehörige Transparenz.
 
-Artikel 13 Absatz 3 der ePrivacy-Richtlinie behandelt andere unverlangte Kommunikation für Direktmarketing, etwa Live-Telefonanrufe. Er lässt den Mitgliedstaaten die Wahl zwischen einer Einwilligungsregel und einem Widerspruchsregister für Teilnehmer, die nicht kontaktiert werden möchten. Artikel 13 Absatz 4 der ePrivacy-Richtlinie verbietet es, die Identität des Absenders zu verschleiern und Marketing-E-Mail ohne gültige Adresse für Widersprüche zu senden. Artikel 13 Absatz 5 der ePrivacy-Richtlinie beschränkt die Absätze 1 und 3 auf natürliche Personen und überlässt es den Mitgliedstaaten, die Interessen juristischer Personen zu schützen.
+Artikel 13 Absatz 3 der ePrivacy-Richtlinie behandelt andere unverlangte Kommunikation für Direktmarketing, etwa Live-Telefonanrufe. Er lässt den Mitgliedstaaten die Wahl zwischen einer Einwilligungsregel und einem Widerspruchsverfahren für Teilnehmer, die nicht kontaktiert werden möchten. Artikel 13 Absatz 4 der ePrivacy-Richtlinie verbietet es, die Identität des Absenders zu verschleiern und Marketing-E-Mail ohne gültige Adresse für Widersprüche zu senden. Artikel 13 Absatz 5 der ePrivacy-Richtlinie beschränkt die Absätze 1 und 3 auf natürliche Personen und überlässt es den Mitgliedstaaten, die Interessen juristischer Personen zu schützen.
 
 ## Das Widerspruchsrecht ist beim Direktmarketing absolut
 
-Artikel 21 hat zwei Widerspruchswege, und sie wirken unterschiedlich. Artikel 21 Absatz 1 gibt ein allgemeines Widerspruchsrecht gegen Verarbeitung auf Grundlage öffentlicher Aufgabe oder berechtigter Interessen, einschließlich Profiling auf diesen Grundlagen. Der Verantwortliche darf nur fortfahren, wenn er zwingende schutzwürdige Gründe nachweist, die die Interessen, Rechte und Freiheiten der Person überwiegen, oder wenn die Verarbeitung für Rechtsansprüche erforderlich ist.
+Vergleichen Sie zwei Wege nach Artikel 21. Der erste setzt Gründe voraus, die sich aus der besonderen Situation der Person ergeben. Artikel 21 Absatz 1 gibt ein allgemeines Widerspruchsrecht gegen Verarbeitung auf Grundlage öffentlicher Aufgabe oder berechtigter Interessen, einschließlich Profiling auf diesen Grundlagen. Der Verantwortliche darf nur fortfahren, wenn er zwingende schutzwürdige Gründe nachweist, die die Interessen, Rechte und Freiheiten der Person überwiegen, oder wenn die Verarbeitung für Rechtsansprüche erforderlich ist.
 
 Artikel 21 Absatz 2 ist enger und stärker. Werden personenbezogene Daten für Direktmarketing verarbeitet, kann die Person jederzeit widersprechen, und der Widerspruch umfasst Profiling, soweit es mit diesem Marketing zusammenhängt. Artikel 21 Absatz 3 sagt dann, dass die Daten nicht mehr für diese Zwecke verarbeitet werden dürfen. Es gibt keine Abwägung durchzuführen. Ein Wunsch, Marketing zu beenden, ist kein Wunsch, überzeugt zu werden.
 
@@ -50,7 +50,7 @@ Artikel 21 Absatz 4 ergänzt eine Hinweispflicht. Spätestens bei der ersten Mit
 
 ## Kanäle in der Praxis
 
-Dieselbe Kampagne kann verschiedene Kanäle nutzen, und jeder Kanal hat seinen eigenen ePrivacy-Weg. Die Tabelle fasst die häufigen Fälle zusammen.
+Die Tabelle setzt voraus, dass Verbraucher ihre Kontaktdaten selbst angegeben haben. Prüfen Sie für die gekaufte Liste Artikel 14 DSGVO. Informieren Sie die Betroffenen vorbehaltlich einer Ausnahme innerhalb angemessener Frist, spätestens einen Monat nach Erhalt oder schon beim ersten Kontakt oder der ersten Offenlegung, falls diese früher erfolgen. Nennen Sie Quelle und Datenkategorien. Die Informationspflicht erlaubt keine Werbung.
 
 | Kanal | ePrivacy-Weg | DSGVO-Überlagerung | Prüfung vor dem Versand |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Cairn kann die Regeln in eine kurze Reihenfolge übersetzen. Die Reihenfolge ist
 
 ## Wo nationales Recht die Antwort ändert
 
-Die ePrivacy-Richtlinie lässt nationale Spielräume. Artikel 13 Absatz 3 der ePrivacy-Richtlinie erlaubt den Mitgliedstaaten ausdrücklich, für Live-Anrufe Einwilligung oder eine Widerspruchsliste zu wählen. Artikel 13 Absatz 5 der ePrivacy-Richtlinie verlangt Schutz für juristische Personen, was in der Praxis zu unterschiedlichen Business-to-Business-Regeln führt. Einige nationale Gesetze ergänzen Bedingungen für das Soft-Opt-in, beschränken E-Mail-Marketing auf Kunden, die ein ähnliches Produkt gekauft haben, oder verlangen vorherige Einwilligung für alle elektronische Werbung unabhängig von der Beziehung.
+Prüfen Sie bei persönlichen Werbeanrufen, ob das nationale Recht eine Einwilligung verlangt oder Anrufe bei Personen untersagt, die widersprochen haben. Nach Artikel 13 Absatz 3 müssen beide Wege für Teilnehmer oder Nutzer kostenlos sein. Ein nationales Register ist eine mögliche Umsetzung. Prüfen Sie für juristische Personen die nationalen Schutzregeln nach Artikel 13 Absatz 5.
 
 Für eine grenzüberschreitende Kampagne führen Sie eine kleine Matrix der betroffenen Mitgliedstaaten, der Kanalregel, der Quelle der Regel und des Prüfdatums. Hat die Matrix eine Lücke, pausieren Sie das Segment, statt die Regel des Herkunftslands überall anzuwenden. Die Kosten einer kurzen Pause sind geringer als die Kosten der Verteidigung einer Kampagne, die auf der falschen nationalen Regel aufbaut.
 
@@ -88,6 +88,6 @@ Dieses Lernziel verlangt, drei Fragen zu trennen: Dürfen Sie die Daten nach der
 
 :::warning Eine gekaufte Liste ist kein Einwilligungsnachweis
 
-Ein Listenanbieter mag seine Adressen als DSGVO-fertig beschreiben. Diese Wendung beweist nicht, wer eingewilligt hat, gegenüber welchem Absender, für welche Zwecke oder wann. Artikel 7 der DSGVO verlangt, dass der Verantwortliche die Einwilligung nachweisen kann, und Artikel 13 der ePrivacy-Richtlinie verlangt, dass die Einwilligung E-Mail-Marketing durch Ihre Organisation umfasst. Prüfen Sie Stichproben der Nachweise vor einer Kampagne: der genannte Absender, die Zwecke, das Datum und der Widerrufsweg. Fehlt die Herkunft, entfernen Sie das Segment oder bauen Sie es mit Ihrem eigenen Einwilligungsablauf neu auf. Eine Beschwerde bei der Aufsichtsbehörde kostet mehr als eine kleinere Liste.
+Cairn kann die Einwilligung für keine der 80.000 gekauften Verbraucheradressen nachweisen. Sperren Sie diese für den Versand. Prüfen Sie für jeden der 40.000 Bestandskunden den Verkaufsbeleg, die Ähnlichkeit des Angebots und die Widerspruchsmöglichkeit. Schließen Sie alle aus, die widersprochen haben. Aus den Zahlen allein ergibt sich keine zulässige Versandmenge.
 
 :::

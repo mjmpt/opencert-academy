@@ -1,0 +1,24 @@
+id: cippe-q-0153
+exam: cippe
+lang: de
+scenario: Ein Großhändler berichtigt die Adresse eines Einzelunternehmers nach Artikel 16. Zwei leicht erreichbare Lieferdienste erhielten die alte Anschrift. Der Unternehmer fragt, welche Firmen sie erhielten.
+question: Was muss der Großhändler nach Artikel 19 tun?
+options:
+- id: a
+  text: Auf eine Änderungsanfrage der beiden Lieferdienste warten.
+- id: b
+  text: Beide Lieferdienste informieren und dem Unternehmer nennen.
+- id: c
+  text: Die Lieferdienste nennen und die Meldung dem Unternehmer überlassen.
+- id: d
+  text: Nur den Dienst für die nächste Lieferung informieren.
+explanation:
+  correct: Artikel 19 verlangt die Mitteilung an jeden Empfänger, außer bei Unmöglichkeit oder unverhältnismäßigem Aufwand. Der Unternehmer hat auch nach den Empfängern gefragt.
+  wrong:
+    a: Die Berichtigung löst die Pflicht auch ohne Nachfrage der Empfänger aus.
+    c: Der Verantwortliche muss die Berichtigung selbst veranlassen.
+    d: Beide erhielten die alten Daten, unabhängig von künftigen Lieferungen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

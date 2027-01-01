@@ -12,7 +12,7 @@ status: published
 
 :::brief App-Neustart bei Harbour Fitness
 
-Harbour Fitness betreibt 22 Fitnessstudios und eine Mitglieder-App. Die App speichert Namen, Zahlungsdaten, Kursbuchungen und Zutrittsprotokolle. Zum Neustart möchte das Produktteam Kursempfehlungen per E-Mail senden, eine Schlafüberwachungsfunktion hinzufügen, die Mitglieder einschalten können, und anonymisierte Besuchssummen an ein Stadtplanungsteam weitergeben. Das Team bittet die Datenschutzleitung, eine einzige Grundlage für die ganze App freizugeben. Die Leitung erklärt, dass jede Nutzung ihre eigene Antwort braucht und dass die gewählte Grundlage ändert, was Mitglieder später verlangen können.
+Harbour Fitness betreibt 22 Fitnessstudios und eine Mitglieder-App. Die App speichert Namen, Zahlungsdaten, Kursbuchungen und Zutrittsprotokolle. Zum Neustart möchte das Produktteam Kursempfehlungen per E-Mail senden, eine Schlafüberwachungsfunktion hinzufügen, die Mitglieder einschalten können, und anonymisierte Besuchssummen an ein Stadtplanungsteam weitergeben. Das Team bittet die Datenschutzleitung, eine einzige Grundlage für die ganze App freizugeben. Die Leitung erklärt, dass jede Nutzung ihre eigene Antwort braucht und dass die gewählte Grundlage ändert, was Mitglieder später verlangen können. Wirklich anonymisierte Summen fallen nicht unter die DSGVO. Das Team muss prüfen, dass Personen auch durch den Abgleich mit anderen Informationen nicht identifizierbar sind.
 
 :::
 
@@ -20,7 +20,7 @@ Harbour Fitness betreibt 22 Fitnessstudios und eine Mitglieder-App. Die App spei
 
 Artikel 6(1) stellt die Regel auf: Eine Verarbeitung ist nur rechtmäßig, wenn mindestens eine der sechs Grundlagen greift, und nur soweit diese Grundlage reicht. Die Themenseite des EDSA sagt dasselbe in klaren Worten: Eine Organisation muss eine Rechtsgrundlage nach der DSGVO benennen, bevor sie mit der Verarbeitung personenbezogener Daten beginnt, und die DSGVO nennt sechs Rechtsgrundlagen. Die sechs sind Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, lebenswichtige Interessen, öffentliche Aufgabe und berechtigte Interessen.
 
-Ein Verantwortlicher wählt keine Lieblingsgrundlage für die Organisation. Er wählt eine Grundlage für jeden Verarbeitungszweck. Der Mitgliedsvertrag kann Abrechnung und Kursbuchungen decken. Er deckt nicht automatisch Marketing-E-Mails, Schlafdaten oder einen Forschungsauszug. Eine Grundlage als Antwort für jede Nutzung eines Produkts zu behandeln, ist der häufigste Gestaltungsfehler in einer Datenschutzprüfung.
+Ein Verantwortlicher wählt keine Lieblingsgrundlage für die Organisation. Er wählt eine Grundlage für jeden Verarbeitungszweck. Der Mitgliedsvertrag kann Abrechnung und Kursbuchungen decken. Er deckt nicht automatisch Marketing-E-Mails, Schlafdaten oder einen Forschungsauszug. Eine Grundlage als Antwort für jede Nutzung eines Produkts zu behandeln, ist ein häufiger Gestaltungsfehler in einer Datenschutzprüfung.
 
 Die Wahl muss vor Beginn der Verarbeitung getroffen und dokumentiert werden. Eine nach einer Beschwerde erfundene Grundlage ist schwacher Nachweis, und eine Grundlage, die sich ohne Änderung der Tatsachen ändert, ist schwer zu verteidigen.
 
@@ -41,7 +41,7 @@ Die Tabelle ist ein Ausgangspunkt, keine Entscheidung. Die nächsten vier Abschn
 
 Eine Einwilligung nach der DSGVO muss freiwillig, bestimmt, informiert und unmissverständlich sein und durch eine Erklärung oder eine klare bestätigende Handlung erfolgen. Der EDSA-Leitfaden für kleine Unternehmen nutzt diese vier Wörter als Prüfmaßstab. Vorangekreuzte Kästchen scheitern. Schweigen scheitert. Eine allgemeine Zustimmung, die in den Nutzungsbedingungen versteckt ist, scheitert für alles, was für den Dienst nicht nötig ist.
 
-Freiwillig bedeutet, dass die Person ablehnen oder widerrufen kann, ohne einen Nachteil zu erleiden. Ein Arbeitgeber, der Beschäftigte um Einwilligung in Überwachung bittet, steht in einem klaren Ungleichgewicht, und der Leitfaden behandelt das als Grund, weshalb eine Einwilligung meist nicht verfügbar ist. Ein Fitnessstudio, das Mitglieder um Einwilligung in die Schlafüberwachung bittet, ist besser gestellt, weil die Funktion optional ist und das Mitglied ablehnen und trotzdem trainieren kann.
+Freiwillig bedeutet, dass die Person ablehnen oder widerrufen kann, ohne einen Nachteil zu erleiden. Ein Arbeitgeber, der Beschäftigte um Einwilligung in Überwachung bittet, steht in einem klaren Ungleichgewicht, und der Leitfaden behandelt das als Grund, weshalb eine Einwilligung meist nicht verfügbar ist. Ein Fitnessstudio, das Mitglieder um Einwilligung in die Schlafüberwachung bittet, ist besser gestellt, weil die Funktion optional ist und das Mitglied ablehnen und trotzdem trainieren kann. Verarbeitet die Funktion Gesundheitsdaten, braucht der Verantwortliche zusätzlich eine Bedingung nach Artikel 9.
 
 Bestimmt bedeutet, dass die Anfrage den Zweck nennt. Ändert sich der Zweck, fragt der Verantwortliche erneut. Der EDSA-Leitfaden nennt ein Streaming-Beispiel: Das Erheben von Sehdaten zur Empfehlung von Sendungen deckt nicht die Weitergabe dieser Daten an Dritte für gezielte Werbung, daher braucht der Dienst eine neue Einwilligung für den neuen Zweck.
 
@@ -59,7 +59,7 @@ Artikel 6(1)(b) erfasst die Verarbeitung, die zur Erfüllung eines Vertrags mit 
 
 Die EDSA-Leitlinien 2/2019 zu Artikel 6(1)(b) behandeln Online-Dienste direkt. Der Maßstab ist Notwendigkeit, nicht Nützlichkeit: Der Verantwortliche muss zeigen können, dass er den Dienst ohne die Daten nicht erbringen kann. Die Leitlinien warnen davor, den Vertrag zu nutzen, um Datenkategorien oder Verarbeitungsarten auszuweiten, und sie nennen Beispiele für Zwecke, die nicht unter die Vertragsgrundlage fallen, darunter Marketing, Betrugsprävention und gezielte Werbung. Diese Zwecke brauchen eine Einwilligung oder berechtigte Interessen.
 
-Für Harbour Fitness deckt die Vertragsgrundlage die Mitgliedschaft, die Abrechnung und die Kursbuchungen. Sie deckt nicht die Empfehlungs-E-Mails, die Schlaffunktion oder den Export für die Stadtplanung. Die Bitte des Produktteams um eine Grundlage für die App scheitert an diesem Punkt.
+Für Harbour Fitness deckt die Vertragsgrundlage die Mitgliedschaft, die Abrechnung und die Kursbuchungen. Sie deckt nicht die Empfehlungs-E-Mails, die Schlaffunktion oder den Export für die Stadtplanung. Für elektronisches Marketing können die anwendbaren nationalen Vorschriften zur Umsetzung der ePrivacy-Richtlinie zusätzliche Bedingungen festlegen; eine Grundlage nach der DSGVO ersetzt sie nicht. Die Bitte des Produktteams um eine Grundlage für die App scheitert an diesem Punkt.
 
 ## Rechtliche Verpflichtung und öffentliche Aufgabe: Das Gesetz trägt die Last
 
@@ -85,12 +85,12 @@ Die Grundlage ist keine Kennzeichnung, die stillschweigend getauscht werden kann
 
 | Änderung | Was der Verantwortliche tun muss |
 |---|---|
-| Einwilligung zu berechtigten Interessen | Prüfen, ob die neue Grundlage die Abwägung besteht, die Person vor der Änderung informieren und bei Widerspruch stoppen, sofern nicht zwingende berechtigte Gründe überwiegen |
+| Einwilligung zu einer anderen Grundlage | Nicht stillschweigend wechseln und keine neue Grundlage nutzen, um einen Widerruf zu umgehen. Wenn eine unabhängig begründete Grundlage die Fortsetzung trägt, die Änderung nach Artikel 13 oder 14 erklären und die auf Einwilligung beruhende Verarbeitung beenden, sobald die Einwilligung widerrufen wird |
 | Vertrag zu Einwilligung | Eine Einwilligung für den neuen Zweck einholen; vorhandene Vertragsdaten dürfen unter dem Vertrag nur für Vertragszwecke weiterverarbeitet werden |
 | Berechtigte Interessen zu Vertrag | Notwendigkeit erneut prüfen; die Daten müssen zur Erbringung des Vertrags nötig sein |
 | Jede Grundlage zu rechtlicher Verpflichtung | Die gesetzliche Bestimmung bestimmen und bestätigen, dass sie den Verantwortlichen bindet |
 
-Die Folgen betreffen auch Rechte. Der EDSA-Leitfaden für kleine Unternehmen merkt an, dass das Recht auf Datenübertragbarkeit nur gilt, wenn die Grundlage Einwilligung oder Vertrag ist. Das Widerspruchsrecht gilt für Verarbeitungen auf Grundlage berechtigter Interessen und öffentlicher Aufgaben. Eine Person, der gesagt wird, die Grundlage seien berechtigte Interessen, kann widersprechen, und der Verantwortliche muss stoppen, sofern er nicht zwingende Gründe zeigen kann.
+Die Folgen betreffen auch Rechte. Artikel 20 beschränkt die Datenübertragbarkeit auf Daten, die die Person bereitgestellt hat, wenn die Verarbeitung automatisiert erfolgt und auf Einwilligung oder Vertrag beruht. Das Widerspruchsrecht gilt für Verarbeitungen auf Grundlage berechtigter Interessen oder öffentlicher Aufgaben, wenn Gründe aus der besonderen Situation der Person vorliegen; der Verantwortliche muss stoppen, sofern er nicht zwingende berechtigte Gründe oder die Notwendigkeit zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen nachweist. Einer Verarbeitung für Direktmarketing kann die Person jederzeit widersprechen.
 
 Ein Wechsel der Grundlage ist manchmal nötig, etwa wenn ein Produkt bei Betrugsprüfungen von einer Vertragsgrundlage zu berechtigten Interessen wechselt. Der Verantwortliche sollte den Grund festhalten, die Datenschutzerklärung aktualisieren und prüfen, dass die neue Grundlage nicht genutzt wird, um Daten zu behalten, deren Löschung die alte Grundlage verlangt hätte.
 

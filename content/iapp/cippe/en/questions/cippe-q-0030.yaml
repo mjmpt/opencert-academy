@@ -17,7 +17,7 @@ options:
 - id: c
   text: Accept the measures in the vendor's standard contract, because a processor carries the Article 32 duty for hosted systems.
 - id: d
-  text: Weigh the measures against the state of the art, cost, nature, scope, context, purposes and the likelihood and severity of risk to individuals.
+  text: Assess state of the art and costs alongside processing nature, scope, context, purposes and risk likelihood and severity.
 answer:
 - d
 explanation:

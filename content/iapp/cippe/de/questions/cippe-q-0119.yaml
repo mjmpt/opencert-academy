@@ -5,7 +5,7 @@ scenario: "Eine Reiseagentur führt eine programmatische Kampagne auf einer Nach
 question: "Wo bricht die Einwilligungskette in diesem Szenario?"
 options:
 - id: a
-  text: "Die Einwilligung deckte nur die Website, nicht die Anbieter der Agentur oder die zusätzlichen Empfänger, daher fehlt der Weitergabe eine gültige Grundlage."
+  text: "Die Einwilligung deckte den genannten Zweck der Website, nicht die Anbieter der Agentur oder weitere Empfänger; sie erlaubt diese Offenlegungen nicht."
 - id: b
   text: "Die Nachrichtenwebsite brauchte vor dem Banner eine schriftliche Auftragsverarbeitungsvereinbarung mit der Agentur, damit Besucher in Werbe-Cookies einwilligen können."
 - id: c
@@ -13,10 +13,10 @@ options:
 - id: d
   text: "Die abgeleiteten Urlaubspräferenzen der Besucher werden anonyme Daten, sobald sie die eigene Domain der Nachrichtenwebsite verlassen."
 explanation:
-  correct: "Einwilligung muss spezifisch und informiert über die beteiligten Zwecke und Empfänger sein. Das Banner deckte nur die eigenen Cookies der Nachrichtenwebsite, daher hatten die Anbieter der Agentur und die zwei nicht gelisteten Empfänger keine gültige Einwilligung für die Speicherung, den Zugriff oder die Weitergabe der mit dem Cookie verknüpften Daten."
+  correct: "Einwilligung muss spezifisch und informiert über die beteiligten Zwecke und Empfänger sein. Das Banner deckte nur die eigene Werbung der Nachrichtenwebsite ab, nicht die Anbieter der Agentur oder die zwei nicht genannten Empfänger. Die nach Artikel 5 Absatz 3 nötige Einwilligung für nicht notwendige Speicherung oder Zugriff auf einem Gerät ist von der DSGVO-Rechtsgrundlage und Information für Profiling und Weitergabe der verknüpften Daten zu unterscheiden."
   wrong:
     b: "Ein Verarbeitungsvertrag zwischen Website und Agentur ist gute Praxis, aber er entscheidet in diesem Szenario nicht über die Gültigkeit der Banner-Einwilligung."
-    c: "Berechtigte Interessen ersetzen nicht die Anforderung nach Artikel 5 Absatz 3, für nicht wesentlichen Gerätezugriff einzuwilligen, und die Einwilligung der Website deckt keine fremden Anbieter."
+    c: "Berechtigte Interessen ersetzen nicht die Einwilligung nach Artikel 5 Absatz 3 für nicht notwendige Speicherung oder Zugriff auf einem Gerät. Die Einwilligung der Website gilt auch nicht für fremde Anbieter."
     d: "Abgeleitete Präferenzen, die mit einer Cookie-Kennung verknüpft sind, bleiben personenbezogene Daten. Das Verlassen der Domain anonymisiert sie nicht."
 review:
   expert: { by: "Hermes German technical review AI", date: "2027-01-01" }

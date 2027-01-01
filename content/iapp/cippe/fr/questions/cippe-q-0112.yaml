@@ -1,11 +1,11 @@
 id: cippe-q-0112
 exam: cippe
 lang: fr
-scenario: "Une salle de sport installe des caméras couvrant la zone des poids libres. Le seul panneau se trouve dans le couloir après le tourniquet, et le contrat d'adhésion mentionne des caméras de sécurité en termes généraux."
+scenario: "Une salle de sport installe des caméras couvrant la zone des poids libres. Le seul panneau se trouve après le tourniquet, dans la zone surveillée. Le contrat d'adhésion ne mentionne les caméras qu'en termes généraux."
 question: "Quelle est la principale correction de transparence pour le système de caméras ?"
 options:
 - id: a
-  text: "Afficher une notice claire avant la zone surveillée avec le responsable du traitement, la finalité, le contact et les droits."
+  text: "Avant l'entrée, afficher responsable, finalité, contact et existence des droits, avec lien vers la notice complète."
 - id: b
   text: "Ajouter un second petit panneau au fond de la salle pour que les membres qui le cherchent trouvent le même texte."
 - id: c
@@ -13,7 +13,7 @@ options:
 - id: d
   text: "S'appuyer sur le contrat d'adhésion car il mentionne déjà des caméras de sécurité en termes généraux."
 explanation:
-  correct: "Les personnes doivent savoir qu'elles entrent dans une zone surveillée avant que la caméra les voie. Un panneau clair à l'entrée avec le responsable du traitement, la finalité, le contact et les droits, relié à la notice complète, satisfait au principe de transparence."
+  correct: "Les personnes doivent être informées avant d'entrer. Le premier niveau indique le responsable, la finalité et le contact, mentionne l'existence des droits et renvoie vers la notice complète de l'article 13."
   wrong:
     b: "Un second panneau à l'intérieur de la salle arrive trop tard et ne fournit toujours pas les informations nécessaires avant l'entrée. L'emplacement et le contenu comptent tous les deux."
     c: "Une notice sur un site web n'est pas visible au point où les personnes décident d'entrer. Une signalisation à l'entrée reste nécessaire."

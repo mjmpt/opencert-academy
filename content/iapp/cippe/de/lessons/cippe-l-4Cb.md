@@ -12,15 +12,15 @@ status: published
 
 :::brief Ein Rotterdamer Webshop mit einem polnischen Lager
 
-Ein niederländischer Onlinehändler verkauft Gartengeräte in der ganzen Union. Seine Zentrale in Rotterdam legt die Marketingstrategie fest, wählt die Analysewerkzeuge aus und entscheidet, wie lange Kundenakten aufbewahrt werden. Ein Logistikzentrum und ein Kundenservice-Team in Polen setzen diese Entscheidungen um. Eine Kundin in Frankreich beschwert sich, dass ihre Lieferadresse an einen Marketingpartner weitergegeben wurde. Im selben Monat beschwert sich ein ehemaliger Lagerbeschäftigter bei der polnischen Behörde über den Zugriff auf seine Personalakte. Das Rechtsteam des Händlers will wissen, welche Behörde jede Beschwerde führt und was geschieht, wenn die französische und die niederländische Behörde uneins sind.
+Ein niederländischer Onlinehändler verkauft Gartengeräte in der ganzen Union. Seine Zentrale in Rotterdam legt die Marketingstrategie fest, wählt die Analysewerkzeuge aus und entscheidet, wie lange Kundenakten aufbewahrt werden. Ein Logistikzentrum und ein Kundenservice-Team in Polen setzen diese Entscheidungen um. Eine Kundin in Frankreich beschwert sich bei der französischen Behörde, dass ihre Lieferadresse an einen Marketingpartner weitergegeben wurde. Im selben Monat beschwert sich ein ehemaliger Lagerbeschäftigter bei der polnischen Behörde über den Zugriff auf seine Personalakte. Rotterdam bestimmt die Zugriffsregeln für beide Länder und setzt sie durch. Die Beschwerde betrifft allein einen Missbrauch durch die polnische Lagerleitung mit Folgen ausschließlich für Beschäftigte in Polen. Das Rechtsteam des Händlers will wissen, welche Behörde jede Beschwerde führt und was geschieht, wenn die französische und die niederländische Behörde uneins sind.
 
 :::
 
 ## Der One-Stop-Shop in einem Absatz
 
-Artikel 56 Absatz 1 bestimmt, dass vorbehaltlich Artikel 55 die federführende Aufsichtsbehörde für einen Verantwortlichen oder Auftragsverarbeiter die Behörde des Mitgliedstaats ist, in dem seine Hauptniederlassung oder seine einzige Niederlassung liegt. Diese Behörde bearbeitet die grenzüberschreitende Verarbeitung durch den Verantwortlichen oder Auftragsverarbeiter. Artikel 56 Absatz 6 macht die federführende Behörde für diese Verarbeitung zum einzigen Ansprechpartner des Verantwortlichen oder Auftragsverarbeiters. Ein Unternehmen, das in mehreren Mitgliedstaaten tätig ist, hat es mit einer federführenden Behörde, einem Entscheidungsentwurf und einem Verfahren zu tun statt mit einer getrennten Akte in jeder Hauptstadt.
+Artikel 56 Absatz 1 bestimmt, dass vorbehaltlich Artikel 55 die federführende Aufsichtsbehörde für einen Verantwortlichen oder Auftragsverarbeiter die Behörde des Mitgliedstaats ist, in dem seine Hauptniederlassung oder seine einzige Niederlassung liegt. Diese Behörde bearbeitet die grenzüberschreitende Verarbeitung durch den Verantwortlichen oder Auftragsverarbeiter. Artikel 56 Absatz 6 macht die federführende Behörde für diese Verarbeitung zum einzigen Ansprechpartner des Verantwortlichen oder Auftragsverarbeiters. Andere Behörden können mitwirken und Einspruch gegen den Entwurf erheben.
 
-Das Konzept gilt nur für grenzüberschreitende Verarbeitung. Artikel 4 Nummer 23 definiert grenzüberschreitende Verarbeitung als Verarbeitung durch Niederlassungen in mehreren Mitgliedstaaten oder als Verarbeitung aus einer Niederlassung, die erhebliche Auswirkungen auf betroffene Personen in mehreren Mitgliedstaaten hat oder haben kann. Eine rein innerstaatliche Verarbeitung bleibt nach Artikel 55 Absatz 1 bei der Behörde dieses Mitgliedstaats.
+Das Konzept gilt nur für grenzüberschreitende Verarbeitung. Artikel 4 Nummer 23 definiert grenzüberschreitende Verarbeitung als Verarbeitung durch Niederlassungen in mehreren Mitgliedstaaten oder als Verarbeitung aus einer Niederlassung, die erhebliche Auswirkungen auf betroffene Personen in mehreren Mitgliedstaaten hat oder voraussichtlich haben wird. Eine rein innerstaatliche Verarbeitung bleibt nach Artikel 55 Absatz 1 bei der Behörde dieses Mitgliedstaats.
 
 ## Wann der One-Stop-Shop nicht gilt
 
@@ -32,7 +32,7 @@ Zweitens nimmt Artikel 55 Absatz 2 bestimmte Verarbeitungen im öffentlichen Int
 
 Drittens bestimmt Artikel 55 Absatz 3, dass die Aufsichtsbehörden für die Verarbeitungstätigkeiten von Gerichten nicht zuständig sind, wenn diese Gerichte in ihrer rechtsprechenden Eigenschaft handeln.
 
-Ein Verantwortlicher ohne Niederlassung in der Union hat auch keine Hauptniederlassung. Artikel 56 verweist auf eine Hauptniederlassung oder eine einzige Niederlassung, sodass ein Verantwortlicher aus einem Drittland, der sich auf Artikel 3 Absatz 2 stützt, den One-Stop-Shop nicht nutzen kann. Die Behörden der Mitgliedstaaten, in denen sich betroffene Personen befinden, können handeln, und der Verantwortliche braucht einen Vertreter nach Artikel 27.
+Ein Verantwortlicher ohne Niederlassung in der Union hat auch keine Hauptniederlassung. Artikel 56 verweist auf eine Hauptniederlassung oder eine einzige Niederlassung, sodass ein Verantwortlicher aus einem Drittland, der sich auf Artikel 3 Absatz 2 stützt, den One-Stop-Shop nicht nutzen kann. Die Behörden der Mitgliedstaaten, in denen sich betroffene Personen befinden, können handeln, und der Verantwortliche muss einen Vertreter schriftlich benennen, sofern keine Ausnahme nach Artikel 27 Absatz 2 greift.
 
 ## Die Hauptniederlassung bestimmen
 
@@ -64,28 +64,28 @@ Artikel 60 regelt das Zusammenarbeitsverfahren.
 
 ## Amtshilfe, gemeinsame Maßnahmen und Dringlichkeit
 
-Artikel 61 verpflichtet die Behörden, einander relevante Informationen und Amtshilfe zu leisten. Die Behörde, die ein Ersuchen erhält, muss unverzüglich und in jedem Fall innerhalb eines Monats nach Erhalt antworten. Sie darf nur ablehnen, wenn sie für die Angelegenheit nicht zuständig ist oder wenn die Erfüllung gegen Unionsrecht oder nationales Recht verstoßen würde. Sie darf keine Gebühr erheben. Stellt sie die Informationen nicht innerhalb eines Monats bereit, kann die ersuchende Behörde in ihrem eigenen Hoheitsgebiet eine vorläufige Maßnahme erlassen, und die Dringlichkeit eines Handelns nach Artikel 66 wird vermutet.
+Artikel 61 verpflichtet die Behörden, einander relevante Informationen und Amtshilfe zu leisten. Die Behörde, die ein Ersuchen erhält, muss unverzüglich und in jedem Fall innerhalb eines Monats nach Erhalt antworten. Sie darf nur ablehnen, wenn sie für die Angelegenheit nicht zuständig ist oder wenn die Erfüllung gegen Unionsrecht oder nationales Recht verstoßen würde. Gebühren sind unzulässig. In Ausnahmefällen können die Behörden die Erstattung bestimmter Ausgaben vereinbaren. Stellt sie die Informationen nicht innerhalb eines Monats bereit, kann die ersuchende Behörde in ihrem eigenen Hoheitsgebiet eine vorläufige Maßnahme erlassen, und die Dringlichkeit eines Handelns nach Artikel 66 wird dann vermutet. Gerade für diesen Fall fehlender Amtshilfe verlangt Artikel 61 Absatz 8 einen dringenden verbindlichen Beschluss des Ausschusses nach Artikel 66 Absatz 2.
 
-Artikel 62 erlaubt gemeinsame Maßnahmen, einschließlich gemeinsamer Untersuchungen und gemeinsamer Durchsetzungsmaßnahmen, bei denen Beschäftigte mehrerer Behörden zusammenarbeiten. Eine Behörde, in deren Mitgliedstaat der Verantwortliche eine Niederlassung hat oder in der wahrscheinlich eine erhebliche Zahl betroffener Personen wesentlich betroffen ist, hat ein Recht auf Teilnahme. Der Gastmitgliedstaat übernimmt die Verantwortung für die Handlungen abgeordneter Beschäftigter.
+Artikel 62 verlangt gegebenenfalls gemeinsame Untersuchungen oder Durchsetzungsmaßnahmen. Hat der Verantwortliche oder Auftragsverarbeiter Niederlassungen in mehreren Mitgliedstaaten oder ist voraussichtlich eine erhebliche Zahl von Menschen in mehreren Staaten erheblich betroffen, dürfen die dortigen Behörden teilnehmen. Der Aufnahmestaat haftet nach seinem Recht für Schäden durch entsandtes Personal. Artikel 62 Absatz 5 regelt die Erstattung.
 
-Artikel 66 erlaubt einer betroffenen Behörde, in ihrem eigenen Hoheitsgebiet für einen bestimmten Zeitraum von höchstens drei Monaten vorläufige Maßnahmen zu erlassen, wenn dringendes Handeln zum Schutz betroffener Personen erforderlich ist. Sie muss die anderen Behörden, den Ausschuss und die Kommission unverzüglich unterrichten und kann den Ausschuss um eine dringliche Stellungnahme oder verbindliche Entscheidung bitten. Artikel 66 Absatz 4 verlangt, dass der Ausschuss diese dringliche Stellungnahme oder verbindliche Entscheidung innerhalb von zwei Wochen nach dem Datum annimmt, an dem die vorläufige Maßnahme erlassen wird.
+Artikel 66 erlaubt einer betroffenen Behörde, in ihrem eigenen Hoheitsgebiet für einen bestimmten Zeitraum von höchstens drei Monaten vorläufige Maßnahmen zu erlassen, wenn dringendes Handeln zum Schutz betroffener Personen erforderlich ist. Sie muss die anderen Behörden, den Ausschuss und die Kommission unverzüglich unterrichten und kann den Ausschuss um eine dringliche Stellungnahme oder verbindliche Entscheidung bitten. Nach Artikel 66 Absatz 4 beschließt der Ausschuss die dringliche Stellungnahme oder den dringlichen verbindlichen Beschluss binnen zwei Wochen mit einfacher Mehrheit. Auch bei Untätigkeit der zuständigen Behörde ist ein Antrag nach Artikel 66 Absatz 3 möglich.
 
 ## Ein ausgearbeiteter grenzüberschreitender Fall
 
 Kehren Sie zum Rotterdamer Händler zurück.
 
-1. Ist die Verarbeitung grenzüberschreitend? Ja. Der Händler hat Niederlassungen in den Niederlanden und in Polen, und Kunden in mehreren Mitgliedstaaten sind betroffen.
+1. Ist die Verarbeitung grenzüberschreitend? Ja. Die niederländische Zentrale plant die Kampagne und das polnische Team setzt sie um. Beide Niederlassungen wirken an der Verarbeitung mit.
 2. Wo liegt die Hauptniederlassung? Die Zwecke und Mittel werden in Rotterdam entschieden und Rotterdam kann sie umsetzen, also ist die niederländische Behörde die federführende Behörde.
-3. Welche Rolle hat die französische Behörde? Betroffene Personen in Frankreich sind wesentlich betroffen, also ist die französische Behörde eine betroffene Behörde. Sie erhält den Entwurf und kann innerhalb von vier Wochen relevante und begründete Einwände erheben.
-4. Was geschieht, wenn die französische Behörde Einwände erhebt und die niederländische Behörde nicht folgt? Die niederländische Behörde legt die Angelegenheit dem Kohärenzverfahren vor. Nach Artikel 65 Absatz 1 Buchstabe a erlässt der Ausschuss eine verbindliche Entscheidung. Die niederländische Behörde erlässt dann die endgültige Entscheidung, die alle betroffenen Behörden bindet.
+3. Die Beschwerde ging bei der französischen Behörde ein. Schon deshalb ist diese nach Artikel 4 Nummer 22 Buchstabe c betroffen. Sie kann binnen vier Wochen ab Konsultation zum ersten Entwurf einen maßgeblichen und begründeten Einspruch erheben.
+4. Folgt die niederländische Behörde dem französischen Einspruch nicht, legt sie den Streit dem Ausschuss vor. Sein Beschluss nach Artikel 65 Absatz 1 Buchstabe a bindet die Behörden. Bei Erfolg der Beschwerde entscheidet abschließend die niederländische Behörde, bei vollständiger Ablehnung die französische.
 5. Was ist mit der Beschwerde des polnischen Beschäftigten? Der Gegenstand betrifft nur die polnische Niederlassung und hat erhebliche Auswirkungen nur auf betroffene Personen in Polen. Die polnische Behörde kann sie nach Artikel 56 Absatz 2 bearbeiten. Sie muss die niederländische federführende Behörde unterrichten, die drei Wochen Zeit hat zu entscheiden, ob sie den Fall übernimmt. Lehnt die niederländische Behörde ab, verfährt die polnische Behörde nach den Artikeln 61 und 62.
 
 | Szenario | Wer handelt | Regel |
 |---|---|---|
 | Händler verkauft EU-weit, Hauptniederlassung in den Niederlanden | Niederländische Behörde führt, französische und andere sind betroffene Behörden | Artikel 56 Absatz 1 |
-| Beschwerde nur über das polnische Lagerpersonal | Polnische Behörde kann nach Unterrichtung der federführenden Behörde bearbeiten | Artikel 56 Absatz 2 |
+| Beschwerde nur über das polnische Lagerpersonal | Polnische Behörde übernimmt, wenn die federführende Behörde ablehnt | Artikel 56 Absatz 2 |
 | Verarbeitung aufgrund einer Rechtspflicht, Filialen in drei Mitgliedstaaten | Behörde jedes betroffenen Mitgliedstaats | Artikel 55 Absatz 2 |
-| Verantwortlicher außerhalb der Union, der EU-Kunden anspricht | Behörden, in denen sich betroffene Personen befinden | Artikel 3 Absatz 2, keine federführende Behörde nach Artikel 56 |
+| Verantwortlicher außerhalb der Union, der EU-Kunden anspricht | Behörden der Länder, in denen sich Betroffene befinden | Artikel 3 Absatz 2, keine federführende Behörde nach Artikel 56 |
 
 :::predict Wer bearbeitet die polnische Beschwerde?
 
@@ -97,6 +97,6 @@ Nein. Artikel 56 Absatz 2 erlaubt der polnischen Behörde, eine Beschwerde zu be
 
 :::exam-lens Wer führt, wer erhebt Einwände, wer entscheidet
 
-Dieses Lernziel verlangt, dass Sie drei Fragen trennen: Ist die Verarbeitung grenzüberschreitend, wo liegt die Hauptniederlassung und handelt es sich um einen lokalen Fall? Häufige Verwechslungen sind: das Land der Zentrale als Hauptniederlassung zu behandeln, ohne zu prüfen, wo Entscheidungen über Zwecke und Mittel getroffen werden; anzunehmen, der One-Stop-Shop gelte für Verarbeitungen im öffentlichen Interesse oder für einen Verantwortlichen ohne Niederlassung in der EU; und zu glauben, eine betroffene Behörde könne einen Entwurf allein blockieren. Eine betroffene Behörde erhebt relevante und begründete Einwände. Folgt die federführende Behörde ihnen nicht, entscheidet der Ausschuss nach Artikel 65, und die federführende Behörde bleibt der einzige Ansprechpartner und erlässt die endgültige Entscheidung.
+Unterscheiden Sie drei Fristen. Die federführende Behörde hat drei Wochen für die Entscheidung über die Übernahme der örtlichen Beschwerde. Für Einsprüche gegen den ersten Entwurf haben die betroffenen Behörden vier Wochen, beim überarbeiteten Entwurf zwei Wochen. Die Fristen beginnen in unterschiedlichen Verfahrensphasen.
 
 :::

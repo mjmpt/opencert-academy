@@ -59,27 +59,27 @@ Deux instruments plus étroits côtoient les outils du secteur privé. L’artic
 
 Les codes de conduite et les certifications sont des outils plus récents, et ils fonctionnent différemment des SCC et des BCR. Un code de conduite est sectoriel. Le guide du CEPD explique que les codes sont élaborés par des associations représentant des catégories d’organisations, contrairement aux BCR qu’un seul groupe prépare. Un système d’organismes de contrôle accrédités doit être en place pour surveiller la conformité. Pour un transfert, l’article 46(2)(e) exige le code approuvé et un engagement du responsable du traitement ou du sous-traitant du pays tiers, contraignant et exécutoire, d’appliquer les garanties, y compris en ce qui concerne les droits des personnes concernées.
 
-Une certification est délivrée à une organisation par un organisme de certification ou une autorité de contrôle. L’article 42 régit la certification, et l’article 46(2)(f) fait d’un mécanisme de certification approuvé un outil de transfert lorsqu’il est combiné à des engagements contraignants et exécutoires du responsable du traitement ou du sous-traitant du pays tiers. Le CEPD a adopté les lignes directrices 07/2022 sur la certification comme outil de transfert, et le guide note que le Comité est aussi responsable de la cohérence dans l’accréditation des organismes de certification. Pour les codes comme pour les certifications, l’engagement du destinataire du pays tiers est ce qui transforme une norme volontaire en garantie de transfert exécutoire.
+Une certification est délivrée à une organisation par un organisme de certification ou une autorité de contrôle. L’article 42 régit la certification, et l’article 46(2)(f) fait d’un mécanisme de certification approuvé un outil de transfert lorsqu’il est combiné à des engagements contraignants et exécutoires du responsable du traitement ou du sous-traitant du pays tiers. Le CEPD a adopté les lignes directrices 07/2022 sur la certification comme outil de transfert. Les exigences d’accréditation des organismes de certification relèvent du mécanisme de cohérence du RGPD, notamment de l’avis du CEPD ; l’accréditation elle-même est réalisée par l’autorité de contrôle compétente ou l’organisme national d’accréditation au titre de l’article 43. Pour les codes comme pour les certifications, l’engagement du destinataire du pays tiers est ce qui transforme une norme volontaire en garantie de transfert exécutoire.
 
 | Outil | Qui le met en place | Approbation | Meilleure adéquation |
 |---|---|---|---|
 | SCC | L’exportateur et l’importateur adoptent les clauses de la Commission | Aucune autorisation spécifique | Une relation unique fournisseur ou client |
 | BCR | Le groupe rédige des règles internes | Autorité de contrôle compétente par le mécanisme de cohérence | Un groupe multinational avec de nombreux transferts intragroupe |
 | Code de conduite | Une association pour un secteur | Approuvé au titre de l’article 40, avec des organismes de contrôle accrédités | Un secteur avec un code commun et de nombreux membres similaires |
-| Certification | Une organisation est certifiée | Organisme de certification ou autorité de contrôle au titre de l’article 42 | Un destinataire qui peut montrer un mécanisme certifié plus des engagements |
+| Certification | Une organisation est certifiée | Certification par un organisme accrédité ou une autorité de contrôle, selon des critères approuvés | Un destinataire qui peut montrer un mécanisme certifié plus des engagements |
 | Clauses ad hoc | Les parties rédigent leurs propres clauses | Autorisation de l’autorité de contrôle au titre de l’article 46(3) | Une relation que les clauses types ne couvrent pas |
 
 ## Choisir un outil pour Alpine Foods et Brightline
 
 1. Identifier la structure. Alpine Foods a un groupe avec de nombreuses entités et des flux intragroupe récurrents. Brightline a une seule entité juridique, des clients dans de nombreux pays et une petite chaîne de sous-traitants.
 2. Pour Alpine Foods, les BCR conviennent à la structure du groupe. Le groupe rédige des règles couvrant chaque entité, obtient l’approbation de l’autorité de contrôle compétente par le mécanisme de cohérence, puis peut s’appuyer sur les règles pour les transferts intragroupe sans nouveau contrat pour chaque flux.
-3. Pour Brightline, les SCC conviennent aux contrats clients et à la chaîne de sous-traitants. Utilisez les clauses responsable du traitement à sous-traitant avec les clients, vérifiez que le sous-traitant en Inde peut être couvert, et documentez l’analyse d’impact du transfert exigée par les clauses.
+3. Pour Brightline, cartographiez l’exportateur, l’importateur et le sens réel de chaque flux. Si Brightline, en tant que sous-traitant établi dans l’Union, transmet des données à son sous-traitant indien, le module 3 (sous-traitant à sous-traitant) conviendra généralement, sous réserve des rôles et des parties. Gardez séparément les clauses de l’article 28 et l’autorisation du sous-traitant ultérieur ; les SCC ne les remplacent pas.
 4. Si un client demande un code ou une certification, vérifiez si le destinataire a pris les engagements contraignants et exécutoires exigés par l’article 46(2)(e) ou (f). Un certificat seul n’est pas un outil de transfert.
 5. Consignez l’outil, les parties, la référence de l’approbation et la date de révision pour chaque flux.
 
-:::predict Le sous-traitant indien de Brightline signe les mêmes SCC que son client néerlandais. Cela clôt-il le dossier ?
+:::predict Le sous-traitant indien de Brightline signe avec Brightline les SCC de 2021, module 3. Cela clôt-il le dossier ?
 
-Non. Signer les clauses est le début de l’évaluation, pas la fin. L’exportateur doit encore vérifier que les clauses peuvent être exécutées dans le pays de destination, et les clauses exigent une analyse d’impact du transfert qui consigne le droit du pays de destination et toute mesure supplémentaire. L’explication complète du contrôle Schrems II figure dans la leçon sur Schrems II.
+Non. Confirmez que le module 3 correspond aux rôles réels de l’exportateur et de l’importateur, réalisez l’évaluation prévue à la clause 14 du droit et des pratiques du pays de destination, puis ajoutez toute mesure supplémentaire nécessaire. Maintenez aussi les clauses de traitement de l’article 28 avec le responsable du traitement. L’explication complète du contrôle Schrems II figure dans la leçon sur Schrems II.
 
 :::
 

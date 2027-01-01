@@ -96,3 +96,25 @@ assert.deepEqual(credited(initial),['exam-1/q1','exam-1/q2']);
 assert.deepEqual(credited({att:[],review:initial.review}),['exam-1/q2']);
 assert.deepEqual(credited({att:[partial,{...partial,e:'other'}]}),['exam-1/q1','other/q1']);
 console.log('practice XP and partial review tests passed');
+
+// Different objective sizes should not force repeats when fresh questions
+// still cover every objective and fill the domain quota.
+{
+  const draw = { P: { att: [] }, window: { crypto: require('node:crypto').webcrypto } };
+  vm.runInNewContext(source.slice(source.indexOf('  function shuffle('), source.indexOf('  function sameSet(')), draw);
+  const bank = {
+    exam: { id: 'draw-test', size: 4, minutes: 5, domains: [{ id: 'domain', w: 1 }] },
+    questions: Array.from({ length: 8 }, (_, i) => ({
+      id: 'item' + i, d: 'domain', o: i < 3 ? 'small' : 'large', opts: [['a'], ['b']]
+    }))
+  };
+  const first = draw.build(bank, 'exam', 'en');
+  draw.P.att.push(first);
+  const second = draw.build(bank, 'exam', 'en');
+  assert.equal(new Set([...first.ids, ...second.ids]).size, 8);
+  assert.equal(second.ids.filter(id => Number(id.slice(4)) < 3).length, 1);
+  draw.P.att.push(second);
+  const third = draw.build(bank, 'exam', 'en');
+  assert.equal(new Set(third.ids).size, 4);
+  assert.equal(third.ids.filter(id => Number(id.slice(4)) < 3).length, 2);
+}

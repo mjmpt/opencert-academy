@@ -1,0 +1,38 @@
+id: cippe-q-0167
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A travel platform collects details directly and uses Article 46 standard clauses to send them to a destination without adequacy. Its notice identifies the destination, the absence of adequacy and the clauses. Customers cannot find the safeguards or request a copy.
+question: What should the platform add to the notice?
+options:
+- id: a
+  text: The importing company’s internal audit schedule.
+- id: b
+  text: A way to obtain or locate the safeguards.
+- id: c
+  text: A summary of last year’s transfer volumes.
+- id: d
+  text: A statement confirming the exporter signed the clauses.
+answer:
+- b
+explanation:
+  correct: Article 13(1)(f) calls for a route to obtain a copy or find the safeguards. A working request address can fill this gap.
+  wrong:
+    a: An audit timetable gives no access to the safeguards.
+    c: Past volumes describe scale rather than access to the terms.
+    d: Confirming signature still leaves customers without a way to see the safeguards.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 13(1)(f) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - the means by which to obtain a copy
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

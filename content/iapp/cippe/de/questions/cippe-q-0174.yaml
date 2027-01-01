@@ -1,0 +1,24 @@
+id: cippe-q-0174
+exam: cippe
+lang: de
+scenario: Ein Auftragsverarbeiter gibt dem Verantwortlichen einen Prüfbericht, lehnt aber jede Prüfung durch ihn oder seinen beauftragten Prüfer ab. Der Vertrag enthält kein Prüfverfahren.
+question: Was muss der Verantwortliche nach Artikel 28 Absatz 3 Buchstabe h verlangen?
+options:
+- id: a
+  text: Er muss Audits zulassen und bei Inspektionen mitwirken.
+- id: b
+  text: Der Auftragsverarbeiter darf alle Prüfungen des Verantwortlichen durch seinen jährlichen eigenen Bericht ersetzen.
+- id: c
+  text: Nur die Aufsichtsbehörde darf einen Auftragsverarbeiter nach einer Beschwerde prüfen.
+- id: d
+  text: Der Verantwortliche muss sein Prüfungsrecht auf die Zertifizierungsstelle des Auftragsverarbeiters übertragen.
+explanation:
+  correct: Artikel 28 Absatz 3 Buchstabe h verpflichtet zur Information und dazu, Prüfungen einschließlich Inspektionen durch den Verantwortlichen oder dessen beauftragten Prüfer zu ermöglichen und zu unterstützen.
+  wrong:
+    b: Ein Bericht des Auftragsverarbeiters kann die Compliance belegen, ersetzt aber nicht den nötigen Prüfzugang.
+    c: Artikel 28 Absatz 3 Buchstabe h gibt dem Verantwortlichen ein Prüfungsrecht; Behördenbefugnisse sind davon getrennt.
+    d: Das Prüfungsrecht gehört zu den Pflichten des Auftragsverarbeiters; der Verantwortliche muss es nicht an eine Zertifizierungsstelle abtreten.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

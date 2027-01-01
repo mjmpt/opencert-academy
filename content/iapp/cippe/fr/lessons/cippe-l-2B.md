@@ -88,7 +88,7 @@ Une organisation qui adopte chaque point d’une liste de contrôle de sécurit�
 
 :::exam-lens Ce que l’objectif 2B vous demande de distinguer
 
-Un scénario sur cet objectif peut vous demander de juger si une mesure choisie satisfait l’article 32, ou de choisir l’étape suivante lorsqu’une revue de sécurité constate une lacune. Distinguez la norme fondée sur le risque d’une liste de contrôle figée : la question est de savoir si la mesure est appropriée au risque, à l’état de l’art et au coût, pas si un produit nommé est présent. Les confusions courantes consistent à traiter l’article 32 comme propre au responsable du traitement, à traiter un code de conduite ou une certification comme une preuve complète plutôt qu’un élément, et à lire « techniques et organisationnelles » comme « techniques seulement ». Testez tout outil universel contre les quatre facteurs de l’article 32(1).
+Évaluez chaque mesure au regard de l’article 32 : son adéquation au risque, l’état de l’art, les coûts de mise en œuvre, ainsi que la nature, la portée, le contexte et les finalités du traitement. Distinguez la norme fondée sur le risque d’une liste de contrôle figée : la question est de savoir si la mesure est appropriée au risque, à l’état de l’art et au coût, pas si un produit nommé est présent. Les confusions courantes consistent à traiter l’article 32 comme propre au responsable du traitement, à traiter un code de conduite ou une certification comme une preuve complète plutôt qu’un élément, et à lire « techniques et organisationnelles » comme « techniques seulement ». Testez tout outil universel contre les quatre facteurs de l’article 32(1).
 
 :::
 

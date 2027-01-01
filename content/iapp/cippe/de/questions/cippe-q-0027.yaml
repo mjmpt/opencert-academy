@@ -5,7 +5,7 @@ scenario: "Eine städtische Verkehrsbehörde veröffentlicht Fahrradverleih-Fahr
 question: "Wie sollte die Behörde bewerten, ob der Datensatz personenbezogene Daten ist?"
 options:
 - id: a
-  text: "Er ist personenbezogen, wenn eine Person mit Mitteln identifiziert werden kann, die vernünftigerweise eingesetzt werden könnten."
+  text: "Er ist personenbezogen, wenn eine Identifizierung mit vernünftigerweise einsetzbaren Mitteln möglich ist."
 - id: b
   text: "Er ist anonym, weil Namen und Kartennummern aus jedem veröffentlichten Datensatz entfernt wurden."
 - id: c

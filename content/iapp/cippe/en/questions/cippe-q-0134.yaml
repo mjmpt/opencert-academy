@@ -1,0 +1,38 @@
+id: cippe-q-0134
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-1B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A policy analyst maps the institutions that jointly exercise EU legislative and budgetary functions. She needs one pair for both roles.
+question: Which pair belongs in her map?
+options:
+- id: a
+  text: Parliament and the Council of the European Union.
+- id: b
+  text: The Commission and the European Council.
+- id: c
+  text: Parliament and the European Court of Auditors.
+- id: d
+  text: The Council of the European Union and the Commission.
+answer:
+- a
+explanation:
+  correct: Articles 14 and 16 TEU assign both functions jointly to Parliament and the Council of the European Union.
+  wrong:
+    b: The European Council sets direction and has no legislative function.
+    c: Auditing expenditure differs from exercising legislative power.
+    d: The Commission’s proposal role does not replace Parliament’s vote.
+sources:
+- url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012M/TXT
+  title: Treaty on European Union, Article 14(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - exercise legislative and budgetary functions
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

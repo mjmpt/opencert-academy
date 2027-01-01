@@ -11,7 +11,7 @@ options:
 - id: c
   text: "L'obligation incombe aux banques et aux fournisseurs d'énergie qui ont fourni les données."
 - id: d
-  text: "Un effort disproportionné peut dispenser de l'obligation, mais le bureau doit tout de même protéger les droits et publier une notice."
+  text: "Un effort disproportionné peut dispenser d'informer chacun; le bureau doit protéger les droits et publier les informations."
 explanation:
   correct: "L'article 14(5)(b) prévoit que les paragraphes de l'article 14 ne s'appliquent pas lorsque fournir les informations s'avère impossible ou implique un effort disproportionné, ou lorsque cela rendrait probablement impossible ou entraverait sérieusement les objectifs du traitement. Dans ces cas, le responsable du traitement doit adopter des garanties appropriées pour les droits, libertés et intérêts légitimes de la personne concernée et doit rendre les informations publiques."
   wrong:

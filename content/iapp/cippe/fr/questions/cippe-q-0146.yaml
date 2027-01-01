@@ -1,0 +1,24 @@
+id: cippe-q-0146
+exam: cippe
+lang: fr
+scenario: Un sous-traitant de support client donne à des agents temporaires accès aux dossiers de compte. Leurs contrats ne comportent aucune clause de confidentialité et aucune obligation légale de secret ne s’applique.
+question: Quelle garantie l’article 28(3)(b) exige-t-il ?
+options:
+- id: a
+  text: Une formation à la sécurité suffit, car les contrôles d’accès régissent le comportement du personnel.
+- id: b
+  text: Obtenir un engagement de confidentialité de chaque agent autorisé.
+- id: c
+  text: Une clause de confidentialité n’est nécessaire que si des données de catégorie particulière sont traitées.
+- id: d
+  text: Seuls les employés du responsable doivent s’engager à respecter la confidentialité.
+explanation:
+  correct: L’article 28(3)(b) exige que le sous-traitant veille à ce que les personnes autorisées s’engagent à respecter la confidentialité ou soient soumises à une obligation légale adaptée. Une formation et des contrôles d’accès ne remplacent pas cette garantie.
+  wrong:
+    a: La formation est utile, mais ne crée pas à elle seule l’engagement de confidentialité requis.
+    c: L’exigence vise les personnes autorisées qui traitent des données personnelles, pas seulement des catégories particulières.
+    d: Le personnel et les agents du sous-traitant qui ont accès doivent être couverts en tant que personnes autorisées.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

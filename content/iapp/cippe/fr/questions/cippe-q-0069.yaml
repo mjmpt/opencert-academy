@@ -5,7 +5,7 @@ scenario: "Une application de fitness traite les données de ses membres depuis 
 question: "Qu'obtient la nouvelle notice ?"
 options:
 - id: a
-  text: "Elle peut satisfaire l'obligation de transparence, mais chaque finalité a encore besoin d'une base de l'article 6."
+  text: "Elle peut informer, mais chaque finalité exige toujours une base de l'article 6."
 - id: b
   text: "Elle rend le traitement licite à compter de la date de publication de la nouvelle notice."
 - id: c

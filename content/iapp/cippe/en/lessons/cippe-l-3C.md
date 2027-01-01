@@ -67,7 +67,7 @@ Article 13(3) and Article 14(4) cover a change of purpose. If the controller int
 
 ## Timing: when the information has to arrive
 
-For direct collection, Article 13(1) sets the moment of collection. Caldera's tablet collects the data when the patient types it in, so the notice belongs on that screen, before the patient submits the form.
+For direct collection, Article 13(1) sets the moment of collection. Caldera's tablet collects data as the patient types, so the notice should be available before the patient starts entering the fields or directly in the collection flow as each field is entered.
 
 For indirect collection, Article 14(3) gives three triggers and the controller must meet the earliest one that applies:
 
@@ -77,9 +77,9 @@ For indirect collection, Article 14(3) gives three triggers and the controller m
 
 The one month in Article 14 is a maximum, not an entitlement. The EDPB guide for small business states that this maximum cannot be extended, and that where data are used for communication or disclosed to a recipient the earlier trigger governs. That matters for a marketing list bought in January and used in February: the first email is the trigger, not the end of the month.
 
-## Handling a request for information
+## Handling a right-of-access request
 
-The right to be informed is one of the rights the Commission lists for individuals. When a person asks what the controller holds or how it is used, Article 12 sets the process. The EDPB guide for small business puts the core duty plainly: a controller must answer requests made by data subjects and must make it easy for them to exercise these rights.
+The right to be informed is one of the rights the Commission lists for individuals. When a person asks what personal data the controller holds or how it uses them, that is generally a right-of-access request under Article 15. Article 12 sets the process for answering it and other rights requests. The EDPB guide for small business puts the core duty plainly: a controller must answer requests made by data subjects and must make it easy for them to exercise these rights.
 
 The controller must reply promptly, and no later than one month after the request arrives. That deadline can be stretched by another two months when the complexity and volume of requests justify it, but the controller must tell the person inside the first month and explain why. Where the request came by electronic form, the answer should be electronic where possible.
 
@@ -91,7 +91,7 @@ If the controller decides not to act, Article 12(4) requires it to tell the pers
 
 Transparency and lawful basis are separate tests, and a notice passes only the first. Article 6(1) requires a lawful basis for processing: consent, contract, legal obligation, vital interests, public task or legitimate interests. Article 13(1)(c) then requires the notice to state that basis. Writing "we process your data to improve our services" in a notice does not create a basis, and adding a marketing checkbox does not make the processing lawful for the clinic's core patient records.
 
-Consent has its own conditions. The EDPB guide for small business says consent must be free, specific, informed and unambiguous, and that a controller needs to identify the appropriate basis because the choice affects the person's rights. The right to withdraw consent in Article 13(2)(c) exists where consent is the basis, not as a general escape route. A privacy notice that names legitimate interests when the real purpose is direct marketing to patients, or that lists consent when the patient has no real choice, describes a basis that the organisation cannot rely on.
+Consent has its own conditions. The EDPB guide for small business says consent must be free, specific, informed and unambiguous, and that a controller needs to identify the appropriate basis because the choice affects the person's rights. The right to withdraw consent in Article 13(2)(c) exists where consent is the basis, not as a general escape route. Even where legitimate interests is a valid GDPR basis for direct marketing, electronic marketing must also meet the applicable national rules implementing Article 13 of the ePrivacy Directive. Article 21(2) gives the person an unconditional right to object to direct marketing. Listing consent when the patient has no real choice also describes a basis the organisation cannot rely on.
 
 The practical order is: decide the purpose, choose and record the lawful basis, check any Article 9 condition, then write the notice so that it describes what is actually happening. A notice written first and used to justify the processing later is a common audit finding, and it usually comes with a second finding on the record of processing.
 
@@ -100,8 +100,8 @@ The practical order is: decide the purpose, choose and record the lawful basis, 
 1. List every field on the tablet and the purpose of each. Name, date of birth and insurance number serve the appointment and billing; the free-text reason for visit may reveal health data under Article 9.
 2. Identify the lawful basis for each purpose. Appointment and billing may rest on contract or a legal obligation in health law; marketing rests on consent or legitimate interests, and consent for the clinic's marketing must be separable from care.
 3. Confirm the Article 9 condition for the reason-for-visit field. In a clinic this is usually the provision of health care, not consent.
-4. Write the Article 13 notice for the moment of collection: controller identity and contact details, DPO contact, purposes and lawful bases, recipients, retention criteria, rights, complaint route and the right to withdraw consent if consent is used.
-5. Put the notice on the screen before submission, with a link to the full text and a short first layer that names the controller, the purposes and the rights.
+4. Write the Article 13 notice for the moment of collection: controller identity and contact details, DPO contact where applicable, purposes and lawful bases, recipients, retention criteria, rights, complaint route and the right to withdraw consent if consent is used.
+5. Make the notice available before the patient enters the first field or at each collection point, with a link to the full text and a short first layer that names the controller, the purposes and the rights.
 6. Record the decision in the record of processing activities, and diarise a review when a new recipient or transfer is added.
 
 The marketing checkbox stays, but it becomes a separate choice with its own record. It is not a substitute for the notice and it cannot justify the core processing.

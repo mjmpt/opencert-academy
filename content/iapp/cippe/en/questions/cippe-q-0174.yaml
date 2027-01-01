@@ -1,0 +1,38 @@
+id: cippe-q-0174
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A processor gives a controller an assurance report but refuses every audit by the controller or its appointed auditor. The service contract includes no inspection process.
+question: What must the controller require under Article 28(3)(h)?
+options:
+- id: a
+  text: The processor must allow audits and help with inspections.
+- id: b
+  text: The processor may replace all controller audits with its own annual assurance report.
+- id: c
+  text: Only the supervisory authority may inspect a processor after a complaint.
+- id: d
+  text: The controller must transfer its audit right to the processor's certification body.
+answer:
+- a
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 28(3)(h))
+  checked: '2027-01-01'
+  expect:
+  - allow for and contribute to audits, including inspections
+explanation:
+  correct: Article 28(3)(h) requires the processor to make information available and allow and contribute to controller or mandated-auditor audits, including inspections.
+  wrong:
+    b: A processor's report may help demonstrate compliance but does not replace the required audit access.
+    c: Article 28(3)(h) grants the controller audit access; the supervisory authority's powers are separate.
+    d: The controller's audit right is part of the processor contract obligations, not a duty to surrender control to a certification body.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

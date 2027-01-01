@@ -27,11 +27,12 @@ explanation:
     c: "An unsubscribe notice and link support the right to object, but they do not replace consent that had to be obtained before the first message."
     d: "The organiser can confirm the list is accurate, but accuracy does not show that the individuals consented to marketing by the retailer."
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
   checked: '2027-01-01'
   expect:
-  - "electronic mail for the purposes of direct marketing"
+  - the use of automated calling and communication systems without human intervention
+  - subscribers or users who have given their prior consent
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
   checked: '2027-01-01'

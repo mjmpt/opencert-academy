@@ -1,0 +1,38 @@
+id: cippe-q-0169
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3D
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: National law lets the public consult individual entries in a professional register. A company in a third country requests all personal data for every dentist. The registrar considers only the public-register derogation.
+question: How should the registrar apply Article 49(2)?
+options:
+- id: a
+  text: Decline the category export and assess individual requests.
+- id: b
+  text: Send the category because the register is open to everyone.
+- id: c
+  text: Send all dentists’ records in separate regional batches.
+- id: d
+  text: Release the category once the company confirms its identity.
+answer:
+- a
+explanation:
+  correct: Article 49(2) excludes entire categories from this derogation. Individual requests still need to meet the legal access conditions.
+  wrong:
+    b: Public consultation does not authorise a category export.
+    c: Splitting delivery leaves the scope of the request unchanged.
+    d: Verifying identity does not remove the limit on scope.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 49(2) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - entire categories of the personal data
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

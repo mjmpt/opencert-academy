@@ -1,0 +1,24 @@
+id: cippe-q-0171
+exam: cippe
+lang: fr
+scenario: L'autorité de police compétente d'un État membre utilise des dossiers d'incidents identifiants uniquement pour enquêter sur des infractions pénales présumées, conformément au droit national.
+question: Comment le champ matériel du RGPD s'applique-t-il à ce traitement ?
+options:
+- id: a
+  text: Le RGPD s'applique parce que l'autorité de police est établie dans un État membre.
+- id: b
+  text: Le traitement échappe à tout droit européen de la protection des données parce que les enquêtes pénales sont exclues.
+- id: c
+  text: Le RGPD ne s'applique pas parce que les dossiers de police ne peuvent jamais contenir de données personnelles.
+- id: d
+  text: Cette enquête relève de la directive Police-Justice, hors du RGPD.
+explanation:
+  correct: L'article 2(2)(d) exclut du règlement le traitement par des autorités compétentes pour prévenir, enquêter sur, détecter ou poursuivre des infractions pénales ; la directive 2016/680 régit ce domaine.
+  wrong:
+    a: L'établissement de l'autorité ne neutralise pas l'exclusion fondée sur la finalité prévue à l'article 2(2)(d).
+    b: L'exclusion du RGPD ne signifie pas l'absence de droit européen applicable ; la directive 2016/680 est l'instrument pertinent.
+    c: L'exclusion porte sur le régime juridique, pas sur la possibilité que les dossiers de police identifient des personnes.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

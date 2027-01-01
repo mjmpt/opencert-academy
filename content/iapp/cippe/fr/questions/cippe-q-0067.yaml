@@ -1,21 +1,21 @@
 id: cippe-q-0067
 exam: cippe
 lang: fr
-scenario: "Un courtier en assurance habitation achète le 10 avril une liste marketing à un courtier en données. La liste contient des noms, des adresses et des dates de renouvellement, et le courtier prévoit d'envoyer un courriel aux contacts en mai. Le courtier n'a aucune relation préalable avec les personnes de la liste."
+scenario: "Un courtier en assurance habitation achète le 10 avril une liste marketing à un courtier en données. La liste contient des noms, des adresses et des dates de renouvellement. Le courtier prévoit d'envoyer son premier courriel le 3 mai et ne communiquera pas la liste à un autre destinataire avant cette date. Il n'a aucune relation préalable avec les personnes de la liste."
 question: "Quand le courtier doit-il fournir les informations de l'article 14 à ces contacts ?"
 options:
 - id: a
-  text: "Au plus tard lorsqu'il leur envoie son premier courriel, car les données serviront à communiquer avec eux."
+  text: "Au premier courriel du 3 mai, avant l'échéance d'un mois."
 - id: b
-  text: "Au plus tard un mois après l'achat, dans tous les cas sans exception."
+  text: "Le 10 mai dans tous les cas, même si un premier contact ou une divulgation intervient avant."
 - id: c
   text: "Uniquement lorsqu'un contact demande où le courtier a obtenu les données."
 - id: d
   text: "Dans la semaine suivant l'achat, car les données proviennent d'un tiers."
 explanation:
-  correct: "L'article 14(3) fixe trois déclencheurs : dans un délai raisonnable et au plus tard un mois après l'obtention des données, au plus tard lors de la première communication avec la personne, ou au plus tard lorsque les données sont communiquées pour la première fois. Lorsque les données serviront à communiquer avec la personne, la première communication est l'échéance. Le guide du CEPD pour les petites entreprises confirme que le déclencheur le plus précoce s'applique."
+  correct: "L'article 14(3)(a) fixe un délai raisonnable plafonné à un mois. Si les données servent à communiquer avec la personne, le point b) fixe aussi la première communication comme échéance ; le point c) fait de même pour la première divulgation. Le déclencheur applicable le plus tôt prévaut. Le premier courriel est prévu le 3 mai, avant le 10 mai, et aucune divulgation antérieure n'a lieu : les informations doivent donc être fournies avec ce courriel."
   wrong:
-    b: "Un mois est la limite externe du délai raisonnable. Elle ne prime pas sur le déclencheur de la première communication, qui intervient plus tôt dans ce scénario."
+    b: "Le délai d'un mois n'est pas inconditionnel dans ce scénario. Le premier courriel du 3 mai arrive avant le 10 mai, l'échéance de la première communication intervient donc plus tôt."
     c: "L'article 14 exige que le responsable du traitement fournisse les informations de manière proactive. Une demande du contact n'est pas le déclencheur de l'obligation."
     d: "L'article 14 ne fixe aucun délai d'une semaine. Ses déclencheurs sont un délai raisonnable avec un maximum d'un mois, la première communication et la première divulgation."
 review:

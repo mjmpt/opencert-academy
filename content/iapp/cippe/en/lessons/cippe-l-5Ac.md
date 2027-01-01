@@ -23,6 +23,10 @@ sources:
     title: "Secure personal data, EDPB data protection guide for small business"
     checked: 2027-01-01
     expect: ["organisational measures", "technical measures"]
+  - url: https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng
+    title: "Directive (EU) 2019/1937, Articles 6, 8, 9 and 16"
+    checked: 2027-01-01
+    expect: ["50 or more workers", "identity of the reporting person"]
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }
@@ -40,9 +44,9 @@ Lumen Retail lets 600 head office staff and 120 area managers use personal phone
 
 Bring your own device looks like an IT savings project and behaves like a data protection project. The employer gains flexibility and lower hardware cost. The employee uses a familiar device and avoids carrying two phones. The compliance risk arrives when work email, customer records and approval tokens sit beside personal photos, private messages, banking apps and family calendars on one handset.
 
-The employer is usually the controller for the work data. The employee who handles that data on a personal phone is not a processor. An employee acting under the employer's authority falls under Article 29, not under Article 28. Article 5(2) makes the controller responsible for demonstrating compliance, and Article 32 requires appropriate technical and organisational measures. A policy that says employees must keep their phone safe is not a measure. Encryption, screen lock, container separation, access controls and remote removal of work data are measures.
+The employer determines why and how Lumen processes work data. Employees following its instructions act under its authority (Article 29). Using a private phone does not make an employee a separate processor under Article 28. A written policy can be an organisational measure. Under Articles 5(2) and 32 Lumen must also show how its controls address the risks. Test a selective wipe on a sample phone. Verify that a cached work attachment disappears and a private photo remains.
 
-The lawful basis question needs a clear answer. For work applications that the employee must use to do the job, contract or legitimate interests is more realistic than consent. Consent in an employment relationship is fragile for the same reasons as in any other HR process: the employee may feel unable to refuse. The Commission's guidance says consent is not freely given where there is a clear imbalance, and the EDPB guide for small business says consent must be free, specific, informed and unambiguous. If the employee can choose between a company phone and a personal phone, the choice is better, but the personal-device route still needs a lawful basis for the processing itself.
+Check each purpose separately. Article 6(1)(b) requires objective necessity for performance of the contract. Requiring a work app hardly establishes a need to track a private phone. For Article 6(1)(f), document the interest, necessity and balance against employee rights. An equivalent company phone helps employees decline BYOD without penalty. Power imbalances can still undermine free consent.
 
 Data minimisation drives the design. The employer does not need the employee's personal contact list, photo library or installed personal apps. It needs to know that the device meets the security standard, that the work container is encrypted and that work data can be removed when the person leaves. Collect only what supports those goals.
 
@@ -75,19 +79,19 @@ For a BYOD rollout, the practical sequence is to brief the works council early, 
 
 National variation is real. A works council may have a legal right to co-determine the introduction of monitoring software in one country and only a right to information in another. Check local law and the applicable collective agreement. In countries without a works council, employee representatives or trade unions may still have consultation rights. The DPO can advise on the data protection assessment, but the DPO does not replace the employee representative body.
 
-## Whistleblowing: a high-risk processing operation
+## Assessing risks in a reporting channel
 
-A whistleblowing channel collects reports about fraud, corruption, safety failures, harassment, discrimination, data breaches and retaliation. The reports often contain special category data about the reporter, the person named or witnesses. Health, religious belief, trade union membership, sexual orientation and criminal offence allegations can all appear in one email. That makes the channel a high-risk processing operation that deserves a documented design.
+A report can identify witnesses, disclose a medical condition or allege fraud. Assess retaliation, unauthorised access and harm from false allegations. Where high risk is likely, conduct a DPIA before processing (Article 35).
 
-The lawful basis for a private sector hotline is usually legitimate interests under Article 6(1)(f), supported by a balancing assessment that recognises the reporter's expectation of confidentiality and the rights of the person named. Where sector law requires a reporting channel, legal obligation under Article 6(1)(c) may apply. A public body may rely on public task or legal obligation. If a report contains special category data, the organisation needs an Article 9 condition. Depending on national law, the candidates are the legal claims condition in Article 9(2)(f) or the substantial public interest condition in Article 9(2)(g) with a supporting law, and sometimes the employment condition in Article 9(2)(b). Criminal offence data in a report brings Article 10 into play as well.
+Start with the national law implementing Directive (EU) 2019/1937. Lumen has 720 staff, above the general private sector threshold of 50 workers in Article 8. Identify processing necessary to meet the legal obligation under GDPR Article 6(1)(c). For voluntary extensions, assess a separate basis such as legitimate interests with a necessity and balancing test. Health information also requires an Article 9 exception. For offence data check official authority or legal authorisation with safeguards under Article 10.
 
-EU rules on the protection of persons who report breaches of Union law, Directive (EU) 2019/1937, set minimum standards for internal reporting channels, protection against retaliation and confidentiality of the reporter's identity. Member States have implemented it in national law, and the details differ: thresholds for organisations that must have a channel, the bodies that receive reports, the time limits for feedback and the exceptions for legal or security services. Check the national implementation rather than assuming the directive text alone is enough.
+Check national rules on anonymous reports. Under Article 16 protect identifying details even when a name is missing. Without explicit consent, disclosure beyond authorised staff requires a necessary and proportionate legal obligation in an investigation by national authorities or judicial proceedings. Apply the safeguards, including prior information unless that would jeopardise the investigation or proceedings.
 
 ## Protecting identity and handling reports
 
-Identity protection is a design requirement, not a promise in a policy. A reporter will not use a channel that forwards the report to the line manager who is named in it. Use a case management system separate from the general HR file, restrict access to named investigators, assign a case reference instead of using the reporter's name in subject lines, and keep a log of who opened the record. If a report is anonymous, accept it and assess what can be investigated.
+Identity protection is a design requirement, not a promise in a policy. A reporter will not use a channel that forwards the report to the line manager who is named in it. Use a case management system separate from the general HR file, restrict access to named investigators, assign a case reference instead of using the reporter's name in subject lines, and keep a log of who opened the record. Lumen chooses to assess anonymous reports where permitted.
 
-Conflict of interest checks matter. A report about a finance director cannot be handled by the finance director's deputy. Decide in advance who takes over when the usual recipient is named or connected to the report. Independent investigators, or an external provider for sensitive cases, can reduce the risk.
+Conflict of interest checks matter. Lumen routes reports about its finance director outside that director’s reporting line. Decide in advance who takes over when the usual recipient is named or connected to the report. Independent investigators, or an external provider for sensitive cases, can reduce the risk.
 
 The handling sequence should be written down:
 

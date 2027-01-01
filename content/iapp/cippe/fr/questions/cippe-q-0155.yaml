@@ -1,0 +1,24 @@
+id: cippe-q-0155
+exam: cippe
+lang: fr
+scenario: Un théâtre reçoit une deuxième demande d’accès en six mois. Plusieurs réservations se sont ajoutées. Le directeur propose des frais au seul motif que la demande se répète.
+question: Qui doit justifier le caractère manifestement excessif de la demande ?
+options:
+- id: a
+  text: Le client doit prouver son besoin d’informations actualisées.
+- id: b
+  text: Le sous-traitant de billetterie doit fixer le quota annuel.
+- id: c
+  text: Le théâtre, responsable du traitement, doit démontrer l’excès.
+- id: d
+  text: L’autorité doit fixer le tarif de la deuxième demande.
+explanation:
+  correct: L’article 12, paragraphe 5, impose la preuve au responsable du traitement. Une deuxième demande ne suffit pas à prouver un excès, surtout après de nouvelles réservations.
+  wrong:
+    a: La personne n’a pas à motiver en principe sa demande d’accès.
+    b: L’article 12 ne prévoit aucun quota à gérer par le sous-traitant.
+    d: L’autorité ne fixe pas de frais automatiques pour une deuxième demande.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -5,7 +5,7 @@ scenario: "Une avocate stagiaire lit que la Cour de justice considère les droit
 question: "Quelle disposition du traité sur l’Union européenne fait des droits de la Convention des principes généraux du droit de l’Union ?"
 options:
 - id: a
-  text: "L’article 6 du TUE traite les droits de la Convention et les traditions constitutionnelles communes comme des principes généraux du droit de l’Union."
+  text: "L’article 6 TUE fait des droits de la Convention et des traditions constitutionnelles communes des principes généraux du droit de l’Union."
 - id: b
   text: "L’article 2 du TUE énumère les valeurs de l’Union et remplace la Convention européenne des droits de l’homme dans le droit de l’UE."
 - id: c

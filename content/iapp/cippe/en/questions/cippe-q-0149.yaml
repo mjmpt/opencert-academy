@@ -1,0 +1,38 @@
+id: cippe-q-0149
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A payroll processor’s service ends. The controller chooses return of all files. No EU or national law requires the processor to keep copies.
+question: Which closure plan meets Article 28(3)(g)?
+options:
+- id: a
+  text: Delete the files instead of returning them.
+- id: b
+  text: Return all files and delete remaining copies.
+- id: c
+  text: Return the files but keep an encrypted archive.
+- id: d
+  text: Keep one copy in case the client comes back.
+answer:
+- b
+explanation:
+  correct: Article 28(3)(g) leaves the choice to the controller. After return, the processor must delete its copies because no legal retention duty applies.
+  wrong:
+    a: The processor cannot override the controller’s choice of return.
+    c: Encryption protects a copy but does not permit its retention.
+    d: A possible future contract creates no legal storage requirement.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 28(3)(g) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - deletes or returns all the personal data
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

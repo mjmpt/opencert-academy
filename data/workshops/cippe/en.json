@@ -1,163 +1,172 @@
 [
   [
-    "The bought marketing list",
-    "A home improvement retailer buys 5,000 email addresses from an exhibition organiser and plans a promotional send. The CRM manager also wants to treat the purchased list as consent for later analytics. Fix the two decisions before the campaign starts.",
+    "The first campaign",
+    "A tool shop buys 5,000 private email addresses from a trade fair. Nobody on the list has bought from the shop or agreed to its advertising. The shop also plans to add promotional offers to order confirmations for existing customers. Check both email flows before launch.",
     [
       [
         "cippe-q-0115",
-        "Basis for the first email",
-        "Send because the list was bought inside the EU",
-        "Obtain prior consent from each subscriber for electronic mail marketing, and confirm a lawful basis",
-        "Rely on legitimate interests for the first email",
-        "Electronic mail marketing to individuals needs prior consent, and the GDPR still needs a lawful basis.",
-        "The ePrivacy Directive requires prior consent for electronic mail marketing to individuals, and the GDPR requires a lawful basis. Buying a list supplies neither."
+        "First offer to the fair visitors",
+        "Send a single offer with an unsubscribe link and record any objections",
+        "Block the send pending prior consent and a valid GDPR basis",
+        "Treat the fair’s sale of the list as a sale to each visitor by the shop",
+        "Who sold a product to the recipient?",
+        "The retailer has no qualifying customer relationship. Under Article 13 of the ePrivacy Directive, an opt-out in the first advertisement comes too late. Keep the list out of the send queue."
       ],
       [
         "cippe-q-0060",
-        "Basis for marketing after an online order",
-        "Contract performance, because the customer bought before",
-        "Consent or legitimate interests, because marketing is not necessary to perform the order contract",
-        "Vital interests, because the shop needs repeat business",
-        "Ask whether the email is needed to deliver the order.",
-        "Marketing is a separate purpose from delivering the order, so contract performance does not cover it. Consent or legitimate interests can, subject to the usual conditions."
+        "Does the order contract cover the offers?",
+        "Use the order contract for similar products",
+        "Check advertising separately under GDPR and email rules",
+        "Apply the contract to both parts if the customer can disable the offers later",
+        "Would the order still be fulfilled without the offer?",
+        "The confirmation works without an offer. Article 6(1)(b) does not cover that extra purpose. Test that the order message still goes out when promotions are disabled."
       ]
     ]
   ],
   [
-    "Breach notification decisions",
-    "At 09:00 on Wednesday an online retailer finds a misconfigured storage bucket exposing customer order records. The same week a university reports a stolen encrypted laptop holding exam scripts. Decide the notification and record duties.",
+    "Two breaches at a university",
+    "At 09:00 UTC on Wednesday the university confirms that an outsider downloaded student bank details from a public folder. Fraud is likely. Separately, a laptop holding exam scripts was stolen. Strong encryption was active, the key is safe, backups work and there is no other likely risk. Prepare the authority notice for the download, assess student communication for the theft and update the register.",
     [
       [
         "cippe-q-0031",
-        "Notification to the supervisory authority",
-        "Notify within 30 days of the incident",
-        "Notify the supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware",
-        "Wait for the forensic report before making any contact",
-        "Article 33 sets 72 hours from awareness.",
-        "Article 33 requires notification without undue delay and where feasible within 72 hours after the controller becomes aware of the breach."
+        "Authority notice for the download",
+        "Notify on Monday after three working days",
+        "Notify promptly, by Saturday 09:00 UTC where feasible",
+        "Wait for the final forensic report before notifying the authority of the download",
+        "Use elapsed hours from confirmed awareness.",
+        "Article 33 counts 72 hours from awareness, including weekends. Send available facts now, supplement them in stages if needed and explain any delay beyond 72 hours."
       ],
       [
         "cippe-q-0033",
-        "Telling the students about the laptop",
-        "Tell every student immediately because personal data was involved",
-        "No communication is required where the data was strongly encrypted and the key was not compromised",
-        "Tell only the supervisory authority and never the students",
-        "Check the Article 34 high-risk threshold and the encryption exception.",
-        "Article 34 requires communication only where the breach is likely to result in a high risk. Encrypted data with an uncompromised key is unlikely to meet that threshold."
+        "Students whose scripts were on the laptop",
+        "Notify everyone whose data were on the stolen device",
+        "Record why individual communication is unnecessary here",
+        "Warn both groups of the same fraud risk",
+        "Consider readability and availability separately.",
+        "The thief cannot read the scripts and the university can restore them. Article 34 does not require communication about this theft on these facts. Assess the exposed bank details separately."
+      ],
+      [
+        "cippe-q-0034",
+        "Breach register",
+        "Record only the download that must be reported to the authority",
+        "Record both breaches, their effects and remedial action",
+        "Log both asset losses but defer the impact analysis until someone complains",
+        "Which duty applies even below the notification threshold?",
+        "Article 33(5) covers every personal data breach. Check that each entry records the facts, effects, corrective measures and reasons for the notification decision."
       ]
     ]
   ],
   [
-    "Transfer analysis for a US support desk",
-    "A German manufacturer stores HR data with a US-headquartered software provider whose support team reads tickets from India. A US federal agency also sends a written order for cloud records. Fix the transfer analysis.",
+    "Access to HR tickets",
+    "A German employer wants to let a separate Indian support company process employee tickets on its instructions. Records stay in Frankfurt. There is no adequacy decision or applicable derogation for this routine access. A US agency also orders the employer to send it ticket extracts under US law. Decide who may read the records.",
     [
       [
         "cippe-q-0038",
-        "Transfer package for support access",
-        "An Article 28 processor contract is enough on its own",
-        "An Article 28 processor contract plus a Chapter V transfer tool for the support access",
-        "A privacy notice telling employees about the provider",
-        "Support access from a third country is a transfer.",
-        "The provider needs an Article 28 contract, and remote access from outside the EEA also needs an adequacy decision or Article 46 safeguards."
+        "Opening the support account",
+        "Approve the processor contract alone because the records stay in Frankfurt",
+        "Check both the Article 28 contract and the practical effect of Article 46 safeguards",
+        "Enable read-only access under a confidentiality clause and prohibit local copies",
+        "Identify the legal entity receiving access.",
+        "The Indian processor is a separate recipient. Even read-only access makes the records available abroad. Keep the account closed until both processing terms and transfer safeguards are verified."
       ],
       [
         "cippe-q-0078",
-        "Response to the US agency order",
-        "Disclose at once because a court order is binding everywhere",
-        "Check whether an international agreement such as a mutual legal assistance treaty applies before recognising the order",
-        "Ignore the order because the GDPR applies to the data",
-        "Article 48 governs third-country orders.",
-        "Article 48 says a third-country judgment or administrative decision is enforceable only where based on an international agreement in force, and it does not by itself authorise disclosure."
+        "US disclosure order",
+        "Send the extracts once the agency authenticates its written order",
+        "Check the treaty route, lawful basis and transfer conditions",
+        "Use the support company’s transfer safeguards for this official request too",
+        "Distinguish recognition of an order from permission to disclose.",
+        "Article 48 requires an applicable international agreement for recognition or enforcement. The order alone does not authorise disclosure. Document the legal analysis before releasing any extract."
       ]
     ]
   ],
   [
-    "Fixing a cookie consent banner",
-    "A cycling retailer's website shows a banner with a countdown timer, pre-ticked analytics cookies and a small reject link. Its programmatic campaign also shares audiences with several vendors. Fix the consent design.",
+    "Test a bicycle shop’s banner",
+    "A bicycle shop’s page sets non-essential analytics cookies before visitors choose. Its separate advertising consent names only the shop. Network logs show two unnamed advertising companies receiving cookie IDs for their own targeting. Both rely solely on that consent. Specify the release tests.",
     [
       [
         "cippe-q-0118",
-        "Analytics cookies on the banner",
-        "Legitimate interests covers analytics, so no consent is needed",
-        "Non-essential analytics cookies need prior consent, and a legitimate interests claim does not replace it",
-        "A banner notice is enough if the user keeps scrolling",
-        "Article 5(3) of the ePrivacy Directive applies.",
-        "Storing or reading information on terminal equipment requires prior consent for non-essential purposes; the GDPR basis does not remove that requirement."
+        "First visit in a clean browser",
+        "Delete the cookies only after an explicit refusal",
+        "Keep analytics off until the visitor actively agrees",
+        "Start analytics once the visitor scrolls past a clearly visible notice",
+        "Inspect storage before any interaction and after rejection.",
+        "Article 5(3) requires prior consent here. On a fresh visit and after rejection, the browser should contain no analytics cookie. Scrolling does not signal agreement."
       ],
       [
         "cippe-q-0119",
-        "Consent chain for the programmatic campaign",
-        "The site banner covers every vendor and recipient in the chain",
-        "Name each vendor and recipient and collect specific consent for each, or stop the sharing",
-        "The agency can rely on legitimate interests for its own tags",
-        "Check who received the consent.",
-        "Consent given to the news site did not cover the agency's vendors or the additional recipients, so the chain breaks at that point."
+        "Requests to the two advertising companies",
+        "Allow both requests when visitors accept the shop’s own advertising",
+        "Block both flows until consent covers each company’s targeting",
+        "Send the IDs after listing the companies in the notice without asking again",
+        "Read the consent record alongside the network log.",
+        "Consent for the shop’s advertising excludes these independent uses. Identify both companies and their purposes before asking. Retest that accepting only shop advertising sends neither company an ID."
       ]
     ]
   ],
   [
-    "Monitoring and DLP before launch",
-    "A bank plans to record branch staff calls and screen activity continuously to detect fraud. A hospital's data loss prevention tool captures screenshots when keyword rules fire, and a manager asks to reuse them for attendance. Fix the pre-launch steps.",
+    "Monitoring at the bank",
+    "A bank proposes continuous recording of calls and screens at all branches to investigate fraud. Its existing data loss prevention tool captures screenshots only on security alerts. HR wants those images for attendance checks. Initial screening flags likely high risk for continuous recording. Neither proposal has been approved. Set the approval conditions.",
     [
       [
         "cippe-q-0110",
-        "Before the bank monitoring goes live",
-        "Announce it in the handbook and start recording",
-        "Complete a documented impact assessment covering purpose, necessity, proportionality, alternatives and safeguards",
-        "Ask each employee to sign a consent form and start",
-        "Continuous monitoring is high risk.",
-        "Continuous call and screen monitoring is likely to result in a high risk, so a DPIA is required before processing begins."
+        "Continuous recording",
+        "Start once staff have read the monitoring policy",
+        "Assess risks and less intrusive alternatives in a DPIA first",
+        "Use the first month of continuous recording to decide whether to assess risk",
+        "Consider scale, continuity and the power imbalance at work.",
+        "Systematic monitoring on this scale is likely to pose a high risk. Article 35 calls for an assessment before recording. Compare targeted alerts with continuous capture and document safeguards."
       ],
       [
         "cippe-q-0106",
-        "Reusing the DLP screenshots for attendance",
-        "Share the screenshots with HR because the employer owns the tool",
-        "Refuse it; security data should not be reused for attendance without a new purpose and legal analysis",
-        "Keep the screenshots indefinitely in case they are useful",
-        "Purpose limitation applies to data collected by a security tool.",
-        "The screenshots were collected for security. Reusing them for attendance needs a compatible purpose or a new lawful basis, and a new transparency assessment."
+        "HR access to existing screenshots",
+        "Approve access because both teams report to the same bank management",
+        "Deny HR access until the change of purpose has been assessed separately",
+        "Share only last week’s images and treat the shorter period as sufficient protection",
+        "Compare what employees were told with the proposed use.",
+        "Attendance checks serve a different purpose. Check compatibility, lawfulness and transparency before any reuse. Verify that HR still cannot open security screenshots while the request is pending."
       ]
     ]
   ],
   [
-    "Cross-border analytics platform",
-    "A Dutch online retailer with a warehouse in Poland and customers across the EU launches an analytics platform that profiles customers, uses a US cloud provider whose analytics vendor sends data to a sub-processor in Vietnam, and deploys an AI model that scores applicants. The retailer's total worldwide annual turnover is 600 million EUR. The board asks for a compliance plan covering transfers, DPIA, lead authority and fines.",
+    "Cross-border launch review",
+    "An online retailer’s Amsterdam headquarters makes and implements decisions on customer profiling across the EU. Its Polish warehouse only ships goods. The US analytics provider has current EU-US Data Privacy Framework certification covering this service and uses a separate Vietnamese subprocessor. The retailer has a DPO. Its proposed model will systematically score every job applicant across the EU and automatically reject low scores. Separately, an audit found unlawful customer profiling in breach of Article 5. The undertaking’s worldwide turnover last financial year was EUR 600 million. Review the transfer, recruitment safeguards, lead authority for profiling and fine ceiling.",
     [
       [
         "cippe-q-0076",
-        "Transfer to the US analytics provider",
-        "The framework decision covers the vendor and its sub-processors in any country",
-        "The framework decision covers the transfer to the participating US company, but the onward transfer to Vietnam is separate",
-        "The framework decision is not an adequacy decision, so standard contractual clauses are still required for the US transfer",
-        "Check who is certified and where the data goes next.",
-        "The Commission adopted an adequacy decision for the EU-US Data Privacy Framework, so data can flow to participating US companies. Article 44 still applies Chapter V to the onward transfer to the sub-processor in Vietnam."
+        "Two destinations",
+        "Extend the US certification to the Vietnamese subprocessor",
+        "Use the framework for the US service and verify onward safeguards for Vietnam",
+        "Make both recipients sign identical standard clauses, even for the certified US service",
+        "Check the certified organisation and scope.",
+        "Adequacy covers this service at the participating US provider. Verify the onward transfer obligations separately before the Vietnamese company receives data. The US certification does not confer adequacy on Vietnam."
       ],
       [
         "cippe-q-0126",
-        "Before the AI scoring model goes live",
-        "Run a bias audit and publish the model's scoring logic only",
-        "Carry out a data protection impact assessment, seek the DPO's advice and address the risks",
-        "Notify the supervisory authority and wait 30 days for approval",
-        "Article 35 triggers include systematic and extensive automated evaluation.",
-        "Article 35 requires a DPIA before processing that uses new technologies and is likely to result in a high risk, including systematic and extensive evaluation based on automated processing. Article 35(2) requires the DPO's advice."
+        "Recruitment model before launch",
+        "Test the model for bias and give the DPO a report after deployment",
+        "Assess automated rejection in a prior DPIA with advice from the DPO",
+        "Use the recruitment notice and the supplier’s audit instead of an impact assessment",
+        "What consequence follows a low score?",
+        "Systematic scoring decides who loses a job opportunity. Article 35 requires a prior DPIA with advice from the designated DPO. Also check Article 22 before launch. A DPIA alone does not authorise automated rejection."
       ],
       [
         "cippe-q-0096",
-        "Lead supervisory authority for a complaint",
-        "The Polish authority because the warehouse is in Poland",
-        "The Dutch authority, because the retailer's main establishment is in the Netherlands",
-        "The authority of each customer's country acting alone",
-        "The main establishment decides the lead authority.",
-        "Where processing is cross-border, the supervisory authority of the main establishment acts as lead supervisory authority."
+        "Lead authority for EU-wide customer profiling",
+        "Poland, where the warehouse fulfils orders",
+        "The Netherlands, where management directs the profiling",
+        "The country of the first complaint, regardless of the location of management",
+        "Find the establishment with effective decision-making power.",
+        "Amsterdam controls this cross-border processing. Under Articles 4(16) and 56 the Dutch authority takes the lead. A local authority can still receive a complaint."
       ],
       [
         "cippe-q-0100",
-        "Maximum fine for the infringement",
-        "20 million EUR because that is the fixed cap",
-        "24 million EUR, because 4 percent of 600 million EUR is higher than the 20 million EUR floor",
-        "12 million EUR, because the scale is halved for first offences",
-        "Compare the fixed amount with the percentage of turnover.",
-        "For the higher tier, the maximum is the greater of 20 million EUR and 4 percent of total worldwide annual turnover. Four percent of 600 million EUR is 24 million EUR."
+        "Article 5 infringement, maximum fine",
+        "EUR 20 million under the fixed upper-tier amount",
+        "EUR 24 million under the higher 4% limit",
+        "EUR 12 million under the 2% turnover limit",
+        "Choose the Article 83 tier before comparing the two amounts.",
+        "Article 83(5) covers the basic principles. Four percent of EUR 600 million is EUR 24 million, above EUR 20 million. This is the ceiling. The authority must assess the actual fine separately."
       ]
     ]
   ]

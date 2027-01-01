@@ -5,7 +5,7 @@ scenario: "Das Buchungssystem eines Krankenhauses wird von einem Softwareanbiete
 question: "Wann haftet der Anbieter nach Artikel 82 Absatz 2 für den Schaden?"
 options:
 - id: a
-  text: "Wenn er Pflichten nicht erfüllt hat, die speziell an Auftragsverarbeiter gerichtet sind, oder außerhalb der rechtmäßigen Weisungen des Verantwortlichen gehandelt hat."
+  text: "Wenn er spezielle Pflichten von Auftragsverarbeitern nicht erfüllt oder außerhalb der rechtmäßigen Weisungen des Verantwortlichen oder gegen sie gehandelt hat."
 - id: b
   text: "Immer wenn ein Verantwortlicher an derselben Verarbeitung beteiligt ist, weil die Haftung automatisch mit jedem Lieferanten in der Kette geteilt wird."
 - id: c

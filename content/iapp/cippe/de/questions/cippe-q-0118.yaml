@@ -11,9 +11,9 @@ options:
 - id: c
   text: "Berechtigte Interessen erlauben Analyse-Cookies, weil das Unternehmen einen gültigen geschäftlichen Grund hat, Traffic zu messen."
 - id: d
-  text: "Nicht wesentliche Analyse-Cookies brauchen vorherige Einwilligung, und eine Berufung auf berechtigte Interessen kann das Recht auf Ablehnung nicht ersetzen."
+  text: "Nicht notwendige Analyse-Cookies brauchen nach klarer Information vorherige Einwilligung; berechtigte Interessen ersetzen sie nicht."
 explanation:
-  correct: "Artikel 5 Absatz 3 der ePrivacy-Richtlinie erlaubt Speicherung oder Zugriff auf Endeinrichtungen nur nach klaren und umfassenden Informationen und einem angebotenen Recht auf Ablehnung, abgesehen von der engen Ausnahme für unbedingt Erforderliches. Analyse-Cookies sind für den Dienst nicht unbedingt erforderlich, und Artikel 6 Absatz 1 Buchstabe f der DSGVO ersetzt die Geräteregel nicht."
+  correct: "Der konsolidierte Artikel 5 Absatz 3 der ePrivacy-Richtlinie erlaubt Speicherung oder Zugriff auf Endeinrichtungen nur, nachdem der Nutzer eingewilligt und klare und umfassende Informationen erhalten hat, abgesehen von der engen Ausnahme für unbedingt Erforderliches. Analyse-Cookies sind für den Dienst nicht unbedingt erforderlich, und Artikel 6 Absatz 1 Buchstabe f der DSGVO ersetzt diese Geräteregel nicht."
   wrong:
     a: "Die Ausnahme für unbedingt Erforderliches ist eng und umfasst die Übertragung oder einen vom Nutzer ausdrücklich angeforderten Dienst der Informationsgesellschaft. Analyse ist keine Websitesicherheit."
     b: "Scrollen oder Schweigen ist keine klare bestätigende Handlung. Einwilligung nach Artikel 4 Absatz 11 verlangt eine aktive Wahl."

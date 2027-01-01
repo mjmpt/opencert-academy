@@ -251,3 +251,78 @@ func TestCheckLinksDevNetHome(t *testing.T) {
 		})
 	}
 }
+
+func TestAcceptedSource(t *testing.T) {
+	old := retryWait
+	retryWait = time.Millisecond
+	defer func() { retryWait = old }()
+	const gdpr = "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+	for _, tc := range []struct {
+		name, url             string
+		primary, mirror       int
+		body                  string
+		wantHits, wantMirrors int
+		failure               string
+	}{
+		{"transient", gdpr, 200, 0, "actual provision", 2, 0, ""},
+		{"persistent", "https://example.org/law", 202, 0, "actual provision", 4, 0, "answered 202"},
+		{"exact edition", gdpr, 202, 200, "actual provision", 4, 1, ""},
+		{"wrong edition", gdpr, 202, 200, "other text", 4, 1, "does not contain"},
+		{"unavailable edition", gdpr, 202, 503, "actual provision", 4, 4, "EU Publications Office"},
+		{"missing primary", gdpr, 404, 0, "actual provision", 2, 0, "answered 404"},
+		{"primary changed", gdpr, 200, 0, "other text", 2, 0, "does not contain"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var hits, mirrors int
+			client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
+				code := tc.primary
+				switch req.URL.String() {
+				case tc.url:
+					hits++
+					if hits == 1 {
+						code = http.StatusAccepted
+					}
+				case "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1":
+					mirrors++
+					code = tc.mirror
+				default:
+					return nil, fmt.Errorf("unexpected request %s", req.URL)
+				}
+				return &http.Response{StatusCode: code, Header: http.Header{"Retry-After": {"0"}}, Body: io.NopCloser(strings.NewReader(tc.body))}, nil
+			})}
+			lib := &Library{Lessons: []*Lesson{
+				{Path: "a", Sources: []Source{{URL: tc.url, Expect: []string{"actual provision"}}}},
+				{Path: "b", Sources: []Source{{URL: tc.url}}},
+			}}
+			problems := lib.CheckLinks(context.Background(), client)
+			if hits != tc.wantHits || mirrors != tc.wantMirrors {
+				t.Fatalf("requests %d, mirror requests %d", hits, mirrors)
+			}
+			if tc.failure == "" {
+				if len(problems) != 0 {
+					t.Fatal(problems)
+				}
+			} else if len(problems) == 0 || problems[0].Warn || !strings.Contains(problems[0].Msg, tc.failure) {
+				t.Fatal(problems)
+			}
+			if tc.primary == 202 && tc.mirror != 200 && (len(problems) != 1 || !strings.Contains(problems[0].Msg, "references: 2")) {
+				t.Fatal(problems)
+			}
+		})
+	}
+}
+
+func TestAcceptedSourceCancellation(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	calls := 0
+	client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
+		calls++
+		cancel()
+		return &http.Response{StatusCode: http.StatusAccepted, Header: http.Header{"Retry-After": {"60"}}, Body: io.NopCloser(strings.NewReader(""))}, nil
+	})}
+	status, _, _, err := fetchPageInfo(ctx, client, "https://eur-lex.europa.eu/eli/reg/2016/679/oj")
+	if status != http.StatusAccepted || err != context.Canceled || calls != 1 {
+		t.Fatalf("got status %d, error %v, %d calls", status, err, calls)
+	}
+}

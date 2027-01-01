@@ -12,7 +12,7 @@ status: published
 
 :::brief Trellis Health: die Buchungs-App
 
-Trellis Health betreibt 12 Kliniken und führt eine Buchungs-App für Patienten ein. Im ersten Stand sind neue Patientenprofile standardmäßig für andere Patienten sichtbar, die App lässt die Standortverfolgung nach dem Check-in eingeschaltet, und Marketingnachrichten sind vorausgewählt. Der Produktmanager sagt, das Team werde zum Start eine Datenschutzerklärung und in der nächsten Version eine Einstellungsseite ergänzen. Der Datenschutzbeauftragte verlangt eine Gestaltungsprüfung vor dem Pilotbetrieb, weil die Voreinstellungen bereits entscheiden, wie viele Daten die App erhebt und wer sie sehen kann.
+Trellis Health betreibt 12 Kliniken und führt eine App zur Terminbuchung für Patienten ein. Im ersten Stand sind neue Patientenprofile standardmäßig für andere Patienten sichtbar, die App lässt die Standortverfolgung nach dem Check-in eingeschaltet, und Marketingnachrichten sind vorausgewählt. Der Produktmanager sagt, das Team werde zum Start eine Datenschutzerklärung und in der nächsten Version eine Einstellungsseite ergänzen. Der Datenschutzbeauftragte verlangt eine Gestaltungsprüfung vor dem Pilotbetrieb, weil die Voreinstellungen bereits entscheiden, wie viele Daten die App erhebt und wer sie sehen kann.
 
 :::
 
@@ -28,7 +28,7 @@ Die Leitlinien 4/2019 des EDSA zu Artikel 25 erklären, dass es beim Datenschutz
 
 Artikel 25(2) behandelt, was geschieht, wenn die betroffene Person nichts tut. Der Verantwortliche muss Maßnahmen umsetzen, damit standardmäßig nur die für den jeweiligen Zweck notwendigen personenbezogenen Daten verarbeitet werden. Das gilt für die Menge der erhobenen Daten, den Umfang der Verarbeitung, die Speicherdauer und die Zugänglichkeit. Insbesondere dürfen personenbezogene Daten standardmäßig nicht einer unbestimmten Zahl von Personen ohne Eingreifen der betroffenen Person zugänglich gemacht werden.
 
-Hier finden viele Produktprüfungen das eigentliche Problem. Eine Einstellungsseite, mit der ein Patient sein Profil verbergen kann, erfüllt Artikel 25(2) nicht, wenn das Profil öffentlich bleibt, bis der Patient handelt. Die Voreinstellung muss die schützende Einstellung sein. Die Standortverfolgung muss enden, wenn sie nicht mehr nötig ist, Marketingoptionen müssen abgehakt sein, und die Aufbewahrung muss nach einem Plan laufen und nicht durch manuelles Aufräumen.
+Patienten sollten ein neues Profil nicht erst verbergen müssen. Lassen Sie das Kästchen für die Werbeeinwilligung leer. Beenden Sie die Navigation bei Ankunft und beachten Sie auch gesetzliche Mindestaufbewahrungsfristen. Trellis automatisiert die Löschung, damit keine Frist verstreicht.
 
 Voreinstellungen wirken auch auf Sicherheit und Zugriff. Ein Mitarbeiterportal, das jede Patientenakte jedem Empfangsmitarbeiter zeigt, bis jemand eine Rolle ändert, ist kein Datenschutz durch Voreinstellungen. Rollenbasierter Zugriff, minimal notwendige Felder und kurze Standard-Speicherdauern sind Gestaltungsmaßnahmen, die ohne Handeln der Nutzer greifen.
 
@@ -36,7 +36,7 @@ Voreinstellungen wirken auch auf Sicherheit und Zugriff. Ein Mitarbeiterportal, 
 
 Die Leitlinien 4/2019 des EDSA behandeln Artikel 25 als fortlaufende Pflicht über den gesamten Lebenszyklus. Verantwortliche sollten in der Gestaltungsphase handeln, bevor die Verarbeitung beginnt, und weiter prüfen, wenn sich Verarbeitung oder Risiko ändern. Die Leitlinien verbinden Artikel 25 mit dem Grundsatz der Rechenschaftspflicht: Der Verantwortliche muss zeigen können, warum eine Maßnahme gewählt wurde und wie sie wirkt.
 
-Zwei Unterscheidungen zählen. Durch Technikgestaltung betrifft die Fähigkeiten des Systems: was es erheben, verknüpfen, offenlegen oder aufbewahren kann. Durch Voreinstellungen betrifft die tatsächliche Konfiguration, die ein Nutzer vorfindet: was erhoben, sichtbar und aufbewahrt wird, wenn keine Wahl getroffen wird. Ein gut gestaltetes System kann an den Voreinstellungen scheitern, wenn die ausgelieferten Einstellungen freizügig sind.
+Zur Technikgestaltung gehört die Möglichkeit, den Zugriff nach Rollen einzuschränken. Die Voreinstellungen bestimmen, welche Akten eine neue Empfangskraft bei der ersten Anmeldung sehen kann. Prüfen Sie beides.
 
 Artikel 25(3) erlaubt, einen genehmigten Zertifizierungsmechanismus nach Artikel 42 als Element für den Nachweis der Einhaltung von Artikel 25(1) und (2) zu nutzen. Die Zertifizierung ersetzt nicht die eigene Beurteilung des Verantwortlichen. Sie ergänzt Nachweise.
 
@@ -47,8 +47,8 @@ Die Tabelle übersetzt den ersten Stand in konkrete Entscheidungen. Jede Zeile n
 | Funktion | Voreinstellung im ersten Stand | Betroffener Grundsatz | Erforderliche Änderung |
 |---|---|---|---|
 | Sichtbarkeit des Patientenprofils | Für alle Patienten sichtbar | Datenminimierung, Vertraulichkeit | Standardmäßig privat, Freigabe je Kontakt mit Einwilligung |
-| Standortverfolgung | Nach dem Check-in eingeschaltet | Datenminimierung, Speicherbegrenzung | Bei Bedarf fragen, nach dem Termin beenden, kurze Aufbewahrung |
-| Marketingnachrichten | Vorausgewählt | Fairness, Einwilligung | Abgehakt, getrennte Wahl von Servicenachrichten |
+| Standortverfolgung | Nach dem Check-in eingeschaltet | Datenminimierung, Speicherbegrenzung | Nur auf Wunsch zur Navigation nutzen und bei Ankunft beenden |
+| Marketingnachrichten | Vorausgewählt | Fairness, Einwilligung | Kästchen leer lassen, getrennt von Servicenachrichten |
 | Terminverlauf | Unbegrenzt aufbewahrt | Speicherbegrenzung | Aufbewahrungsplan mit automatischer Löschung |
 | Analyse-SDK | Erhebt Kontakte und Gerätekennungen | Datenminimierung | Kontaktzugriff entfernen, Kennungen minimieren |
 
@@ -83,6 +83,6 @@ Nein. Standardmäßig sollten personenbezogene Daten nicht einer unbestimmten Za
 
 :::exam-lens Gestaltung, Voreinstellung und Nachweis
 
-Dieses Lernziel verlangt, Datenschutz durch Technikgestaltung von Datenschutz durch Voreinstellungen zu trennen und zu erkennen, wann eine Einstellung und nicht eine Richtlinie das Problem schafft. Durch Technikgestaltung betrifft, wie das System gebaut ist und welche Grundsätze die Maßnahmen umsetzen. Durch Voreinstellungen betrifft, was geschieht, wenn der Nutzer nichts tut: wie viel erhoben wird, wie lange es aufbewahrt wird und wer es sehen kann. Häufige Verwechslungen sind: eine Datenschutzerklärung oder eine Einstellungsseite als Ersatz für eine schützende Voreinstellung zu behandeln, anzunehmen, Einwilligung heile übermäßige Erhebung, und Artikel 25 als einmalige Aufgabe zum Start zu betrachten. Ein Fall kann eine Produktentscheidung nennen und fragen, welche Änderung Artikel 25 erfüllt; wählen Sie die Änderung am System oder an der Voreinstellung, nicht die Änderung am Wortlaut.
+Legen Sie zwei Testkonten an. Kann das zweite Konto ohne Erlaubnis die Termine des ersten Patienten sehen, ist diese Offenlegung selbst in einer geschlossenen Gruppe für die Buchung unnötig. Ändern Sie die Voreinstellung und wiederholen Sie den Test. Prüfen Sie vor der Weitergabe von Gesundheitsdaten die Rechtsgrundlage nach Artikel 6 und die Ausnahme nach Artikel 9.
 
 :::

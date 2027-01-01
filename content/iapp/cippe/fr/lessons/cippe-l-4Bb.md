@@ -12,7 +12,7 @@ status: published
 
 :::brief Application de réservation de Trellis Health
 
-Trellis Health exploite 12 cliniques et lance une application de réservation de patients. Dans la première version, les nouveaux profils de patients sont visibles par les autres patients par défaut, l'application maintient le suivi de localisation activé après l'enregistrement et les messages marketing sont présélectionnés. Le chef de produit indique que l'équipe ajoutera une déclaration de confidentialité au lancement et une page de paramètres dans la prochaine version. Le délégué à la protection des données demande un examen de conception avant le pilote, car les paramètres par défaut décident déjà de la quantité de données collectées et de qui peut les voir.
+Trellis Health exploite 12 cliniques et lance une application de prise de rendez-vous médicaux. Dans la première version, les nouveaux profils de patients sont visibles par les autres patients par défaut, l'application maintient le suivi de localisation activé après l'enregistrement et les messages marketing sont présélectionnés. Le chef de produit indique que l'équipe ajoutera une déclaration de confidentialité au lancement et une page de paramètres dans la prochaine version. Le délégué à la protection des données demande un examen de conception avant le pilote, car les paramètres par défaut décident déjà de la quantité de données collectées et de qui peut les voir.
 
 :::
 
@@ -28,7 +28,7 @@ Les lignes directrices 4/2019 du CEPD sur l'article 25 expliquent que la protect
 
 L'article 25, paragraphe 2, traite de ce qui se passe lorsque la personne ne fait rien. Le responsable du traitement doit mettre en œuvre des mesures pour que, par défaut, seules soient traitées les données à caractère personnel nécessaires à chaque finalité spécifique. Cela s'applique à la quantité de données collectées, à l'étendue du traitement, à la durée de conservation et à l'accessibilité. En particulier, par défaut, les données à caractère personnel ne doivent pas être rendues accessibles à un nombre indéterminé de personnes sans l'intervention de la personne concernée.
 
-C'est là que de nombreux examens de produits trouvent le vrai problème. Une page de paramètres qui permet à un patient de masquer son profil ne satisfait pas l'article 25, paragraphe 2, si le profil est public jusqu'à ce que le patient agisse. Le paramètre par défaut doit être protecteur. Le suivi de localisation doit s'arrêter lorsqu'il n'est plus nécessaire, les choix marketing doivent être décochés et la conservation doit suivre un calendrier plutôt qu'un nettoyage manuel.
+Le patient ne devrait pas avoir à masquer un nouveau profil. Laissez vide la case de consentement à la prospection. Arrêtez le guidage à l’arrivée et respectez les durées de conservation, y compris tout minimum légal. Trellis automatise la suppression pour éviter les oublis.
 
 Les paramètres par défaut influent aussi sur la sécurité et l'accès. Un portail du personnel qui montre chaque dossier de patient à chaque agent d'accueil jusqu'à ce que quelqu'un modifie un rôle n'est pas une protection des données par défaut. L'accès fondé sur les rôles, les champs minimaux nécessaires et de courtes durées de conservation par défaut sont des mesures de conception qui s'appliquent sans action de l'utilisateur.
 
@@ -36,7 +36,7 @@ Les paramètres par défaut influent aussi sur la sécurité et l'accès. Un por
 
 Les lignes directrices 4/2019 du CEPD traitent l'article 25 comme une obligation continue sur tout le cycle de vie. Les responsables du traitement devraient agir dès la conception, avant le début du traitement, et continuer à examiner lorsque le traitement ou le risque change. Les lignes directrices relient l'article 25 au principe de responsabilité : le responsable du traitement doit pouvoir montrer pourquoi une mesure a été choisie et comment elle fonctionne.
 
-Deux distinctions comptent. Dès la conception concerne la capacité du système : ce qu'il peut collecter, relier, divulguer ou conserver. Par défaut concerne la configuration réelle que rencontre l'utilisateur : ce qui est collecté, visible et conservé lorsqu'aucun choix n'est fait. Un système bien conçu peut malgré tout échouer par défaut si les paramètres livrés sont permissifs.
+La conception détermine si l’application peut limiter les accès par rôle. Les paramètres par défaut déterminent quels dossiers une nouvelle secrétaire peut consulter dès sa première connexion. Testez les deux.
 
 L'article 25, paragraphe 3, permet d'utiliser un mécanisme de certification approuvé au titre de l'article 42 comme élément de preuve de la conformité avec l'article 25, paragraphes 1 et 2. La certification ne remplace pas l'évaluation propre du responsable du traitement. Elle ajoute une preuve.
 
@@ -47,8 +47,8 @@ Le tableau transforme la première version en décisions concrètes. Chaque lign
 | Fonctionnalité | Paramètre par défaut de la première version | Principe en jeu | Modification requise |
 |---|---|---|---|
 | Visibilité du profil patient | Visible par tous les patients | Minimisation des données, confidentialité | Privé par défaut, partage activé sur accord pour chaque contact |
-| Suivi de localisation | Activé après l'enregistrement | Minimisation des données, limitation de la conservation | Demander au moment utile, arrêter après le rendez-vous, conservation courte |
-| Messages marketing | Présélectionnés | Équité, consentement | Décochés, choix distinct des messages de service |
+| Suivi de localisation | Activé après l'enregistrement | Minimisation des données, limitation de la conservation | Activer à la demande pour le guidage et arrêter à l’arrivée |
+| Messages marketing | Présélectionnés | Équité, consentement | Case vide et distincte des messages de service |
 | Historique des rendez-vous | Conservé indéfiniment | Limitation de la conservation | Calendrier de conservation avec suppression automatisée |
 | SDK d'analyse | Collecte les contacts et les identifiants d'appareil | Minimisation des données | Retirer l'accès aux contacts, minimiser les identifiants |
 
@@ -83,6 +83,6 @@ Non. Par défaut, les données à caractère personnel ne devraient pas être ac
 
 :::exam-lens Conception, paramètres par défaut et preuve
 
-Cet objectif vous demande de séparer la protection dès la conception de la protection par défaut et de repérer quand un paramètre, et non une politique, crée le problème. Dès la conception porte sur la manière dont le système est construit et sur les principes que les mesures mettent en œuvre. Par défaut porte sur ce qui se passe lorsque l'utilisateur ne fait rien : combien de données sont collectées, combien de temps elles sont conservées et qui peut les voir. Les confusions fréquentes consistent à considérer une déclaration de confidentialité ou une page de paramètres comme un substitut à un paramètre par défaut protecteur, à supposer que le consentement corrige une collecte excessive et à traiter l'article 25 comme une tâche ponctuelle de lancement. Un scénario peut vous donner une décision produit et demander quelle modification satisfait l'article 25 ; choisissez la modification du système ou du paramètre par défaut, pas la modification de la formulation.
+Créez deux comptes de test. Si le second permet de consulter sans autorisation les rendez-vous du premier patient, cette divulgation est inutile à la réservation, même dans un groupe fermé. Corrigez le réglage par défaut et refaites le test. Avant tout partage de données de santé, vérifiez la base juridique de l’article 6 et la condition applicable de l’article 9.
 
 :::

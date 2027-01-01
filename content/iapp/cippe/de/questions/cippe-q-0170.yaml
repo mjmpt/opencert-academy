@@ -1,0 +1,24 @@
+id: cippe-q-0170
+exam: cippe
+lang: de
+scenario: Ein privater Exporteur hat alle Voraussetzungen der Übermittlung als letztes Mittel wegen zwingender berechtigter Interessen nach Artikel 49 Absatz 1 geprüft. Bewertung und Garantien sind dokumentiert. Im üblichen Hinweis fehlt diese außergewöhnliche Übermittlung.
+question: Welche zusätzliche Unterrichtung verlangt dieser Weg?
+options:
+- id: a
+  text: Nur die Aufsichtsbehörde informieren und die Bewertung für spätere Anfragen von Betroffenen aufbewahren.
+- id: b
+  text: Nur die Betroffenen über die Übermittlung und ihre Gründe informieren.
+- id: c
+  text: Den Importeur um Aufnahme der Übermittlung in seinen nächsten Jahresbericht bitten.
+- id: d
+  text: Die Behörde informieren und Betroffenen die Übermittlung und zwingenden Interessen erläutern.
+explanation:
+  correct: Nach Artikel 49 Absatz 1 muss der Verantwortliche die Aufsichtsbehörde über die Übermittlung unterrichten. Auch die Betroffenen müssen von der Übermittlung und den verfolgten zwingenden berechtigten Interessen erfahren.
+  wrong:
+    a: Die interne Dokumentation ersetzt die Information der Betroffenen nicht.
+    b: Die Aufsichtsbehörde bleibt dabei uninformiert.
+    c: Der Jahresbericht des Importeurs erfüllt die Pflichten des Exporteurs nicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

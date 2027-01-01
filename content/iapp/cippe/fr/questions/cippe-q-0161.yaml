@@ -1,0 +1,24 @@
+id: cippe-q-0161
+exam: cippe
+lang: fr
+scenario: Un locataire demande un devis ferme à un déménageur. Les deux adresses sont nécessaires pour calculer la distance et vérifier l’accès du camion. Aucune réservation n’existe encore.
+question: Quel fait justifie l’article 6, paragraphe 1, point b), pour ce calcul ?
+options:
+- id: a
+  text: L’entreprise établit régulièrement des prévisions pour sa flotte.
+- id: b
+  text: Les adresses figurent dans un annuaire public.
+- id: c
+  text: Le locataire a demandé une démarche nécessaire au devis.
+- id: d
+  text: L’entreprise pense que le locataire acceptera l’offre.
+explanation:
+  correct: L’article 6, paragraphe 1, point b), couvre les démarches précontractuelles nécessaires demandées par la personne. Les deux adresses répondent à cette demande précise.
+  wrong:
+    a: La planification interne est une finalité distincte.
+    b: Une source publique ne prouve pas la nécessité contractuelle.
+    d: La perspective d’une vente ne suffit pas à démontrer la nécessité.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

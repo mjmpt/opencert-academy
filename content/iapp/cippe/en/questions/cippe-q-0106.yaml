@@ -17,7 +17,7 @@ options:
 - id: c
   text: Allow it after adding a line about attendance monitoring to the general IT policy.
 - id: d
-  text: Refuse it; security data should not be reused for attendance without a new purpose assessment and lawful basis.
+  text: Refuse for now; assess purpose compatibility and lawful basis before using security screenshots for attendance.
 answer:
 - d
 explanation:

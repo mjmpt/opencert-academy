@@ -1,0 +1,38 @@
+id: cippe-q-0164
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A library collected borrowers’ details directly for lending. It has separately confirmed that a new research use is lawful. Borrowers have never been told about that use. The first research run is on 12 June.
+question: When must it explain the new purpose under Article 13(3)?
+options:
+- id: a
+  text: When it publishes the study results.
+- id: b
+  text: Within one month after starting the study.
+- id: c
+  text: Before first using the records for research.
+- id: d
+  text: When each borrower next renews a loan.
+answer:
+- c
+explanation:
+  correct: Article 13(3) requires advance information about the new purpose and relevant further details. Give it before the first research use on 12 June.
+  wrong:
+    a: Publication occurs after the data have been analysed.
+    b: The indirect collection timetable does not apply to this change.
+    d: A renewal may occur too late or never occur.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 13(3) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - prior to that further processing
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

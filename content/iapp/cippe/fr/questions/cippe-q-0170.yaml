@@ -1,0 +1,24 @@
+id: cippe-q-0170
+exam: cippe
+lang: fr
+scenario: Un exportateur privé a vérifié toutes les conditions du transfert de dernier recours fondé sur des intérêts légitimes impérieux au titre de l’article 49, paragraphe 1. Il a consigné l’analyse et les garanties. Sa notice habituelle omet ce transfert exceptionnel.
+question: Quelle communication supplémentaire cette voie exige-t-elle ?
+options:
+- id: a
+  text: Informer uniquement l’autorité et conserver l’analyse pour les futures demandes des personnes concernées.
+- id: b
+  text: Informer uniquement les personnes concernées du transfert et de ses motifs.
+- id: c
+  text: Demander à l’importateur de mentionner le transfert dans son prochain rapport annuel.
+- id: d
+  text: Informer l’autorité et préciser aux personnes le transfert et les intérêts impérieux.
+explanation:
+  correct: L’article 49, paragraphe 1, impose au responsable du traitement d’informer l’autorité de contrôle du transfert. Il doit aussi indiquer aux personnes le transfert et les intérêts légitimes impérieux poursuivis.
+  wrong:
+    a: La trace interne ne remplace pas l’information individuelle.
+    b: L’autorité de contrôle reste sans information.
+    c: Le rapport de l’importateur ne remplit pas les obligations de l’exportateur.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

@@ -5,7 +5,7 @@ exam_version: "body of knowledge 1.3.3 effective 2025-09-01"
 lang: en
 objective_ids: [cippe-5D]
 title: "Cloud computing and processor chains"
-summary: "Explains controller and processor roles in cloud services, the Article 28 contract and sub-processor rules, security and breach duties under Article 32, international transfers for cloud data, and how to map a provider's data flows."
+summary: "Explains controller and processor roles in cloud services, the Article 28 contract and sub-processor rules, security and breach duties under Articles 32 to 34, international transfers for cloud data, and how to map a provider's data flows."
 sources:
   - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
@@ -23,6 +23,14 @@ sources:
     title: "International data transfers, EDPB data protection guide for small business"
     checked: 2027-01-01
     expect: ["data transfers on the basis of an adequacy decision", "data transfers on the basis of appropriate safeguards"]
+  - url: https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en
+    title: "Recommendations 01/2020 on supplementary measures for transfer tools, EDPB"
+    checked: 2027-01-01
+    expect: ["recommendations 01/2020 on measures that supplement transfer tools"]
+  - url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052021-interplay-between-application-article-3_en
+    title: "Guidelines 05/2021 on the interplay between Article 3 and Chapter V, EDPB"
+    checked: 2027-01-01
+    expect: ["guidelines 05/2021 on the interplay between the application of article 3"]
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }
@@ -32,7 +40,7 @@ origin: ai-draft
 
 :::brief Elmsworth Health cloud migration
 
-Elmsworth Health runs three hospitals and is moving its appointment system to a software as a service provider. The provider stores the data in a Member State, but its parent company in the United States supplies engineering support and can access production systems remotely. The provider uses three sub-processors for backups, messaging and analytics. Procurement holds an ISO 27001 certificate and a standard contract that allows sub-processors without notice. The data protection officer asks who is the controller, which Article 28 terms are missing and how the support access is covered.
+Elmsworth Health runs three hospitals and is moving its appointment system to a software as a service provider. The EU-based provider stores the data in a Member State, but its parent company in the United States supplies engineering support and can access production systems remotely. The provider uses three sub-processors for backups, messaging and analytics. Procurement holds an ISO 27001 certificate and a standard contract that allows sub-processors without notice. The data protection officer asks who is the controller, which Article 28 terms are missing and how the support access is covered.
 
 :::
 
@@ -40,15 +48,15 @@ Elmsworth Health runs three hospitals and is moving its appointment system to a 
 
 Article 4(7) defines the controller as the party that decides the purposes and means of processing, alone or jointly with others. Article 4(8) defines the processor as the party that processes personal data on behalf of the controller. In a cloud arrangement the labels in the contract are a starting point, not the answer. The EDPB's Guidelines 07/2020, which explain controller and processor concepts under the GDPR, ask you to look at the factual decisions: who chooses why the data is processed, and who chooses how.
 
-A provider often holds more than one role. It is a processor for the customer content it hosts on instructions. It is a controller for its own account, billing, fraud prevention and service telemetry data. It can be a joint controller with the customer for a feature where both determine the purpose and means. Under Article 28(10), a processor that goes beyond instructions and determines purposes and means for a processing activity becomes a controller for that activity.
+A provider often holds more than one role. It is a processor for the customer content it hosts on instructions. It acts as controller where it determines its own billing or telemetry purposes and essential means. It can be a joint controller with the customer for a feature where both determine the purpose and means. Under Article 28(10), a processor that goes beyond instructions and determines purposes and means for a processing activity becomes a controller for that activity.
 
 Cloud service models change the technical split, not the legal test. In infrastructure as a service the customer usually controls the operating system and the application. In software as a service the provider controls more of the stack. In every model, write down the role for each data set and each purpose, because one contract can cover several processing activities with different roles.
 
 ## What Article 28 requires in the contract
 
-Article 28(1) requires the controller to use only processors that provide sufficient guarantees to implement appropriate technical and organisational measures. Article 28(3) requires a written contract, including electronic form, that sets out the subject matter and duration, what the processing covers and why it happens, which kinds of personal data and which groups of people are involved, and what duties and rights the controller has.
+Article 28(1) requires the controller to use only processors that provide sufficient guarantees to implement appropriate technical and organisational measures. Article 28(9) requires writing, including electronic form. Under Article 28(3) the binding contract or other legal act must specify the subject matter and duration, what the processing covers and why it happens, which kinds of personal data and which groups of people are involved, and what duties and rights the controller has.
 
-The same paragraph lists the terms that give the contract its substance. The processor must process only on documented instructions from the controller, including for transfers to third countries. It must ensure confidentiality for authorised people. It must take all measures required by Article 32. It must respect the rules on engaging another processor. It must help the controller answer data subject rights requests. It must help with the obligations in Articles 32 to 36, covering security, breach notification, impact assessments and prior consultation. At the end of the service it must delete or return the data at the controller's choice and delete existing copies unless law requires storage. It must make available the information needed to show compliance and allow audits and inspections. It must also tell the controller immediately if an instruction appears to infringe the GDPR.
+Article 28(3) lists the terms that give the contract its substance. The processor must process only on documented instructions from the controller, including for transfers to third countries. If Union or Member State law requires processing, inform the controller beforehand unless that law prohibits notice for important public interests. Bind authorised staff to confidentiality. It must take all measures required by Article 32. It must respect the rules on engaging another processor. It must help the controller answer data subject rights requests. It must help with the obligations in Articles 32 to 36, covering security, breach notification, impact assessments and prior consultation. At the end of the service it must delete or return the data at the controller's choice and delete existing copies unless law requires storage. It must make available the information needed to show compliance and allow audits and inspections. It must also tell the controller immediately if an instruction appears to infringe the GDPR.
 
 Article 28(6) to (8) allows the contract to use standard contractual clauses adopted by the Commission or a supervisory authority. Those clauses are a template for the Article 28 duties, not a substitute for checking how the service actually works.
 
@@ -68,7 +76,7 @@ Article 33(2) gives the processor a specific duty: once it learns of a personal 
 
 ## Transfers in a cloud arrangement
 
-Chapter V of the GDPR applies to any transfer of personal data undergoing processing to a third country or an international organisation. A transfer is not only a copy of a database sent abroad. Remote access from a third country to data held in the EU can be a transfer, which is the issue the EDPB addresses in its Guidelines 05/2021 on the interplay between Article 3 and Chapter V.
+The EU provider is subject to the GDPR for this processing and makes appointment data available to its separate US parent for support. The parent acts as another processor in a third country. That access is a transfer under Chapter V even if the data stay on EU servers. By contrast, access by a travelling employee of the same provider acting under its authority introduces no separate importer. Assess security in either case. See EDPB Guidelines 05/2021, section 2.
 
 The transfer tools are layered. Article 45 allows a transfer where the Commission has decided that a third country, a territory or a sector ensures an adequate level of protection. Article 46 allows a transfer with appropriate safeguards and enforceable data subject rights and remedies, including standard data protection clauses and binding corporate rules. Article 49 derogations apply to specific situations and are not designed for repetitive routine transfers. The EDPB's guide for small business describes the three routes as transfers on the basis of an adequacy decision, appropriate safeguards or derogations.
 
@@ -92,7 +100,7 @@ The table lists the terms to check in a cloud agreement and the red flags that n
 ## Mapping Elmsworth Health's data flows
 
 1. List every data set in the service: patient records, appointment history, support tickets, logs, backups and billing contacts. Name the purpose for each.
-2. Assign the role for each purpose. Elmsworth Health is controller for patient records; the provider is processor for hosting and controller for its own billing and service telemetry.
+2. Assign the role for each purpose. Elmsworth Health is controller for patient records; the provider is processor for hosting and controller for billing it determines independently. Verify who sets telemetry purposes.
 3. List the sub-processors, their functions and their countries. Check that the contract authorises them and gives notice of changes.
 4. Compare the contract with Article 28(3). Add any missing term on instructions, confidentiality, security, rights assistance, breach support, deletion, audit or transfer.
 5. Check the transfer mechanism for storage, backups, support access and each sub-processor. Document the assessment and any supplementary measure.
@@ -116,6 +124,6 @@ An ISO 27001 certificate or a provider's statement that it is GDPR compliant is 
 
 :::exam-lens Separating role, contract and transfer
 
-This objective asks you to separate three tests. Role: who decides purpose and means for this data set, and can a processor become a controller by going beyond instructions? Contract: does the Article 28(3) writing contain the mandatory terms, and how are sub-processors authorised, notified and bound? Transfer: does each third country storage or access have an Article 45, 46 or 49 route, and does the contract cover it? Common confusions include treating the contract label as decisive, assuming a sub-processor's fault ends the provider's liability, treating a certificate as compliance, and ignoring remote support access from a third country. In a scenario, map the data flow, then apply each test to the link it governs.
+For Elmsworth, flag the general permission without advance notice. Require a chance to object to additions or replacements. Include the US parent in the processor inventory alongside the three listed services. Before enabling support, document the instructions, the terms under Article 28 and a valid Chapter V route. Test that the parent cannot open patient records while approval is pending.
 
 :::

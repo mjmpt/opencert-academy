@@ -1,0 +1,38 @@
+id: cippe-q-0173
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A clinic is designing a symptom-checker app. The clinical team needs only age band and symptom answers, but the prototype collects full birth dates and saves every answer with a name.
+question: What should the team do under Article 25(1) before launch?
+options:
+- id: a
+  text: Keep all fields and add a privacy paragraph to the terms after release.
+- id: b
+  text: Design the app around age bands and answers without names.
+- id: c
+  text: Ask each patient to sign a consent form, then retain all prototype fields permanently.
+- id: d
+  text: Keep the full birth date because data protection by design applies only to defaults.
+answer:
+- b
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 25(1))
+  checked: '2027-01-01'
+  expect:
+  - integrate the necessary safeguards into the processing in order to meet the requirements of this Regulation
+explanation:
+  correct: Article 25(1) requires appropriate technical and organisational measures at design time, including safeguards such as data minimisation.
+  wrong:
+    a: Adding text after launch does not integrate safeguards into the processing design.
+    c: Consent does not remove the design obligation or justify collecting fields unnecessary for the stated purpose.
+    d: Article 25(1) covers the design of processing; default settings are addressed separately in Article 25(2).
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

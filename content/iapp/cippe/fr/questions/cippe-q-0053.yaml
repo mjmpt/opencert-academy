@@ -1,19 +1,19 @@
 id: cippe-q-0053
 exam: cippe
 lang: fr
-scenario: "Une entreprise de services publics utilise les relevés de compteurs intelligents pour facturer ses clients, comme l'exigent les règles de l'énergie. Son équipe d'analyse utilise aussi ces relevés pour repérer les foyers qui font tourner leur lave-linge tard le soir, et l'entreprise envoie à ces foyers un dépliant sur un tarif de nuit. La notice d'information mentionne la facturation et l'amélioration du service. Un client se plaint que l'entreprise surveille le quotidien du foyer."
+scenario: "Une entreprise de services publics utilise les relevés de compteurs intelligents pour facturer ses clients. Sa notice indique que les relevés peuvent aussi servir à recommander des tarifs personnalisés, et l'entreprise a déterminé une base juridique pour cet usage. L'équipe d'analyse examine des relevés horodatés à l'échelle du foyer pour déduire quand les appareils sont utilisés, puis envoie un dépliant sur un tarif de nuit. Une cliente juge intrusive l'analyse du quotidien de son foyer."
 question: "Quel principe explique le mieux pourquoi l'usage des données de compteur par l'entreprise peut poser problème alors qu'une base juridique existe ?"
 options:
 - id: a
   text: "La limitation de la conservation, car les relevés ne sont nécessaires qu'à la facturation et devraient être supprimés une fois chaque facture émise."
 - id: b
-  text: "La loyauté, car l'usage peut dépasser ce que les clients attendraient raisonnablement d'une relation de facturation."
+  text: "La loyauté, car des déductions détaillées sur le quotidien du foyer peuvent être intrusives malgré une base juridique."
 - id: c
   text: "La minimisation des données, car les relevés de compteur sont collectés automatiquement sans aucune saisie manuelle du client."
 - id: d
   text: "L'exactitude, car le dépliant tarifaire peut contenir des prix erronés et les relevés de compteur peuvent être obsolètes."
 explanation:
-  correct: "L'article 5(1)(a) exige que le traitement soit licite, loyal et transparent. La loyauté examine comment le traitement affecte les personnes et ce qu'elles pouvaient raisonnablement attendre. Utiliser des données de facturation pour surveiller le quotidien d'un foyer et lui faire de la publicité pour un tarif peut être déloyal même lorsque la base de facturation est valable."
+  correct: "L'article 5, paragraphe 1, point a), exige un traitement licite, loyal et transparent. Ces exigences sont distinctes. Même avec une notice et une base juridique pour les recommandations tarifaires, analyser des relevés détaillés pour déduire le quotidien d'un foyer peut être intrusif ou déloyal selon le contexte."
   wrong:
     a: "La limitation de la conservation concerne la durée de conservation des données. Le scénario n'indique aucune durée de conservation, et la plainte porte sur la réutilisation des relevés, pas sur leur durée de stockage."
     c: "La minimisation concerne l'adéquation et la nécessité des données. Les relevés sont nécessaires à la facturation. Le problème est leur réutilisation, pas leur collecte."

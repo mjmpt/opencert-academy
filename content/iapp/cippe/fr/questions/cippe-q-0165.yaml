@@ -1,0 +1,24 @@
+id: cippe-q-0165
+exam: cippe
+lang: fr
+scenario: Un éditeur relève les noms d’architectes dans un registre professionnel public. Il doit fournir les informations de l’article 14. Le projet précise les catégories de données, les finalités, les destinataires et la base juridique, mais mentionne seulement une collecte indirecte.
+question: Quel ajout répond à l’obligation d’indiquer la source ?
+options:
+- id: a
+  text: Le service qui a autorisé l’importation.
+- id: b
+  text: Le registre utilisé et son caractère public.
+- id: c
+  text: La date du dernier audit de la base de l’éditeur.
+- id: d
+  text: Le nombre de fiches copiées dans le registre.
+explanation:
+  correct: L’article 14, paragraphe 2, point f), exige l’origine des données et le caractère public éventuel de la source. Nommez le registre et précisez son accessibilité.
+  wrong:
+    a: Le service interne ne précise pas l’origine des noms.
+    c: La date concerne le contrôle du système de l’éditeur.
+    d: Le nombre indique un volume sans identifier le registre.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0154
+exam: cippe
+lang: fr
+scenario: Une cliente demande à son application de budget de transmettre directement à un autre prestataire les dépenses qu’elle a saisies. Le traitement automatisé repose sur un contrat. Les deux applications ont une interface sécurisée compatible. Aucun droit de tiers n’est affecté.
+question: Comment le premier prestataire doit-il traiter cette demande de portabilité ?
+options:
+- id: a
+  text: Transmettre les données concernées par l’interface sécurisée.
+- id: b
+  text: Imposer à la cliente de transférer elle-même un fichier exporté.
+- id: c
+  text: Subordonner le transfert direct à la fermeture du compte.
+- id: d
+  text: Exiger un nouveau consentement avant d’utiliser l’interface.
+explanation:
+  correct: L’article 20, paragraphe 2, prévoit la transmission directe lorsqu’elle est techniquement possible. L’interface compatible permet le transfert demandé.
+  wrong:
+    b: Un simple téléchargement ne satisfait pas cette demande directe réalisable.
+    c: La portabilité n’impose pas de quitter le service.
+    d: Le traitement automatisé fondé sur le contrat remplit déjà cette condition.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

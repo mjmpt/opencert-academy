@@ -1,0 +1,24 @@
+id: cippe-q-0159
+exam: cippe
+lang: fr
+scenario: Le portail d’un laboratoire exige une connexion valide, mais modifier le numéro de dossier révèle les résultats d’un autre patient. Les valeurs sont exactes.
+question: Quel principe de l’article 5 ce défaut d’accès compromet-il directement ?
+options:
+- id: a
+  text: L’exactitude des données personnelles.
+- id: b
+  text: La limitation de la conservation.
+- id: c
+  text: La minimisation des données collectées.
+- id: d
+  text: L’intégrité et la confidentialité.
+explanation:
+  correct: L’article 5, paragraphe 1, point f), exige une protection contre les accès non autorisés. Se connecter ne donne aucun droit sur les autres dossiers.
+  wrong:
+    a: Des valeurs exactes peuvent être divulguées au mauvais lecteur.
+    b: Le problème porte sur le lecteur autorisé, quel que soit l’âge du dossier.
+    c: Rien n’indique une collecte de résultats superflus.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

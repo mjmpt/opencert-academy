@@ -5,7 +5,7 @@ scenario: "Das Kundenportal eines Versorgungsunternehmens wird am Freitagabend k
 question: "Wie darf das Unternehmen mit den fehlenden Informationen in seiner Meldung umgehen?"
 options:
 - id: a
-  text: "Die jetzt vorhandenen Informationen bereitstellen und die restlichen Details in Phasen ohne unverzügliche weitere Verzögerung nachreichen."
+  text: "Bekannte Fakten jetzt melden und die übrigen Angaben stufenweise ohne weitere ungerechtfertigte Verzögerung nachreichen."
 - id: b
   text: "Die Meldung verzögern, bis der Forensikbericht vollständig ist, sofern es die Verzögerung erklärt."
 - id: c

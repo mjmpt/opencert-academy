@@ -7,11 +7,11 @@ objective_ids:
 type: single
 difficulty_target: easy
 origin: ai-draft
-scenario: A gym installs cameras covering the free weights area. The only sign is inside the corridor after the turnstile, and the membership contract mentions security cameras in general terms.
+scenario: A gym installs cameras covering the free weights area. The only sign is after the turnstile, inside the monitored area. The membership contract mentions cameras only in general terms.
 question: What is the main transparency fix for the camera system?
 options:
 - id: a
-  text: Display a clear notice before the monitored area with the controller, purpose, contact and rights.
+  text: Before entry, post the controller, purpose, contact and existence of rights, with a link to the full notice.
 - id: b
   text: Add a second small sign at the back of the gym so members who look for it can find the same wording.
 - id: c
@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "People need to know they are entering a monitored area before the camera sees them. A clear sign at the entrance with the controller, purpose, contact and rights, linked to the full notice, meets the transparency principle."
+  correct: "People need notice before entry. The first layer identifies the controller, purpose and contact, tells people their rights exist, and links to the full Article 13 notice."
   wrong:
     b: A second sign inside the gym is too late and still lacks the information people need before entry. Location and content both matter.
     c: A website notice is not visible at the point where people decide to enter. Signage at the entrance is still needed.

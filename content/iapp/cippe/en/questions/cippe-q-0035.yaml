@@ -11,7 +11,7 @@ scenario: A utility company's customer portal is breached on a Friday evening. T
 question: How may the company handle the missing information in its notification?
 options:
 - id: a
-  text: Provide the information it has now and supply the remaining details in phases without undue further delay.
+  text: Send known facts now and provide the remaining details in phases without undue further delay.
 - id: b
   text: Delay the notification until the forensic report is complete, provided it explains the delay.
 - id: c

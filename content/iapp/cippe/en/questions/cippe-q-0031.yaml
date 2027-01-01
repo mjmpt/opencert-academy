@@ -11,7 +11,7 @@ scenario: On Wednesday at 09:00, an online retailer discovers that a misconfigur
 question: What must the retailer do under Article 33?
 options:
 - id: a
-  text: Notify the supervisory authority as soon as possible and, where feasible, no later than 72 hours after learning of the breach.
+  text: Notify the supervisory authority without undue delay and, where feasible, within 72 hours of awareness.
 - id: b
   text: Notify the supervisory authority within 72 hours of the end of the exposure, which is 11:00 on Wednesday.
 - id: c

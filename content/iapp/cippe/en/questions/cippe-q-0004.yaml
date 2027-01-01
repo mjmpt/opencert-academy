@@ -17,7 +17,7 @@ options:
 - id: c
   text: "Fundamental rights never apply to journalism, so the publisher needs no legal analysis."
 - id: d
-  text: "The right to data protection is not absolute and must be balanced against freedom of expression and proportionality."
+  text: "The right is not absolute; it must be balanced with expression and proportionality."
 answer:
 - d
 explanation:

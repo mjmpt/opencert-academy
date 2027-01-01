@@ -59,27 +59,27 @@ Zwei engere Instrumente stehen neben den Werkzeugen für den Privatsektor. Artik
 
 Verhaltenskodizes und Zertifizierungen sind neuere Instrumente, und sie funktionieren anders als SCC und BCR. Ein Verhaltenskodex ist sektoral. Der Leitfaden der EDSA erklärt, dass Kodizes von Verbänden entwickelt werden, die Kategorien von Organisationen vertreten, anders als BCR, die eine einzelne Gruppe vorbereitet. Ein System akkreditierter Überwachungsstellen muss bestehen, um die Einhaltung zu überwachen. Für eine Übermittlung verlangt Artikel 46(2)(e) den genehmigten Kodex und eine bindende und durchsetzbare Verpflichtung des Verantwortlichen oder Auftragsverarbeiters im Drittland, die Garantien anzuwenden, auch zu den Rechten der betroffenen Person.
 
-Eine Zertifizierung wird einer Organisation von einer Zertifizierungsstelle oder einer Aufsichtsbehörde ausgestellt. Artikel 42 regelt die Zertifizierung, und Artikel 46(2)(f) macht einen genehmigten Zertifizierungsmechanismus zu einem Übermittlungsinstrument, wenn bindende und durchsetzbare Verpflichtungen des Verantwortlichen oder Auftragsverarbeiters im Drittland hinzukommen. Die EDSA hat die Leitlinien 07/2022 zur Zertifizierung als Übermittlungsinstrument angenommen, und der Leitfaden merkt an, dass der Ausschuss auch für die Kohärenz bei der Akkreditierung von Zertifizierungsstellen zuständig ist. Bei Kodizes und Zertifizierungen ist die Verpflichtung des Empfängers im Drittland das, was aus einem freiwilligen Standard eine durchsetzbare Übermittlungsgarantie macht.
+Eine Zertifizierung wird einer Organisation von einer Zertifizierungsstelle oder einer Aufsichtsbehörde ausgestellt. Artikel 42 regelt die Zertifizierung, und Artikel 46(2)(f) macht einen genehmigten Zertifizierungsmechanismus zu einem Übermittlungsinstrument, wenn bindende und durchsetzbare Verpflichtungen des Verantwortlichen oder Auftragsverarbeiters im Drittland hinzukommen. Die EDSA hat die Leitlinien 07/2022 zur Zertifizierung als Übermittlungsinstrument angenommen. Die Anforderungen an die Akkreditierung von Zertifizierungsstellen unterliegen dem Kohärenzmechanismus der DSGVO, einschließlich einer Stellungnahme der EDSA; die Akkreditierung selbst erfolgt nach Artikel 43 durch die zuständige Aufsichtsbehörde oder die nationale Akkreditierungsstelle. Bei Kodizes und Zertifizierungen ist die Verpflichtung des Empfängers im Drittland das, was aus einem freiwilligen Standard eine durchsetzbare Übermittlungsgarantie macht.
 
 | Instrument | Wer es einrichtet | Genehmigung | Beste Eignung |
 |---|---|---|---|
 | SCC | Exporteur und Importeur übernehmen die Klauseln der Kommission | Keine besondere Genehmigung | Eine einzelne Anbieter- oder Kundenbeziehung |
 | BCR | Die Gruppe entwirft interne Regeln | Zuständige Aufsichtsbehörde über den Kohärenzmechanismus | Eine multinationale Gruppe mit vielen konzerninternen Übermittlungen |
 | Verhaltenskodex | Ein Verband für einen Sektor | Genehmigt nach Artikel 40, mit akkreditierten Überwachungsstellen | Ein Sektor mit gemeinsamem Kodex und vielen ähnlichen Mitgliedern |
-| Zertifizierung | Eine Organisation wird zertifiziert | Zertifizierungsstelle oder Aufsichtsbehörde nach Artikel 42 | Ein Empfänger, der einen zertifizierten Mechanismus plus Verpflichtungen zeigen kann |
+| Zertifizierung | Eine Organisation wird zertifiziert | Zertifizierung durch eine akkreditierte Stelle oder Aufsichtsbehörde anhand genehmigter Kriterien | Ein Empfänger, der einen zertifizierten Mechanismus plus Verpflichtungen zeigen kann |
 | Ad-hoc-Klauseln | Die Parteien entwerfen eigene Klauseln | Genehmigung der Aufsichtsbehörde nach Artikel 46(3) | Eine Beziehung, in die Standardklauseln nicht passen |
 
 ## Ein Instrument für Alpine Foods und Brightline wählen
 
 1. Die Struktur bestimmen. Alpine Foods hat eine Gruppe mit vielen Gesellschaften und wiederkehrenden konzerninternen Flüssen. Brightline hat eine Rechtsperson, Kunden in vielen Ländern und eine kleine Unterauftragskette.
 2. Für Alpine Foods passen BCR zur Gruppenstruktur. Die Gruppe entwirft Regeln, die jede Gesellschaft abdecken, holt die Genehmigung der zuständigen Aufsichtsbehörde über den Kohärenzmechanismus ein und kann sich dann für konzerninterne Übermittlungen auf die Regeln stützen, ohne für jeden Fluss einen neuen Vertrag.
-3. Für Brightline passen SCC zu den Kundenverträgen und zur Unterauftragskette. Nutzen Sie die Klauseln von Verantwortlichem an Auftragsverarbeiter mit Kunden, prüfen Sie, ob der indische Unterauftragsverarbeiter abgedeckt werden kann, und dokumentieren Sie die Transfer-Folgenabschätzung, die die Klauseln verlangen.
+3. Für Brightline die tatsächlichen Exporteure, Importeure und die Richtung jedes Datenflusses bestimmen. Sendet Brightline als EU-Auftragsverarbeiter Daten an seinen indischen Unterauftragsverarbeiter, passt Modul 3 (Auftragsverarbeiter an Auftragsverarbeiter) in der Regel, vorbehaltlich der tatsächlichen Parteien und Verarbeitungsrollen. Halten Sie die Bedingungen nach Artikel 28 und die Genehmigung des Unterauftragsverarbeiters getrennt; die SCC ersetzen sie nicht.
 4. Wenn ein Kunde einen Kodex oder eine Zertifizierung verlangt, prüfen Sie, ob der Empfänger die bindenden und durchsetzbaren Verpflichtungen nach Artikel 46(2)(e) oder (f) eingegangen ist. Ein Zertifikat allein ist kein Übermittlungsinstrument.
 5. Halten Sie Instrument, Parteien, Genehmigungsreferenz und Prüfdatum für jeden Fluss fest.
 
-:::predict Der indische Unterauftragsverarbeiter von Brightline unterzeichnet dieselben SCC wie sein niederländischer Kunde. Schließt das die Akte?
+:::predict Der indische Unterauftragsverarbeiter von Brightline schließt mit Brightline die SCC von 2021, Modul 3. Schließt das die Akte?
 
-Nein. Die Unterzeichnung der Klauseln ist der Anfang der Bewertung, nicht das Ende. Der Exporteur muss weiterhin prüfen, ob die Klauseln im Zielland erfüllt werden können, und die Klauseln verlangen eine Transfer-Folgenabschätzung, die das Recht des Ziellands und alle ergänzenden Maßnahmen festhält. Die vollständige Erklärung der Schrems-II-Prüfung steht in der Lektion zu Schrems II.
+Nein. Bestätigen Sie, dass Modul 3 zu den tatsächlichen Rollen von Exporteur und Importeur passt, bewerten Sie nach Klausel 14 die Gesetze und Praktiken im Zielland und ergänzen Sie notwendige Maßnahmen. Lassen Sie auch die Bedingungen nach Artikel 28 mit dem Verantwortlichen bestehen. Die vollständige Erklärung der Schrems-II-Prüfung steht in der Lektion zu Schrems II.
 
 :::
 

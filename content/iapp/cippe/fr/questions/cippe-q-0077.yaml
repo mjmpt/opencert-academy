@@ -1,22 +1,22 @@
 id: cippe-q-0077
 exam: cippe
 lang: fr
-scenario: "Une société de logiciels prévoit de déplacer sa plateforme RH pour les employés vers un centre de données situé dans un pays sans décision d'adéquation. La migration enverra chaque mois les dossiers de 900 employés de manière continue. Aucune clause contractuelle type n'est en place. La directrice des ressources humaines suggère de s'appuyer sur le consentement des employés dans leurs contrats."
-question: "Quelle affirmation est correcte ?"
+scenario: "Une société de logiciels prévoit un transfert récurrent, chaque mois, de dossiers RH concernant 900 salariés vers un pays sans décision d'adéquation. Aucune garantie de l'article 46 n'est en place. Les salariés doivent accepter la clause de transfert pour garder leur emploi, et la clause n'explique pas les risques d'un transfert vers ce pays. L’employeur a choisi un prestataire distinct à l’étranger pour réduire ses coûts. Ces transferts ne sont pas nécessaires à l’exécution des contrats de travail. Aucune autre dérogation que le consentement invoqué n’est envisageable."
+question: "Quelle affirmation évalue correctement la voie de transfert proposée ?"
 options:
 - id: a
-  text: "Le consentement des employés suffit car les employés ont signé leurs contrats."
+  text: "Le contrat signé prouve le consentement, même si les salariés ne peuvent pas refuser le transfert sans risque pour leur emploi."
 - id: b
-  text: "Des transferts récurrents de ce type nécessitent une décision d'adéquation ou des garanties de l'article 46, pas une dérogation de l'article 49."
+  text: "La clause est insuffisante. Faute d’adéquation au titre de l’article 45, prévoir des garanties effectives selon l’article 46."
 - id: c
-  text: "Le transfert est autorisé au titre de la dérogation des intérêts légitimes impérieux car la société a besoin de la plateforme."
+  text: "La société peut invoquer la dérogation des intérêts légitimes impérieux car elle a besoin de la plateforme RH."
 - id: d
-  text: "Le transfert est autorisé car les données RH ne sont pas des données à caractère personnel lorsqu'elles sont traitées par l'employeur."
+  text: "Les dossiers RH ne sont pas des données à caractère personnel lorsque l'employeur les traite, aucun outil de transfert n'est donc requis."
 explanation:
-  correct: "Les dérogations de l'article 49 sont des exceptions. Le guide du CEPD pour les petites entreprises indique qu'elles ne peuvent pas devenir la règle en pratique et doivent être limitées à des situations spécifiques. La voie des intérêts légitimes impérieux exige que le transfert ne soit pas répétitif, ne concerne qu'un nombre limité de personnes concernées et soit notifié à l'autorité de contrôle. Un transfert mensuel pour 900 employés ne convient pas, la société a donc besoin d'une décision d'adéquation ou d'un outil de l'article 46."
+  correct: "L'article 49(1)(a) exige un consentement explicite après information sur les risques éventuels dus à l'absence de décision d'adéquation et de garanties. Une clause obligatoire dans le contrat de travail, qui omet ces risques, ne prouve pas ce consentement. Les critères de non-répétition et de nombre limité concernent la dérogation distincte des intérêts légitimes impérieux, pas toutes les dérogations de l'article 49. En l’absence d’adéquation selon l’article 45, prévoyez des garanties effectives au titre de l’article 46 avant les transferts mensuels."
   wrong:
-    a: "Le consentement doit être librement donné. Le guide du CEPD pour les petites entreprises note que, lorsque l'organisation ne peut pas réellement permettre le retrait, le consentement n'est pas la base appropriée, et une signature dans un contrat de travail ne rend pas le consentement valide pour des transferts récurrents."
-    c: "La dérogation des intérêts légitimes impérieux est expressément limitée aux transferts non répétitifs concernant un nombre limité de personnes concernées."
+    a: "Une signature ne prouve pas à elle seule un consentement libre. Les salariés ne peuvent pas refuser le transfert sans risque pour leur emploi, et la clause omet les informations sur les risques exigées par l'article 49(1)(a)."
+    c: "La dérogation des intérêts légitimes impérieux exige un transfert non répétitif concernant un nombre limité de personnes, ainsi qu'une évaluation et des garanties adaptées. Un transfert récurrent pour 900 salariés ne remplit pas ces conditions."
     d: "Les données des employés sont des données à caractère personnel. Le RGPD s'applique au traitement dans le contexte de l'emploi."
 review:
   expert: { by: "Hermes French technical review AI", date: "2027-01-01" }

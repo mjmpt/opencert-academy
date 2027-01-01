@@ -1,0 +1,38 @@
+id: cippe-q-0158
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A cooperative verifies that a data import reversed two members’ current delivery addresses. Dispatch uses the imported file tonight. The signed orders show the correct addresses.
+question: Which action implements the accuracy principle?
+options:
+- id: a
+  text: Flag both addresses for the next monthly reconciliation.
+- id: b
+  text: Correct both dispatch records now and check the export.
+- id: c
+  text: Update the member directory after tonight’s dispatch.
+- id: d
+  text: Wait for a formal correction request from each member.
+answer:
+- b
+explanation:
+  correct: Article 5(1)(d) requires prompt action on known inaccuracies. The delivery file must reflect the verified addresses before use.
+  wrong:
+    a: The next run would still use known errors.
+    c: A later directory change leaves this shipment at risk.
+    d: The controller’s duty exists independently of a request.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 5(1)(d) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - erased or rectified without delay
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

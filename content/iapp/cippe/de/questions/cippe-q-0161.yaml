@@ -1,0 +1,24 @@
+id: cippe-q-0161
+exam: cippe
+lang: de
+scenario: Ein Mieter bittet eine Umzugsfirma um ein verbindliches Angebot. Für Entfernung und Zufahrt braucht sie beide Anschriften. Der Auftrag ist noch nicht erteilt.
+question: Welcher Umstand trägt diese Berechnung nach Artikel 6 Absatz 1 Buchstabe b?
+options:
+- id: a
+  text: Die Firma erstellt regelmäßig Prognosen für ihren Fuhrpark.
+- id: b
+  text: Die Anschriften stehen in einem öffentlichen Verzeichnis.
+- id: c
+  text: Der Mieter bat um den für das Angebot nötigen Schritt.
+- id: d
+  text: Die Firma erwartet einen Geschäftsabschluss.
+explanation:
+  correct: Artikel 6 Absatz 1 Buchstabe b erfasst erforderliche vorvertragliche Schritte auf Wunsch der Person. Beide Anschriften dienen diesem konkreten Auftrag.
+  wrong:
+    a: Interne Planung ist ein eigener Geschäftszweck.
+    b: Öffentliche Verfügbarkeit belegt keine vertragliche Erforderlichkeit.
+    d: Die Aussicht auf einen Abschluss allein begründet keine Erforderlichkeit.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

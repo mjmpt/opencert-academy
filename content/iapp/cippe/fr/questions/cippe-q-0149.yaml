@@ -1,0 +1,24 @@
+id: cippe-q-0149
+exam: cippe
+lang: fr
+scenario: La prestation d’un sous-traitant de paie prend fin. Le responsable du traitement choisit la restitution de tous les fichiers. Aucun texte européen ou national n’impose au prestataire de garder des copies.
+question: Quel plan de clôture respecte l’article 28, paragraphe 3, point g) ?
+options:
+- id: a
+  text: Supprimer les fichiers au lieu de les restituer.
+- id: b
+  text: Restituer les fichiers et supprimer les copies restantes.
+- id: c
+  text: Restituer les fichiers et garder une archive chiffrée.
+- id: d
+  text: Garder une copie en cas de retour du client.
+explanation:
+  correct: L’article 28, paragraphe 3, point g), laisse le choix au responsable du traitement. Après restitution, le prestataire supprime ses copies en l’absence d’obligation légale de conservation.
+  wrong:
+    a: Le prestataire ne peut pas écarter le choix de restitution.
+    c: Chiffrer protège la copie sans autoriser sa conservation.
+    d: Un éventuel contrat futur ne crée pas d’obligation légale de conservation.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0127
+exam: cippe
+lang: de
+scenario: Ein Telekommunikationsanbieter will eine neue Teilnehmerin in sein öffentliches Online-Verzeichnis aufnehmen. Sie wurde nicht darüber informiert, wie Suchfunktionen den Eintrag nutzen.
+question: Was muss der Anbieter vor dem Eintrag sicherstellen?
+options:
+- id: a
+  text: Er darf alle Teilnehmenden standardmäßig eintragen, wenn der Vertrag das Verzeichnis erwähnt.
+- id: b
+  text: Zwecke und Suchfunktionen vorab erklären und die Eintragsdaten kostenlos wählen lassen.
+- id: c
+  text: Nur für die Rückwärtssuche braucht er Einwilligung; Name und Nummer darf er ohne Wahl eintragen.
+- id: d
+  text: Für die Entfernung darf er Gebühren verlangen, weil Verzeichnisänderungen Verwaltungsaufwand verursachen.
+explanation:
+  correct: Artikel 12 verlangt kostenlose Vorabinformation über Zwecke und Suchfunktionen sowie eine kostenlose Wahl, Berichtigung oder Entfernung des Eintrags.
+  wrong:
+    a: Ein Vertragshinweis ersetzt nicht die nötige Information und Wahl vor der Aufnahme.
+    c: Die Wahl nach Artikel 12 betrifft mehr als Einwilligung zur Rückwärtssuche; sie umfasst die Aufnahme und die enthaltenen Daten.
+    d: Die Richtlinie verlangt, dass Aufnahme, Berichtigung und Entfernung aus einem öffentlichen Verzeichnis kostenlos sind.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

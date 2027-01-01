@@ -1,0 +1,24 @@
+id: cippe-q-0139
+exam: cippe
+lang: fr
+scenario: Un club sportif place une photo de portrait sur chaque carte de membre. À l’entrée, le personnel la compare visuellement au visage. Le club ne crée pas de gabarit facial et n’utilise pas de logiciel de rapprochement.
+question: Comment classer la photo au regard du RGPD ?
+options:
+- id: a
+  text: Donnée personnelle sans comparaison biométrique ici.
+- id: b
+  text: Donnée biométrique de catégorie particulière, car toute photo représente une caractéristique physique.
+- id: c
+  text: Donnée anonyme, car le personnel compare l’image à la personne à l’entrée.
+- id: d
+  text: Pas une donnée personnelle, car la carte affiche aussi un numéro de membre.
+explanation:
+  correct: La photo concerne un membre identifiable et constitue une donnée personnelle. L’article 4(14) exige un traitement technique spécifique permettant ou confirmant l’identification unique. L’article 9(1) vise les données biométriques traitées à cette fin.
+  wrong:
+    b: Un portrait est une donnée personnelle, mais l’article 9 ne vise pas toute image d’un visage.
+    c: Le personnel reconnaît un membre précis à vue. La photo permet donc de l’identifier.
+    d: Un second identifiant sur la carte ne change rien à ce que révèle la photo.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

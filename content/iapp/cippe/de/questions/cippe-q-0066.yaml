@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Antwort innerhalb von zwei Wochen, weil die Anfrage per E-Mail und nicht schriftlich kam."
 - id: c
-  text: "Antwort unverzüglich und innerhalb eines Monats, mit möglicher Verlängerung um zwei Monate bei komplexen oder zahlreichen Anfragen."
+  text: "Unverzüglich und binnen eines Monats antworten; komplexe oder zahlreiche Anfragen dürfen um zwei Monate verlängert werden."
 - id: d
   text: "Antwort innerhalb eines Monats nur, wenn die Kundin zuvor ihre Identität mit einer Passkopie nachweist."
 explanation:

@@ -1,0 +1,24 @@
+id: cippe-q-0153
+exam: cippe
+lang: fr
+scenario: Un grossiste rectifie l’adresse d’un entrepreneur individuel au titre de l’article 16. Deux transporteurs ont reçu l’ancienne adresse. Tous deux sont faciles à joindre et l’entrepreneur demande leur identité.
+question: Que doit faire le grossiste au titre de l’article 19 ?
+options:
+- id: a
+  text: Attendre une demande de mise à jour de chaque transporteur.
+- id: b
+  text: Aviser les deux transporteurs et les nommer à l’entrepreneur.
+- id: c
+  text: Nommer les transporteurs et laisser l’entrepreneur les avertir.
+- id: d
+  text: Prévenir seulement le transporteur du prochain envoi.
+explanation:
+  correct: L’article 19 impose de communiquer la rectification à chaque destinataire sauf impossibilité ou effort disproportionné. L’entrepreneur a aussi demandé leur identité.
+  wrong:
+    a: La rectification déclenche l’obligation sans demande des destinataires.
+    c: Le responsable du traitement reste chargé de signaler la rectification.
+    d: Les deux ont reçu les anciennes données, quelles que soient les livraisons futures.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

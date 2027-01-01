@@ -1,7 +1,7 @@
 id: cippe-q-0105
 exam: cippe
 lang: de
-scenario: "Der betriebsärztliche Dienst eines Krankenhauses sendet eine Arbeitsunfähigkeitsbescheinigung über eine Rückenverletzung einer Pflegekraft an die Personalabteilung. Die Personalabteilung möchte die Gesundheitsangabe in der Hauptpersonalakte erfassen und fragt, welche Bedingung nach Artikel 9 die Verarbeitung erlaubt."
+scenario: "Der betriebsärztliche Dienst eines Krankenhauses sendet der Personalabteilung eine Bescheinigung über eine Rückenverletzung einer Pflegekraft. Das anwendbare Arbeitsrecht verlangt vom Arbeitgeber, die für eine Sicherheitsanpassung nötige funktionale Einschränkung mit Schutzmaßnahmen zu erfassen. Die Personalabteilung möchte nur diese begrenzte Angabe in einer zugriffsbeschränkten Akte erfassen und fragt, welche Bedingung nach Artikel 9 passt."
 question: "Welche Bedingung nach Artikel 9 passt am besten zu dieser Verarbeitung?"
 options:
 - id: a

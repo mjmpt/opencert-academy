@@ -68,7 +68,7 @@ For Northwind, the agency that picks customer segments and shapes the offer may 
 
 1. List every party that receives or touches the data.
 2. For each, record who chose the purpose and essential means: audience, fields, retention, recipients.
-3. Where controllers jointly determine those elements, apply Article 26 and publish the essence.
+3. Where controllers jointly determine those elements, apply Article 26 and make the essence available to data subjects.
 4. Where a party processes only on instructions, apply Article 28 in a written contract.
 5. Where a party processes for its own purpose, treat it as a controller with its own Article 6 basis.
 

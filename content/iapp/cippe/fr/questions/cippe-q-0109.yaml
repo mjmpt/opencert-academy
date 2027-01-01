@@ -5,7 +5,7 @@ scenario: "La ligne d'alerte d'un fabricant livre chaque signalement à une boî
 question: "Quel changement protège le mieux l'identité de l'auteur du signalement ?"
 options:
 - id: a
-  text: "Déplacer les dossiers vers un système restreint avec des enquêteurs nommés, des vérifications des conflits et l'identité de l'auteur masquée lorsque c'est possible."
+  text: "Restreindre l'accès aux enquêteurs nommés, vérifier les conflits et masquer si possible l'identité de la personne qui signale."
 - id: b
   text: "Déplacer la boîte vers une boîte de conformité partagée plus large afin que davantage de personnel puisse surveiller les signalements."
 - id: c

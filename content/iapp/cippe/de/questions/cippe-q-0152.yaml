@@ -1,0 +1,24 @@
+id: cippe-q-0152
+exam: cippe
+lang: de
+scenario: Eine Wohnungsverwaltung hat die Verarbeitung eines strittigen Rückstands auf Antrag des Mieters eingeschränkt. Die Prüfung ist beendet. Am Freitag soll die Einschränkung aufgehoben werden.
+question: Wann muss die Verwaltung den Mieter über die Aufhebung informieren?
+options:
+- id: a
+  text: Mit der ersten Abrechnung nach der Aufhebung.
+- id: b
+  text: Binnen eines Monats nach erneuter Nutzung.
+- id: c
+  text: Nur wenn sich der geprüfte Betrag ändert.
+- id: d
+  text: Vor Aufhebung der Einschränkung am Freitag.
+explanation:
+  correct: Artikel 18 Absatz 3 verlangt die vorherige Unterrichtung der Person, die die Einschränkung erwirkt hat. Informieren Sie sie vor der Freigabe.
+  wrong:
+    a: Diese Abrechnung käme erst nach der Aufhebung.
+    b: Die Antwortfrist für Anträge ersetzt die Vorabinformation nicht.
+    c: Die Pflicht gilt auch bei unverändertem Betrag für die Aufhebung.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

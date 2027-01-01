@@ -1,0 +1,24 @@
+id: cippe-q-0155
+exam: cippe
+lang: de
+scenario: Ein Theater erhält innerhalb von sechs Monaten einen zweiten Auskunftsantrag. Mehrere Buchungen sind hinzugekommen. Die Leitung will allein wegen der Wiederholung eine Gebühr erheben.
+question: Wer muss begründen, dass der Antrag offenkundig exzessiv ist?
+options:
+- id: a
+  text: Der Kunde muss seinen erneuten Informationsbedarf nachweisen.
+- id: b
+  text: Der Ticketdienst muss als Auftragsverarbeiter die Jahresgrenze festlegen.
+- id: c
+  text: Das Theater muss als Verantwortlicher den Exzess belegen.
+- id: d
+  text: Die Behörde muss den Tarif für den zweiten Antrag festlegen.
+explanation:
+  correct: Nach Artikel 12 Absatz 5 trägt der Verantwortliche die Beweislast. Ein zweiter Antrag allein belegt gerade nach neuen Buchungen keinen Exzess.
+  wrong:
+    a: Die Person muss ihren Antrag grundsätzlich nicht begründen.
+    b: Artikel 12 sieht keine solche Quote des Auftragsverarbeiters vor.
+    d: Die Behörde setzt keinen pauschalen Zweitantragstarif fest.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

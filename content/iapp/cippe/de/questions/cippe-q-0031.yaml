@@ -5,7 +5,7 @@ scenario: "Am Mittwoch um 09:00 entdeckt ein Onlinehändler, dass ein falsch kon
 question: "Was muss der Händler nach Artikel 33 tun?"
 options:
 - id: a
-  text: "Die Aufsichtsbehörde so schnell wie möglich und, soweit möglich, spätestens 72 Stunden nach Kenntnis von der Verletzung benachrichtigen."
+  text: "Die Aufsichtsbehörde unverzüglich und, soweit möglich, innerhalb von 72 Stunden nach Kenntnis benachrichtigen."
 - id: b
   text: "Die Aufsichtsbehörde innerhalb von 72 Stunden nach Ende der Offenlegung benachrichtigen, also um 11:00 am Mittwoch."
 - id: c

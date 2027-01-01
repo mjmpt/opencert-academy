@@ -11,9 +11,9 @@ options:
 - id: c
   text: "Les intérêts légitimes permettent aux cookies d'analyse de se charger car la société a une raison commerciale valable de mesurer le trafic."
 - id: d
-  text: "Les cookies d'analyse non essentiels ont besoin d'un consentement préalable, et une invocation des intérêts légitimes ne peut pas remplacer le droit de refus."
+  text: "Les cookies d'analyse non essentiels exigent un consentement préalable après une information claire ; les intérêts légitimes ne le remplacent pas."
 explanation:
-  correct: "L'article 5, paragraphe 3 de la directive ePrivacy n'autorise le stockage ou l'accès sur l'équipement terminal qu'après une information claire et complète et l'offre d'un droit de refus, en dehors de l'étroite exception de stricte nécessité. Les cookies d'analyse ne sont pas strictement nécessaires au service, et l'article 6, paragraphe 1, point f du RGPD ne remplace pas la règle sur l'équipement."
+  correct: "L'article 5, paragraphe 3 consolidé de la directive ePrivacy n'autorise le stockage ou l'accès sur l'équipement terminal qu'après le consentement de l'utilisateur et une information claire et complète, en dehors de l'étroite exception de stricte nécessité. Les cookies d'analyse ne sont pas strictement nécessaires au service, et l'article 6, paragraphe 1, point f du RGPD ne remplace pas cette règle."
   wrong:
     a: "L'exception de stricte nécessité est étroite et couvre l'acheminement ou un service de la société de l'information expressément demandé par l'utilisateur. L'analyse n'est pas de la sécurité du site."
     b: "Faire défiler ou rester silencieux n'est pas une action affirmative claire. Le consentement au titre de l'article 4, paragraphe 11 exige un choix actif."

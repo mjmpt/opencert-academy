@@ -1,0 +1,24 @@
+id: cippe-q-0169
+exam: cippe
+lang: de
+scenario: Das nationale Recht erlaubt öffentliche Einzelabfragen in einem Berufsregister. Ein Unternehmen in einem Drittland verlangt alle personenbezogenen Daten sämtlicher Zahnärzte. Die Registerstelle prüft nur die Ausnahme für öffentliche Register.
+question: Wie sollte die Registerstelle Artikel 49 Absatz 2 anwenden?
+options:
+- id: a
+  text: Den Kategorieexport ablehnen und Einzelanfragen prüfen.
+- id: b
+  text: Die Kategorie übermitteln, da das Register öffentlich ist.
+- id: c
+  text: Alle Zahnarztdaten in regionalen Paketen übermitteln.
+- id: d
+  text: Die Kategorie nach Prüfung der Firmenidentität freigeben.
+explanation:
+  correct: Artikel 49 Absatz 2 schließt ganze Kategorien von dieser Ausnahme aus. Einzelanfragen müssen die gesetzlichen Zugangsbedingungen erfüllen.
+  wrong:
+    b: Öffentliche Einsicht erlaubt keinen Export der gesamten Kategorie.
+    c: Die Aufteilung ändert den Umfang der Anfrage nicht.
+    d: Die Identitätsprüfung hebt die Umfangsgrenze nicht auf.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

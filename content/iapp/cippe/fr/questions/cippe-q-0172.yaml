@@ -1,0 +1,24 @@
+id: cippe-q-0172
+exam: cippe
+lang: fr
+scenario: Une école de l’Union européenne conserve des formulaires papier de suivi identifiants dans un classement structuré par nom d'élève. Elle n'a jamais numérisé ces formulaires.
+question: Le RGPD couvre-t-il ce traitement manuel ?
+options:
+- id: a
+  text: Non. Le RGPD ne s'applique qu'aux dossiers traités par ordinateur.
+- id: b
+  text: Non. Les dossiers papier sont exclus tant que l'école ne les numérise pas.
+- id: c
+  text: Oui. Le classement par nom en fait un fichier structuré.
+- id: d
+  text: Oui, mais uniquement parce que l'école fournit un service public.
+explanation:
+  correct: L'article 2(1) couvre le traitement non automatisé lorsque les données font partie, ou sont destinées à faire partie, d'un fichier structuré.
+  wrong:
+    a: L'article 2(1) ne se limite pas aux dossiers informatiques ; il couvre aussi les fichiers manuels structurés.
+    b: Des dossiers non numérisés peuvent relever du RGPD s'ils sont organisés en fichier structuré.
+    d: La mission de service public n'est pas la condition de l'article 2(1) ; c'est le fichier manuel structuré qui fait entrer ces dossiers dans le champ.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

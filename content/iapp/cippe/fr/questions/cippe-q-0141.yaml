@@ -1,0 +1,24 @@
+id: cippe-q-0141
+exam: cippe
+lang: fr
+scenario: Une personne rend son profil public et y publie elle-même ses opinions politiques. Une campagne veut utiliser cette publication pour créer un segment publicitaire.
+question: Que peut conclure la campagne au titre de l’article 9(2)(e) ?
+options:
+- id: a
+  text: Toute information trouvée en ligne est réputée avoir été rendue publique par la personne concernée.
+- id: b
+  text: Cette condition dispense de trouver une base juridique distincte au titre de l’article 6.
+- id: c
+  text: Une divulgation publique délibérée peut suffire pour ce point. Les autres devoirs subsistent.
+- id: d
+  text: Le réglage public de la plateforme vaut consentement de la personne concernée.
+explanation:
+  correct: L’article 9(2)(e) vise les données manifestement rendues publiques par la personne concernée. Une publication publique peut remplir cette condition si la personne a clairement choisi de la publier, mais la campagne doit aussi disposer d’une base de l’article 6 et respecter les autres obligations du RGPD.
+  wrong:
+    a: Une information publiée par une autre source n’a pas automatiquement été rendue publique par la personne concernée.
+    b: L’article 9(2)(e) est une condition pour traiter des catégories particulières, pas une base de l’article 6.
+    d: C’est l’acte de la personne concernée qui compte. Le réglage de la plateforme n’est pas un consentement.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

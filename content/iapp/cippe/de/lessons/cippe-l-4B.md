@@ -28,7 +28,7 @@ Die Rechenschaftspflicht ist auch verhältnismäßig. Artikel 24(2) verlangt gee
 
 Artikel 4(7) definiert den Verantwortlichen als die Person oder Stelle, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung entscheidet. Die Themenseite des EDSA zu Verantwortlichem und Auftragsverarbeiter bringt den Punkt direkt: Verantwortliche und Auftragsverarbeiter sind die für die Einhaltung verantwortlichen Akteure, der Verantwortliche entscheidet über Zweck und Mittel, und der Auftragsverarbeiter verarbeitet im Auftrag des Verantwortlichen.
 
-Der Verantwortliche kann seine Rechenschaftspflicht nicht durch die Beauftragung eines Anbieters auslagern. Artikel 24 legt die Verantwortung für die Maßnahmen beim Verantwortlichen. Artikel 28 verlangt, dass der Verantwortliche nur Auftragsverarbeiter einsetzt, die hinreichende Garantien bieten, und einen Vertrag schließt. Der Auftragsverarbeiter hat eigene Pflichten, darunter die Verarbeitung nach dokumentierten Weisungen, Unterstützung bei Rechten betroffener Personen und die Meldung von Verletzungen. Entscheidet ein Auftragsverarbeiter für einen Teil der Verarbeitung über Zwecke und Mittel, behandelt Artikel 28(10) ihn für diesen Teil als Verantwortlichen.
+Der Verantwortliche kann seine Rechenschaftspflicht nicht durch die Beauftragung eines Anbieters auslagern. Artikel 24 legt die Verantwortung für die Maßnahmen beim Verantwortlichen. Artikel 28 verlangt, dass der Verantwortliche nur Auftragsverarbeiter einsetzt, die hinreichende Garantien bieten, und sie durch einen Vertrag oder ein anderes geeignetes Rechtsinstrument bindet. Der Auftragsverarbeiter hat eigene Pflichten, darunter die Verarbeitung nach dokumentierten Weisungen, Unterstützung bei Rechten betroffener Personen und die Meldung von Verletzungen. Entscheidet ein Auftragsverarbeiter für einen Teil der Verarbeitung über Zwecke und Mittel, behandelt Artikel 28(10) ihn für diesen Teil als Verantwortlichen.
 
 ## Gemeinsame Verantwortliche und Auftragsverarbeiter
 
@@ -56,9 +56,9 @@ Die Zeilen hängen zusammen. Eine Richtlinie, die sagt, dass Daten nach zwei Jah
 
 ## Risikobasierte Maßnahmen und Verhältnismäßigkeit
 
-Artikel 24(1) verlangt vom Verantwortlichen, Art, Umfang, Umstände und Zwecke der Verarbeitung gegen die Wahrscheinlichkeit und den Schweregrad von Risiken für natürliche Personen abzuwägen. Ein Entgeltabrechnungssystem und eine Lern-App für Kinder tragen unterschiedliche Risiken und rechtfertigen unterschiedliche Maßnahmen. Der Kleinunternehmensleitfaden des EDSA macht denselben Punkt für die Sicherheit: Verantwortliche und Auftragsverarbeiter passen die Maßnahmen an den Kontext an und berücksichtigen Stand der Technik und Risiko.
+Artikel 24(1) verlangt vom Verantwortlichen, Art, Umfang, Umstände und Zwecke der Verarbeitung gegen die Wahrscheinlichkeit und den Schweregrad von Risiken für natürliche Personen abzuwägen. Ein Entgeltabrechnungssystem und eine Lern-App für Kinder tragen unterschiedliche Risiken und rechtfertigen unterschiedliche Maßnahmen. Artikel 32 wendet diesen Ansatz auf die Sicherheit an: Verantwortliche und Auftragsverarbeiter passen die Maßnahmen an den Kontext an und berücksichtigen Stand der Technik und Risiko.
 
-Verhältnismäßigkeit entschuldigt keine Lücken bei den Grundlagen. Jeder Verantwortliche braucht eine Rechtsgrundlage für jeden Zweck, ein Verarbeitungsverzeichnis, einen Weg für Anträge auf Rechteausübung, einen Prozess für Verletzungen und Verträge mit Auftragsverarbeitern. Mit dem Risiko ändern sich die Tiefe der Beurteilung, die Häufigkeit der Tests und die Ranghöhe der Aufsicht.
+Prüfen Sie Artikel 30(5) für jede Tätigkeit. Eine Organisation mit weniger als 250 Beschäftigten darf eine Verarbeitung nur dann aus dem Verzeichnis ausnehmen, wenn diese gelegentlich erfolgt, voraussichtlich kein Risiko birgt und keine Daten nach Artikel 9 oder 10 umfasst. Brightwell plant täglich Lieferungen. Auch ein kleines Team muss diese Verarbeitung erfassen.
 
 ## Antwort auf eine Aufsichtsbehörde oder ein Kundenaudit
 
@@ -83,6 +83,6 @@ Eine Richtlinie sagt, was geschehen soll. Die Rechenschaftspflicht fragt, was ge
 
 :::exam-lens Verantwortung, Rolle und Nachweis
 
-Dieses Lernziel verlangt, zu trennen, wer verantwortlich ist, was diese Person tun muss und wie sie es belegt. Der Verantwortliche trägt die Rechenschaftspflicht nach Artikel 24, auch wenn ein Auftragsverarbeiter die Arbeit macht. Gemeinsame Verantwortliche teilen die Entscheidung über Zwecke und Mittel und müssen den wesentlichen Inhalt ihrer Vereinbarung zugänglich machen. Ein Auftragsverarbeiter handelt nach dokumentierten Weisungen und darf nicht dadurch Verantwortlicher werden, dass er Zwecke wählt. Häufige Verwechslungen sind: einen Auftragsverarbeitervertrag als Übertragung der Haftung zu behandeln, anzunehmen, eine Zertifizierung belege volle Einhaltung, und ein Richtliniendokument als Nachweis zu akzeptieren, dass Kontrollen arbeiten. Ein Fall kann fragen, was der Verantwortliche zuerst vorlegen sollte; wählen Sie das Verzeichnis oder die Maßnahme, die zeigt, dass die Entscheidung getroffen und überprüft wird.
+Brightwell wählt die Lieferadressen aus. Eine Plattform, die nur Weisungen ausführt, handelt als Auftragsverarbeiter. Entscheidet sie selbst, aus diesen Adressen eigene Kundenprofile zu erstellen, wird sie für diese Nutzung zur Verantwortlichen. Prüfen Sie die Rechtsgrundlage. Der Liefervertrag allein erlaubt diesen neuen Zweck nicht.
 
 :::

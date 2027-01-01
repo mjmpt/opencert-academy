@@ -5,7 +5,7 @@ scenario: "Eine Fitness-App hat Mitgliederdaten zwei Jahre lang auf der Grundlag
 question: "Was erreicht der neue Hinweis?"
 options:
 - id: a
-  text: "Er kann die Transparenzpflicht erfüllen, aber jeder Zweck braucht weiterhin eine Grundlage nach Artikel 6."
+  text: "Er kann informieren, aber jeder Zweck braucht weiterhin eine Grundlage nach Artikel 6."
 - id: b
   text: "Er macht die Verarbeitung ab dem Tag rechtmäßig, an dem der neue Hinweis veröffentlicht wird."
 - id: c

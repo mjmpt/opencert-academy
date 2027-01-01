@@ -1,21 +1,21 @@
 id: cippe-q-0067
 exam: cippe
 lang: de
-scenario: "Ein Hausratversicherungsmakler kauft am 10. April eine Marketingliste bei einem Datenhändler. Die Liste enthält Namen, Adressen und Verlängerungsdaten, und der Makler plant, die Kontakte im Mai per E-Mail anzuschreiben. Der Makler hat keine frühere Beziehung zu den Personen auf der Liste."
+scenario: "Ein Hausratversicherungsmakler kauft am 10. April eine Marketingliste bei einem Datenhändler. Die Liste enthält Namen, Adressen und Verlängerungsdaten. Der Makler plant die erste E-Mail für den 3. Mai und legt die Liste vorher keinem anderen Empfänger offen. Er hatte bisher keine Beziehung zu den Personen auf der Liste."
 question: "Wann muss der Makler diesen Kontakten die Informationen nach Artikel 14 geben?"
 options:
 - id: a
-  text: "Spätestens bei der ersten E-Mail an sie, weil die Daten zur Kommunikation mit ihnen genutzt werden."
+  text: "Bei der ersten E-Mail am 3. Mai, also vor Ablauf eines Monats."
 - id: b
-  text: "Spätestens einen Monat nach dem Kauf, in jedem Fall ohne Ausnahme."
+  text: "Bis zum 10. Mai in jedem Fall, auch wenn vorher ein erster Kontakt oder eine Offenlegung erfolgt."
 - id: c
   text: "Nur wenn ein Kontakt fragt, woher der Makler die Daten hat."
 - id: d
   text: "Innerhalb einer Woche nach dem Kauf, weil die Daten von einem Dritten kamen."
 explanation:
-  correct: "Artikel 14(3) nennt drei Auslöser: innerhalb einer angemessenen Frist und spätestens einen Monat nach Erhalt der Daten, spätestens bei der ersten Kommunikation mit der Person oder spätestens bei der ersten Offenlegung der Daten. Werden die Daten zur Kommunikation mit der Person genutzt, ist die erste Kommunikation der Stichtag. Der Leitfaden der EDSA für kleine Unternehmen bestätigt, dass der frühere Auslöser gilt."
+  correct: "Artikel 14 Absatz 3 Buchstabe a setzt eine angemessene Frist mit einer Höchstgrenze von einem Monat. Werden die Daten zur Kommunikation genutzt, legt Buchstabe b die erste Kommunikation als weiteren Stichtag fest. Buchstabe c gilt entsprechend für die erste Offenlegung. Maßgeblich ist der früheste anwendbare Auslöser. Die erste E-Mail ist für den 3. Mai geplant, also vor dem 10. Mai; zuvor erfolgt keine Offenlegung. Daher müssen die Informationen spätestens mit der ersten E-Mail vorliegen."
   wrong:
-    b: "Ein Monat ist die äußerste Grenze für die angemessene Frist. Sie verdrängt nicht den Auslöser der ersten Kommunikation, der in diesem Szenario früher liegt."
+    b: "Die Monatsfrist gilt hier nicht unbedingt als frühester Termin. Die erste E-Mail am 3. Mai erfolgt vor dem 10. Mai, daher tritt der Auslöser der ersten Kommunikation früher ein."
     c: "Artikel 14 verlangt, dass der Verantwortliche die Informationen von sich aus gibt. Eine Anfrage des Kontakts ist nicht der Auslöser der Pflicht."
     d: "Artikel 14 setzt keine Frist von einer Woche. Seine Auslöser sind eine angemessene Frist mit einem Monat als Höchstgrenze, die erste Kommunikation und die erste Offenlegung."
 review:

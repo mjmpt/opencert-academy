@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Une anonymisation, parce que le numéro de dossier fiscal n'apparaît plus dans le rapport."
 - id: b
-  text: "Une pseudonymisation, parce que des informations supplémentaires conservées séparément permettent de réattribuer les données."
+  text: "Une pseudonymisation : une clé conservée séparément peut relier le code aux personnes."
 - id: c
   text: "Un chiffrement, parce que le code séquentiel masque le numéro de dossier fiscal à l'administrateur de retraite."
 - id: d

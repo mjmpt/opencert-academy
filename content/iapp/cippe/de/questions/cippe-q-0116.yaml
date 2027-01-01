@@ -7,13 +7,13 @@ options:
 - id: a
   text: "Die E-Mails dürfen Produkte jedes Lieferanten im Treueprogramm des Händlers bewerben, sofern jede Nachricht einen klaren Abmeldelink enthält und der Kunde beim Checkout zugestimmt hat."
 - id: b
-  text: "Die Adresse muss aus einem Verkauf stammen, eigene ähnliche Produkte des Händlers bewerben und eine klare, kostenlose und einfache Widerspruchsmöglichkeit bei der Erhebung und bei jeder Nachricht bieten."
+  text: "Die Adresse muss aus einem Verkauf stammen und eigene ähnliche Produkte betreffen. Ein klarer, kostenloser und einfacher Widerspruch muss bei der Erhebung und in jeder Nachricht möglich sein."
 - id: c
   text: "Der Kunde muss mindestens eine frühere Marketing-E-Mail des Händlers geöffnet haben, bevor die neue Kampagne beginnt."
 - id: d
   text: "Der Händler muss vor der ersten Nachricht die vorherige Genehmigung seiner Aufsichtsbehörde für die Kundenmarketingliste einholen."
 explanation:
-  correct: "Artikel 13 Absatz 2 der ePrivacy-Richtlinie erlaubt das Soft-Opt-in, wenn elektronische Kontaktdaten von einem Kunden im Zusammenhang mit einem Verkauf erhoben werden, der Absender eigene ähnliche Produkte oder Dienstleistungen bewirbt und der Kunde eine klare und gesonderte Möglichkeit zur Ablehnung, kostenlos und über einen einfachen Weg, bei der Erhebung der Daten und bei jeder Nachricht erhält."
+  correct: "Artikel 13 Absatz 2 erlaubt das Soft-Opt-in, wenn Kontaktdaten aus einem Verkauf stammen, der Absender eigene ähnliche Produkte anbietet und der Kunde bei der Erhebung und in jeder Nachricht klar, kostenlos und einfach widersprechen kann. Hier gab es bei der Erhebung keine Widerspruchsmöglichkeit; für diese Liste kann der Händler das Soft-Opt-in daher nicht nutzen und muss vor dem Versand eine Einwilligung einholen."
   wrong:
     a: "Das Soft-Opt-in ist auf die eigenen ähnlichen Produkte oder Dienstleistungen des Absenders beschränkt. Es deckt keine Produkte anderer Lieferanten in einem Treueprogramm."
     c: "Das Öffnen einer früheren E-Mail ist keine Bedingung des Soft-Opt-ins. Die Regel hängt vom Verkaufskontext, den ähnlichen Produkten und der Widerspruchsmöglichkeit ab."

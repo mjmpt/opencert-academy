@@ -1,0 +1,38 @@
+id: cippe-q-0139
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A sports club stores a headshot on each membership card. Staff check it visually at the entrance. The club does not create facial templates or use face-matching software.
+question: How should the photo be classified under the GDPR?
+options:
+- id: a
+  text: Personal data without biometric matching here.
+- id: b
+  text: Special-category biometric data, because every photograph records a physical feature.
+- id: c
+  text: Anonymous data, because entrance staff compare the picture with the person.
+- id: d
+  text: Not personal data, because the card also shows a membership number.
+answer:
+- a
+explanation:
+  correct: The photo relates to an identifiable member and is personal data. Article 4(14) requires specific technical processing that allows or confirms unique identification. Article 9(1) treats biometric data as special category when processed for that purpose.
+  wrong:
+    b: A portrait is personal data, but Article 9 does not cover every image of a face.
+    c: Staff can recognise a specific member by sight. The image is identifiable.
+    d: A second identifier on the card does not change what the portrait reveals.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - which allow or confirm the unique identification of that natural person
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

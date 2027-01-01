@@ -50,7 +50,7 @@ A practical test: write the basis next to the processing activity, then ask what
 
 ## Fairness adds an obligation beyond technical legality
 
-Fairness is the principle most often skipped because it has no checklist. It asks the controller to consider how a reasonable person in the data subject's position would experience the processing. That includes what the person was told, what they could reasonably expect, whether the processing hides a significant effect, and whether the organisation uses data in a way that disadvantages a group without a defensible reason.
+Fairness is harder to reduce to a checklist than some of the other principles. It asks the controller to consider how a reasonable person in the data subject's position would experience the processing. That includes what the person was told, what they could reasonably expect, whether the processing hides a significant effect, and whether the organisation uses data in a way that disadvantages a group without a defensible reason.
 
 Take a retailer that applies a loyalty score to decide who receives a delivery slot before a holiday. The processing may rest on legitimate interests and may be disclosed in a privacy notice. If the score quietly deprioritises customers in one postcode district, the fairness question is live: what is the justification, has the effect been assessed, and would customers accept it if they understood it?
 
@@ -68,7 +68,7 @@ Article 5(1)(b) says personal data must be gathered only for purposes that are s
 
 A specified purpose is narrow enough to test. "Fulfil online orders, handle returns and meet tax record duties" is testable. "Run the business" is not. An explicit purpose is recorded and communicated, not left to inference. A legitimate purpose is one that is lawful and that the organisation can defend.
 
-The principle is not a ban on new uses. It is a ban on incompatible new uses without a proper basis for the change. Article 6(4) sets the test where the new purpose is not based on consent or on a Union or Member State law that safeguards the objectives listed in Article 23(1).
+The principle is not a ban on new uses. Article 6(4) sets a compatibility test where the new purpose is not based on consent or on a Union or Member State law that safeguards the objectives listed in Article 23(1). Passing that test does not itself supply an Article 6 basis for the new processing. If a purpose is incompatible, switching to legitimate interests does not make it compatible; further processing needs consent or a qualifying law.
 
 ## The Article 6(4) compatibility test
 
@@ -84,18 +84,18 @@ Five factors go into the assessment. The Commission's summary follows the order 
 |---|---|---|
 | Fraud checks on the same orders | Close, same transaction | Compatible, with safeguards recorded |
 | Weekly stock forecasting from aggregate sales | Close, no individual decision | Compatible, preferably aggregated |
-| Sharing records with an insurance partner | Distant, new commercial relationship | Not compatible without explicit consent or a legal route |
+| Sharing records with an insurance partner | Distant, new commercial relationship | Not compatible without fresh, specific consent or a qualifying law |
 | Training a model that sets individual prices | Distant, significant effect on the person | Not compatible; treat as a new processing operation |
 
-The Commission gives two bank examples that show the line. A bank that uses a client's data to check eligibility for a better loan and a savings product can rely on compatibility, because the new purposes sit close to the original banking relationship, and it tells the client. The same bank cannot share the client's data with insurance firms under the original account contract, because that further purpose is not compatible and needs explicit consent.
+The Commission gives two bank examples that show the line. A bank that uses a client's data to check eligibility for a better loan and a savings product can rely on compatibility, because the new purposes sit close to the original banking relationship, and it tells the client. The same bank cannot share the client's data with insurance firms under the original account contract, because that further purpose is not compatible and needs fresh, specific consent.
 
 Two qualifications matter. First, further processing for scientific or historical research or for statistical purposes is presumed compatible when Article 89(1) safeguards are in place, so the five-factor test is not the route for those uses. Second, the test applies only where the new use is not based on consent or on a qualifying law. If the controller asks for fresh consent, the Article 6(4) exercise is unnecessary, although the other principles still apply.
 
 ## Working the Wrenfield ticket
 
-The churn model uses existing order data to score customers. The original purpose was order fulfilment, and scoring is not needed for that purpose. Wrenfield therefore runs the Article 6(4) test. The link is moderate: order behaviour is relevant to churn. The context is a retail relationship with no expectation of behavioural scoring. The data is ordinary customer data, but the consequence is a commercial score that could affect offers and service. Safeguards could include pseudonymised inputs and a limit on how the score is used. On those facts the model is a new use that needs a defensible compatibility record, and it is safer to treat it as a separate processing operation with its own lawful basis, likely legitimate interests with a documented balancing test.
+The churn model uses existing order data to score customers. The original purpose was order fulfilment, and scoring is not needed for that purpose. Wrenfield therefore runs the Article 6(4) test. The link is moderate: order behaviour is relevant to churn. The context is a retail relationship with no expectation of behavioural scoring. The data is ordinary customer data, but the consequence is a commercial score that could affect offers and service. Safeguards could include pseudonymised inputs and a limit on how the score is used. Those facts do not settle compatibility. Wrenfield must document the Article 6(4) assessment before proceeding. If the further purpose is compatible, the model still needs an appropriate Article 6 basis, such as legitimate interests with a documented balancing test if that basis fits. If it is incompatible, a new legitimate-interests label cannot cure the incompatibility; Wrenfield needs fresh, specific consent or a qualifying law.
 
-The insurance sharing fails the test more clearly. The purpose is distant, the recipient is a new commercial partner, and the consequence is that a shopping history is used to sell a product the customer did not ask for. Wrenfield cannot rely on the original contract. It needs explicit consent for the sharing, and it should tell customers exactly what will be shared and with whom.
+The insurance sharing fails the test more clearly. The purpose is distant, the recipient is a new commercial partner, and the consequence is that a shopping history is used to sell a product the customer did not ask for. Wrenfield cannot rely on the original contract. It needs fresh, specific consent or a qualifying law for the sharing, and it should tell customers exactly what will be shared and with whom.
 
 The ticket's phrase about no new collection misses the point. Purpose limitation is about the use, not about whether a new field is added.
 

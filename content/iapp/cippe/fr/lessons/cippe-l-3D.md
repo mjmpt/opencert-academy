@@ -12,7 +12,7 @@ status: published
 
 :::brief Une migration de paie à Lisbonne
 
-Mercado Sul est un groupe portugais de supermarchés qui compte 4 200 employés. Son équipe paie prévoit de déplacer la paie mensuelle vers un centre de services partagés à Manille. Le contrat du fournisseur indique que la plateforme est hébergée aux Philippines, avec du personnel de support aux États-Unis et des sauvegardes en Irlande. La directrice des ressources humaines demande si la copie irlandaise règle la question. La responsable vie privée explique que la question du transfert commence par savoir qui reçoit les données et où, que l’Irlande se trouve dans l’EEE, et que les Philippines et les États-Unis ont chacun besoin d’une voie du chapitre V avant que le premier dossier d’employé soit déplacé.
+Mercado Sul est un groupe portugais de supermarchés qui compte 4 200 employés. Son équipe paie prévoit de déplacer la paie mensuelle vers un centre de services partagés à Manille. Le contrat du fournisseur indique que la plateforme est hébergée aux Philippines, avec du personnel de support aux États-Unis et des sauvegardes en Irlande. La directrice des ressources humaines demande si la copie irlandaise règle la question. La responsable vie privée explique que l’analyse du transfert doit identifier l’entité juridique qui reçoit les données et le lieu de son établissement. Si l’opérateur de la plateforme ou un autre destinataire se trouve aux Philippines, une voie du chapitre V est nécessaire avant l’accès. L’accès du support depuis les États-Unis exige une analyse distincte seulement si une organisation américaine séparée reçoit les données ; l’accès par des employés de la même entité juridique depuis les États-Unis ne crée pas un second transfert selon les trois critères du CEPD, même si le lieu d’accès reste pertinent pour l’évaluation des risques et de la sécurité.
 
 :::
 
@@ -30,7 +30,7 @@ Le RGPD ne définit pas le transfert. Le CEPD a identifié trois critères cumul
 2. Ce responsable du traitement ou ce sous-traitant transmet les données à caractère personnel à une autre organisation, ou lui donne autrement accès à ces données.
 3. Cette autre organisation se trouve dans un pays situé hors de l’EEE ou est une organisation internationale.
 
-Les trois conditions doivent être réunies. Un sous-traitant à Francfort n’est pas un transfert. Un ingénieur du support aux Philippines qui peut ouvrir un ticket contenant des données d’employés constitue un transfert même si aucun fichier n’est envoyé, car les données sont mises à la disposition d’une autre organisation. L’EEE à cette fin comprend l’Union européenne plus l’Islande, le Liechtenstein et la Norvège.
+Les trois conditions doivent être réunies. Un sous-traitant à Francfort n’est pas un transfert. Un ingénieur du support aux Philippines qui peut ouvrir un ticket contenant des données d’employés constitue un transfert même si aucun fichier n’est envoyé, car les données sont mises à la disposition d’une autre organisation. L’accès par des employés de la même entité juridique depuis un pays tiers ne satisfait pas, à lui seul, au critère d’une autre organisation ; il ne constitue donc pas un second transfert selon ce test. Le lieu d’accès reste pertinent pour la sécurité et l’évaluation des risques. L’EEE à cette fin comprend l’Union européenne plus l’Islande, le Liechtenstein et la Norvège.
 
 ## L’adéquation au titre de l’article 45
 
@@ -65,7 +65,7 @@ L’adéquation supprime aussi la nécessité de négocier une clause de transfe
 
 1. Cartographier les destinataires et les lieux. Les données de paie vont vers la plateforme aux Philippines, peuvent être consultées par le personnel de support aux États-Unis et sont sauvegardées en Irlande. L’Irlande se trouve dans l’EEE et ne soulève aucune question au titre du chapitre V.
 2. Vérifier les Philippines. Existe-t-il une décision d’adéquation ? La liste de la Commission ne les comprend pas, l’article 45 n’est donc pas disponible.
-3. Vérifier les États-Unis. Le fournisseur est-il une organisation commerciale qui participe au cadre de protection des données UE-États-Unis ? Si oui, la décision d’adéquation couvre ce destinataire ; si non, une autre voie est nécessaire pour l’accès du support.
+3. Identifier l’entité juridique qui reçoit les données ou y accède depuis les États-Unis. Si une filiale américaine distincte est l’importateur et participe au cadre de protection des données UE-États-Unis, la décision d’adéquation couvre ce destinataire. Si le support américain est assuré par des employés du même destinataire philippin, leur lieu de travail ne crée pas à lui seul un autre transfert ; évaluez toutefois le lieu d’accès ainsi que les risques juridiques et de sécurité applicables.
 4. Choisir un outil pour les Philippines. Les clauses contractuelles types entre Mercado Sul et le fournisseur sont la voie habituelle, avec une analyse d’impact du transfert et les mesures supplémentaires que l’analyse juge nécessaires.
 5. Confirmer que le contrat de sous-traitance de l’article 28 couvre le même flux, et que les mesures de sécurité et la conservation correspondent à la finalité de la paie.
 6. Consigner la décision dans le registre des activités de traitement et dans l’inventaire des transferts, et la réviser lorsque le fournisseur change d’hébergement ou que la liste d’adéquation change.

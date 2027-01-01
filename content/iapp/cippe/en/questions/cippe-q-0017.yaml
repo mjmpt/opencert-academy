@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Anonymous data, because names and addresses have been removed from every row of the dataset."
 - id: b
-  text: "Pseudonymised personal data, because the key can still link the study code to a patient."
+  text: "Pseudonymised personal data: the key can still link the study code to a patient."
 - id: c
   text: "Anonymous data, because the study code is not a real identifier."
 - id: d

@@ -7,13 +7,13 @@ options:
 - id: a
   text: "Das Unternehmen verarbeitet die Offenlegung nach der LED, weil die Anfrage eine Strafuntersuchung betrifft."
 - id: b
-  text: "Das Unternehmen bearbeitet seine Offenlegung nach der DSGVO; die Polizeibehörde ist an die LED gebunden."
+  text: "Das Unternehmen wendet die DSGVO auf die Offenlegung an; für die Polizei gilt nationales Recht zur Umsetzung der LED."
 - id: c
   text: "Keines der Instrumente gilt, weil die Anfrage von einer öffentlichen Stelle kommt."
 - id: d
   text: "Das Unternehmen muss jede Offenlegung verweigern, weil die LED die Zusammenarbeit mit der Privatwirtschaft verbietet."
 explanation:
-  correct: "Die Richtlinie zur Strafverfolgung gilt für zuständige Behörden, wenn sie personenbezogene Daten zu Strafrechtszwecken verarbeiten. Das private Unternehmen ist keine zuständige Behörde, also fällt seine eigene Verarbeitung der Anfrage unter die DSGVO, während die Nutzung der Daten durch die Polizeieinheit über nationales Recht von der LED geregelt wird."
+  correct: "Die Richtlinie zur Strafverfolgung gilt für zuständige Behörden, die Daten zu Strafverfolgungszwecken verarbeiten. Das private Unternehmen ist keine solche Behörde und bewertet seine Offenlegung daher nach der DSGVO. Für die Nutzung der Daten durch die Polizei gilt nationales Recht zur Umsetzung der LED."
   wrong:
     a: "Das Unternehmen ist keine zuständige Behörde, die zu Strafverfolgungszwecken verarbeitet. Die LED bindet die Polizeibehörde, nicht das private Unternehmen, das die Anfrage bearbeitet."
     c: "Eine Anfrage einer öffentlichen Stelle nimmt die Verarbeitung nicht aus dem Datenschutzrecht. Das Unternehmen braucht weiterhin eine Rechtsgrundlage nach der DSGVO für die Offenlegung."

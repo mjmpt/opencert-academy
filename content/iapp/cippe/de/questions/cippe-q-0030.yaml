@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Die Maßnahmen im Standardvertrag des Anbieters akzeptieren, weil ein Auftragsverarbeiter die Pflicht aus Artikel 32 für gehostete Systeme trägt."
 - id: d
-  text: "Die Maßnahmen gegen den Stand der Technik, die Kosten, Art, Umfang, Kontext, Zwecke sowie Wahrscheinlichkeit und Schwere des Risikos für Personen abwägen."
+  text: "Die Maßnahmen nach Stand der Technik und Kosten sowie Art, Umfang, Kontext, Zwecken und Wahrscheinlichkeit und Schwere des Risikos abwägen."
 explanation:
   correct: "Artikel 32(1) setzt einen Angemessenheitsstandard und keine allgemeine Produktliste. Verantwortlicher und Auftragsverarbeiter wägen den Stand der Technik, die Implementierungskosten, Art, Umfang, Kontext und Zwecke der Verarbeitung sowie Wahrscheinlichkeit und Schwere des Risikos für Personen ab. Eine kleine Praxisgruppe muss nicht die Hardware einer Bank nachbilden, wenn die gewählten Maßnahmen ihrem eigenen Risiko angemessen sind."
   wrong:

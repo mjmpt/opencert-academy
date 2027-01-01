@@ -32,7 +32,7 @@ origin: ai-draft
 
 :::brief Northwind Analytics trade fair lead
 
-Northwind Analytics is a Boston software company with no office in Europe. Its workplace safety app is sold online, its sales team exhibits at a trade fair in Amsterdam, and its marketing team runs campaigns in German and French. The app also tracks how customers move through warehouses and records their browsing inside the app. A Dutch customer sends a deletion request. The general counsel asks two questions: does the GDPR apply to Northwind at all, and if it does, must the company appoint someone in the Union to answer requests like this one? The answers start with Article 3 and the EDPB's Guidelines 3/2018.
+Northwind Analytics, a private Boston company, has no stable arrangements in Europe. After a single Amsterdam trade fair it advertises its safety app directly to individual warehouse operators in France and Germany in their own languages. As controller, Northwind analyses their movements in EU warehouses and their app browsing every day. A customer in the Netherlands requests erasure. Assess territorial scope and the need for an EU representative.
 
 :::
 
@@ -48,7 +48,7 @@ Compare that with a foreign company whose products are merely distributed by an 
 
 ## Offering goods or services to people in the Union
 
-Article 3(2)(a) reaches a controller or processor outside the Union that offers goods or services to data subjects in the Union, whether or not payment is involved. Free services fall in scope. The data subject's nationality or residence is not the trigger by itself; the test is whether the person is in the Union when the processing occurs and whether the offering is directed at people there.
+Article 3(2)(a) reaches a controller or processor outside the Union that offers goods or services to data subjects in the Union, whether or not payment is involved. Free services fall in scope. The data subject's nationality or residence is not the trigger by itself; the test is whether the person is in the Union at the time of the offer and whether the offering is directed at people there.
 
 The Guidelines 3/2018 list signals that help show targeting. They include advertising or marketing campaigns aimed at data subjects in the Union, mentions of customers or users in the Union, prices in a Member State currency, delivery options to Member States, and customer service or terms offered in a local language. No single signal settles a case. Take them together.
 
@@ -87,7 +87,7 @@ Designating a representative does not move legal responsibility to that person. 
 
 A company can be in scope under Article 3 and still face a separate question about international transfers under Chapter V. The EDPB's Guidelines 05/2021 on the interplay between Article 3 and Chapter V address when transfer rules apply alongside territorial scope. The practical point is simple: being subject to the GDPR because you target people in the Union does not exempt you from Chapter V when you make personal data available to another controller or processor in a third country.
 
-Northwind collects data from EU customers and sends it to its Boston platform team and to a support vendor in India. The collection is assessed under Article 3(2). The onward disclosures to Boston and India are assessed under Chapter V, with an adequacy decision, appropriate safeguards or a derogation as the possible route. Do not collapse the two analyses into one.
+Northwind must appoint a representative in writing under Article 27 because its monitoring is regular and it is a private company. Now trace two flows. Individuals entering their own data directly into Northwind's app are not exporters. Northwind's own staff in Boston act within the same entity. Neither step introduces a separate importer. Giving an independent support processor in India access does. Verify the Chapter V route before enabling access.
 
 :::warning A single employee is not a loophole
 

@@ -1,0 +1,24 @@
+id: cippe-q-0173
+exam: cippe
+lang: fr
+scenario: Une clinique conçoit une application de triage des symptômes. L'équipe clinique n'a besoin que d'une tranche d'âge et des réponses, mais le prototype collecte la date de naissance complète et enregistre chaque réponse avec un nom.
+question: Que doit faire l'équipe au titre de l'article 25(1) avant le lancement ?
+options:
+- id: a
+  text: Conserver tous les champs et ajouter un paragraphe de confidentialité aux conditions après le lancement.
+- id: b
+  text: Concevoir l'application avec la tranche d'âge et les réponses sans le nom.
+- id: c
+  text: Demander à chaque patient de signer un consentement, puis conserver indéfiniment tous les champs du prototype.
+- id: d
+  text: Conserver la date complète, car la protection dès la conception ne concerne que les paramètres par défaut.
+explanation:
+  correct: L'article 25(1) exige dès la conception des mesures techniques et organisationnelles adaptées, dont des garanties comme la minimisation des données.
+  wrong:
+    a: Ajouter un texte après le lancement n'intègre pas les garanties dans la conception du traitement.
+    c: Le consentement ne supprime pas l'obligation de conception et ne justifie pas les champs inutiles à la finalité déclarée.
+    d: L'article 25(1) porte sur la conception du traitement ; les paramètres par défaut relèvent séparément de l'article 25(2).
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

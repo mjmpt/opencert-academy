@@ -1,0 +1,24 @@
+id: cippe-q-0139
+exam: cippe
+lang: de
+scenario: Ein Sportverein druckt ein Porträtfoto auf jede Mitgliedskarte. Am Eingang vergleicht das Personal das Bild mit der Person. Der Verein erstellt keine Gesichtsvorlagen und nutzt keine Abgleichsoftware.
+question: Wie ist das Foto nach der DSGVO einzuordnen?
+options:
+- id: a
+  text: Personenbezogene Daten ohne biometrischen Abgleich in diesem Fall.
+- id: b
+  text: Biometrische Daten einer besonderen Kategorie, weil jedes Foto ein körperliches Merkmal zeigt.
+- id: c
+  text: Anonyme Daten, weil das Personal das Bild am Eingang mit der Person vergleicht.
+- id: d
+  text: Keine personenbezogenen Daten, weil auf der Karte auch eine Mitgliedsnummer steht.
+explanation:
+  correct: Das Foto bezieht sich auf ein identifizierbares Mitglied und ist ein personenbezogenes Datum. Artikel 4 Nummer 14 verlangt eine spezifische technische Verarbeitung zur eindeutigen Identifizierung. Artikel 9 Absatz 1 erfasst biometrische Daten, wenn sie zu diesem Zweck verarbeitet werden.
+  wrong:
+    b: Ein Porträt ist ein personenbezogenes Datum, aber Artikel 9 erfasst nicht jedes Gesichtsbild.
+    c: Das Personal erkennt die Person am Bild. Es ist daher nicht anonym.
+    d: Eine zusätzliche Nummer auf der Karte ändert nichts am Personenbezug des Fotos.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

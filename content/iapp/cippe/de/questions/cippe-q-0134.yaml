@@ -1,0 +1,24 @@
+id: cippe-q-0134
+exam: cippe
+lang: de
+scenario: Eine Analystin ermittelt die Organe, die gemeinsam die Gesetzgebungs- und Haushaltsaufgaben der EU wahrnehmen. Sie sucht dasselbe Paar für beide Aufgaben.
+question: Welches Paar gehört in die Übersicht?
+options:
+- id: a
+  text: Parlament und Rat der Europäischen Union.
+- id: b
+  text: Kommission und Europäischer Rat.
+- id: c
+  text: Parlament und Europäischer Rechnungshof.
+- id: d
+  text: Rat der Europäischen Union und Kommission.
+explanation:
+  correct: Artikel 14 und 16 EUV weisen beide Aufgaben gemeinsam dem Parlament und dem Rat der Europäischen Union zu.
+  wrong:
+    b: Der Europäische Rat setzt politische Leitlinien und ist kein Gesetzgeber.
+    c: Ausgabenprüfung verleiht keine Gesetzgebungsbefugnis.
+    d: Das Vorschlagsrecht der Kommission ersetzt die Abstimmung des Parlaments nicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

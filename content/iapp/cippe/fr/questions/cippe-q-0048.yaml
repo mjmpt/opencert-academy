@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Une décision fondée uniquement sur un traitement automatisé, car le logiciel a calculé la tranche de risque utilisée pour fixer la prime."
 - id: b
-  text: "Du profilage, car le logiciel évalue des aspects personnels, mais pas une décision fondée uniquement sur un traitement automatisé car une personne décide."
+  text: "Du profilage, mais pas une décision uniquement automatisée, car l’analyste des risques peut décider."
 - id: c
   text: "Ni du profilage ni une décision automatisée, car un être humain fixe la prime finale dans tous les cas."
 - id: d

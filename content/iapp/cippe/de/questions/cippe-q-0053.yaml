@@ -1,19 +1,19 @@
 id: cippe-q-0053
 exam: cippe
 lang: de
-scenario: "Ein Versorgungsunternehmen nutzt intelligente Zählerstände, um Kunden abzurechnen, wie es die Energieregeln verlangen. Sein Analyseteam nutzt die Stände außerdem, um Haushalte zu markieren, die Waschmaschinen spät abends laufen lassen, und das Unternehmen sendet diesen Haushalten einen Flyer zu einem Nachttarif. Die Datenschutzerklärung nennt Abrechnung und Serviceverbesserung. Ein Kunde beschwert sich, das Unternehmen beobachte den Tagesablauf des Haushalts."
+scenario: "Ein Versorgungsunternehmen nutzt intelligente Zählerstände zur Abrechnung seiner Kunden. Seine Datenschutzerklärung kündigt an, dass die Stände auch individuelle Tarifempfehlungen unterstützen können, und das Unternehmen hat dafür eine Rechtsgrundlage bestimmt. Das Analyseteam wertet zeitgestempelte Haushaltsdaten aus, um zu erkennen, wann Geräte laufen, und versendet einen Flyer zu einem Nachttarif. Eine Kundin empfindet die Analyse des Tagesablaufs ihres Haushalts als aufdringlich."
 question: "Welcher Grundsatz erklärt am besten, warum die Nutzung der Zählerdaten durch das Unternehmen ein Problem sein kann, obwohl eine Rechtsgrundlage besteht?"
 options:
 - id: a
   text: "Speicherbegrenzung, weil die Stände nur für die Abrechnung nötig sind und nach jeder Rechnungserstellung gelöscht werden sollten."
 - id: b
-  text: "Treu und Glauben, weil die Nutzung über das hinausgehen kann, was Kunden von einer Abrechnungsbeziehung vernünftigerweise erwarten."
+  text: "Treu und Glauben, weil detaillierte Rückschlüsse auf den Haushaltsalltag trotz Rechtsgrundlage aufdringlich sein können."
 - id: c
   text: "Datenminimierung, weil die Zählerstände automatisch ohne manuelle Eingabe des Kunden erhoben werden."
 - id: d
   text: "Richtigkeit, weil der Tarifflyer falsche Preise enthalten kann und die Zählerstände veraltet sein können."
 explanation:
-  correct: "Artikel 5(1)(a) verlangt, dass die Verarbeitung rechtmäßig, nach Treu und Glauben und transparent erfolgt. Treu und Glauben betrachtet, wie die Verarbeitung auf Einzelpersonen wirkt und was sie vernünftigerweise erwarten konnten. Abrechnungsdaten zu nutzen, um den Tagesablauf eines Haushalts zu beobachten und ihm einen Tarif zu vermarkten, kann gegen Treu und Glauben verstoßen, obwohl die Abrechnungsgrundlage gültig ist."
+  correct: "Artikel 5 Absatz 1 Buchstabe a verlangt eine rechtmäßige, nach Treu und Glauben erfolgende und transparente Verarbeitung. Diese Anforderungen gelten getrennt. Auch mit Hinweis und Rechtsgrundlage für Tarifempfehlungen kann die Auswertung genauer Zählerstände zur Ableitung des Haushaltsalltags je nach Kontext aufdringlich oder unfair sein."
   wrong:
     a: "Die Speicherbegrenzung betrifft, wie lange Daten aufbewahrt werden. Das Szenario nennt keine Aufbewahrungsfrist, und die Beschwerde betrifft die Wiederverwendung der Stände, nicht die Dauer der Speicherung."
     c: "Minimierung betrifft, ob die Daten angemessen und nötig sind. Die Stände sind für die Abrechnung nötig. Das Problem ist ihre Wiederverwendung, nicht ihre Erhebung."

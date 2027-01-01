@@ -11,7 +11,7 @@ scenario: "A fitness app has processed member data for two years on the basis th
 question: "What does the new notice achieve?"
 options:
 - id: a
-  text: "It can meet the transparency duty, but each purpose still needs an Article 6 basis."
+  text: "It can inform people, but each purpose still needs an Article 6 basis."
 - id: b
   text: "It makes the processing lawful from the date the new notice is published."
 - id: c

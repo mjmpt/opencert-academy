@@ -1,0 +1,24 @@
+id: cippe-q-0165
+exam: cippe
+lang: de
+scenario: Ein Verlag entnimmt einem öffentlichen Berufsregister die Namen von Architekten. Er muss nach Artikel 14 informieren. Der Entwurf nennt Datenkategorien, Zwecke, Empfänger und Rechtsgrundlage, spricht aber nur von indirekter Erhebung.
+question: Welche Ergänzung erfüllt die Pflicht zur Quellenangabe?
+options:
+- id: a
+  text: Die Abteilung, die den Import genehmigt hat.
+- id: b
+  text: Das Register und dessen öffentliche Zugänglichkeit.
+- id: c
+  text: Das Datum der letzten Datenbankprüfung beim Verlag.
+- id: d
+  text: Die Zahl der aus dem Register kopierten Einträge.
+explanation:
+  correct: Artikel 14 Absatz 2 Buchstabe f verlangt die Herkunft der Daten und gegebenenfalls die öffentliche Zugänglichkeit der Quelle. Nennen Sie das Register und die Zugangsmöglichkeit.
+  wrong:
+    a: Eine interne Freigabe erklärt die Herkunft der Namen nicht.
+    c: Das Prüfdatum betrifft die Kontrolle des Verlagssystems.
+    d: Der Umfang verrät nicht, welches Register genutzt wurde.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

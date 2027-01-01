@@ -36,7 +36,7 @@ Le traité sur le fonctionnement de l’Union européenne contient la compétenc
 
 Le libellé de l’article 16, paragraphe 2, est large. Il couvre le traitement par les institutions, organes, bureaux et agences de l’Union. Il couvre aussi le traitement par les États membres lorsqu’ils exercent des activités qui relèvent du champ du droit de l’Union. Il couvre les règles sur la libre circulation des données à caractère personnel. Et il exige que le respect des règles soit soumis au contrôle d’autorités indépendantes.
 
-Le traité de Lisbonne a inscrit la protection des données sous cette forme. Avant Lisbonne, l’UE légiférait sur la protection des données principalement par la compétence du marché intérieur, parce que l’objectif était de supprimer les obstacles à la libre circulation des données dans le marché unique. La protection des données est devenue un droit de niveau conventionnel doté de son propre article législatif, et l’UE a acquis une base plus claire pour légiférer dans le domaine des données de police et de justice pénale. Le RGPD et la directive sur la protection des données en matière pénale reposent tous deux sur l’article 16 du TFUE.
+Le traité de Lisbonne a inscrit la protection des données sous cette forme. Avant Lisbonne, l’UE légiférait sur la protection des données principalement par la compétence du marché intérieur, parce que l’objectif était de supprimer les obstacles à la libre circulation des données dans le marché unique. La protection des données est devenue un droit inscrit dans les traités et doté de son propre article législatif, et l’UE a acquis une base plus claire pour légiférer dans le domaine des données de police et de justice pénale. Le RGPD et la directive sur la protection des données en matière pénale reposent tous deux sur l’article 16 du TFUE.
 
 L’article explique aussi pourquoi la supervision indépendante n’est pas une simple courtoisie nationale. Elle fait partie de l’architecture du traité. Un État membre qui affaiblit son autorité de contrôle s’écarte d’une condition attachée aux règles de l’UE.
 
@@ -48,7 +48,7 @@ L’application directe change la question pratique. Une entreprise ne peut pas 
 
 Le RGPD poursuit deux objectifs à l’article 1. Il fixe des règles relatives à la protection des personnes physiques à l’égard du traitement et des règles relatives à la libre circulation des données à caractère personnel. Il sauvegarde les droits et libertés fondamentaux des personnes physiques, en particulier leur droit à la protection des données à caractère personnel. Les deux objectifs sont conçus pour aller de pair.
 
-Le RGPD a été intégré à l’accord EEE. Cela signifie que le règlement s’applique dans tout l’Espace économique européen, et pas seulement dans les États membres de l’UE. Un responsable du traitement norvégien ou islandais est lié aux mêmes conditions qu’un responsable allemand ou français.
+Le RGPD a été intégré à l’accord EEE. Il s’applique donc dans l’ensemble de l’Espace économique européen, y compris dans les États de l’EEE membres de l’AELE, sous réserve des adaptations EEE et des mesures nationales donnant effet à l’accord.
 
 ## La directive sur la protection des données en matière pénale
 
@@ -75,7 +75,7 @@ La directive couvre plusieurs domaines que le RGPD n’aborde pas de la même ma
 | Règle ePrivacy | Ce qu’elle protège |
 |---|---|
 | Article 5, confidentialité des communications | Interdit l’écoute, l’interception, le stockage ou la surveillance des communications et des données de trafic associées sans consentement ou autorisation légale |
-| Article 5, paragraphe 3, équipements terminaux | Exige une information et le droit de refuser lorsqu’un site stocke ou accède à des informations sur l’appareil d’un utilisateur, ce qui est la règle qui fonde le consentement aux cookies |
+| Article 5, paragraphe 3, équipements terminaux | Exige le consentement préalable, après une information claire et complète sur les finalités, avant le stockage ou l’accès aux informations sur l’appareil d’un utilisateur, sauf pour le stockage ou l’accès servant uniquement à acheminer une communication ou strictement nécessaire à un service explicitement demandé |
 | Données de trafic et de localisation | Encadre le traitement et la conservation des données générées par les réseaux de communications électroniques |
 | Article 13, communications non sollicitées | Encadre les appels automatisés, le fax et le courrier électronique à des fins de prospection directe |
 
@@ -83,7 +83,7 @@ La directive ne remplace pas le RGPD. Elle s’applique à côté de lui. L’ar
 
 La conséquence pratique est qu’une bannière de cookies ou une campagne d’e-mails peut engager les deux instruments. La règle ePrivacy peut exiger un consentement ou une information pour stocker des données sur un appareil. Le RGPD fournit la définition du consentement, les règles générales de base juridique, les obligations de transparence et le cadre d’application. Une équipe qui ne lit que le RGPD manquera l’exigence spécifique d’ePrivacy. Une équipe qui ne lit que la directive ePrivacy manquera les conditions du RGPD pour le traitement qui suit.
 
-Le RGPD n’a pas remplacé la directive ePrivacy pour deux raisons. Le RGPD est un règlement général tandis que la directive ePrivacy est sectorielle : elle traite la confidentialité des communications et l’utilisation des équipements terminaux. De plus, la directive ePrivacy est une directive que les États membres ont transposée en droit national, et ces mises en œuvre diffèrent. La Commission a proposé un règlement ePrivacy en 2017, mais il n’a pas été adopté, et la directive reste en vigueur.
+Le RGPD n’a pas remplacé la directive ePrivacy pour deux raisons. Le RGPD est un règlement général tandis que la directive ePrivacy est sectorielle : elle traite la confidentialité des communications et l’utilisation des équipements terminaux. De plus, la directive ePrivacy est une directive que les États membres ont transposée en droit national, et ces mises en œuvre diffèrent. La Commission a proposé un règlement ePrivacy en 2017, puis a retiré sa proposition en 2025. La directive ePrivacy reste en vigueur.
 
 :::warning Une seule loi ne couvre pas chaque opération de traitement
 
@@ -95,6 +95,6 @@ Une erreur fréquente consiste à traiter le RGPD comme la seule loi de protecti
 
 :::exam-lens Placer chaque instrument dans son champ
 
-Cet objectif vous demande d’associer un instrument à un champ et d’expliquer pourquoi le RGPD et la directive ePrivacy coexistent. Un scénario peut demander quelle loi s’applique à une autorité de police, à une agence de l’UE, à une bannière de cookies ou à la base de données clients générale d’une entreprise. Les confusions courantes consistent à penser que le RGPD a remplacé la directive ePrivacy, à appliquer la LED à des employeurs privés, à appliquer l’EUDPR aux autorités des États membres, à traiter la Charte comme un recueil de règles détaillées et à supposer que le RGPD couvre chaque opération de traitement dans l’UE. Une séquence utile : identifiez l’acteur, identifiez la matière, puis identifiez l’instrument. Si l’acteur est une autorité de police agissant à des fins pénales, pensez à la LED. Si l’acteur est une institution de l’UE, pensez à l’EUDPR. Si la matière concerne les communications électroniques ou les équipements terminaux, pensez à ePrivacy. Sinon, pensez au RGPD.
+Cet objectif vous demande d’associer un instrument à un champ et d’expliquer pourquoi le RGPD et la directive ePrivacy coexistent. Associez l’acteur et la matière à l’instrument applicable : la LED couvre les autorités compétentes agissant à des fins pénales, l’EUDPR couvre les institutions de l’UE et ePrivacy couvre certaines questions de communications électroniques aux côtés du RGPD. Les confusions courantes consistent à penser que le RGPD a remplacé la directive ePrivacy, à appliquer la LED à des employeurs privés, à appliquer l’EUDPR aux autorités des États membres, à traiter la Charte comme un recueil de règles détaillées et à supposer que le RGPD couvre chaque opération de traitement dans l’UE. Une séquence utile : identifiez l’acteur, identifiez la matière, puis identifiez l’instrument. Si l’acteur est une autorité de police agissant à des fins pénales, pensez à la LED. Si l’acteur est une institution de l’UE, pensez à l’EUDPR. Si la matière concerne les communications électroniques ou les équipements terminaux, pensez à ePrivacy. Sinon, pensez au RGPD.
 
 :::

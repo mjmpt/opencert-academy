@@ -1,0 +1,38 @@
+id: cippe-q-0152
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A housing office restricted use of a disputed arrears figure at a tenant’s request. It has finished checking the amount and plans to lift the restriction on Friday.
+question: When must it inform the tenant about lifting the restriction?
+options:
+- id: a
+  text: With the next statement after lifting it.
+- id: b
+  text: Within a month after the first new use.
+- id: c
+  text: Only if the verified amount changes.
+- id: d
+  text: Before lifting the restriction on Friday.
+answer:
+- d
+explanation:
+  correct: Article 18(3) requires advance notice to the person who obtained restriction. Send it before reactivating the record.
+  wrong:
+    a: The next statement would follow the change.
+    b: The request response period does not replace advance notice.
+    c: The duty concerns lifting the restriction, even if the amount is unchanged.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 18(3) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - before the restriction of processing is lifted
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

@@ -20,7 +20,7 @@ Ein Fallmanager von Ternfield Housing lässt einen Laptop über Nacht in einem v
 
 Artikel 4(12) definiert eine Verletzung des Schutzes personenbezogener Daten als Sicherheitsvorfall, der zur Zerstörung, zum Verlust oder zur Veränderung personenbezogener Daten oder zur unbefugten Offenlegung oder zum unbefugten Zugriff führt. Das Ereignis kann versehentlich oder unrechtmäßig sein, und die Daten können sich auf dem Übertragungsweg, im Speicher oder in Nutzung befinden. Lesen Sie die Definition langsam. Sie umfasst Unfälle ebenso wie Angriffe und mehr als nur eine Offenlegung. Der EDSA-Leitfaden für kleine Unternehmen beschreibt drei Bestandteile der Datensicherheit: Vertraulichkeit, Integrität und Verfügbarkeit; eine Verletzung kann jeden davon beeinträchtigen.
 
-Eine falsch adressierte E-Mail mit einer Kundenliste ist eine Verletzung der Vertraulichkeit. Eine Änderung an Zugriffsprotokollen, die verbirgt, wer eine Akte geöffnet hat, ist eine Verletzung der Integrität. Ein gestohlener unverschlüsselter Laptop oder eine Ransomware-Sperre ist eine Verletzung der Verfügbarkeit und oft auch der Vertraulichkeit. Artikel 4(12) verlangt weder einen Außenstehenden noch eine Kopie der Daten oder einen nachgewiesenen Schaden.
+Eine falsch adressierte E-Mail mit einer Kundenliste ist eine Verletzung der Vertraulichkeit. Eine Änderung an Zugriffsprotokollen, die verbirgt, wer eine Akte geöffnet hat, ist eine Verletzung der Integrität. Der Diebstahl eines unverschlüsselten Laptops ist ein Verlust personenbezogener Daten und kann auch ihre Vertraulichkeit beeinträchtigen; eine Ransomware-Sperre kann eine Verletzung der Verfügbarkeit sein und auch die Vertraulichkeit beeinträchtigen. Artikel 4(12) verlangt weder einen Außenstehenden noch eine Kopie der Daten oder einen nachgewiesenen Schaden.
 
 ## Die 72-Stunden-Uhr und wer sie startet
 
@@ -28,7 +28,7 @@ Artikel 33(1) legt die Hauptregel fest. Bei einer Verletzung personenbezogener D
 
 Die Uhr gehört dem Verantwortlichen, nicht dem Auftragsverarbeiter. Artikel 33(2) legt dem Auftragsverarbeiter eine eigene Pflicht auf: Er muss den Verantwortlichen unverzüglich informieren, sobald er von einer Verletzung Kenntnis erlangt. Der Auftragsverarbeiter meldet nicht im Namen des Verantwortlichen an die Aufsichtsbehörde. Ein Auftragsverarbeiter, der einen Vorfall am Freitag entdeckt und dem Verantwortlichen am Montag mitteilt, hat dessen Bewertung bereits verzögert.
 
-Für Ternfield beginnt die Kenntnis, wenn die Organisation genügend Informationen hat, um den Vorfall als mögliche Verletzung zu behandeln, nicht wenn der Forensikbericht fertig ist. Das Warten auf eine vollständige Untersuchung vor der ersten Bewertung würde das 72-Stunden-Fenster gefährden.
+Für Ternfield beginnt die Kenntnis, sobald die Organisation mit hinreichender Sicherheit weiß, dass eine Verletzung des Schutzes personenbezogener Daten vorliegt; sie muss nicht auf den abschließenden Forensikbericht warten. Das Warten auf eine vollständige Untersuchung vor der ersten Bewertung würde das 72-Stunden-Fenster gefährden.
 
 ## Was in eine Meldung gehört
 
@@ -61,7 +61,7 @@ Verwenden Sie die Schwellen in den Artikeln 33 und 34 als getrennte Fragen. Die 
 
 | Situation | Aufsichtsbehörde melden? | Betroffene Personen informieren? | Aufzeichnen? |
 |---|---|---|---|
-| Verschlüsselter Laptop gestohlen, Schlüssel nicht kompromittiert | Nein, voraussichtlich kein Risiko | Nein, hohes Risiko unwahrscheinlich und Verschlüsselung greift | Ja |
+| Verschlüsselter Laptop gestohlen, Schlüssel nicht kompromittiert | In der Regel nein, wenn die Daten unverständlich sind und keine anderen Umstände ein Risiko begründen | In der Regel nein, wenn ein hohes Risiko unwahrscheinlich und die Verschlüsselung wirksam ist | Ja |
 | Unverschlüsselte Tabelle an falschen externen Empfänger gemailt | Ja, wahrscheinlich ein Risiko | Prüfen, ob hohes Risiko besteht | Ja |
 | Ransomware sperrt ein Buchungssystem mit Gesundheitsdaten | Ja | Wahrscheinlich ja, hohes Risiko für Personen | Ja |
 | Einzelne interne E-Mail an falschen Kollegen, keine weitere Offenlegung | Prüfen; bei unwahrscheinlichem Risiko keine Meldung | Nein | Ja |
@@ -89,7 +89,7 @@ Nein. Der Verantwortliche erlangte am Montag um 09:00 Kenntnis, daher läuft die
 
 :::exam-lens Risiko, hohes Risiko und die Aufzeichnung trennen
 
-Ein Szenario zu diesem Ziel kann von Ihnen verlangen, zwischen der Meldung an die Behörde, der Mitteilung an betroffene Personen und der Aufzeichnung des Ereignisses zu wählen. Trennen Sie die drei Schwellen. Die Meldung nach Artikel 33 gilt, es sei denn, die Verletzung bringt voraussichtlich kein Risiko mit sich. Die Mitteilung nach Artikel 34 gilt, wenn die Verletzung voraussichtlich ein hohes Risiko mit sich bringt. Die Dokumentation nach Artikel 33(5) gilt für jede Verletzung des Schutzes personenbezogener Daten. Häufige Verwechslungen sind, die 72-Stunden-Frist auf betroffene Personen anzuwenden, vom Auftragsverarbeiter eine Meldung an die Behörde zu erwarten, die Verschlüsselungsausnahme in Artikel 34(3)(a) als Grund zu sehen, die Bewertung durch die Behörde zu überspringen, und anzunehmen, dass ein nicht meldepflichtiger Vorfall keine Aufzeichnung braucht.
+Wenden Sie drei getrennte Prüfungen an: Meldung an die Behörde, sofern ein Risiko nicht unwahrscheinlich ist; Mitteilung an Personen bei wahrscheinlichem hohem Risiko; Dokumentation jeder Verletzung personenbezogener Daten. Trennen Sie die drei Schwellen. Die Meldung nach Artikel 33 gilt, es sei denn, die Verletzung bringt voraussichtlich kein Risiko mit sich. Die Mitteilung nach Artikel 34 gilt, wenn die Verletzung voraussichtlich ein hohes Risiko mit sich bringt. Die Dokumentation nach Artikel 33(5) gilt für jede Verletzung des Schutzes personenbezogener Daten. Häufige Verwechslungen sind, die 72-Stunden-Frist auf betroffene Personen anzuwenden, vom Auftragsverarbeiter eine Meldung an die Behörde zu erwarten, die Verschlüsselungsausnahme in Artikel 34(3)(a) als Grund zu sehen, die Bewertung durch die Behörde zu überspringen, und anzunehmen, dass ein nicht meldepflichtiger Vorfall keine Aufzeichnung braucht.
 
 :::
 

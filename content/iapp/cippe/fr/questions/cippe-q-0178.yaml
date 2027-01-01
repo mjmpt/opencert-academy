@@ -1,0 +1,24 @@
+id: cippe-q-0178
+exam: cippe
+lang: fr
+scenario: Une autorité examine une amende après une première violation de transparence du responsable. Celui-ci a agi par négligence, corrigé rapidement la notice et coopéré à l'enquête.
+question: Quelle approche suit l'article 83(2) ?
+options:
+- id: a
+  text: L'autorité doit infliger l'amende maximale, car toute violation de transparence a la même gravité.
+- id: b
+  text: L'autorité ne peut prendre en compte que le chiffre d'affaires et le nombre de personnes touchées.
+- id: c
+  text: Une correction rapide retire automatiquement à l'autorité le pouvoir d'infliger une amende.
+- id: d
+  text: L’autorité pèse la gravité, la négligence, les mesures correctives et la coopération.
+explanation:
+  correct: L'article 83(2) exige de tenir compte des circonstances, notamment nature, gravité et durée, négligence, atténuation et coopération.
+  wrong:
+    a: L'autorité doit évaluer chaque cas au lieu d'imposer le maximum pour toute violation.
+    b: Le chiffre d'affaires et le nombre de personnes ne tiennent pas compte de la négligence et des mesures correctives.
+    c: La correction rapide et la coopération sont pertinentes, mais n'interdisent pas automatiquement une amende.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

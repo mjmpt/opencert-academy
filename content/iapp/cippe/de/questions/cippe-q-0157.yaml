@@ -1,0 +1,24 @@
+id: cippe-q-0157
+exam: cippe
+lang: de
+scenario: Ein früherer Kunde verlangt Löschung. Nur zwei unterschriebene Belege benötigt die Firma zur Verteidigung in einem laufenden Verfahren. Die übrigen Daten haben keinen Zweck mehr, unterliegen keiner Aufbewahrungspflicht und erfüllen die Löschvoraussetzungen.
+question: Wie weit reicht die Ausnahme zur Rechtsverteidigung?
+options:
+- id: a
+  text: Die gesamte Akte bis zum Verfahrensende behalten.
+- id: b
+  text: Beide Belege sofort nach Antragseingang löschen.
+- id: c
+  text: Alle Daten bis zur Zustimmung des Kunden aufbewahren.
+- id: d
+  text: Nur die nötigen Belege behalten und den Rest löschen.
+explanation:
+  correct: Artikel 17 Absatz 3 Buchstabe e erfasst nur die erforderlichen Nachweise. Prüfen Sie die beiden Belege nach Verfahrensende erneut.
+  wrong:
+    a: Das Verfahren rechtfertigt keine Speicherung sachfremder Daten.
+    b: Die Belege bleiben für die Verteidigung erforderlich.
+    c: Für die verlangte Löschung ist keine zusätzliche Zustimmung nötig.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

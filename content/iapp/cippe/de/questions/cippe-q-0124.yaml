@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Die Plattform ist alleiniger Verantwortlicher für die Zielgruppe und trägt alle Transparenzpflichten gegenüber den Kunden."
 - id: c
-  text: "Die gehashte Liste bleibt personenbezogene Daten, und das Unternehmen braucht weiterhin eine Grundlage, eine Information und eine Rollenanalyse."
+  text: "Die gehashte Liste bleibt personenbezogen; Rechtsgrundlage prüfen, Kunden informieren und Rollen klären."
 - id: d
   text: "Custom Audiences sind von der Einwilligung befreit, weil die Plattform die Datensätze in ihrem eigenen System abgleicht."
 explanation:

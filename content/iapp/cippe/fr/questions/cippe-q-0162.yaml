@@ -1,0 +1,24 @@
+id: cippe-q-0162
+exam: cippe
+lang: fr
+scenario: Un musée publie le portrait d’une visiteuse en ligne sur la seule base de son consentement valable. Elle le retire aujourd’hui. Aucune autre base ne couvre la publication.
+question: Quel effet le retrait a-t-il sur la publication ?
+options:
+- id: a
+  text: Retirer le portrait sans effet rétroactif sur la licéité.
+- id: b
+  text: Retirer le portrait et requalifier le passé en usage illicite.
+- id: c
+  text: Maintenir le portrait en ligne jusqu’à la fin de l’exposition.
+- id: d
+  text: Suspendre les nouveaux ajouts et garder cette copie en ligne.
+explanation:
+  correct: Selon l’article 7, paragraphe 3, le retrait exclut le maintien en ligne sur cette base. Il ne remet pas en cause la licéité de l’utilisation antérieure.
+  wrong:
+    b: Le retrait n’a pas cet effet rétroactif.
+    c: Le calendrier du musée ne prolonge pas le consentement.
+    d: Maintenir le portrait accessible constitue encore un traitement.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

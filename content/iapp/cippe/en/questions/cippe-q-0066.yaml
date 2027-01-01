@@ -15,7 +15,7 @@ options:
 - id: b
   text: "Reply within two weeks, because the request came by email rather than in writing."
 - id: c
-  text: "Reply without undue delay and within one month, with a possible two month extension for complex or numerous requests."
+  text: "Reply without undue delay within one month; complex or numerous requests may get a two month extension."
 - id: d
   text: "Reply within one month only if the customer first proves her identity with a passport copy."
 answer:

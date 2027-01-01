@@ -11,7 +11,7 @@ options:
 - id: c
   text: "La cliente n’a aucun droit d’accès pendant une enquête sur une fraude, car l’article 23 les supprime automatiquement dans tous les cas."
 - id: d
-  text: "Une restriction exige une mesure législative, une finalité énumérée, ainsi que la nécessité et la proportionnalité dans le respect de l’essence des droits."
+  text: "Une restriction exige une loi, un objectif prévu, et des mesures nécessaires et proportionnées respectant l'essence des droits."
 explanation:
   correct: "L’article 23, paragraphe 1, n’autorise les restrictions que par une mesure législative de l’Union ou d’un État membre, uniquement pour une finalité énumérée, et seulement lorsque la restriction respecte l’essence des droits fondamentaux et est nécessaire et proportionnée dans une société démocratique. L’article 23, paragraphe 2, exige des dispositions spécifiques dans cette loi."
   wrong:

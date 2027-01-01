@@ -1,11 +1,11 @@
 id: cippe-q-0115
 exam: cippe
 lang: fr
-scenario: "Un détaillant de bricolage achète une liste de 5,000 adresses e-mail auprès d'un organisateur de salon. La liste contient des particuliers qui se sont inscrits à un tirage au sort sur le stand de l'organisateur, et le formulaire ne mentionnait que le tirage. Le détaillant prévoit d'envoyer son premier e-mail promotionnel à la liste la semaine prochaine."
+scenario: "Un détaillant de bricolage achète une liste de 5 000 adresses e-mail auprès d'un organisateur de salon. La liste contient des particuliers qui se sont inscrits à un tirage au sort sur le stand de l'organisateur, et le formulaire ne mentionnait que le tirage. Le détaillant prévoit d'envoyer son premier e-mail promotionnel à la liste la semaine prochaine."
 question: "Que doit obtenir le détaillant avant d'envoyer un e-mail promotionnel à ces adresses ?"
 options:
 - id: a
-  text: "Le consentement préalable de chaque abonné pour la prospection par courrier électronique, et une base juridique au titre du RGPD."
+  text: "Consentement préalable de chaque abonné à la prospection par e-mail, plus une base juridique RGPD."
 - id: b
   text: "Une analyse des intérêts légitimes montrant que la promotion est pertinente pour le bricolage."
 - id: c

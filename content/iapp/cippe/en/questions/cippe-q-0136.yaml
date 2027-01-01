@@ -1,0 +1,38 @@
+id: cippe-q-0136
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-1C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: An audit spans the transition from Directive 95/46/EC to the GDPR. The auditor must mark the date when the GDPR became applicable, distinguishing it from adoption and entry into force.
+question: Which date belongs in the application column?
+options:
+- id: a
+  text: 27 April 2016.
+- id: b
+  text: 24 May 2016.
+- id: c
+  text: 25 May 2018.
+- id: d
+  text: 4 May 2016.
+answer:
+- c
+explanation:
+  correct: Article 99(2) fixes application on 25 May 2018. Article 94 repealed the earlier directive with effect from that date.
+  wrong:
+    a: The regulation was adopted on this date.
+    b: Entry into force occurred twenty days after publication.
+    d: The Official Journal published the regulation that day.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 99(2) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - it shall apply from 25 may 2018
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

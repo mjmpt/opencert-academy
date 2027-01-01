@@ -1,0 +1,24 @@
+id: cippe-q-0182
+exam: cippe
+lang: de
+scenario: Eine Foto-App bietet private Familienalben. Neue Alben erscheinen in der öffentlichen Suche, bis der Eigentümer eine Einstellung ändert. Öffentliches Teilen ist freiwillig.
+question: Welche Voreinstellung entspricht Artikel 25 Absatz 2 am besten?
+options:
+- id: a
+  text: Alben veröffentlichen und per E-Mail an den Datenschutz erinnern.
+- id: b
+  text: Alben bis zur Freigabe durch den Eigentümer privat halten.
+- id: c
+  text: Alben einen Tag öffentlich zeigen und dann den Zugriff einschränken.
+- id: d
+  text: Alben unter zufällig erzeugten Namen öffentlich anzeigen.
+explanation:
+  correct: Private Speicherung erfordert keine Öffentlichkeit. Artikel 25 Absatz 2 schützt vor voreingestelltem Zugriff eines unbestimmten Personenkreises ohne Zutun des Nutzers.
+  wrong:
+    a: Die Erinnerung kommt nach Beginn der unnötigen Offenlegung.
+    c: Auch ein Tag automatischer Veröffentlichung legt Fotos offen.
+    d: Zufallsnamen schützen erkennbare Personen auf den Bildern nicht vor der Offenlegung.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

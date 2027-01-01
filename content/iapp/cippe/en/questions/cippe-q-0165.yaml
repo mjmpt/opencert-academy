@@ -1,0 +1,38 @@
+id: cippe-q-0165
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3C
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A publisher obtains architects’ names from a public professional register. It must give an Article 14 notice. The draft already lists the data categories, purposes, recipients and legal basis but says only that the names were obtained indirectly.
+question: Which addition addresses the source requirement?
+options:
+- id: a
+  text: The department that approved the data import.
+- id: b
+  text: The register used and its public availability.
+- id: c
+  text: The date of the publisher’s last database audit.
+- id: d
+  text: The number of entries copied from the register.
+answer:
+- b
+explanation:
+  correct: Article 14(2)(f) calls for the origin of the data and whether the source was publicly accessible. Name the register and explain access.
+  wrong:
+    a: An internal approver does not identify the origin of the names.
+    c: An audit date concerns oversight of the publisher’s system.
+    d: A count gives volume without identifying the particular register.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 14(2)(f) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - whether it came from publicly accessible sources
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

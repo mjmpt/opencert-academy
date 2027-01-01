@@ -1,22 +1,22 @@
 id: cippe-q-0077
 exam: cippe
 lang: de
-scenario: "Ein Softwareunternehmen plant, seine HR-Plattform für Beschäftigte in ein Rechenzentrum in einem Land ohne Angemessenheitsbeschluss zu verlagern. Die Migration wird monatlich laufend Datensätze für 900 Beschäftigte senden. Standardvertragsklauseln bestehen nicht. Die Personalleitung schlägt vor, sich auf die Einwilligung der Beschäftigten in ihren Verträgen zu stützen."
-question: "Welche Aussage ist richtig?"
+scenario: "Ein Softwareunternehmen plant, monatlich wiederkehrend Personaldatensätze von 900 Beschäftigten in ein Land ohne Angemessenheitsbeschluss zu übermitteln. Garantien nach Artikel 46 bestehen nicht. Die Beschäftigten müssen der Übermittlungsklausel zustimmen, um ihre Stelle zu behalten, und die Klausel erklärt die Risiken der Übermittlung in dieses Land nicht. Der Arbeitgeber wählte aus Kostengründen einen eigenständigen Anbieter im Ausland. Die Übermittlungen sind für die Erfüllung der Arbeitsverträge entbehrlich. Außer der behaupteten Einwilligung kommt keine Ausnahme in Betracht."
+question: "Welche Aussage bewertet den vorgeschlagenen Übermittlungsweg richtig?"
 options:
 - id: a
-  text: "Die Einwilligung der Beschäftigten genügt, weil die Beschäftigten ihre Verträge unterzeichnet haben."
+  text: "Der unterschriebene Vertrag belegt die Einwilligung, auch wenn Beschäftigte die Übermittlung nicht ohne Risiko für ihre Stelle ablehnen können."
 - id: b
-  text: "Wiederkehrende Übermittlungen dieser Art brauchen einen Angemessenheitsbeschluss oder Garantien nach Artikel 46, keine Ausnahme nach Artikel 49."
+  text: "Die Klausel genügt nicht. Ohne Angemessenheit nach Artikel 45 sind hier wirksame Garantien nach Artikel 46 nötig."
 - id: c
-  text: "Die Übermittlung ist nach der Ausnahme für zwingende berechtigte Interessen erlaubt, weil das Unternehmen die Plattform braucht."
+  text: "Das Unternehmen darf die Ausnahme der zwingenden berechtigten Interessen nutzen, weil es die Plattform für HR braucht."
 - id: d
-  text: "Die Übermittlung ist erlaubt, weil Personaldaten keine personenbezogenen Daten sind, wenn der Arbeitgeber sie verarbeitet."
+  text: "Personaldaten sind keine personenbezogenen Daten, wenn der Arbeitgeber sie verarbeitet, daher ist kein Übermittlungsinstrument nötig."
 explanation:
-  correct: "Ausnahmen nach Artikel 49 sind Ausnahmen. Der Leitfaden der EDSA für kleine Unternehmen sagt, sie dürfen in der Praxis nicht zur Regel werden und müssen auf bestimmte Situationen beschränkt bleiben. Der Weg über zwingende berechtigte Interessen verlangt, dass die Übermittlung nicht wiederholt erfolgt, nur eine begrenzte Zahl betroffener Personen betrifft und der Aufsichtsbehörde gemeldet wird. Eine monatliche Übermittlung für 900 Beschäftigte passt nicht, daher braucht das Unternehmen einen Angemessenheitsbeschluss oder ein Instrument nach Artikel 46."
+  correct: "Artikel 49 Absatz 1 Buchstabe a verlangt ausdrückliche Einwilligung, nachdem die Person über mögliche Risiken wegen fehlender Angemessenheitsentscheidung und Garantien informiert wurde. Eine verbindliche Klausel im Arbeitsvertrag, die diese Risiken nicht erklärt, belegt diesen Weg nicht. Die Kriterien der Nichtwiederholung und der begrenzten Personenzahl gelten für die gesonderte Ausnahme der zwingenden berechtigten Interessen, nicht für alle Ausnahmen nach Artikel 49. Da die Angemessenheit nach Artikel 45 fehlt, sind vor den monatlichen Übermittlungen wirksame Garantien nach Artikel 46 vorzusehen."
   wrong:
-    a: "Eine Einwilligung muss freiwillig sein. Der Leitfaden der EDSA für kleine Unternehmen merkt an, dass eine Einwilligung nicht die passende Grundlage ist, wenn die Organisation den Widerruf nicht wirklich zulassen kann, und eine Unterschrift in einem Arbeitsvertrag macht die Einwilligung nicht für wiederkehrende Übermittlungen wirksam."
-    c: "Die Ausnahme für zwingende berechtigte Interessen ist ausdrücklich auf nicht wiederholte Übermittlungen mit einer begrenzten Zahl betroffener Personen beschränkt."
+    a: "Eine Unterschrift belegt für sich keine freiwillige Einwilligung. Beschäftigte können die Übermittlung nicht ohne Risiko für ihre Stelle ablehnen, und die Klausel nennt die nach Artikel 49 Absatz 1 Buchstabe a nötigen Risikoangaben nicht."
+    c: "Die Ausnahme der zwingenden berechtigten Interessen verlangt eine nicht wiederholte Übermittlung an eine begrenzte Zahl von Personen sowie eine Bewertung und geeignete Garantien. Eine wiederkehrende Übermittlung für 900 Beschäftigte erfüllt das nicht."
     d: "Personaldaten sind personenbezogene Daten. Die DSGVO gilt für die Verarbeitung im Beschäftigungskontext."
 review:
   expert: { by: "Hermes German technical review AI", date: "2027-01-01" }

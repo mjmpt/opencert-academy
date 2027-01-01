@@ -1,0 +1,24 @@
+id: cippe-q-0151
+exam: cippe
+lang: de
+scenario: Eine Hochschule vermerkt nur den ersten Teil eines zweiteiligen Abschlusses. Die Studentin hat beide Teile bestanden. Die Akte entscheidet über die Zulassung zu Aufbaukursen.
+question: Was kann die Studentin nach Artikel 16 verlangen?
+options:
+- id: a
+  text: Automatische Zulassung zu allen Aufbaukursen.
+- id: b
+  text: Löschung aller richtigen Prüfungsergebnisse.
+- id: c
+  text: Ergänzung der Akte um das fehlende Ergebnis.
+- id: d
+  text: Schadensersatz ohne Nachweis eines Schadens.
+explanation:
+  correct: Artikel 16 erfasst gemessen am Zweck unvollständige Daten. Die Studentin kann die Akte durch eine ergänzende Erklärung vervollständigen lassen.
+  wrong:
+    a: Die Berichtigung betrifft die Akte und garantiert keine Zulassung.
+    b: Das richtige erste Ergebnis wird für diesen Zweck benötigt.
+    d: Schadensersatz ist ein eigener Anspruch mit weiteren Voraussetzungen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

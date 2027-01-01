@@ -1,0 +1,38 @@
+id: cippe-q-0159
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3A
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A laboratory’s results portal accepts valid logins, but changing a report number reveals another patient’s results. Staff confirm that all report values are correct.
+question: Which Article 5 principle does the access defect directly undermine?
+options:
+- id: a
+  text: Accuracy of personal data.
+- id: b
+  text: Limitation of storage periods.
+- id: c
+  text: Minimisation of collected data.
+- id: d
+  text: Integrity and confidentiality.
+answer:
+- d
+explanation:
+  correct: Article 5(1)(f) requires protection against unauthorised access. A valid login does not entitle a patient to other records.
+  wrong:
+    a: Correct values can still be disclosed to the wrong reader.
+    b: The defect concerns who can read a report, regardless of its age.
+    c: Nothing indicates collection of unnecessary test results.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 5(1)(f) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - protection against unauthorised or unlawful processing
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

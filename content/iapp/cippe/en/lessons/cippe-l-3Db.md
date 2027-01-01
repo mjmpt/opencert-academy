@@ -15,6 +15,10 @@ sources:
     title: "International data transfers, EDPB data protection guide for small business"
     checked: 2027-01-01
     expect: ["data transfers on the basis of appropriate safeguards", "transfers of personal data to countries outside of the european economic area"]
+  - url: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj/eng
+    title: "Commission Implementing Decision (EU) 2021/914, standard contractual clauses"
+    checked: 2027-01-01
+    expect: ["transfer processor to processor", "local laws and practices affecting compliance with the clauses"]
   - url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-042021-codes-conduct-tools-transfers_en
     title: "Guidelines 04/2021 on Codes of Conduct as tools for transfers, EDPB"
     checked: 2027-01-01
@@ -79,27 +83,27 @@ Two narrower instruments sit alongside the private sector tools. Article 46(2)(a
 
 Codes of conduct and certifications are newer tools, and they work differently from SCCs and BCRs. A code of conduct is sectoral. The EDPB guide explains that codes are developed by associations representing categories of organisations, unlike BCRs which a single group prepares. A system of accredited monitoring bodies has to be in place to monitor compliance. For a transfer, Article 46(2)(e) requires the approved code and a commitment from the controller or processor in the third country, binding and enforceable, to apply the safeguards, including as regards data subject rights.
 
-A certification is issued to an organisation by a certification body or a supervisory authority. Article 42 governs certification, and Article 46(2)(f) makes an approved certification mechanism a transfer tool when combined with binding and enforceable commitments by the third-country controller or processor. The EDPB has adopted Guidelines 07/2022 on certification as a transfer tool, and the guide notes that the Board is also responsible for consistency in accrediting certification bodies. For both codes and certifications, the commitment of the third-country recipient is what turns a voluntary standard into an enforceable transfer safeguard.
+A certification is issued to an organisation by a certification body or a supervisory authority. Article 42 governs certification, and Article 46(2)(f) makes an approved certification mechanism a transfer tool when combined with binding and enforceable commitments by the third-country controller or processor. The EDPB has adopted Guidelines 07/2022 on certification as a transfer tool. Accreditation requirements for certification bodies are subject to the GDPR consistency mechanism, including an EDPB opinion; accreditation itself is carried out by the competent supervisory authority or national accreditation body under Article 43. For both codes and certifications, the commitment of the third-country recipient is what turns a voluntary standard into an enforceable transfer safeguard.
 
 | Tool | Who sets it up | Approval | Best fit |
 |---|---|---|---|
 | SCCs | Exporter and importer adopt the Commission clauses | No specific authorisation | A single vendor or customer relationship |
 | BCRs | The group drafts internal rules | Competent supervisory authority through the consistency mechanism | A multinational group with many intra-group transfers |
 | Code of conduct | An association for a sector | Approved under Article 40, with accredited monitoring bodies | A sector with a common code and many similar members |
-| Certification | An organisation is certified | Certification body or supervisory authority under Article 42 | A recipient that can show a certified mechanism plus commitments |
+| Certification | An organisation is certified | Certification by an accredited body or supervisory authority, using approved criteria | A recipient that can show a certified mechanism plus commitments |
 | Ad hoc clauses | The parties draft their own clauses | Supervisory authority authorisation under Article 46(3) | A relationship the standard clauses do not fit |
 
 ## Choosing a tool for Alpine Foods and Brightline
 
 1. Identify the structure. Alpine Foods has a group with many entities and recurring intra-group flows. Brightline has one legal entity, customers in many countries and a small sub-processor chain.
 2. For Alpine Foods, BCRs fit the group structure. The group drafts rules covering every entity, obtains approval from the competent supervisory authority through the consistency mechanism, and can then rely on the rules for intra-group transfers without a new contract for each flow.
-3. For Brightline, SCCs fit the customer contracts and the sub-processor chain. Use the controller-to-processor clauses with customers, check that the India sub-processor can be covered, and document the transfer impact assessment the clauses require.
+3. For Brightline, map the actual exporter, importer and direction of each flow. If Brightline, as an EU processor, sends data to its Indian sub-processor, Module 3 (processor to processor) will generally fit, subject to the parties and processing roles. Keep the Article 28 terms and sub-processor authorisation separate; SCCs do not replace them.
 4. If a customer asks for a code or a certification, check whether the recipient has made the binding and enforceable commitments that Article 46(2)(e) or (f) requires. A certificate alone is not a transfer tool.
 5. Record the tool, the parties, the approval reference and the review date for each flow.
 
-:::predict Brightline's Indian sub-processor signs the same SCCs as its Dutch customer. Does that close the file?
+:::predict Brightline's Indian sub-processor signs the 2021 SCCs, Module 3, with Brightline. Does that close the file?
 
-No. Signing the clauses is the start of the assessment, not the end. The exporter must still check that the clauses can be performed in the destination country, and the clauses require a transfer impact assessment that records the destination country's law and any supplementary measures. The full explanation of the Schrems II check sits in the Schrems II lesson.
+No. Confirm that Module 3 fits the actual exporter and importer, complete the Clause 14 assessment of destination-country laws and practices, and add any supplementary measures needed. Keep the Article 28 processing terms with the controller in place too. The full explanation of the Schrems II check sits in the Schrems II lesson.
 
 :::
 

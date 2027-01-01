@@ -1,0 +1,38 @@
+id: cippe-q-0133
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-1B
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A civil society group wants to brief the directly elected EU institution before a vote on digital privacy legislation.
+question: Which institution meets that description?
+options:
+- id: a
+  text: The European Commission.
+- id: b
+  text: The European Council.
+- id: c
+  text: The Council of the European Union.
+- id: d
+  text: The European Parliament.
+answer:
+- d
+explanation:
+  correct: Article 14 TEU provides for direct elections to Parliament. Its members represent Union citizens in the legislative process.
+  wrong:
+    a: Commission members take office through an appointment process.
+    b: The European Council brings together national leaders.
+    c: National governments send ministerial representatives to the Council.
+sources:
+- url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012M/TXT
+  title: Treaty on European Union, Article 14(3) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - direct universal suffrage in a free and secret ballot
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

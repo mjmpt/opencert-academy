@@ -93,7 +93,7 @@ Use the questions in order.
 2. Is the data pseudonymised rather than anonymous? If yes, it stays in scope and the key becomes a security control.
 3. Does the data reveal a special category in Article 9(1)? If yes, identify an Article 6 lawful basis and an Article 9(2) condition, and check national law.
 4. Is the data about criminal convictions or offences under Article 10? If yes, confirm the official authority route or the law that authorises it with safeguards.
-5. Apply the principles: purpose limitation, data minimisation, accuracy, storage limitation and security. For the Helio export, the cake note is health data, the loyalty number keeps the file personal, and the vaccination list needs an Article 9(2) condition such as occupational medicine or, where national law allows, employment law safeguards.
+5. Apply the principles: purpose limitation, data minimisation, accuracy, storage limitation and security. For the Helio export, the cake note may reveal a health concern and is special-category health data if it reveals the person’s health status; the loyalty number keeps the file personal, and the vaccination list needs an Article 9(2) condition such as occupational medicine or, where national law allows, employment-law safeguards.
 
 The cake column shows data minimisation in practice. A flag that says "birthday cake requested" is enough; a note that says "gluten-free" reveals a health concern and pulls the export into Article 9.
 
@@ -116,6 +116,6 @@ The categories can overlap in one file. A security incident log may hold health 
 
 :::exam-lens Separating scope, category and condition
 
-This objective asks you to distinguish scope, category and condition. Scope: is the information personal data at all, or has it been anonymised? Category: is it ordinary personal data, special category data under Article 9, or criminal offence data under Article 10? Condition: which Article 6 basis and, where needed, which Article 9(2) condition applies? Common confusions include treating a hash as anonymous, treating any sensitive-sounding fact as a special category, forgetting that Article 9 is a prohibition rather than a menu, and assuming consent alone solves an Article 10 question. A scenario may ask you to pick the first correct step: identify the category before selecting the condition.
+This objective asks you to distinguish scope, category and condition. Scope: is the information personal data at all, or has it been anonymised? Category: is it ordinary personal data, special category data under Article 9, or criminal offence data under Article 10? Condition: which Article 6 basis and, where needed, which Article 9(2) condition applies? Common confusions include treating a hash as anonymous, treating any sensitive-sounding fact as a special category, forgetting that Article 9 is a prohibition rather than a menu, and assuming consent alone solves an Article 10 question. Use this order: decide whether the information is personal data, identify whether Article 9 or Article 10 applies, then select the relevant lawful basis and condition.
 
 :::

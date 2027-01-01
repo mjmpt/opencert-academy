@@ -1,0 +1,24 @@
+id: cippe-q-0176
+exam: cippe
+lang: fr
+scenario: Deux autorités nationales enquêtent sur une plateforme sociale dont le traitement touche des personnes dans les deux pays. L'une propose que des agents des deux autorités participent à la même enquête.
+question: L'article 62 permet-il cette coopération ?
+options:
+- id: a
+  text: Non. Chaque autorité doit mener une enquête séparée sans agent de l'autre autorité.
+- id: b
+  text: Non. Seul le Comité européen de la protection des données peut mener une enquête transfrontalière.
+- id: c
+  text: Oui, mais seulement après accord du responsable sur l'opération conjointe.
+- id: d
+  text: Oui. L'enquête conjointe peut réunir des agents des deux autorités.
+explanation:
+  correct: L'article 62(1) autorise les opérations conjointes appropriées, y compris enquêtes et mesures d'exécution avec des membres ou agents des autorités d'autres États membres.
+  wrong:
+    a: L'article 62 prévoit expressément les opérations conjointes ; les enquêtes séparées ne sont pas la seule forme possible.
+    b: Le Comité joue un rôle de cohérence, mais l'article 62 confie les opérations conjointes aux autorités de contrôle.
+    c: L'article 62 ne fait pas de l'accord du responsable une condition préalable à la coopération des autorités.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

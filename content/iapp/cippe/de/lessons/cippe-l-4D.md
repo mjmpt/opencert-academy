@@ -12,7 +12,7 @@ status: published
 
 :::brief Eine fehlende Meldung einer Verletzung bei einem Gehaltsabrechnungsdienstleister
 
-Ein Gehaltsabrechnungsdienstleister in Frankfurt entdeckt, dass ein falsch konfigurierter Speicherbereich 12.000 Beschäftigtenakten 19 Tage lang preisgegeben hat. Das IT-Team schließt den Speicherbereich und informiert die Leiterin der Vorfallreaktion, aber der Bericht erreicht weder den Vorstand noch die Aufsichtsbehörde. Vier Monate später fragt ein Journalist den Dienstleister um Stellungnahme. Die Behörde eröffnet eine Untersuchung. Der Vorstand stellt drei Fragen: Was kann die Behörde anordnen, wie hoch ist die maximale Geldbuße, und können die betroffenen Beschäftigten auch Schadensersatz verlangen?
+Ein Gehaltsabrechnungsdienstleister in Frankfurt ist für die Daten seiner eigenen Beschäftigten verantwortlich. Der weltweite Umsatz des Unternehmens betrug im vorigen Geschäftsjahr 550 Millionen Euro. Wegen eines Speicherfehlers waren 12.000 Personalakten 19 Tage lang zugänglich. Bei der Entdeckung sperrte das Team den Zugriff und stellte ein Risiko für Beschäftigte fest. Eine Meldung an die Aufsichtsbehörde blieb aus. Vier Monate später informierte ein Journalist die Behörde, die eine Untersuchung einleitete. Was kann sie anordnen? Welche Obergrenze gilt für die fehlende Meldung? Können Beschäftigte Schadensersatz verlangen?
 
 :::
 
@@ -20,19 +20,19 @@ Ein Gehaltsabrechnungsdienstleister in Frankfurt entdeckt, dass ein falsch konfi
 
 Durchsetzung beginnt und endet nicht mit einer Geldbuße. Ein Fall kann über eine Beschwerde nach Artikel 77, über eine eigene Untersuchung der Behörde oder über eine Meldung einer Verletzung eingehen. Die Unternehmensseite der Kommission behandelt Durchsetzung und Sanktionen als ein Thema unter den Pflichten von Unternehmen und Organisationen, neben Datenverletzungen. Eine Behörde kann untersuchen, Änderungen anordnen, die Verarbeitung verbieten und Meldungen verlangen, bevor sie jemals eine Geldbuße festsetzt.
 
-Artikel 77 erlaubt es einer betroffenen Person, Beschwerde bei einer Aufsichtsbehörde einzulegen, insbesondere in dem Mitgliedstaat, in dem die Person lebt, arbeitet oder den Verstoß vermutet. Artikel 78 sieht einen gerichtlichen Rechtsbehelf gegen eine Aufsichtsbehörde vor. Artikel 79 sieht einen gerichtlichen Rechtsbehelf gegen einen Verantwortlichen oder Auftragsverarbeiter vor. Artikel 82 behandelt den Schadensersatz. Artikel 83 legt die Bedingungen für Geldbußen fest, und Artikel 84 überlässt andere Sanktionen dem Recht der Mitgliedstaaten.
+Artikel 77 erlaubt es einer betroffenen Person, Beschwerde bei einer Aufsichtsbehörde einzulegen, insbesondere im Mitgliedstaat des gewöhnlichen Aufenthalts, des Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes. Artikel 78 sieht einen gerichtlichen Rechtsbehelf gegen eine Aufsichtsbehörde vor. Artikel 79 sieht einen gerichtlichen Rechtsbehelf gegen einen Verantwortlichen oder Auftragsverarbeiter vor. Artikel 82 behandelt den Schadensersatz. Artikel 83 legt die Bedingungen für Geldbußen fest, und Artikel 84 überlässt andere Sanktionen dem Recht der Mitgliedstaaten.
 
 ## Was die Behörde nach Artikel 58 tatsächlich tun kann
 
 Lektion 4C beschreibt die drei Gruppen von Befugnissen in Artikel 58: Untersuchungsbefugnisse nach Artikel 58 Absatz 1, korrigierende Befugnisse nach Artikel 58 Absatz 2 sowie Genehmigungs- und Beratungsbefugnisse nach Artikel 58 Absatz 3. Für eine Durchsetzungsprüfung ist die Gruppe der korrigierenden Befugnisse am wichtigsten, weil ihre Anordnungen und Geldbußen ändern, was eine Organisation tun darf.
 
-Zwei Punkte prägen die Risikoanalyse. Eine Geldbuße kann zusätzlich zu anderen korrigierenden Maßnahmen oder an deren Stelle nach Artikel 58 Absatz 2 Buchstabe i verhängt werden. Und die Nichtbefolgung einer Anordnung nach Artikel 58 Absatz 2 oder die Verweigerung des Zugangs nach Artikel 58 Absatz 1 kann selbst die obere Geldbußenstufe nach Artikel 83 Absatz 5 Buchstabe e und Artikel 83 Absatz 6 auslösen. Eine Organisation, die eine Abhilfeanordnung akzeptiert, aber die Frist verpasst, kann von der unteren in die obere Stufe wechseln, ohne dass ein neuer Verarbeitungsverstoß vorliegt.
+Nach Artikel 58 Absatz 2 Buchstabe i kann eine Geldbuße andere Abhilfemaßnahmen ergänzen oder ersetzen. Wer den nach Artikel 58 Absatz 1 verlangten Zugang verweigert, kann nach Artikel 83 Absatz 5 Buchstabe e unter die obere Stufe fallen. Bei Missachtung einer Anordnung nach Artikel 58 Absatz 2 kann die obere Stufe nach Artikel 83 Absatz 5 Buchstabe e und Artikel 83 Absatz 6 greifen, selbst wenn der ursprüngliche Verstoß zur unteren Stufe gehörte.
 
 Artikel 58 Absatz 4 verlangt geeignete Garantien, einschließlich eines wirksamen gerichtlichen Rechtsbehelfs und eines ordnungsgemäßen Verfahrens.
 
 ## Artikel 83: zwei Stufen und der Höchstwert-Test
 
-Artikel 83 Absatz 1 verlangt, dass Geldbußen in jedem Einzelfall wirksam, verhältnismäßig und abschreckend sind. Artikel 83 Absatz 2 legt die Faktoren fest, nach denen entschieden wird, ob eine Geldbuße verhängt wird und wie hoch sie ist. Die Höchstbeträge sind in zwei Stufen gegliedert.
+Artikel 83 Absatz 1 verlangt, dass Geldbußen in jedem Einzelfall wirksam, verhältnismäßig und abschreckend sind. Artikel 83 Absatz 2 legt die Faktoren fest, nach denen entschieden wird, ob eine Geldbuße verhängt wird und wie hoch sie ist. Die Höchstbeträge sind in zwei Stufen gegliedert. Der Gerichtshof hat klargestellt, dass gegen einen Verantwortlichen eine Geldbuße nach Artikel 83 nur verhängt werden darf, wenn er den Verstoß vorsätzlich oder fahrlässig begangen hat. Diese Verschuldensbedingung ist von den Faktoren zur Bemessung der Höhe zu unterscheiden (Rechtssachen C-683/21 und C-807/21).
 
 | Stufe | Höchstbetrag | Wesentliche Verstöße |
 |---|---|---|
@@ -40,7 +40,7 @@ Artikel 83 Absatz 1 verlangt, dass Geldbußen in jedem Einzelfall wirksam, verh�
 | Obere Stufe, Artikel 83 Absatz 5 | 20 Millionen EUR oder 4 Prozent des weltweiten Jahresumsatzes des Unternehmens im vorherigen Geschäftsjahr, je nachdem, welcher Wert höher ist | Grundsätze und Einwilligung nach den Artikeln 5, 6, 7 und 9; Betroffenenrechte nach den Artikeln 12 bis 22; Übermittlungen nach den Artikeln 44 bis 49; Pflichten nach dem auf Kapitel IX gestützten Recht der Mitgliedstaaten; Nichtbefolgung einer Anordnung nach Artikel 58 Absatz 2 oder Verweigerung des Zugangs nach Artikel 58 Absatz 1 |
 | Nichtbefolgung einer Anordnung, Artikel 83 Absatz 6 | Obere Stufe | Nichtbefolgung einer Anordnung der Aufsichtsbehörde nach Artikel 58 Absatz 2 |
 
-Die Umsatzzahl ist der gesamte weltweite Jahresumsatz des Unternehmens im vorangegangenen Geschäftsjahr, nicht der Umsatz der lokalen Tochtergesellschaft. Die Behörde nimmt den höheren Wert, den festen Betrag oder den Prozentsatz.
+Maßgeblich ist der gesamte weltweite Jahresumsatz des Unternehmens im vorangegangenen Geschäftsjahr, nicht nur der Umsatz einer lokalen Tochtergesellschaft. Gehört der Adressat zu einem Unternehmen im Sinne des EU-Wettbewerbsrechts, kann der maßgebliche Umsatz die gesamte Unternehmensgruppe umfassen. Der Gerichtshof hat dies in den Rechtssachen C-683/21 und C-807/21 bestätigt. Die Behörde nimmt den höheren Wert, den festen Betrag oder den Prozentsatz.
 
 | Organisation | Weltweiter Umsatz | 2 Prozent | Höchstbetrag untere Stufe | 4 Prozent | Höchstbetrag obere Stufe |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ Die Behörde muss diese Faktoren gebührend berücksichtigen:
 10. Einhaltung genehmigter Verhaltensregeln nach Artikel 40 oder genehmigter Zertifizierungsverfahren nach Artikel 42.
 11. jeder sonstige erschwerende oder mildernde Umstand, etwa erzielter finanzieller Vorteil oder vermiedene Verluste.
 
-Der Gehaltsabrechnungsdienstleister steht bei zwei Faktoren schlecht da. Der Verstoß wurde durch einen Journalisten und nicht durch eine Meldung bekannt, was bei Faktor 8 ins Gewicht fällt, und die Zusammenarbeit im Nachhinein ist begrenzt.
+Der Hinweis des Journalisten betrifft Faktor 8. Die Zugriffssperre kann den Schaden nach Faktor 3 mindern. Zur späteren Zusammenarbeit mit den Ermittlern fehlen Angaben. Lassen Sie Faktor 6 offen.
 
 ## Andere Sanktionen nach Artikel 84
 
@@ -99,7 +99,7 @@ Eine Behörde kann die Verarbeitung verbieten, eine Benachrichtigung der betroff
 ## Den Rahmen auf den Gehaltsfall anwenden
 
 1. Bestätigen Sie, welche Behörde zuständig ist. Ein Dienstleister in Frankfurt wird für seine innerstaatliche Verarbeitung von der deutschen Behörde beaufsichtigt. Ist seine Verarbeitung grenzüberschreitend, prüfen Sie zuerst die Regeln zur federführenden Behörde in Artikel 56.
-2. Bestimmen Sie die verletzte Pflicht. Die fehlende Meldung einer Verletzung innerhalb von 72 Stunden betrifft Artikel 33, der in der Liste der unteren Stufe nach Artikel 83 Absatz 4 steht. Auch der Sicherheitsverstoß nach Artikel 32 steht in dieser Liste.
+2. Artikel 33 verlangt hier die unverzügliche Meldung möglichst binnen 72 Stunden nach Bekanntwerden. Melden Sie jetzt und begründen Sie die Verzögerung. Prüfen Sie die Sicherheit gesondert nach Artikel 32. Die Offenlegung allein beweist keine unzureichenden Maßnahmen. Beide Pflichten fallen unter Artikel 83 Absatz 4.
 3. Prüfen Sie, ob ein Auslöser für die obere Stufe vorliegt. Hat der Dienstleister eine Anordnung der Behörde ignoriert, verschieben Artikel 83 Absatz 5 Buchstabe e und Artikel 83 Absatz 6 das Risiko in die obere Stufe.
 4. Wenden Sie die Obergrenze nach Artikel 83 Absatz 3 an. Wurden mehrere Bestimmungen in verbundenen Vorgängen verletzt, darf die Gesamtsumme den schwerwiegendsten Verstoß nicht übersteigen.
 5. Wägen Sie die Faktoren nach Artikel 83 Absatz 2 ab, einschließlich der Frage, wie die Behörde von dem Vorfall erfahren hat, und des Umfangs der Zusammenarbeit.
@@ -112,6 +112,6 @@ Eine Behörde kann die Verarbeitung verbieten, eine Benachrichtigung der betroff
 
 :::exam-lens Stufe, Faktor und Gerichtsstand
 
-Dieses Lernziel verlangt, dass Sie einen Verstoß der richtigen Geldbußenstufe zuordnen, den Höchstwert-Test anwenden und administrative Durchsetzung von privaten Rechtsbehelfen trennen. Häufige Verwechslungen sind: die beiden Höchstbeträge der Stufen zu addieren; die 2 Prozent und 4 Prozent als Alternativen zu den festen Beträgen statt als Höchstwert-Test zu behandeln; eine fehlende Meldung einer Verletzung in die obere Stufe einzuordnen, obwohl Artikel 33 in Artikel 83 Absatz 4 aufgeführt ist; und eine Beschwerde nach Artikel 77 als Schadensersatzanspruch zu behandeln. Ein Szenario kann fragen, welche Stufe für einen bestimmten Verstoß gilt, wie hoch die Obergrenze bei einem bestimmten Umsatz ist oder welche Stelle welchen Rechtsbehelf verhandelt.
+Für die versäumte Meldung ergeben 2 Prozent von 550 Millionen Euro einen Betrag von 11 Millionen Euro. Dieser übersteigt den Festbetrag von 10 Millionen. Die Obergrenze beträgt also 11 Millionen Euro. Für eine missachtete Anordnung gibt es keinen Anhaltspunkt. Vor einer Geldbuße muss die Behörde Vorsatz oder Fahrlässigkeit feststellen. Wer Schadensersatz verlangt, muss gesondert einen durch einen Verstoß verursachten Schaden belegen.
 
 :::

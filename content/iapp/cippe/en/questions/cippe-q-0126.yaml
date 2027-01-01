@@ -7,7 +7,7 @@ objective_ids:
 type: single
 difficulty_target: hard
 origin: ai-draft
-scenario: "An insurer plans to deploy a new machine learning model that scores applicants on health and lifestyle signals and automatically sets their premium. The model uses new data sources and applies to every applicant in the country. The project team asks what must happen before launch."
+scenario: "An insurer's screening finds likely high risk to applicants' rights from a new machine learning model. The model scores every applicant using health and lifestyle data and automatically sets the premium, which determines whether the applicant can obtain the requested cover. The team asks what must happen before launch."
 question: "Which step does Article 35 require before the processing starts?"
 options:
 - id: a
@@ -17,11 +17,11 @@ options:
 - id: c
   text: "Run a bias audit on the training data and publish the model's scoring logic on the company website."
 - id: d
-  text: "Carry out a data protection impact assessment, seek the DPO's advice and address the risks."
+  text: "Carry out a data protection impact assessment, seek DPO advice where designated and address the risks."
 answer:
 - d
 explanation:
-  correct: "Article 35(1) requires a data protection impact assessment before processing that uses new technologies and is likely to result in a high risk. Article 35(3)(a) covers systematic and extensive evaluation based on automated processing, including profiling, with decisions that produce legal effects or similarly significant effects. Article 35(2) requires the controller to seek the DPO's advice."
+  correct: "The screening identifies likely high risk, so Article 35(1) requires a DPIA before processing starts. Article 35(3)(a) also covers systematic and extensive automated evaluation, including profiling, when decisions have legal or similarly significant effects. Under Article 35(2), the controller seeks DPO advice where a DPO has been designated."
   wrong:
     a: "Prior consultation with the supervisory authority under Article 36 applies only where the assessment shows a residual high risk that the measures do not reduce. It is not the first Article 35 step."
     b: "Explicit consent is one possible route for an Article 22 decision, but it does not replace the Article 35 impact assessment or the Article 9 condition for health data."

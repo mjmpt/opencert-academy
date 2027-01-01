@@ -1,0 +1,38 @@
+id: cippe-q-0128
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-5D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A communications provider has completed a call. It retains the traffic record for billing while the customer can lawfully dispute the bill or the provider can pursue payment. That legal period then expires.
+question: What does Article 6 of the ePrivacy Directive require when that period ends?
+options:
+- id: a
+  text: Keep the record for a fixed year after every call, regardless of the billing dispute period.
+- id: b
+  text: Keep the record until the subscriber asks for deletion, because billing records are always necessary.
+- id: c
+  text: End billing use and erase or anonymise unless a separate rule applies.
+- id: d
+  text: Retain all traffic records indefinitely if the provider replaces subscriber names with account codes.
+answer:
+- c
+sources:
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
+  title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex consolidated text (Article 6)
+  checked: '2027-01-01'
+  expect:
+  - only up to the end of the period during which the bill may lawfully be challenged or payment pursued
+explanation:
+  correct: Article 6(2) permits billing traffic data only up to the end of the period when the bill may lawfully be challenged or payment pursued.
+  wrong:
+    a: A fixed one-year period is not the rule stated in Article 6(2); the relevant endpoint is the applicable legal challenge or payment period.
+    b: The exception expires by law. The provider cannot wait for an erasure request.
+    d: Replacing names with codes does not extend the Article 6(2) billing period.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

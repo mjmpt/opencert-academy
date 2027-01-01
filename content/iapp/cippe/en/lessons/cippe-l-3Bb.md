@@ -59,8 +59,8 @@ A common mistake is to look for an Article 9 condition and forget Article 6. The
 
 | Processing | Article 6 basis | Article 9 condition |
 |---|---|---|
-| Dental clinic records patient treatment | Provision of health care under a contract with the patient | Article 9(2)(h), health care and treatment |
-| Employer deducts union subscriptions at the employee's written request | Contract or legal obligation, depending on the scheme | Article 9(2)(b) only if authorised by law or collective agreement; otherwise explicit consent |
+| Dental clinic records patient treatment | Contract, legal obligation or public task as supported by the facts and applicable law | Article 9(2)(h), health care and treatment |
+| Employer deducts union subscriptions at the employee's written request | Contract or legal obligation, depending on the scheme | Article 9(2)(b) only if authorised by law or collective agreement with appropriate safeguards; otherwise assess another Article 9(2) condition. Explicit consent is possible only if it can be freely given |
 | Clinic emails health screening reminders to patients | Public task or legitimate interests, depending on the clinic | Article 9(2)(h) or (i), with the applicable law |
 | Research project uses anonymised clinic totals | Not personal data if truly anonymous | None needed; recheck identifiability |
 
@@ -72,7 +72,7 @@ Article 9(2)(a) requires explicit consent. The Commission's guidance notes that 
 
 The rest of the consent rules still apply. Consent must be free, specific, informed and unambiguous, and it must be possible to withdraw it. The Commission's guidance warns against tied consent: a movie service that asks for data about sexual orientation or ethnic origin alongside the data needed for the contract is not obtaining free consent, because customers may believe they must agree to get the service.
 
-For Bayside, asking patients to consent to recording religious dietary needs for sedation planning is possible, but the clinic should first ask whether the sedation plan needs the religious detail at all. If the detail is genuinely necessary for care, Article 9(2)(h) may be available subject to the Article 9(3) safeguard; explicit consent under Article 9(2)(a) is the other route. If a patient could not be sedated without the information, consent is not free.
+For Bayside, asking patients to consent to recording religious dietary needs for sedation planning is possible, but the clinic should first ask whether the sedation plan needs the religious detail at all. If the detail is genuinely necessary for care, Article 9(2)(h) may be available subject to the Article 9(3) safeguard; explicit consent under Article 9(2)(a) is the other route. If care is conditional on consent to processing that is not necessary for care, consent may not be freely given. If the religious detail is necessary to provide care, assess Article 9(2)(h) and Article 9(3).
 
 ## Employment, health and research conditions
 
@@ -100,7 +100,7 @@ The religious dietary note reveals religious belief, an Article 9(1) category in
 
 The trade union deduction needs care. If national law or a collective agreement authorises the deduction and sets safeguards, Article 9(2)(b) may apply. If it does not, the group needs explicit consent, and it should ask whether the deduction scheme can be run without storing membership status in a general HR table.
 
-The lookalike audience upload fails. The patient list contains health data. Uploading it to a social media platform for marketing is a new purpose, a transfer to a third party, and a special category use. No Article 9 condition covers marketing, and consent would need to be explicit and specific. The assistant should use aggregated, non-identifying counts if the goal is only to understand demand.
+The lookalike audience upload fails. The patient list may reveal health data; the clinic must assess what the list and its context disclose. Uploading it to a social media platform for marketing is a new purpose, a transfer to a third party, and a special category use if the data reveal health status. No non-consent condition in Article 9 supports that marketing use. Article 9(2)(a) may apply only if the person gives explicit, specific and freely given consent. The assistant should use aggregated, non-identifying counts if the goal is only to understand demand.
 
 :::warning Special category data hides in ordinary fields
 

@@ -1,0 +1,24 @@
+id: cippe-q-0174
+exam: cippe
+lang: fr
+scenario: Un sous-traitant remet au responsable un rapport d'assurance mais refuse tout audit mené par celui-ci ou son auditeur mandaté. Le contrat ne prévoit aucun contrôle.
+question: Qu'est-ce que le responsable doit exiger au titre de l'article 28(3)(h) ?
+options:
+- id: a
+  text: Le sous-traitant doit permettre les audits et contribuer aux inspections.
+- id: b
+  text: Le sous-traitant peut remplacer tous les audits du responsable par son propre rapport annuel.
+- id: c
+  text: Seule l'autorité de contrôle peut inspecter un sous-traitant après une plainte.
+- id: d
+  text: Le responsable doit transférer son droit d'audit à l'organisme de certification du sous-traitant.
+explanation:
+  correct: L'article 28(3)(h) oblige le sous-traitant à fournir les informations et à permettre les audits du responsable ou de son auditeur mandaté, y compris les inspections.
+  wrong:
+    b: Un rapport du sous-traitant peut aider à démontrer la conformité, mais ne remplace pas l'accès d'audit requis.
+    c: L'article 28(3)(h) accorde au responsable un droit d'audit ; les pouvoirs de l'autorité sont distincts.
+    d: Le droit d'audit du responsable fait partie des obligations contractuelles du sous-traitant ; il ne doit pas être cédé à un organisme de certification.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

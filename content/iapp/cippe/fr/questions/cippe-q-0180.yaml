@@ -1,0 +1,24 @@
+id: cippe-q-0180
+exam: cippe
+lang: fr
+scenario: Un opérateur prévoit une vidéosurveillance continue de voyageurs identifiables dans un vaste réseau de halls de gare ouverts au public. Les caméras seront sans son et les images effacées après un jour.
+question: Quel fait déclenche précisément l’AIPD prévue à l’article 35, paragraphe 3, point c) ?
+options:
+- id: a
+  text: Le choix d’effacer les enregistrements après seulement vingt-quatre heures.
+- id: b
+  text: L’utilisation de caméras sans enregistrement sonore.
+- id: c
+  text: La surveillance systématique à grande échelle d’espaces publics.
+- id: d
+  text: Le statut commercial de l’entreprise de transport.
+explanation:
+  correct: La couverture continue du réseau remplit les critères d’ampleur, de surveillance systématique et d’accès public. Réalisez l’AIPD avant l’enregistrement.
+  wrong:
+    a: La courte conservation réduit l’exposition sans supprimer ce critère.
+    b: Le texte ne dépend pas de la capture sonore.
+    d: Le critère vise l’activité de surveillance indépendamment du statut commercial.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

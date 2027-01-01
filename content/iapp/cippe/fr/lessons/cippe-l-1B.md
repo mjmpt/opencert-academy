@@ -39,7 +39,7 @@ Le Parlement européen représente les citoyens de l’UE et est élu au suffrag
 
 Le Conseil de l’Union européenne représente les gouvernements des États membres. Les ministres nationaux se réunissent dans différentes formations pour adopter les lois et coordonner les politiques. Il adopte les lois conjointement avec le Parlement.
 
-Le Conseil européen réunit les chefs d’État ou de gouvernement. Il fixe l’orientation politique générale et les priorités de l’UE. Il n’adopte pas de lois, sauf d’éventuelles modifications des traités. C’est l’institution la plus souvent confondue avec le Conseil de l’Union européenne. L’une est une réunion de chefs d’État ou de gouvernement qui fixe l’orientation. L’autre est une chambre législative composée de ministres nationaux.
+Le Conseil européen réunit les chefs d’État ou de gouvernement. Il fixe l’orientation politique générale et les priorités de l’UE. L’article 15, paragraphe 1, TUE précise qu’il n’exerce pas de fonctions législatives. La révision des traités suit des procédures distinctes prévues à l’article 48 TUE ; elle ne relève pas de la législation ordinaire de l’UE. C’est l’institution la plus souvent confondue avec le Conseil de l’Union européenne. L’une est une réunion de chefs d’État ou de gouvernement qui fixe l’orientation. L’autre est une chambre législative composée de ministres nationaux.
 
 Les trois autres des sept institutions de l’UE sont la Cour de justice, la Cour des comptes européenne et la Banque centrale européenne. En principe, la Commission propose, le Parlement et le Conseil adoptent, les États membres mettent en œuvre et la Commission veille à l’application des lois.
 
@@ -53,7 +53,7 @@ Le traité de Lisbonne a inscrit la protection des données dans les traités so
 
 ## Comment un règlement devient loi
 
-La procédure législative ordinaire mérite d’être déroulée dans l’ordre, car un scénario peut demander quelle institution accomplit quelle étape.
+La procédure législative ordinaire mérite d’être déroulée dans l’ordre. Cette séquence relie chaque institution à son étape.
 
 1. La Commission propose un acte législatif et le transmet au Parlement et au Conseil.
 2. Le Parlement et le Conseil examinent la proposition et peuvent l’amender. Le Conseil travaille par l’intermédiaire des ministres nationaux dans la formation compétente.
@@ -93,6 +93,6 @@ Le Conseil européen fixe l’orientation politique. Le Conseil de l’Union eur
 
 :::exam-lens Séparer les institutions et leurs productions
 
-Cet objectif vous demande d’attribuer une tâche au bon organe et de séparer le système de l’UE du système du Conseil de l’Europe. Un scénario peut demander quelle institution propose un règlement, lesquelles l’adoptent, quelle cour répond à la question d’un juge national, quel organe supervise une agence de l’UE ou quel organe émet des lignes directrices à l’intention des autorités nationales. Les confusions courantes consistent à traiter le Conseil européen comme un législateur, à confondre le Conseil de l’Union européenne avec le Conseil de l’Europe, à penser que la Commission adopte les lois qu’elle propose, à supposer que la Cour de justice est la cour des droits de l’homme de Strasbourg et à s’attendre à ce que l’EDPS supervise des entreprises privées. Si la question mentionne une proposition, pensez à la Commission. Si elle mentionne une adoption, pensez au Parlement et au Conseil. Si elle mentionne l’interprétation du droit de l’UE, pensez à Luxembourg. Si elle mentionne la Convention des droits de l’homme, pensez à Strasbourg.
+Cet objectif vous demande d’attribuer une tâche au bon organe et de séparer le système de l’UE de celui du Conseil de l’Europe. Associez chaque tâche à son organe : la Commission propose les actes législatifs ; le Parlement et le Conseil les adoptent conjointement selon la procédure législative ordinaire ; la Cour de justice interprète le droit de l’UE ; le CEPD supervise les institutions de l’UE ; le Comité européen de la protection des données coordonne les autorités nationales et émet des lignes directrices. Les confusions courantes consistent à traiter le Conseil européen comme un législateur, à confondre le Conseil de l’Union européenne avec le Conseil de l’Europe, à penser que la Commission adopte les lois qu’elle propose, à supposer que la Cour de justice est la cour des droits de l’homme de Strasbourg et à s’attendre à ce que l’EDPS supervise des entreprises privées. Si la question mentionne une proposition, pensez à la Commission. Si elle mentionne une adoption, pensez au Parlement et au Conseil. Si elle mentionne l’interprétation du droit de l’UE, pensez à Luxembourg. Si elle mentionne la Convention des droits de l’homme, pensez à Strasbourg.
 
 :::

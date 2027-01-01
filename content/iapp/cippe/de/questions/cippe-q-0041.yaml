@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Die erste Kopie darf eine angemessene Gebühr kosten, und jede weitere von der Kundin verlangte Kopie muss ebenfalls kostenlos geliefert werden."
 - id: c
-  text: "Die erste Kopie ist kostenlos, weitere Kopien dürfen eine angemessene Gebühr kosten, und die Antwort sollte ein gängiges elektronisches Format verwenden."
+  text: "Die erste Kopie ist kostenlos; für weitere darf eine angemessene Gebühr anfallen, bei elektronischer Anfrage in gängigem Format."
 - id: d
   text: "Der Anbieter darf für die erste Kopie eine Verwaltungsgebühr verlangen, wann immer die Anfrage per E-Mail statt über das Online-Formular eingeht."
 explanation:

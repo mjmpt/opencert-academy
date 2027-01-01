@@ -1,7 +1,7 @@
 id: cippe-q-0110
 exam: cippe
 lang: de
-scenario: "Eine Bank plant, Anrufe und Bildschirmaktivitäten von Filialbeschäftigten dauerhaft aufzuzeichnen, um Betrug zu erkennen, und möchte nächsten Monat beginnen. Der Anbieter ist bereits ausgewählt."
+scenario: "Die Risikoprüfung einer Bank ergibt, dass die dauerhafte Aufzeichnung von Anrufen und Bildschirmaktivitäten der Filialbeschäftigten wahrscheinlich ein hohes Risiko für deren Rechte mit sich bringt. Die Bank möchte nächsten Monat beginnen und hat den Anbieter bereits ausgewählt."
 question: "Welcher Schritt ist erforderlich, bevor die Überwachung in Betrieb geht?"
 options:
 - id: a
@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Eine dokumentierte Folgenabschätzung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Alternativen und Schutzmaßnahmen."
 explanation:
-  correct: "Die dauerhafte Überwachung von Beschäftigten ist eine Verarbeitung mit hohem Risiko. Artikel 35 verlangt eine Abschätzung vor Beginn der Verarbeitung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Risiken und Schutzmaßnahmen, mit Rat des DSB und Anhörung, wo erforderlich."
+  correct: "Da die Risikoprüfung ein wahrscheinlich hohes Risiko ergibt, verlangt Artikel 35 Absatz 1 eine DSFA vor Beginn der Verarbeitung zu Zweck, Erforderlichkeit, Verhältnismäßigkeit, Risiken und Schutzmaßnahmen. Nach Artikel 35 Absatz 2 holt der Verantwortliche den Rat des DSB ein, sofern ein DSB benannt wurde. Artikel 36 verlangt eine vorherige Konsultation, wenn ein hohes Restrisiko bleibt."
   wrong:
     a: "Die Einwilligung von Beschäftigten ersetzt die Folgenabschätzung nicht, und die Überwachung ist für die Beschäftigten, deren Anrufe und Bildschirme aufgezeichnet werden, nicht wirklich freiwillig."
     b: "Ein Anbieterfragebogen ist sinnvolle Sorgfalt, bewertet aber nicht das Risiko für Beschäftigte oder die Verhältnismäßigkeit der Überwachung."

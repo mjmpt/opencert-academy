@@ -48,7 +48,7 @@ Accountability is also proportionate. Article 24(2) requires appropriate data pr
 
 Article 4(7) defines the controller as the person or body that determines the purposes and means of processing, alone or jointly with others. The EDPB's topic page on controller and processor puts the point directly: controllers and processors are the actors responsible for compliance, the controller decides the purpose and means, and the processor processes on the controller's behalf.
 
-The controller cannot outsource its accountability by hiring a vendor. Article 24 places the responsibility for the measures on the controller. Article 28 requires the controller to use only processors that give sufficient guarantees and to put a contract in place. The processor has its own duties, including acting on documented instructions, assisting with data subject rights and notifying breaches. If a processor decides the purposes and means for part of the processing, Article 28(10) treats it as a controller for that part.
+The controller cannot outsource its accountability by hiring a vendor. Article 24 places the responsibility for the measures on the controller. Article 28 requires the controller to use only processors that give sufficient guarantees and to bind them by contract or another qualifying legal act. The processor has its own duties, including acting on documented instructions, assisting with data subject rights and notifying breaches. If a processor decides the purposes and means for part of the processing, Article 28(10) treats it as a controller for that part.
 
 ## Joint controllers and processors
 
@@ -76,9 +76,9 @@ The rows connect. A policy that says data is deleted after two years is not evid
 
 ## Risk-based measures and proportionality
 
-Article 24(1) asks the controller to weigh the nature, scope, context and purposes of processing against the likelihood and severity of risks to individuals. A payroll system and a children's learning app carry different risks and justify different measures. The EDPB's small business guide makes the same point for security: controllers and processors adapt measures to the context, taking account of the state of the art and the risk.
+Article 24(1) asks the controller to weigh the nature, scope, context and purposes of processing against the likelihood and severity of risks to individuals. A payroll system and a children's learning app carry different risks and justify different measures. Article 32 applies this approach to security: controllers and processors adapt measures to the context, taking account of the state of the art and the risk.
 
-Proportionality does not excuse gaps in the basics. Every controller needs a lawful basis for each purpose, a record of processing, a way to handle rights requests, a breach process and contracts with processors. What changes with risk is the depth of assessment, the frequency of testing and the seniority of oversight.
+Check Article 30(5) per activity. An organisation with fewer than 250 employees may omit an activity from its record only if it is occasional, unlikely to pose a risk and involves neither Article 9 nor Article 10 data. Brightwell schedules deliveries daily. Even a small team must record that processing.
 
 ## Responding to a regulator or a customer audit
 
@@ -103,6 +103,6 @@ A policy says what should happen. Accountability asks what did happen and how yo
 
 :::exam-lens Responsibility, role and evidence
 
-This objective asks you to separate who is responsible, what they must do and how they show it. The controller carries the accountability duty under Article 24 even when a processor does the work. Joint controllers share the purpose and means decision and must make the essence of their arrangement available. A processor acts on documented instructions and must not become a controller by choosing purposes. Common confusions include treating a processor contract as a transfer of liability, assuming a certification proves full compliance, and accepting a policy document as evidence that controls operate. A scenario may ask what the controller should produce first; pick the record or measure that shows the decision was made and is reviewed.
+Brightwell selects the delivery addresses. A platform that simply follows instructions acts as processor. If it independently decides to use those addresses to build its own customer profiles, it becomes a controller for that use. Check its legal basis. The delivery contract alone cannot authorise the new purpose.
 
 :::

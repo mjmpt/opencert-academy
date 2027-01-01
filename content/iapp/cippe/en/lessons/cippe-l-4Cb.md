@@ -28,15 +28,15 @@ origin: ai-draft
 
 :::brief A Rotterdam web shop with a Polish warehouse
 
-A Dutch online retailer sells garden tools across the Union. Its head office in Rotterdam sets the marketing strategy, selects the analytics tools and decides how long customer records are kept. A fulfilment centre and a customer service team in Poland carry out those decisions. A customer in France complains that her delivery address was shared with a marketing partner. In the same month, a former warehouse employee complains to the Polish authority about access to his personnel file. The retailer's legal team wants to know which authority leads each complaint and what happens if the French and Dutch authorities disagree.
+A Dutch online retailer sells garden tools across the Union. Its head office in Rotterdam sets the marketing strategy, selects the analytics tools and decides how long customer records are kept. A fulfilment centre and a customer service team in Poland carry out those decisions. A customer in France complains to the French authority that her delivery address was shared with a marketing partner. In the same month, a former warehouse employee complains to the Polish authority about access to his personnel file. Rotterdam sets and enforces access rules across both countries, but the complaint concerns only misuse by the Polish warehouse manager affecting staff in Poland alone. The retailer's legal team wants to know which authority leads each complaint and what happens if the French and Dutch authorities disagree.
 
 :::
 
 ## The one-stop-shop in one paragraph
 
-Article 56(1) says that, subject to Article 55, the lead supervisory authority for a controller or processor is the authority of the Member State where its main establishment or single establishment sits. That authority handles the cross-border processing done by the controller or processor. Article 56(6) makes the lead authority the sole interlocutor of the controller or processor for that processing. A company operating in several Member States deals with one lead authority, one draft decision and one procedure instead of a separate file in every capital.
+Article 56(1) says that, subject to Article 55, the lead supervisory authority for a controller or processor is the authority of the Member State where its main establishment or single establishment sits. That authority handles the cross-border processing done by the controller or processor. Article 56(6) makes the lead authority the sole interlocutor of the controller or processor for that processing. Other authorities can participate and object to the draft.
 
-The concept only applies to cross-border processing. Article 4(23) defines cross-border processing as processing carried out through establishments in several Member States, or processing from one establishment that has a substantial effect, or could have one, on data subjects in several Member States. A purely domestic processing operation stays with the authority of that Member State under Article 55(1).
+The concept only applies to cross-border processing. Article 4(23) defines cross-border processing as processing carried out through establishments in several Member States, or processing from one establishment that has a substantial effect, or is likely to have one, on data subjects in several Member States. A purely domestic processing operation stays with the authority of that Member State under Article 55(1).
 
 ## When the one-stop-shop does not apply
 
@@ -48,7 +48,7 @@ Second, Article 55(2) removes certain public-interest processing from the one-st
 
 Third, Article 55(3) says that supervisory authorities have no competence over the processing operations of courts when those courts act in a judicial capacity.
 
-A controller with no establishment in the Union also has no main establishment. Article 56 refers to a main establishment or a single establishment, so a third-country controller relying on Article 3(2) cannot use the one-stop-shop. The authorities of the Member States where data subjects are located can act, and the controller needs a representative under Article 27.
+A controller with no establishment in the Union also has no main establishment. Article 56 refers to a main establishment or a single establishment, so a third-country controller relying on Article 3(2) cannot use the one-stop-shop. The authorities of the Member States where data subjects are located can act, and the controller must appoint a representative in writing unless Article 27(2) provides an exemption.
 
 ## Finding the main establishment
 
@@ -80,28 +80,28 @@ Article 60 sets out the cooperation procedure.
 
 ## Mutual assistance, joint operations and urgency
 
-Article 61 requires authorities to give each other relevant information and mutual assistance. The authority receiving a request must answer promptly and in any event within one month of receiving it. It may refuse only where it is not competent for the subject matter or where compliance would infringe Union or national law. It may not charge a fee. If it does not provide the information within one month, the requesting authority may adopt a provisional measure in its own territory, and the urgent need to act under Article 66 is presumed.
+Article 61 requires authorities to give each other relevant information and mutual assistance. The authority receiving a request must answer promptly and in any event within one month of receiving it. It may refuse only where it is not competent for the subject matter or where compliance would infringe Union or national law. Fees are barred, though authorities may agree on reimbursement of specific exceptional costs. If it does not provide the information within one month, the requesting authority may adopt a provisional measure in its own territory, and the urgent need to act under Article 66 is presumed if it does so. This specific failure of mutual assistance triggers the requirement in Article 61(8) for an urgent binding Board decision under Article 66(2).
 
-Article 62 allows joint operations, including joint investigations and joint enforcement measures, with staff from several authorities working together. An authority whose Member State has an establishment of the controller, or where a significant number of data subjects are likely to be substantially affected, has a right to participate. The host Member State assumes responsibility for the actions of seconded staff.
+Article 62 calls for joint investigations or enforcement where appropriate. If the controller or processor has establishments in several Member States or a significant number of individuals in several states are likely to be substantially affected, the authorities in those states have a right to participate. The host state assumes liability for damage caused by seconded staff under its law, subject to reimbursement under Article 62(5).
 
-Article 66 allows a concerned authority to adopt provisional measures in its own territory for a specified period of no more than three months where urgent action is needed to protect data subjects. It must notify the other authorities, the Board and the Commission without delay, and it may ask the Board for an urgent opinion or binding decision. Article 66(4) requires the Board to adopt that urgent opinion or binding decision within two weeks of the date the provisional measure is adopted.
+Article 66 allows a concerned authority to adopt provisional measures in its own territory for a specified period of no more than three months where urgent action is needed to protect data subjects. It must notify the other authorities, the Board and the Commission without delay, and it may ask the Board for an urgent opinion or binding decision. Article 66(4) gives the Board two weeks to adopt the urgent opinion or binding decision by simple majority. A request under Article 66(3) is also possible when the competent authority has failed to act.
 
 ## A worked cross-border case
 
 Return to the Rotterdam retailer.
 
-1. Is the processing cross-border? Yes. The retailer has establishments in the Netherlands and Poland, and customers in several Member States are affected.
+1. Is the processing cross-border? Yes. The Dutch office plans the campaign and the Polish team implements it. Both establishments participate in the processing.
 2. Where is the main establishment? The purposes and means are decided in Rotterdam and Rotterdam can implement them, so the Dutch authority is the lead authority.
-3. What is the French authority's role? Data subjects in France are substantially affected, so the French authority is a concerned authority. It receives the draft and may raise a relevant and reasoned objection within four weeks.
-4. What if the French authority objects and the Dutch authority disagrees? The Dutch authority submits the matter to the consistency mechanism. Under Article 65(1)(a) the Board adopts a binding decision. The Dutch authority then adopts the final decision, which binds all the authorities concerned.
+3. France received the complaint. That alone makes its authority concerned under Article 4(22)(c). It can raise a relevant and reasoned objection within four weeks of consultation on the first draft.
+4. If the Dutch authority rejects the French objection, it refers the dispute to the Board. The Article 65(1)(a) decision binds the authorities. If the complaint succeeds, the Dutch authority issues the final decision. If dismissed in full, the French authority issues it.
 5. What about the Polish employee complaint? The subject matter relates only to the Polish establishment and substantially affects data subjects only in Poland. The Polish authority may handle it under Article 56(2). It must inform the Dutch lead authority, which has three weeks to decide whether to take the case. If the Dutch authority declines, the Polish authority proceeds under Articles 61 and 62.
 
 | Scenario | Who acts | Rule |
 |---|---|---|
 | Retailer sells EU-wide, main establishment in the Netherlands | Dutch authority leads, French and others are concerned authorities | Article 56(1) |
-| Complaint only about the Polish warehouse staff | Polish authority may handle after informing the lead authority | Article 56(2) |
+| Complaint only about the Polish warehouse staff | Polish authority handles if the lead declines | Article 56(2) |
 | Processing based on a legal obligation, branches in three Member States | Authority of each Member State concerned | Article 55(2) |
-| Controller outside the Union targeting EU customers | Authorities where data subjects are located | Article 3(2), no lead under Article 56 |
+| Controller outside the Union targeting EU customers | Authorities in the countries where individuals are located | Article 3(2), no lead under Article 56 |
 
 :::predict Who handles the Polish complaint?
 
@@ -113,6 +113,6 @@ No. Article 56(2) lets the Polish authority handle a complaint whose subject mat
 
 :::exam-lens Who leads, who objects, who decides
 
-This objective asks you to separate three questions: is the processing cross-border, where is the main establishment, and is this a local case? Common confusions include treating the country of the head office as the main establishment without checking where purposes and means decisions are taken, assuming the one-stop-shop applies to public-interest processing or to a controller with no EU establishment, and thinking a concerned authority can veto a draft by itself. A concerned authority raises a relevant and reasoned objection. If the lead authority does not follow it, the Board decides under Article 65, and the lead authority remains the sole interlocutor and adopts the final decision.
+Check three time limits. The lead has three weeks to decide whether to take the local complaint. Concerned authorities have four weeks to object to the first draft, then two weeks to object to a revised draft. These periods start at different stages.
 
 :::

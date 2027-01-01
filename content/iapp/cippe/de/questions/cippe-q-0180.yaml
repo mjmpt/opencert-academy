@@ -1,0 +1,24 @@
+id: cippe-q-0180
+exam: cippe
+lang: de
+scenario: Ein Verkehrsunternehmen plant die laufende Videoüberwachung erkennbarer Reisender in einem großen Netz öffentlich zugänglicher Bahnhofshallen. Die Kameras nehmen keinen Ton auf. Bilder werden nach einem Tag überschrieben.
+question: Was löst die besondere DSFA-Pflicht nach Artikel 35 Absatz 3 Buchstabe c aus?
+options:
+- id: a
+  text: Die Entscheidung, die Videoaufnahmen bereits nach einem Tag zu überschreiben.
+- id: b
+  text: Der Einsatz von Kameras ohne Tonaufzeichnung.
+- id: c
+  text: Die systematische Überwachung der offenen Hallen in großem Umfang.
+- id: d
+  text: Die gewerbliche Tätigkeit des Verkehrsunternehmens.
+explanation:
+  correct: Die laufende Überwachung des Bahnhofsnetzes erfüllt die Kriterien Umfang, Systematik und öffentliche Zugänglichkeit. Führen Sie die DSFA vor Aufnahmebeginn durch.
+  wrong:
+    a: Die kurze Speicherung mindert Risiken, beseitigt aber den Auslöser nicht.
+    b: Die Vorschrift setzt keine Tonaufnahme voraus.
+    d: Maßgeblich ist die Überwachung unabhängig von der gewerblichen Tätigkeit des Betreibers.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

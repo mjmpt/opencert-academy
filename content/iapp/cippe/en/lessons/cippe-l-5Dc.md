@@ -11,10 +11,10 @@ sources:
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
     checked: 2027-01-01
     expect: ["the data subject shall have the right not to be subject to a decision based solely on automated processing", "where a type of processing in particular using new technologies", "processed lawfully, fairly and in a transparent manner"]
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
-    expect: ["to store information or to gain access to information stored in the terminal equipment", "confidentiality of the communications"]
+    expect: ["the gaining of access to information already stored", "confidentiality of the communications"]
   - url: https://www.edpb.europa.eu/topics/ai-and-technology/technology_en
     title: "Technology, EDPB topic page"
     checked: 2027-01-01
@@ -42,7 +42,7 @@ Meridian Tickets sells concert and theatre seats across six countries. Its marke
 
 ## Where AI meets the GDPR
 
-The GDPR does not wait for a law about artificial intelligence. It applies to any processing of personal data, and machine learning systems process it when trained, when scoring a person and when outputs drive a decision. The EDPB technology page notes both benefits and new risks. For a marketing tool, the risks sit in purpose limitation, data minimisation, fairness, transparency and automated decisions.
+Trace personal data through training, scoring and the use of model outputs. In Meridian's EU campaign, the GDPR applies when the system evaluates identifiable customers. Document the purpose, necessity, fairness and transparency of each use. Evaluate automated decisions separately.
 
 The controller remains accountable under Article 5(2) even when the model belongs to a vendor. A vendor that processes customer data only on documented instructions is a processor under Article 28. A vendor that uses the data for its own model development, or decides who is scored and why, may be a controller or joint controller for that part. The contract and the data flow have to match.
 
@@ -50,11 +50,11 @@ The controller remains accountable under Article 5(2) even when the model belong
 
 Search engine marketing covers paid ads beside search results, the keywords that trigger them and the measurement tags that record what a visitor does next. A ticket seller bids on terms such as concert tickets or last minute seats, writes an ad, sends clicks to a landing page and pays when the ad is clicked or shown. The search platform runs the auction, supplies keyword planning tools and stores search term reports. The advertiser is a controller for its account, keywords, ad copy, landing pages and audiences. The platform is a controller for its own ad system and may be a joint controller for targeting features.
 
-Keyword targeting is a data decision. Broad, phrase and exact match types control how closely a query must match a bid term, and negative keywords block unwanted searches. Search term reports show the queries that triggered ads, including terms about a health condition, debt or religion. Bidding on those terms or building remarketing lists can reveal special category data and bring Article 9 into the analysis. Keep sensitive terms out of campaigns and avoid audience lists built from sensitive purchases.
+A keyword alone may tell you nothing about an identifiable person. Examine what a search report actually reveals and whether the platform connects the query to a profile. Inferring a health condition or religion about a person can engage Article 9. Information about debt can be sensitive without belonging to an Article 9 category.
 
 Transparency and lawful basis apply at two levels. The advertiser needs an Article 6 basis for its own campaign data, such as legitimate interests for measuring ad performance. The platform needs its own basis for the auction and ad delivery. Customers must learn about tracking from the GDPR Article 13 or 14 notice, including the platform recipient, purpose and right to object under Article 21.
 
-Consent for tracking is the usual sticking point. Conversion tags, remarketing pixels, analytics cookies and server side calls to an ad platform often store or read information on the visitor's device, so Article 5(3) of the ePrivacy Directive requires clear information and a right to refuse before they run. Consent must meet Articles 4(11) and 7 of the GDPR, name the platform and measurement purposes, and be as easy to withdraw as to give. Check that tags wait for a valid signal, that server side forwarding does not bypass a refusal, and that customer match uploads are covered by the notice and basis. Automated bidding and AI generated ad copy also raise fairness questions about misleading claims and vulnerable audiences.
+Consent for tracking is the usual sticking point. Conversion tags, remarketing pixels and analytics cookies commonly store or access information on the visitor’s device. Article 5(3) therefore generally requires prior consent after clear and comprehensive information about the purposes, subject to its narrow exceptions. A server-side event transfer does not by itself establish storage or access on terminal equipment, and it cannot bypass consent required for a client-side operation. GDPR consent must meet Articles 4(11) and 7 and be informed about the purposes. Give the person the relevant recipient information required by Articles 13 or 14. Check that tags wait for a valid signal where consent is required, server-side forwarding does not bypass a refusal, and customer-match uploads are covered by the notice and lawful basis. Automated bidding and AI-generated ad copy also raise fairness questions about misleading claims and vulnerable audiences.
 
 ## Profiling, scoring and Article 22
 
@@ -66,7 +66,7 @@ A score that helps a sales team prioritise calls is usually not an Article 22 de
 
 ## Transparency and the logic of the score
 
-Articles 13 and 14 require information when personal data is collected. Where the processing involves automated decision-making that includes profiling under Article 22(1) and (4), the notice must say that the decision exists, explain the logic involved and the significance and envisaged consequences for the person. Article 15 gives a parallel right of access. The European Commission's rights page puts it plainly: a person can ask that a decision based on personal data and significantly affecting them be made by a natural person, not only by a computer.
+Apply Article 13 at direct collection and Article 14 to data obtained elsewhere. Check the different deadlines in lesson 3C. For decisions covered by Article 22(1) and (4), explain the existence of the decision, the logic, its significance and likely consequences. Article 15 provides a corresponding access right.
 
 Meaningful information does not mean publishing the source code. It means explaining the main inputs, the purpose of the score, the kind of logic used, how the result is used and what the person can do about it. A notice that says only that the company uses artificial intelligence fails that test. If the vendor refuses to explain the logic even to the controller, treat that refusal as a red flag.
 
@@ -74,7 +74,7 @@ Meaningful information does not mean publishing the source code. It means explai
 
 Article 5 requires lawfulness, fairness, transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity, confidentiality and accountability.
 
-Data minimisation asks whether every input is necessary. Location history, social media activity and browsing data predict well, but each input needs a purpose and a justification. If purchase history and a recent visit score well enough, social media activity may be unnecessary. Reusing customer data to improve the model is a new purpose: check compatibility under Article 6(4), the notice and the contract limits.
+Data minimisation asks whether every input is necessary. Test whether location and browsing history improve the predictions at all. If purchase history and a recent visit score well enough, social media activity may be unnecessary. Reusing customer data to improve the model is a new purpose: check compatibility under Article 6(4), the notice and the contract limits.
 
 Fairness and accuracy ask whether the model produces reliable and non-discriminatory results. Training data can carry past bias, and features can act as proxies for traits the company should not use. A postcode or product category can correlate with ethnicity, health or religion, and a model that infers those traits can bring Article 9 into the picture even when no sensitive field appears. Test error rates across customer groups, document the tests and keep a route to challenge a wrong score.
 
@@ -82,7 +82,7 @@ Special category data needs an Article 9 condition, and Article 22(4) limits aut
 
 ## Impact assessment and governance
 
-Article 35 requires a data protection impact assessment before processing that could pose a high risk to people's rights and freedoms, especially where it uses new technologies. Article 35(3) makes an assessment mandatory for systematic and extensive evaluation of personal aspects through automated processing, including profiling, with decisions that produce legal effects or similarly significantly affect the person, for large scale special category or criminal offence data, and for systematic large scale monitoring of a public area. Article 35(2) requires the controller to seek DPO advice where one is designated.
+Article 35 requires a data protection impact assessment before processing that is likely to pose a high risk to people's rights and freedoms, especially where it uses new technologies. Article 35(3) makes an assessment mandatory for systematic and extensive evaluation of personal aspects through automated processing, including profiling, with decisions that produce legal effects or similarly significantly affect the person, for large scale special category or criminal offence data, and for systematic large scale monitoring of a public area. Article 35(2) requires the controller to seek DPO advice where one is designated.
 
 The assessment should describe the processing and purposes, assess necessity and proportionality, identify risks and set out measures to address them. For the scoring tool that means describing the inputs, the training data, the outputs, the human review step, the vendor's role, the transfer to the United States, the security measures and the rights route. The EDPB's guidance on impact assessments and the supervisory authority lists help decide whether the tool falls within a mandatory category.
 
@@ -108,9 +108,9 @@ Run the review in this order:
 
 1. Define the purpose of the score and the decision it will influence. Confirm the Article 6 basis and, if special categories are involved, the Article 9 condition.
 2. Map inputs against the purpose. Remove data that is not necessary and check whether proxies reveal special categories.
-3. Draw the workflow. Decide whether any decision is solely automated with legal or similarly significant effects, and if so design the Article 22(2) route and Article 22(3) safeguards.
+3. Map each decision. If Article 22 applies, identify a valid exception and its safeguards before proceeding. Check the additional limits for special categories.
 4. Check transparency. Draft the notice language, the logic explanation and the consequences for the person.
-5. Run the Article 35 assessment where processing is high risk, with DPO advice and the supervisory authority list in mind.
+5. Screen for likely high risk under Article 35. Check the authority’s mandatory list. Where required, complete the DPIA before processing and seek advice from the DPO if designated.
 6. Test fairness and accuracy before launch. Define the metrics, groups and review cadence.
 7. Put vendor terms in place. Cover instructions, confidentiality, security, breach notice, deletion, audit, sub-processors, model training limits and transfers.
 8. Set the rights and oversight route. Staff can explain a score, the person can object or ask for human review, and the company logs the outcome.

@@ -39,7 +39,7 @@ Das Europäische Parlament vertritt die Bürgerinnen und Bürger der EU und wird
 
 Der Rat der Europäischen Union vertritt die Regierungen der Mitgliedstaaten. Nationale Minister treffen sich in unterschiedlichen Zusammensetzungen, um Gesetze zu verabschieden und Politiken zu koordinieren. Er verabschiedet Gesetze gemeinsam mit dem Parlament.
 
-Der Europäische Rat bringt die Staats- und Regierungschefs zusammen. Er legt die allgemeine politische Ausrichtung und die Prioritäten der EU fest. Er verabschiedet keine Gesetze, außer bei möglichen Vertragsänderungen. Dieses Organ wird am häufigsten mit dem Rat der Europäischen Union verwechselt. Das eine ist ein Treffen von Staats- und Regierungschefs, das die Richtung vorgibt. Das andere ist eine gesetzgebende Kammer aus nationalen Ministern.
+Der Europäische Rat bringt die Staats- und Regierungschefs zusammen. Er legt die allgemeine politische Ausrichtung und die Prioritäten der EU fest. Artikel 15 Absatz 1 EUV stellt klar, dass er keine Gesetzgebungsfunktionen ausübt. Vertragsänderungen folgen gesonderten Verfahren nach Artikel 48 EUV und gehören nicht zur gewöhnlichen EU-Gesetzgebung. Dieses Organ wird am häufigsten mit dem Rat der Europäischen Union verwechselt. Das eine ist ein Treffen von Staats- und Regierungschefs, das die Richtung vorgibt. Das andere ist eine gesetzgebende Kammer aus nationalen Ministern.
 
 Die übrigen drei der sieben EU-Organe sind der Gerichtshof, der Europäische Rechnungshof und die Europäische Zentralbank. Im Grundsatz schlägt die Kommission vor, Parlament und Rat verabschieden, die Mitgliedstaaten setzen um, und die Kommission stellt sicher, dass die Gesetze angewendet werden.
 
@@ -53,7 +53,7 @@ Der Vertrag von Lissabon verankerte den Datenschutz in dieser Form in den Vertr�
 
 ## Wie eine Verordnung zum Gesetz wird
 
-Das ordentliche Gesetzgebungsverfahren lohnt sich, der Reihe nach durchzugehen, weil ein Szenario fragen kann, welches Organ welchen Schritt macht.
+Das ordentliche Gesetzgebungsverfahren lohnt sich, der Reihe nach durchzugehen. So lässt sich jedes Organ seinem Schritt zuordnen.
 
 1. Die Kommission schlägt einen Gesetzgebungsakt vor und sendet ihn an das Parlament und den Rat.
 2. Parlament und Rat prüfen den Vorschlag und können ihn ändern. Der Rat arbeitet über nationale Minister in der zuständigen Zusammensetzung.
@@ -93,6 +93,6 @@ Der Europäische Rat gibt die politische Richtung vor. Der Rat der Europäischen
 
 :::exam-lens Die Organe und ihre Ergebnisse trennen
 
-Diese Kompetenz verlangt von Ihnen, eine Aufgabe dem richtigen Gremium zuzuordnen und das EU-System vom System des Europarats zu trennen. Ein Szenario kann fragen, welches Organ eine Verordnung vorschlägt, welche zwei sie annehmen, welcher Gerichtshof die Frage eines nationalen Richters beantwortet, welches Gremium eine EU-Agentur beaufsichtigt oder welches Gremium Leitlinien an nationale Behörden richtet. Häufige Verwechslungen sind, den Europäischen Rat als Gesetzgeber zu behandeln, den Rat der Europäischen Union mit dem Europarat zu verwechseln, zu glauben, die Kommission verabschiede die Gesetze, die sie vorschlägt, den Gerichtshof für den Straßburger Menschenrechtsgerichtshof zu halten und zu erwarten, dass der EDSB private Unternehmen beaufsichtigt. Wenn die Frage einen Vorschlag nennt, denken Sie an die Kommission. Wenn sie eine Annahme nennt, denken Sie an Parlament und Rat. Wenn sie die Auslegung von EU-Recht nennt, denken Sie an Luxemburg. Wenn sie die Menschenrechtskonvention nennt, denken Sie an Straßburg.
+Diese Kompetenz verlangt von Ihnen, Aufgaben dem richtigen Gremium zuzuordnen und das EU-System vom System des Europarats zu trennen. Ordnen Sie die Aufgaben den Gremien zu: Die Kommission schlägt Rechtsakte vor; Parlament und Rat nehmen sie im ordentlichen Gesetzgebungsverfahren gemeinsam an; der Gerichtshof legt EU-Recht aus; der EDSB beaufsichtigt EU-Organe; der EDSA koordiniert nationale Aufsichtsbehörden und gibt Leitlinien heraus. Häufige Verwechslungen sind, den Europäischen Rat als Gesetzgeber zu behandeln, den Rat der Europäischen Union mit dem Europarat zu verwechseln, zu glauben, die Kommission verabschiede die Gesetze, die sie vorschlägt, den Gerichtshof für den Straßburger Menschenrechtsgerichtshof zu halten und zu erwarten, dass der EDSB private Unternehmen beaufsichtigt. Wenn die Frage einen Vorschlag nennt, denken Sie an die Kommission. Wenn sie eine Annahme nennt, denken Sie an Parlament und Rat. Wenn sie die Auslegung von EU-Recht nennt, denken Sie an Luxemburg. Wenn sie die Menschenrechtskonvention nennt, denken Sie an Straßburg.
 
 :::

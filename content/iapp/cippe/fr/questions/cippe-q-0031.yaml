@@ -5,7 +5,7 @@ scenario: "Le mercredi à 09:00, un détaillant en ligne découvre qu'un espace 
 question: "Que doit faire le détaillant au titre de l'article 33 ?"
 options:
 - id: a
-  text: "Notifier l'autorité de contrôle dans les meilleurs délais et, si possible, au plus tard 72 heures après avoir pris connaissance de la violation."
+  text: "Notifier l'autorité sans retard injustifié et, si possible, dans les 72 heures après en avoir pris connaissance."
 - id: b
   text: "Notifier l'autorité de contrôle dans les 72 heures suivant la fin de l'exposition, soit le mercredi à 11:00."
 - id: c

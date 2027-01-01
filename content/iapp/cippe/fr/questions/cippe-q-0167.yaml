@@ -1,0 +1,24 @@
+id: cippe-q-0167
+exam: cippe
+lang: fr
+scenario: Une plateforme de voyages collecte directement les données et utilise les clauses types de l’article 46 pour un transfert vers un pays sans décision d’adéquation. La notice précise le pays, l’absence d’adéquation et les clauses. Les clients ne trouvent pas les garanties et ne peuvent pas en demander copie.
+question: Que doit ajouter la plateforme à la notice ?
+options:
+- id: a
+  text: Le calendrier d’audit interne de la société importatrice.
+- id: b
+  text: Un moyen d’obtenir ou de consulter les garanties.
+- id: c
+  text: Un bilan des volumes de transferts de l’année passée.
+- id: d
+  text: Une confirmation de la signature des clauses par l’exportateur.
+explanation:
+  correct: L’article 13, paragraphe 1, point f), demande de préciser comment obtenir une copie ou consulter les garanties. Une adresse de contact opérationnelle peut convenir.
+  wrong:
+    a: Le calendrier d’audit ne donne pas accès aux garanties.
+    c: Les volumes décrivent l’ampleur des flux sans donner accès aux clauses.
+    d: La confirmation ne permet toujours pas aux clients de consulter les garanties.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

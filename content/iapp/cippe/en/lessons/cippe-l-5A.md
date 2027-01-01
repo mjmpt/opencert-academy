@@ -40,7 +40,7 @@ Thornbury Care Group runs 14 residential care homes and employs 1,900 people. A 
 
 Employee consent looks attractive on a form and weakens under scrutiny. The Commission's guidance says that consent is not freely given where a clear imbalance exists between the individual and the organisation, and it names the employer and employee relationship as an example. The EDPB guide for small business goes further: in principle, employees cannot freely give consent to processing that their employer carries out, because they may feel unable to refuse a request from the person who sets their pay and rota.
 
-Article 4(11) defines consent as a freely given, specific, informed and unambiguous choice, made by a statement or a clear affirmative action. Article 7 adds the practical conditions. The controller must be able to demonstrate that consent was given, withdrawal must be as easy as giving consent, and consent must be freely given. Article 7(4) asks whether a contract, including the provision of a service, makes its performance conditional on consent to processing that is not necessary for that contract. If an employee who refuses a consent form loses access to the rota app, the consent is not a real choice. If the employee withdraws later, the organisation must stop the processing unless another lawful basis covers it.
+Article 4(11) defines consent as a freely given, specific, informed and unambiguous choice, made by a statement or a clear affirmative action. Article 7 adds the practical conditions. The controller must be able to demonstrate that consent was given, withdrawal must be as easy as giving consent, and consent must be freely given. Article 7(4) asks whether a contract, including the provision of a service, makes its performance conditional on consent to processing that is not necessary for that contract. If an employee who refuses a consent form loses access to the rota app, the consent is not a real choice. On withdrawal, stop the consent-based use. The employer cannot switch bases retrospectively to keep it going.
 
 Consent can still work in a narrow band: a truly optional activity with no detriment, such as a team photo for an internal newsletter where refusal changes nothing. Even then, record why the choice is free and offer a route that does not depend on the form. Treat consent as the exception in HR, not the default.
 
@@ -58,7 +58,7 @@ Most HR processing rests on contract, legal obligation or legitimate interests. 
 | Emergency first aid | Vital interests, Article 6(1)(d) | Reserve for a real risk to life or health where the person cannot consent |
 | Optional newsletter photo or social event | Consent, Article 6(1)(a) | Confirm genuine free choice, no detriment and easy withdrawal |
 
-The contract basis is narrower than many HR teams assume. The EDPB has published Guidelines 2/2019 on Article 6(1)(b) of the GDPR, and the test is objective necessity for performance of the contract with the employee. Paying salary is necessary. Running a discretionary engagement survey is not. Storing every identity document the employer finds useful is not.
+The contract basis is narrower than many HR teams assume. Under Article 6(1)(b), ask whether the employer can perform the contract without that processing. Paying salary is necessary. Running a discretionary engagement survey is not. Storing every identity document the employer finds useful is not.
 
 Legitimate interests need a documented three-part assessment: the interest is real and lawful, the processing is necessary because a less intrusive route will not work, and the employee's rights do not override the employer's interest. The imbalance in the employment relationship makes the balancing step important. For example, blocking access to a payroll system after five failed login attempts is easier to justify than monitoring the content of every email.
 
@@ -112,11 +112,11 @@ Thornbury's review can run as a short sequence. Work through it in order, becaus
 7. Run deletion or anonymisation at the trigger, log the action, and review the schedule once a year or when the law changes.
 8. Share the outcome with the works council and update the employee privacy notice.
 
-For Thornbury, the consent reset is dropped. Payroll moves to contract, tax and social security reporting to legal obligation, rota planning to contract with a documented necessity test, and the engagement survey to legitimate interests with an anonymous response option. Sickness records rely on Article 9(2)(b) with the national law provision and collective agreement identified in the schedule. The 25-year archive is replaced by record-specific triggers, with a legal hold process for the rare claim that actually arrives.
+Thornbury drops blanket consent. Payroll relies on contract and statutory reporting on legal obligation. HR must show that shift planning is necessary for the contract. Before inviting staff to an anonymous survey, HR must document the necessity and balance of interests for using their contact details. For statutory sick pay, assume national law requires absence records and authorises the necessary health data with safeguards. Record the provision alongside Article 6(1)(c) and Article 9(2)(b). Replace the 25-year archive with separate schedules. Suspend deletion only for evidence still needed for a claim or another documented duty.
 
 :::exam-lens Choosing a basis for an HR purpose
 
-This objective asks you to distinguish the employment relationship from an ordinary customer relationship and to choose a basis that fits the purpose. Common confusions are treating consent as the respectful default, treating contract as covering every HR activity, assuming Article 9(2)(b) applies without a law or collective agreement, and applying one retention period across every country. A scenario on this objective may ask for the first step, which is usually to name the purpose and classify the data before selecting a basis, then check national employment law and the collective agreement.
+Start with the purpose and type of data. Check whether each use is necessary for the employment contract or required by law. For health data, identify an Article 9 condition as well. Check the national rules and applicable collective agreements before setting a retention period.
 
 :::
 

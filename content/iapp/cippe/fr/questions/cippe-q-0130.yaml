@@ -1,0 +1,24 @@
+id: cippe-q-0130
+exam: cippe
+lang: fr
+scenario: Une agence régionale met en œuvre un règlement européen sur les aides agricoles. Sa juriste demande pourquoi la Charte de l’Union s’impose à cette administration nationale.
+question: Quel fait établit le lien prévu à l’article 51, paragraphe 1 ?
+options:
+- id: a
+  text: L’agence met en œuvre le droit de l’Union.
+- id: b
+  text: L’agence emploie des fonctionnaires.
+- id: c
+  text: Les paiements sont effectués en euros.
+- id: d
+  text: La plupart des demandeurs sont citoyens de l’Union.
+explanation:
+  correct: L’article 51, paragraphe 1, lie les États membres lorsqu’ils mettent en œuvre le droit de l’Union. L’application du règlement établit ce lien.
+  wrong:
+    b: Le statut des agents ne détermine pas le droit appliqué.
+    c: La monnaie ne détermine pas le champ de la Charte.
+    d: La nationalité ne détermine pas si l’agence met en œuvre le droit de l’Union.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

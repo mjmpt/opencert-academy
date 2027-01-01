@@ -7,7 +7,7 @@ options:
 - id: a
   text: "Er wendet die DSGVO an und kann dem Staat Bußgelder auferlegen."
 - id: b
-  text: "Er entscheidet in Straßburg über Konventionsrechte, außerhalb des EU-Systems."
+  text: "Er urteilt in Straßburg über Konventionsrechte und gehört nicht zur EU."
 - id: c
   text: "Er legt EU-Recht durch Vorabentscheidungen nationaler Richter aus."
 - id: d

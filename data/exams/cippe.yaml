@@ -10,7 +10,7 @@ exams:
     version: "body of knowledge 1.3.3 effective 2025-09-01"
     target_for_content: true
     checked: 2027-01-01
-    version_notes: "The CIPP/E Body of Knowledge version 1.3.3 was approved on 4 March 2025 and takes effect on 1 September 2025. The exam blueprint gives minimum and maximum question counts per domain out of 90 questions: I 7-13, II 18-28, III 13-21, IV 8-18, V 8-16. The weights below are the midpoint percentages of those ranges."
+    version_notes: "The CIPP/E Body of Knowledge version 1.3.3 was approved on 4 March 2025 and takes effect on 1 September 2025. The exam blueprint gives minimum and maximum question counts per domain out of 90 questions: I 7-13, II 18-28, III 13-21, IV 8-18, V 8-16. The weights below express the endpoints as rounded percentages of 90. Academy practice uses domain midpoints for allocation and does not enforce competency ranges."
     exam_languages: [en, fr, de]
     language_notes: "The IAPP store lists English, German and French as the CIPP/E exam languages. The IAPP certification FAQs state that the CIPP/E and CIPM exams have been translated into French and German. The CIPP/E certification page states that the French and German versions were translated from the English exam with no machine translation. Checked 2027-01-01."
     question_count: 90

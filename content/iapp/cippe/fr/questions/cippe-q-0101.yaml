@@ -5,7 +5,7 @@ scenario: "Le système de réservation d'un hôpital est exploité par un fourni
 question: "Au titre de l'article 82(2), quand le fournisseur est-il responsable du dommage ?"
 options:
 - id: a
-  text: "Lorsqu'il n'a pas respecté des obligations adressées spécifiquement aux sous-traitants ou a agi hors des instructions licites du responsable du traitement."
+  text: "Lorsqu'il a manqué à des obligations propres aux sous-traitants ou a agi en dehors des instructions licites du responsable du traitement ou contre celles-ci."
 - id: b
   text: "Dès qu'un responsable du traitement participe au même traitement, car la responsabilité est automatiquement partagée avec chaque fournisseur de la chaîne."
 - id: c

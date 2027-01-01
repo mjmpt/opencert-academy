@@ -104,7 +104,7 @@ An organisation that adopts every item on a generic security checklist can still
 
 :::exam-lens What objective 2B asks you to separate
 
-A scenario on this objective may ask you to judge whether a chosen measure meets Article 32, or to choose the next step when a security review finds a gap. Separate the risk-based standard from a fixed checklist: the question is whether the measure is appropriate to the risk, the state of the art and the cost, not whether a named product is present. Common confusions include treating Article 32 as controller-only, treating a code of conduct or certification as complete proof rather than an element, and reading "technical and organisational" as "technical only". Test any universal tool against the four factors in Article 32(1).
+Evaluate each measure against Article 32: appropriateness to the risk, the state of the art, implementation cost, and the nature, scope, context and purposes of processing. Separate the risk-based standard from a fixed checklist: the question is whether the measure is appropriate to the risk, the state of the art and the cost, not whether a named product is present. Common confusions include treating Article 32 as controller-only, treating a code of conduct or certification as complete proof rather than an element, and reading "technical and organisational" as "technical only". Test any universal tool against the four factors in Article 32(1).
 
 :::
 

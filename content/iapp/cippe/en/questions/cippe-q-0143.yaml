@@ -1,0 +1,38 @@
+id: cippe-q-0143
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A bank sends transaction records to the national supervisory authority under a statute, in response to a specific investigation of a named account. The bank’s processing record has a field for recipients.
+question: How does Article 4(9) classify the authority in this disclosure?
+options:
+- id: a
+  text: The authority is always a recipient because it receives information about a person.
+- id: b
+  text: No public authority can ever be a recipient under the GDPR.
+- id: c
+  text: The recipient term applies only to private organisations, not to natural persons.
+- id: d
+  text: The statutory inquiry falls outside the recipient definition.
+answer:
+- d
+explanation:
+  correct: Article 4(9) excludes public authorities that may receive personal data under Union or Member State law for a particular inquiry from the recipient definition. The exception is narrow. It does not mean authorities are never recipients.
+  wrong:
+    a: The text provides a specific exception for certain public-authority inquiries.
+    b: The exception does not cover every disclosure to a public authority.
+    c: The definition includes natural persons as well as organisations and authorities.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - shall not be regarded as recipients
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

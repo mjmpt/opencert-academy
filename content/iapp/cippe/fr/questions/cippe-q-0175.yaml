@@ -1,0 +1,24 @@
+id: cippe-q-0175
+exam: cippe
+lang: fr
+scenario: Une autorité de contrôle demande à son homologue d'un autre État membre des éléments d'une enquête sur le même responsable transfrontalier. L'autorité sollicitée affirme que seule l'autorité chef de file peut échanger des informations. La demande relève de sa compétence et son exécution serait licite.
+question: Que prévoit l'article 61 ?
+options:
+- id: a
+  text: Elle doit prêter assistance sans retard injustifié et dans un délai d’un mois.
+- id: b
+  text: Elle doit transmettre la demande à la Commission européenne pour approbation avant de répondre.
+- id: c
+  text: Elle peut refuser toute demande, car seule l'autorité chef de file traite les dossiers transfrontaliers.
+- id: d
+  text: Elle doit attendre le consentement du responsable avant d'échanger des pièces d'enquête.
+explanation:
+  correct: L'article 61(1) impose l'échange d'informations pertinentes et l'entraide entre autorités ; le paragraphe 2 fixe un délai de réponse maximal d'un mois.
+  wrong:
+    b: Le mécanisme de cohérence n'exige pas l'approbation de la Commission pour répondre à une demande d'entraide.
+    c: L'autorité chef de file joue un rôle dans la coopération, mais l'article 61 impose aussi l'entraide entre autorités.
+    d: Les demandes de l'article 61 concernent la coopération des autorités ; elles ne dépendent pas du consentement du responsable.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

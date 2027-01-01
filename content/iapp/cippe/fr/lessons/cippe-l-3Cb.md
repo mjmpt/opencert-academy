@@ -20,7 +20,7 @@ ParkLine exploite une application mobile qui permet aux conducteurs de payer le 
 
 Une notice de confidentialité est la face publique de l’article 12. Elle ne remplace ni la base juridique, ni les mesures de sécurité, ni le registre des activités de traitement. Elle indique à la personne ce que le responsable du traitement fera des données, avant ou au moment de la collecte, dans un langage qu’elle peut comprendre. La page de la Commission sur les droits décrit le droit d’être informé comme le droit d’obtenir des informations sur le traitement des données à caractère personnel, et énumère les éléments que la personne doit recevoir.
 
-Pour une application mobile, la notice a un second public : l’équipe de revue de la boutique, qui vérifie que l’application déclare les données qu’elle collecte et renvoie à une notice cohérente. Une notice qui mentionne « analytics » alors qu’un kit de développement logiciel envoie des identifiants publicitaires échouera à la fois au contrôle de la boutique et à l’article 12.
+Une application mobile peut aussi être soumise aux exigences de divulgation et de revue propres à chaque plateforme. Vérifiez séparément les règles actuelles de chaque boutique ; ces divulgations ne remplacent pas la notice exigée par le RGPD. Une notice qui mentionne « analytics » alors qu’un kit de développement logiciel envoie des identifiants publicitaires peut échouer à la revue de la plateforme et à l’article 12.
 
 Une notice doit aussi servir de preuve. Lorsqu’une plainte arrive, la question porte souvent sur ce que la personne a vu au moment de la collecte, pas sur ce que dit la notice aujourd’hui. C’est pourquoi la conception, la version et la date appartiennent au même fichier que le texte.
 
@@ -40,10 +40,10 @@ Une première couche pour une application de stationnement pourrait contenir :
 
 | Élément de la première couche | Exemple pour ParkLine | Pourquoi il figure ici |
 |---|---|---|
-| Qui est responsable | ParkLine Ltd, avec une adresse de contact et l’adresse électronique du DPO | La personne sait à qui s’adresser |
+| Qui est responsable | ParkLine Ltd, avec une adresse de contact et les coordonnées du DPO le cas échéant | La personne sait à qui s’adresser |
 | Finalités principales | Gestion des sessions de stationnement, paiement et reçus | La raison pour laquelle la personne utilise l’application |
 | Finalités facultatives | Marketing et mesure publicitaire, avec un choix distinct | La personne peut refuser sans perdre le service |
-| Bases juridiques | Contrat pour la session de stationnement, consentement pour la publicité | La base détermine les droits applicables |
+| Bases juridiques | Contrat pour la session de stationnement ; consentement distinct et valable pour la publicité lorsqu’il est requis, sous réserve des règles ePrivacy applicables | La base détermine les droits applicables |
 | Destinataires principaux | Prestataire de paiement, partenaires de contrôle du stationnement | La personne s’attend à certains partages et doit voir les autres |
 | Transferts | Si les données quittent l’EEE et l’outil utilisé | Un transfert est un point de décision pour le lecteur |
 | Droits et réclamation | Liste courte des droits et l’autorité de contrôle | La personne sait ce qu’elle peut demander |
@@ -51,7 +51,7 @@ Une première couche pour une application de stationnement pourrait contenir :
 
 Une première couche doit être autoportante pour la décision que la personne prend sur cet écran. Elle ne doit pas être un résumé commercial qui omet un destinataire ou un transfert susceptible d’intéresser la personne. Si la première couche indique que la localisation sert à gérer les sessions de stationnement, elle ne doit pas cacher que le même signal alimente la mesure publicitaire. Le test consiste à savoir si un lecteur peut répondre qui contrôle les données, pourquoi elles sont collectées, qui les reçoit et quel choix il a sans ouvrir le texte intégral.
 
-La notice complète porte ensuite les critères de conservation, les catégories de destinataires, les garanties pour les transferts, le droit de retirer le consentement, la déclaration sur la prise de décision automatisée et la source des données reçues de partenaires. Elle doit être rédigée une fois et réutilisée comme source unique de vérité pour l’application, le site web et le script du service client.
+La notice complète porte ensuite les critères de conservation, les catégories de destinataires, les garanties pour les transferts, le droit de retirer le consentement, la déclaration sur la prise de décision automatisée et la source des données reçues de partenaires. Conservez un texte approuvé unique et utilisez-le pour préparer l’application, le site web et le script du service client afin que leurs informations restent cohérentes.
 
 Certaines organisations utilisent plus de deux couches, par exemple une invite courte, un résumé d’une page et la notice complète. Plus de couches peuvent aider si chaque couche est cohérente et si la dernière est complète. Elles échouent lorsque les couches se contredisent ou lorsqu’une couche sert à enfouir un élément qui appartient à la première couche. Conservez un texte maître et générez chaque couche à partir de lui, afin qu’un changement de destinataire ou de finalité atteigne toutes les versions.
 
@@ -67,15 +67,15 @@ Une invite ne doit pas être un piège. Si l’application demande la localisati
 
 ## Mises à jour et contrôle des versions
 
-Une notice est un document vivant. Chaque nouvelle finalité, chaque nouveau destinataire, sous-traitant ou transfert la modifie. L’instruction du guide du CEPD pour les petites entreprises d’informer les personnes avant qu’un changement prenne effet s’applique à la notice autant qu’à un message ponctuel. Conservez les versions précédentes avec leurs dates, car une plainte ou un audit demandera ce que la personne a vu au moment de la collecte. Si l’application affiche un identifiant de version de la notice dans l’écran des paramètres, le support peut répondre à cette question sans recherche.
+Une notice doit être revue lorsqu’une finalité, un destinataire, un sous-traitant ou un transfert change. Les articles 13(3) et 14(4) exigent expressément des informations sur une nouvelle finalité avant le début du traitement ultérieur. Pour les autres changements, vérifiez si la notice existante reste exacte et si une autre obligation applicable impose une mise à jour ou une communication préalable. Conservez les versions précédentes avec leurs dates, car une plainte ou un audit peut demander ce que la personne a vu au moment de la collecte. Si l’application affiche un identifiant de version de la notice dans l’écran des paramètres, le support peut répondre à cette question sans recherche.
 
-Un registre de version simple comporte cinq champs : le numéro de version, la date de mise en ligne de la version, l’auteur ou l’approbateur, la finalité ou le destinataire qui a changé, et le chemin vers la copie archivée. Le registre doit renvoyer au texte signé et à l’écran ou au courriel qui l’a diffusé. Lorsqu’un changement est substantiel, informez la personne avant qu’il prenne effet. Un changement cosmétique, comme une faute de frappe corrigée, peut ne pas exiger une nouvelle notification, mais il exige encore une nouvelle version si le sens peut changer.
+Un registre de version simple comporte cinq champs : le numéro de version, la date de mise en ligne de la version, l’auteur ou l’approbateur, la finalité ou le destinataire qui a changé, et le chemin vers la copie archivée. Le registre doit renvoyer au texte signé et à l’écran ou au courriel qui l’a diffusé. Lorsqu’une finalité change, informez la personne de la nouvelle finalité avant le début du traitement ultérieur. Pour les autres changements substantiels, déterminez si des informations actualisées ou une communication préalable sont requises. Un changement cosmétique, comme une faute de frappe corrigée, peut ne pas exiger une nouvelle notification, mais il exige encore une nouvelle version si le sens peut changer.
 
 Surveillez les écarts entre la notice et les systèmes qui l’alimentent. Un nouveau kit d’analyse, un nouveau prestataire de support ou un nouveau sous-traitant de paie peuvent modifier les destinataires sans que personne ne modifie la notice. Ajoutez la revue de la notice au processus de changement pour les nouveaux fournisseurs et les nouvelles fonctionnalités, pas seulement à la revue annuelle de la vie privée. La revue de travail ci-dessous en fait une courte liste de contrôle.
 
 :::predict L’équipe ParkLine propose de placer le texte complet de l’article 13 dans une fenêtre modale au premier lancement, avec un seul bouton « continuer ». Est-ce suffisant ?
 
-Non. Un bloc de texte unique avec un seul bouton est difficile à lire et ne donne aucun choix distinct pour les finalités facultatives. La notice peut être complète et échouer tout de même à l’exigence de concision et d’accessibilité facile de l’article 12, et le consentement publicitaire recueilli derrière le même bouton n’est pas spécifique. Utilisez une première couche courte avec l’essentiel, un lien vers la notice complète et un choix distinct pour le marketing et les identifiants publicitaires.
+Pas à lui seul. Une fenêtre modale peut présenter une notice complète au titre de l’article 13, mais l’équipe doit veiller à ce qu’elle soit claire, accessible et fournie au moment de la collecte. Un bouton « continuer » ne peut pas servir de consentement à la publicité facultative. Lorsque le consentement est requis au titre du RGPD ou des règles ePrivacy applicables, demandez-le séparément et expliquez le choix dans son contexte.
 
 :::
 

@@ -7,6 +7,14 @@ objective_ids: [cippe-1B]
 title: "The institutions that shape European data protection"
 summary: "Maps the EU institutions that propose, adopt and interpret data protection law, the Court of Justice and its preliminary rulings, and the separate roles of the EDPS, the EDPB and the Council of Europe."
 sources:
+  - url: https://eur-lex.europa.eu/eli/treaty/teu_2016/art_15/oj/eng
+    title: "Treaty on European Union, Article 15, EUR-Lex"
+    checked: 2027-01-01
+    expect: ["it shall not exercise legislative functions"]
+  - url: https://eur-lex.europa.eu/eli/treaty/teu_2016/art_48/oj/eng
+    title: "Treaty on European Union, Article 48, EUR-Lex"
+    checked: 2027-01-01
+    expect: ["the treaties may be amended in accordance with an ordinary revision procedure"]
   - url: https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en
     title: "Types of institutions, bodies and agencies, European Union"
     checked: 2027-01-01
@@ -63,7 +71,7 @@ The European Parliament represents EU citizens and is directly elected. It adopt
 
 The Council of the European Union represents the governments of the Member States. National ministers meet in different configurations to adopt laws and coordinate policies. It adopts laws jointly with the Parliament.
 
-The European Council brings together the heads of state or government. It sets the general political direction and priorities of the EU. It does not adopt laws, except for possible treaty amendments. This is the institution most often confused with the Council of the European Union. One is a meeting of heads of state or government setting direction. The other is a legislative chamber made of national ministers.
+The European Council brings together the heads of state or government. It sets the general political direction and priorities of the EU. Article 15(1) TEU says it does not exercise legislative functions. Treaty revision follows separate procedures under Article 48 TEU; that is distinct from ordinary EU law-making. This is the institution most often confused with the Council of the European Union. One is a meeting of heads of state or government setting direction. The other is a legislative chamber made of national ministers.
 
 The remaining three of the seven EU institutions are the Court of Justice, the European Court of Auditors and the European Central Bank. In principle, the Commission proposes, the Parliament and the Council adopt, the Member States implement, and the Commission ensures the laws are applied.
 
@@ -77,7 +85,7 @@ The Lisbon Treaty placed data protection in the treaties in this form. Before th
 
 ## How a regulation becomes law
 
-The ordinary legislative procedure is worth walking through in order, because a scenario may ask which institution does which step.
+The ordinary legislative procedure is worth walking through in order. That sequence links each institution to its step.
 
 1. The Commission proposes a legislative act and sends it to the Parliament and the Council.
 2. The Parliament and the Council review the proposal and may amend it. The Council works through national ministers in the relevant configuration.
@@ -117,6 +125,6 @@ The European Council sets political direction. The Council of the European Union
 
 :::exam-lens Separating the institutions and their outputs
 
-This objective asks you to assign a job to the right body and to separate the EU system from the Council of Europe system. A scenario may ask which institution proposes a regulation, which two adopt it, which court answers a national judge's question, which body supervises an EU agency, or which body issues guidance to national authorities. Common confusions include treating the European Council as a legislator, treating the Council of the European Union as the Council of Europe, thinking the Commission adopts the laws it proposes, assuming the Court of Justice is the Strasbourg human rights court, and expecting the EDPS to supervise private companies. If the question mentions a proposal, think Commission. If it mentions adoption, think Parliament and Council. If it mentions interpretation of EU law, think Luxembourg. If it mentions the Convention on Human Rights, think Strasbourg.
+This objective asks you to assign a job to the right body and to separate the EU system from the Council of Europe system. Match each task to its body: the Commission proposes legislation; Parliament and Council jointly adopt it under the ordinary legislative procedure; the Court of Justice interprets EU law; the EDPS supervises EU institutions; and the EDPB coordinates national authorities and issues guidance. Common confusions include treating the European Council as a legislator, treating the Council of the European Union as the Council of Europe, thinking the Commission adopts the laws it proposes, assuming the Court of Justice is the Strasbourg human rights court, and expecting the EDPS to supervise private companies. If the question mentions a proposal, think Commission. If it mentions adoption, think Parliament and Council. If it mentions interpretation of EU law, think Luxembourg. If it mentions the Convention on Human Rights, think Strasbourg.
 
 :::

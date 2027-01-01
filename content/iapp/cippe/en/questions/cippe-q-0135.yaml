@@ -1,0 +1,38 @@
+id: cippe-q-0135
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-1C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An EU instrument still refers to the working party established by Article 29 of Directive 95/46/EC. An analyst needs the body to which that reference now points under the GDPR.
+question: Which body replaces the working party in that reference?
+options:
+- id: a
+  text: The European Data Protection Supervisor.
+- id: b
+  text: The European Data Protection Board.
+- id: c
+  text: The European Commission.
+- id: d
+  text: The Council of the European Union.
+answer:
+- b
+explanation:
+  correct: Article 94(2) directs the reader to the European Data Protection Board when an instrument refers to the former Article 29 Working Party.
+  wrong:
+    a: The Supervisor oversees Union institutions and is distinct from the successor body.
+    c: The Commission did not inherit this working party’s references.
+    d: The Council’s legislative role does not make it the successor.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 94(2) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - references to the working party
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

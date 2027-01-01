@@ -10,9 +10,9 @@ review:
 status: published
 ---
 
-:::brief La demande d'abonné de Bracken Telecom
+:::brief Demande de données adressée à Bracken Telecom
 
-Bracken Telecom fournit des services mobiles et haut débit à 2.4 millions d'abonnés. Une unité de police envoie une demande écrite pour le nom, l'adresse, les enregistrements de session IP et les détails d'appels d'un abonné, invoquant une enquête sur un réseau de fraude. La demande arrive par courriel depuis l'adresse professionnelle d'un agent, mentionne un numéro d'incident et demande une réponse sous 24 heures. La même semaine, une administration fiscale demande les données d'un autre client, et une ordonnance d'un tribunal étranger arrive pour des données stockées dans le centre de données de Bracken à Dublin. L'équipe juridique demande comment trier chaque demande.
+Bracken Telecom fournit des services mobiles et haut débit à 2,4 millions d'abonnés. Une unité de police envoie une demande écrite pour le nom, l'adresse, les enregistrements de session IP et les détails d'appels d'un abonné, invoquant une enquête sur un réseau de fraude. La demande arrive par courriel depuis l'adresse professionnelle d'un agent, mentionne un numéro d'incident et demande une réponse sous 24 heures. La même semaine, une administration fiscale demande les données d'un autre client, et une ordonnance d'un tribunal étranger arrive pour des données stockées dans le centre de données de Bracken à Dublin. L'équipe juridique demande comment trier chaque demande.
 
 :::
 
@@ -24,9 +24,9 @@ La règle couvre les données de trafic autant que le contenu. Les données de t
 
 L'article 5(2) préserve une pratique commerciale étroite : un enregistrement légalement autorisé de communications et de données de trafic associées réalisé pendant une activité commerciale licite, pour fournir la preuve d'une transaction commerciale ou d'une autre communication d'affaires. Un appel commercial enregistré comme preuve contractuelle correspond mieux à cette description qu'un enregistrement systématique de chaque appel d'un salarié.
 
-L'article 5(3) couvre le stockage d'informations ou l'accès à des informations détenues sur l'équipement terminal d'un abonné ou d'un utilisateur, comme les cookies et technologies similaires. Il exige une information claire et complète sur les finalités et le droit de refuser, avec une exception pour le stockage ou l'accès strictement nécessaire à la transmission d'une communication ou à la fourniture d'un service de la société de l'information explicitement demandé par l'utilisateur.
+L'article 5(3) couvre le stockage d'informations ou l'accès à des informations détenues sur l'équipement terminal d'un abonné ou d'un utilisateur, comme les cookies et technologies similaires. L'abonné ou l'utilisateur doit d'abord donner son consentement après avoir reçu des informations claires et complètes sur les finalités. Le consentement n'est pas requis lorsque le stockage ou l'accès sert uniquement à acheminer une communication, ou est strictement nécessaire à un service explicitement demandé par l'abonné ou l'utilisateur.
 
-L'article 6 ajoute des règles de conservation pour les données de trafic détenues par les fournisseurs. Les fournisseurs doivent effacer les données de trafic ou les rendre anonymes dès qu'elles ne sont plus nécessaires à la transmission d'une communication, sous réserve d'exceptions limitées pour la facturation, les paiements d'interconnexion, le marketing ou les services à valeur ajoutée avec consentement, et la voie de l'article 15(1). Les données de facturation ne peuvent être conservées que jusqu'à ce que la facture puisse être contestée ou le paiement poursuivi en droit. C'est pourquoi un fournisseur ne peut pas conserver indéfiniment les détails d'appels par commodité.
+L'article 6 ajoute des règles de conservation pour les données de trafic détenues par les fournisseurs. Les fournisseurs doivent effacer les données de trafic ou les rendre anonymes dès qu'elles ne sont plus nécessaires à la transmission d'une communication, sous réserve d'exceptions limitées pour la facturation, les paiements d'interconnexion, le marketing ou les services à valeur ajoutée avec consentement, et la voie de l'article 15(1). Le fournisseur ne peut traiter les données de trafic nécessaires à la facturation que tant que la facture peut légalement être contestée ou le paiement réclamé. C'est pourquoi un fournisseur ne peut pas conserver indéfiniment les détails d'appels par commodité.
 
 ## L'article 15 : la porte étroite des restrictions
 
@@ -85,11 +85,11 @@ Utilisez un journal des demandes avec des champs pour le demandeur, l'autorité,
 
 Les rapports de transparence sont un outil utile de responsabilité. Lorsque le droit national le permet, publiez des chiffres agrégés sur le nombre de demandes reçues, le nombre de demandes satisfaites et les catégories d'autorités. Ne publiez pas d'informations qui compromettraient une enquête ou violeraient une ordonnance de non-divulgation. Révisez le processus une fois par an avec les fonctions juridique et sécurité ainsi que le DPO, et mettez-le à jour lorsque le droit national ou une décision de justice change les règles.
 
-Si une divulgation s'avère excessive ou erronée, traitez-la comme une violation potentielle de données à caractère personnel. Les articles 33 et 34 peuvent exiger une notification à l'autorité de contrôle et à l'abonné concerné, sous réserve de toute restriction légale. Documentez la correction et les leçons tirées.
+Si Bracken transmet des données par erreur, déclenchez immédiatement la procédure de violation. Pour les services de communications électroniques accessibles au public, vérifiez l'article 4(3) de la directive ePrivacy ainsi que les règles et délais d'application. Informez sans retard injustifié l'autorité nationale compétente et évaluez les effets négatifs probables sur l'abonné pour la notification individuelle. Appliquez l'article 95 du RGPD pour éviter de doubler des obligations équivalentes. Vérifiez séparément les articles 33 et 34 pour les traitements hors de ce régime particulier.
 
 :::exam-lens Séparer les instruments dans une demande de surveillance
 
-Cet objectif vous demande de distinguer quatre couches : la règle de confidentialité ePrivacy de l'article 5, la restriction nationale de l'article 15 qui autorise l'interception, les droits de la Charte et de la CEDH qui encadrent cette restriction, et le régime du RGPD ou de la LED qui régit le responsable du traitement effectuant le traitement. Les confusions courantes sont de traiter un courriel de police comme une obligation légale, de supposer que le RGPD autorise à lui seul la divulgation des détails d'appels, d'oublier que la directive ePrivacy est mise en œuvre par le droit national, et d'appliquer l'article 48 à une ordonnance nationale. Un scénario sur cet objectif peut demander la première étape lorsqu'une demande arrive : vérifier l'autorité et l'instrument juridique avant de toucher aux données.
+Bracken doit vérifier la demande policière par un canal indépendant. Ni le numéro d'incident ni le délai demandé de 24 heures ne prouvent une obligation de communication. Demandez le fondement légal, la période et le périmètre des données de trafic visées. Vérifiez séparément les pouvoirs du fisc. Pour une ordonnance d'un pays tiers, vérifiez la reconnaissance au titre de l'article 48, la base juridique et le mécanisme du chapitre V avant toute communication.
 
 :::
 

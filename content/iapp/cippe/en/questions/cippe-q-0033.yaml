@@ -17,7 +17,7 @@ options:
 - id: c
   text: Students must be told, but the university may wait until the next academic year to send the notice.
 - id: d
-  text: Students need not be told because the data was encrypted, the key was not compromised and high risk is unlikely.
+  text: "No notice is needed: the data was encrypted, the key was safe and high risk is unlikely."
 answer:
 - d
 explanation:

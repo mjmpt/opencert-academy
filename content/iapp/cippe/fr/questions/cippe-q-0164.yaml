@@ -1,0 +1,24 @@
+id: cippe-q-0164
+exam: cippe
+lang: fr
+scenario: Une bibliothèque a recueilli directement les données des lecteurs pour les prêts. Elle a vérifié séparément la licéité d’une nouvelle utilisation à des fins de recherche. Les lecteurs n’en ont jamais été informés. La première analyse aura lieu le 12 juin.
+question: Quand doit-elle expliquer la nouvelle finalité selon l’article 13, paragraphe 3 ?
+options:
+- id: a
+  text: Lors de la publication des résultats de l’étude.
+- id: b
+  text: Dans le mois suivant le début de l’étude.
+- id: c
+  text: Avant le premier usage des données pour la recherche.
+- id: d
+  text: Lors du prochain renouvellement de prêt de chaque lecteur.
+explanation:
+  correct: L’article 13, paragraphe 3, exige une information préalable sur la nouvelle finalité et les précisions utiles. Fournissez-la avant la première utilisation du 12 juin.
+  wrong:
+    a: La publication suit l’analyse des données.
+    b: Le délai de collecte indirecte ne régit pas ce changement.
+    d: Le renouvellement peut intervenir trop tard ou ne jamais avoir lieu.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

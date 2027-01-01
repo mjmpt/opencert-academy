@@ -1,0 +1,24 @@
+id: cippe-q-0175
+exam: cippe
+lang: de
+scenario: Eine Aufsichtsbehörde bittet ihr Gegenüber in einem anderen Mitgliedstaat um Ermittlungsunterlagen zum selben grenzüberschreitenden Verantwortlichen. Die angefragte Behörde meint, nur die federführende Behörde dürfe Informationen austauschen. Das Ersuchen fällt in ihre Zuständigkeit und seine Erfüllung wäre rechtmäßig.
+question: Was verlangt Artikel 61?
+options:
+- id: a
+  text: Sie muss unverzüglich und spätestens binnen eines Monats Amtshilfe leisten.
+- id: b
+  text: Sie muss die Anfrage vor einer Antwort der Europäischen Kommission zur Genehmigung vorlegen.
+- id: c
+  text: Sie darf jede Anfrage ablehnen, weil nur die federführende Behörde grenzüberschreitende Fälle bearbeitet.
+- id: d
+  text: Sie muss die Einwilligung des Verantwortlichen zum Austausch von Ermittlungsunterlagen abwarten.
+explanation:
+  correct: Artikel 61 Absatz 1 verlangt relevante Informationen und Amtshilfe zwischen Behörden; Absatz 2 setzt eine Antwortfrist von höchstens einem Monat.
+  wrong:
+    b: Der Kohärenzmechanismus verlangt keine Genehmigung der Kommission für eine Amtshilfeantwort.
+    c: Die federführende Behörde ist Teil der Kooperation, doch Artikel 61 verlangt auch Amtshilfe zwischen Aufsichtsbehörden.
+    d: Amtshilfe nach Artikel 61 betrifft die Behördenkooperation und hängt nicht von der Einwilligung des Verantwortlichen ab.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

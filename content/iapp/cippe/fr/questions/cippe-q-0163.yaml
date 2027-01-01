@@ -1,0 +1,24 @@
+id: cippe-q-0163
+exam: cippe
+lang: fr
+scenario: Une clinique est poursuivie pour négligence. Son avocate a besoin d’un bref extrait du dossier médical du demandeur pour assurer la défense. La clinique a établi une base au titre de l’article 6. Aucun consentement ni mesure de santé publique ne s’applique.
+question: Quelle condition de l’article 9 correspond à cet usage ?
+options:
+- id: a
+  text: La protection des intérêts vitaux en situation d’urgence.
+- id: b
+  text: La fourniture de soins au demandeur.
+- id: c
+  text: La protection face à une menace sanitaire transfrontière.
+- id: d
+  text: La nécessité de se défendre en justice.
+explanation:
+  correct: L’article 9, paragraphe 2, point f), permet l’usage nécessaire à la défense en justice. Limitez l’extrait aux preuves utiles à cette défense.
+  wrong:
+    a: Le litige ne caractérise pas une urgence vitale.
+    b: Les données proviennent de soins, mais l’avocate assure la défense.
+    c: Aucune menace pour la santé publique ne ressort du litige individuel.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

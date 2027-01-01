@@ -7,25 +7,25 @@ objective_ids:
 type: single
 difficulty_target: easy
 origin: ai-draft
-scenario: "A Dutch publisher sends subscriber data to a processor in Toronto. The processor plans to have a support team in a country outside the EEA open the records remotely."
-question: "Which statement describes the Chapter V position for the support team's access?"
+scenario: "A Dutch publisher controls subscriber data in an EEA database. It already gives its processor in Toronto remote access. The publisher now grants a separate Indian company, engaged by that processor as a subprocessor, its own login to read the records. The publisher is subject to the GDPR for this processing."
+question: "Which statement describes the Chapter V position for this access?"
 options:
 - id: a
-  text: "Onward transfers and remote access from a third country must also satisfy Chapter V."
+  text: "The publisher gives a distinct third-country subprocessor access, so Chapter V applies to that access."
 - id: b
-  text: "Chapter V applies only to the first transfer to Toronto."
+  text: "Chapter V covers the first transfer to Toronto but not later access by the processor's service provider."
 - id: c
-  text: "Remote access is not a transfer because no data are sent by file transfer."
+  text: "No file transfer occurs, so remote access to the records does not count as a Chapter V transfer."
 - id: d
-  text: "Chapter V applies only when the data are stored outside the EEA."
+  text: "The storage location controls; Chapter V applies only after the database moves outside the EEA."
 answer:
 - a
 explanation:
-  correct: "Article 44 applies Chapter V to transfers and expressly includes onward transfers from a third country to another third country. The three cumulative criteria in the EDPB guide for small business cover making personal data available to another organisation outside the EEA, so remote access by a support team in a third country is within Chapter V."
+  correct: "The EDPB's three criteria include an exporter subject to the GDPR making personal data available to a different controller or processor in a third country. Here the publisher is the exporter and the separately incorporated subprocessor is the importer. Remote access is enough; the records need not be copied to another server."
   wrong:
-    b: "Article 44 covers onward transfers and making data available to another organisation, not only the first transfer."
-    c: "The EDPB criteria include disclosure by transmission or otherwise making personal data available. A file transfer is not required."
-    d: "Storage location is not the test. Access to the data from a third country is enough to engage Chapter V."
+    b: "Chapter V also applies when an exporter subject to the GDPR makes data available to a separate third-country processor later in the chain."
+    c: "The EDPB test covers making data available to an importer. It does not depend on whether a file is copied or where the source database is hosted."
+    d: "Keeping the database in the EEA does not prevent disclosure to a separate recipient in India. The Indian company can already read the records."
 sources:
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: Regulation (EU) 2016/679 (GDPR), EUR-Lex

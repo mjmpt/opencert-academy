@@ -1,0 +1,24 @@
+id: cippe-q-0135
+exam: cippe
+lang: fr
+scenario: Un texte de l’Union mentionne encore le groupe institué par l’article 29 de la directive 95/46/CE. Une analyste cherche l’organe désormais visé par ce renvoi au titre du RGPD.
+question: Quel organe remplace le groupe dans ce renvoi ?
+options:
+- id: a
+  text: Le Contrôleur européen de la protection des données.
+- id: b
+  text: Le Comité européen de la protection des données.
+- id: c
+  text: La Commission européenne.
+- id: d
+  text: Le Conseil de l’Union européenne.
+explanation:
+  correct: L’article 94, paragraphe 2, renvoie au Comité européen de la protection des données lorsque le texte vise l’ancien groupe de l’article 29.
+  wrong:
+    a: Le Contrôleur supervise les institutions de l’Union et se distingue de l’organe successeur.
+    c: La Commission n’a pas repris ces renvois au groupe de travail.
+    d: Le rôle législatif du Conseil n’en fait pas le successeur du groupe.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

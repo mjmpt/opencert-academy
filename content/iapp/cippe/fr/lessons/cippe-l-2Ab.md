@@ -48,7 +48,7 @@ Pour Northwind, l’agence qui choisit les segments de clients et façonne l’o
 
 1. Listez chaque partie qui reçoit les données ou y accède.
 2. Pour chacune, consignez qui a choisi la finalité et les moyens essentiels : audience, champs, conservation, destinataires.
-3. Lorsque des responsables du traitement déterminent conjointement ces éléments, appliquez l’article 26 et publiez l’essence de l’accord.
+3. Lorsque des responsables du traitement déterminent conjointement ces éléments, appliquez l’article 26 et mettez l’essence de l’accord à la disposition des personnes concernées.
 4. Lorsqu’une partie traite uniquement sur instructions, appliquez l’article 28 dans un contrat écrit.
 5. Lorsqu’une partie traite pour sa propre finalité, traitez-la comme responsable du traitement avec sa propre base de l’article 6.
 

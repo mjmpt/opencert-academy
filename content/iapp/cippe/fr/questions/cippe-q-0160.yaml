@@ -1,0 +1,24 @@
+id: cippe-q-0160
+exam: cippe
+lang: fr
+scenario: Des archives publiques conservent légalement des dossiers nominatifs. Pour une étude historique distincte, des totaux annuels anonymes répondent à toutes les questions. Les chercheurs demandent des copies nominatives.
+question: Quel jeu de données respecte l’article 89, paragraphe 1, pour l’étude ?
+options:
+- id: a
+  text: Les totaux annuels excluant toute identification.
+- id: b
+  text: Les fiches individuelles codées avec clé séparée.
+- id: c
+  text: Les copies nominatives sous engagement de confidentialité.
+- id: d
+  text: Les extraits nominatifs limités à la période étudiée.
+explanation:
+  correct: L’article 89, paragraphe 1, exige la méthode sans identification quand elle suffit. Ce choix concerne la copie de travail et préserve le fonds légalement conservé.
+  wrong:
+    b: Une clé séparée permet encore une réidentification inutile à l’étude.
+    c: L’engagement encadre les usages, mais les noms superflus restent visibles.
+    d: Réduire la période laisse apparaître des identités inutiles.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

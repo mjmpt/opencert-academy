@@ -1,0 +1,41 @@
+id: cippe-q-0177
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A retailer admits a GDPR infringement. A customer seeks compensation under Article 82.
+question: What must be established for Article 82 compensation?
+options:
+- id: a
+  text: The breach caused material or non-material damage.
+- id: b
+  text: The customer must show that the retailer acted intentionally; damage is not required.
+- id: c
+  text: An infringement alone automatically entitles the customer to compensation.
+- id: d
+  text: Only financial loss can support compensation; non-material damage is excluded.
+answer:
+- a
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 82(1))
+  checked: '2027-01-01'
+  expect:
+  - who has suffered material or non-material damage as a result of an infringement
+- url: https://curia.europa.eu/site/upload/docs/application/pdf/2023-05/cp230072en.pdf
+  title: Court of Justice, C-300/21, Österreichische Post, press release 72/23
+  checked: '2027-01-01'
+explanation:
+  correct: The admission establishes only the infringement. Article 82(1) also requires actual harm linked to it. In C-300/21 the Court held that non-material harm need not reach a minimum level of seriousness.
+  wrong:
+    b: Intent is not stated as a precondition in Article 82(1); damage resulting from the infringement is the relevant condition here.
+    c: Article 82 requires damage caused by the infringement; proof of an infringement alone is not the full test.
+    d: The Article 82 text covers both material and non-material damage, not just financial loss.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

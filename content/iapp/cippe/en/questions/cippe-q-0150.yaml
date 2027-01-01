@@ -1,0 +1,38 @@
+id: cippe-q-0150
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2B
+type: single
+difficulty_target: easy
+origin: ai-draft
+scenario: A support agent can open customer files to resolve assigned tickets. She wants to use a real file for an unrelated training demonstration. No controller instruction or legal requirement permits that use.
+question: What should she do under Article 29?
+options:
+- id: a
+  text: Use synthetic examples instead of the real file.
+- id: b
+  text: Open the real file using her existing permissions.
+- id: c
+  text: Show the file only to colleagues under confidentiality duties.
+- id: d
+  text: Show the file without distributing a copy.
+answer:
+- a
+explanation:
+  correct: Article 29 limits staff processing to instructions unless the law requires it. Invented examples avoid the unauthorised use of customer records.
+  wrong:
+    b: Access rights for tickets do not authorise a training use.
+    c: Confidentiality does not extend the agent’s instructions.
+    d: Displaying the record is processing even without copying it.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 29 (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - except on instructions from the controller
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

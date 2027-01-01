@@ -1,0 +1,38 @@
+id: cippe-q-0168
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3D
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: An EU design studio needs a transfer safeguard for an overseas print company. Both parties draft bespoke clauses under Article 46(3)(a). They are not using approved standard clauses or another transfer tool.
+question: Whose authorisation is required for this route?
+options:
+- id: a
+  text: The exporting studio’s data protection officer.
+- id: b
+  text: The print company’s trade association.
+- id: c
+  text: The competent supervisory authority.
+- id: d
+  text: The parties’ independent certification auditor.
+answer:
+- c
+explanation:
+  correct: Article 46(3)(a) requires supervisory authorisation for these negotiated terms. The parties cannot use the approval process for standard clauses as their own.
+  wrong:
+    a: The officer can advise but cannot grant regulatory authorisation.
+    b: Industry endorsement cannot authorise bespoke clauses.
+    d: An auditor can review compliance but has no authority to approve these terms.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 46(3)(a) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - authorisation from the competent supervisory authority
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

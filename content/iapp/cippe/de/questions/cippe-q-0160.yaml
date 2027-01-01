@@ -1,0 +1,24 @@
+id: cippe-q-0160
+exam: cippe
+lang: de
+scenario: Ein öffentliches Archiv verwahrt rechtmäßig namentliche Akten. Für eine gesonderte historische Studie reichen anonyme Jahressummen vollständig aus. Die Forschenden beantragen Arbeitskopien mit Namen.
+question: Welcher Forschungsdatensatz entspricht Artikel 89 Absatz 1?
+options:
+- id: a
+  text: Jahressummen ohne Identifikationsmöglichkeit.
+- id: b
+  text: Codierte Einzelakten mit getrenntem Schlüssel.
+- id: c
+  text: Namentliche Kopien mit Vertraulichkeitszusage.
+- id: d
+  text: Namensauszüge nur für den Studienzeitraum.
+explanation:
+  correct: Artikel 89 Absatz 1 verlangt die nicht identifizierende Methode, wenn sie den Zweck erfüllt. Das betrifft die Arbeitskopie. Der rechtmäßige Archivbestand bleibt erhalten.
+  wrong:
+    b: Ein getrennter Schlüssel erlaubt weiterhin eine unnötige Zuordnung.
+    c: Die Zusage regelt das Verhalten, lässt aber unnötige Namen sichtbar.
+    d: Ein kürzerer Zeitraum offenbart weiterhin unnötige Identitäten.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

@@ -1,23 +1,23 @@
 id: cippe-q-0038
 exam: cippe
 lang: fr
-scenario: "Un fabricant allemand stocke des données RH dans un centre de données de l'UE exploité par un fournisseur de logiciels dont le siège est aux États-Unis. Les ingénieurs du support du fournisseur en Inde peuvent accéder à distance aux dossiers RH pour résoudre des tickets. Le contrat inclut les clauses contractuelles types UE du fournisseur pour les transferts, mais aucune clause de traitement de l'article 28."
-question: "Quelle affirmation décrit le mieux ce que le fabricant doit mettre en place ?"
+scenario: "Un fabricant allemand stocke des dossiers RH dans un centre de données de l'UE exploité par un fournisseur de plateforme établi dans l'UE. La société affiliée indienne du fournisseur, constituée en entité distincte et engagée comme sous-traitante ultérieure, accèdera aux dossiers à distance pour résoudre des tickets de support. Le fournisseur et la société affiliée ont signé les clauses contractuelles types de 2021, module 3, mais le contrat de service avec le fabricant ne contient pas les clauses de traitement de l'article 28."
+question: "Quelle affirmation décrit le mieux ce que le fabricant doit garantir ?"
 options:
 - id: a
-  text: "Un contrat de sous-traitance de l'article 28 pour l'accès du support, plus une évaluation du droit de destination et des mesures supplémentaires."
+  text: "Contrat conforme à l’article 28 avec le prestataire européen, qui doit évaluer le droit indien et compléter au besoin les garanties du module 3."
 - id: b
-  text: "Un contrat de sous-traitance de l'article 28 seul, car les dossiers RH eux-mêmes restent stockés dans un centre de données situé dans l'UE."
+  text: "Un contrat de l'article 28 seul, car les dossiers RH restent stockés dans un centre de données de l'UE."
 - id: c
-  text: "Des clauses contractuelles types seules, car un outil de transfert supprime le besoin d'un contrat de sous-traitance distinct."
+  text: "Les clauses du module 3 seules, car elles remplacent les clauses de l'article 28 entre le fabricant et le fournisseur."
 - id: d
   text: "La certification de sécurité du fournisseur seule, car le fournisseur agit comme sous-traitant et non comme responsable du traitement."
 explanation:
-  correct: "Le fournisseur traite les données RH pour le compte du fabricant, donc l'article 28 exige un contrat de sous-traitance comportant les obligations de l'article 28(3). L'accès à distance par le personnel de support en Inde rend les données disponibles à une organisation hors de l'EEE, donc le chapitre V s'applique aussi. Les clauses contractuelles types du fournisseur fournissent déjà l'outil de transfert, mais l'exportateur doit tout de même évaluer le droit de destination et ajouter des mesures supplémentaires si nécessaire."
+  correct: "Le fabricant a besoin de clauses conformes à l'article 28 avec son sous-traitant établi dans l'UE. La société affiliée indienne, constituée en entité distincte, est une destinataire différente : l'accès constitue donc un transfert au titre du chapitre V, du fournisseur de l'UE, exportateur, à la société affiliée, importatrice. Les clauses du module 3 fournissent un outil de transfert, mais le fournisseur doit évaluer le droit indien et ajouter des garanties si nécessaire."
   wrong:
-    b: "Conserver la base de données dans l'UE ne règle pas la question du transfert lorsque du personnel de support hors de l'EEE peut accéder aux dossiers. Le contrat de sous-traitance est nécessaire, et un mécanisme de transfert aussi."
-    c: "Les clauses contractuelles types répondent à la condition de transfert du chapitre V. Elles n'imposent pas au fournisseur les obligations de traitement de l'article 28(3) à la place d'un contrat de sous-traitance."
-    d: "Une certification de sécurité est au mieux un élément de démonstration de la conformité. Elle ne fournit ni le contrat de l'article 28 ni l'outil de transfert du chapitre V."
+    b: "Le stockage dans l'UE ne règle pas l'accès par une destinataire distincte en Inde. La société affiliée est une sous-traitante ultérieure distincte, l'analyse du transfert reste donc nécessaire."
+    c: "Les clauses du module 3 encadrent le transfert vers la sous-traitante ultérieure en Inde. Elles ne remplacent pas les clauses de l'article 28 que le fabricant doit avoir avec son fournisseur de l'UE."
+    d: "Le statut de sous-traitant ne supprime pas le besoin de clauses conformes à l'article 28 ni d'un mécanisme de transfert. Une certification de sécurité ne fournit ni l'un ni l'autre."
 review:
   expert: { by: "Hermes French technical review AI", date: "2027-01-01" }
   second: { by: "Hermes French editorial review AI", date: "2027-01-01" }

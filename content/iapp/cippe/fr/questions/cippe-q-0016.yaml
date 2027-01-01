@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Il s'agit de données pseudonymisées, hors du champ du RGPD tant qu'un nom complet n'est pas ajouté à la fiche."
 - id: c
-  text: "Il s'agit de données à caractère personnel parce que le numéro de fidélité et des détails partiels permettent d'identifier un client."
+  text: "Il s'agit de données personnelles, car le numéro de fidélité et des détails partiels peuvent identifier quelqu'un."
 - id: d
   text: "Il s'agit de données de catégories particulières parce qu'elles enregistrent les habitudes de dépenses d'un client."
 explanation:

@@ -11,7 +11,7 @@ scenario: "A hospital's booking system is run by a software vendor under a writt
 question: "Under Article 82(2), when is the vendor liable for the damage?"
 options:
 - id: a
-  text: "When it has not complied with obligations specifically directed to processors or acted outside the controller's lawful instructions."
+  text: "When it has not complied with processor-specific duties or acted outside or against the controller's lawful instructions."
 - id: b
   text: "Whenever a controller is involved in the same processing, because liability is automatically shared with every supplier in the chain."
 - id: c

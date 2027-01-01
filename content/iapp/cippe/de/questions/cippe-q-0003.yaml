@@ -5,7 +5,7 @@ scenario: "Eine Referendarin liest, dass der Gerichtshof Rechte aus der Europäi
 question: "Welche Bestimmung des Vertrags über die Europäische Union macht Konventionsrechte zu allgemeinen Grundsätzen des Unionsrechts?"
 options:
 - id: a
-  text: "Artikel 6 EUV behandelt Konventionsrechte und gemeinsame Verfassungstraditionen als allgemeine Grundsätze des Unionsrechts."
+  text: "Artikel 6: Konventionsrechte und gemeinsame Verfassungstraditionen als allgemeine Grundsätze des Unionsrechts."
 - id: b
   text: "Artikel 2 EUV nennt die Werte der Union und ersetzt die Europäische Menschenrechtskonvention im EU-Recht."
 - id: c

@@ -13,7 +13,7 @@ options:
 - id: a
   text: "The firm processes the disclosure under the LED because the request is for a criminal investigation."
 - id: b
-  text: "The firm handles its disclosure under the GDPR; the police authority is bound by the LED."
+  text: "The firm applies the GDPR to disclosure; national law implementing the LED governs police use."
 - id: c
   text: "Neither instrument applies because the request comes from a public authority."
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The Law Enforcement Directive applies to competent authorities when they process personal data for criminal law purposes. The private company is not a competent authority, so its own processing of the request falls under the GDPR, while the police unit's use of the data is governed by the LED through national law."
+  correct: "The Law Enforcement Directive applies to competent authorities processing data for law enforcement purposes. The private company is not such an authority, so it assesses its disclosure under the GDPR. The police unit applies national law implementing the LED to its use of the data."
   wrong:
     a: "The company is not a competent authority processing for law enforcement purposes. The LED binds the police authority, not the private firm handling the request."
     c: "A request from a public authority does not remove the processing from data protection law. The company still needs a lawful basis under the GDPR for the disclosure."
@@ -37,6 +37,11 @@ sources:
   checked: '2027-01-01'
   expect:
   - the law enforcement directive (led)
+- url: https://eur-lex.europa.eu/eli/dir/2016/680/oj
+  title: Directive (EU) 2016/680, EUR-Lex
+  checked: '2027-01-01'
+  expect:
+  - this directive applies to the processing of personal data by competent authorities
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }

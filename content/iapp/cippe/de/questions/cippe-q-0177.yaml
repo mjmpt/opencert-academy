@@ -1,0 +1,24 @@
+id: cippe-q-0177
+exam: cippe
+lang: de
+scenario: Ein Händler räumt einen DSGVO-Verstoß ein. Ein Kunde verlangt Schadensersatz nach Artikel 82.
+question: Was muss für Ersatz nach Artikel 82 nachgewiesen werden?
+options:
+- id: a
+  text: Der Verstoß hat einen materiellen oder immateriellen Schaden verursacht.
+- id: b
+  text: Der Kunde muss Vorsatz des Händlers nachweisen; ein Schaden ist nicht erforderlich.
+- id: c
+  text: Ein Verstoß allein begründet automatisch einen Ersatzanspruch.
+- id: d
+  text: Nur ein finanzieller Verlust kann Ersatz begründen; immaterieller Schaden ist ausgeschlossen.
+explanation:
+  correct: Das Eingeständnis belegt nur den Verstoß. Artikel 82 Absatz 1 verlangt auch einen dadurch entstandenen Schaden. Laut Gerichtshof gilt für immaterielle Schäden keine Mindestschwere (C-300/21).
+  wrong:
+    b: Vorsatz ist in Artikel 82 Absatz 1 keine Voraussetzung; hier kommt es auf den aus dem Verstoß entstandenen Schaden an.
+    c: Artikel 82 verlangt einen durch den Verstoß verursachten Schaden; der Verstoß allein erfüllt die Voraussetzungen nicht.
+    d: Artikel 82 umfasst materielle und immaterielle Schäden, nicht nur finanzielle Verluste.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

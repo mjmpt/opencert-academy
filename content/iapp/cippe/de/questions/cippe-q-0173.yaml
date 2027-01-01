@@ -1,0 +1,24 @@
+id: cippe-q-0173
+exam: cippe
+lang: de
+scenario: Eine Klinik entwickelt eine App zur Symptombeurteilung. Das klinische Team braucht nur Altersgruppe und Antworten, doch der Prototyp erhebt vollständige Geburtsdaten und speichert jede Antwort mit Namen.
+question: Was sollte das Team vor dem Start nach Artikel 25 Absatz 1 tun?
+options:
+- id: a
+  text: Alle Felder behalten und nach dem Start einen Datenschutzabschnitt in die Bedingungen aufnehmen.
+- id: b
+  text: Die App auf Altersgruppen und Antworten ohne Namen beschränken.
+- id: c
+  text: Jede Patientin um Einwilligung bitten und danach alle Prototypfelder dauerhaft speichern.
+- id: d
+  text: Das vollständige Geburtsdatum behalten, weil Datenschutz durch Technikgestaltung nur Standardeinstellungen betrifft.
+explanation:
+  correct: Artikel 25 Absatz 1 verlangt schon bei der Gestaltung geeignete technische und organisatorische Maßnahmen, darunter Datenschutzvorkehrungen wie Datenminimierung.
+  wrong:
+    a: Ein späterer Text integriert keine Schutzmaßnahmen in die Verarbeitungsgestaltung.
+    c: Einwilligung beseitigt die Gestaltungspflicht nicht und rechtfertigt keine für den Zweck unnötigen Felder.
+    d: Artikel 25 Absatz 1 betrifft die Gestaltung der Verarbeitung; Standardeinstellungen regelt gesondert Absatz 2.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

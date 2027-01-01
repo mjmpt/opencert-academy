@@ -1,0 +1,38 @@
+id: cippe-q-0163
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3B
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: A clinic faces a negligence claim. Its lawyer needs a small extract from the claimant’s treatment record to defend the case. The clinic has established an Article 6 basis. No consent or public health measure applies.
+question: Which Article 9 condition fits this use?
+options:
+- id: a
+  text: Protection of vital interests during an emergency.
+- id: b
+  text: Provision of treatment to the claimant.
+- id: c
+  text: Protection against a cross-border health threat.
+- id: d
+  text: Necessary defence of a legal claim.
+answer:
+- d
+explanation:
+  correct: Article 9(2)(f) permits necessary use for defending legal claims. Limit the extract to evidence needed for that defence.
+  wrong:
+    a: Litigation does not establish an emergency threatening life.
+    b: The lawyer’s purpose is defending the case, even though the records came from treatment.
+    c: The individual dispute presents no stated public health threat.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 9(2)(f) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - exercise or defence of legal claims
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

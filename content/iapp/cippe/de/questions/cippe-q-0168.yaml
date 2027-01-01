@@ -1,0 +1,24 @@
+id: cippe-q-0168
+exam: cippe
+lang: de
+scenario: Ein Designstudio in der EU benötigt Garantien für eine Übermittlung an eine Druckerei im Drittland. Beide Seiten entwerfen eigene Klauseln nach Artikel 46 Absatz 3 Buchstabe a. Sie nutzen weder genehmigte Standardklauseln noch ein anderes Instrument.
+question: Wessen Genehmigung erfordert dieser Weg?
+options:
+- id: a
+  text: Der Datenschutzbeauftragte des exportierenden Studios.
+- id: b
+  text: Der Branchenverband der Druckerei.
+- id: c
+  text: Die zuständige Aufsichtsbehörde.
+- id: d
+  text: Der unabhängige Zertifizierungsprüfer beider Parteien.
+explanation:
+  correct: Artikel 46 Absatz 3 Buchstabe a verlangt für diese ausgehandelten Klauseln eine behördliche Genehmigung. Die Genehmigung von Standardklauseln gilt dafür nicht.
+  wrong:
+    a: Der Beauftragte berät, kann aber keine behördliche Genehmigung erteilen.
+    b: Die Zustimmung eines Verbands genehmigt die individuellen Klauseln nicht.
+    d: Ein Prüfer kann die Einhaltung prüfen, aber diese Klauseln nicht genehmigen.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

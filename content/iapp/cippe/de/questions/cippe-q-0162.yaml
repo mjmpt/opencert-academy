@@ -1,0 +1,24 @@
+id: cippe-q-0162
+exam: cippe
+lang: de
+scenario: Ein Museum zeigt das Porträt einer Besucherin online allein aufgrund ihrer wirksamen Einwilligung. Sie widerruft heute. Für die Anzeige besteht keine andere Rechtsgrundlage.
+question: Wie wirkt sich der Widerruf auf die Anzeige aus?
+options:
+- id: a
+  text: Anzeige beenden. Die bisherige Nutzung bleibt rechtmäßig.
+- id: b
+  text: Anzeige beenden und die bisherige Nutzung als rechtswidrig einstufen.
+- id: c
+  text: Das Porträt bis zum Ende der Ausstellung online lassen.
+- id: d
+  text: Neue Uploads stoppen, die vorhandene Kopie aber online lassen.
+explanation:
+  correct: Nach Artikel 7 Absatz 3 entfällt die Grundlage für die weitere Anzeige. Der Widerruf ändert nichts an der Rechtmäßigkeit der vorherigen Nutzung.
+  wrong:
+    b: Der Widerruf wirkt nicht so zurück.
+    c: Der Ausstellungszeitraum verlängert die Einwilligung nicht.
+    d: Auch die weitere Bereitstellung ist eine Verarbeitung.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

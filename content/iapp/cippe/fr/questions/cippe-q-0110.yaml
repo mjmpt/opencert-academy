@@ -1,7 +1,7 @@
 id: cippe-q-0110
 exam: cippe
 lang: fr
-scenario: "Une banque prévoit d'enregistrer en continu les appels et l'activité d'écran du personnel d'agence pour détecter la fraude, et veut démarrer le mois prochain. Le fournisseur est déjà choisi."
+scenario: "L'évaluation préliminaire des risques d'une banque conclut que l'enregistrement continu des appels et de l'activité d'écran du personnel d'agence est susceptible d'engendrer un risque élevé pour les droits des salariés. La banque veut démarrer le mois prochain et a déjà choisi le fournisseur."
 question: "Quelle étape est requise avant la mise en service de la surveillance ?"
 options:
 - id: a
@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Une analyse d'impact documentée couvrant la finalité, la nécessité, la proportionnalité, les solutions de rechange et les garanties."
 explanation:
-  correct: "La surveillance continue des salariés est un traitement à haut risque. L'article 35 exige une analyse avant le début du traitement, couvrant la finalité, la nécessité, la proportionnalité, les risques et les garanties, avec l'avis du DPO et la consultation lorsque c'est requis."
+  correct: "Puisque l'évaluation préliminaire conclut à un risque élevé probable, l'article 35, paragraphe 1 exige une AIPD avant le début du traitement, couvrant la finalité, la nécessité, la proportionnalité, les risques et les garanties. Au titre de l'article 35, paragraphe 2, le responsable du traitement demande l'avis du DPO lorsqu'un DPO a été désigné. L'article 36 exige une consultation si un risque élevé résiduel subsiste."
   wrong:
     a: "Le consentement des salariés ne remplace pas l'analyse d'impact, et la surveillance n'est pas réellement facultative pour le personnel dont les appels et les écrans sont enregistrés."
     b: "Un questionnaire fournisseur est une diligence utile, mais il n'évalue pas le risque pour les salariés ni la proportionnalité de la surveillance."

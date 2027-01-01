@@ -12,7 +12,7 @@ status: published
 
 :::brief Prospect commercial de Northwind Analytics au salon
 
-Northwind Analytics est une société de logiciels de Boston sans bureau en Europe. Son application de sécurité au travail est vendue en ligne, son équipe commerciale expose sur un salon à Amsterdam et son équipe marketing mène des campagnes en allemand et en français. L'application suit aussi les déplacements des clients dans les entrepôts et enregistre leur navigation dans l'application. Un client néerlandais envoie une demande de suppression. Le directeur juridique pose deux questions : le RGPD s'applique-t-il à Northwind, et si oui, la société doit-elle désigner une personne dans l'Union pour répondre à ce type de demande ? Les réponses commencent par l'article 3 et les lignes directrices 3/2018 du CEPD.
+Northwind Analytics, société privée de Boston, ne dispose d'aucune installation stable en Europe. Après un seul salon à Amsterdam, elle propose son application de sécurité directement aux exploitants individuels d'entrepôts en France et en Allemagne dans leur langue. Responsable du traitement, Northwind analyse chaque jour leurs déplacements dans les entrepôts de l'Union et leur navigation dans l'application. Un client aux Pays-Bas demande l'effacement de ses données. Évaluez le champ territorial et la nécessité d'un représentant dans l'Union.
 
 :::
 
@@ -28,7 +28,7 @@ Le critère du « contexte des activités » est souvent celui qui fait basculer
 
 ## Offrir des biens ou des services à des personnes dans l'Union
 
-L'article 3, paragraphe 2, point a), vise un responsable du traitement ou un sous-traitant établi hors de l'Union qui offre des biens ou des services à des personnes concernées dans l'Union, que le paiement intervienne ou non. Les services gratuits entrent dans le champ. La nationalité ou la résidence de la personne concernée n'est pas le déclencheur à elle seule ; le critère est de savoir si la personne se trouve dans l'Union au moment du traitement et si l'offre est dirigée vers des personnes qui s'y trouvent.
+L'article 3, paragraphe 2, point a), vise un responsable du traitement ou un sous-traitant établi hors de l'Union qui offre des biens ou des services à des personnes concernées dans l'Union, que le paiement intervienne ou non. Les services gratuits entrent dans le champ. La nationalité ou la résidence de la personne concernée n'est pas le déclencheur à elle seule ; le critère est de savoir si la personne se trouve dans l'Union au moment de l’offre et si l'offre est dirigée vers des personnes qui s'y trouvent.
 
 Les lignes directrices 3/2018 énumèrent des indices qui aident à établir le ciblage. Ils comprennent des campagnes publicitaires ou marketing destinées à des personnes concernées dans l'Union, des mentions de clients ou d'utilisateurs dans l'Union, des prix dans la monnaie d'un État membre, des options de livraison vers des États membres et un service client ou des conditions proposés dans une langue locale. Aucun indice isolé ne tranche un cas. Il faut les considérer ensemble.
 
@@ -67,7 +67,7 @@ La désignation d'un représentant ne transfère pas la responsabilité juridiqu
 
 Une société peut relever de l'article 3 et rester confrontée à une question distincte sur les transferts internationaux au titre du chapitre V. Les lignes directrices 05/2021 du CEPD sur l'articulation entre l'article 3 et le chapitre V traitent du moment où les règles de transfert s'appliquent en parallèle du champ territorial. Le point pratique est simple : être soumis au RGPD parce que vous ciblez des personnes dans l'Union ne vous dispense pas du chapitre V lorsque vous mettez des données à caractère personnel à la disposition d'un autre responsable du traitement ou sous-traitant dans un pays tiers.
 
-Northwind collecte des données auprès de clients de l'UE et les envoie à son équipe plateforme de Boston et à un fournisseur d'assistance en Inde. La collecte est appréciée au titre de l'article 3, paragraphe 2. Les communications ultérieures à Boston et en Inde sont appréciées au titre du chapitre V, avec une décision d'adéquation, des garanties appropriées ou une dérogation comme voie possible. Ne fusionnez pas les deux analyses en une seule.
+Northwind doit désigner un représentant par écrit au titre de l'article 27 car il s'agit d'une entreprise privée qui effectue un suivi régulier. Les particuliers qui saisissent directement leurs propres données dans l'application ne sont pas des exportateurs. Le personnel de Boston agit au sein de la même entité. Aucune de ces étapes ne fait intervenir d'importateur distinct. L'accès accordé à un sous-traitant indépendant en Inde constitue un transfert. Vérifiez le mécanisme du chapitre V avant d'activer cet accès.
 
 :::warning Un seul salarié n'est pas une échappatoire
 

@@ -15,7 +15,7 @@ options:
 - id: b
   text: Keep all files indefinitely where the employee signs a consent form at the exit interview.
 - id: c
-  text: Set record-specific retention triggers, keep only what a legal minimum or live claim requires and delete or anonymise the rest.
+  text: Set retention by record type, keep only legally required or claim-related files, then delete or anonymise the rest.
 - id: d
   text: Destroy all HR records as soon as employment ends, including payroll and tax records.
 answer:

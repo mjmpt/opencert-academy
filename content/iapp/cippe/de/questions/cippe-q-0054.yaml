@@ -11,9 +11,9 @@ options:
 - id: c
   text: "Die Weitergabe braucht nur eine Prüfung der berechtigten Interessen, weil die Schule ein kommerzielles Interesse an Partnerangeboten neben ihren Kursen hat."
 - id: d
-  text: "Die Weitergabe ist ein weiterer Zweck, der mit dem ursprünglichen Zweck nicht vereinbar ist, und braucht daher eine ausdrückliche Einwilligung oder einen anderen rechtlichen Weg."
+  text: "Da die Zwecke unvereinbar sind, braucht die Schule eine Einwilligung oder ein spezielles Gesetz, das diese weitere Nutzung erlaubt."
 explanation:
-  correct: "Die Leitlinien der Kommission fragen, ob ein neuer Zweck mit dem ursprünglichen vereinbar ist, und betrachten die Verbindung, den Kontext, die Daten und die Folgen. Anmeldedaten an ein Reiseunternehmen für dessen eigenen Urlaubsverkauf weiterzugeben, ist ein ferner Zweck, den Schüler von einem Sprachkurs nicht erwarten würden. Der Unterrichtsvertrag deckt das nicht, daher braucht die Schule eine neue Grundlage, etwa eine Einwilligung oder einen anderen rechtmäßigen Weg."
+  correct: "Artikel 6 Absatz 4 verlangt eine Vereinbarkeitsprüfung für die weitere Verarbeitung. Die Anmeldedaten gehen an ein Reiseunternehmen für dessen eigenen Urlaubsverkauf, einen Zweck, den Schüler von einem Sprachkurs nicht erwarten würden. Da die Zwecke unvereinbar sind, braucht die Schule die Einwilligung der Schüler oder ein bestimmtes Unions- oder mitgliedstaatliches Gesetz, das diese Nutzung erlaubt. Eine allgemeine Grundlage berechtigter Interessen behebt die Unvereinbarkeit nicht."
   wrong:
     a: "Reisen kann mit einem Auslandsstudium zusammenhängen, aber die Schule erbringt diese Leistung nicht aufgrund des Unterrichtsvertrags. Der neue kommerzielle Zweck ist nicht vereinbar."
     b: "Pseudonymisierung senkt das Risiko, ändert aber nicht den Zweck der Weitergabe und liefert keine Grundlage dafür."

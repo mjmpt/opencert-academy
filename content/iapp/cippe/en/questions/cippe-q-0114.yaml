@@ -33,11 +33,11 @@ sources:
   expect:
   - adequate, relevant and limited to what is necessary
   - kept in a form which permits identification of data subjects for no longer than is necessary
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
   checked: '2027-01-01'
   expect:
-  - location data
+  - location data other than traffic data
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-01" }
   second: { by: "Hermes editorial review AI", date: "2027-01-01" }

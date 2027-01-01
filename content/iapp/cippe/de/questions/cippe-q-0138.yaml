@@ -1,0 +1,24 @@
+id: cippe-q-0138
+exam: cippe
+lang: de
+scenario: Eine Kundin verlangt von einem Händler die Löschung eines alten Kontos. Das Datenschutzteam hat die Löschung genehmigt und plant die Entfernung aus der Live-Datenbank und den regulären Sicherungen.
+question: Welche Aussage über die geplante Löschung ist nach der DSGVO richtig?
+options:
+- id: a
+  text: Es ist keine Verarbeitung, weil der Datensatz danach nicht mehr existiert.
+- id: b
+  text: Die Löschung selbst ist eine Verarbeitung.
+- id: c
+  text: Es ist nur dann eine Verarbeitung, wenn ein Beschäftigter vorher jedes gespeicherte Feld liest.
+- id: d
+  text: Es ist nur dann eine Verarbeitung, wenn der Händler den Datensatz an eine andere Stelle weitergibt.
+explanation:
+  correct: Die Definition der Verarbeitung umfasst die Löschung. Auch das Entfernen eines Datensatzes aus dem System ist ein Vorgang mit personenbezogenen Daten.
+  wrong:
+    a: Die DSGVO-Definition erfasst neben Erhebung, Speicherung und Nutzung auch die Löschung.
+    c: Das Lesen der Felder ist keine Voraussetzung dafür, dass ein Vorgang eine Verarbeitung ist.
+    d: Die Weitergabe ist ein Verarbeitungsvorgang, aber nicht der einzige.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

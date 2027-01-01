@@ -1,0 +1,24 @@
+id: cippe-q-0138
+exam: cippe
+lang: fr
+scenario: Une cliente demande à un détaillant d’effacer un ancien compte. L’équipe vie privée a approuvé l’effacement et prévoit de supprimer le compte de la base active et des sauvegardes courantes.
+question: Quelle affirmation sur la suppression prévue est correcte au regard du RGPD ?
+options:
+- id: a
+  text: Ce n’est pas un traitement, car le dossier n’existera plus ensuite.
+- id: b
+  text: L’effacement lui-même constitue un traitement.
+- id: c
+  text: C’est un traitement seulement si un membre du personnel lit d’abord chaque champ enregistré.
+- id: d
+  text: C’est un traitement seulement si le détaillant communique le dossier à une autre personne.
+explanation:
+  correct: La définition du traitement inclut l’effacement. La suppression est une opération sur des données à caractère personnel, même si elle retire le dossier du système.
+  wrong:
+    a: La définition du RGPD couvre l’effacement ainsi que la collecte, la conservation et l’utilisation.
+    c: Il n’est pas nécessaire de lire les champs pour qu’une opération constitue un traitement.
+    d: La communication est une opération de traitement, mais ce n’est pas la seule.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

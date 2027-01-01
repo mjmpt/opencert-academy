@@ -1,0 +1,24 @@
+id: cippe-q-0134
+exam: cippe
+lang: fr
+scenario: Une analyste recense les institutions qui exercent ensemble les fonctions législative et budgétaire de l’Union. Elle recherche le même binôme pour les deux fonctions.
+question: Quel binôme doit-elle retenir ?
+options:
+- id: a
+  text: Le Parlement et le Conseil de l’Union européenne.
+- id: b
+  text: La Commission et le Conseil européen.
+- id: c
+  text: Le Parlement et la Cour des comptes européenne.
+- id: d
+  text: Le Conseil de l’Union européenne et la Commission.
+explanation:
+  correct: Les articles 14 et 16 du TUE confient les deux fonctions conjointement au Parlement et au Conseil de l’Union européenne.
+  wrong:
+    b: Le Conseil européen fixe les orientations sans fonction législative.
+    c: Contrôler les dépenses ne confère pas de pouvoir législatif.
+    d: Le rôle de proposition de la Commission ne remplace pas le vote du Parlement.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

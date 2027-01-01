@@ -1,0 +1,38 @@
+id: cippe-q-0166
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A science club’s app asks ten-year-olds to upload observations. The privacy notice appears before upload but uses adult legal vocabulary. During testing the children cannot explain who sees their observations.
+question: Which change best meets the Article 12 transparency requirement?
+options:
+- id: a
+  text: Require a longer reading time on the same text.
+- id: b
+  text: Add a parent acknowledgement to the existing screen.
+- id: c
+  text: Place the complete legal text in a downloadable file.
+- id: d
+  text: Explain sharing in language the children understand.
+answer:
+- d
+explanation:
+  correct: Article 12(1) requires clear information suited to children when addressing them directly. Check that they can now identify who sees the uploads.
+  wrong:
+    a: More time does not remove unfamiliar terminology.
+    b: A parent’s acknowledgement does not make the child’s notice intelligible.
+    c: A new file format leaves the language unchanged.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 12(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - information addressed specifically to a child
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

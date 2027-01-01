@@ -1,0 +1,38 @@
+id: cippe-q-0179
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-5A
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A hotel chain plans one employee-data policy for branches in three EU countries. The privacy lead must identify possible employment-specific rules before approving the policy.
+question: Which sources does Article 88 expressly recognise for more specific rules?
+options:
+- id: a
+  text: National laws and collective agreements.
+- id: b
+  text: Corporate handbooks and internal audit plans.
+- id: c
+  text: Individual job offers and personal training plans.
+- id: d
+  text: Processor contracts and service schedules.
+answer:
+- a
+explanation:
+  correct: Article 88 permits more specific employment rules through legislation or collective agreements. Check applicable safeguards in each country.
+  wrong:
+    b: Internal documents implement rules without creating national employment law.
+    c: An individual offer is distinct from a collective agreement.
+    d: Supplier terms allocate processing duties between parties.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 88(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - by law or by collective agreements
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

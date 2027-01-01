@@ -1,0 +1,24 @@
+id: cippe-q-0131
+exam: cippe
+lang: de
+scenario: Ein Gesetzentwurf zur Durchführung von Unionsrecht soll ein Chartarecht zum Schutz der öffentlichen Sicherheit begrenzen. Ein anerkanntes Gemeinwohlziel und eine Rechtsgrundlage liegen vor. Der Umfang des Eingriffs ist ungeprüft.
+question: Welche weitere Prüfung verlangt Artikel 52 Absatz 1?
+options:
+- id: a
+  text: Ob alle Mitgliedstaaten gleichartige Beschränkungen anwenden.
+- id: b
+  text: Ob die Maßnahme die Betriebskosten der Behörde senkt.
+- id: c
+  text: Ob die Mehrheit der Betroffenen den Entwurf befürwortet.
+- id: d
+  text: Ob der Wesensgehalt gewahrt bleibt und der Eingriff erforderlich und verhältnismäßig ist.
+explanation:
+  correct: Artikel 52 Absatz 1 schützt den Wesensgehalt und verlangt einen erforderlichen, verhältnismäßigen Eingriff. Prüfen Sie, ob eine engere Maßnahme genügt.
+  wrong:
+    a: Einheitliche nationale Regelungen sind keine Voraussetzung dieser Prüfung.
+    b: Einsparungen allein belegen keine Erforderlichkeit.
+    c: Mehrheitliche Zustimmung ersetzt den Grundrechtsschutz nicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

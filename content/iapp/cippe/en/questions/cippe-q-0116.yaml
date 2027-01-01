@@ -21,18 +21,18 @@ options:
 answer:
 - b
 explanation:
-  correct: "Article 13(2) of the ePrivacy Directive permits the soft opt-in where electronic contact details are obtained from a customer in the context of a sale, the sender markets its own similar products or services, and the customer receives a clear and separate chance to refuse, at no cost and by a simple method, when the details are collected and on every message."
+  correct: "Article 13(2) permits the soft opt-in only if contact details came from a sale, the sender markets its own similar products and the customer can refuse clearly, freely and easily at collection and in every message. Here there was no opt-out at collection, so the shop cannot use the soft opt-in for this list and needs prior consent before sending."
   wrong:
     a: "The soft opt-in is limited to the sender's own similar products or services. It does not cover products from other suppliers in a loyalty network."
     c: "Opening an earlier email is not a condition of the soft opt-in. The rule depends on the sale context, the similar products and the opportunity to object."
     d: "The soft opt-in does not require approval from a supervisory authority. The sender still needs a GDPR lawful basis and must honour objections."
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
   checked: '2027-01-01'
   expect:
-  - "electronic mail for the purposes of direct marketing"
-  - "unsolicited communications"
+  - direct marketing of its own similar products or services
+  - at the time of their collection and on the occasion of each message
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
   checked: '2027-01-01'

@@ -28,7 +28,7 @@ La responsabilité est aussi proportionnée. L'article 24, paragraphe 2, exige d
 
 L'article 4, point 7), définit le responsable du traitement comme la personne ou l'organisme qui détermine les finalités et les moyens du traitement, seul ou conjointement avec d'autres. La page thématique du CEPD sur le responsable du traitement et le sous-traitant va droit au but : les responsables du traitement et les sous-traitants sont les acteurs chargés de la conformité, le responsable du traitement décide de la finalité et des moyens, et le sous-traitant traite pour le compte du responsable du traitement.
 
-Le responsable du traitement ne peut pas externaliser sa responsabilité en engageant un fournisseur. L'article 24 place la responsabilité des mesures sur le responsable du traitement. L'article 28 exige du responsable du traitement qu'il n'utilise que des sous-traitants présentant des garanties suffisantes et qu'il conclue un contrat. Le sous-traitant a ses propres obligations, notamment agir sur instructions documentées, aider à l'exercice des droits des personnes concernées et notifier les violations. Si un sous-traitant détermine les finalités et les moyens d'une partie du traitement, l'article 28, paragraphe 10, le considère comme responsable du traitement pour cette partie.
+Le responsable du traitement ne peut pas externaliser sa responsabilité en engageant un fournisseur. L'article 24 place la responsabilité des mesures sur le responsable du traitement. L'article 28 exige du responsable du traitement qu'il n'utilise que des sous-traitants présentant des garanties suffisantes et les lie par un contrat ou un autre acte juridique conforme. Le sous-traitant a ses propres obligations, notamment agir sur instructions documentées, aider à l'exercice des droits des personnes concernées et notifier les violations. Si un sous-traitant détermine les finalités et les moyens d'une partie du traitement, l'article 28, paragraphe 10, le considère comme responsable du traitement pour cette partie.
 
 ## Responsables conjoints et sous-traitants
 
@@ -56,9 +56,9 @@ Les lignes se recoupent. Une politique qui indique que les données sont supprim
 
 ## Mesures fondées sur les risques et proportionnalité
 
-L'article 24, paragraphe 1, demande au responsable du traitement de mettre en balance la nature, la portée, le contexte et les finalités du traitement avec la probabilité et la gravité des risques pour les personnes. Un système de paie et une application d'apprentissage pour enfants présentent des risques différents et justifient des mesures différentes. Le guide du CEPD pour les petites entreprises fait le même constat en matière de sécurité : les responsables du traitement et les sous-traitants adaptent les mesures au contexte, en tenant compte de l'état de la technique et du risque.
+L'article 24, paragraphe 1, demande au responsable du traitement de mettre en balance la nature, la portée, le contexte et les finalités du traitement avec la probabilité et la gravité des risques pour les personnes. Un système de paie et une application d'apprentissage pour enfants présentent des risques différents et justifient des mesures différentes. L’article 32 applique ce principe à la sécurité : les responsables du traitement et les sous-traitants adaptent les mesures au contexte, en tenant compte de l'état de la technique et du risque.
 
-La proportionnalité n'excuse pas les lacunes sur l'essentiel. Chaque responsable du traitement a besoin d'une base juridique pour chaque finalité, d'un registre des activités de traitement, d'un moyen de traiter les demandes de droits, d'un processus de violation et de contrats avec les sous-traitants. Ce qui varie avec le risque, c'est la profondeur de l'évaluation, la fréquence des tests et le niveau hiérarchique de la supervision.
+Vérifiez les conditions de l’article 30, paragraphe 5, pour chaque activité. Un organisme de moins de 250 salariés peut omettre un traitement du registre uniquement s’il est occasionnel, peu susceptible de présenter un risque et ne porte sur aucune donnée des articles 9 ou 10. Brightwell organise des livraisons chaque jour. Même une petite équipe doit inscrire ce traitement au registre.
 
 ## Répondre à un régulateur ou à un audit client
 
@@ -83,6 +83,6 @@ Une politique indique ce qui devrait se passer. La responsabilité demande ce qu
 
 :::exam-lens Responsabilité, rôle et preuve
 
-Cet objectif vous demande de distinguer qui est responsable, ce qu'il doit faire et comment il le démontre. Le responsable du traitement porte l'obligation de responsabilité de l'article 24 même lorsqu'un sous-traitant effectue le travail. Les responsables conjoints du traitement partagent la décision sur la finalité et les moyens et doivent mettre l'essence de leur arrangement à disposition. Un sous-traitant agit sur instructions documentées et ne doit pas devenir responsable du traitement en choisissant les finalités. Les confusions fréquentes consistent à prendre un contrat de sous-traitance pour un transfert de responsabilité, à supposer qu'une certification prouve la conformité complète et à accepter un document de politique comme preuve que les contrôles fonctionnent. Un scénario peut demander ce que le responsable du traitement doit produire en premier ; choisissez le registre ou la mesure qui montre que la décision a été prise et qu'elle est réexaminée.
+Brightwell choisit les adresses de livraison. La plateforme qui se limite à suivre ses instructions agit comme sous-traitant. Si elle décide seule de créer ses propres profils de clients à partir de ces adresses, elle devient responsable de ce traitement. Vérifiez sa base juridique. Le contrat de livraison ne suffit pas à autoriser cette nouvelle finalité.
 
 :::

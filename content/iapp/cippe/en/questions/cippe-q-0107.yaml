@@ -27,11 +27,11 @@ explanation:
     c: Checking the email format is a security step, but it does not establish a legal basis. The authority and the legal instrument must be verified through an official channel.
     d: Legitimate interests cannot override the ePrivacy confidentiality rule. The provider needs the legal authorisation that satisfies Article 15(1) and national law.
 sources:
-- url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+- url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
   title: Directive 2002/58/EC (ePrivacy Directive), EUR-Lex
   checked: '2027-01-01'
   expect:
-  - confidentiality of the communications
+  - the confidentiality of communications
   - traffic data
 - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   title: Regulation (EU) 2016/679 (GDPR), EUR-Lex

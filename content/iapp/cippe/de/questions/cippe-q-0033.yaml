@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Die Studierenden müssen informiert werden, aber die Universität darf bis zum nächsten Studienjahr warten, um die Mitteilung zu senden."
 - id: d
-  text: "Die Studierenden müssen nicht informiert werden, weil die Daten verschlüsselt waren, der Schlüssel nicht kompromittiert wurde und ein hohes Risiko unwahrscheinlich ist."
+  text: "Keine Mitteilung ist nötig: Die Daten waren verschlüsselt, der Schlüssel blieb sicher und ein hohes Risiko ist unwahrscheinlich."
 explanation:
   correct: "Artikel 34(1) verlangt eine Mitteilung an betroffene Personen nur, wenn die Verletzung voraussichtlich ein hohes Risiko für ihre Rechte und Freiheiten mit sich bringt. Artikel 34(3)(a) hebt diese Pflicht außerdem auf, wenn geeignete Schutzmaßnahmen auf die betroffenen Daten angewendet wurden, insbesondere Maßnahmen, die die Daten für unbefugte Personen unverständlich machen, etwa Verschlüsselung. Der Laptop war verschlüsselt und der Schlüssel nicht kompromittiert."
   wrong:

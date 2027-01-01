@@ -35,9 +35,8 @@ type Plan struct {
 // the other domains, again in proportion to their weights.
 //
 // Freshness: seen counts how often the user already got each question in
-// recent attempts (nil is fine). Inside each objective the questions seen
-// least come first, so repeated attempts rotate through the pool before any
-// question comes back.
+// recent attempts (nil is fine). Prefer a wholly fresh domain when it can
+// cover every objective. Otherwise rank by freshness within each objective.
 //
 // Order: the final set is shuffled, so domains and topics are mixed and no
 // question keeps a fixed position between attempts.
@@ -74,6 +73,27 @@ func Build(lib *content.Library, exam *content.Exam, pool []*content.Question, r
 	// takeDomain takes n questions from domain d, one objective at a time.
 	takeDomain := func(d string, n int) {
 		queues := freshQueues(groups[d], rng, seen)
+		// Different objective sizes and integer quotas can force repeats even
+		// with a full second form available. Keep the same domain allocation.
+		if len(seen) > 0 {
+			fresh := make([][]*content.Question, len(queues))
+			total := 0
+			for i, queue := range queues {
+				for _, q := range queue {
+					if seen[q.ID] == 0 && !used[q.ID] {
+						fresh[i] = append(fresh[i], q)
+					}
+				}
+				if len(fresh[i]) == 0 {
+					total = 0
+					break
+				}
+				total += len(fresh[i])
+			}
+			if total >= n {
+				queues = fresh
+			}
+		}
 		for n > 0 {
 			progress := false
 			for i := range queues {

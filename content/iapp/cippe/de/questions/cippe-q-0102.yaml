@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Er kann ohne Auftrag nichts tun, weil Artikel 80 für jede seiner Handlungen einen Auftrag verlangt."
 - id: d
-  text: "Er kann unabhängig Beschwerde einlegen und die Rechte nach den Artikeln 78 und 79 ausüben, aber ohne Auftrag keinen Schadensersatz verlangen."
+  text: "Er kann unabhängig Beschwerde einlegen und Rechte nach Artikel 78 und 79 nutzen; Entschädigung nur mit Auftrag."
 explanation:
   correct: "Artikel 80 Absatz 2 erlaubt einem Mitgliedstaat, einer qualifizierten Stelle zu gestatten, unabhängig vom Auftrag einer betroffenen Person Beschwerde einzulegen und die Rechte nach den Artikeln 78 und 79 auszuüben. Artikel 80 Absatz 1 macht den Schadensersatzweg von einem Auftrag und einer Regelung im Recht des Mitgliedstaats abhängig, die nach dem Sachverhalt hier fehlt."
   wrong:

@@ -1,0 +1,24 @@
+id: cippe-q-0168
+exam: cippe
+lang: fr
+scenario: Un studio européen cherche une garantie de transfert pour un imprimeur à l’étranger. Les parties rédigent des clauses sur mesure au titre de l’article 46, paragraphe 3, point a). Elles n’utilisent ni clauses types approuvées ni autre mécanisme.
+question: Qui doit autoriser cette démarche ?
+options:
+- id: a
+  text: Le délégué à la protection des données du studio.
+- id: b
+  text: L’association professionnelle de l’imprimeur.
+- id: c
+  text: L’autorité de contrôle compétente.
+- id: d
+  text: L’auditeur indépendant chargé de la certification des parties.
+explanation:
+  correct: L’article 46, paragraphe 3, point a), soumet ces clauses négociées à l’autorisation de l’autorité de contrôle. L’approbation des clauses types ne s’étend pas à ce texte.
+  wrong:
+    a: Le délégué peut conseiller sans délivrer cette autorisation administrative.
+    b: L’appui de la profession ne vaut pas autorisation de ces clauses.
+    d: Un auditeur vérifie la conformité sans pouvoir autoriser ces clauses.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

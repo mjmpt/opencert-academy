@@ -1,0 +1,38 @@
+id: cippe-q-0178
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-4D
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: An authority considers a fine after a controller's first transparency breach. The controller acted negligently, fixed the notice promptly and cooperated with the investigation.
+question: Which approach follows Article 83(2)?
+options:
+- id: a
+  text: The authority must impose the maximum fine because any transparency breach has the same gravity.
+- id: b
+  text: The authority may consider only turnover and the number of people affected.
+- id: c
+  text: Prompt correction automatically removes the authority's power to impose a fine.
+- id: d
+  text: The authority weighs gravity, negligence, mitigation and cooperation.
+answer:
+- d
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: Regulation (EU) 2016/679 (GDPR), EUR-Lex (Article 83(2))
+  checked: '2027-01-01'
+  expect:
+  - the nature, gravity and duration of the infringement
+explanation:
+  correct: Article 83(2) requires due regard to circumstances including nature, gravity and duration, negligence, mitigation and cooperation.
+  wrong:
+    a: The authority must assess the individual case rather than impose the maximum for every breach.
+    b: Turnover and headcount alone omit negligence and mitigation.
+    c: A prompt correction and cooperation are relevant factors but do not automatically bar a fine.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,24 @@
+id: cippe-q-0179
+exam: cippe
+lang: fr
+scenario: Une chaîne hôtelière prépare une politique commune sur les données du personnel dans trois pays de l’Union. La responsable de la protection des données recherche les règles propres à l’emploi avant l’approbation.
+question: Quelles sources l’article 88 reconnaît-il expressément pour des règles plus spécifiques ?
+options:
+- id: a
+  text: Les lois nationales et les conventions collectives.
+- id: b
+  text: Les guides internes et les plans d’audit.
+- id: c
+  text: Les offres individuelles et les plans de formation.
+- id: d
+  text: Les contrats de sous-traitance et leurs annexes.
+explanation:
+  correct: L’article 88 permet des règles propres à l’emploi par la loi ou les conventions collectives. Vérifiez les garanties applicables dans chaque pays.
+  wrong:
+    b: Les documents internes appliquent les règles sans créer de droit national.
+    c: Une offre individuelle ne constitue pas une convention collective.
+    d: Les clauses du fournisseur répartissent les obligations de traitement entre parties.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

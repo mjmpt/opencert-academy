@@ -36,7 +36,7 @@ A caseworker at Ternfield Housing leaves a laptop in a locked car overnight. The
 
 Article 4(12) defines a personal data breach as a security failure that leads to personal data being destroyed, lost, altered, disclosed without authority or accessed. The event can be accidental or unlawful, and the data can be in transit, in storage or in use. Read the definition slowly. It covers accidents as well as attacks, and it covers more than disclosure. The EDPB small business guide describes three components of data security: confidentiality, integrity and availability, and a breach can damage any of them.
 
-A misdirected email with a client list is a confidentiality breach. An edit to access logs that hides who opened a record is an integrity breach. A stolen unencrypted laptop or a ransomware lockout is an availability breach, and often a confidentiality breach as well. Article 4(12) does not require an outsider, a copy of the data or proved harm.
+A misdirected email with a client list is a confidentiality breach. An edit to access logs that hides who opened a record is an integrity breach. A stolen unencrypted laptop is a loss of personal data and may also compromise confidentiality; a ransomware lockout can be an availability breach and may also compromise confidentiality. Article 4(12) does not require an outsider, a copy of the data or proved harm.
 
 ## The 72-hour clock and who starts it
 
@@ -44,7 +44,7 @@ Article 33(1) sets the main rule. For a personal data breach, the controller mus
 
 The clock belongs to the controller, not the processor. Article 33(2) puts a separate duty on the processor: it must alert the controller without undue delay once it learns of a breach. The processor does not notify the supervisory authority on the controller's behalf. A processor that discovers an incident on Friday and tells the controller on Monday has already delayed the controller's assessment.
 
-For Ternfield, awareness starts when the organisation has enough information to treat the incident as a possible breach, not when the forensic report is finished. Waiting for a full investigation before the first assessment would put the 72-hour window at risk.
+For Ternfield, awareness starts once the organisation has a reasonable degree of certainty that a personal data breach has occurred; it does not need to wait for the final forensic report. Waiting for a full investigation before the first assessment would put the 72-hour window at risk.
 
 ## What goes into a notification
 
@@ -77,7 +77,7 @@ Use the thresholds in Articles 33 and 34 as separate questions. Notification to 
 
 | Situation | Notify supervisory authority? | Tell data subjects? | Record? |
 |---|---|---|---|
-| Encrypted laptop stolen, key not compromised | No, unlikely to result in a risk | No, high risk unlikely and encryption applies | Yes |
+| Encrypted laptop stolen, key not compromised | Usually no, if the data is unintelligible and no other facts create a risk | Usually no, if high risk is unlikely and encryption is effective | Yes |
 | Unencrypted spreadsheet emailed to wrong external recipient | Yes, likely risk | Assess whether high risk | Yes |
 | Ransomware locks a booking system holding health data | Yes | Likely yes, high risk to individuals | Yes |
 | Single internal email sent to wrong colleague, no further disclosure | Assess; if unlikely risk, no notification | No | Yes |
@@ -105,7 +105,7 @@ No. The controller became aware on Monday at 09:00, so the 72-hour period runs f
 
 :::exam-lens Separating risk, high risk and the record
 
-A scenario on this objective may ask you to choose between notifying the authority, communicating with data subjects, and recording the event. Separate the three thresholds. Article 33 notification applies unless the breach is unlikely to result in a risk. Article 34 communication applies when the breach is likely to result in a high risk. Article 33(5) documentation applies to any personal data breach. Common confusions include sending the 72-hour deadline to data subjects, expecting a processor to notify the authority, treating the encryption exemption in Article 34(3)(a) as a reason to skip the authority assessment, and assuming a non-notifiable incident needs no record.
+Apply three separate tests: notify the authority unless risk is unlikely, communicate with people where high risk is likely, and document every personal data breach. Separate the three thresholds. Article 33 notification applies unless the breach is unlikely to result in a risk. Article 34 communication applies when the breach is likely to result in a high risk. Article 33(5) documentation applies to any personal data breach. Common confusions include sending the 72-hour deadline to data subjects, expecting a processor to notify the authority, treating the encryption exemption in Article 34(3)(a) as a reason to skip the authority assessment, and assuming a non-notifiable incident needs no record.
 
 :::
 

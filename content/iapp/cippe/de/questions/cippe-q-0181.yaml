@@ -1,0 +1,24 @@
+id: cippe-q-0181
+exam: cippe
+lang: de
+scenario: Ein Verlag plant seine erste zulässige Werbemail an eine Abonnentin. Auf das Widerspruchsrecht gegen Direktwerbung wurde noch nie ausdrücklich hingewiesen. Es steht zwischen anderen Klauseln in einer verlinkten Richtlinie.
+question: Wie ist nach Artikel 21 Absatz 4 auf dieses Recht hinzuweisen?
+options:
+- id: a
+  text: Den bisherigen Verweis in den allgemeinen Bedingungen belassen.
+- id: b
+  text: Es in der nächsten jährlichen Verlängerungsmitteilung erklären.
+- id: c
+  text: Erst bei der ersten Beschwerde der Abonnentin darauf hinweisen.
+- id: d
+  text: Bereits in der ersten Nachricht klar und gesondert darauf hinweisen.
+explanation:
+  correct: Artikel 21 Absatz 4 verlangt spätestens bei der ersten Mitteilung einen klaren, gesonderten Hinweis. Zeigen Sie die Widerspruchsmöglichkeit in einem eigenen sichtbaren Bereich.
+  wrong:
+    a: Ein versteckter Verweis erfüllt das Gebot des gesonderten Hinweises nicht.
+    b: Die Verlängerung folgt erst nach der ersten Mitteilung.
+    c: Der Absender darf keine Beschwerde abwarten.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

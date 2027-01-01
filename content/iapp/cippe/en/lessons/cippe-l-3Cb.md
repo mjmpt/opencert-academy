@@ -40,7 +40,7 @@ ParkLine operates a mobile app that lets drivers pay for street parking in four 
 
 A privacy notice is the public face of Article 12. It does not replace the lawful basis, the security measures or the record of processing. It tells the person what the controller will do with the data, before or at the point where the data are collected, in language they can understand. The Commission's rights page describes the right to be informed as the right to obtain information about the processing of personal data, and lists the items a person should receive.
 
-For a mobile app the notice has a second audience: the store review team, which checks that the app declares the data it collects and links to a notice that matches. A notice that lists "analytics" while a software development kit sends advertising identifiers will fail both the store check and Article 12.
+A mobile app may also have platform-specific privacy disclosure and review requirements. Check each store's current rules separately; those disclosures do not replace the GDPR notice. A notice that lists "analytics" while a software development kit sends advertising identifiers may fail both a platform review and Article 12.
 
 A notice also has to work as evidence. When a complaint arrives, the question is often what the person saw at the moment of collection, not what the notice says today. That is why the design, the version and the date belong in the same file as the text.
 
@@ -60,10 +60,10 @@ A first layer for a parking app might contain:
 
 | First layer element | Example for ParkLine | Why it belongs here |
 |---|---|---|
-| Who is responsible | ParkLine Ltd, with a contact address and DPO email | The person knows who to ask |
+| Who is responsible | ParkLine Ltd, with a contact address and DPO contact where applicable | The person knows who to ask |
 | Core purposes | Managing parking sessions, payment and receipts | The reason the person is using the app |
 | Optional purposes | Marketing and advertising measurement, with a separate choice | The person can refuse without losing the service |
-| Lawful bases | Contract for the parking session, consent for advertising | The basis shapes the rights that apply |
+| Lawful bases | Contract for the parking session; a separate valid consent for advertising where required, subject to applicable ePrivacy rules | The basis shapes the rights that apply |
 | Main recipients | Payment provider, parking enforcement partners | The person expects some sharing and should see the rest |
 | Transfers | Whether data leave the EEA and the tool used | A transfer is a decision point for the reader |
 | Rights and complaint | Short list of rights and the supervisory authority | The person knows what they can ask for |
@@ -71,7 +71,7 @@ A first layer for a parking app might contain:
 
 A first layer should stand on its own for the decision the person is making on that screen. It should not be a sales summary that omits a recipient or a transfer the person would care about. If the first layer says that location is used to manage parking sessions, it must not hide that the same signal feeds advertising measurement. The test is whether a reader can answer who controls the data, why it is collected, who receives it and what choice they have without opening the full text.
 
-The full notice then carries the retention criteria, the categories of recipients, the safeguards for transfers, the right to withdraw consent, the automated decision-making statement and the source of any data received from partners. It should be written once and reused as the single source of truth for the app, the website and the customer service script.
+The full notice then carries the retention criteria, the categories of recipients, the safeguards for transfers, the right to withdraw consent, the automated decision-making statement and the source of any data received from partners. Keep one approved text and use it to prepare the app, website and customer service script so that their information stays consistent.
 
 Some organisations use more than two layers, for example a short prompt, a one page summary and the full notice. More layers can help if each layer is consistent and the last layer is complete. They fail when the layers contradict each other or when a layer is used to bury an item that belongs in the first layer. Keep one master text and generate each layer from it so that a change to a recipient or a purpose reaches every version.
 
@@ -87,15 +87,15 @@ A prompt should not be a trap. If the app asks for location when the user taps a
 
 ## Updates and version control
 
-A notice is a live document. Every new purpose, recipient, processor or transfer changes it. The instruction in the EDPB guide for small business to tell people before a change takes effect applies to the notice as much as to a one-off message. Keep the previous versions with dates, because a complaint or an audit will ask what the person saw when the data were collected. If the app shows a notice version identifier in the settings screen, support staff can answer that question without a search.
+A notice needs review when a purpose, recipient, processor or transfer changes. Article 13(3) and Article 14(4) specifically require information about a new purpose before the further processing begins. For other changes, check whether the existing notice remains accurate and whether another applicable duty requires an update or advance communication. Keep the previous versions with dates, because a complaint or an audit may ask what the person saw when the data were collected. If the app shows a notice version identifier in the settings screen, support staff can answer that question without a search.
 
-A simple version record has five fields: version number, date the version went live, author or approver, the purpose or recipient that changed, and the route to the archived copy. The record should link to the signed text and to the screen or email that delivered it. When a change is substantive, tell the person before it takes effect. A cosmetic change such as a corrected typo may not need a new notification, but it still needs a new version if the meaning could change.
+A simple version record has five fields: version number, date the version went live, author or approver, the purpose or recipient that changed, and the route to the archived copy. The record should link to the signed text and to the screen or email that delivered it. When a purpose changes, tell the person about the new purpose before further processing begins. For other substantive changes, determine whether updated information or advance communication is required. A cosmetic change such as a corrected typo may not need a new notification, but it still needs a new version if the meaning could change.
 
 Watch for drift between the notice and the systems that feed it. A new analytics kit, a new support vendor or a new payroll processor can change the recipients without anyone editing the notice. Add the notice review to the change process for new vendors and new features, not only to the annual privacy review. The worked review below turns that into a short checklist.
 
 :::predict The ParkLine team proposes to put the full Article 13 text in a modal at first launch, with a single "continue" button. Is that enough?
 
-No. A single wall of text with one button is hard to read and gives no separate choice for optional purposes. The notice can be complete and still fail Article 12's concise and easily accessible requirement, and consent for advertising gathered behind the same button is not specific. Use a short first layer with the essentials, a link to the full notice, and a separate choice for marketing and advertising identifiers.
+No. A modal can present a complete Article 13 notice, but the team must ensure that it is clear, accessible and provided at collection. A continue button cannot serve as consent for optional advertising. Where consent is required under the GDPR or applicable ePrivacy rules, ask for it separately and explain the choice in context.
 
 :::
 

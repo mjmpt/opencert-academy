@@ -1,0 +1,24 @@
+id: cippe-q-0128
+exam: cippe
+lang: de
+scenario: Ein Kommunikationsanbieter hat ein Gespräch vermittelt. Für die Abrechnung speichert er Verkehrsdaten, solange der Kunde die Rechnung rechtmäßig anfechten oder der Anbieter Zahlung verlangen kann. Diese Frist endet nun.
+question: Was verlangt Artikel 6 der ePrivacy-Richtlinie nach Ablauf dieser Frist?
+options:
+- id: a
+  text: Den Datensatz nach jedem Gespräch unabhängig von der Einspruchsfrist ein Jahr lang aufbewahren.
+- id: b
+  text: Den Datensatz bis zum Löschantrag der Teilnehmerin behalten, weil Abrechnungsdaten immer erforderlich sind.
+- id: c
+  text: Die Nutzung beenden und ohne andere Erlaubnis löschen oder anonymisieren.
+- id: d
+  text: Alle Verkehrsdaten dauerhaft behalten, wenn der Anbieter Namen durch Kontocodes ersetzt.
+explanation:
+  correct: Artikel 6 Absatz 2 erlaubt Abrechnungsverkehrsdaten nur bis zum Ende der Frist für rechtmäßige Rechnungseinwände oder Zahlungseinzug.
+  wrong:
+    a: Artikel 6 Absatz 2 nennt kein festes Jahr; maßgeblich ist die geltende Rechtsfrist für Einwand oder Zahlung.
+    b: Die Ausnahme endet kraft Gesetzes. Der Anbieter darf keinen Löschantrag abwarten.
+    d: Das Ersetzen von Namen durch Codes verlängert die Abrechnungsfrist nach Artikel 6 Absatz 2 nicht.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

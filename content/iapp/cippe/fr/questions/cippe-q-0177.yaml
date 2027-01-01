@@ -1,0 +1,24 @@
+id: cippe-q-0177
+exam: cippe
+lang: fr
+scenario: Un détaillant reconnaît une violation du RGPD. Un client demande réparation au titre de l'article 82.
+question: Que faut-il établir pour obtenir réparation au titre de l'article 82 ?
+options:
+- id: a
+  text: La violation a causé un dommage matériel ou moral.
+- id: b
+  text: Le client doit prouver l'intention du détaillant ; aucun dommage n'est requis.
+- id: c
+  text: La seule violation donne automatiquement droit à réparation.
+- id: d
+  text: Seule une perte financière peut ouvrir droit à réparation ; le dommage moral est exclu.
+explanation:
+  correct: Le commerçant reconnaît seulement la violation. L’article 82(1) exige aussi un préjudice réel qui en découle. Dans l’affaire C-300/21, la Cour a écarté tout seuil minimal de gravité du dommage moral.
+  wrong:
+    b: L'intention n'est pas une condition préalable énoncée à l'article 82(1) ; la condition pertinente est le dommage résultant de la violation.
+    c: L'article 82 exige un dommage causé par la violation ; la preuve du seul manquement ne suffit pas au test complet.
+    d: Le texte de l'article 82 vise les dommages matériels et moraux, pas seulement la perte financière.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,38 @@
+id: cippe-q-0162
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A museum displays a visitor’s portrait online solely on valid consent. The visitor withdraws it today. No other basis applies to the display.
+question: How does withdrawal affect the display?
+options:
+- id: a
+  text: Stop now. Past lawful use remains lawful.
+- id: b
+  text: End the display and classify past use as unlawful.
+- id: c
+  text: Keep the portrait online until the exhibition closes.
+- id: d
+  text: Pause new uploads but leave this copy on the website.
+answer:
+- a
+explanation:
+  correct: Under Article 7(3), withdrawal ends reliance on consent for continued display. It does not undo lawful use before withdrawal.
+  wrong:
+    b: Withdrawal has no such retroactive effect.
+    c: The exhibition calendar cannot extend consent.
+    d: Keeping the portrait accessible is continuing processing.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 7(3) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - the withdrawal of consent shall not affect
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

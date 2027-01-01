@@ -11,10 +11,10 @@ sources:
     title: "Regulation (EU) 2016/679 (GDPR), EUR-Lex"
     checked: 2027-01-01
     expect: ["the data subject shall have the right to object at any time to processing", "where personal data are processed for the purposes of direct marketing"]
-  - url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+  - url: https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng
     title: "Directive 2002/58/EC (ePrivacy Directive), EUR-Lex"
     checked: 2027-01-01
-    expect: ["electronic mail for the purposes of direct marketing", "the use of automated calling systems without human intervention"]
+    expect: ["electronic mail for the purposes of direct marketing", "the use of automated calling and communication systems without human intervention"]
   - url: https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data_en
     title: "Legal grounds for processing data, European Commission"
     checked: 2027-01-01
@@ -54,15 +54,15 @@ Article 13 of the GDPR requires transparency at the point of collection. The not
 
 ## The ePrivacy layer: prior consent and the soft opt-in
 
-Article 13(1) of the ePrivacy Directive covers automated calling systems without human intervention, fax machines and electronic mail used for direct marketing. It allows these channels only for subscribers who have given prior consent. Consent here takes its meaning from the GDPR: freely given, specific, informed and unambiguous, expressed by a statement or a clear affirmative action, and as easy to withdraw as to give. A pre-ticked box, a silent opt-out or a condition buried in general terms does not meet that standard.
+Article 13(1) of the ePrivacy Directive covers automated calling systems without human intervention, fax machines and electronic mail used for direct marketing. It allows these channels generally for subscribers or users who have given prior consent. Consent here takes its meaning from the GDPR: freely given, specific, informed and unambiguous, expressed by a statement or a clear affirmative action, and as easy to withdraw as to give. A pre-ticked box, a silent opt-out or a condition buried in general terms does not meet that standard.
 
 Article 13(2) of the ePrivacy Directive provides the soft opt-in for email. A person who obtains electronic contact details from a customer in the context of a sale may use them to market its own similar products or services. The customer must have received a clear and separate chance to refuse, at no cost and by a simple route, when the details were collected and on every message sent. The soft opt-in is an ePrivacy permission. It does not supply a GDPR lawful basis, so the sender still needs Article 6 and the transparency that goes with it.
 
-Article 13(3) of the ePrivacy Directive deals with other unsolicited communications for direct marketing, such as live telephone calls. It lets Member States choose between a consent rule and an opt-out register for subscribers who do not wish to be contacted. Article 13(4) of the ePrivacy Directive prohibits disguising the sender's identity and sending marketing email without a valid address for opt-out requests. Article 13(5) of the ePrivacy Directive limits paragraphs 1 and 3 to natural persons and leaves Member States to protect the interests of legal persons.
+Article 13(3) of the ePrivacy Directive deals with other unsolicited communications for direct marketing, such as live telephone calls. It lets Member States choose between a consent rule and an opt-out system for subscribers who do not wish to be contacted. Article 13(4) of the ePrivacy Directive prohibits disguising the sender's identity and sending marketing email without a valid address for opt-out requests. Article 13(5) of the ePrivacy Directive limits paragraphs 1 and 3 to natural persons and leaves Member States to protect the interests of legal persons.
 
 ## The right to object is absolute for direct marketing
 
-Article 21 has two objection routes and they work differently. Article 21(1) gives a general right to object to processing based on public task or legitimate interests, including profiling based on those bases. The controller can continue only if it shows compelling legitimate grounds that override the person's interests, rights and freedoms, or if the processing is needed for legal claims.
+Compare two routes under Article 21. The first requires grounds related to the person's particular situation. Article 21(1) gives a general right to object to processing based on public task or legitimate interests, including profiling based on those bases. The controller can continue only if it shows compelling legitimate grounds that override the person's interests, rights and freedoms, or if the processing is needed for legal claims.
 
 Article 21(2) is narrower and stronger. Where personal data are processed for direct marketing, the person can object at any time, and the objection covers profiling to the extent that it is related to that marketing. Article 21(3) then says the data shall no longer be processed for those purposes. There is no balancing exercise to run. A request to stop marketing is not a request to be persuaded.
 
@@ -70,7 +70,7 @@ Article 21(4) adds a delivery duty. No later than the first message, the control
 
 ## Channels in practice
 
-The same campaign can use different channels, and each channel has its own ePrivacy route. The table summarises the common cases.
+The table assumes individual consumers who supplied their own details. For the purchased list, check GDPR Article 14 instead. Unless an exception applies, give notice within a reasonable period of at most one month after obtaining the data, by first contact or first disclosure if earlier. Include the source and categories of data. A duty to inform gives no permission to advertise.
 
 | Channel | ePrivacy route | GDPR overlay | Check before sending |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Cairn can turn the rules into a short sequence. The order matters because a fail
 
 ## Where national law changes the answer
 
-The ePrivacy Directive leaves room for national choices. Article 13(3) of the ePrivacy Directive explicitly lets Member States pick consent or an opt-out list for live calls. Article 13(5) of the ePrivacy Directive requires protection for legal persons, which in practice produces different business-to-business rules. Some national laws add conditions to the soft opt-in, restrict email marketing to customers who bought a similar product, or require prior consent for all electronic marketing regardless of the relationship.
+For live calls, check whether national law requires consent or prohibits calls to people who have opted out. Article 13(3) requires either route to be free for the subscriber or user. A national register is one possible mechanism. For corporate addresses check local protections under Article 13(5).
 
 For a cross-border campaign, keep a small matrix of the Member States in scope, the channel rule, the source of the rule and the date checked. If the matrix has a gap, pause the segment rather than applying the home country rule everywhere. The cost of a short pause is lower than the cost of defending a campaign built on the wrong national rule.
 
@@ -108,6 +108,6 @@ This objective asks you to separate three questions: may you process the data un
 
 :::warning A purchased list is not a consent record
 
-A list vendor may describe its addresses as ready for GDPR use. That phrase does not prove who consented, to which sender, for which purposes or when. Article 7 of the GDPR requires the controller to demonstrate consent, and Article 13 of the ePrivacy Directive requires the consent to cover electronic mail marketing by your organisation. Sample the records before a campaign: the sender named, the purposes, the date and the withdrawal route. If provenance is missing, remove the segment or rebuild it with your own consent flow. A complaint to the supervisory authority costs more than a smaller list.
+Cairn cannot demonstrate consent for any of the 80,000 purchased consumer addresses. Hold them back. For each of the 40,000 past customers, verify the sale record, similarity of the offer and opportunity to refuse. Exclude anyone who objected. The figures alone cannot tell you how many emails may go out.
 
 :::

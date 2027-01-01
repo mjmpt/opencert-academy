@@ -1,0 +1,24 @@
+id: cippe-q-0148
+exam: cippe
+lang: de
+scenario: Die Sicherung eines Dialysezentrums ist verschlüsselt und vollständig. Eine Übung zeigt, dass der Behandlungsplan erst nach der nächsten Sitzung wieder verfügbar wäre. Laut Risikoanalyse wird er vorher benötigt.
+question: Welche Änderung schließt die festgestellte Lücke nach Artikel 32?
+options:
+- id: a
+  text: Mehr ältere Sicherungsstände aufbewahren.
+- id: b
+  text: Die Sicherungsschlüssel häufiger wechseln.
+- id: c
+  text: Den Export des Plans stärker beschränken.
+- id: d
+  text: Die Wiederherstellung beschleunigen und testen.
+explanation:
+  correct: Artikel 32 Absatz 1 Buchstabe c verlangt zeitnahe Wiederherstellung. Prüfen Sie erneut, ob der Plan vor der nächsten Sitzung zugänglich ist. Diese Frist ergibt sich aus der Risikoanalyse des Zentrums.
+  wrong:
+    a: Weitere Versionen verkürzen die Wiederherstellung nicht.
+    b: Der Schlüsselwechsel begrenzt Schlüsselrisiken. Die Übung zeigte ein Zeitproblem.
+    c: Exportrechte steuern Zugriffe, beheben aber die Verzögerung nicht.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

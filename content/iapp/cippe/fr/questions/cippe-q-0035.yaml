@@ -5,7 +5,7 @@ scenario: "Le portail client d'une entreprise de services publics est compromis 
 question: "Comment l'entreprise peut-elle gérer les informations manquantes dans sa notification ?"
 options:
 - id: a
-  text: "Fournir les informations dont elle dispose maintenant et communiquer les détails restants par phases sans retard injustifié supplémentaire."
+  text: "Transmettre les faits connus, puis compléter par phases sans retard injustifié supplémentaire."
 - id: b
   text: "Retarder la notification jusqu'à la fin du rapport forensique, à condition d'expliquer le retard."
 - id: c

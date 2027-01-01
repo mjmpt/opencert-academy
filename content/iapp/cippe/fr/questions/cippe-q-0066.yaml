@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Répondre dans un délai de deux semaines, car la demande est arrivée par courriel et non par écrit."
 - id: c
-  text: "Répondre sans retard injustifié et dans un délai d'un mois, avec une prolongation possible de deux mois pour les demandes complexes ou nombreuses."
+  text: "Répondre sans retard injustifié dans le mois; les demandes complexes ou nombreuses peuvent être prolongées de deux mois."
 - id: d
   text: "Répondre dans un délai d'un mois uniquement si la cliente prouve d'abord son identité par une copie de son passeport."
 explanation:

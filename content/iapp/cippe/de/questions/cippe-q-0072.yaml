@@ -1,23 +1,23 @@
 id: cippe-q-0072
 exam: cippe
 lang: de
-scenario: "Ein niederländischer Verlag sendet Abonnentendaten an einen Auftragsverarbeiter in Toronto. Der Auftragsverarbeiter plant, ein Supportteam in einem Land außerhalb des EWR die Datensätze aus der Ferne öffnen zu lassen."
-question: "Welche Aussage beschreibt die Lage nach Kapitel V für den Zugriff des Supportteams?"
+scenario: "Ein niederländischer Verlag ist für Abonnentendaten in einer Datenbank im EWR verantwortlich und unterliegt dabei der DSGVO. Er gewährt seinem Auftragsverarbeiter in Toronto bereits Fernzugriff. Nun richtet der Verlag einem rechtlich eigenständigen indischen Unternehmen, das der Dienstleister in Toronto als Unterauftragsverarbeiter einsetzt, einen eigenen Lesezugang ein."
+question: "Welche Aussage beschreibt die Lage nach Kapitel V für diesen Zugriff?"
 options:
 - id: a
-  text: "Weiterübermittlungen und Fernzugriffe aus einem Drittland müssen ebenfalls Kapitel V erfüllen."
+  text: "Der Verlag gewährt einem rechtlich selbstständigen Unterauftragsverarbeiter in einem Drittland Zugriff; Kapitel V gilt für diesen Zugriff."
 - id: b
-  text: "Kapitel V gilt nur für die erste Übermittlung nach Toronto."
+  text: "Kapitel V erfasst die erste Übermittlung nach Toronto, aber keinen späteren Zugriff durch den Dienstleister des Auftragsverarbeiters."
 - id: c
-  text: "Fernzugriff ist keine Übermittlung, weil keine Daten per Dateitransfer gesendet werden."
+  text: "Es findet kein Dateitransfer statt, daher gilt der Fernzugriff nicht als Übermittlung nach Kapitel V."
 - id: d
-  text: "Kapitel V gilt nur, wenn die Daten außerhalb des EWR gespeichert sind."
+  text: "Der Speicherort ist entscheidend; Kapitel V gilt erst, wenn die Datenbank außerhalb des EWR liegt."
 explanation:
-  correct: "Artikel 44 wendet Kapitel V auf Übermittlungen an und erfasst ausdrücklich Weiterübermittlungen aus einem Drittland an ein weiteres Drittland. Die drei kumulativen Kriterien im Leitfaden der EDSA für kleine Unternehmen umfassen die Verfügbarmachung personenbezogener Daten für eine andere Organisation außerhalb des EWR, daher liegt der Fernzugriff durch ein Supportteam in einem Drittland in Kapitel V."
+  correct: "Zu den drei Kriterien des EDSA gehört, dass ein der DSGVO unterliegender Exporteur personenbezogene Daten einem anderen Verantwortlichen oder Auftragsverarbeiter in einem Drittland zugänglich macht. Hier ist der Verlag der Exporteur und der getrennt gegründete Unterauftragsverarbeiter der Importeur. Fernzugriff genügt; die Daten müssen nicht auf einen anderen Server kopiert werden."
   wrong:
-    b: "Artikel 44 erfasst Weiterübermittlungen und die Verfügbarmachung von Daten für eine andere Organisation, nicht nur die erste Übermittlung."
-    c: "Die Kriterien der EDSA umfassen die Offenlegung durch Übermittlung oder die sonstige Verfügbarmachung personenbezogener Daten. Ein Dateitransfer ist nicht erforderlich."
-    d: "Der Speicherort ist nicht der Test. Der Zugriff auf die Daten aus einem Drittland genügt, um Kapitel V auszulösen."
+    b: "Kapitel V gilt auch, wenn ein der DSGVO unterliegender Exporteur Daten später in der Kette einem getrennten Auftragsverarbeiter in einem Drittland zugänglich macht."
+    c: "Der EDSA-Test betrifft die Verfügbarmachung von Daten für einen Importeur. Eine Dateikopie oder der Hostingort der Quelldatenbank ist dafür unerheblich."
+    d: "Die Speicherung im EWR schließt eine Offenlegung an einen eigenständigen Empfänger in Indien nicht aus. Das indische Unternehmen kann die Daten bereits lesen."
 review:
   expert: { by: "Hermes German technical review AI", date: "2027-01-01" }
   second: { by: "Hermes German editorial review AI", date: "2027-01-01" }

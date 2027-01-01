@@ -12,7 +12,7 @@ status: published
 
 :::brief Une notification de violation manquante chez un prestataire de paie
 
-Un prestataire de paie de Francfort découvre qu'un compartiment de stockage mal configuré a exposé 12,000 dossiers d'employés pendant 19 jours. L'équipe informatique ferme le compartiment et prévient le responsable de la réponse aux incidents, mais le rapport n'atteint jamais le conseil de direction ni l'autorité de contrôle. Quatre mois plus tard, un journaliste demande au prestataire de réagir. L'autorité ouvre une enquête. Le conseil pose trois questions : que peut ordonner l'autorité, quelle est l'amende maximale, et les employés concernés peuvent-ils aussi demander réparation ?
+Un prestataire de paie de Francfort est responsable du traitement des dossiers de son personnel. Le chiffre d’affaires mondial de l’entreprise a atteint 550 millions d’euros lors de l’exercice précédent. Une erreur de stockage a exposé 12 000 dossiers pendant 19 jours. Dès la découverte, l’équipe a fermé l’accès et constaté un risque pour les salariés. Elle n’a jamais notifié la violation à l’autorité de contrôle. Quatre mois plus tard, un journaliste a alerté l’autorité, qui a ouvert une enquête. Que peut-elle ordonner ? Quel est le plafond pour le défaut de notification ? Les salariés peuvent-ils demander réparation ?
 
 :::
 
@@ -20,19 +20,19 @@ Un prestataire de paie de Francfort découvre qu'un compartiment de stockage mal
 
 La sanction ne commence ni ne s'arrête à une amende. Une affaire peut arriver par une plainte au titre de l'article 77, par une enquête propre à l'autorité ou par une notification de violation. La page de la Commission destinée aux entreprises traite l'application des règles et les sanctions comme un sujet parmi les obligations des entreprises et des organismes, à côté des violations de données. Une autorité peut enquêter, ordonner des changements, interdire un traitement et exiger des notifications avant de fixer une amende.
 
-L'article 77 permet à une personne concernée de déposer une plainte auprès d'une autorité de contrôle, en particulier dans l'État membre où elle réside, travaille ou estime que la violation a eu lieu. L'article 78 prévoit un recours juridictionnel contre une autorité de contrôle. L'article 79 prévoit un recours juridictionnel contre un responsable du traitement ou un sous-traitant. L'article 82 traite de la réparation. L'article 83 fixe les conditions des amendes administratives, et l'article 84 renvoie les autres sanctions au droit national.
+L'article 77 permet à une personne concernée de déposer une plainte auprès d'une autorité de contrôle, en particulier dans l'État membre de sa résidence habituelle, de son lieu de travail ou du lieu où la violation alléguée a eu lieu. L'article 78 prévoit un recours juridictionnel contre une autorité de contrôle. L'article 79 prévoit un recours juridictionnel contre un responsable du traitement ou un sous-traitant. L'article 82 traite de la réparation. L'article 83 fixe les conditions des amendes administratives, et l'article 84 renvoie les autres sanctions au droit national.
 
 ## Ce que l'autorité peut réellement faire au titre de l'article 58
 
 La leçon 4C présente les trois familles de pouvoirs de l'article 58 : les pouvoirs d'enquête de l'article 58(1), les pouvoirs correctifs de l'article 58(2) et les pouvoirs d'autorisation et de conseil de l'article 58(3). Pour un examen de sanction, la famille des pouvoirs correctifs compte le plus, car ses injonctions et ses amendes changent ce qu'une organisation peut faire.
 
-Deux points façonnent l'analyse de l'exposition. Une amende peut être infligée en plus ou à la place d'autres mesures correctives au titre de l'article 58(2)(i). Et un défaut de conformité à une injonction de l'article 58(2), ou un refus d'accorder l'accès exigé par l'article 58(1), peut lui-même relever du niveau supérieur d'amende au titre de l'article 83(5)(e) et de l'article 83(6). Une organisation qui accepte une injonction de mise en conformité mais manque le délai peut passer du niveau inférieur au niveau supérieur sans nouvelle violation de traitement.
+Selon l’article 58(2)(i), une amende peut compléter ou remplacer d’autres mesures correctrices. Refuser l’accès exigé par l’article 58(1) peut relever du niveau supérieur en vertu de l’article 83(5)(e). Ne pas respecter une injonction de l’article 58(2) peut aussi relever du niveau supérieur selon les articles 83(5)(e) et 83(6), même si la violation initiale relevait du niveau inférieur.
 
 L'article 58(4) exige des garanties appropriées, dont un recours juridictionnel effectif et le respect de la procédure régulière.
 
 ## Article 83 : deux niveaux et le test du montant le plus élevé
 
-L'article 83(1) exige que les amendes soient effectives, proportionnées et dissuasives dans chaque cas. L'article 83(2) fixe les facteurs permettant de décider s'il faut infliger une amende et quel montant retenir. Les plafonds sont répartis en deux niveaux.
+L'article 83(1) exige que les amendes soient effectives, proportionnées et dissuasives dans chaque cas. L'article 83(2) fixe les facteurs permettant de décider s'il faut infliger une amende et quel montant retenir. Les plafonds sont répartis en deux niveaux. La Cour de justice a précisé qu'une amende au titre de l'article 83 ne peut être infligée à un responsable du traitement que si sa violation a été commise intentionnellement ou par négligence. Cette condition de faute est distincte des facteurs servant à fixer le montant (affaires C-683/21 et C-807/21).
 
 | Niveau | Plafond | Principales violations |
 |---|---|---|
@@ -40,11 +40,11 @@ L'article 83(1) exige que les amendes soient effectives, proportionnées et diss
 | Niveau supérieur, article 83(5) | 20 millions d'EUR ou 4 pour cent du chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, le montant le plus élevé étant retenu | Principes et consentement au titre des articles 5, 6, 7 et 9 ; droits des personnes concernées au titre des articles 12 à 22 ; transferts au titre des articles 44 à 49 ; obligations du droit national adoptées au titre du chapitre IX ; non-conformité à une injonction de l'article 58(2) ou refus d'accès au titre de l'article 58(1) |
 | Non-conformité à une injonction, article 83(6) | Niveau supérieur | Non-conformité à une injonction de l'autorité de contrôle au titre de l'article 58(2) |
 
-Le chiffre d'affaires retenu est le chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, et non le revenu de la filiale locale. L'autorité retient le montant le plus élevé, entre le montant fixe et le pourcentage.
+Le chiffre d'affaires retenu est le chiffre d'affaires mondial annuel total de l'entreprise pour l'exercice précédent, et pas seulement celui d'une filiale locale. Lorsque le destinataire appartient à une entreprise au sens du droit de la concurrence de l'Union, le chiffre d'affaires pertinent peut inclure l'ensemble du groupe. La Cour de justice a confirmé cette interprétation dans les affaires C-683/21 et C-807/21. L'autorité retient le montant le plus élevé, entre le montant fixe et le pourcentage.
 
 | Organisation | Chiffre d'affaires mondial | 2 pour cent | Plafond du niveau inférieur | 4 pour cent | Plafond du niveau supérieur |
 |---|---|---|---|---|---|
-| Petit éditeur de logiciels | 4 millions d'EUR | 80,000 EUR | 10 millions d'EUR | 160,000 EUR | 20 millions d'EUR |
+| Petit éditeur de logiciels | 4 millions d'EUR | 80 000 EUR | 10 millions d'EUR | 160 000 EUR | 20 millions d'EUR |
 | Détaillant de taille moyenne | 50 millions d'EUR | 1 million d'EUR | 10 millions d'EUR | 2 millions d'EUR | 20 millions d'EUR |
 | Grand assureur | 600 millions d'EUR | 12 millions d'EUR | 12 millions d'EUR | 24 millions d'EUR | 24 millions d'EUR |
 
@@ -68,7 +68,7 @@ L'autorité tient dûment compte des facteurs suivants :
 10. L'adhésion à des codes de conduite approuvés au titre de l'article 40 ou à des mécanismes de certification approuvés au titre de l'article 42.
 11. Tout autre facteur aggravant ou atténuant, comme l'avantage financier tiré ou les pertes évitées.
 
-Le prestataire de paie est mal placé au regard de deux facteurs. La violation est apparue par un journaliste plutôt que par une notification, ce qui pèse au titre du facteur 8, et la coopération après les faits est limitée.
+Le signalement du journaliste relève du facteur 8. Fermer l’accès peut atténuer le dommage au titre du facteur 3. Rien n’indique comment le prestataire a coopéré avec les enquêteurs. Laissez le facteur 6 en suspens.
 
 ## Autres sanctions au titre de l'article 84
 
@@ -99,7 +99,7 @@ Une autorité peut interdire un traitement, ordonner la notification d'une viola
 ## Application du cadre au dossier de paie
 
 1. Confirmez l'autorité compétente. Un prestataire de Francfort est contrôlé par l'autorité allemande pour ses traitements nationaux. Si son traitement est transfrontalier, vérifiez d'abord les règles de l'autorité chef de file de l'article 56.
-2. Identifiez l'obligation violée. Un défaut de notification d'une violation dans un délai de 72 heures engage l'article 33, qui figure dans la liste du niveau inférieur de l'article 83(4). La défaillance de sécurité de l'article 32 figure aussi dans cette liste.
+2. L’article 33 impose ici une notification sans retard injustifié et si possible dans les 72 heures suivant la prise de connaissance. Notifiez dès maintenant et motivez le retard. Évaluez séparément les mesures de sécurité selon l’article 32. L’exposition seule ne prouve pas leur insuffisance. Les deux obligations relèvent de l’article 83(4).
 3. Recherchez un déclencheur du niveau supérieur. Si le prestataire a ignoré une injonction de l'autorité, l'article 83(5)(e) et l'article 83(6) font passer l'exposition au niveau supérieur.
 4. Appliquez le plafond de l'article 83(3). Si plusieurs dispositions ont été violées dans des opérations liées, le total ne peut dépasser la violation la plus grave.
 5. Pesez les facteurs de l'article 83(2), y compris la manière dont l'autorité a appris l'incident et le niveau de coopération.
@@ -112,6 +112,6 @@ Une autorité peut interdire un traitement, ordonner la notification d'une viola
 
 :::exam-lens Niveau, facteur et juridiction
 
-Cet objectif vous demande de classer une violation dans le bon niveau d'amende, d'appliquer le test du montant le plus élevé et de séparer la sanction administrative des recours privés. Les confusions courantes consistent à additionner les plafonds des deux niveaux, à traiter les chiffres de 2 pour cent et 4 pour cent comme des solutions de remplacement des montants fixes plutôt que comme un test du montant le plus élevé, à placer un défaut de notification de violation au niveau supérieur alors que l'article 33 figure dans l'article 83(4), et à traiter une plainte de l'article 77 comme une demande de réparation. Un scénario peut vous demander quel niveau s'applique à une défaillance précise, quel est le plafond pour un chiffre d'affaires donné ou quel organe connaît de quel recours.
+Pour le défaut de notification, 2 % de 550 millions d’euros donnent 11 millions. Ce montant dépasse les 10 millions fixes. Le plafond est donc de 11 millions d’euros. Rien n’indique qu’une injonction ait été ignorée. L’autorité doit établir une faute intentionnelle ou une négligence pour infliger une amende. Un salarié qui demande réparation doit démontrer séparément un préjudice causé par une violation.
 
 :::

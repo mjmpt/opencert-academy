@@ -1,11 +1,11 @@
 id: cippe-q-0112
 exam: cippe
 lang: de
-scenario: "Ein Fitnessstudio installiert Kameras, die den Freihantelbereich abdecken. Das einzige Schild steht im Korridor hinter dem Drehkreuz, und der Mitgliedsvertrag erwähnt Sicherheitskameras allgemein."
+scenario: "Ein Fitnessstudio installiert Kameras, die den Freihantelbereich abdecken. Das einzige Schild steht hinter dem Drehkreuz im überwachten Bereich. Der Mitgliedsvertrag erwähnt Kameras nur allgemein."
 question: "Was ist die wichtigste Transparenzmaßnahme für das Kamerasystem?"
 options:
 - id: a
-  text: "Einen klaren Hinweis vor dem überwachten Bereich anzeigen, mit Verantwortlichem, Zweck, Kontakt und Rechten."
+  text: "Vor dem Eintritt Verantwortlichen, Zweck, Kontakt und bestehende Rechte nennen, mit Link zum vollständigen Hinweis."
 - id: b
   text: "Ein zweites kleines Schild am hinteren Ende des Fitnessstudios anbringen, damit Mitglieder, die danach suchen, denselben Text finden."
 - id: c
@@ -13,7 +13,7 @@ options:
 - id: d
   text: "Sich auf den Mitgliedsvertrag verlassen, weil er Sicherheitskameras bereits allgemein erwähnt."
 explanation:
-  correct: "Menschen müssen wissen, dass sie einen überwachten Bereich betreten, bevor die Kamera sie sieht. Ein klares Schild am Eingang mit Verantwortlichem, Zweck, Kontakt und Rechten, verknüpft mit dem vollständigen Hinweis, erfüllt den Transparenzgrundsatz."
+  correct: "Der Hinweis muss vor dem Eintritt erscheinen. Die erste Ebene nennt Verantwortlichen, Zweck und Kontakt, weist auf die Rechte hin und verlinkt den vollständigen Artikel-13-Hinweis."
   wrong:
     b: "Ein zweites Schild im Fitnessstudio kommt zu spät und enthält weiterhin nicht die Informationen, die Menschen vor dem Betreten brauchen. Ort und Inhalt zählen beide."
     c: "Ein Website-Hinweis ist nicht an dem Punkt sichtbar, an dem Menschen über das Betreten entscheiden. Eine Beschilderung am Eingang bleibt erforderlich."

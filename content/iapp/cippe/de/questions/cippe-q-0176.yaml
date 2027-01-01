@@ -1,0 +1,24 @@
+id: cippe-q-0176
+exam: cippe
+lang: de
+scenario: Zwei nationale Behörden untersuchen eine soziale Plattform, deren Verarbeitung Menschen in beiden Ländern betrifft. Eine Behörde schlägt vor, dass Mitarbeitende beider Behörden an derselben Untersuchung teilnehmen.
+question: Erlaubt Artikel 62 diese Zusammenarbeit?
+options:
+- id: a
+  text: Nein. Jede Behörde muss ohne Personal der anderen getrennt ermitteln.
+- id: b
+  text: Nein. Nur der Europäische Datenschutzausschuss darf grenzüberschreitend ermitteln.
+- id: c
+  text: Ja, aber nur mit Zustimmung des Verantwortlichen zur gemeinsamen Maßnahme.
+- id: d
+  text: Ja. Beide Behörden dürfen Personal für gemeinsame Ermittlungen einsetzen.
+explanation:
+  correct: Artikel 62 Absatz 1 erlaubt angemessene gemeinsame Maßnahmen, darunter Ermittlungen und Durchsetzung mit Mitgliedern oder Personal anderer Mitgliedstaaten.
+  wrong:
+    a: Artikel 62 erlaubt ausdrücklich gemeinsame Maßnahmen; getrennte Ermittlungen sind nicht die einzige Form.
+    b: Der Ausschuss hat eine Kohärenzaufgabe; Artikel 62 weist gemeinsame Maßnahmen den Aufsichtsbehörden zu.
+    c: Artikel 62 macht die Zustimmung des Verantwortlichen nicht zur Voraussetzung der Behördenkooperation.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

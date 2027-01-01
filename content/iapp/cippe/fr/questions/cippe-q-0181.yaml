@@ -1,0 +1,24 @@
+id: cippe-q-0181
+exam: cippe
+lang: fr
+scenario: Un éditeur prépare son premier courriel promotionnel licite à une abonnée. Le droit d’opposition à la prospection n’a jamais été mis en évidence. Une politique générale accessible par lien le mentionne parmi d’autres clauses.
+question: Comment présenter ce droit au titre de l’article 21, paragraphe 4 ?
+options:
+- id: a
+  text: Conserver la mention actuelle dans les conditions générales.
+- id: b
+  text: L’expliquer dans le prochain avis de renouvellement annuel.
+- id: c
+  text: L’indiquer lors de la première réclamation de l’abonnée.
+- id: d
+  text: Le signaler clairement à part dès le premier message.
+explanation:
+  correct: L’article 21, paragraphe 4, exige une information claire et distincte au plus tard au premier contact. Réservez un espace visible à la procédure d’opposition.
+  wrong:
+    a: Une mention noyée dans les clauses manque de visibilité distincte.
+    b: Le renouvellement intervient après la première communication.
+    c: L’expéditeur doit agir sans attendre de réclamation.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

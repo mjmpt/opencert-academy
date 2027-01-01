@@ -5,7 +5,7 @@ scenario: "Une agence de voyages mène une campagne programmatique sur un site d
 question: "Où la chaîne de consentement se rompt-elle dans ce scénario ?"
 options:
 - id: a
-  text: "Le consentement ne couvrait que le site, pas les fournisseurs de l'agence ni les destinataires supplémentaires, de sorte que le partage ultérieur manque de base valable."
+  text: "Le consentement couvrait la finalité indiquée par le site, pas les fournisseurs de l'agence ni les autres destinataires ; il n'autorise pas ces communications."
 - id: b
   text: "Le site d'actualités avait besoin d'un contrat écrit de traitement des données avec l'agence avant que la bannière puisse demander aux visiteurs leur consentement à la publicité."
 - id: c
@@ -13,10 +13,10 @@ options:
 - id: d
   text: "Les préférences de vacances déduites des visiteurs deviennent des données anonymes dès qu'elles quittent le domaine propre du site d'actualités."
 explanation:
-  correct: "Le consentement doit être spécifique et éclairé sur les finalités et les destinataires concernés. La bannière ne couvrait que les cookies propres au site d'actualités, de sorte que les fournisseurs de l'agence et les deux destinataires non listés n'avaient pas de consentement valable pour le stockage, l'accès ou le partage ultérieur des données liées au cookie."
+  correct: "Le consentement doit être spécifique et éclairé sur les finalités et les destinataires concernés. La bannière couvrait uniquement la publicité propre au site d'actualités, pas les fournisseurs de l'agence ni les deux destinataires non listés. Le consentement requis par l'article 5, paragraphe 3 pour le stockage ou l'accès non essentiel sur un appareil se distingue de la base juridique et de l'information exigées par le RGPD pour le profilage et le partage des données liées."
   wrong:
     b: "Un contrat de traitement entre le site et l'agence est une bonne pratique, mais ce n'est pas ce qui rend le consentement de la bannière valable ou invalide dans ce scénario."
-    c: "Les intérêts légitimes ne remplacent pas l'exigence de consentement de l'article 5, paragraphe 3 pour un accès non essentiel à l'équipement, et le consentement du site ne couvre pas des fournisseurs sans lien."
+    c: "Les intérêts légitimes ne remplacent pas le consentement de l'article 5, paragraphe 3 pour un stockage ou un accès non essentiel sur l'appareil. Le consentement du site ne s'étend pas non plus aux fournisseurs sans lien."
     d: "Les préférences déduites liées à un identifiant de cookie restent des données à caractère personnel. Quitter le domaine du site ne les anonymise pas."
 review:
   expert: { by: "Hermes French technical review AI", date: "2027-01-01" }

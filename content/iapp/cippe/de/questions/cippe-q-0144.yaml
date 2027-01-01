@@ -1,0 +1,24 @@
+id: cippe-q-0144
+exam: cippe
+lang: de
+scenario: Ein Auftragsverarbeiter speichert Personaldaten für die Lohnabrechnung. Vor dem Einsatz eines Analysemodells beginnt der Verantwortliche eine DSFA und fragt den Dienstleister nach Zugriffen und Lieferantenkontrollen.
+question: Was muss der Auftragsverarbeiter nach Artikel 28 Absatz 3 Buchstabe f tun?
+options:
+- id: a
+  text: Mit verfügbaren Angaben bei den Pflichten aus den Artikeln 32 bis 36 helfen.
+- id: b
+  text: Die Folgenabschätzung selbst durchführen und genehmigen, weil er die Daten hostet und das Modell betreibt.
+- id: c
+  text: Unterstützung ablehnen, bis der Verantwortliche alle angefragten Sicherheitsdetails veröffentlicht hat.
+- id: d
+  text: Die Folgenabschätzung durch ein gültiges Sicherheitszertifikat des Auftragsverarbeiters ersetzen.
+explanation:
+  correct: Artikel 28 Absatz 3 Buchstabe f verpflichtet den Auftragsverarbeiter, den Verantwortlichen bei Pflichten aus den Artikeln 32 bis 36 zu unterstützen, unter Berücksichtigung der Verarbeitung und verfügbarer Informationen. Der Verantwortliche bleibt für Entscheidung und Dokumentation seiner Folgenabschätzung zuständig.
+  wrong:
+    b: Der Vertrag muss Unterstützung vorsehen, überträgt aber nicht die Rechenschaftspflicht des Verantwortlichen.
+    c: Die Unterstützung richtet sich nach Verarbeitung und verfügbaren Informationen, nicht nach deren vorheriger Veröffentlichung.
+    d: Das Zertifikat bewertet nicht die konkreten Folgen dieses Modells für die Beschäftigten.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

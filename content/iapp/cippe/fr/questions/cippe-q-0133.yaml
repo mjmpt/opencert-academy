@@ -1,0 +1,24 @@
+id: cippe-q-0133
+exam: cippe
+lang: fr
+scenario: Une association souhaite informer l’institution de l’Union élue directement avant un vote sur la protection de la vie privée numérique.
+question: Quelle institution correspond à cette description ?
+options:
+- id: a
+  text: La Commission européenne.
+- id: b
+  text: Le Conseil européen.
+- id: c
+  text: Le Conseil de l’Union européenne.
+- id: d
+  text: Le Parlement européen.
+explanation:
+  correct: L’article 14 du TUE prévoit l’élection directe du Parlement. Ses membres représentent les citoyens dans la procédure législative.
+  wrong:
+    a: Les commissaires entrent en fonction par une procédure de nomination.
+    b: Le Conseil européen réunit les dirigeants nationaux.
+    c: Les gouvernements nationaux envoient des représentants ministériels au Conseil.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

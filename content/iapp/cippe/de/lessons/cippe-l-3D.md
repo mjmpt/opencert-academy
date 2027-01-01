@@ -12,7 +12,7 @@ status: published
 
 :::brief Eine Lohnmigration in Lissabon
 
-Mercado Sul ist eine portugiesische Supermarktgruppe mit 4.200 Beschäftigten. Das Lohnteam plant, den monatlichen Lohnlauf an ein Shared Service Center in Manila zu verlagern. Der Vertrag des Anbieters besagt, dass die Plattform auf den Philippinen gehostet wird, mit Supportpersonal in den Vereinigten Staaten und Sicherungen in Irland. Die Personalleitung fragt, ob die Kopie in Irland die Frage klärt. Die Datenschutzleitung erklärt, dass die Übermittlungsfrage bei dem beginnt, wer die Daten erhält und wo, dass Irland im EWR liegt und dass die Philippinen und die Vereinigten Staaten jeweils einen Weg nach Kapitel V brauchen, bevor der erste Datensatz einer beschäftigten Person übermittelt wird.
+Mercado Sul ist eine portugiesische Supermarktgruppe mit 4.200 Beschäftigten. Das Lohnteam plant, den monatlichen Lohnlauf an ein Shared Service Center in Manila zu verlagern. Der Vertrag des Anbieters besagt, dass die Plattform auf den Philippinen gehostet wird, mit Supportpersonal in den Vereinigten Staaten und Sicherungen in Irland. Die Personalleitung fragt, ob die Kopie in Irland die Frage klärt. Die Datenschutzleitung erklärt, dass die Übermittlungsprüfung die Rechtsperson bestimmen muss, die die Daten erhält, und wo sie niedergelassen ist. Liegt der Plattformbetreiber oder ein anderer Empfänger auf den Philippinen, ist vor dem Zugriff ein Weg nach Kapitel V nötig. Der Supportzugriff aus den Vereinigten Staaten erfordert nur dann eine gesonderte Prüfung, wenn eine eigene US-Organisation die Daten erhält; Beschäftigte derselben Rechtsperson, die von den USA aus zugreifen, begründen nach den drei Kriterien der EDSA keine zweite Übermittlung, auch wenn der Zugriffsstandort für die Risiko- und Sicherheitsbewertung relevant bleibt.
 
 :::
 
@@ -30,7 +30,7 @@ Die DSGVO definiert den Begriff der Übermittlung nicht. Die EDSA hat drei kumul
 2. Dieser Verantwortliche oder Auftragsverarbeiter gibt personenbezogene Daten an eine andere Organisation weiter oder ermöglicht dieser Organisation sonst den Zugriff darauf.
 3. Diese andere Organisation sitzt in einem Land außerhalb des EWR oder ist eine internationale Organisation.
 
-Alle drei müssen vorliegen. Ein Auftragsverarbeiter in Frankfurt ist keine Übermittlung. Ein Support-Engineer auf den Philippinen, der ein Ticket mit Beschäftigtendaten öffnen kann, ist eine Übermittlung, auch wenn keine Datei gesendet wird, weil die Daten einer anderen Organisation verfügbar gemacht werden. Der EWR ist für diesen Zweck die EU plus Island, Liechtenstein und Norwegen.
+Alle drei müssen vorliegen. Ein Auftragsverarbeiter in Frankfurt ist keine Übermittlung. Ein Support-Engineer auf den Philippinen, der ein Ticket mit Beschäftigtendaten öffnen kann, ist eine Übermittlung, auch wenn keine Datei gesendet wird, weil die Daten einer anderen Organisation verfügbar gemacht werden. Der Zugriff von Beschäftigten derselben Rechtsperson aus einem Drittland erfüllt das Kriterium einer anderen Organisation für sich genommen nicht und ist nach diesem Test daher keine zweite Übermittlung. Der Zugriffsstandort bleibt für Sicherheit und Risikobewertung relevant. Der EWR ist für diesen Zweck die EU plus Island, Liechtenstein und Norwegen.
 
 ## Angemessenheit nach Artikel 45
 
@@ -65,7 +65,7 @@ Die Angemessenheit beseitigt außerdem die Notwendigkeit, für jede Beziehung ei
 
 1. Empfänger und Standorte abbilden. Lohndaten gehen an die Plattform auf den Philippinen, können von Supportpersonal in den Vereinigten Staaten abgerufen werden und werden in Irland gesichert. Irland liegt im EWR und wirft keine Frage nach Kapitel V auf.
 2. Die Philippinen prüfen. Gibt es einen Angemessenheitsbeschluss? Die Liste der Kommission enthält sie nicht, also ist Artikel 45 nicht verfügbar.
-3. Die Vereinigten Staaten prüfen. Ist der Anbieter eine kommerzielle Organisation, die am EU-US Data Privacy Framework teilnimmt? Wenn ja, deckt der Angemessenheitsbeschluss diesen Empfänger; wenn nein, braucht der Supportzugriff einen anderen Weg.
+3. Die Rechtsperson bestimmen, die aus den Vereinigten Staaten auf die Daten zugreift oder sie erhält. Ist eine eigenständige US-Tochtergesellschaft Importeurin und nimmt sie am EU-US Data Privacy Framework teil, deckt der Angemessenheitsbeschluss diesen Empfänger. Wird der US-Support von Beschäftigten desselben philippinischen Empfängers erbracht, begründet deren Standort allein keine weitere Übermittlung; bewerten Sie dennoch den Zugriffsstandort sowie die geltenden rechtlichen und sicherheitsbezogenen Risiken.
 4. Ein Instrument für die Philippinen wählen. Standardvertragsklauseln zwischen Mercado Sul und dem Anbieter sind der übliche Weg, mit einer Transfer-Folgenabschätzung und allen ergänzenden Maßnahmen, die die Bewertung als nötig zeigt.
 5. Bestätigen, dass der Auftragsverarbeitungsvertrag nach Artikel 28 denselben Fluss abdeckt und dass Sicherheitsmaßnahmen und Speicherdauer zum Lohnzweck passen.
 6. Die Entscheidung im Verzeichnis der Verarbeitungstätigkeiten und im Übermittlungsinventar festhalten und überprüfen, wenn der Anbieter das Hosting ändert oder sich die Angemessenheitsliste ändert.

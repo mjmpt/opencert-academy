@@ -11,7 +11,7 @@ options:
 - id: c
   text: "Envoyer l’évaluation au comité d’entreprise et demander à celui-ci de trancher le litige au nom de l’employeur."
 - id: d
-  text: "Limiter le traitement de l’évaluation pendant la vérification d’exactitude, en conservant les données mais en bloquant leur usage ordinaire."
+  text: "Restreindre l'usage de l'évaluation pendant la vérification, tout en conservant les données."
 explanation:
   correct: "L’article 18, paragraphe 1, point a), permet à la personne d’obtenir la limitation tant que l’exactitude des données est contestée. Pendant la limitation, l’article 18, paragraphe 2, autorise la conservation mais limite les autres traitements; l’employeur devrait donc marquer l’évaluation et bloquer son usage ordinaire jusqu’à la fin de la vérification."
   wrong:

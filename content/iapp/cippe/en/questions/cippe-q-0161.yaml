@@ -1,0 +1,38 @@
+id: cippe-q-0161
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3B
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A tenant asks a removal firm for a binding quote. It needs both street addresses to calculate travel distance and check vehicle access. No booking exists yet.
+question: Which fact supports Article 6(1)(b) for this calculation?
+options:
+- id: a
+  text: The firm routinely prepares forecasts for its fleet.
+- id: b
+  text: The addresses appear in a public street directory.
+- id: c
+  text: The tenant requested a step needed for the quote.
+- id: d
+  text: The firm expects the tenant to accept its offer.
+answer:
+- c
+explanation:
+  correct: Article 6(1)(b) covers necessary steps requested by the person before a contract. The two addresses serve that specific request.
+  wrong:
+    a: Internal planning is a separate business purpose.
+    b: Public availability does not establish contractual necessity.
+    d: The prospect of a sale alone does not establish necessity.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 6(1)(b) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - prior to entering into a contract
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

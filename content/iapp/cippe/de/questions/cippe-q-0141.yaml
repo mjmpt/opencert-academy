@@ -1,0 +1,24 @@
+id: cippe-q-0141
+exam: cippe
+lang: de
+scenario: Eine Person stellt ihr Profil öffentlich und veröffentlicht dort ihre eigenen politischen Ansichten. Eine Kampagne will den Beitrag zur Bildung eines Werbesegments nutzen.
+question: Was kann die Kampagne aus Artikel 9 Absatz 2 Buchstabe e ableiten?
+options:
+- id: a
+  text: Alle online auffindbaren Informationen gelten als von der betroffenen Person öffentlich gemacht.
+- id: b
+  text: Diese Bedingung macht eine eigene Rechtsgrundlage nach Artikel 6 überflüssig.
+- id: c
+  text: Eine bewusste öffentliche Mitteilung kann genügen. Andere Pflichten bleiben.
+- id: d
+  text: Die öffentliche Profileinstellung der Plattform gilt als Einwilligung der betroffenen Person.
+explanation:
+  correct: Artikel 9 Absatz 2 Buchstabe e betrifft Daten, die die betroffene Person offensichtlich öffentlich gemacht hat. Ein öffentlicher Beitrag kann diese Bedingung erfüllen, wenn die Person ihn klar selbst veröffentlicht hat. Die Kampagne braucht dennoch eine Grundlage nach Artikel 6 und muss die übrigen DSGVO-Pflichten erfüllen.
+  wrong:
+    a: Von einer anderen Quelle veröffentlichte Informationen wurden nicht automatisch von der betroffenen Person öffentlich gemacht.
+    b: Artikel 9 Absatz 2 Buchstabe e ist eine Bedingung für besondere Kategorien, keine Grundlage nach Artikel 6.
+    d: Entscheidend ist die Handlung der betroffenen Person. Die Profileinstellung der Plattform ist keine Einwilligung.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

@@ -1,0 +1,38 @@
+id: cippe-q-0170
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-3D
+type: single
+difficulty_target: hard
+origin: ai-draft
+scenario: A private exporter has verified every condition for the last-resort compelling legitimate interests transfer under Article 49(1). It has recorded the assessment and safeguards. Its ordinary notice omits this exceptional transfer.
+question: What additional communication does this route require?
+options:
+- id: a
+  text: Inform only the supervisory authority and retain the assessment for any individual requests.
+- id: b
+  text: Tell only affected people about the transfer and its justification.
+- id: c
+  text: Ask the importer to include the transfer in its next annual report.
+- id: d
+  text: Inform the authority and tell people about the transfer and compelling interests.
+answer:
+- d
+explanation:
+  correct: Article 49(1) requires the controller to inform the supervisory authority of the transfer. People must also be told about that transfer and the compelling interests pursued.
+  wrong:
+    a: Keeping the assessment for requests does not meet the duty to inform individuals.
+    b: This leaves the supervisory authority uninformed.
+    c: An importer’s annual report cannot discharge the exporter’s duties.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 49(1) (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - inform the supervisory authority of the transfer
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

@@ -1,0 +1,38 @@
+id: cippe-q-0153
+exam: cippe
+lang: en
+exam_version: body of knowledge 1.3.3 effective 2025-09-01
+objective_ids:
+- cippe-2C
+type: single
+difficulty_target: medium
+origin: ai-draft
+scenario: A wholesaler corrects a sole trader’s address under Article 16. Two couriers received the old address. Both are easy to contact and the trader asks which firms received it.
+question: What must the wholesaler do under Article 19?
+options:
+- id: a
+  text: Wait for each courier to request an address update.
+- id: b
+  text: Notify both couriers and identify them to the trader.
+- id: c
+  text: Name the couriers but leave notification to the trader.
+- id: d
+  text: Notify only the courier handling the next shipment.
+answer:
+- b
+explanation:
+  correct: Article 19 requires communicating the correction to each recipient unless impossible or disproportionate. The trader also requested their identities.
+  wrong:
+    a: The duty follows rectification without waiting for the recipients to ask.
+    c: The controller remains responsible for communicating the correction.
+    d: Both received the old data, irrespective of future deliveries.
+sources:
+- url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  title: GDPR, Article 19 (EUR-Lex)
+  checked: '2027-01-01'
+  expect:
+  - inform the data subject about those recipients
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer A", date: "2027-01-01" }
+status: published

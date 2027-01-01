@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Une nouvelle décision d'adéquation couvrant le secteur du sous-traitant."
 - id: c
-  text: "Des engagements contraignants et exécutoires du sous-traitant d'appliquer les garanties."
+  text: "Des engagements contraignants et exécutoires du sous-traitant pour appliquer les garanties."
 - id: d
   text: "Le consentement de chaque client au transfert, renouvelé chaque année."
 explanation:

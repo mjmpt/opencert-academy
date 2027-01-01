@@ -9,7 +9,7 @@ options:
 - id: b
   text: "La première copie peut donner lieu à des frais raisonnables, et toute copie supplémentaire demandée par la cliente doit aussi être fournie gratuitement."
 - id: c
-  text: "La première copie est gratuite, les copies supplémentaires peuvent donner lieu à des frais raisonnables, et la réponse devrait utiliser une forme électronique couramment utilisée."
+  text: "La première copie est gratuite; des frais raisonnables peuvent viser les suivantes, fournies dans un format électronique courant."
 - id: d
   text: "Le fournisseur peut facturer des frais administratifs pour la première copie dès que la demande arrive par courriel plutôt que par son formulaire en ligne."
 explanation:

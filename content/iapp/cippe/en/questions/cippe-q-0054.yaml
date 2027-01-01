@@ -17,11 +17,11 @@ options:
 - id: c
   text: "The sharing needs only a legitimate interests assessment because the school has a commercial interest in partner offers alongside its courses."
 - id: d
-  text: "The sharing is a further purpose that is not compatible with the original purpose, so it needs explicit consent or another legal route."
+  text: "Because the purposes are incompatible, the school needs consent or a specific law authorising this further use."
 answer:
 - d
 explanation:
-  correct: "The Commission's guidance asks whether a new purpose is compatible with the original one, looking at the link, the context, the data and the consequences. Passing enrolment records to a travel company for its own holiday sales is a distant purpose that students would not expect from a language course. The teaching contract does not cover it, so the school needs a fresh basis, such as consent or another lawful route."
+  correct: "Article 6(4) requires a compatibility assessment for further processing. These records are passed to a travel company for its own holiday sales, a purpose students would not expect from a language course. Since the purposes are incompatible, the school needs the students' consent or a specific Union or Member State law authorising the use. A generic legitimate interests basis does not cure the incompatibility."
   wrong:
     a: "Travel may be related to study abroad, but the school is not providing that service under the teaching contract. The new commercial purpose is not compatible."
     b: "Pseudonymisation reduces risk but does not change the purpose of the sharing or provide a basis for it."

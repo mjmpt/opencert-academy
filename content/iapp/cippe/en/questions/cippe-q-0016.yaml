@@ -15,7 +15,7 @@ options:
 - id: b
   text: "It is pseudonymised data and falls outside the GDPR until a full name is added to the record."
 - id: c
-  text: "It is personal data because the loyalty number and partial details can identify a customer."
+  text: "It is personal data because the loyalty number and partial details can identify someone."
 - id: d
   text: "It is special category data because it records a customer's spending habits."
 answer:

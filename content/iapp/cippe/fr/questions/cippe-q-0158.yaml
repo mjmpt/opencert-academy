@@ -1,0 +1,24 @@
+id: cippe-q-0158
+exam: cippe
+lang: fr
+scenario: Une coopérative constate que l’import a interverti les adresses de livraison actuelles de deux membres. Les expéditions de ce soir utilisent ce fichier. Les commandes signées indiquent les bonnes adresses.
+question: Quelle mesure applique le principe d’exactitude ?
+options:
+- id: a
+  text: Signaler les deux adresses pour le rapprochement mensuel.
+- id: b
+  text: Rectifier aussitôt les deux adresses et contrôler l’export.
+- id: c
+  text: Mettre à jour l’annuaire après les expéditions de ce soir.
+- id: d
+  text: Attendre une demande de rectification de chaque membre.
+explanation:
+  correct: L’article 5, paragraphe 1, point d), impose de corriger rapidement les erreurs connues. Le fichier doit reprendre les adresses vérifiées avant utilisation.
+  wrong:
+    a: Le prochain envoi utiliserait des données erronées.
+    c: Une correction ultérieure de l’annuaire ne protège pas cet envoi.
+    d: Le responsable du traitement doit agir même sans demande.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

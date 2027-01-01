@@ -9,7 +9,7 @@ options:
 - id: b
   text: "Sie ist pseudonymisiert und fällt erst dann unter die DSGVO, wenn dem Datensatz ein vollständiger Name hinzugefügt wird."
 - id: c
-  text: "Sie ist personenbezogen, weil die Treuenummer und Teilangaben einen Kunden identifizieren können."
+  text: "Sie ist personenbezogen, weil Treuenummer und Teilangaben eine Person identifizieren können."
 - id: d
   text: "Sie ist eine Datei mit Daten einer besonderen Kategorie, weil sie das Kaufverhalten eines Kunden erfasst."
 explanation:

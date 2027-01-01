@@ -1,0 +1,24 @@
+id: cippe-q-0172
+exam: cippe
+lang: de
+scenario: Eine Schule in der EU bewahrt identifizierbare Papierformulare zur Beratung in einer strukturierten, nach Namen geordneten Ablage auf. Sie hat die Formulare nie eingescannt.
+question: Gilt die DSGVO für diese manuelle Verarbeitung?
+options:
+- id: a
+  text: Nein. Die DSGVO gilt nur für elektronisch verarbeitete Unterlagen.
+- id: b
+  text: Nein. Papierakten sind ausgenommen, solange die Schule sie nicht einscannt.
+- id: c
+  text: Ja. Die Namensordnung macht die Ablage zum Dateisystem.
+- id: d
+  text: Ja, aber nur weil die Schule eine öffentliche Aufgabe erfüllt.
+explanation:
+  correct: Artikel 2 Absatz 1 erfasst nichtautomatisierte Verarbeitung, wenn personenbezogene Daten Teil eines Dateisystems sind oder werden sollen.
+  wrong:
+    a: Artikel 2 Absatz 1 ist nicht auf Computerakten beschränkt; erfasst sind auch strukturierte manuelle Ablagen.
+    b: Nicht eingescannte Akten können erfasst sein, wenn sie als Dateisystem geordnet sind.
+    d: Die öffentliche Aufgabe ist keine Voraussetzung in Artikel 2 Absatz 1; hier fällt die strukturierte manuelle Ablage in den Anwendungsbereich.
+review:
+  expert: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+  second: { by: "Codex AI", date: "2027-01-01" }
+status: published

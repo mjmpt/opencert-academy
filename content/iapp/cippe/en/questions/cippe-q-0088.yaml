@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "Article 35(1) requires a DPIA before processing likely to result in high risk, and Article 35(3)(b) names large-scale processing of special category data. Health data at hospital scale meets that case, and Article 35(2) requires the DPO's advice."
+  correct: "Article 35(1) requires a DPIA before processing likely to result in high risk, and Article 35(3)(b) names large-scale processing of special category data. Health data at hospital scale meets that case. Under Article 35(2), the controller seeks the DPO's advice where a DPO has been designated."
   wrong:
     b: "Prior consultation is with the national supervisory authority, not the EDPB, and applies only if high risk remains after mitigation."
     c: "A code of conduct is not a precondition for processing. Article 35 requires the controller to assess the risk itself."

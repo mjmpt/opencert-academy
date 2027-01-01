@@ -1,0 +1,24 @@
+id: cippe-q-0169
+exam: cippe
+lang: fr
+scenario: La loi nationale permet au public de consulter des fiches individuelles dans un registre professionnel. Une société d’un pays tiers demande toutes les données personnelles de tous les dentistes. Le gestionnaire envisage uniquement la dérogation liée au registre public.
+question: Comment appliquer ici l’article 49, paragraphe 2 ?
+options:
+- id: a
+  text: Refuser l’envoi groupé et étudier les demandes individuelles.
+- id: b
+  text: Envoyer la catégorie puisque le registre est ouvert à tous.
+- id: c
+  text: Transmettre toutes les fiches des dentistes par lots régionaux.
+- id: d
+  text: Fournir la catégorie après vérification de l’identité de la société.
+explanation:
+  correct: L’article 49, paragraphe 2, exclut les catégories entières de cette dérogation. Les demandes individuelles doivent encore respecter les conditions légales de consultation.
+  wrong:
+    b: La consultation publique n’autorise pas l’export d’une catégorie entière.
+    c: Fractionner l’envoi ne change pas la portée de la demande.
+    d: Le contrôle d’identité ne supprime pas la limite de portée.
+review:
+  expert: { by: "Codex AI", date: "2027-01-01" }
+  second: { by: "GPT-6 Luna AI reviewer B", date: "2027-01-01" }
+status: published

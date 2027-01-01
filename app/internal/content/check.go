@@ -579,6 +579,12 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 			switch {
 			case errors.Is(err, errDevNetHome):
 				warn("returned the Cisco DevNet homepage again, verify the article and expected phrases in a browser")
+			case status == http.StatusAccepted:
+				detail := "answered 202 after retries"
+				if err != nil {
+					detail = err.Error()
+				}
+				found = append(found, Problem{Path: uses[0].path, Msg: fmt.Sprintf("source %s %s (references: %d)", u, detail, len(uses))})
 			case challenge && status != http.StatusOK:
 				warn(fmt.Sprintf("answered %d with an access challenge, check in a browser", status))
 			case err == nil && status == http.StatusOK && host == "help.salesforce.com" &&
@@ -649,7 +655,7 @@ func isTimeout(err error) bool {
 	return errors.As(err, &ne) && ne.Timeout() || errors.Is(err, context.DeadlineExceeded)
 }
 
-// retryWait is the pause before retrying a 429 answer when the site sends no
+// retryWait sets the base delay for transient errors when the site sends no
 // usable Retry-After header. Tests shorten it.
 var retryWait = 20 * time.Second
 
@@ -665,12 +671,38 @@ func devNetHome(u string, body string) bool {
 		strings.Contains(body, "<title>Cisco DevNet:")
 }
 
-// fetchPageInfo fetches u. A 429 answer is retried up to three times, waiting
+// Exact English editions from the EU Publications Office, resolved by CELEX
+// ID. EUR-Lex sometimes returns 202 instead of the document on hosted runners.
+// Only use the matching edition after retries. A 404 or a changed passage on
+// the cited page must still fail. Never substitute the original 2002 text for
+// the amended directive.
+var euEditions = map[string]string{
+	"https://eur-lex.europa.eu/eli/dir/2016/680/oj":                        "182703d1-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1", // 32016L0680
+	"https://eur-lex.europa.eu/eli/dir/2019/1937/oj/eng":                   "cc54a8ef-1036-11ea-8c1f-01aa75ed71a1.0006.02/DOC_1", // 32019L1937
+	"https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj/eng":               "55862dbf-c72b-11eb-a925-01aa75ed71a1.0006.03/DOC_1", // 32021D0914
+	"https://eur-lex.europa.eu/eli/treaty/teu_2016/art_15/oj/eng":          "4c0ab559-f921-4101-b6bd-0a11cd3c544e.0005.01/DOC_1", // 12016M015
+	"https://eur-lex.europa.eu/eli/treaty/teu_2016/art_48/oj/eng":          "0db82aa0-bca0-4694-bf7a-26e0750cd931.0005.01/DOC_1", // 12016M048
+	"https://eur-lex.europa.eu/eli/reg/2016/679/oj":                        "3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1", // 32016R0679
+	"https://eur-lex.europa.eu/eli/reg/2018/1725/oj":                       "999029ee-ed62-11e8-b690-01aa75ed71a1.0006.03/DOC_1", // 32018R1725
+	"https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng":             "6def8269-d337-4373-83c1-8c57678fc93f.0006.03/DOC_3", // 02002L0058-20091219
+	"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012P/TXT": "20e2519e-c2d9-4b23-86ed-7b65a7dd81ec.0020.03/DOC_1",
+	"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012M/TXT": "2bf140bf-a3f8-4ab2-b506-fd71826e6da6.0023.01/DOC_1",
+	"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E/TXT": "ccccda77-8ac2-4a25-8e66-a5827ecd3459.0034.01/DOC_1",
+}
+
+// fetchPageInfo fetches u. A 202, 429 or server error is retried up to three times, waiting
 // for Retry-After (capped at one minute). challenge is true when the site
 // answered with a bot challenge page (Cloudflare marks these with the
 // cf-mitigated header), so the link could not be checked automatically.
 func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status int, text string, challenge bool, err error) {
 	status, body, challenge, err := fetchRaw(ctx, client, u)
+	if edition := euEditions[u]; status == http.StatusAccepted && err == nil && edition != "" {
+		mirror := "https://publications.europa.eu/resource/cellar/" + edition
+		status, body, challenge, err = fetchRaw(ctx, client, mirror)
+		if err != nil || status != http.StatusOK || challenge {
+			return http.StatusAccepted, "", false, fmt.Errorf("answered 202 after retries, EU Publications Office %s failed (status %d, challenge %t, error %v)", mirror, status, challenge, err)
+		}
+	}
 	if err == nil && status == http.StatusOK && devNetHome(u, body) {
 		select {
 		case <-ctx.Done():
@@ -716,10 +748,13 @@ func fetchRaw(ctx context.Context, client *http.Client, u string) (int, string, 
 			}
 			return 0, "", false, err
 		}
-		if (resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500) && attempt < 3 {
+		if (resp.StatusCode == http.StatusAccepted || resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500) && attempt < 3 {
 			wait := retryWait * time.Duration(attempt+1)
+			if resp.StatusCode == http.StatusAccepted {
+				wait = min(retryWait, 2*time.Second) * time.Duration(attempt+1)
+			}
 			if s, perr := strconv.Atoi(strings.TrimSpace(resp.Header.Get("Retry-After"))); perr == nil && s >= 0 {
-				wait = time.Duration(s) * time.Second
+				wait = time.Duration(min(s, 60)) * time.Second
 			}
 			if wait > time.Minute {
 				wait = time.Minute
@@ -727,7 +762,7 @@ func fetchRaw(ctx context.Context, client *http.Client, u string) (int, string, 
 			resp.Body.Close()
 			select {
 			case <-ctx.Done():
-				return http.StatusTooManyRequests, "", false, ctx.Err()
+				return resp.StatusCode, "", false, ctx.Err()
 			case <-time.After(wait):
 			}
 			continue

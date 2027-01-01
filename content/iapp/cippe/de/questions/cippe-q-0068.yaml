@@ -7,11 +7,11 @@ options:
 - id: a
   text: "Die Pflicht ist absolut, daher muss die Stelle jede Person innerhalb eines Monats nach Erhalt der Daten kontaktieren."
 - id: b
-  text: "Die Pflicht entfällt, weil die Daten von anderen Organisationen und nicht von den betroffenen Personen kamen."
+  text: "Die Pflicht entfällt, weil Daten nicht direkt bei Personen erhoben wurden und deshalb keine individuelle Mitteilung nötig ist."
 - id: c
   text: "Die Pflicht geht auf die Banken und Versorgungsunternehmen über, die die Daten geliefert haben."
 - id: d
-  text: "Unverhältnismäßiger Aufwand kann die Pflicht entschuldigen, aber die Stelle muss weiterhin Rechte schützen und einen Hinweis veröffentlichen."
+  text: "Bei unverhältnismäßigem Aufwand kann sie Einzelmitteilungen auslassen; sie muss Rechte schützen und öffentlich informieren."
 explanation:
   correct: "Artikel 14(5)(b) bestimmt, dass die Absätze des Artikels 14 nicht gelten, wenn die Bereitstellung der Informationen sich als unmöglich erweist oder unverhältnismäßigen Aufwand verursacht oder wenn sie die Ziele der Verarbeitung wahrscheinlich unmöglich macht oder ernsthaft beeinträchtigt. In diesen Fällen muss der Verantwortliche geeignete Garantien für die Rechte, Freiheiten und berechtigten Interessen der betroffenen Person treffen und die Informationen öffentlich machen."
   wrong:
