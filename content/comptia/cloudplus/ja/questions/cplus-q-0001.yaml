@@ -1,0 +1,43 @@
+id: cplus-q-0001
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Lakeshore Transit Authority はバス運行計画ツールをクラウド サービス上で作り直しています。アプリケーションを書き続けるのは 2 人の開発者で、サーバーは管理しないと言っています。セキュリティ チームは運行計画のロジックを社内に置くことを求めています。現在のツールは、チームが保守するランタイムをインストールします。"
+question: "チームがコードを出荷し、サーバーを管理しないとき、ユーザー インターフェースと常時稼働のランタイムを持つアプリケーションに合うサービス モデルはどれですか？"
+options:
+- id: a
+  text: "Infrastructure as a Service です。チームがゲスト OS と独自のランタイムを保持するからです。"
+- id: b
+  text: "Software as a Service です。ベンダーが完成した運行計画製品を提供して管理するからです。"
+- id: c
+  text: "Platform as a Service です。プロバイダーが OS とランタイムを運用し、チームはコードを出荷するからです。"
+- id: d
+  text: "Function as a Service です。各実行要求が短命のインスタンスを起動し、呼び出しごとに課金されるからです。"
+answer:
+- c
+explanation:
+  correct: "Platform as a Service は、ゲスト オペレーティング システムとランタイムをプロバイダーに渡し、アプリケーションを顧客に残します。制約にそのまま合います。チームはコードと構成を出荷し、サーバーのパッチ作業は 1 つもチームのものではありません。"
+  wrong:
+    a: "Infrastructure as a Service ならセキュリティ チームの要件は満たせますが、ゲスト OS とランタイムが顧客に残り、チームが断った保守そのものになります。"
+    b: "Software as a Service ではチームのコードが話から消えます。セキュリティ チームは運行計画のロジックを社内に置くことを求めています。"
+    d: "Function as a Service はイベント駆動で短命な処理に向きます。ユーザー インターフェースと保守するランタイムを持つ運行計画ツールはその形ではなく、チームは関数のコードを依然として所有します。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "you're responsible for your data"
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+  checked: '2027-01-02'
+  expect:
+  - "three service models, and four deployment models"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

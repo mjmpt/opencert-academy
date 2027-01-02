@@ -1,0 +1,39 @@
+id: cplus-q-0072
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A language school's help desk receives a tuition payment form by email, with the card number typed into the body of the message. An agent forwards it to a shared mailbox so a colleague can process the payment, and the message now sits in a ticketing system that is backed up nightly."
+question: "Which action best reduces the scope of the payment card requirements on the school?"
+options:
+- id: a
+  text: "Encrypt the ticketing system backups and keep the message for the record."
+- id: b
+  text: "Remove the card data from the mailbox and ticket, and route payments through a hosted payment page."
+- id: c
+  text: "Give the help desk one shared login so fewer accounts can open the mailbox."
+- id: d
+  text: "Label the message internal and add the ticketing system to the annual audit scope."
+answer:
+- b
+explanation:
+  correct: "PCI DSS sets requirements for any entity that stores, processes or transmits cardholder data, or that could affect the security of the environment holding it. Deleting the number from the mailbox and the ticket removes the data from those systems, and a hosted payment page keeps card numbers out of the school's systems in future. Both moves shrink the environment the assessment has to cover."
+  wrong:
+    a: "Encryption is a control inside the requirements, not a way out of them. The card number is still stored and processed by the ticketing system, so that system stays in scope and the backups carry the same data."
+    c: "One shared login makes the data reachable by more people with no record of who read it. It concentrates risk and does nothing to remove the card number from the mailbox or the ticket."
+    d: "Card data is not an internal classification, and adding the ticketing system to the audit scope enlarges the assessment instead of reducing it. The label also does not change what the system stores."
+sources:
+- url: https://www.pcisecuritystandards.org/standards/pci-dss/
+  title: PCI DSS (PCI Security Standards Council)
+  checked: '2027-01-02'
+  expect:
+  - designed to protect payment account data
+  - a baseline of technical and operational requirements
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

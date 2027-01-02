@@ -1,0 +1,39 @@
+id: cplus-q-0075
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Staff at a dental practice sign in to the cloud portal from home with a password only. Two of them used the same password on a shopping site that was breached last month. The practice manager wants a control that stops a stolen password from being enough on its own, without buying new hardware."
+question: "Which control meets the requirement?"
+options:
+- id: a
+  text: "Require a second factor at sign-in, such as a code from an authenticator app."
+- id: b
+  text: "Add the practice network address to a list of trusted locations for the portal."
+- id: c
+  text: "Give each staff member a separate role with fewer permissions in the portal."
+- id: d
+  text: "Shorten the session timeout so idle sessions end after fifteen minutes."
+answer:
+- a
+explanation:
+  correct: "Multifactor authentication asks for a second form of identification during sign-in, from something the user knows, something the user has, or a biometric. An authenticator app supplies the second category on a device staff already own, which is why no new hardware is needed. A password copied from the breached shopping site no longer opens the portal."
+  wrong:
+    b: "A trusted location helps only when the person is inside that network. Staff are signing in from home, and the stolen password works from anywhere, so the list either blocks legitimate work or is widened until it means nothing."
+    c: "Fewer permissions limit what a signed-in user can change. They do not stop someone who knows the password from getting in, and the practice manager asked for a sign-in control rather than a narrower role."
+    d: "A shorter timeout reduces how long an abandoned session stays open. An attacker with the password simply signs in again and gets a fresh session, so the credential problem remains."
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks
+  title: How Microsoft Entra multifactor authentication works (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - prompt users and groups for additional verification
+  - biometrics like a fingerprint or face scan
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

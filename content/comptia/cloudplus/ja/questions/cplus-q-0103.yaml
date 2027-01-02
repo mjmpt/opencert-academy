@@ -1,0 +1,39 @@
+id: cplus-q-0103
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Trellis Analytics は週末にレポート サービスを新しい VPC に移しました。月曜になると、ユーザーは IP アドレスではサービスに届きますが、ブラウザーでホスト名はタイムアウトします。アプリケーション サブネットからのテストは名前を古いアドレスに解決し、社内ネットワークのノート PC からのテストは新しいアドレスに解決します。セキュリティ グループは両方のネットワークからのトラフィックを許可しています。"
+question: "チームは最初にどの層を確認すべきですか？"
+options:
+- id: a
+  text: "レポート インスタンスのセキュリティ グループ ルール。トラフィックがブロックされているため。"
+- id: b
+  text: "アプリケーション サブネットが使う DNS リゾルバー設定とキャッシュされたレコード。"
+- id: c
+  text: "NAT ゲートウェイの変換テーブル。戻りのトラフィックが破棄されているため。"
+- id: d
+  text: "アプリケーション サブネットの VLAN タグ。2 つのネットワークがブリッジされているため。"
+answer:
+- b
+explanation:
+  correct: "サービスは IP アドレスでは応答し、2 つのクライアントの場所が同じ名前を別のアドレスに解決しています。これはサーバーやそのファイアウォールではなく、アプリケーション サブネットのリゾルバー設定、または残り TTL のあるキャッシュされたレコードを指します。"
+  wrong:
+    a: "セキュリティ グループは両方のネットワークを許可しているとされており、ファイアウォールの遮断なら成功している直接の IP テストも止まります。"
+    c: "NAT の変換の問題は外向きのフローに影響しますが、2 つのリゾルバーが 1 つのホスト名に別のアドレスを返すことはありません。"
+    d: "2 つのネットワークは別々の IP ネットワークで、VLAN タグの不一致は動いている IP 接続を含むすべてのトラフィックを止めます。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1034
+  title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "resolvers are programs"
+  - "how long a rr can be cached"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

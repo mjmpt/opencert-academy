@@ -1,0 +1,39 @@
+id: cplus-q-0100
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Orchid Row Pharmacy is adding six application servers to its Azure subscription in West Europe during a Sunday change window. The subscription has a default quota of 40 vCPU in the region, and each server needs 8 vCPU. The deployment creates five servers and then stops on the sixth with a quota error. The on-call engineer needs the fastest correct next step."
+question: "What should the engineer do to complete the deployment in this window?"
+options:
+- id: a
+  text: "Resize the six servers to a larger VM family that offers more vCPU on each host."
+- id: b
+  text: "Raise the API request rate limit for the subscription and rerun the same template."
+- id: c
+  text: "Request an 8 vCPU quota increase, or deploy five servers now and wait for the increase."
+- id: d
+  text: "Move the sixth server to a different availability zone inside the same region."
+answer:
+- c
+explanation:
+  correct: "Six servers at 8 vCPU need 48 vCPU, which is 8 more than the 40 vCPU quota. A quota is a count of resources in the subscription and region, so the fix is to request an increase or fit within 40 vCPU by running five servers."
+  wrong:
+    a: "A larger VM family changes the per-instance size, not the total vCPU count, and the deployment still needs 48 vCPU or more."
+    b: "An API rate limit controls how many requests arrive per second and produces throttling errors, not a quota failure during resource creation."
+    d: "Availability zones share the same regional vCPU quota, so another zone does not add capacity to the subscription."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: "Azure quotas overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "assigned number of resources"
+  - "request quota increases"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

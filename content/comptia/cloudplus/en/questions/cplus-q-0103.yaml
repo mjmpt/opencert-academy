@@ -1,0 +1,39 @@
+id: cplus-q-0103
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Trellis Analytics moved its reporting service to a new VPC over the weekend. On Monday, users can reach the service by IP address, but the hostname times out in the browser. A test from the application subnet resolves the name to the old address, while a test from a laptop on the corporate network resolves it to the new address. The security groups allow traffic from both networks."
+question: "Which layer should the team inspect first?"
+options:
+- id: a
+  text: "The security group rules on the reporting instances, because traffic is being blocked."
+- id: b
+  text: "The DNS resolver configuration and cached records used by the application subnet."
+- id: c
+  text: "The NAT gateway translation table, because return traffic is being dropped."
+- id: d
+  text: "The VLAN tag on the application subnet, because the two networks are bridged."
+answer:
+- b
+explanation:
+  correct: "The service answers by IP address, and the two client locations resolve the same name to different addresses. That points to resolver configuration or a cached record with a remaining TTL in the application subnet, not to the server or its firewall."
+  wrong:
+    a: "Security groups are reported as allowing both networks, and a firewall block would also stop the direct IP test that works."
+    c: "A NAT translation problem would affect outbound flows, but it would not make two resolvers return different addresses for one hostname."
+    d: "The networks are separate IP networks, and a VLAN tag mismatch would stop all traffic, including the working IP connection."
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1034
+  title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "resolvers are programs"
+  - "how long a rr can be cached"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

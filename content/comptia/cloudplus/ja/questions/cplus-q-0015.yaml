@@ -1,0 +1,39 @@
+id: cplus-q-0015
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "動画トランスコード サービスは EBS ボリュームから 2 MB のフレームを順に読み取り、300 MiB/s のスループットを必要としています。エンジニアは、差を埋めるために既存の gp3 ボリュームの IOPS 設定を上げることを提案しています。サービスはすでに gp3 で動いており、エンジニアには設定を変える予算があります。"
+question: "その計画のどこが間違っていますか？"
+options:
+- id: a
+  text: "問題はありません。gp3 は 64,000 IOPS まで IOPS とともにスループットが伸びます。"
+- id: b
+  text: "ボリュームは st1 にする必要があります。250 MiB/s を超えるスループットを支えるのは HDD の種別だけだからです。"
+- id: c
+  text: "このワークロードが io2 を必要とするのは、マルチアタッチも必要とする場合だけです。"
+- id: d
+  text: "gp3 の上限は 250 MiB/s なので、そのボリュームでは 300 MiB/s に届きません。"
+answer:
+- d
+explanation:
+  correct: "汎用 SSD の gp3 は、1 ボリュームあたり最大 16,000 IOPS と 250 MiB/s と記載されています。16 KiB の I/O では 16,000 IOPS がすでに 250 MiB/s に等しく、IOPS を上げてもスループットは上限を超えません。1,000 MiB/s と記載された io2 を使うか、データを複数のボリュームに分けるのが解決策です。"
+  wrong:
+    a: "gp3 は 64,000 IOPS まで伸びません。その数字は io2 のもので、gp3 のスループット上限は 250 MiB/s です。"
+    b: "st1 は 500 MiB/s に達しますが、HDD の種別についての主張は誤りです。SSD の種別である io2 は 1,000 MiB/s と記載されています。"
+    c: "io2 はより高性能な SSD ファミリーで、ここで決め手になる要件はマルチアタッチではなくスループットです。"
+sources:
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  title: "Amazon EBS volume types (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "pay for iops and throughput separately"
+  - "general purpose ssd"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

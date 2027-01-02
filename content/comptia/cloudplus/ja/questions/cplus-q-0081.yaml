@@ -1,0 +1,39 @@
+id: cplus-q-0081
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Bluewater Marine Supply のチケットによると、新しい Web サーバーはローカルでは応答しますが、購入者はタイムアウトします。サブネットのネットワーク ACL には、どこからでも TCP 443 を許可する受信ルールが 1 つあります。サーバーのセキュリティ グループは 443 の受信とすべての送信トラフィックを許可しています。"
+question: "タイムアウトの原因は何ですか？"
+options:
+- id: a
+  text: "ネットワーク ACL はステートフルなので、ルールをサーバーのインターフェイスに付ける必要がある。"
+- id: b
+  text: "セキュリティ グループはステートレスなので、クライアントへの応答を許可しなければならない。"
+- id: c
+  text: "ネットワーク ACL はステートレスなので、応答用に独自の送信許可ルールが要る。"
+- id: d
+  text: "ネットワーク ACL はルールを番号の大きいものから小さいものへ評価する。"
+answer:
+- c
+explanation:
+  correct: "ネットワーク ACL はステートレスで、前のトラフィックの記録を持ちません。受信 443 を許可するルールは応答を許可しないので、一時ポートへの送信ルールも必要です。セキュリティ グループはステートフルで、戻りのトラフィックをすでに許可しています。"
+  wrong:
+    a: "ネットワーク ACL はステートレスで、インターフェイスではなくサブネットに付きます。インターフェイス層のフィルターがセキュリティ グループです。"
+    b: "セキュリティ グループがステートフルな統制で、これがすでにすべての送信を許可しているので、原因にはなりません。"
+    d: "ネットワーク ACL のルールは番号の小さいものから評価され、最初の一致が適用されます。評価の向きは原因ではありません。"
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: "Network ACLs (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "each subnet in your vpc"
+  - "associated with a network acl"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

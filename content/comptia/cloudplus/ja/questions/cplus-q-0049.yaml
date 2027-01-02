@@ -1,0 +1,43 @@
+id: cplus-q-0049
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Palfrey Stadium の運用チームは、Terraform の構成を 1 人のエンジニアのノート PC から適用しており、状態ファイルもそこにあります。2 人目のエンジニアが自分のマシンから plan を実行すると、Terraform はすでにあるネットワークの複製を作ろうと提案しました。状態ファイルが最後に変更されたのは 3 週間前で、そのノート PC は来月に交換予定です。"
+question: "根本原因を直すために、チームは何をすべきですか？"
+options:
+- id: a
+  text: "状態ファイルをアプリケーションのリポジトリにコミットし、2 人とも読めるようにする"
+- id: b
+  text: "状態をロックとアクセス制御を備えたリモート バックエンドに移し、そこから plan を実行する"
+- id: c
+  text: "状態ファイルを削除し、次の適用で既存のリソースをすべてインポートさせる"
+- id: d
+  text: "状態の JSON を手で編集して、足りないネットワークの識別子を追加する"
+answer:
+- b
+explanation:
+  correct: "状態ファイルは、どの実オブジェクトがどのリソース インスタンスに属するかを記録するので、すべての運用者が同じ写しを持つ必要があります。HashiCorp は安全な保管、協業、状態のロックのためにリモート バックエンドか HCP Terraform を勧めており、それにより 2 つの plan が衝突するのを防げます。"
+  wrong:
+    a: "バージョン管理のリポジトリには状態のロックがなく、状態ファイルはシークレットを含みうるので、ベンダーのドキュメントはこの方法を避けるよう警告しています。"
+    c: "状態を削除すると、稼働中のリソースとの対応が消えます。次の適用は、すでにあるものを取り込むのではなく複製を作ろうとします。"
+    d: "状態ファイルはベンダーが直接編集しないよう求める JSON 文書で、手で編集しても 2 人目のエンジニアのアクセスの問題は解決しません。"
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State (HashiCorp Terraform)
+  checked: '2027-01-02'
+  expect:
+  - terraform state command to perform basic modifications
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Introduction to Terraform (HashiCorp)
+  checked: '2027-01-02'
+  expect:
+  - define both cloud and on-prem resources
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

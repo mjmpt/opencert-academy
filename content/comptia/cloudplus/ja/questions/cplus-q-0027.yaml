@@ -1,0 +1,42 @@
+id: cplus-q-0027
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: スタジオは製品画像のレンダリングをスポット インスタンスで行います。1 回のレンダリングは 25 分で、インスタンスが回収されるとフレームは失われ、最初からやり直しになります。スタジオは低い価格を保ったまま無駄な作業を減らしたいと考え、すでに自動スケーリング グループを使っています。
+question: スポット容量で失われるレンダリング作業を最も減らす変更はどれですか？
+options:
+- id: a
+  text: レンダリングのキューをリザーブド インスタンスへ移し、フレームが止まらないようにする。
+- id: b
+  text: レンダリング フリートに合わせた Savings Plans を買い、インスタンスが回収されないようにする。
+- id: c
+  text: グループの最大サイズを増やし、置き換えがもっと早く届くようにする。
+- id: d
+  text: 部分的なフレームをチェックポイントとして保存し、置き換えが再開できるようにする。
+answer:
+- d
+explanation:
+  correct: スポット容量はプロバイダーが必要とするときに回収され、中断はインスタンスが止まる 2 分前に警告されます。2 分はチェックポイントを書くには足りますが、25 分のレンダリングを終えるには足りません。チェックポイント化は残りの作業を短い再開に変え、グループはインスタンスを置き換え続けます。
+  wrong:
+    a: 予約は中断リスクを消しますが、スタジオが保ちたいスポット価格も消します。別の製品の代金を払って無駄な作業を解決する形です。
+    b: Savings Plans は時間あたり支出を割引しますが、インスタンスを回収から守りません。スポット使用量も対象外なので、フリートは中断可能なままです。
+    c: 最大を大きくすると新しいインスタンスが早く来て復旧は短くなります。進行中のフレームは依然として失われるので、無駄な作業は変わりません。
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+  title: Use Spot Instances (AWS)
+  checked: '2027-01-02'
+  expect:
+  - two-minute warning before it is interrupted
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

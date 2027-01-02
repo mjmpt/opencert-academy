@@ -1,0 +1,39 @@
+id: cplus-q-0015
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A video transcoding service reads 2 MB frames sequentially from an EBS volume and needs 300 MiB/s of throughput. An engineer proposes raising the IOPS setting on the existing gp3 volume to close the gap. The service already runs on gp3 and the engineer has budget to change settings."
+question: "What is wrong with that plan?"
+options:
+- id: a
+  text: "Nothing; gp3 scales throughput with IOPS up to 64,000 IOPS."
+- id: b
+  text: "The volume must be st1, because only HDD types support throughput above 250 MiB/s."
+- id: c
+  text: "The workload needs io2 only if it also requires multi-attach support."
+- id: d
+  text: "gp3 tops out at 250 MiB/s, so the plan cannot reach 300 MiB/s on that volume."
+answer:
+- d
+explanation:
+  correct: "General purpose SSD gp3 is listed at up to 16,000 IOPS and 250 MiB/s per volume. At 16 KiB per I/O, 16,000 IOPS already equals 250 MiB/s, so raising IOPS cannot lift throughput past the cap. io2, listed at 1,000 MiB/s, or splitting the data across volumes, is the fix."
+  wrong:
+    a: "gp3 does not scale to 64,000 IOPS; that figure belongs to io2. Its throughput ceiling is 250 MiB/s."
+    b: "st1 reaches 500 MiB/s, but the claim about HDD types is false: io2, an SSD type, lists 1,000 MiB/s."
+    c: "io2 is the higher performance SSD family, and multi-attach is not the deciding requirement here; throughput is."
+sources:
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  title: "Amazon EBS volume types (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "pay for iops and throughput separately"
+  - "general purpose ssd"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

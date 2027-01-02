@@ -1,0 +1,42 @@
+id: cplus-q-0021
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 決済チームは、アプリケーションが 8443 番ポートで待ち受け TLS を自分で終端するコンテナーでゲートウェイを動かしています。ゲートウェイはホストの標準の HTTPS ポートで応答する必要があり、そのホストで 443 番ポートを使うものは他にありません。チームには動作するイメージ タグがあり、ホストの前段にロード バランサーはありません。
+question: https://localhost が 8443 で待ち受けるプロセスに届くよう、ゲートウェイを公開するのはどの docker run オプションですか？
+options:
+- id: a
+  text: '`-p 8443:443`。コンテナー ポートをホスト ポートより先に書くため。'
+- id: b
+  text: '`-p 443:443`。コンテナーがホストの公開するポートで待ち受ける必要があるため。'
+- id: c
+  text: '`-p 443:8443`。ホスト ポートをコンテナー ポートより先に書くため。'
+- id: d
+  text: '`--expose 8443`。公開したポートはホストに自動で公開されるため。'
+answer:
+- c
+explanation:
+  correct: 公開の組はホスト ポートが先、コンテナー ポートが後です。443:8443 と書くと、ホストの 443 番ポートに届いた接続をコンテナーの 8443 番ポートへ転送し、そこがプロセスの待ち受け先です。組を逆にすると、何も待ち受けていないポートへトラフィックが向きます。
+  wrong:
+    a: 組の順序は逆で、ホスト ポートが先です。逆の組はホストの 8443 をコンテナーの 443 へ転送するので、標準の HTTPS ポートは閉じたままです。
+    b: 443:443 の公開は、プロセスがコンテナー内の 443 で待ち受けると仮定しています。イメージは 8443 で待ち受けるので、転送先は閉じたポートになります。
+    d: 公開はイメージとツールが使うメタデータで、ホストにポートを公開しません。ポートを到達可能にするのはマッピングかオーケストレーターの Service だけです。
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: Docker overview (Docker Docs)
+  checked: '2027-01-02'
+  expect:
+  - its own network interfaces
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

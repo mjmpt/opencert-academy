@@ -1,0 +1,47 @@
+id: cplus-q-0020
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: Fernhill Museums は公開コレクションのサイトを 1 つのコンテナーで動かしています。毎晩そのコンテナーは、同じイメージから作った新しいものに置き換わります。スタッフがサイトから追加した状態レポートのアップロードは、置き換えのたびに消えます。チームはボリュームもマウントも設定していません。
+question: コンテナーが置き換わるとアップロード ファイルが消えるのはなぜですか？
+options:
+- id: a
+  text: 新しいコンテナーがイメージから起動するときに、イメージのレイヤーが削除される。
+- id: b
+  text: コンテナー内に書かれたファイルは書き込み可能レイヤーにあり、コンテナーとともに削除される。
+- id: c
+  text: レジストリが新しいイメージ タグを受け取ると、アップロードされたオブジェクトを削除する。
+- id: d
+  text: ホストのカーネルが、特権のないプロセスによる書き込みを破棄する。
+answer:
+- b
+explanation:
+  correct: コンテナーは読み取り専用のイメージ レイヤーから起動し、自分の変更用に書き込み可能レイヤーを 1 つ足します。そのレイヤーはコンテナー インスタンスに属するので、コンテナーを置き換えると破棄されます。置き換えを越えて残す必要があるものは、ボリュームか永続クレームに書きます。
+  wrong:
+    a: イメージは不変で、レイヤーは削除されず共有されます。新しいコンテナーは同じレイヤーから起動するので、コードは変わらず新しいファイルだけが消えています。
+    c: レジストリが保存するのはイメージで、実行時のファイルではありません。新しいタグを取得しても、アプリケーションがホストに書いたファイルは消えません。
+    d: カーネルの権限で書き込みを止めることはできますが、止められた書き込みはアップロード時に失敗します。受け付けられてから消えたファイルは、権限ではなくコンテナーのライフサイクルを示します。
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: Docker overview (Docker Docs)
+  checked: '2027-01-02'
+  expect:
+  - the writable layer belongs to the container
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - lifecycle independent of any individual pod
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

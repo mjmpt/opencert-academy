@@ -1,0 +1,47 @@
+id: cplus-q-0026
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: Copperfield Bakery は注文システム用に 30 台の仮想マシンを動かしています。2 年間、一定の負荷で 24 時間動き続けており、財務責任者はベースライン分だけの 1 年プランを承認しました。注文システムは中断できず、チームは年内にインスタンス ファミリを変えたくありません。
+question: 30 台のベースラインに合う購入方法はどれですか？
+options:
+- id: a
+  text: ベースラインに 1 年の予約か Savings Plans を使い、増加分はオンデマンドに残す。
+- id: b
+  text: フリート全体をスポット容量にし、プロバイダーが回収するたびに自動で置き換える。
+- id: c
+  text: マシン数が変わらないので、30 台すべてを従量課金にする。
+- id: d
+  text: 1 台ごとに専有ホストを使う。ホストは 1 年分の価格を固定するため。
+answer:
+- a
+explanation:
+  correct: コミットメントは安定して予測できる負荷を低い単価に変えます。1 年か 3 年の予約または Savings Plans はオンデマンド単価を下回る節約をもたらし、計測したベースライン分だけ買えば、増加分だけがオンデマンド価格にさらされます。コミットメントはリソースではなく価格を変えるので、注文システムは動き続けます。
+  wrong:
+    b: スポット容量は 2 分前の警告で回収されることがあり、注文システムはそれを受け入れられません。またコミットメント制度の外にあるので、スポットの支出はプランに数えられません。
+    c: 一定の台数はまさにコミットメントの対象です。24 時間の負荷に 2 年分のオンデマンド単価を払うと、割引を取り逃がします。
+    d: 専有ホストは隔離とライセンスのために売られ、マシンが使うかどうかにかかわらずホスト単位で課金されます。30 台のベースライン向けの割引手段ではありません。
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: '2027-01-02'
+  expect:
+  - provide savings beyond on-demand rates
+- url: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations
+  title: Save costs with reservations (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - provide a billing discount
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

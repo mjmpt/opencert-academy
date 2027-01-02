@@ -1,0 +1,43 @@
+id: cplus-q-0056
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout request at Kestrel Payment Services calls an authorization API, a fraud service and a ledger write. Latency rose after the fraud service moved to a new cluster, and the team cannot tell which of the three calls grew. Logs from each service exist but carry no shared identifier.
+question: What should the team add to answer the question from one view?
+options:
+- id: a
+  text: A dashboard that charts average CPU for each of the three services.
+- id: b
+  text: A log filter that drops debug lines written by the fraud service.
+- id: c
+  text: Trace context propagated across all three calls, with a span recorded per call.
+- id: d
+  text: A longer retention period on the log workspace for the checkout service.
+answer:
+- c
+explanation:
+  correct: "A trace follows one request through every call it makes and records a duration for each span, so the slow hop becomes visible. That depends on the trace identifier traveling in the headers between services, because without it each service writes a separate trace."
+  wrong:
+    a: "Average CPU shows host load, not the time one request spent waiting inside a downstream call."
+    b: "Dropping debug lines reduces volume and removes evidence. It adds no correlation between the three services."
+    d: "Longer retention keeps the same log lines for longer, and those lines still have no shared identifier to join on."
+sources:
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray (AWS)
+  checked: '2027-01-02'
+  expect:
+  - generate a detailed trace map
+- url: https://opentelemetry.io/docs/what-is-opentelemetry/
+  title: What is OpenTelemetry (OpenTelemetry)
+  checked: '2027-01-02'
+  expect:
+  - the code must emit traces
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

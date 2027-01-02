@@ -1,0 +1,39 @@
+id: cplus-q-0017
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team adopting Kubernetes assumes the platform will supply logging, monitoring, and alerting out of the box, the way a traditional platform service would. The team plans to cancel its existing log pipeline contract at the end of the quarter."
+question: "What does the Kubernetes documentation say about that assumption?"
+options:
+- id: a
+  text: "Kubernetes provides logging, monitoring, and alerting as built-in cluster services."
+- id: b
+  text: "Kubernetes supplies those features only when a managed distribution is purchased."
+- id: c
+  text: "Kubernetes replaces them with its own metric store and log database."
+- id: d
+  text: "Kubernetes leaves logging, monitoring, and alerting to you and offers metric export."
+answer:
+- d
+explanation:
+  correct: "The Kubernetes page says the project does not prescribe a logging, monitoring, or alerting stack; it supplies a few proof of concept integrations and a way to collect and export metrics. A team moving to Kubernetes keeps responsibility for choosing and running that tooling."
+  wrong:
+    a: "Kubernetes provides some proof of concept integrations, not built-in logging, monitoring, and alerting services."
+    b: "The documentation makes the point for Kubernetes itself. A managed distribution changes who runs the control plane, not whether these features exist."
+    c: "Kubernetes does not ship a metric store or log database. It offers mechanisms to collect and export metrics."
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: "What is Kubernetes (Kubernetes)"
+  checked: '2027-01-02'
+  expect:
+  - "declarative configuration and automation"
+  - "service discovery and load balancing"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

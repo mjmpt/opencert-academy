@@ -1,0 +1,48 @@
+id: cplus-q-0025
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 運用チームが 2 台のドメイン コントローラー用に可用性セットを作ります。1 台目をデプロイし、ネットワーク変更の適用中に停止して割り当てを解除し、その後に 2 台目をデプロイしました。2 台とも動いていますが、レビューで同じ障害ドメインにいることが分かりました。チームは 2 台間の遅延も最小にしたいと考えています。
+question: 同じ障害ドメインになった原因は何で、チームはどう直すべきですか？
+options:
+- id: a
+  text: セットに更新ドメインが 1 つしか残っておらず、2 台目に置き場所がなかった。
+- id: b
+  text: 2 台目を 1 台目からクローンしたので、障害ドメインの割り当ても複製された。
+- id: c
+  text: 1 台目を停止したことで枠が空き、2 台目がそこに置かれた。その停止をせずにデプロイする。
+- id: d
+  text: 1 つの可用性セットでは 2 台を分けられないので、2 つ目のセットを作る必要がある。
+answer:
+- c
+explanation:
+  correct: Azure のドキュメントはこの順序をそのまま説明しています。1 台目をデプロイし、停止か割り当て解除を行い、2 台目をデプロイすると、2 台目のディスクが同じ障害ドメインに作られることがあります。修正は、セットのマシンを間で停止や割り当て解除をせずにデプロイすることです。可用性セットはゾーンよりマシンを近くに置くので、遅延の要件にも合います。
+  wrong:
+    a: 更新ドメインは計画保守の再起動を管理し、セットは最大 20 個まで持てます。同じ配置になったのは解放された枠のためで、更新ドメインが尽きたからではありません。
+    b: クローンが複製するのはディスクで、障害ドメインはマシンの作成時にプラットフォームが割り当てます。ディスクを複製しても配置の判断は複製されません。
+    d: セットは最大 3 つの障害ドメインへマシンを分散させるので、2 台を分けられます。2 つ目のセットを作ると、それぞれのセットで相棒のいないマシンになります。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+  title: Availability sets (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - might share a fault domain
+  - stop or deallocate vms between deployments
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  title: Virtual machines in Azure (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - physically separated zones within an azure region
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

@@ -1,0 +1,44 @@
+id: cplus-q-0093
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Glasswing Games は GitLab CI で Linux 向けゲーム サーバーをビルドしています。テスト ジョブは JUnit の XML レポートを書き、ビルド ジョブは RPM ファイルとデバッグ シンボルの tar アーカイブを書きます。リリース責任者はジョブ名でアーカイブをダウンロードしたいと考え、JUnit レポートもその中にあるかを尋ねます。"
+question: "成果物のアーカイブをジョブ名とブランチでダウンロードすると、チームは何を予想すべきですか？"
+options:
+- id: a
+  text: "RPM、デバッグ シンボル、JUnit レポートが入る。ジョブの出力はすべてまとめられる。"
+- id: b
+  text: "RPM パッケージだけが入る。GitLab は tar アーカイブをソース コードとして扱い除外する。"
+- id: c
+  text: "RPM と tar アーカイブが入り、JUnit の結果のようなレポート成果物は含まれない。"
+- id: d
+  text: "リリースを作るまで何も入らない。成果物はパイプラインの実行ごとに削除される。"
+answer:
+- c
+explanation:
+  correct: "GitLab はジョブ成果物をダウンロード用に保ち、ジョブ名とブランチで取得するアーカイブには、ジョブの成果物パスに挙げたファイルが入ります。RPM や tar アーカイブがそれです。JUnit の結果のようなレポート成果物は別に扱われ、このアーカイブには含まれません。"
+  wrong:
+    a: "JUnit ファイルはレポート成果物です。GitLab はテスト レポート表示用に保存し、ジョブ名とブランチでダウンロードするアーカイブにはまとめません。"
+    b: "tar ファイルは普通のアーカイブで、除外する理由になりません。RPM と tar アーカイブはどちらもジョブが宣言したパスなので、両方が現れます。"
+    d: "成果物はプロジェクトの保持設定に従って保たれ、実行の終わりに消されるわけではありません。リリースはダウンロードの前提条件ではありません。"
+sources:
+- url: https://docs.gitlab.com/ci/jobs/job_artifacts/
+  title: "Job artifacts (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "report artifacts (for example, junit test results)"
+  - "download the latest artifacts archive"
+- url: https://rpm.org/
+  title: "RPM Package Manager (rpm.org)"
+  checked: '2027-01-02'
+  expect:
+  - "has always meant the rpm package format"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

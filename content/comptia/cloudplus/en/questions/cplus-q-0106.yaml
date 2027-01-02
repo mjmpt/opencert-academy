@@ -1,0 +1,39 @@
+id: cplus-q-0106
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Quarry Street Bakery's online ordering site is built by a small contract team. A code review finds a cloud storage key hardcoded in a script that has been in the repository for 11 weeks across four branches. The key can read and write the order exports bucket. The team has not yet checked whether the key was used by anyone else, and the repository is private."
+question: "What should the team do before it checks how the key was used?"
+options:
+- id: a
+  text: "Delete the four branches and rewrite the repository history to remove the key."
+- id: b
+  text: "Add the key to the secret scanning allow list so future alerts stay quiet."
+- id: c
+  text: "Move the order exports to a new bucket name and keep the same key."
+- id: d
+  text: "Rotate the key immediately, then review access logs and remove the secret from history."
+answer:
+- d
+explanation:
+  correct: "Secret scanning guidance says to rotate an affected credential immediately when a leak is detected, because removing it from history is time consuming and does not revoke the secret. After rotation the team can review usage and decide whether history cleanup is still needed."
+  wrong:
+    a: "History cleanup does not revoke a key that has already been copied, and deleting branches before rotation leaves the credential valid."
+    b: "Allowing the key hides the alert without fixing the exposure, and secret scanning is meant to surface hardcoded credentials."
+    c: "Moving the files to another bucket does not revoke the key or change its permissions, so the credential stays valid and exposed."
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "rotate the affected credential immediately"
+  - "secret scanning automatically detects credential leaks"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

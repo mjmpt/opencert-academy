@@ -1,0 +1,38 @@
+id: cplus-q-0002
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Copperfield Bank の内部監査が、Azure 上で動く仮想マシンを 1 台抽出しました。指摘は、ゲスト オペレーティング システムのパッチが 4 か月遅れていると記し、誰が当てるべきだったかを問うています。銀行のクラウド契約は、プラットフォームの責任をプロバイダーと定めています。"
+question: "Infrastructure as a Service では、どの作業が顧客に残りますか？"
+options:
+- id: a
+  text: "各仮想マシンのゲスト オペレーティング システムにパッチを当てること。"
+- id: b
+  text: "ハイパーバイザーを動かす物理ホストを保守すること。"
+- id: c
+  text: "サーバーを収容するデータセンターを保護すること。"
+- id: d
+  text: "データセンター内の物理ネットワークを運用すること。"
+answer:
+- a
+explanation:
+  correct: "Infrastructure as a Service では、プロバイダーが物理ホスト、ネットワーク、ハイパーバイザーを運用し、顧客が仮想マシン、そのオペレーティング システム、アプリケーションを管理します。ゲストの 4 か月のパッチ遅れは、ホスティングの形がどうであれ顧客側の指摘です。"
+  wrong:
+    b: "物理ホストはどのモデルでもプロバイダーのもので、ホストの保守は銀行の作業ではありません。"
+    c: "データセンターのセキュリティはプロバイダーの作業で、顧客は施設に立ち入って行うことはできません。"
+    d: "データセンター内の物理ネットワークはプロバイダーが運用します。顧客は、ファイアウォールやセグメンテーションといった仮想ネットワークの制御を設定します。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "in iaas, you configure all network security"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

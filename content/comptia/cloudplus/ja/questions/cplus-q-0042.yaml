@@ -1,0 +1,38 @@
+id: cplus-q-0042
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Petrou Motors は Kubernetes 上で部品カタログを動かし、デプロイは 20 レプリカを宣言しています。繁忙なキャンペーン中に、プラットフォーム チームはコンテナ イメージを更新する必要があります。利用可能な Pod を 18 未満に落とさず、同時に 23 を超える Pod も動かさない条件です。チームは変更ウィンドウが開く前に、デプロイ マニフェストの strategy ブロックを編集しています。"
+question: "この上下限を生むローリング更新の設定の組はどれですか？"
+options:
+- id: a
+  text: "maxUnavailable 4 と maxSurge 0。新しい Pod が始まる前に 4 つの Pod を外します"
+- id: b
+  text: "maxUnavailable 0 と maxSurge 6。古い Pod を外す前に 6 つの Pod を追加します"
+- id: c
+  text: "maxUnavailable 2 と maxSurge 3。利用可能な Pod を 18 に保ち、合計を 23 で抑えます"
+- id: d
+  text: "maxUnavailable 25 パーセントと maxSurge 25 パーセント。両方のフィールドで既定値を使います"
+answer:
+- c
+explanation:
+  correct: "20 レプリカでは、maxUnavailable 2 が下限を 20 引く 2、つまり利用可能な Pod 18 に定め、maxSurge 3 が上限を 20 足す 3、つまり合計 23 Pod に定めます。この組だけが両方の上下限を満たし、挙げたほかの選択肢は満たしません。"
+  wrong:
+    a: "maxUnavailable 4 では、コントローラーが利用可能な Pod を 16 まで落とせます。キャンペーンが許容できる下限より 2 つ下です。"
+    b: "maxSurge 6 では合計 26 Pod を許し、上限より 3 つ上になります。可用性は高いままでもです。"
+    d: "25 パーセントの既定値は、20 レプリカのデプロイで 5 つの利用不可と 5 つのサージに丸められ、両方の上下限を同時に破ります。"
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - updates pods in a rolling update fashion
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

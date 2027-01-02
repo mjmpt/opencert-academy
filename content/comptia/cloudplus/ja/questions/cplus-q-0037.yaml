@@ -1,0 +1,43 @@
+id: cplus-q-0037
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: コミュニティ フォーラムはアップロードされたすべての画像をモデレーション API に通し、応答が不適切とラベルしたものを削除しています。会員が投稿したトマト ソースの瓶の写真が過激なコンテンツとして削除され、応答を誰も保存していなかったため異議申し立てに 2 日かかりました。理事会は、同じ誤りを繰り返さずに自動モデレーションを続ける方法を尋ねています。
+question: 原因に対処する変更はどれですか？
+options:
+- id: a
+  text: API を外し、モデレーターがすべてのアップロードを表示前に読む。
+- id: b
+  text: 1 回の要求で送る画像数を増やし、ラベルを平均化させる。
+- id: c
+  text: 各応答を保存し、信頼度のしきい値を設け、それを下回る結果をレビューする。
+- id: d
+  text: API に各画像の最高スコアのラベルだけを返させる。
+answer:
+- c
+explanation:
+  correct: モデレーションの応答は検出ラベルを信頼度スコアとともに返します。すべてのラベルに従うと、低い信頼度の推測を判断として扱うことになり、応答を保存せずに削除すると異議申し立てを調べられません。応答を保存し、しきい値を超えたものだけに従い、残りを人向けの待ち行列へ入れると両方が直ります。
+  wrong:
+    a: すべてのアップロードを人手でレビューすると、API のコストと遅延の利点がなくなります。境界的なケースを見分けられるスコアも捨ててしまいます。
+    b: 各画像は自分の内容で採点されます。1 回の要求により多くの画像をまとめても、1 つのラベルの信頼度は上がりません。
+    d: ラベルを 1 つだけ返すと、競合するラベルと選択の背景のスコアが隠れます。チームはしきい値を決めたり異議に答えたりする根拠を失います。
+sources:
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: '2027-01-02'
+  expect:
+  - along with confidence scores
+  - detect objects, text, unsafe content
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

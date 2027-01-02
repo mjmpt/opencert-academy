@@ -1,0 +1,43 @@
+id: cplus-q-0052
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Ostler Vineyards は収穫の物流ワークロード向けに、承認済みの Azure リージョンで 2 vCPU の仮想マシンを 7 台、合計 14 vCPU プロビジョニングしようとしています。そのリージョンにおけるサブスクリプションの既定のコンピュート クォータは 10 vCPU、現在の使用量は 4 vCPU で、クォータは調整可能です。コンプライアンスはワークロードをそのリージョンに留めることを求め、デプロイは木曜日に実行する必要があります。"
+question: "エンジニアは木曜日までに何をすべきですか？"
+options:
+- id: a
+  text: "リージョンのクォータ増加を要求する。費用はかからず、承認後にデプロイする"
+- id: b
+  text: "既定のクォータが大きい近隣のリージョンでデプロイし、収穫後に戻す"
+- id: c
+  text: "クォータ増加の料金を払ってリージョンの上限を上げてからデプロイする"
+- id: d
+  text: "設計を 5 台に減らせば、現在のクォータ値でデプロイをまかなえる"
+answer:
+- a
+explanation:
+  correct: "クォータは調整可能で、増加の要求に費用はかかりません。だから正しい手順は、そのサブスクリプションとリージョンに対して増加を要求し、承認されてからデプロイすることです。Azure は増加の要求に費用はかからないと述べています。"
+  wrong:
+    b: "リージョンを移ると、ワークロードを承認済みリージョンに固定するコンプライアンス要件を破り、収穫後に戻す作業で手間が倍になります。"
+    c: "クォータ増加の要求に料金はありません。課金はクォータ自体ではなくリソースの使用に基づきます。"
+    d: "2 vCPU の 5 台でも 10 vCPU が必要で、10 vCPU のクォータのうち未使用は 6 しか残っていないので、デプロイはやはり上限を超えます。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: Azure quotas overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - request quota increases by subscription
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/
+  title: Microsoft Azure Well-Architected Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - meets the uptime and recovery targets
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

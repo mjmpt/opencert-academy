@@ -51,6 +51,10 @@ draw('encor','Two access switches with redundant uplinks to the core','amber',co
 draw('az-900','Cloud compute and storage services','blue',
   ground+lead('M196 91V129H106V174M196 129H297V165')+
   at(196,74,1.02,cloud(upload))+at(106,165,.77,server(2))+at(297,161,.86,cylinder(2))+node(196,129),guides)
+draw('cloudplus','Cloud workloads, storage and monitoring','ocean',
+  ground+lead('M200 96V138M98 173 200 138 302 173')+
+  at(200,78,1.03,cloud())+at(96,170,.8,server(2))+at(303,170,.86,cylinder(2))+
+  at(200,160,.7,monitor(activity))+node(200,138),guides)
 draw('az-700','Cloud gateway and network routes','azure',
   ground+lead('M95 151 204 79 302 151M95 151H302')+
   at(205,80,1.02,cloud(line('M-25-3h42m-9-9 9 9-9 9','MAIN',5)))+at(96,154,.91,gateway)+

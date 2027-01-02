@@ -1,0 +1,39 @@
+id: cplus-q-0013
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A print shop's estimating software writes job files to a mapped network drive and opens them by path from three workstations. The vendor will not change the application, and the shop is moving its file server to Azure. The shop has no Linux skills and wants the smallest change possible."
+question: "Which storage type keeps the application working after the move?"
+options:
+- id: a
+  text: "Blob storage accessed through the REST API."
+- id: b
+  text: "A managed disk attached to one virtual machine."
+- id: c
+  text: "Azure Files, mounted over SMB from each workstation."
+- id: d
+  text: "A queue used to pass the files between workstations."
+answer:
+- c
+explanation:
+  correct: "The application expects a shared directory it can mount and address by path. Azure Files provides managed file shares over SMB and NFS that can be mounted from Windows, Linux, and macOS, so the path-based calls keep working. Mount the share from each workstation and the application sees the path it expects."
+  wrong:
+    a: "Object storage uses an HTTP API and keys, not paths inside a mounted directory, so the application's file calls would fail."
+    b: "A managed disk attaches to a single virtual machine as a block device. Sharing it across three workstations is not what the application expects."
+    d: "A queue is a messaging service, not a file system. It provides neither paths nor mounts."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+  title: "Introduction to Azure Storage (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "managed file shares"
+  - "server message block (smb) protocol"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

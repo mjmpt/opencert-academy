@@ -1,0 +1,39 @@
+id: cplus-q-0085
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Pixelforge Games は月額請求が 3 倍になったことに気付きました。監視によると、週末から 4 つのアイドル状態のコンピュート インスタンスが CPU を使い切り、硬貨の名前を付けたプロセスが動いています。チームは、ルールを手で作らずにログとトラフィックを読み、活動を報告する検出機能を求めています。"
+question: "この活動を特定する機能はどれですか？"
+options:
+- id: a
+  text: "監査証跡のイベント履歴。プロセス名と CPU 使用率を一覧する。"
+- id: b
+  text: "ファイル名に硬貨に関係する文字列があれば印を付けるデータ損失防止ポリシー。"
+- id: c
+  text: "ログを分析し、許可されていない暗号通貨マイニングの活動を報告する脅威検出。"
+- id: d
+  text: "マイニング プールのアドレスへの接続を毎分数えるネットワーク ACL ルール。"
+answer:
+- c
+explanation:
+  correct: "脅威検出サービスは管理イベント、フロー ログ、DNS ログなどのデータ ソースを取り込み、脅威インテリジェンスと機械学習を適用し、インスタンスやコンテナー ワークロード上の許可されていない暗号通貨マイニングを含む検出結果を報告します。チームがすでに持つ証拠と一致します。"
+  wrong:
+    a: "監査イベント履歴は、利用者とサービスによる API とコンソールの操作を記録します。インスタンス内で動くプロセスを一覧せず、CPU も測りません。"
+    b: "データ損失防止は、承認された場所から出る機密データを見ます。硬貨にちなんだプロセス名は機密データのパターンではありません。"
+    d: "ネットワーク ACL はアドレスとポートでトラフィックを許可または拒否します。接続を数えたり、宛先の評判を調べたりしません。"
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "guardduty is a threat detection service"
+  - "unauthorized cryptomining activity"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

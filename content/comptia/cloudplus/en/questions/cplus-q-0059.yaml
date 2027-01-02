@@ -1,0 +1,43 @@
+id: cplus-q-0059
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Sunridge Cinema Group sells most weekend tickets between 18:00 and 21:00 on Friday, and the pattern repeats every week. The web tier is stateless behind a load balancer. The team wants capacity in place before the first customers arrive rather than after CPU climbs.
+question: Which scaling approach fits this requirement?
+options:
+- id: a
+  text: A triggered rule that adds instances when CPU passes 80 percent.
+- id: b
+  text: A scheduled rule that raises the minimum before 18:00 on Fridays.
+- id: c
+  text: A manual increase performed by the duty engineer each Friday.
+- id: d
+  text: A vertical resize of the web tier on Friday afternoon.
+answer:
+- b
+explanation:
+  correct: "The pattern is known and repeats weekly, so a schedule puts capacity in place before demand arrives. A scheduled rule raises the minimum count at a set time, and the group is warm when the first customers reach it."
+  wrong:
+    a: "A threshold rule reacts only after CPU has risen, which is the delay the team wants to remove."
+    c: "Manual scaling depends on someone remembering on a Friday evening and does not survive holidays."
+    d: "Vertical scaling changes the size of an instance and usually needs a restart, which is downtime at peak."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  title: Autoscale overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - one or more autoscale actions are triggered
+- url: https://cloud.google.com/compute/docs/autoscaler
+  title: Autoscaling groups of instances (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - based on the group's autoscaling policy
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

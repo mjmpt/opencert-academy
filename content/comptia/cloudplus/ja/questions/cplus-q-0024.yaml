@@ -1,0 +1,47 @@
+id: cplus-q-0024
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: チームは小売カタログのインメモリ キャッシュを汎用仮想マシンで動かし、CPU が 15 パーセント付近のままメモリが 90 パーセントで常に逼迫しています。チームは、vCPU あたりのメモリが多い用途向けのファミリから、コア数が同じか少ないサイズを求めています。
+question: チームはどの Azure サイズ ファミリを選ぶべきですか？
+options:
+- id: a
+  text: コンピューティング最適化ファミリ。CPU とメモリの比を上げるため。
+- id: b
+  text: メモリ最適化ファミリ (E シリーズなど)。vCPU あたりのメモリを増やすため。
+- id: c
+  text: ストレージ最適化ファミリ。ローカル ディスクのスループットを上げるため。
+- id: d
+  text: GPU アクセラレータ ファミリ。キャッシュ参照をアクセラレータへ任せるため。
+answer:
+- b
+explanation:
+  correct: Azure の E ファミリはメモリ最適化グループに属し、vCPU 数に対してメモリを多く要するワークロード向けに作られています。ワーキング セットをメモリに置くキャッシュはその形に合い、メモリ最適化サイズへ移れば、使っていないコンピューティングの代金を払わずに逼迫を解消できます。
+  wrong:
+    a: コンピューティング最適化サイズはメモリに対して vCPU を増やします。このワークロードはメモリが足りず CPU に余裕があるので、このファミリは比を逆方向へ動かします。
+    c: ストレージ最適化サイズはローカル ディスクのスループットと IOPS を重視します。インメモリ キャッシュは参照でローカル ディスクを読みません。
+    d: GPU アクセラレータ サイズは並列計算用にアクセラレータを足します。キャッシュ参照はメモリ律速で、アクセラレータはメモリ量を増やしません。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview
+  title: Sizes for virtual machines in Azure (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - one of azure's memory-optimized vm instances
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  title: Virtual machines in Azure (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - the size that you choose then determines
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

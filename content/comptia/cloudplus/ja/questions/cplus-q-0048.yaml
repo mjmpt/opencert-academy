@@ -1,0 +1,43 @@
+id: cplus-q-0048
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Foxhall Cider は新しい市場を立ち上げるたびに、開発環境とテスト環境をクラウド コンソールで手作業で作っています。2 つの環境はサブネット範囲、タグ名、ファイアウォール規則で異なり、先月の立ち上げはテスト用の規則が本番に作り直されていなかったために失敗しました。エンジニアリング マネージャーは、両方の環境を 1 つの定義から作り、アプリケーション コードのように保管してレビューしたいと考えています。"
+question: "チームはどのプラクティスを採用すべきですか？"
+options:
+- id: a
+  text: "チームがコンソールで 1 手順ずつたどるスクリーンショットの手順書"
+- id: b
+  text: "環境の違いが問題になりにくいよう、既定のインスタンス サイズを大きくすること"
+- id: c
+  text: "バージョン管理に保管し、レビューのパイプラインからデプロイする宣言的なテンプレート"
+- id: d
+  text: "本番のリソース グループの月次エクスポートをファイル共有に置くこと"
+answer:
+- c
+explanation:
+  correct: "バージョン管理に置いたテンプレートは望ましい状態を一度記述し、繰り返しデプロイします。それが環境を再現可能にします。レビューとパイプラインの実行が、マネージャーが求めた変更記録を与えます。"
+  wrong:
+    a: "スクリーンショットの手順書はクリックを記録しますが強制はしません。人はやはり違う値を入力し、それがテスト規則の抜けを生みました。"
+    b: "インスタンス サイズは、環境間でサブネット範囲、タグ、ファイアウォール規則が一致するかどうかに影響しません。"
+    d: "エクスポートは、実行した日に存在するものをそのまま記述します。誤りも含まれ、ファイル共有にはレビューの段も変更履歴もありません。"
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Introduction to Terraform (HashiCorp)
+  checked: '2027-01-02'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use azure resource manager templates (arm templates)
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

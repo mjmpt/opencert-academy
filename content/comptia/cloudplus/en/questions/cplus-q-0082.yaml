@@ -1,0 +1,39 @@
+id: cplus-q-0082
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an incident at Kestrel Insurance an analyst deleted the inbound rule that allowed SSH to a jump host. The attacker's existing SSH session kept running for another hour while new connection attempts were refused. The analyst asks how a deleted rule failed to end the session."
+question: "Why did the established session survive the rule deletion?"
+options:
+- id: a
+  text: "The group is stateful and changes apply to new connections, so existing flows continue."
+- id: b
+  text: "The group is stateless and keeps no record, so the session was never filtered at all."
+- id: c
+  text: "Default rules at priority 65500 were re-evaluated and allowed the existing session."
+- id: d
+  text: "Security admin rules were removed first, which reopened the established connection."
+answer:
+- a
+explanation:
+  correct: "A network security group is stateful: it keeps a flow record and evaluates rules when a connection starts. New or updated rules affect new connections only, so an open session continues until it ends on its own. Ending it needs the session killed at the host or the flow reset."
+  wrong:
+    b: "Network security groups are stateful and do keep flow records. The stateless filter in this design is the network ACL at the subnet."
+    c: "Default rules are evaluated last, not re-evaluated for open flows, and they deny inbound traffic rather than permit SSH."
+    d: "Security admin rules are a separate central control and have nothing to do with a connection that was already established."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
+  title: "Azure network security overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "network security group contains network security rules"
+  - "default security rules applied by azure"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0022
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: プラットフォーム チームはクラスター経由で開発者にストレージを提供しています。管理者は 50Gi の PersistentVolume を 4 つ作り、ストレージ クラスはありません。開発者が 100Gi のクレームを作り、それを使うポッドが 2 日経っても Pending のままだと尋ねています。ポッドはそのクレームだけをボリュームとして要求しています。
+question: ポッドが Pending のままなのはなぜで、何を変えれば解決しますか？
+options:
+- id: a
+  text: クレームはボリュームが選ばれる前にポッドへバインドされる必要があるので、ポッドを先に起動すべき。
+- id: b
+  text: 4 つのボリュームは合計で小さすぎるので、4 つすべてを 1 つのクレームへバインドする必要がある。
+- id: c
+  text: 一致するボリュームが見つかる前に、クレームは ReadWriteMany のアクセス モードを必要とする。
+- id: d
+  text: クレームはサイズを満たす 1 つのボリュームへバインドするので、100Gi のボリュームかストレージ クラスが必要。
+answer:
+- d
+explanation:
+  correct: クレームは要求を満たすボリュームと 1 対 1 でバインドし、50Gi のボリュームしかないクラスターは 100Gi のクレームを満たせません。クレームは未バインドのままで、ポッドはマウントするものがなく Pending にとどまります。100Gi のボリュームを足すか、それをプロビジョニングできるストレージ クラスを使えば解決します。
+  wrong:
+    a: バインドはポッドのスケジュールより前に起きます。ポッドはすでにボリュームへバインドされたクレームを使います。ポッドを先に作っても一致するボリュームは現れません。
+    b: クレームはボリュームの集まりではなく 1 つのボリュームへバインドします。50Gi が 4 つあれば合計 200Gi ですが、要求サイズを満たすものは 1 つもありません。
+    c: アクセス モードはボリュームをどうマウントできるかを表し、大きさは表しません。モードを変えても 50Gi が 100Gi になるわけではありません。
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - binding is a one-to-one mapping
+  - claims will remain unbound indefinitely
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0092
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Fenwick Rail keeps its timetable service in GitLab. A new hire asks where the pipeline is described, because the repository has no Jenkinsfile and no folder of workflow files, only one file at the root that lists stages, jobs and scripts."
+question: "Which file defines the pipeline in this repository?"
+options:
+- id: a
+  text: "The .gitlab-ci.yml file at the repository root, read by the GitLab runner."
+- id: b
+  text: "A Jenkinsfile committed to the default branch and discovered by the runner."
+- id: c
+  text: "The GitLab project settings page, which stores jobs in the database only."
+- id: d
+  text: "A Dockerfile that lists the stages and scripts in build arguments."
+answer:
+- a
+explanation:
+  correct: "GitLab reads its pipeline definition from .gitlab-ci.yml, which declares the stages, jobs and scripts along with variables and job dependencies. Runners pick up the jobs and execute them."
+  wrong:
+    b: "A Jenkinsfile belongs to Jenkins. GitLab CI does not read it as its pipeline definition."
+    c: "Project settings hold variables and runner registration, not the job definitions. The pipeline lives in a file in the repository."
+    d: "A Dockerfile builds a container image. It does not define stages, jobs or when they run."
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "defines the stages, jobs, and scripts"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0007
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payroll provider signs a contract that promises service restoration within 15 minutes of a regional outage with no more than a few seconds of transaction loss. Finance has approved the cost of running a full second environment in another region."
+question: "Which recovery pattern fits the contract?"
+options:
+- id: a
+  text: "Cold standby, because the secondary region can be deployed from images after the outage."
+- id: b
+  text: "Warm standby, because a reduced secondary can be scaled up once the outage is confirmed."
+- id: c
+  text: "Backup and restore, because frequent snapshots keep data loss inside the limit."
+- id: d
+  text: "A hot site, because the secondary runs at full capacity and failover is a traffic shift."
+answer:
+- d
+explanation:
+  correct: "A 15-minute recovery time objective with seconds of allowed data loss needs the secondary already running at production capacity and the data replicated continuously. That is a hot site, and the approved budget is what makes it affordable. A cold or warm site cannot meet either half of the promise."
+  wrong:
+    a: "Cold standby keeps almost nothing running until a disaster, so failover starts with a full deployment and cannot finish in 15 minutes."
+    b: "Warm standby runs at reduced capacity and needs time to scale up. It shortens failover compared with cold, but not to 15 minutes with near-zero data loss."
+    c: "Restoring from snapshots is the slowest option, and the loss window equals the snapshot interval, which is not seconds."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+  title: "Backup and recovery (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "recovery time objective (rto)"
+  - "active-passive cold standby"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

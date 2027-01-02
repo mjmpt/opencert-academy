@@ -1,0 +1,39 @@
+id: cplus-q-0070
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A patch window closes at 06:00. The change record shows the package installed on all 60 hosts, and the engineer marks 12 critical findings as remediated before leaving. The Sunday scan reports 9 of those 12 findings again. Eight hosts were powered off during the window, and one host installed the package but never restarted its service."
+question: "Which step did the team skip, and which evidence would have caught the gap?"
+options:
+- id: a
+  text: "Verification: the installed version after the change and a rescan that clears the pair."
+- id: b
+  text: "Identification: a wider scan that lists more findings on the same hosts and packages."
+- id: c
+  text: "Assessment: a higher severity score for the nine findings that returned on Sunday."
+- id: d
+  text: "Scope: an exclusion list that removes the eight powered-off hosts from future scans."
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-40 describes patch management as identifying, prioritizing, acquiring, installing and verifying, and verification is the last of those activities. A record of installation is not proof that the host runs the fixed version. Reading the installed version, confirming the service restarted and rescanning would have shown that 8 hosts were offline and 1 needed a restart."
+  wrong:
+    b: "The findings were already identified; the same nine pairs came back on the Sunday scan. A wider scan adds rows rather than confirming whether the change took effect on the hosts that were patched."
+    c: "Severity does not change because a fix failed to apply. Re-scoring the nine pairs would not reveal that eight hosts never received the package while they were powered off."
+    d: "Excluding the eight hosts removes them from the sample, which hides the gap instead of closing it. A host that was powered off still carries the flaw when it is switched back on."
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - verifying the installation of patches
+  - identifying, prioritizing, acquiring, installing
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

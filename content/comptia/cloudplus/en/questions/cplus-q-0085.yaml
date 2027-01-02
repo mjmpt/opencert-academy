@@ -1,0 +1,39 @@
+id: cplus-q-0085
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pixelforge Games noticed its monthly bill tripled. Monitoring shows four idle compute instances pinned at full CPU since the weekend, running processes named after coins. The team wants a detection capability that reads logs and traffic and reports the activity without building rules by hand."
+question: "Which capability identifies this activity?"
+options:
+- id: a
+  text: "The event history in the audit trail, which lists process names and CPU usage."
+- id: b
+  text: "A data loss prevention policy that flags coin related strings in file names."
+- id: c
+  text: "Threat detection that analyzes logs and reports unauthorized cryptomining activity."
+- id: d
+  text: "A network ACL rule that counts connections per minute to mining pool addresses."
+answer:
+- c
+explanation:
+  correct: "A threat detection service ingests data sources such as management events, flow logs and DNS logs, applies threat intelligence and machine learning, and reports findings that include unauthorized cryptomining on instances and container workloads. That matches the evidence the team already has."
+  wrong:
+    a: "Audit event history records API and console actions by users and services. It does not list processes running inside an instance or measure CPU."
+    b: "Data loss prevention watches sensitive data leaving approved locations. Coin themed process names are not a sensitive data pattern."
+    d: "Network ACLs allow or deny traffic by address and port. They do not count connections or inspect destinations for reputation."
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "guardduty is a threat detection service"
+  - "unauthorized cryptomining activity"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

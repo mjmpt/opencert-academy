@@ -1,0 +1,39 @@
+id: cplus-q-0018
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer's order application is one deployable unit. The payments team and the fulfilment team both need to change it, and every release now waits for a weekly window. Both teams have their own backlog and their own on-call rota."
+question: "Which change matches the microservice pattern described in the AWS whitepaper?"
+options:
+- id: a
+  text: "Keep one unit and add a second weekly release window for the payments team."
+- id: b
+  text: "Split into small, loosely coupled services with well-defined APIs, owned by autonomous teams."
+- id: c
+  text: "Move the whole application to a managed platform so both teams share one release."
+- id: d
+  text: "Split the database into schemas so both teams can deploy the same unit more often."
+answer:
+- b
+explanation:
+  correct: "The whitepaper describes microservices as small and loosely coupled, with each service talking to others through a defined API and owned by an autonomous team. That ownership model is what removes the shared release window the two teams are stuck behind."
+  wrong:
+    a: "A second window keeps the shared deployable unit and the coordination cost that comes with it."
+    c: "A managed platform changes who operates the platform, not how the application is divided or who owns a release."
+    d: "Schemas inside one database do not decouple the deployment. Both teams would still ship the same unit."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "small, loosely coupled services"
+  - "communicate through well-defined apis"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0036
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hillside vineyard places 40 soil moisture probes across terraces up to 4 km from the farm office. Each probe runs on a coin cell that must last three years, reports one reading per hour, and cannot be reached by mains power or wired network. The owner wants the readings in AWS with as little custom server code as possible."
+question: "Which connectivity design fits the probes?"
+options:
+- id: a
+  text: "HTTPS from each probe every minute, because request and response is stateless."
+- id: b
+  text: "LoRaWAN with AWS IoT Core for LoRaWAN, because the radio is long range and low power."
+- id: c
+  text: "MQTT over TLS from each probe, because a persistent connection saves battery."
+- id: d
+  text: "A cellular modem in each probe, because it needs no gateway on the property."
+answer:
+- b
+explanation:
+  correct: "A coin cell lasting years, a 4 km reach and one small reading per hour describe a low power wide area radio. LoRaWAN fits those constraints, and AWS IoT Core for LoRaWAN connects and manages the wireless devices and gateways, which keeps custom server code out of the design."
+  wrong:
+    a: "A request every minute wakes the radio constantly and drains the cell. HTTPS is also a poor fit for a device that sleeps between hourly readings."
+    c: "MQTT suits a device with a reliable link and mains power. Keeping a TLS session alive and reconnecting over kilometres of terrain is not a three year coin cell design."
+    d: "A cellular modem draws far more power per transmission than a low power radio. It also puts 40 subscriptions and antennas on the bill."
+sources:
+- url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+  title: "What is AWS IoT (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "aws iot core for lorawan"
+  - "publish and subscribe to messages"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

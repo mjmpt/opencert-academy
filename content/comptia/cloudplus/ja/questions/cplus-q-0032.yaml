@@ -1,0 +1,42 @@
+id: cplus-q-0032
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: メディア チームは動画のトランスコード手順を仮想マシンからサーバーレス関数へ移したいと考えています。1 ファイルのトランスコードに約 40 分の CPU がかかり、ジョブはファイルがバケットに届いたときに起動されます。チームはサーバーを動かすつもりはなく、関数はチームが普段使う言語で書くイベント関数になります。
+question: 関数を選ぶ前にチームが知っておく必要があることは何ですか？
+options:
+- id: a
+  text: イベント関数は最大 8 時間動けるので、メモリ サイズだけを調整すればよい。
+- id: b
+  text: イベント関数は 1 回の呼び出しが 30 分に限られるので、40 分のジョブは収まらない。
+- id: c
+  text: CPU の重い作業を始める前に、関数へファイル システムを付ける必要がある。
+- id: d
+  text: ジョブを約 1 分の 30 並列呼び出しに分ける必要がある。
+answer:
+- b
+explanation:
+  correct: Lambda のイベント関数は 1 回の呼び出しに最大 30 分です。40 分のトランスコードはその上限を超えるので、手順はコンテナーか仮想マシンに置くか、作業を上限内に収まる塊へ分けます。
+  wrong:
+    a: 8 時間の寿命はマイクロ VM のもので、ユーザーかジョブごとに隔離環境を提供します。トリガーで動くイベント関数はその基本要素ではありません。
+    c: ファイル システムは任意のストレージで、コンピューティングの前提条件ではありません。妨げは 1 回の呼び出しの長さで、ストレージではありません。
+    d: 1 分の呼び出しを 30 個にする決まりはありません。選択肢は、より長く動くコンピューティングの形か、意図した分割設計のどちらかで、固定の分割ではありません。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: '2027-01-02'
+  expect:
+  - up to 30 minutes per invocation
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

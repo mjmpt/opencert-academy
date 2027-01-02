@@ -1,0 +1,43 @@
+id: cplus-q-0020
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Fernhill Museums runs its public collections site as a single container. Every night the container is replaced by a new one built from the same image. Uploaded condition reports, added by staff through the site, disappear after each replacement. The team has not configured any volume or mount."
+question: "Why do the uploaded files disappear when the container is replaced?"
+options:
+- id: a
+  text: "The image layers are deleted when a new container starts from the image."
+- id: b
+  text: "Files written inside a container live in its writable layer, which is removed with it."
+- id: c
+  text: "The registry prunes uploaded objects when it receives a new image tag."
+- id: d
+  text: "The host kernel discards writes made by unprivileged processes."
+answer:
+- b
+explanation:
+  correct: "A container starts from the read-only image layers and adds one writable layer for its own changes. That layer belongs to the container instance, so replacing the container discards it. Anything that must survive a replacement has to be written to a volume or a persistent claim."
+  wrong:
+    a: "The image is immutable and its layers are shared rather than deleted. A new container starts from the same layers, which is why the code is unchanged and only the new files are missing."
+    c: "A registry stores images, not runtime files. Pulling a new tag cannot remove files the application wrote on the host."
+    d: "Kernel permissions can block a write, but a blocked write would fail at upload time. Files that were accepted and then vanished point to the lifecycle of the container, not to privilege."
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: "Docker overview (Docker Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "the writable layer belongs to the container"
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: "Persistent Volumes (Kubernetes)"
+  checked: '2027-01-02'
+  expect:
+  - "lifecycle independent of any individual pod"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

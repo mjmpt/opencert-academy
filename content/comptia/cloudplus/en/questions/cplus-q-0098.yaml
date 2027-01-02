@@ -1,0 +1,38 @@
+id: cplus-q-0098
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Lindenvale Museum collects web server logs from three sites and wants one place to search them by date and status code, plus a dashboard that shows errors over time."
+question: "Which tool set fits storing, searching, and visualizing these logs?"
+options:
+- id: a
+  text: "The ELK stack, with log collection, a searchable index, and dashboards over the stored logs."
+- id: b
+  text: "Terraform, with configuration files that store each log line as a managed resource."
+- id: c
+  text: "Ansible, with playbooks that search the logs on each host and print a summary."
+- id: d
+  text: "Docker, with images that hold the log files and restart when a new entry arrives."
+answer:
+- a
+explanation:
+  correct: "The ELK stack collects logs, stores them in a searchable index, and visualizes them in dashboards. OpenSearch and OpenSearch Dashboards fill the same role where they are used, and the documentation describes dashboards for exploring and visualizing data."
+  wrong:
+    b: "Terraform builds and versions infrastructure from configuration files. It does not index or search application logs."
+    c: "Ansible configures hosts. Running ad hoc searches across hosts is not a log retention or dashboard strategy."
+    d: "Docker packages and runs applications in containers. It does not provide a searchable log store or charts over time."
+sources:
+- url: https://docs.opensearch.org/latest/
+  title: "OpenSearch documentation (OpenSearch)"
+  checked: '2027-01-02'
+  expect:
+  - "explore and visualize your data"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

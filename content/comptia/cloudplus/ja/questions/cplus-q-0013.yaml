@@ -1,0 +1,39 @@
+id: cplus-q-0013
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "印刷会社の見積ソフトウェアは、ジョブ ファイルを割り当てたネットワーク ドライブに書き込み、3 台のワークステーションからパスで開きます。ベンダーはアプリケーションを変更しません。印刷会社はファイル サーバーを Azure へ移しています。Linux のスキルはなく、変更を最小限にしたいと考えています。"
+question: "移行後もアプリケーションを動かし続けられるストレージの種類はどれですか？"
+options:
+- id: a
+  text: "REST API でアクセスする Blob ストレージ。"
+- id: b
+  text: "1 台の仮想マシンにアタッチしたマネージド ディスク。"
+- id: c
+  text: "各ワークステーションから SMB でマウントする Azure Files。"
+- id: d
+  text: "ワークステーション間でファイルを渡すためのキュー。"
+answer:
+- c
+explanation:
+  correct: "アプリケーションが期待するのは、マウントしてパスで参照できる共有ディレクトリです。Azure Files は SMB と NFS でマネージド ファイル共有を提供し、Windows、Linux、macOS からマウントできるので、パスを使う呼び出しはそのまま動きます。各ワークステーションから共有をマウントすれば、アプリケーションは期待するパスを見ます。"
+  wrong:
+    a: "オブジェクト ストレージは HTTP の API とキーを使い、マウントしたディレクトリ内のパスではありません。アプリケーションのファイル呼び出しは失敗します。"
+    b: "マネージド ディスクは 1 台の仮想マシンにブロック デバイスとしてアタッチします。3 台のワークステーションで共有するのは、アプリケーションが期待する形ではありません。"
+    d: "キューはメッセージング サービスで、ファイル システムではありません。パスもマウントも提供しません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+  title: "Introduction to Azure Storage (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "managed file shares"
+  - "server message block (smb) protocol"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

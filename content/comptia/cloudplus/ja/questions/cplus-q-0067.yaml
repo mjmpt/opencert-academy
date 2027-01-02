@@ -1,0 +1,43 @@
+id: cplus-q-0067
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Stanhope Air Cargo には、OS が昨年ベンダーのサポートを離れたレポート サーバーがあります。アプリケーションの所有者は 6 月に、レポートが今は新しいプラットフォームで動くと確認しました。監査委員会は、会計年度が閉じる前に古いサーバーをどうすべきかを尋ねます。"
+question: "チームは古いサーバーをどうすべきですか？"
+options:
+- id: a
+  text: "データの処分を確認し、アクセスを外し、それからリソースとそのボリュームを削除する。"
+- id: b
+  text: "利用できる最新のパッチを当て、サーバーをもう 1 年保つ。"
+- id: c
+  text: "インスタンスを停止し、次の監査サイクルまでボリュームを保つ。"
+- id: d
+  text: "次の変更ウィンドウで、サーバーをより新しい OS へ移行する。"
+answer:
+- a
+explanation:
+  correct: "終了はリソースを動かすのをやめる判断で、アプリケーションはすでに移っています。廃止は、データをどうするかを決め、アクセスの経路を取り消し、それからリソースとそのボリュームを削除して請求を止めることで、判断は証拠として記録します。"
+  wrong:
+    b: "サポートされないリリースにパッチを当ててもサポートは延びず、使われないリソースを生かし続けます。"
+    c: "停止はボリュームの請求を保ち、古い資格情報を残します。監査が指摘するパターンです。"
+    d: "アップグレードはワークロードがまだ動く必要があるときだけ正しく、所有者はそうではないと確認しました。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - preventive maintenance through enterprise patch management
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+  title: EC2 instance state changes (AWS)
+  checked: '2027-01-02'
+  expect:
+  - can be started at any time
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

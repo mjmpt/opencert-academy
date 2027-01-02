@@ -1,0 +1,39 @@
+id: cplus-q-0016
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team stores rebuildable thumbnails in S3 One Zone-IA to save money. A reviewer asks the team to justify the class in writing, given that the thumbnails can be regenerated from source images in about ten minutes. The data set is small and the team is comfortable regenerating it after a loss."
+question: "Which statement justifies the choice?"
+options:
+- id: a
+  text: "One Zone-IA spreads objects across three zones, so a single zone loss is harmless."
+- id: b
+  text: "One Zone-IA is meant for data that can be recreated, and it is less resilient than Standard-IA."
+- id: c
+  text: "One Zone-IA is cheaper because it stores fewer copies inside the same three zones."
+- id: d
+  text: "One Zone-IA has lower durability than Standard-IA, which is why it costs less."
+answer:
+- b
+explanation:
+  correct: "One Zone-IA stores object data in a single availability zone, which makes it less expensive and less resilient than Standard-IA. AWS recommends it for data you can recreate, or for replicas, which is exactly the thumbnail case. The class is as durable as Standard-IA, so the trade is resilience and availability, not the chance of losing bytes."
+  wrong:
+    a: "One Zone-IA keeps the data in one zone. Spreading objects across three zones is what Standard-IA does."
+    c: "The saving comes from using one zone, not from storing fewer copies inside three zones."
+    d: "AWS states the class is as durable as Standard-IA. What drops is availability and resilience."
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: "Storage classes for Amazon S3 (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "less expensive than s3 standard-ia"
+  - "not resilient to the physical loss"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

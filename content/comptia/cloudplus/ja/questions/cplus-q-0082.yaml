@@ -1,0 +1,39 @@
+id: cplus-q-0082
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Kestrel Insurance のインシデント対応中、アナリストが踏み台ホストへの SSH を許可する受信ルールを削除しました。攻撃者の既存の SSH セッションはさらに 1 時間動き続け、新しい接続の試行は拒否されました。アナリストは、削除したルールがなぜセッションを終わらせなかったのかを尋ねます。"
+question: "確立したセッションがルール削除を生き延びたのはなぜですか？"
+options:
+- id: a
+  text: "グループはステートフルで、変更は新しい接続に適用されるので、既存のフローは続く。"
+- id: b
+  text: "グループはステートレスで記録を持たないので、セッションはそもそもフィルターされなかった。"
+- id: c
+  text: "優先度 65500 の既定ルールが再評価され、既存のセッションを許可した。"
+- id: d
+  text: "セキュリティ管理者ルールが先に削除され、確立した接続が再び開いた。"
+answer:
+- a
+explanation:
+  correct: "ネットワーク セキュリティ グループはステートフルです。フローの記録を持ち、接続が始まるときにルールを評価します。新しいルールや更新されたルールは新しい接続にだけ効くので、開いたセッションは自ら終わるまで続きます。終わらせるにはホストでセッションを切るか、フローをリセットします。"
+  wrong:
+    b: "ネットワーク セキュリティ グループはステートフルで、フローの記録を持ちます。この設計でステートレスなフィルターはサブネットのネットワーク ACL です。"
+    c: "既定ルールは最後に評価され、開いたフローで再評価されることはありません。また受信を拒否する側で、SSH を許可しません。"
+    d: "セキュリティ管理者ルールは別の中央統制で、すでに確立した接続とは関係がありません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
+  title: "Azure network security overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "network security group contains network security rules"
+  - "default security rules applied by azure"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0044
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Halvard Medical は診療予約サービスを運用しており、前回のインプレース パッチは途中で失敗し、手作業での切り戻しに 3 時間かかりました。サービスには厳しい可用性の約束があり、病院は各リリースで 2 倍の容量に費用を払う用意があります。チームは、戻ることが再構築ではなくトラフィックの切り替えになる戦略を求めています。"
+question: "チームが求めたロールバックを与える配備戦略はどれですか？"
+options:
+- id: a
+  text: "インプレース パッチ。ライセンスのあるコンポーネントが現在のホストにしか入らないため"
+- id: b
+  text: "カナリア リリース。小さなユーザー割合が各パッチの影響範囲を限るため"
+- id: c
+  text: "ローリング更新。バッチがインスタンスを置き換える間もサービスを保つため"
+- id: d
+  text: "ブルーグリーン。古い環境が生きたままで、復旧は 1 回のトラフィック切り替えだから"
+answer:
+- d
+explanation:
+  correct: "ブルーグリーンは同一の 2 環境を保ち、その間でトラフィックを移すので、前のバージョンは止まらずに動き続けます。リリースが失敗したとき、古い環境にトラフィックを戻すのは数分で測れる切り替えで、チームが求めた復旧の形です。"
+  wrong:
+    a: "インプレース パッチは 3 時間の手作業の切り戻しを生んだパターンです。分離がなく、4 つの選択肢で最も遅い復旧です。"
+    b: "カナリアは初期の露出を小さなトラフィック割合に限りますが、2 つ目の完全な環境を保つことはなく、この病院は 2 倍の容量と環境全体の切り戻しに予算を付けています。"
+    c: "ローリング更新は容量を保ちますが、ロールバックは同じインスタンスを通してバッチを逆にたどることで、手を付けていない環境に切り替えることではありません。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+  title: Blue/green deployments (AWS)
+  checked: '2027-01-02'
+  expect:
+  - shifting traffic between two identical environments
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - gradually scale down the old replicasets
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

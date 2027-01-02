@@ -1,0 +1,44 @@
+id: cplus-q-0084
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Dovetail Freight Exchange publishes rate files from a public endpoint. Last month it saw two problems in one week: floods of packets at layers 3 and 4, and slow form submissions that looked like automated abuse of the upload page."
+question: "Which combination covers both problems?"
+options:
+- id: a
+  text: "A network security group on each instance with a rule that limits requests per minute."
+- id: b
+  text: "DDoS protection at the network layer with a web application firewall for layer 7."
+- id: c
+  text: "A data loss prevention policy that inspects outgoing files for sensitive records."
+- id: d
+  text: "Endpoint protection agents on each virtual machine that block flood traffic."
+answer:
+- b
+explanation:
+  correct: "DDoS protection handles volumetric attacks at layers 3 and 4 and is tuned to the protected addresses, while a web application firewall inspects HTTP requests at layer 7. The vendor documentation places the two together for exactly this split. Neither one alone covers both patterns."
+  wrong:
+    a: "A security group filters by address, port and protocol. It does not count requests per minute or read request bodies."
+    c: "Data loss prevention looks at where sensitive data travels. It has no role in absorbing a flood or blocking form abuse."
+    d: "Endpoint agents run on the host and see the operating system. They do not absorb a network layer flood before it saturates the link."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: "DDoS Protection overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "combined with application design best practices"
+  - "policy threshold is exceeded"
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+  title: "What is AWS WAF (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "aws waf is a web application firewall"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

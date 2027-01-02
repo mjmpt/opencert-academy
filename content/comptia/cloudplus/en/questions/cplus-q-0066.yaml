@@ -1,0 +1,38 @@
+id: cplus-q-0066
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Fernwood Pharmacy stopped a test server in March and never restarted it. The compute line dropped off the monthly report, yet the account still shows a charge for the server's disks, and the team assumed stopping the instance preserved everything stored on it.
+question: Which statement describes what stopping the instance actually did?
+options:
+- id: a
+  text: It ended all charges for the server and preserved both disk types.
+- id: b
+  text: It ended all charges and deleted the instance permanently.
+- id: c
+  text: It kept compute charges running and preserved instance store data.
+- id: d
+  text: It stopped compute billing, kept volumes billing and lost instance store data.
+answer:
+- d
+explanation:
+  correct: "A stopped instance is not billed for instance usage, but its attached volumes keep billing, which is the charge on the report. Instance store volumes are tied to the host and do not survive a stop and start, so anything written there is gone."
+  wrong:
+    a: "Stopping removes the compute charge only. The volumes remain and continue to cost money."
+    b: "Termination is what deletes an instance permanently and cannot be undone by starting it."
+    c: "Compute billing does stop, and instance store content is exactly what does not survive."
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+  title: EC2 instance state changes (AWS)
+  checked: '2027-01-02'
+  expect:
+  - the instance has been permanently deleted
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

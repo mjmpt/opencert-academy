@@ -1,0 +1,43 @@
+id: cplus-q-0058
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Bramble Home Insurance は 40 台の Web サーバーの平均 CPU を描き、安定した 35 パーセントを見ています。インシデントの間、1 台のサーバーが飽和するのにその平均は平らなままです。チームは、リクエストごとにログ行を保存せずに、高負荷のサーバーを見つけたいと考えています。"
+question: "飽和したサーバーを見えるようにする変更はどれですか？"
+options:
+- id: a
+  text: "グループの平均を保ち、遅いチェックアウト リクエストのログ アラートを追加する。"
+- id: b
+  text: "既存のグループ平均メトリックのサンプリング頻度を上げる。"
+- id: c
+  text: "既存の平均メトリックを、保持期間の長いストアへ移す。"
+- id: d
+  text: "CPU をインスタンス ラベル付きでインスタンスごとに発行し、最大値でアラートする。"
+answer:
+- d
+explanation:
+  correct: "40 インスタンスの平均は、1 台の飽和したホストを隠します。残りの 39 台が数値を下げるからです。インスタンス識別子をラベルとして保つメトリックはその詳細を保ち、最大値へのアラートは張り付いたホストを捕まえます。"
+  wrong:
+    a: "ログ アラートはリクエストがすでに遅くなってから発火し、平均は依然として高負荷のホストを名指しできません。"
+    b: "同じ平均をより頻繁にサンプリングしても、より精密に測るだけです。インスタンスごとの詳細は増えません。"
+    c: "保持は系列をどれだけ遡って問い合わせられるかを決めるのであり、各系列がいくつのラベルを持つかを決めません。"
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Overview (Prometheus)
+  checked: '2027-01-02'
+  expect:
+  - systems monitoring and alerting toolkit
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - analyzed using prometheus query language
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

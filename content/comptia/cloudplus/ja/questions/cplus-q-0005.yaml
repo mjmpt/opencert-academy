@@ -1,0 +1,39 @@
+id: cplus-q-0005
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "税関申告サービスは 6 時間ごとにスナップショットを取り、トランザクション ログはどこにも転送していません。業務側は、これらの申告に 1 時間の目標復旧時点 (RPO) が適用されると合意したところです。復元にかかる時間は誰も測っていません。"
+question: "現在の設計から、その目標について何が分かりますか？"
+options:
+- id: a
+  text: "目標を満たせません。最大 6 時間分の申告が失われる可能性があるからです。"
+- id: b
+  text: "目標を満たします。スナップショットが 1 時間以内にサービスを復元するからです。"
+- id: c
+  text: "目標を満たします。適用される上限は目標復旧時間 (RTO) のほうだからです。"
+- id: d
+  text: "目標を満たせません。スナップショットはサポートされたバックアップ方法ではないからです。"
+answer:
+- a
+explanation:
+  correct: "目標復旧時点 (RPO) は、許容できるデータ損失を時間で測ります。6 時間のスナップショット間隔では最大 6 時間分の申告が失われうるので、設計は 1 時間の目標に届きません。満たすには、より頻繁なコピーか、別の場所への継続的なログ転送が必要です。"
+  wrong:
+    b: "復元の速さは目標復旧時間 (RTO) であって、目標復旧時点ではありません。問いはデータ損失についてで、6 時間分の申告が消ええます。"
+    c: "2 つの目標は別物です。ここでの 1 時間はデータ損失の上限で、6 時間のスナップショット間隔はそれを満たしません。"
+    d: "スナップショットは正当なバックアップ方法です。問題は頻度で、方法ではありません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+  title: "Backup and recovery (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "recovery point objective (rpo)"
+  - "maximum acceptable amount of data loss"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

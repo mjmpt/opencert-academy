@@ -1,0 +1,43 @@
+id: cplus-q-0055
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An audit of Wexley Museum Trust finds that application logs are kept for seven days, while the trust's records policy requires 90 days for any request that touches a payment. The logs already flow into a central log workspace, and the team needs the shortest path to compliance.
+question: Which change meets the retention requirement with the least new infrastructure?
+options:
+- id: a
+  text: Extend the retention setting on the log workspace to 90 days.
+- id: b
+  text: Add a second agent on each server to copy logs to a file share.
+- id: c
+  text: Raise the log verbosity level so more lines are written each day.
+- id: d
+  text: Move the log workspace to a region with cheaper storage prices.
+answer:
+- a
+explanation:
+  correct: "Retention is a property of the store that holds the logs, so the shortest path is to change the retention period on the workspace that already receives them. Longer retention raises storage cost, and it is a policy decision rather than a collection change."
+  wrong:
+    b: "Copying logs to a file share creates a second store with a second retention problem, and the central workspace still drops records after seven days."
+    c: "Higher verbosity increases volume and cost. It does not extend how long a record that already arrived is kept."
+    d: "Region choice changes the price per gigabyte, not the retention period configured on the workspace."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - log analytics workspaces collect log
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: '2027-01-02'
+  expect:
+  - set up alarms that continuously monitor
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

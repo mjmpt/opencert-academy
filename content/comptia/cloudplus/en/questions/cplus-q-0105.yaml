@@ -1,0 +1,39 @@
+id: cplus-q-0105
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Bayside Dental Group uses a cloud identity provider that requires signed tokens valid for five minutes. At 08:00, clinicians at one clinic cannot sign in, and the error says the token is not yet valid. Application logs from that clinic show timestamps 11 minutes behind the identity provider, while other clinics sign in normally. The clinic's servers use an internal time source that was changed during a firewall migration."
+question: "Which service should the team restore first?"
+options:
+- id: a
+  text: "The NTP time synchronization for the clinic's servers."
+- id: b
+  text: "The DNS zone for the identity provider, because names fail to resolve."
+- id: c
+  text: "The DHCP scope for the clinic, because leases carry the wrong time."
+- id: d
+  text: "The HTTP load balancer, because 502 responses are being logged."
+answer:
+- a
+explanation:
+  correct: "NTP keeps system clocks synchronized across hosts. An 11-minute offset makes a freshly issued five-minute token appear to be from the future, so the identity provider rejects it. Restoring time synchronization is the first fix; DNS and DHCP are working because the clients reach the identity provider."
+  wrong:
+    b: "A DNS failure would stop the client from finding the provider, not produce a token validity error with a clock offset visible in the logs."
+    c: "DHCP assigns addresses and options, not the running system clock; the servers keep time through NTP."
+    d: "A load balancer fault would produce connection or gateway errors, and the reported error is a token validity failure with skewed timestamps."
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5905
+  title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "synchronize computer clocks"
+  - "primary servers are assigned stratum one"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

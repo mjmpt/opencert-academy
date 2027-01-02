@@ -1,0 +1,43 @@
+id: cplus-q-0004
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "あるチームが、文書変換サービスをマネージド プラットフォーム上の関数として動かすことを提案しています。変換は 1 文書あたり数分かかり、現在のコードは、ライセンス済みのライブラリを再利用するために要求間でセッション オブジェクトをメモリに保持しています。プラットフォームは呼び出しごとに課金し、1 回の呼び出しの実行時間に上限があります。"
+question: "関数モデルが成り立つ前に、設計をどう変える必要がありますか？"
+options:
+- id: a
+  text: "Infrastructure as a Service へサービスを移し、ゲスト オペレーティング システムがセッションをキャッシュできるようにします。"
+- id: b
+  text: "1 回の要求で変換が終わるまで、関数のメモリ割り当てを増やします。"
+- id: c
+  text: "マネージド プラットフォームを、文書をオンデマンドで変換する Software as a Service に置き換えます。"
+- id: d
+  text: "呼び出しは毎回まっさらな状態で始まるので、セッションの状態とライセンス済みのライブラリを外部ストアへ移します。"
+answer:
+- d
+explanation:
+  correct: "関数はイベントで起動され、呼び出しの間にローカルの状態を持たず、1 回の実行には時間の上限があります。セッション データとライセンス済みのランタイム状態は関数の外に置く必要があり、長い処理は分割するか、より長く動くサービスへ移す必要があります。"
+  wrong:
+    a: "Infrastructure as a Service は設計ではなくモデルを変えるもので、チームが管理をやめたいと思っていたゲスト オペレーティング システムを戻してしまいます。セッションとランタイムは、やはりインスタンスの外のどこかに置く必要があります。"
+    b: "メモリを増やしても実行時間の上限は延びず、呼び出しの間にメモリが保たれることもありません。セッション オブジェクトはやはり消えます。"
+    c: "Software as a Service は完成した変換製品を買うということで、チームが持つコードを適応させるのではなく捨てることになります。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: "Types of cloud computing (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "higher level services that provide abstraction"
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "you're responsible for application configuration"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

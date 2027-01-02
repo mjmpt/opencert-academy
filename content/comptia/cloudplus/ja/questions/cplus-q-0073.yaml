@@ -1,0 +1,44 @@
+id: cplus-q-0073
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるソフトウェア ベンダーの営業チームは、病院に 3 つのものを送ります。ベンダーが自分で記入したセキュリティ質問票、セキュリティ プログラムについてのブログ投稿、自社の統制を公開フレームワークに対応付けたスプレッドシートです。病院の監査人は、独立した第三者がある期間にわたってベンダーの統制を調べた証拠を求めます。"
+question: "監査人の求めを満たす文書はどれですか？"
+options:
+- id: a
+  text: "ベンダーが自社サイトで公開した、記入済みの自己評価質問票。"
+- id: b
+  text: "公開フレームワークに合わせた統制の対応表のスプレッドシート。"
+- id: c
+  text: "対象のサービスと期間を覆う SOC 2 レポート。"
+- id: d
+  text: "保有する認証を並べたベンダーのマーケティング ページ。"
+answer:
+- c
+explanation:
+  correct: "SOC 2 レポートは独立した会計士が作り、明示した期間と明示したシステムについて、トラスト サービス基準に対するプロバイダーの統制を述べます。それは監査人が求めたもの、つまり外部の調査、名前のある期間、定義されたスコープに一致します。読者は、契約のサービスがレポートの覆うシステムかどうかを依然として確かめる必要があります。"
+  wrong:
+    a: "自己評価質問票はベンダーがベンダーについて書くものです。準備として有用で、レジストリの登録は誠意の証拠になり得ますが、独立した誰も回答を調べていません。"
+    b: "対応表は 2 組の統制が対応することを示します。NIST は、対応付けが正確に一致することはまれで、そこから同等性を仮定すべきでないと注意しています。だからスプレッドシートは調査の代わりになりません。"
+    d: "マーケティング ページは、スコープも期間も調査者も示さない主張です。そこに並ぶ認証は、会社の別の部分や、病院が買わないサービスのものかもしれません。"
+sources:
+- url: https://cloudsecurityalliance.org/
+  title: Cloud Security Alliance (CSA)
+  checked: '2027-01-02'
+  expect:
+  - publishing to csa's star registry
+  - building customer trust with star
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
+  checked: '2027-01-02'
+  expect:
+  - supports organizations using the privacy controls
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

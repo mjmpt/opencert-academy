@@ -1,0 +1,43 @@
+id: cplus-q-0043
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Whistlewood Holidays hosts its booking site in Azure App Service and deploys every change to a staging deployment slot before swapping it into production. Ten minutes after Friday's swap, the site starts returning errors on the payment page. The staging slot still holds the previous working build, and the on-call engineer wants the fastest safe recovery."
+question: "What should the engineer do first?"
+options:
+- id: a
+  text: "Swap the same two slots again so production points at the previous working build"
+- id: b
+  text: "Delete the staging slot and redeploy the older build from the pipeline"
+- id: c
+  text: "Scale the production plan up to a larger tier to absorb the payment errors"
+- id: d
+  text: "Redeploy the failing build to the staging slot and wait for auto swap"
+answer:
+- a
+explanation:
+  correct: "After a slot swap the old production build sits in the staging slot, so repeating the same swap restores the last known good site in moments. App Service documentation describes exactly that recovery path for a bad swap."
+  wrong:
+    b: "Deleting the slot throws away the working build that is already warmed and serving, then spends pipeline minutes rebuilding what was one command away."
+    c: "A larger tier changes capacity, not the code that is returning payment errors. It adds cost and delay without addressing the cause."
+    d: "Redeploying and waiting for another automatic swap moves forward with the failing build and lengthens the outage rather than ending it."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots
+  title: Staging environments in Azure App Service (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - production slot is always the target slot
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+  title: Blue/green deployments (AWS)
+  checked: '2027-01-02'
+  expect:
+  - such as downtime and rollback capability
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

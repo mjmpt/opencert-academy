@@ -1,0 +1,43 @@
+id: cplus-q-0051
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "週末の障害のさなか、Cronulla Marinas の当番エンジニアがクラウド コンソールでファイアウォールのポートを手で開き、障害記録はテンプレートを一切変えずに閉じられました。1 週間後、夜間のパイプラインが同じスタックに対して terraform plan を実行し、その出力はそのポートを再び閉じると提案します。テンプレートと状態ファイルは互いに一致しています。"
+question: "plan の出力は何を示し、どう扱うべきですか？"
+options:
+- id: a
+  text: "障害による状態の破損で、terraform state コマンドを実行してリセットすると直る"
+- id: b
+  text: "プロバイダーの不具合。自分が作っていないアクセス規則の削除を plan が提案してはならない"
+- id: c
+  text: "構成のドリフトで、規則をコードにするか閉じるかを選び、どちらを採ったか記録して扱う"
+- id: d
+  text: "失敗したデプロイで、リポジトリから最後の正常なテンプレート版を再適用すると直る"
+answer:
+- c
+explanation:
+  correct: "手作業の変更が実際の環境を変えた一方で、テンプレートと状態は古い状態を記述したままで、これがドリフトです。パイプラインがそれを報告し、エンジニアは規則を意図した状態としてテンプレートに加えるか、規則を削除して判断を記録します。どちらでも変更は意図的なものになります。"
+  wrong:
+    a: "テンプレートと状態は互いに一致しているので、壊れているものはありません。違いはそれらと稼働中の環境の間にあります。"
+    b: "宣言した状態に戻す変更を提案する plan は通常の動作です。手で作った規則を元に戻すのは、照合がまさにすることです。"
+    d: "同じテンプレートを再適用すると同じ提案が繰り返されます。ポートは閉じますが、ドリフトをデプロイの失敗として扱い、判断を記録しないままにします。"
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State (HashiCorp Terraform)
+  checked: '2027-01-02'
+  expect:
+  - bindings between objects in a remote system
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - deploy the same template many times
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

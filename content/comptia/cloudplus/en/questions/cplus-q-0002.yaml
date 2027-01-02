@@ -1,0 +1,38 @@
+id: cplus-q-0002
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal audit at Copperfield Bank samples a virtual machine running on Azure. The finding notes that the guest operating system is four months behind on patches and asks who should have applied them. The bank's cloud contract names the provider as responsible for the platform."
+question: "Under infrastructure as a service, which task stays with the customer?"
+options:
+- id: a
+  text: "Patching the guest operating system on each virtual machine."
+- id: b
+  text: "Maintaining the physical hosts that run the hypervisor."
+- id: c
+  text: "Securing the datacenter that houses the servers."
+- id: d
+  text: "Operating the physical network inside the datacenter."
+answer:
+- a
+explanation:
+  correct: "Under infrastructure as a service the provider runs the physical hosts, network, and hypervisor, and the customer manages the virtual machines, their operating systems, and the applications. A four-month patch gap on a guest is a customer finding, whatever the hosting arrangement."
+  wrong:
+    b: "Physical hosts belong to the provider in every model, so host maintenance is not the bank's task."
+    c: "Datacenter security is provider work, and the customer cannot reach the facilities to do it."
+    d: "The provider operates the physical network inside its datacenter. The customer configures virtual network controls such as firewalls and segmentation."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "in iaas, you configure all network security"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

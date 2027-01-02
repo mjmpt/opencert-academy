@@ -1,0 +1,39 @@
+id: cplus-q-0071
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurer's billing archive has a lifecycle rule that deletes records 400 days after creation. Counsel notifies the records team that a claim dispute is now in litigation and asks that every record for one policyholder be preserved. The next lifecycle run is scheduled for Friday, and the archive keeps nightly snapshots for 35 days."
+question: "What must the records team do before Friday?"
+options:
+- id: a
+  text: "Export the policyholder's records to a laptop and let the lifecycle rule continue."
+- id: b
+  text: "Extend the lifecycle rule to 800 days for the whole archive."
+- id: c
+  text: "Copy the records into a new bucket and delete the originals from the archive."
+- id: d
+  text: "Suspend disposal for the records in scope and preserve the snapshots that hold them."
+answer:
+- d
+explanation:
+  correct: "A litigation hold suspends the ordinary disposal schedule for the records in scope. The lifecycle rule will delete them on Friday unless it is stopped for those objects, and the nightly snapshots also contain copies, so preservation has to reach them. The hold stays in place until counsel releases it in writing, and the release date is not something the records team chooses."
+  wrong:
+    a: "An export to a laptop is one uncontrolled copy that leaves the archive's evidence trail behind. The lifecycle rule still deletes the originals on Friday, so the record set the dispute depends on is gone."
+    b: "Extending the rule to the whole archive changes retention for records that are not in dispute and still sets a fixed deletion date. A hold is not a longer period; it stops disposal until it is lifted."
+    c: "Deleting the originals destroys records that counsel asked to preserve. Moving copies does not remove the duty to keep the originals, and the deletion itself may be a spoliation finding."
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
+  checked: '2027-01-02'
+  expect:
+  - the controls are flexible and customizable
+  - a catalog of security and privacy controls
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

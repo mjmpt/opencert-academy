@@ -1,0 +1,44 @@
+id: cplus-q-0093
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Glasswing Games builds a Linux game server on GitLab CI. The test job writes a JUnit XML report, and the build job writes an RPM file plus a tar archive of debug symbols. The release manager wants the archive downloaded by job name and asks whether the JUnit report will be inside it."
+question: "What should the team expect when the artifacts archive is downloaded by job name and branch?"
+options:
+- id: a
+  text: "The archive contains the RPM, the debug symbols, and the JUnit report, because all job outputs are bundled."
+- id: b
+  text: "The archive contains only the RPM package, because GitLab treats tar archives as source code and excludes them."
+- id: c
+  text: "The archive contains the RPM and the tar archive, while report artifacts such as the JUnit results are not included."
+- id: d
+  text: "The archive contains nothing until a release is created, because artifacts are deleted after every pipeline run."
+answer:
+- c
+explanation:
+  correct: "GitLab keeps job artifacts for download, and an archive fetched by job name and branch includes the files listed in the job artifact paths, such as the RPM and the tar archive. Report artifacts such as JUnit results are handled separately and are not included in that archive."
+  wrong:
+    a: "The JUnit file is a report artifact. GitLab stores it for the test report view rather than bundling it into the archive downloaded by job name and branch."
+    b: "A tar file is an ordinary archive, not a reason for exclusion. The RPM and the tar archive are both paths the job declared, so both appear."
+    d: "Artifacts are retained according to project retention settings, not wiped at the end of each run. A release is not a precondition for downloading them."
+sources:
+- url: https://docs.gitlab.com/ci/jobs/job_artifacts/
+  title: "Job artifacts (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "report artifacts (for example, junit test results)"
+  - "download the latest artifacts archive"
+- url: https://rpm.org/
+  title: "RPM Package Manager (rpm.org)"
+  checked: '2027-01-02'
+  expect:
+  - "has always meant the rpm package format"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

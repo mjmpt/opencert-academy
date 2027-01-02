@@ -1,0 +1,43 @@
+id: cplus-q-0046
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An inventory review at Stanton Racecourses finds six applications, on 18 virtual machines, whose average CPU and memory use has stayed below 5 percent for 90 days. Nothing external has connected to four of them in that period, two are duplicates bought by different departments, and none has a named business owner. The migration program is deciding what to do with this group before any wave planning starts."
+question: "Which migration strategy applies to these applications first?"
+options:
+- id: a
+  text: "Rehost, because the virtual machines can be migrated as they are to the cloud"
+- id: b
+  text: "Replatform, because the low utilization shows the workloads are easy to reshape"
+- id: c
+  text: "Retain, because keeping them in place avoids touching working systems"
+- id: d
+  text: "Retire, because decommissioning applications with no business value removes their cost"
+answer:
+- d
+explanation:
+  correct: "Applications averaging below 5 percent CPU and memory are classified as zombie applications, and AWS guidance points them at the retire strategy. Decommissioning them removes hosting and security cost before the migration spends effort moving workloads nobody owns."
+  wrong:
+    a: "Rehosting moves the machines unchanged and carries their cost and their unpatched risk straight into the new environment."
+    b: "Replatform optimizes how a workload runs, which still spends effort on applications with no owner and no value."
+    c: "Retain is for workloads the organization is not ready to migrate or must keep for a rule. Nothing here says the applications must survive."
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - the migration strategy for the applications
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - planning works best when a few foundations
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

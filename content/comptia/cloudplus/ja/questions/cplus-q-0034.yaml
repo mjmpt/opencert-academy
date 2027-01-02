@@ -1,0 +1,43 @@
+id: cplus-q-0034
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: チケット販売プラットフォームは Web 層を、最小 4、希望容量 6、最大 12 の自動スケーリング グループで動かしています。セール中にグループは 12 台に達し、平均 CPU は 90 パーセントのままです。スケーリング ポリシーは 5 分ごとに 2 台の追加を求め続けています。
+question: 次に何が起き、チームは何をすべきですか？
+options:
+- id: a
+  text: グループは最大のため 12 台で止まるので、上限を上げる必要がある。
+- id: b
+  text: CPU がしきい値を超えている間は、グループは最大を無視する。
+- id: c
+  text: グループは最も古いインスタンスを外し、新しい 1 台を入れる。
+- id: d
+  text: グループは希望容量を 24 に倍増し、その後もスケールを続ける。
+answer:
+- a
+explanation:
+  correct: グループは最小と最大の間でスケールし、このサイズを超えることはありません。グループがすでに 12 で CPU が高いままなので、ポリシーは最大を上げるまで容量を足せず、あるいはグループ外のボトルネックに対処する必要があります。
+  wrong:
+    b: 最大はポリシーが越えられない硬い境界です。超えればグループに定義された上限がなくなります。
+    c: インスタンスを置き換えても容量は増えず、グループが健全なインスタンスを終了する理由もありません。希望数は最大にとどまります。
+    d: 希望容量は範囲内でポリシーが設定するもので、掛け算はしません。24 に倍増すると最大も超えます。
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+  title: What is Amazon EC2 Auto Scaling (AWS)
+  checked: '2027-01-02'
+  expect:
+  - never goes above this size
+  - auto scaling groups use launch templates
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

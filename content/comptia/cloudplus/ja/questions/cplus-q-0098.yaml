@@ -1,0 +1,38 @@
+id: cplus-q-0098
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Lindenvale Museum は 3 つのサイトの Web サーバー ログを集めており、日付とステータス コードで検索できる 1 つの場所と、時間ごとのエラーを示すダッシュボードを求めています。"
+question: "このログの保存、検索、可視化に合うツールの組み合わせはどれですか？"
+options:
+- id: a
+  text: "ELK スタック。ログを集め、検索できる索引を持ち、保存したログのダッシュボードを示す。"
+- id: b
+  text: "Terraform。構成ファイルが各ログ行を管理対象のリソースとして保存する。"
+- id: c
+  text: "Ansible。プレイブックが各ホストのログを検索し、要約を出力する。"
+- id: d
+  text: "Docker。イメージがログ ファイルを保ち、新しい行が届くと再起動する。"
+answer:
+- a
+explanation:
+  correct: "ELK スタックはログを集め、検索できる索引に保存し、ダッシュボードで可視化します。OpenSearch と OpenSearch Dashboards は使われる場所で同じ役割を果たし、ドキュメントはデータを探り可視化するダッシュボードを説明します。"
+  wrong:
+    b: "Terraform は構成ファイルからインフラを作り、版を管理します。アプリケーションのログを索引付けも検索もしません。"
+    c: "Ansible はホストを構成します。ホストをまたぐ場当たりの検索は、ログの保持やダッシュボードの方法ではありません。"
+    d: "Docker はアプリケーションをコンテナーに包んで動かします。検索できるログ ストアや時間ごとの図は提供しません。"
+sources:
+- url: https://docs.opensearch.org/latest/
+  title: "OpenSearch documentation (OpenSearch)"
+  checked: '2027-01-02'
+  expect:
+  - "explore and visualize your data"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

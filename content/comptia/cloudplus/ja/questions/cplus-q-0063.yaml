@@ -1,0 +1,43 @@
+id: cplus-q-0063
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Copperfield Water District は 1 年間、緑のバックアップ レポートを見てきました。監査人は、ジョブが完了したというレポートではなく、復元が働く証拠を求めます。チームはテスト サブスクリプションと土曜のメンテナンス ウィンドウを持っています。"
+question: "監査人が求めた証拠を与える活動はどれですか？"
+options:
+- id: a
+  text: "過去 30 日のバックアップ ジョブ履歴のスクリーンショット。"
+- id: b
+  text: "スケジュール、保持、暗号化の設定を示すバックアップ ポリシーのコピー。"
+- id: c
+  text: "テスト サブスクリプションへの復元で、所要時間とデータの確認を記録したもの。"
+- id: d
+  text: "ボールトとそのレプリケーション先リージョンの一覧。"
+answer:
+- c
+explanation:
+  correct: "復元可能性と整合性は、ジョブ ログを読むのではなく、データを復元して確認することで証明されます。復旧目標に対する所要時間と、ソースに対するチェックサムや行数を記録すれば、監査人に証拠の両半分が渡ります。"
+  wrong:
+    a: "緑のジョブ履歴はバックアップが走ったことを示すのであり、データが復元できるか完全かを示しません。"
+    b: "ポリシーは意図を述べます。あるべき構成であって、試された復元の証拠ではありません。"
+    d: "ボールトとリージョンの一覧はコピーがどこにあるかを記録するのであり、どのコピーが復元できるかを示しません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - centralized monitoring and management
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+  title: Backup and recovery (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - maximum acceptable time to restore business operations
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0028
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cost report for one team shows two lines with identical spend in the same region and the same service. One line is labeled Production and the other production. The team set the tag by hand in the console, and the monthly total is right but the per-team view is split in two."
+question: "Why does the report show two separate lines?"
+options:
+- id: a
+  text: "The console applied a different currency to the second batch of resources."
+- id: b
+  text: "Tag values are case sensitive, so the two spellings are different values."
+- id: c
+  text: "The report splits any tag whose value contains no digits into two rows."
+- id: d
+  text: "Each tag is charged twice when it is written from the console instead of an API."
+answer:
+- b
+explanation:
+  correct: "A tag is a key and value pair, and both keys and values are case sensitive. Production and production therefore count as two values of the same key, and a cost report grouped by that tag produces a row for each. Standardizing the spelling, or enforcing the allowed values at creation, merges the two rows."
+  wrong:
+    a: "A tag carries text, not a currency, and the report prices both lines in the same currency. The split comes from the value string, not from billing metadata."
+    c: "Grouping compares the value string as written. Whether the value contains digits has no effect on how rows are formed."
+    d: "A tag is metadata and is not billed on its own. Writing it through the console or an API produces the same tag on the resource."
+sources:
+- url: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+  title: "Tagging AWS resources (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "tag values are case sensitive"
+  - "tags are key and value pairs"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

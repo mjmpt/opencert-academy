@@ -1,0 +1,39 @@
+id: cplus-q-0003
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Juniper Legal のアクセス レビューで、3 月に離職した業務委託者のアカウントが 3 つ、まだ有効だと分かりました。アカウントは事務所の SaaS 案件管理システムにあります。ベンダー契約には、製品のホスティングとパッチ適用はベンダーが行い、テナントの管理は事務所が行うと書かれています。"
+question: "これらのアカウントの削除は誰の責任ですか？"
+options:
+- id: a
+  text: "プロバイダーです。サブスクリプションがテナントの ID 管理を含むからです。"
+- id: b
+  text: "顧客です。ユーザー アカウントとアクセス制御はどのモデルでも顧客に残るからです。"
+- id: c
+  text: "プロバイダーです。アプリケーションはプロバイダーが運用するインフラストラクチャ上で動くからです。"
+- id: d
+  text: "プロバイダーです。ベンダーがサブスクリプションの下でテナントとそのユーザー ディレクトリをホストしているからです。"
+answer:
+- b
+explanation:
+  correct: "アカウントの作成、削除、アクセス制御は、SaaS を含むどのサービス モデルでも顧客が保持する責任です。プロバイダーはアプリケーションにパッチを当て、プラットフォームを運用しますが、どの業務委託者がいつ事務所を離れたかは知りようがありません。"
+  wrong:
+    a: "SaaS のサブスクリプションはアプリケーションとそのプラットフォームを含みます。テナントの ID 管理は顧客に残ります。"
+    c: "アプリケーションがどこで動くかは、そのユーザーを誰が管理するかを決めません。インフラストラクチャの所有はプロバイダーに属しますが、アカウントのライフサイクルはそうではありません。"
+    d: "ベンダーはテナントのディレクトリをホストしますが、ホストすることはそのメンバーシップの所有ではありません。どのアカウントが存在すべきかを決め、そうでないものを削除するのは、業務委託者を雇っていた事務所に残ります。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "you're responsible for managing user accounts"
+  - "role-based access control (rbac)"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,38 @@
+id: cplus-q-0042
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Petrou Motors runs its parts catalog on Kubernetes with a deployment that declares 20 replicas. During a busy promotion the platform team must update the container image without dropping below 18 available pods and without ever running more than 23 pods at once. The team is editing the strategy block of the deployment manifest before the change window opens."
+question: "Which pair of rolling update settings produces those bounds?"
+options:
+- id: a
+  text: "maxUnavailable 4 and maxSurge 0, which removes four pods before each new pod starts"
+- id: b
+  text: "maxUnavailable 0 and maxSurge 6, which adds six pods before any old pod is removed"
+- id: c
+  text: "maxUnavailable 2 and maxSurge 3, which keeps 18 available and caps the total at 23"
+- id: d
+  text: "maxUnavailable 25 percent and maxSurge 25 percent, which uses the defaults for both fields"
+answer:
+- c
+explanation:
+  correct: "With 20 replicas, maxUnavailable 2 sets the floor at 20 minus 2, which is 18 available pods, and maxSurge 3 sets the ceiling at 20 plus 3, which is 23 pods in total. Both bounds are met by that pair and by no other option listed."
+  wrong:
+    a: "A maxUnavailable of 4 allows the controller to drop to 16 available pods, two below the floor the promotion can tolerate."
+    b: "A maxSurge of 6 allows 26 pods in total, three above the ceiling, even though availability would stay high."
+    d: "The 25 percent defaults round to 5 unavailable pods and 5 surge pods on a 20 replica deployment, which breaks both bounds at once."
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - updates pods in a rolling update fashion
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

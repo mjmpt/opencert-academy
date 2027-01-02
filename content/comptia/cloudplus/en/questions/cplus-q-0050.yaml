@@ -1,0 +1,43 @@
+id: cplus-q-0050
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Tibbs Brewing deploys its Azure storage and virtual network from one template to three environments. The team keeps copying the template and editing names and sizes by hand for each environment, and the copies have started to differ. The lead wants one template that takes the environment name as an input, picks a larger size in production, and builds resource names from the input."
+question: "Which template features should the lead use?"
+options:
+- id: a
+  text: "Separate templates per environment with the differences recorded in a change log"
+- id: b
+  text: "Hard-coded resource names and sizes so every deployment produces the same result"
+- id: c
+  text: "Comments in the template explaining which values to edit for each environment"
+- id: d
+  text: "Parameters, variables, conditionals and functions to derive names and sizes at deployment"
+answer:
+- d
+explanation:
+  correct: "ARM templates support parameters supplied at deployment, variables reused inside the template, expressions with operators and conditionals, and functions that build names and look up values such as the resource group location. One template then serves all three environments."
+  wrong:
+    a: "Separate templates per environment is the manual copying that already produced drift between the copies."
+    b: "Hard-coded values make the template identical everywhere, which removes the per-environment differences the team actually needs."
+    c: "Comments describe edits for a person to make by hand. They do not derive values, and they leave the copies free to diverge again."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use azure resource manager templates (arm templates)
+- url: https://developer.mozilla.org/en-US/docs/Glossary/JSON
+  title: JSON (MDN)
+  checked: '2027-01-02'
+  expect:
+  - json does not natively represent
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

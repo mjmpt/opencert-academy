@@ -1,0 +1,39 @@
+id: cplus-q-0077
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital's billing team manages 40 Linux virtual machines in one virtual network. Every machine has a public address and accepts SSH from any source, and administrators sign in with a shared guest account. An assessment requires that the machines accept no inbound connection from the internet and that each administrator be identifiable in the log."
+question: "Which change meets both requirements with the least rework?"
+options:
+- id: a
+  text: "Restrict SSH to the office address range and keep the shared guest account."
+- id: b
+  text: "Deploy a bastion host in the network, remove the public addresses, and use named accounts."
+- id: c
+  text: "Move the virtual machines to a second virtual network and keep the public addresses."
+- id: d
+  text: "Enable MFA on the guest account and leave the SSH rules exactly as they are."
+answer:
+- b
+explanation:
+  correct: "Azure Bastion brokers RDP and SSH sessions to machines inside a virtual network over TLS on port 443, and the machines it reaches need no public address, no agent and no extra client software. Removing the public addresses satisfies the first requirement, and named accounts make each session attributable in the log, with session recording available at the premium tier."
+  wrong:
+    a: "A shared guest account cannot say which administrator signed in, so the second requirement still fails. Restricting sources also leaves the public address in place, which the assessment said must go."
+    c: "A different virtual network is still reachable from the internet while the machines hold public addresses and accept SSH from any source. The move adds work without changing either finding."
+    d: "MFA on a shared account proves that someone holds the second factor, not which person signed in. The SSH rules stay open, so the machines still accept inbound connections from the internet."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - secure connectivity over tls
+  - connect using the ssh or rdp client
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

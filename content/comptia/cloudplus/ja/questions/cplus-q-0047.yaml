@@ -1,0 +1,43 @@
+id: cplus-q-0047
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Vantor Insurance は 14 か月以内にコロケーション施設を出なければなりません。保険契約管理システムはリリースを遅らせるモノリスで、あるコンサルタントは移行前にクラウドネイティブ サービス向けに書き直すよう提案しました。エンジニアリングの責任者は、期限が 300 のワークロードの移転と並行して中核コンポーネントを再設計する余裕を持てないと知っており、大規模移行のガイダンスに従う計画を求めています。"
+question: "計画はどの順序に従うべきですか？"
+options:
+- id: a
+  text: "移行中はリホストかリプラットフォームで進め、移行が終わってからアプリケーションをモダナイズする"
+- id: b
+  text: "まず契約システムをリファクタする。モダンなアーキテクチャが移行のリスクを取り除くため"
+- id: c
+  text: "システムの書き直しが終わるまで環境全体をリテインし、そのあと一度にすべてを移す"
+- id: d
+  text: "契約システムをリタイアする。リリースを遅くするモノリスには業務価値がないため"
+answer:
+- a
+explanation:
+  correct: "大規模移行に関する AWS の規範的ガイダンスは、移行中のリファクタリングが最も複雑な戦略だと述べ、まずリホスト、リロケート、リプラットフォームを行い、移行の完了後にモダナイズすることを勧めます。その順序が固定の期限を守ります。"
+  wrong:
+    b: "大規模な環境の中核を移転と並行してリファクタするのは、ガイダンスが警告するまさにその組み合わせで、14 か月の期限を危うくします。"
+    c: "すべてをリテインすると、コロケーションの費用とリースの問題が手つかずのまま残り、書き直しのあとの一括移行はすべてのリスクを一度に集中させます。"
+    d: "リリースの間隔が遅いことは後でのモダナイズを支持する理由で、会社が保険を売っているシステムを廃止する理由ではありません。"
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - rehosting, relocating, or replatforming the application
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - azure migrate finds servers and databases
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0076
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "あるスケジューリング サービスは、会議の時間を提案するために顧客のカレンダーを読みたいと考えています。顧客はサービスへサインインし、カレンダーの読み取りアクセスを並べた同意画面を見て承認します。サービスはその後、顧客のパスワードではなくトークンでカレンダー プロバイダーの API を呼びます。"
+question: "そのトークンをスケジューリング サービスへ発行したのはどの主体ですか？"
+options:
+- id: a
+  text: "最初の呼び出しで顧客の資格情報を検証した後のリソース サーバー。"
+- id: b
+  text: "顧客の同意の応答を受け取って保存した後のクライアント サービス。"
+- id: c
+  text: "顧客を認証して承認を得た後の認可サーバー。"
+- id: d
+  text: "顧客が同意画面で要求を承認したので、リソース所有者。"
+answer:
+- c
+explanation:
+  correct: "RFC 6749 はフローを 4 つのロールに分けます。リソース所有者、クライアント、リソース サーバー、認可サーバーです。認可サーバーはリソース所有者を認証し、承認を得て、それからクライアントへアクセス トークンを発行します。クライアントは第三者でもかまいません。顧客は承認するリソース所有者で、カレンダー API はトークンを受け入れるリソース サーバーです。"
+  wrong:
+    a: "リソース サーバーはカレンダー データを持ち、呼び出しごとにトークンを受け入れます。受け取ったトークンを検証するだけで自ら作り出すことはなく、このフローで顧客のパスワードを見ることもありません。"
+    b: "クライアントはアクセスを求めるスケジューリング サービスです。トークンを受け取って保存し、別のトークンを求めるリフレッシュ トークンを持つこともありますが、自分にトークンを発行はできません。"
+    d: "顧客はリソース所有者です。同意画面での承認が認可のステップで、認可サーバーはトークンを発行するときにその承認に依拠します。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: "RFC 6749 (IETF): The OAuth 2.0 Authorization Framework"
+  checked: '2027-01-02'
+  expect:
+  - authenticating with the authorization server
+  - requests a new access token
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

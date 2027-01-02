@@ -1,0 +1,43 @@
+id: cplus-q-0044
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Halvard Medical runs a clinic booking service whose last in-place patch failed halfway and took three hours to back out by hand. The service has a strict availability commitment, and the hospital is willing to pay for double capacity during each release. The team wants a strategy where going back is a traffic switch rather than a rebuild."
+question: "Which deployment strategy gives the team the rollback it asked for?"
+options:
+- id: a
+  text: "In-place patching, because the licensed components only install on the current hosts"
+- id: b
+  text: "Canary release, because a small user share limits the blast radius of each patch"
+- id: c
+  text: "Rolling update, because batches keep the service available while instances are replaced"
+- id: d
+  text: "Blue-green, because the old environment stays live and recovery is one traffic switch"
+answer:
+- d
+explanation:
+  correct: "Blue-green keeps two identical environments and shifts traffic between them, so the previous version never stops running. When a release fails, pointing traffic back at the old environment is a switch measured in moments, which is the recovery shape the team asked for."
+  wrong:
+    a: "In-place patching is the pattern that produced the three hour manual rollback. It offers no isolation and the slowest recovery of the four options."
+    b: "A canary limits early exposure to a small share of traffic, but it never holds a second complete environment, and this hospital has budgeted for double capacity and a whole-environment switch back."
+    c: "A rolling update keeps capacity, but rollback means reversing the batches through the same instances rather than switching to an untouched environment."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+  title: Blue/green deployments (AWS)
+  checked: '2027-01-02'
+  expect:
+  - shifting traffic between two identical environments
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - gradually scale down the old replicasets
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

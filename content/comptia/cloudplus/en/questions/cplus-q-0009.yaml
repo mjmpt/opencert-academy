@@ -1,0 +1,43 @@
+id: cplus-q-0009
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two Amazon VPCs in the same region are joined by a peering connection. Instances in the first VPC cannot reach the second, and the security groups on both sides allow the traffic. The second VPC's route table already has an entry for the first VPC's range."
+question: "What is the most likely missing piece?"
+options:
+- id: a
+  text: "A transit gateway attached to both VPCs to carry the traffic."
+- id: b
+  text: "A route in the first VPC's route table pointing at the peering connection."
+- id: c
+  text: "A network ACL on the second VPC that allows the first range."
+- id: d
+  text: "An internet gateway in both VPCs so the ranges can be advertised."
+answer:
+- b
+explanation:
+  correct: "A peering connection carries traffic only where a route points at it, and each side needs its own entry. The second VPC has one and the first does not, so traffic from the first VPC has no path into the peering connection. Add the missing route and the existing peering connection starts carrying traffic."
+  wrong:
+    a: "A transit gateway would also work, but it replaces peering rather than filling the gap in a design that already has a peering connection."
+    c: "The stem says the security groups allow the traffic. A filter on the second side would not explain a missing forward path from the first."
+    d: "An internet gateway connects a VPC to the internet. Sending private ranges through it is not how peering works and would expose the traffic."
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: "What is Amazon VPC (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "logically isolated virtual network"
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+  title: "Route tables for your VPC (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "each route specifies a destination"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

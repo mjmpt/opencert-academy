@@ -1,0 +1,43 @@
+id: cplus-q-0056
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Kestrel Payment Services のチェックアウト リクエストは、認可 API、不正検知サービス、台帳への書き込みを呼び出します。不正検知サービスが新しいクラスタへ移ってからレイテンシが上がりましたが、チームは 3 つの呼び出しのどれが伸びたのか判断できません。各サービスのログはありますが、共通の識別子を持っていません。"
+question: "1 つのビューで答えを出すために、チームは何を追加すべきですか？"
+options:
+- id: a
+  text: "3 つのサービスそれぞれの平均 CPU を描くダッシュボード。"
+- id: b
+  text: "不正検知サービスが書くデバッグ行を落とすログ フィルタ。"
+- id: c
+  text: "3 つの呼び出しすべてに伝播するトレース コンテキストと、呼び出しごとに記録するスパン。"
+- id: d
+  text: "チェックアウト サービスのログ ワークスペースの保持期間を延ばすこと。"
+answer:
+- c
+explanation:
+  correct: "トレースは 1 つのリクエストが行うすべての呼び出しを追い、スパンごとに所要時間を記録するので、遅いホップが見えます。それには、トレース識別子がサービスの間でヘッダーに載って運ばれる必要があります。これがないと各サービスは別々のトレースを書きます。"
+  wrong:
+    a: "平均 CPU はホストの負荷を示すのであり、1 つのリクエストが下流の呼び出しの中で待った時間を示しません。"
+    b: "デバッグ行を落とすと量が減り、証拠が失われます。3 つのサービスの間の相関は何も増えません。"
+    d: "保持を延ばしても同じログ行が長く残るだけで、その行には結合に使える共通の識別子がありません。"
+sources:
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray (AWS)
+  checked: '2027-01-02'
+  expect:
+  - generate a detailed trace map
+- url: https://opentelemetry.io/docs/what-is-opentelemetry/
+  title: What is OpenTelemetry (OpenTelemetry)
+  checked: '2027-01-02'
+  expect:
+  - the code must emit traces
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

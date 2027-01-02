@@ -1,0 +1,43 @@
+id: cplus-q-0026
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Copperfield Bakery runs 30 virtual machines for its ordering system. The machines have run around the clock for two years at a flat load, and the finance director has approved a one year plan for the baseline only. Nothing in the ordering system can be interrupted, and the team does not want to change instance families during the year."
+question: "Which purchase approach fits the 30 machine baseline?"
+options:
+- id: a
+  text: "A one year reservation or savings plan for the baseline, with any growth left on demand."
+- id: b
+  text: "Spot capacity for the whole fleet, replaced automatically whenever the provider reclaims it."
+- id: c
+  text: "Pay as you go for all 30 machines, because the count of machines never changes."
+- id: d
+  text: "A dedicated host per machine, because a host fixes the price for a full year."
+answer:
+- a
+explanation:
+  correct: "A commitment converts a steady, predictable load into a lower rate. A one or three year reservation or savings plan provides savings beyond on-demand rates, and buying it for the measured baseline leaves only growth exposed to the on-demand price. The ordering system keeps running because a commitment changes the price, not the resource."
+  wrong:
+    b: "Spot capacity can be reclaimed with a two minute warning, which the ordering system cannot absorb. It also sits outside the commitment system, so spot spend would not count toward a plan."
+    c: "A flat count is exactly what a commitment is priced for. Paying the on-demand rate for two years of round-the-clock load leaves the discount unclaimed."
+    d: "A dedicated host is sold for isolation and licensing, and it is billed for the host whether or not the machines use it. It is not a discount instrument for a 30 machine baseline."
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: "What are Savings Plans (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "provide savings beyond on-demand rates"
+- url: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations
+  title: "Save costs with reservations (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "provide a billing discount"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

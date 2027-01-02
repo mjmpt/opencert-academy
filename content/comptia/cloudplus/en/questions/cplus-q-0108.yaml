@@ -1,0 +1,38 @@
+id: cplus-q-0108
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Willowbrook Library's cloud team gives a vendor a role to upload ebook files to one storage bucket. Six weeks later an access review finds the vendor's role also allows creating users and changing billing settings, because it was copied from an administrator template. The vendor's activity log shows no user creation, and the two billing settings changed last week trace to the finance team's own automation. The library needs to contain the exposure."
+question: "Which action should the team take first?"
+options:
+- id: a
+  text: "Reduce the role to the storage permissions the vendor needs, then review the billing changes and audit trail."
+- id: b
+  text: "Reset the vendor's password and require multifactor authentication at the next login."
+- id: c
+  text: "Delete the vendor account and re-create it with the same role to clear the audit trail."
+- id: d
+  text: "Rotate the storage bucket key and move the ebook files to a new bucket."
+answer:
+- a
+explanation:
+  correct: "The role grants more than the task requires, which is excess authorization on a working account. The first fix is to remove the extra permissions while keeping the vendor able to upload files, then review the audit trail for anything the role allowed."
+  wrong:
+    b: "Password reset and MFA address authentication, and nothing in the review shows the vendor's sign-in was compromised. They also leave the over-broad role in place."
+    c: "Deleting and recreating the account with the same role leaves the over-broad permissions in place and discards evidence."
+    d: "Rotating a bucket key does not reduce the role's permissions, and the finding is authorization scope rather than data exposure."
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "targets for unauthorized access"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

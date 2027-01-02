@@ -460,6 +460,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-vmware-vcf-architect { --tint: #4c78bd }
 .scene-ab-900,
 .scene-cilium-cca,
+.scene-cloudplus,
 .scene-cncf-otca,
 .scene-cysa,
 .scene-dp-900,

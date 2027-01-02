@@ -1,0 +1,38 @@
+id: cplus-q-0032
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A media team wants to move a video transcoding step from virtual machines to a serverless function. One file takes about 40 minutes of CPU to transcode, the job is triggered when a file lands in a bucket, and the team has no interest in running servers. The function would be an event function written in the team's usual language."
+question: "What must the team know before choosing the function?"
+options:
+- id: a
+  text: "Event functions can run for up to 8 hours, so only the memory size needs tuning."
+- id: b
+  text: "An event function is limited to 30 minutes per invocation, so a 40 minute job does not fit."
+- id: c
+  text: "The function needs an attached file system before any CPU heavy work can start."
+- id: d
+  text: "The job must be split into 30 parallel invocations of about a minute each."
+answer:
+- b
+explanation:
+  correct: "Lambda event functions allow up to 30 minutes per invocation. A 40 minute transcode exceeds that ceiling, so the step belongs on a container or a virtual machine, or the work has to be split into chunks that each finish inside the limit."
+  wrong:
+    a: "The 8 hour lifespan belongs to microVMs, which give an isolated environment per user or job. An event function on a trigger is not that primitive."
+    c: "A file system is optional storage, and it is not a precondition for compute. The blocker is the duration of one invocation, not storage."
+    d: "Nothing requires 30 invocations of one minute. The choice is between a longer running compute shape and a deliberate chunking design, not a fixed split."
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: "What is AWS Lambda (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "up to 30 minutes per invocation"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

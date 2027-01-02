@@ -1,0 +1,39 @@
+id: cplus-q-0096
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Juniper Hotel's booking screen shows a guest, the room, and the last three invoices. The current REST design makes four sequential calls and the page loads slowly on mobile. The team wants one request that returns only the fields the screen uses, without building a new endpoint for each screen."
+question: "Which integration style fits a single request that selects fields from several related records?"
+options:
+- id: a
+  text: "GraphQL, where the client sends a query naming the fields it needs against a schema."
+- id: b
+  text: "REST, where the client combines four resource paths into one URL and receives one response."
+- id: c
+  text: "SOAP, where the client sends one envelope with four operations and receives four results."
+- id: d
+  text: "WebSocket, where the client opens a connection and asks for each record over frames."
+answer:
+- a
+explanation:
+  correct: "GraphQL exposes one schema and lets the client name the fields it wants across related records, so the booking screen can fetch guest, room, and invoice fields in a single query. Validation against the schema catches malformed queries early."
+  wrong:
+    b: "REST resources are addressed separately. Combining paths into one URL is not a REST feature and would require a custom endpoint per screen."
+    c: "SOAP messages carry a fixed contract for operations. One envelope does not become a field selection query across related records."
+    d: "A WebSocket connection carries frames for live or bidirectional traffic. Using it to fetch a screen of data adds connection management without removing the need for a shape of query."
+sources:
+- url: https://graphql.org/learn/
+  title: "GraphQL (GraphQL Foundation)"
+  checked: '2027-01-02'
+  expect:
+  - "composing services into a unified schema"
+  - "ensures query correctness through validation rules"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

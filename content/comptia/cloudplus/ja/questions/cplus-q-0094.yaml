@@ -1,0 +1,38 @@
+id: cplus-q-0094
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Highmoor Bakery は製造キッチンの壁のディスプレイで、ゲートウェイからのオーブン温度を表示しています。表示は各測定値から 1 秒以内に更新される必要があり、ブラウザーは変化を確かめるために毎秒要求を送るべきではありません。"
+question: "測定値が届くたびに更新を押し出す必要があるライブ表示に合う統合スタイルはどれですか？"
+options:
+- id: a
+  text: "ブラウザーが最新のオーブンの測定値を毎秒ポーリングする REST エンドポイント。"
+- id: b
+  text: "ハンドシェイクの後、サーバーが新しい測定値をフレームとして送る WebSocket 接続。"
+- id: c
+  text: "ゲートウェイのタイムアウトを長くして、タイマーで繰り返す GraphQL クエリ。"
+- id: d
+  text: "オーブンのゲートウェイが変化を記録するたびに表示が送る SOAP 要求。"
+answer:
+- b
+explanation:
+  correct: "WebSocket は HTTP のハンドシェイクで始まり、その後に 1 つの接続を開いたままにします。サーバーは測定値が届くたびにメッセージをフレームとして送れます。これでポーリングの遅れと無駄な要求がなくなります。"
+  wrong:
+    a: "ポーリングは決まった間隔で尋ね直すので、最大 1 秒の遅れと要求のオーバーヘッドが加わり、間の値は何も得られません。"
+    c: "GraphQL クエリを繰り返すのもポーリングです。タイムアウトを長くしても、要求が待つ時間が変わるだけで、誰が更新を始めるかは変わりません。"
+    d: "表示からの SOAP 要求もクライアント起点のポーリングです。表示は起きた後に尋ねるので、測定値をその場で受け取れません。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc6455
+  title: "RFC 6455, The WebSocket Protocol (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "with an appropriate handshake"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

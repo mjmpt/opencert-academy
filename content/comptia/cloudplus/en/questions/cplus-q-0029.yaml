@@ -1,0 +1,38 @@
+id: cplus-q-0029
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurance portal stores a signed session token for every logged in customer. Each page request looks the token up by its exact key, about 6,000 times a second, and the response must come back in under a millisecond. Tokens expire after 20 minutes and are never queried by any field other than the key."
+question: "Which data store shape fits the session lookup?"
+options:
+- id: a
+  text: "A relational database, because the token table can be joined to the customer record."
+- id: b
+  text: "A graph database, because sessions link customers to the pages they visited."
+- id: c
+  text: "An in-memory key-value store, because each lookup is by exact key at high volume."
+- id: d
+  text: "A time series store, because tokens carry an expiry timestamp."
+answer:
+- c
+explanation:
+  correct: "The access pattern is a single key lookup repeated thousands of times a second with a sub-millisecond target. An in-memory key-value data store keeps the mapping in RAM and answers by key, which is the shape the request describes. Expiry is a property of the entry, not a reason to choose a time series store."
+  wrong:
+    a: "A relational database can hold the table, but a join and a disk-backed read add latency at this volume. Nothing in the requirement asks for a join."
+    b: "A graph store is chosen for traversal of relationships. The portal never walks from a session to related records; it reads one value by key."
+    d: "A time series store is organized around timestamped measurements queried by range. The portal queries by token, not by time."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html
+  title: "Databases on AWS (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "in-memory key-value data store"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0010
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "あるアプリケーションは、2 つの VPC の間でトランジット ゲートウェイを通して 9,000 バイトのペイロードを問題なく送っています。同じアプリケーションの 2 つ目のコピーは、オンプレミス サイトから同じハブにアタッチされた VPN 接続を経由して同じ VPC に到達しますが、その経路では大きなペイロードが失敗し、小さなものは成功します。"
+question: "この違いを説明するのはどれですか？"
+options:
+- id: a
+  text: "トランジット ゲートウェイが、すべてのアタッチメントで 1,500 バイトを超えるパケットを破棄する。"
+- id: b
+  text: "VPN がペイロードを暗号化し、増えたバイトが各パケットをハブの上限より大きくしている。"
+- id: c
+  text: "VPC 間のピアリング アタッチメントが、ハブより小さなフレーム サイズを交渉している。"
+- id: d
+  text: "ハブは VPC アタッチメント間で 8,500 バイトのフレームを運び、VPN トラフィックは 1,500 バイトに制限されている。"
+answer:
+- d
+explanation:
+  correct: "ハブは VPC、Direct Connect、connect、ピアリングのアタッチメント間で 8,500 バイトのフレームを運びますが、VPN 接続は 1,500 バイトまでです。9,000 バイトのペイロードは一方の経路には収まり、もう一方には収まりません。どちらの経路がパケットを受け入れるかを決めるのは、暗号化ではなくペイロードのサイズです。"
+  wrong:
+    a: "1,500 バイトの上限は VPN 接続のトラフィックに適用され、ハブのすべてのアタッチメントに適用されるわけではありません。"
+    b: "暗号化のオーバーヘッドは小さく一定です。違いは VPN 経路が許す MTU で、暗号化ヘッダーの大きさではありません。"
+    c: "ピアリング アタッチメントは、ハブの他の部分と同じ 8,500 バイトの MTU に対応します。制約は VPN 接続にあります。"
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+  title: "What is AWS Transit Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "supports an mtu of 8500 bytes"
+  - "mtu of 1500 bytes"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

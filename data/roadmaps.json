@@ -11,7 +11,8 @@
       [
         "az-104",
         "soa-c03",
-        "gcp-ace"
+        "gcp-ace",
+        "cloudplus"
       ],
       [
         "az-700",
@@ -479,6 +480,12 @@
       "security",
       "governance",
       "leadership"
+    ],
+    "cloudplus": [
+      "cloud",
+      "operations",
+      "monitoring",
+      "storage"
     ],
     "crisc": [
       "governance",

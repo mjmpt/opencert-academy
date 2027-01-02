@@ -1,0 +1,39 @@
+id: cplus-q-0075
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "ある歯科診療所のスタッフは自宅からクラウド ポータルへパスワードだけでサインインします。そのうち 2 人は、先月侵害されたショッピング サイトで同じパスワードを使っていました。診療所のマネージャーは、新しいハードウェアを買わずに、盗まれたパスワードだけでは足りなくなる統制を求めています。"
+question: "その要件を満たす統制はどれですか？"
+options:
+- id: a
+  text: "サインイン時に第 2 の要素を要求する。たとえば認証アプリのコード。"
+- id: b
+  text: "診療所のネットワーク アドレスをポータルの信頼できる場所のリストに加える。"
+- id: c
+  text: "各スタッフにポータルでより少ない権限の別のロールを与える。"
+- id: d
+  text: "アイドル セッションが 15 分で終わるようセッション タイムアウトを短くする。"
+answer:
+- a
+explanation:
+  correct: "多要素認証はサインイン時に第 2 の識別方法を求め、ユーザーが知っているもの、持っているもの、生体のいずれかから取ります。認証アプリはスタッフがすでに持つデバイスで第 2 のカテゴリを供給するので、新しいハードウェアは要りません。侵害されたショッピング サイトからコピーされたパスワードは、もうポータルを開けません。"
+  wrong:
+    b: "信頼できる場所は、そのネットワークの中にいるときだけ役に立ちます。スタッフは自宅からサインインしており、盗まれたパスワードはどこからでも効くので、リストは正当な作業を止めるか、意味を失うまで広げられるかのどちらかです。"
+    c: "より少ない権限は、サインインしたユーザーが変えられるものを限ります。パスワードを知る人の侵入は止めず、診療所のマネージャーはより狭いロールではなくサインインの統制を求めました。"
+    d: "短いタイムアウトは、放置されたセッションが開いている時間を減らします。パスワードを持つ攻撃者はただもう一度サインインして新しいセッションを得るので、資格情報の問題は残ります。"
+sources:
+- url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks
+  title: How Microsoft Entra multifactor authentication works (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - prompt users and groups for additional verification
+  - biometrics like a fingerprint or face scan
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

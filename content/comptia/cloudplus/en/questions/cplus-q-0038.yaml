@@ -1,0 +1,43 @@
+id: cplus-q-0038
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Six competing freight forwarders each classify cargo under the same customs tariff. The port authority requires one shared classification service that only those six can use, running on hardware that carries no other tenants, and governed by a joint operating agreement the six have signed. Each forwarder keeps its own shipping data in its own account."
+question: "Which deployment model does the port authority require?"
+options:
+- id: a
+  text: "A public cloud tenancy shared with unrelated commercial customers of the provider"
+- id: b
+  text: "A hybrid deployment that connects each forwarder's own systems to a provider network"
+- id: c
+  text: "A community cloud shared by organizations with a common mission and compliance needs"
+- id: d
+  text: "A private cloud dedicated to the largest forwarder and leased to the other five"
+answer:
+- c
+explanation:
+  correct: "A community cloud is shared by several organizations that have a common concern, such as a shared mission, regulator or compliance set. Six forwarders under one tariff and one port authority fit that definition, and the joint operating agreement is what makes the sharing work."
+  wrong:
+    a: "A public tenancy puts unrelated customers on the same provider hardware, which the port authority forbids. Public also leaves no room for the joint operating agreement."
+    b: "Hybrid describes connecting cloud resources to resources outside the cloud. The service is one shared system, and each forwarder's own account is not part of the model being described."
+    d: "A private cloud serves one organization. Leasing spare capacity to the other five would still make the largest forwarder the operator, not a joint arrangement among tenants with the same regulator."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: Types of cloud computing (AWS)
+  checked: '2027-01-02'
+  expect:
+  - levels of control, flexibility, and management
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: The NIST Definition of Cloud Computing (NIST SP 800-145)
+  checked: '2027-01-02'
+  expect:
+  - three service models, and four deployment models
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

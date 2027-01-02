@@ -1,0 +1,38 @@
+id: cplus-q-0102
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Marigold Insurance は、マネージド アプリケーション プラットフォームで請求ポータルを動かしています。先月、プラットフォームのプロバイダーは、ポータルが使うランタイム バージョンが 30 日後にサポート終了になると発表しました。今日のデプロイはビルドの段階で失敗し、ランタイム イメージがもう利用できないというメッセージが出ます。同じパイプラインは 3 週間前に成功しており、インフラストラクチャのクォータも変わっていません。"
+question: "ビルド失敗の最も可能性の高い原因は何ですか？"
+options:
+- id: a
+  text: "サブスクリプションが、リージョン内のアプリケーション インスタンスのクォータに達した。"
+- id: b
+  text: "ビルドの実行頻度が高すぎるため、パイプラインがプラットフォーム API でスロットリングされている。"
+- id: c
+  text: "ビルド サービスへの仮想ネットワーク ルートが削除された。"
+- id: d
+  text: "コンポーネント定義が、非推奨になり削除されたランタイム バージョンを参照している。"
+answer:
+- d
+explanation:
+  correct: "失敗はビルドの段階で現れ、ランタイム イメージを名指しし、サポート終了の通知に続いて起きています。これは非推奨のコンポーネント定義であり、容量やネットワークの上限ではありません。パイプラインをサポートされるランタイム バージョンに更新し、再テストする必要があります。"
+  wrong:
+    a: "クォータの失敗は数えられるリソースが作成されるときに起きますが、シナリオにクォータの変化はなく、ビルドはランタイム イメージを見つけられません。"
+    b: "スロットリングは 429 などのレート エラーを生み、リクエストのタイミングに影響します。ビルド中のランタイム イメージ不在ではありません。"
+    c: "ルートの欠落はビルド サービスへの接続を壊し、通常はすべてのビルドに影響します。発表された廃止のあとの 1 つのイメージ検索ではありません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: "Azure quotas overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "quotas were previously referred to as limits"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

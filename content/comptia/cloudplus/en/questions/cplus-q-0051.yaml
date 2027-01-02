@@ -1,0 +1,43 @@
+id: cplus-q-0051
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a weekend incident at Cronulla Marinas, the duty engineer opened a firewall port by hand in the cloud console, and the incident record closed without any template change. A week later the nightly pipeline runs terraform plan on the same stack, and the plan output proposes to close that port again. The template and the state file agree with each other."
+question: "What does the plan output show, and how should it be handled?"
+options:
+- id: a
+  text: "State corruption from the incident, fixed by running the terraform state command to reset it"
+- id: b
+  text: "A provider fault, because a plan must never propose removing an access rule it did not create"
+- id: c
+  text: "Configuration drift, handled by codifying the rule or closing it and recording which choice won"
+- id: d
+  text: "A failed deployment, fixed by reapplying the last good template version from the repository"
+answer:
+- c
+explanation:
+  correct: "The hand change altered the real environment while template and state still describe the old one, which is drift. The pipeline reports it, and the engineer either adds the rule to the template as intended state or removes it and records the decision. Either way the change becomes deliberate."
+  wrong:
+    a: "Template and state agree with each other, so nothing is corrupted. The difference is between them and the live environment."
+    b: "A plan proposing a change back to declared state is normal behavior. Reverting a hand-made rule is exactly what reconciliation does."
+    d: "Reapplying the same template repeats the same proposal. It closes the port but treats the drift as a deployment failure and leaves the decision unrecorded."
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State (HashiCorp Terraform)
+  checked: '2027-01-02'
+  expect:
+  - bindings between objects in a remote system
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - deploy the same template many times
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

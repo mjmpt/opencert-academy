@@ -1,0 +1,38 @@
+id: cplus-q-0088
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Briarwood Press の新しい開発者は、請求リポジトリの 3 つのファイルを編集し、退勤前にコミットを実行しました。翌朝、そのコマンドを実行したときリポジトリが実際に何を保存したのか、共有サーバーにもう写しがあるのかどうかを同僚に尋ねます。"
+question: "Git のコミットは、その時点のプロジェクトについて何を保存しますか？"
+options:
+- id: a
+  text: "その時点で追跡しているすべてのファイルのスナップショットを、参照、メッセージ、親コミットとともに保存する。"
+- id: b
+  text: "変更した行の一覧を保存し、後でサーバーの現在の版に適用する。"
+- id: c
+  text: "コマンドが終わるとすぐ、作業ディレクトリの写しをリモート リポジトリへ送る。"
+- id: d
+  text: "ローカル ブランチを既定ブランチへマージし、次のプッシュで公開できる状態にする。"
+answer:
+- a
+explanation:
+  correct: "Git はコミットを、その時点のプロジェクトの姿として記録し、参照を保存します。作者、メッセージ、親コミットも含みます。プッシュがリモートへ写すまで、コミットはローカルにあります。"
+  wrong:
+    b: "Git は後で適用するパッチを保存しません。各コミットはツリーの完全な状態を持ち、だからどのコミットも直接チェックアウトできます。"
+    c: "コミットはローカル リポジトリへ書くだけです。開発者がブランチをプッシュするまで、リモートには何も届きません。"
+    d: "コミットはブランチをマージせず、何も公開しません。マージは履歴を組み合わせる別の操作で、プッシュがそれを共有する段階です。"
+sources:
+- url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+  title: "What is Git (Git SCM)"
+  checked: '2027-01-02'
+  expect:
+  - "stores a reference to that snapshot"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

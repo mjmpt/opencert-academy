@@ -1,0 +1,39 @@
+id: cplus-q-0079
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Fenwick Robotics は買収した 2 社を統合し、エンジニアはサイト間 VPN 上の 1 つの平坦なネットワークで本番に届いています。コンサルタントは、ネットワーク アドレスは呼び出し元を何も証明しないと主張します。経営陣は、その見方を受け入れたら何が変わるのかを尋ねます。"
+question: "コンサルタントの主張から導かれるアクセス モデルはどれですか？"
+options:
+- id: a
+  text: "すべてのトラフィックが信頼された境界の内側に残るよう、VPN をすべてのクラウド サブネットへ広げる。"
+- id: b
+  text: "サービス アカウント用に 1 つの共有管理者パスワードを保ち、毎月ローテーションする。"
+- id: c
+  text: "本番ワークロードを、独自のファイアウォールを持つ 1 つの仮想ネットワークに集約する。"
+- id: d
+  text: "ネットワークの位置に基づく暗黙の信頼を与えず、各セッションを認証する。"
+answer:
+- d
+explanation:
+  correct: "ゼロ トラストは、ネットワークの位置やデバイスの所有に基づく暗黙の信頼をなくします。利用者とデバイスの認証と承認は、各セッションがリソースに届く前に行う別々の判断です。他の選択肢はアドレスや共有の秘密を信頼し続けます。"
+  wrong:
+    a: "VPN を広げると、信頼された境界はなくなるどころか大きくなります。内側のどのデバイスに届いた攻撃者も、信頼済みとして扱われます。"
+    b: "共有パスワードは静的な資格情報で、セッションごとの判断がなく、1 つの漏えいで使うすべてのアカウントが露出します。"
+    c: "ファイアウォール付きの単一の仮想ネットワークは境界の考え方を保ち、各要求を検証せずに境界を移すだけです。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: "Zero Trust Architecture (NIST SP 800-207)"
+  checked: '2027-01-02'
+  expect:
+  - "zero trust architecture (zta)"
+  - "users, assets, and resources"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

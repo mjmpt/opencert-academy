@@ -1,0 +1,43 @@
+id: cplus-q-0064
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Riverbend Manufacturing lost its production file shares to ransomware, and the attacker then deleted the backups from a vault in the same subscription. Recovery took nine days. Leadership has approved changes to the backup design before the next quarter.
+question: Which change best prevents a repeat of the backup deletion?
+options:
+- id: a
+  text: Increase the backup frequency from daily to every four hours.
+- id: b
+  text: Move the vault to a separate account and enable immutable backups with vault lock.
+- id: c
+  text: Replicate the vault to a second region inside the same subscription.
+- id: d
+  text: Add a second backup agent on each file server for redundancy.
+answer:
+- b
+explanation:
+  correct: "The attacker used credentials that could reach both production and the vault. Separating the vault into another account with its own access list removes that path, and immutability or vault lock stops even an administrator from deleting recovery points or shortening retention."
+  wrong:
+    a: "More frequent backups produce more recovery points inside the same vault that was deleted."
+    c: "A second region in the same subscription is still reachable with the same stolen credential."
+    d: "A second agent writes into the same vault and does not change who can delete from it."
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+  title: What is AWS Backup (AWS)
+  checked: '2027-01-02'
+  expect:
+  - prevent anyone (including you) from deleting backups
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - locks recovery points to prevent modification
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

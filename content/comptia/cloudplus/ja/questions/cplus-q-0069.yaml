@@ -1,0 +1,43 @@
+id: cplus-q-0069
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある小売業者の月次スキャンは 4,200 行を返し、そのうち 61 行が重大なベース スコアを持ちます。プラットフォーム チームは、重大なパッチをすべて先にインストールし、スコア列を上から下へ進めることを提案します。セキュリティ アナリストは、61 のうち 40 はインターネットからの経路がない内部ホストにあり、残りの 2 つは公開インターネットからトラフィックを受ける決済ゲートウェイにあると指摘します。"
+question: "アナリストが行っている脆弱性管理のステップはどれですか？"
+options:
+- id: a
+  text: "識別。各行がホスト、パッケージ、バージョンに照合されているから。"
+- id: b
+  text: "修復。パッチをインストールする順序を決めているから。"
+- id: c
+  text: "評価。スコアが露出やビジネス影響と突き合わせて比べられているから。"
+- id: d
+  text: "検証。パッチを当てたホストを再スキャンして変更を確認するから。"
+answer:
+- c
+explanation:
+  correct: "評価は、指摘を順序と扱いについての判断に変えるステップです。ベース スコアは、ホストに合わないかもしれない仮定の下で欠陥を記述します。だから到達可能性、インターネットへの露出、マシン上のデータが、何を先にするかを決めます。アナリストはその場の事実とスコアを比べており、まさに評価のステップです。"
+  wrong:
+    a: "識別はスキャナーが行を生んだときにすでに起きました。行をホストやバージョンに照合することは、指摘がどう作られたかを述べるのであり、優先度がどう決まったかではありません。"
+    b: "修復はホストかネットワークの何かを変えます。どの指摘を先に直すかは修復が始まる前にされる判断で、まだ順序以外の変更は提案されていません。"
+    d: "検証は変更の後に来て、インストールされたバージョンと再スキャンが修正を確認します。このシナリオではパッチはインストールされておらず、検証するものはありません。"
+sources:
+- url: https://www.cisecurity.org/controls/cis-controls-list
+  title: CIS Critical Security Controls (CIS)
+  checked: '2027-01-02'
+  expect:
+  - continuously assess and track vulnerabilities
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
+  checked: '2027-01-02'
+  expect:
+  - a catalog of security and privacy controls
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

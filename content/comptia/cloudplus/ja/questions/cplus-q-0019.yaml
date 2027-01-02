@@ -1,0 +1,43 @@
+id: cplus-q-0019
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "顧客が請求書をアップロードすると、取り込みサービスはファイルを書き込んでから、検証、通知、アーカイブという 3 つの別のサービスを呼び出します。取り込みサービスは 3 つの呼び出しすべてを待ってからアップロードに応答します。遅い呼び出しが 1 つあるだけで、すべての顧客の応答が遅れます。"
+question: "どのステップもなくさずに遅延を減らす変更はどれですか？"
+options:
+- id: a
+  text: "すぐの応答を必要としないステップをキューへ移します。"
+- id: b
+  text: "遅いサービスに時間を与えるため、各呼び出しのタイムアウトを増やします。"
+- id: c
+  text: "応答を返す前に各呼び出しを 3 回再試行します。"
+- id: d
+  text: "要求を分散するため、遅いサービスに 2 つ目のクラスター IP を追加します。"
+answer:
+- a
+explanation:
+  correct: "ファンアウトは遅延を掛け算にします。呼び出し元は、自分が行う同期的な呼び出しをすべて待ちます。通知とアーカイブをキューへ移せば、応答時間は利用者に答える前に終わらせる必要がある作業だけに結び付き、キューに入ったステップは自分のペースで処理されます。"
+  wrong:
+    b: "タイムアウトを長くすると呼び出し元の待ち時間は短くならず長くなり、遅い依存を覆い隠します。"
+    c: "再試行は負荷を増やし、応答をさらに遅らせます。再試行はバックオフ付きで、キューに入った作業に置くものです。"
+    d: "同じサービスに 2 つ目のアドレスを追加しても呼び出しの遅延は減りません。問題文が描いているのは 1 つの遅い依存です。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "event driven architecture (eda)"
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: "Service (Kubernetes)"
+  checked: '2027-01-02'
+  expect:
+  - "cluster ip"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

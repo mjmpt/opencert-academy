@@ -1,0 +1,39 @@
+id: cplus-q-0003
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An access review at Juniper Legal finds three accounts still enabled for a contractor who left in March. The accounts are in the firm's SaaS case management system. The vendor contract states that the product is hosted and patched by the vendor and that the firm administers its own tenant."
+question: "Who owns the removal of those accounts?"
+options:
+- id: a
+  text: "The provider, because the subscription covers identity administration for the tenant."
+- id: b
+  text: "The customer, because user accounts and access controls stay with the customer in every model."
+- id: c
+  text: "The provider, because the application runs on infrastructure the provider operates."
+- id: d
+  text: "The provider, because the vendor hosts the tenant and its user directory under the subscription."
+answer:
+- b
+explanation:
+  correct: "Account creation, removal, and access control are responsibilities the customer keeps in every service model, including SaaS. The provider patches the application and runs the platform, and it cannot know which contractor left the firm or when the last day was."
+  wrong:
+    a: "A SaaS subscription covers the application and its platform. Identity administration for the tenant stays with the customer."
+    c: "Where the application runs does not decide who manages its users. Infrastructure ownership belongs to the provider, account lifecycle does not."
+    d: "The vendor hosts the tenant directory, but hosting is not ownership of its membership. Deciding which accounts should exist, and removing the ones that should not, stays with the firm that employed the contractor."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "you're responsible for managing user accounts"
+  - "role-based access control (rbac)"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

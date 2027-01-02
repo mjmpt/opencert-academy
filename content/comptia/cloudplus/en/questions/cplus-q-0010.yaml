@@ -1,0 +1,39 @@
+id: cplus-q-0010
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An application sends 9,000-byte payloads between two VPCs through a transit gateway without trouble. A second copy of the application reaches the same VPCs from an on-premises site over a VPN connection attached to the same hub, and large payloads fail on that path while small ones succeed."
+question: "What explains the difference?"
+options:
+- id: a
+  text: "The transit gateway drops any packet larger than 1,500 bytes on all of its attachments."
+- id: b
+  text: "The VPN encrypts the payload, and the added bytes push each packet past the hub limit."
+- id: c
+  text: "The peering attachment between the VPCs negotiates a smaller frame size than the hub does."
+- id: d
+  text: "The hub carries 8,500-byte frames between VPC attachments, while VPN traffic is limited to 1,500 bytes."
+answer:
+- d
+explanation:
+  correct: "The hub carries 8,500-byte frames between VPC, Direct Connect, connect, and peering attachments, but a VPN connection allows only 1,500 bytes. The 9,000-byte payload fits one path and not the other. Payload size, not encryption, decides which path accepts the packet."
+  wrong:
+    a: "The 1,500-byte limit applies to traffic over VPN connections, not to every attachment on the hub."
+    b: "Encryption overhead is small and constant. The difference is the MTU the VPN path allows, not the size of the encryption header."
+    c: "Peering attachments support the same 8,500-byte MTU as the rest of the hub. The constraint sits on the VPN connection."
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+  title: "What is AWS Transit Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "supports an mtu of 8500 bytes"
+  - "mtu of 1500 bytes"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

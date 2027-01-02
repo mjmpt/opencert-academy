@@ -1,0 +1,43 @@
+id: cplus-q-0063
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Copperfield Water District has seen green backup reports for a year. The auditor asks for evidence that a restore works rather than a report that jobs completed. The team has a test subscription and a maintenance window on Saturday.
+question: Which activity provides the evidence the auditor asked for?
+options:
+- id: a
+  text: A screenshot of the backup job history for the last 30 days.
+- id: b
+  text: A copy of the backup policy showing its schedule, retention and encryption settings.
+- id: c
+  text: A restore into the test subscription with elapsed time and a data check recorded.
+- id: d
+  text: A list of the vaults and the regions where they are replicated.
+answer:
+- c
+explanation:
+  correct: "Recoverability and integrity are proven by restoring the data and checking it, not by reading job logs. Recording elapsed time against the recovery target and a checksum or row count against the source gives the auditor both halves of the evidence."
+  wrong:
+    a: "A green job history shows that the backup ran, not that the data restores or is complete."
+    b: "A policy describes intent. It is the configuration that should exist, not evidence of a tested restore."
+    d: "A list of vaults and regions documents where copies live, not whether any copy restores."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - centralized monitoring and management
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+  title: Backup and recovery (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - maximum acceptable time to restore business operations
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0083
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Cape Rowan Wineries は休日のセールの 2 日前に、予約サイトへ要求検査ルールを追加しています。チームはこのルールを本番で動かしたことがなく、厳しいルールが 1 年で最も混む時間に実際の購入者を止めるのではないかと心配しています。"
+question: "ルールがトラフィックを止める前に、チームは何をすべきですか？"
+options:
+- id: a
+  text: "ルールをブロック モードで有効にし、セール中のエラー率を見る。"
+- id: b
+  text: "ルールをサブネットのネットワーク ACL へ移し、止めたトラフィックがサイトに届かないようにする。"
+- id: c
+  text: "DDoS 保護プランを追加し、要求ルールはシーズンの後まで遅らせる。"
+- id: d
+  text: "新しいルールをカウント モードで動かし、許可かブロックへ切り替える前に一致を確認する。"
+answer:
+- d
+explanation:
+  correct: "Web アプリケーション ファイアウォールは、扱いを変えずにルールへ一致した要求を数えられます。これでチームは新しい設定を確かめ、ルールを許可かブロックへ切り替える前に一致を読めます。セールの日に先にブロックすると購入者を拒否する危険があります。"
+  wrong:
+    a: "セール中にブロックすると、実際の購入者でルールを試すことになります。その時間の誤検知は注文の喪失と問い合わせにつながります。"
+    b: "ネットワーク ACL はアドレスとポートに一致し、要求の中身は見ないので、検査ルールを評価できません。"
+    c: "DDoS 保護はネットワーク層の量に対応し、要求のペイロードを検査しないので、ルールの代わりになりません。"
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+  title: "What is AWS WAF (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "confirm your new configuration settings"
+  - "switch your rules to allow or block"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

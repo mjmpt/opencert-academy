@@ -1,0 +1,39 @@
+id: cplus-q-0080
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Trelawney Health Analytics はアップロード前にバックアップ ファイルを暗号化し、暗号化キーを管理されたクラウド キー サービスに保管しています。新しいエンジニアは、バックアップがすでに暗号化されているのになぜサービスが必要なのか、キーをバックアップの隣に置いたら何が起きるのかを尋ねます。"
+question: "管理されたキー サービスがルート キーを守る仕組みを説明している文はどれですか？"
+options:
+- id: a
+  text: "ルート キーはサービスの中で作成、使用、削除され、暗号化されないまま外へ出ない。"
+- id: b
+  text: "データ キーをバックアップの隣に保管し、サービスを呼ばずに復元できるようにする。"
+- id: c
+  text: "キーを暗号化すれば、どのプリンシパルが使えるかを制御する必要はなくなる。"
+- id: d
+  text: "復号を速くするため、ルート キーを各アプリケーションの構成ファイルにコピーする。"
+answer:
+- a
+explanation:
+  correct: "管理されたキー サービスは階層のルート キーをサービスの内側に保ち、ハードウェア モジュールで守ります。キーが暗号化されないまま外へ出ることはありません。キー ポリシーが、信頼されたどのプリンシパルが使えるかを制限します。キー素材をデータと一緒に置くと、バケットをコピーした誰にでも暗号化が役に立たなくなります。"
+  wrong:
+    b: "データ キーをバックアップの隣に置くと、バケットをコピーした誰にでも暗号文と復号キーの両方が渡ります。"
+    c: "キーを暗号化しても問題は 1 段上に移るだけです。それを守るキーにもアクセス制御と保護が必要です。"
+    d: "ルート キーを構成ファイルにコピーすると、そのファイルを読める全員にキー素材が露出し、サービスの意味がなくなります。"
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: "What is AWS KMS (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "protect your encryption key"
+  - "protect its encryption key"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

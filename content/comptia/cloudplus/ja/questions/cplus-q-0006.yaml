@@ -1,0 +1,43 @@
+id: cplus-q-0006
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるプラットフォーム チームは、API を 1 つのリージョン内の 3 つの可用性ゾーンにデプロイし、リスク委員会に、そのワークロードはリージョンの喪失に耐えると伝えました。データベースのコピーはそのリージョンの外になく、リージョン間レプリケーションも構成されていません。"
+question: "チームはその主張をどう訂正すべきですか？"
+options:
+- id: a
+  text: "訂正は不要です。3 つのゾーンは 3 つのリージョンと同じ保護を提供します。"
+- id: b
+  text: "各ゾーンでロード バランサーのヘルス チェックが動いていれば、主張は成り立ちます。"
+- id: c
+  text: "ゾーンは 1 つのリージョンの中にあり、リソースは他のリージョンへ自動ではコピーされません。"
+- id: d
+  text: "データベースがゾーン間で同期レプリケーションを使っていれば、主張は成り立ちます。"
+answer:
+- c
+explanation:
+  correct: "可用性ゾーンは 1 つのリージョン内の隔離された場所なので、3 ゾーンのデプロイが備えるのはゾーンの障害です。リージョンの障害は 3 つのゾーンをまとめて失わせ、プロバイダーは、そのレプリケーションを構成しない限りリソースを他のリージョンへコピーしません。"
+  wrong:
+    a: "3 つのゾーンはやはり 1 つのリージョンの中です。2 つ目のリージョンが与える隔離は得られません。"
+    b: "ヘルス チェックは正常なゾーン間でトラフィックを動かします。リージョン全体が使えないときに、別のリージョンに容量を作るものではありません。"
+    d: "ゾーン間の同期レプリケーションはリージョン内の耐久性を高めます。それでも 1 つのリージョンなので、リージョン喪失についての主張は誤りのままです。"
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+  title: "Regions and Availability Zones (Amazon EC2)"
+  checked: '2027-01-02'
+  expect:
+  - "multiple, isolated locations within each region"
+- url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+  title: "What are Azure regions and availability zones (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "separated groups of datacenters within a region"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

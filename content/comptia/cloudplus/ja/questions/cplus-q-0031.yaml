@@ -1,0 +1,47 @@
+id: cplus-q-0031
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 物流会社は倉庫データベースを 1 台の Azure 仮想マシンにインストールした SQL Server で動かしています。OS パッチの失敗中に、データベースが 4 時間使えなくなりました。マネージャーはマネージド データベースのサービス契約を指して、プラットフォームが別のホストでデータベースを再起動しなかったのはなぜかと尋ねます。
+question: この停止の説明と正しい対処はどれですか？
+options:
+- id: a
+  text: 仮想マシンのサイズが小さすぎて、データベースを自動で再起動できなかった。
+- id: b
+  text: リージョンに余剰容量がなく、プラットフォームがデータベースを移せなかった。
+- id: c
+  text: データベースはパッチ適用をサービス契約の対象外とするプラットフォーム階層にあった。
+- id: d
+  text: Infrastructure as a Service はホストだけを覆うので、可用性には独自の仕組みが要る。
+answer:
+- d
+explanation:
+  correct: 仮想マシン上の SQL Server では、顧客が OS、パッチ、可用性の設計を持ちます。インフラの契約はホストを覆い、データベースは覆わないので、会社は 2 台目のマシン上の可用性グループのような仕組みを足すか、高可用性を含むマネージド サービスへ移す必要があります。
+  wrong:
+    a: サイズがデータベースの再起動を起こすことはありません。プラットフォームは失敗したホストを再起動し、高可用性を設定していないデータベースはそれと一緒に戻るか、戻りません。
+    b: 停止は容量不足ではなく、ゲスト内のパッチ失敗に続いて起きました。ホストの置き換えは、2 次レプリカのないデータベースを保ちません。
+    c: この選択肢では、パッチ適用はサービス定義上、顧客の仕事です。マネージド階層は保守を含み、仮想マシン階層は含みません。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  title: Azure SQL Database and SQL Managed Instance (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - guarantees sla for the infrastructure
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+  title: What is Azure SQL Database (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - is a fully managed service
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

@@ -1,0 +1,42 @@
+id: cplus-q-0033
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 地図サービスは大きな標高タイルを、2 MB の長い順次書き込みでブロック ボリュームへ書きます。監視では、ボリュームの 1 秒あたりのメガバイトがチームの予想を大きく下回り、操作数はプロビジョニングした IOPS を大きく下回っています。各書き込みは 1 操作です。
+question: ジョブはどの上限に当たっており、チームは何を変えるべきですか？
+options:
+- id: a
+  text: IOPS の上限なので、ボリュームのプロビジョニング IOPS を上げる。
+- id: b
+  text: ネットワークの遅延なので、書き込み側を別のリージョンへ移す。
+- id: c
+  text: スループットの上限なので、ボリュームの帯域を増やす。
+- id: d
+  text: ファイル システムのオーバーヘッドなので、より小さなブロック サイズへ変える。
+answer:
+- c
+explanation:
+  correct: 2 MB の順次書き込みは大きなペイロードを運ぶ 1 操作なので、操作数は低いまま 1 秒あたりのバイト数が飽和します。それは IOPS の予算ではなくスループットの予算です。ボリュームの帯域を上げることは、ワークロードが実際に当たっている上限に効きます。
+  wrong:
+    a: IOPS は 1 秒あたりの操作数で、ボリュームはプロビジョニング値を大きく下回っています。IOPS を増やしても 1 操作で運ぶバイト数は増えません。
+    b: リージョンの配置は書き込み側とボリュームの間の遅延を変えます。症状はストリーミング ワークロードの速度上限で、往復の遅れではありません。
+    d: ブロック サイズはファイル システムがデバイス上で領域を割り当てる方法に影響します。2 MB の順次書き込みに対するボリュームの帯域上限は変わりません。
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+  title: Performance efficiency pillar (AWS Well-Architected)
+  checked: '2027-01-02'
+  expect:
+  - meet your latency and throughput requirements
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

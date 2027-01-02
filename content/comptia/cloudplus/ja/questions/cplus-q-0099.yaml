@@ -1,0 +1,39 @@
+id: cplus-q-0099
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Mossgate Surgery は、クラウドのネットワーク、サブネット、データベースを版管理されたファイルで定義し、2 つ目の環境を同じように作り直せるようにしたいと考えています。また、宣言した各リソースをプロバイダーの実物へ対応付ける記録を持ち、計画で何が変わるかを示せるようにしたいとも考えています。"
+question: "構成ファイルと、それを実物のリソースへ結ぶ状態を提供するツールはどれですか？"
+options:
+- id: a
+  text: "Ansible。プレイブックが作ったクラウド リソースの棚卸しを記録する。"
+- id: b
+  text: "Docker。イメージがネットワークとデータベースを記述し、版を付けられる。"
+- id: c
+  text: "GitHub Actions。ワークフローがリソースの記録をリポジトリに保つ。"
+- id: d
+  text: "Terraform。CLI が構成、プラグイン、インフラ、状態を管理する。"
+answer:
+- d
+explanation:
+  correct: "Terraform はクラウドとオンプレのリソースを構成ファイルで定義し、宣言したリソースを実物のオブジェクトへ結ぶ状態を保ちます。Terraform CLI が構成、プラグイン、インフラ、状態を管理するので、計画で 2 つを比べられます。"
+  wrong:
+    a: "Ansible は宣言した状態を既存のホストへ適用し、クラウド リソースを構成へ対応付ける状態ファイルは保ちません。"
+    b: "Docker のイメージはアプリケーションと依存関係を包みます。クラウドのネットワークやデータベースのリソースを宣言せず、その状態も追いません。"
+    c: "GitHub Actions はワークフローのジョブを動かします。インフラを管理するツールを呼べますが、ワークフロー自体が宣言を実物のリソースへ結ぶわけではありません。"
+sources:
+- url: https://developer.hashicorp.com/terraform/docs
+  title: "Terraform documentation (HashiCorp)"
+  checked: '2027-01-02'
+  expect:
+  - "manage configuration, plugins, infrastructure, and state"
+  - "use the terraform cli to manage configuration"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

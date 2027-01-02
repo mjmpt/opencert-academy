@@ -1,0 +1,43 @@
+id: cplus-q-0030
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payroll vendor tells a client that its application calls a CLR stored procedure inside SQL Server. The client wants a platform service so that nobody on its own team patches an operating system, and it wants to keep the application unchanged."
+question: "Which Azure SQL option fits both requirements?"
+options:
+- id: a
+  text: "Azure SQL Managed Instance, a platform service that supports CLR and instance scoped features."
+- id: b
+  text: "Azure SQL Database single database, a platform service with the same engine surface."
+- id: c
+  text: "Azure SQL Database elastic pool, a platform service for many databases sharing resources."
+- id: d
+  text: "SQL Server on an Azure virtual machine, where the client can install the assembly."
+answer:
+- a
+explanation:
+  correct: "CLR is not supported in Azure SQL Database but is supported in Azure SQL Managed Instance, which also offers full SQL Server access and feature compatibility for migrations. It is a platform service, so Microsoft handles patching, while the application keeps the feature it depends on."
+  wrong:
+    b: "Azure SQL Database is managed, but it does not support CLR. Choosing it would force a rewrite of the stored procedure."
+    c: "An elastic pool shares resources among many databases on the same platform engine. It inherits the same feature boundary, so CLR remains unavailable."
+    d: "A virtual machine runs the full engine and can host CLR, but the client would patch the operating system and the engine, which is the requirement it wants to avoid."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "full sql server access and feature compatibility"
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+  title: "What is Azure SQL Database (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "is a multi-model database"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

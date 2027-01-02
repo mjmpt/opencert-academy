@@ -1,0 +1,39 @@
+id: cplus-q-0099
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Mossgate Surgery wants its cloud network, subnets, and database defined in versioned files so a second environment can be recreated identically. The team also wants a record that maps each declared resource to the real object in the provider, so a plan can show what would change."
+question: "Which tool provides configuration files plus state that binds them to real resources?"
+options:
+- id: a
+  text: "Ansible, because its playbooks record the inventory of cloud resources it created."
+- id: b
+  text: "Docker, because its images describe the network and database and can be versioned."
+- id: c
+  text: "GitHub Actions, because its workflows keep the record of resources in the repository."
+- id: d
+  text: "Terraform, because its CLI manages configuration, plugins, infrastructure, and state."
+answer:
+- d
+explanation:
+  correct: "Terraform defines cloud and on-prem resources in configuration files and keeps state that binds declared resources to real objects. The Terraform CLI manages configuration, plugins, infrastructure, and state, so a plan can compare the two."
+  wrong:
+    a: "Ansible applies declared state to existing hosts and does not maintain a state file mapping cloud resources to configuration."
+    b: "Docker images package an application and its dependencies. They do not declare cloud network and database resources or track their state."
+    c: "GitHub Actions runs workflow jobs. It can call a tool that manages infrastructure, but the workflow itself does not bind declarations to real resources."
+sources:
+- url: https://developer.hashicorp.com/terraform/docs
+  title: "Terraform documentation (HashiCorp)"
+  checked: '2027-01-02'
+  expect:
+  - "manage configuration, plugins, infrastructure, and state"
+  - "use the terraform cli to manage configuration"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

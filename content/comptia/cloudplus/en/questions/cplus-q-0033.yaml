@@ -1,0 +1,38 @@
+id: cplus-q-0033
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mapping service writes large elevation tiles to a block volume in long sequential writes of 2 MB each. Monitoring shows the volume delivering far fewer megabytes per second than the team expected, while its operation count sits well below the provisioned IOPS figure. Each write is one operation."
+question: "Which limit is the job hitting, and what should the team change?"
+options:
+- id: a
+  text: "The IOPS limit, so the team should raise provisioned IOPS for the volume."
+- id: b
+  text: "The network latency, so the team should move the writers to another region."
+- id: c
+  text: "The throughput limit, so the team should buy more bandwidth for the volume."
+- id: d
+  text: "The file system overhead, so the team should switch to a smaller block size."
+answer:
+- c
+explanation:
+  correct: "A 2 MB sequential write is one operation carrying a large payload, so the operation count stays low while the bytes per second saturate. That is the throughput budget, not the IOPS budget. Raising bandwidth for the volume addresses the limit the workload is actually reaching."
+  wrong:
+    a: "IOPS counts operations per second, and the volume is well below its provisioned figure. More IOPS would not increase the bytes moved per operation."
+    b: "Region placement changes latency between the writer and the volume. The symptom is a rate ceiling on a streaming workload, not a round trip delay."
+    d: "Block size affects how the file system allocates space on the device. It does not change the volume's bandwidth ceiling for 2 MB sequential writes."
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+  title: "Performance efficiency pillar (AWS Well-Architected)"
+  checked: '2027-01-02'
+  expect:
+  - "meet your latency and throughput requirements"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,42 @@
+id: cplus-q-0035
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 建築資材商は、納品書を仕入先からスマートフォンの写真で受け取ります。事務員が各写真の印字バッチ コードを在庫システムへ打ち直しており、1 日 2 時間かかり、ときどき桁を誤ります。マネージャーは、不確かな読み取りを人へ回しつつ、コードを自動で取り込みたいと考えています。
+question: この作業に合うクラウド サービスの機能はどれですか？
+options:
+- id: a
+  text: 音声認識。事務員が各コードをマイクへ読み上げられるため。
+- id: b
+  text: テキスト翻訳。仕入先の納品書が複数の言語で届くため。
+- id: c
+  text: IoT メッセージ ブローカー。写真がモバイル端末から届くため。
+- id: d
+  text: 画像 API のテキスト検出。コードが写真の中にあるため。
+answer:
+- d
+explanation:
+  correct: 入力は画像で、求める出力はその中に印字された文字です。テキスト検出を持つ画像サービスは画像から印字と手書きの文字を読み、認識した文字列を返すので、事務所はそれを信頼度しきい値とともに在庫レコードへ照合できます。
+  wrong:
+    a: 音声認識は音声を文字にします。納品書は写真で、事務員に読み上げさせることは、マネージャーがなくしたい手作業を残します。
+    b: 翻訳は、すでに機械可読な形のテキストを別の言語へ変えます。ここでは文字がピクセルなので、最初の問題は翻訳ではなく読み取りです。
+    c: ブローカーは機器とサービスの間でメッセージを運びます。写真は運びますが、そこからコードを抽出しません。
+sources:
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: '2027-01-02'
+  expect:
+  - detect objects, text, unsafe content
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

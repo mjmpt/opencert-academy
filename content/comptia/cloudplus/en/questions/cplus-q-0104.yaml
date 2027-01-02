@@ -1,0 +1,39 @@
+id: cplus-q-0104
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Foxglove Games opened a new testing lab with 300 game consoles on one flat subnet. The subnet is a /24 with a single DHCP scope, and the network team reserved the network and broadcast addresses in the usual way. Existing consoles hold leases, but consoles powered on after lunch fail to get an address and fall back to a link-local address. No DHCP server errors appear in the log."
+question: "Why do new consoles fail to obtain an address?"
+options:
+- id: a
+  text: "The DNS server is refusing recursive queries from the new consoles."
+- id: b
+  text: "The NTP server is too far away, so the consoles reject the lease time."
+- id: c
+  text: "The DHCP scope has fewer usable addresses than the number of consoles, so the pool is exhausted."
+- id: d
+  text: "The default route is missing from the DHCP server, so offers cannot leave the subnet."
+answer:
+- c
+explanation:
+  correct: "A /24 contains 256 addresses, and two are reserved for the network and broadcast, leaving 254 usable addresses for 300 consoles. Existing leases renew, but new clients find no free address in the scope and fall back to link-local addressing."
+  wrong:
+    a: "DNS is used after a client has an address, and the symptom is failure to obtain an address at all."
+    b: "NTP does not issue DHCP leases, and a time offset would not prevent a client from receiving an address."
+    d: "A missing route on the server would affect offers to other subnets; here the clients are on the same subnet and the scope is short."
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc2131
+  title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "client broadcasts a dhcpdiscover message"
+  - "finite lease"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

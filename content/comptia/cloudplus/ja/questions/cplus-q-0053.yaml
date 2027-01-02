@@ -1,0 +1,43 @@
+id: cplus-q-0053
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Maplewood Day Schools は生徒記録と授業用ツールを Google Cloud に移しています。4 つの学校はそれぞれ独自のプロジェクトを持ち、費用と権限が分かれます。各校の使用量は学区の 1 つの課金アカウントに請求されます。新しい担当者が、リソース、プロジェクト、課金アカウントの関係を尋ねています。"
+question: "Google Cloud のリソース モデルに合う記述はどれですか？"
+options:
+- id: a
+  text: "リソースは課金アカウントの階層で作成でき、すべてのプロジェクトと自動で共有される"
+- id: b
+  text: "割り当てたリソースはすべてプロジェクトに属し、複数のプロジェクトが 1 つのアカウントに請求できる"
+- id: c
+  text: "各プロジェクトに独自の課金アカウントが必要なので、学区には 4 つのアカウントが要る"
+- id: d
+  text: "プロジェクトはネットワーク設定なしで別のプロジェクトのリソースに届ける"
+answer:
+- b
+explanation:
+  correct: "Google Cloud は、割り当てて使うすべてのリソースがプロジェクトに属することを求めており、プロジェクトは権限と設定をまとめる単位です。プロジェクトは 1 つの課金アカウントに対応し、複数のプロジェクトが同じアカウントに請求できます。学区の計画はまさにこれです。"
+  wrong:
+    a: "リソースは課金アカウントの階層には存在しません。課金アカウントはプロジェクトの支払いを担うもので、リソースを保持しません。"
+    c: "1 つの課金アカウントは複数のプロジェクトの支払いを担えるので、学区に必要なのは 4 つではなく 1 つです。各プロジェクトは 1 つの課金アカウントに結び付き、そのアカウントがすべてに使えます。"
+    d: "共有 VPC や VPC ネットワークのピアリングを設定しない限り、プロジェクトは別のプロジェクトのリソースに届けません。分離が既定です。"
+sources:
+- url: https://cloud.google.com/docs/overview
+  title: Google Cloud documentation overview (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - must belong to a project
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: Azure quotas overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - request quota increases by subscription
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,38 @@
+id: cplus-q-0102
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Marigold Insurance runs its claims portal on a managed application platform. Last month the platform provider announced that the runtime version used by the portal will reach end of support in 30 days. A deployment today fails during the build step with a message that the runtime image is no longer available, even though the same pipeline succeeded three weeks ago and no infrastructure quotas changed."
+question: "What is the most likely cause of the build failure?"
+options:
+- id: a
+  text: "The subscription has reached its quota for application instances in the region."
+- id: b
+  text: "The pipeline is being throttled by the platform API because builds run too often."
+- id: c
+  text: "The virtual network route to the build service has been withdrawn."
+- id: d
+  text: "A component definition references a runtime version that has been deprecated and removed."
+answer:
+- d
+explanation:
+  correct: "The failure appears at the build step, names the runtime image, and follows an end of support notice. That is a deprecated component definition, not a capacity or network limit; the pipeline must be updated to a supported runtime version and retested."
+  wrong:
+    a: "Quota failures occur when a countable resource is created, and the scenario reports no quota change; the build cannot find its runtime image."
+    b: "Throttling produces rate errors such as 429 and would affect request timing, not a missing runtime image during build."
+    c: "A missing route would break connectivity to the build service and typically affect all builds, not one image lookup after an announced retirement."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: "Azure quotas overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "quotas were previously referred to as limits"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

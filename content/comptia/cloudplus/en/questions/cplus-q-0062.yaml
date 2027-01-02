@@ -1,0 +1,43 @@
+id: cplus-q-0062
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Marlowe Dental Group backs up a 600 GB imaging store with a full backup on Sunday and an incremental each night. Restores take most of a day because the chain grows all week, and the practice has a four hour recovery target. The imaging store changes by about 4 GB a night, and the storage budget can rise by about 300 GB a week."
+question: Which change best meets the recovery target within that budget?
+options:
+- id: a
+  text: Run a full backup every night and delete the incrementals.
+- id: b
+  text: Keep the schedule and add a second incremental at midday.
+- id: c
+  text: Move the backups to a cheaper storage tier with slower access.
+- id: d
+  text: Switch the nightly runs to differential backups and keep the weekly full.
+answer:
+- d
+explanation:
+  correct: "A differential carries everything changed since the last full, so a restore reads two objects instead of a chain of incrementals. That shortens the restore, and the extra storage stays inside the 300 GB budget: at 4 GB a night the five weekday incrementals store 20 GB, while the five differentials store 4, 8, 12, 16 and 20 GB, 60 GB in total, only 40 GB more."
+  wrong:
+    a: "A nightly full would meet the target, but it stores far more than a 300 GB weekly increase allows."
+    b: "Another incremental adds a further link to the chain and makes the restore longer, not shorter."
+    c: "A slower tier lowers cost per gigabyte and increases restore time, which works against the target."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - store backup data in a secured vault
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+  title: What is AWS Backup (AWS)
+  checked: '2027-01-02'
+  expect:
+  - create backup policies known as backup plans
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

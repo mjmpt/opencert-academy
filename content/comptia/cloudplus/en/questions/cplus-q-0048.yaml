@@ -1,0 +1,43 @@
+id: cplus-q-0048
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Foxhall Cider builds a development and a test environment by hand in the cloud console each time a new market launches. The two environments differ in subnet ranges, tag names and firewall rules, and a launch last month failed because a test rule was never recreated in production. The engineering manager wants both environments to come from the same definition, stored and reviewed like application code."
+question: "Which practice should the team adopt?"
+options:
+- id: a
+  text: "A screenshot runbook that the team follows step by step in the console"
+- id: b
+  text: "A larger default instance size so environment differences matter less"
+- id: c
+  text: "Declarative templates stored in version control and deployed through a review pipeline"
+- id: d
+  text: "A monthly export of the production resource group kept on a file share"
+answer:
+- c
+explanation:
+  correct: "Templates kept in version control describe the desired state once and deploy it repeatedly, which is what makes environments repeatable. Reviews and pipeline runs give the change record the manager asked for."
+  wrong:
+    a: "A screenshot runbook documents clicks without enforcing them. People still type different values, which is how the missing test rule happened."
+    b: "Instance size has no effect on whether subnet ranges, tags and firewall rules match between environments."
+    d: "An export describes whatever exists on the day it runs, including the mistakes, and a file share has no review step or change history."
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Introduction to Terraform (HashiCorp)
+  checked: '2027-01-02'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use azure resource manager templates (arm templates)
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0046
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Stanton Racecourses の棚卸しで、18 台の仮想マシン上の 6 つのアプリケーションが見つかりました。平均の CPU とメモリの使用率は 90 日間 5 パーセント未満のままです。その期間、4 つには外部からの接続がなく、2 つは別の部門が買った重複で、どれにも名前の挙がったビジネス所有者がいません。移行プログラムは、どのウェーブの計画も始まる前にこのグループをどうするか決めようとしています。"
+question: "これらのアプリケーションに最初に当てはまる移行戦略はどれですか？"
+options:
+- id: a
+  text: "リホスト。仮想マシンをそのままクラウドに移せるため"
+- id: b
+  text: "リプラットフォーム。使用率の低さが、ワークロードを作り替えやすいことを示すため"
+- id: c
+  text: "リテイン。そのまま置けば動いているシステムに触れずに済むため"
+- id: d
+  text: "リタイア。業務価値のないアプリケーションを廃止すれば費用が消えるため"
+answer:
+- d
+explanation:
+  correct: "CPU とメモリの平均が 5 パーセント未満のアプリケーションはゾンビ アプリケーションと分類され、AWS のガイダンスはリタイア戦略を指します。廃止すれば、誰も所有していないワークロードを移す手間を使う前に、ホストとセキュリティの費用が消えます。"
+  wrong:
+    a: "リホストはマシンを変更せずに移し、その費用とパッチ未適用のリスクをそのまま新しい環境に持ち込みます。"
+    b: "リプラットフォームはワークロードの動かし方を最適化しますが、所有者も価値もないアプリケーションに手間を使うことになります。"
+    c: "リテインは、組織が移行の準備ができていない、または規則のために残す必要があるワークロード向けです。ここには、アプリケーションを残さなければならない理由がありません。"
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - the migration strategy for the applications
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - planning works best when a few foundations
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

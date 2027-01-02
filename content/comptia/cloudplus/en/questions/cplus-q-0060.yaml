@@ -1,0 +1,43 @@
+id: cplus-q-0060
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Barrow Marine Insurance runs a claims database on one virtual machine with a single writer. The vendor license is priced per socket and supports two sockets per host. Queries now exceed the memory available at the current size, and the team holds a maintenance window on Sunday.
+question: Which scaling action addresses the memory limit?
+options:
+- id: a
+  text: Resize the instance to a larger memory type during the Sunday window.
+- id: b
+  text: Add three more instances behind a load balancer and split the queries.
+- id: c
+  text: Create a scheduled rule that adds two instances every night.
+- id: d
+  text: Move the database to spot instances that advertise more memory.
+answer:
+- a
+explanation:
+  correct: "A single writer with a per socket license cannot be split across copies, so the fix is more memory on one instance. That is vertical scaling, and because it usually requires a restart it belongs in the planned maintenance window."
+  wrong:
+    b: "Adding copies splits reads at best, and it conflicts with the single writer and the per socket license."
+    c: "A rule that adds instances produces more copies of a database that cannot be shared this way."
+    d: "Spot capacity changes price and interruption risk, not the memory the database can use."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  title: Autoscale overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - autoscale does not support vertical scaling
+- url: https://cloud.google.com/compute/docs/autoscaler
+  title: Autoscaling groups of instances (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - instances from a managed instance group
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

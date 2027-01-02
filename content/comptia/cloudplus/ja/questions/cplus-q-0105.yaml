@@ -1,0 +1,39 @@
+id: cplus-q-0105
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Bayside Dental Group は、有効期間 5 分の署名付きトークンを要求するクラウド ID プロバイダーを使っています。08:00 に、あるクリニックの臨床スタッフがサインインできず、トークンがまだ有効ではないというエラーが出ます。そのクリニックのアプリケーション ログのタイムスタンプは ID プロバイダーより 11 分遅れており、他のクリニックは通常どおりサインインしています。クリニックのサーバーは、ファイアウォール移行の際に変更された内部の時刻源を使っています。"
+question: "チームは最初にどのサービスを復旧すべきですか？"
+options:
+- id: a
+  text: "クリニックのサーバーの NTP による時刻同期。"
+- id: b
+  text: "ID プロバイダーの DNS ゾーン。名前が解決できないため。"
+- id: c
+  text: "クリニックの DHCP スコープ。リースが誤った時刻を持っているため。"
+- id: d
+  text: "HTTP ロード バランサー。502 応答が記録されているため。"
+answer:
+- a
+explanation:
+  correct: "NTP はホスト間でシステム クロックを同期します。11 分のずれがあると、発行されたばかりの 5 分のトークンが未来のものに見えるため、ID プロバイダーは拒否します。時刻同期の復旧が最初の対処です。クライアントは ID プロバイダーに届いているため、DNS と DHCP は動いています。"
+  wrong:
+    b: "DNS の失敗ならクライアントがプロバイダーを見つけられなくなります。ログに時計のずれが見えるトークン有効性エラーにはなりません。"
+    c: "DHCP はアドレスとオプションを割り当てますが、動作中のシステム クロックは割り当てません。サーバーは NTP で時刻を保ちます。"
+    d: "ロード バランサーの障害は接続エラーやゲートウェイ エラーを生みます。報告されているのは、ずれたタイムスタンプを伴うトークン有効性の失敗です。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5905
+  title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "synchronize computer clocks"
+  - "primary servers are assigned stratum one"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

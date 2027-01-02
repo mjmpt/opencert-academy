@@ -1,0 +1,38 @@
+id: cplus-q-0089
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Caldera Analytics では main が保護されています。開発者がレポートのクエリを直すプル リクエストを開きましたが、同僚 1 人が変更を承認したのにマージ ボタンは無効のままです。リポジトリの設定は unit-tests という名前のステータス チェックを必須にしており、ブランチでの最新の実行はまだ待機中です。"
+question: "プル リクエストをマージできるようにする前に何が必要ですか？"
+options:
+- id: a
+  text: "開発者が main に直接コミットし、後でレビュー担当者に承認を求める。"
+- id: b
+  text: "開発者がブランチを削除し、リポジトリのフォークから新しいプル リクエストを開く。"
+- id: c
+  text: "すでに得た承認に加えて、必須のステータス チェックがブランチで実行され合格する。"
+- id: d
+  text: "レビュー担当者がリポジトリのブランチ保護を外し、マージ後に戻す。"
+answer:
+- c
+explanation:
+  correct: "ブランチ保護は、設定された要件がすべて満たされるまでマージを止めます。承認 1 件は満たしていますが、必須の unit-tests チェックが終わっていないので、マージはブランチでそのチェックが実行され合格するのを待ちます。"
+  wrong:
+    a: "保護された main への直接プッシュは、ブランチ保護が防ごうとしているものそのもので、後からの承認は変更のレビューではありません。"
+    b: "ブランチを削除すると開いたプル リクエストが失われます。フォークは協働の選択で、終わっていないチェックを避ける道ではありません。"
+    d: "保護を切ると統制が壊れ、変更が検査されないままになります。問題は設定ではなく、待機中のステータス チェックです。"
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: "GitHub flow (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "branch protection settings may block merging"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

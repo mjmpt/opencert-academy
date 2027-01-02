@@ -1,0 +1,164 @@
+[
+ [
+  "Meridian Street Clinic: choosing the service model",
+  "The clinic moves its patient portal off two rented virtual machines. The board wants one answer: after the move, who is responsible for a missed operating system patch, and which model leaves the least work with the clinic's single engineer? Record the model choice and the patching duty that follows from it.",
+  [
+   [
+    "cplus-q-0001",
+    "Service model for the portal",
+    "Infrastructure as a service, so the clinic keeps the servers and the operating system",
+    "Platform as a service, because the provider runs the operating system and runtime while the team ships code",
+    "Software as a service, because the vendor supplies a finished portal and the clinic patches no servers",
+    "Two developers will keep writing the portal code and do not want to manage servers.",
+    "The provider runs the operating system and the runtime and the team ships an application and its settings, which is the platform model. Infrastructure as a service would leave the guest operating system with the clinic, and software as a service would not let the team ship its own code."
+   ],
+   [
+    "cplus-q-0002",
+    "Guest operating system patching duty",
+    "The provider patches the guest operating system in every model",
+    "The customer patches the guest operating system on each virtual machine it runs",
+    "Neither party, because the platform patches itself without a patch calendar",
+    "Under infrastructure as a service, who keeps the guest operating system?",
+    "Under infrastructure as a service the customer keeps the virtual machine, the guest operating system and the application, so the patch calendar stays with the clinic. The provider keeps the physical hosts, the network and the virtualization layer."
+   ]
+  ]
+ ],
+ [
+  "Harborline Freight: recovery targets for the customs service",
+  "A customs filing service takes a snapshot every six hours and ships no transaction logs. The business has just signed a contract that names a maximum acceptable loss of one hour, and the risk committee wants the recovery site pattern that fits. Check the recovery point first, then choose the site pattern.",
+  [
+   [
+    "cplus-q-0005",
+    "Recovery point objective check",
+    "It meets the target, because six hourly snapshots are frequent enough for most systems",
+    "It cannot meet the target, because up to six hours of filings could be lost",
+    "It meets the target, because the snapshot is copied to a second region",
+    "The recovery point objective is measured in time, not in number of snapshots.",
+    "A snapshot every six hours leaves up to six hours of filings outside any recovery point, so the design cannot meet a one hour target. Copying a snapshot to another region changes where the data sits, not how much of it can be lost."
+   ],
+   [
+    "cplus-q-0007",
+    "Recovery site pattern for a fifteen minute restoration promise",
+    "A warm site, because the secondary is scaled up after the disaster is declared",
+    "A hot site, because the secondary runs at full capacity and failover is a traffic shift",
+    "A cold site, because the contract only requires that data can be restored",
+    "The contract promises restoration within 15 minutes with no manual rebuild step.",
+    "A hot site keeps a second environment running at full capacity, so recovery is a traffic switch rather than a rebuild. A warm site still needs a scale up step and a cold site needs hardware and installation, and neither fits a fifteen minute promise."
+   ]
+  ]
+ ],
+ [
+  "Kestrel Ticketing: paths between two virtual networks",
+  "Two Amazon VPCs in the same region are joined by a peering connection, and the collector in the first VPC still cannot reach the database in the second. The same week, the hospital that shares the archive asks for a nightly 4 TB transfer that must stay off the public internet. Fix the path inside the region, then choose the connection for the archive.",
+  [
+   [
+    "cplus-q-0009",
+    "Peering path between the two VPCs",
+    "Add a second peering connection between the same two VPCs",
+    "Add a route in the first VPC's route table pointing at the peering connection",
+    "Open all ports in both security groups to the other VPC range",
+    "A peering connection exists and the security groups already allow the traffic.",
+    "A peering connection carries traffic only where both route tables have a route to the other range. The connection exists, so the missing piece is the route entry in the first VPC's route table. Security groups that already allow the traffic do not explain the failure."
+   ],
+   [
+    "cplus-q-0012",
+    "Connection for the nightly archive transfer",
+    "A site to site VPN over the internet with encryption",
+    "A dedicated private circuit to the region, because its traffic does not use the internet",
+    "A public internet path protected by TLS",
+    "Regulation requires the transfer to avoid the public internet entirely.",
+    "A dedicated connection carries traffic on a private circuit between the site and the region, so it never uses the public internet. A VPN encrypts traffic but still sends it across the internet, and a public path with TLS does the same."
+   ]
+  ]
+ ],
+ [
+  "Alderbridge University: tiers for a research archive",
+  "A research group keeps 30 TB of completed project data in Google Cloud Storage and an auditor may ask for any file once a year. Separately, a team stores rebuildable thumbnails in S3 One Zone-IA and has been asked to justify the class in writing. Choose the class for the archive and the justification for the thumbnails.",
+  [
+   [
+    "cplus-q-0014",
+    "Storage class for the 30 TB archive",
+    "Standard storage, because it allows same day retrieval at any time",
+    "Archive storage, because it carries a 365 day minimum and the lowest storage price",
+    "Nearline storage, because it has no minimum storage duration and no retrieval cost",
+    "Access happens about once a year, and the group wants the lowest storage price.",
+    "Archive storage has the lowest storage price and a 365 day minimum storage duration, which suits data read about once a year. Standard storage costs the most per gigabyte, and nearline storage charges for retrieval and still carries a minimum duration."
+   ],
+   [
+    "cplus-q-0016",
+    "Justification for the One Zone-IA thumbnails",
+    "One Zone-IA keeps three copies across three availability zones",
+    "One Zone-IA is meant for data that can be recreated, and it is less resilient than Standard-IA",
+    "One Zone-IA has no minimum storage duration and no retrieval charge",
+    "The thumbnails can be regenerated from the originals at any time.",
+    "One Zone-IA stores data in a single availability zone, so it is less resilient than Standard-IA and suits data that can be recreated. It still carries a minimum storage duration and a retrieval charge, and it does not place three copies across three zones."
+   ]
+  ]
+ ],
+ [
+  "Calder Vale Manufacturing: spreading and sizing the lab cluster",
+  "A materials lab builds an availability set for six virtual machines that run one application. The set uses three fault domains and five update domains. The same week, an in memory cache on a general purpose size shows constant memory pressure. Record the spread across domains and the size family to choose.",
+  [
+   [
+    "cplus-q-0023",
+    "Spread across fault and update domains",
+    "Six machines per fault domain, restarted together during maintenance",
+    "Two machines per fault domain, and maintenance restarts one update domain at a time",
+    "One machine per update domain and three update domains in total",
+    "The set has three fault domains and five update domains.",
+    "Six machines across three fault domains gives two machines per fault domain, and the platform restarts one update domain at a time. The set has five update domains, not three, and a fault domain is not restarted as a unit."
+   ],
+   [
+    "cplus-q-0024",
+    "VM size family for the in memory cache",
+    "A compute optimized family, such as the F series, which adds CPU per core",
+    "A memory optimized family, such as the E series, which adds memory per vCPU",
+    "A general purpose family, because it balances CPU and memory evenly",
+    "The cache is evicting entries while CPU stays under 20 percent.",
+    "Memory optimized families such as the E series add memory per vCPU, which is the resource the cache is short of. A compute optimized family adds CPU the workload is not using, and another general purpose size keeps the same ratio that is already too low."
+   ]
+  ]
+ ],
+ [
+  "Pinehurst Credit Union: an audit week with a bad release in it",
+  "Pinehurst Credit Union has its annual audit and a failed release in the same week. The cost report shows two identical lines for one team. Buyers time out after a web server moved to a new subnet. The release that broke the payment page is still running in production. The auditor asks for evidence that the imaging store restore works. Work through the four decisions in the order they reached the team.",
+  [
+   [
+    "cplus-q-0028",
+    "Two identical lines in the cost report",
+    "The provider bills the same resource twice when a tag is edited",
+    "The tag values are case sensitive, so the two spellings are different values",
+    "The report groups by region, so two regions produce two lines",
+    "The two lines show the same region, the same service and the same spend.",
+    "Tag keys and values are case sensitive, so Production and production are two different values and the report splits them into two lines. The region and the service are the same on both lines, and a tag edit does not create a second charge."
+   ],
+   [
+    "cplus-q-0081",
+    "Buyers time out after the web server move",
+    "The security group is stateless, so the reply needs its own rule",
+    "Network ACLs are stateless, so the response needs its own outbound allow rule",
+    "The new subnet needs a new internet gateway before any reply can leave",
+    "The server answers locally and the subnet has a network ACL in front of it.",
+    "A network ACL is stateless, so a rule that allows the inbound request does not allow the reply, and the response needs its own outbound allow entry. A security group is stateful and would track the reply, and the server already answers locally, so the path out of the subnet is the problem."
+   ],
+   [
+    "cplus-q-0043",
+    "Recovery from the release that broke the payment page",
+    "Roll forward with a hotfix built on the broken release",
+    "Swap the same two slots again so production points at the previous working build",
+    "Delete the staging slot and recreate it from the repository",
+    "The staging slot still holds the previous working build.",
+    "In a slot swap, the previous production build now sits in the staging slot, so swapping the same two slots again returns production to it in seconds. A hotfix takes longer than a swap, and recreating the slot discards the working build that is already deployed."
+   ],
+   [
+    "cplus-q-0063",
+    "Evidence that the imaging store restore works",
+    "A backup report showing every job completed in green",
+    "A restore into the test subscription with elapsed time and a data check recorded",
+    "A screenshot of the vault policy and its retention range",
+    "The auditor asks for evidence that a restore works, not that a backup ran.",
+    "A restore into a separate subscription with the elapsed time and a data check recorded shows both that the data can be recovered and how long it takes. A green backup report and a vault policy screenshot describe the backup job, not a tested restore."
+   ]
+  ]
+ ]
+]

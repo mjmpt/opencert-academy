@@ -1,0 +1,43 @@
+id: cplus-q-0039
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "建築事務所の Slade and Fenn にはデータセンターがなく、建てるつもりもありません。図面の保管庫は商業的に機密で、共同経営者はほかの顧客が同じ物理ホストで動くことを一切認めていません。ホスティング プロバイダーは、その施設内の専用ホストを、この事務所だけに向けてセルフサービス プロビジョニング、リソース プール、従量課金で提供しています。"
+question: "この事務所が買っているのはどの配備モデルですか？"
+options:
+- id: a
+  text: "プライベート クラウド。ハードウェアが 1 つの組織専用で、その組織のために運用されるため"
+- id: b
+  text: "パブリック クラウド。施設とハードウェアをプロバイダーが所有しているため"
+- id: c
+  text: "コミュニティ クラウド。プロバイダーが施設から多数の顧客にサービスを提供しているため"
+- id: d
+  text: "オンプレミスの基盤。ハードウェアが固定の建物に置かれているため"
+answer:
+- a
+explanation:
+  correct: "プライベート クラウドという呼び名は、郵便の住所ではなく所有とテナンシーに従います。1 つの組織専用のハードウェアに、仮想化、セルフサービス プロビジョニング、計測が備わっていれば、プロバイダーがホストして運用していてもプライベート クラウドです。"
+  wrong:
+    b: "パブリック クラウドは、プロバイダーのハードウェアが無関係な顧客と共有されることを意味します。共同経営者は専用ホストを求めた時点で、それを明確に除外しました。"
+    c: "コミュニティ クラウドは、共通の関心と統治を共有する複数の組織に仕えます。ここでは 1 社だけがテナントなので、統治するコミュニティがありません。"
+    d: "オンプレミスは、組織自身のサイトにあるリソースを指します。この事務所にはデータセンターがなく、セルフサービスと計測は所有するだけの基盤ではなくクラウドの性質です。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: Types of cloud computing (AWS)
+  checked: '2027-01-02'
+  expect:
+  - several different models and deployment strategies
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: Shared responsibility in the cloud (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - examples include microsoft 365, dynamics 365
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

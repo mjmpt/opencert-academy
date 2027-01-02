@@ -1,0 +1,43 @@
+id: cplus-q-0045
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Bright Bay Fisheries は自己管理の SQL Server でレポート用データベースを運用しています。運用チームはパッチとライセンス管理に毎月数時間を使い、レポートのワークロード自体は移行で変わりません。移行計画はデータベースをマネージド データベース サービスに移し、レポート アプリケーションの接続文字列だけを変えます。"
+question: "この計画はどのアプリケーション移行戦略を使っていますか？"
+options:
+- id: a
+  text: "リホスト。移行の前にも途中にもアプリケーション コードを書き換えないため"
+- id: b
+  text: "リプラットフォーム。小さな設定変更でマネージド サービスを採用するため"
+- id: c
+  text: "リファクタ。レポートのワークロードが対象プラットフォーム向けに再設計されるため"
+- id: d
+  text: "リテイン。データベースが現在の SQL Server のインストールに残るため"
+answer:
+- b
+explanation:
+  correct: "リプラットフォームは、マネージド データベース サービスの採用のような、小さく意図的な変更を伴ってワークロードをクラウドに移します。自己管理のデータベースをマネージドのものに替え、接続文字列を更新するのは、この戦略の典型的な形です。"
+  wrong:
+    a: "リホストはワークロードをまったく変更せずに移します。ここではデータベース エンジンとその管理モデルが変わるので、単なるリフト アンド シフトではありません。"
+    c: "リファクタ (再アーキテクト) は、クラウドネイティブな能力を得るためにアプリケーションのアーキテクチャを再設計します。接続文字列の変更はそのような再設計ではありません。"
+    d: "リテインはワークロードが現在の環境に残ることを意味します。計画は明示的にマネージドのクラウド サービスへ移します。"
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - rehosting, relocating, or replatforming the application
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - azure migrate finds servers and databases
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

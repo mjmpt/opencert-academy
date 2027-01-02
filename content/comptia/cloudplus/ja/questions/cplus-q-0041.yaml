@@ -1,0 +1,43 @@
+id: cplus-q-0041
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Quillpay は中小企業向けの給与計算を手がけ、2 週間ごとにリリースします。前四半期、料率表の変更が 1 つの業種グループで給与明細の生成を壊し、その障害は実際の顧客データの量で初めて現れました。チームは次のリリースを、全顧客に届く前に、まず実在の顧客の小さな割合に届け、エラー率を見守りたいと考えています。"
+question: "この要件に合う配備戦略はどれですか？"
+options:
+- id: a
+  text: "インプレース更新。影響を受けるインスタンスだけが変わり、追加の容量が要らないため"
+- id: b
+  text: "カナリア リリース。実トラフィックの小さな割合を先に晒し、証拠に基づいて広げるため"
+- id: c
+  text: "ブルーグリーン リリース。トラフィックが 2 つ目の同一環境に完全に切り替わるため"
+- id: d
+  text: "ローリング更新。同じサービス名の背後でインスタンスがバッチごとに置き換わるため"
+answer:
+- b
+explanation:
+  correct: "カナリア リリースは、実トラフィックの小さな割合を新しいバージョンに流し、エラー率と遅延を見て、割合を段階的に広げます。実際のトラフィックと実際のデータでしか現れない障害のために作られた戦略です。"
+  wrong:
+    a: "インプレース更新はすべての顧客に一度に届き、計測できる中間の段がありません。チームが避けたいのはまさにその露出です。"
+    c: "ブルーグリーンは、すべてのトラフィックを 1 回の切り替えで新しい環境に移します。それは完全な切り替えで、広げられる小さな割合ではありません。"
+    d: "ローリング更新は、全員が新しいバージョンになるまでインスタンスをバッチで置き換えます。制御するのはコードが届く速さで、誰が先に見るかという割合ではありません。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+  title: Blue/green deployments (AWS)
+  checked: '2027-01-02'
+  expect:
+  - such as downtime and rollback capability
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2027-01-02'
+  expect:
+  - declarative updates for pods and replicasets
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

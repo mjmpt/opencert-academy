@@ -1,0 +1,43 @@
+id: cplus-q-0024
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team runs an in-memory cache for a retail catalog on a general purpose virtual machine and sees constant memory pressure at 90 percent while CPU stays near 15 percent. The team wants a size from a family built for more memory per vCPU, with the same number of cores or fewer."
+question: "Which Azure size family should the team choose?"
+options:
+- id: a
+  text: "A compute optimized family, which raises the CPU to memory ratio."
+- id: b
+  text: "A memory optimized family, such as the E series, which adds memory per vCPU."
+- id: c
+  text: "A storage optimized family, which increases local disk throughput."
+- id: d
+  text: "A GPU accelerated family, which offloads cache lookups to an accelerator."
+answer:
+- b
+explanation:
+  correct: "Azure's E family belongs to the memory optimized group, built for workloads that need more memory relative to vCPU count. A cache holding a working set in RAM fits that shape, and moving to a memory optimized size addresses the pressure without paying for compute the workload does not use."
+  wrong:
+    a: "Compute optimized sizes add vCPU relative to memory. The workload is short of memory and has spare CPU, so this family moves the ratio the wrong way."
+    c: "Storage optimized sizes favor local disk throughput and IOPS. An in-memory cache does not read from local disk for its lookups."
+    d: "GPU accelerated sizes add accelerators for parallel math. Cache lookups are memory bound, and an accelerator does not enlarge the memory footprint."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview
+  title: "Sizes for virtual machines in Azure (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "one of azure's memory-optimized vm instances"
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  title: "Virtual machines in Azure (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "the size that you choose then determines"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

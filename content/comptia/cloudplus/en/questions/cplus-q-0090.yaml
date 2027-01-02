@@ -1,0 +1,38 @@
+id: cplus-q-0090
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer at Dunmore Library has fixed a typo in one file and started a new search feature in a different file. She wants the typo fix in one commit and the feature work in a second commit, without discarding either change from her working directory."
+question: "Which Git mechanism lets her choose the typo fix for the next commit while leaving the feature work out?"
+options:
+- id: a
+  text: "Deleting the file from the working directory and restoring the typo fix from the remote branch."
+- id: b
+  text: "The staging area, where she marks the current version of the changed file for the next commit snapshot."
+- id: c
+  text: "A pull request that separates the two changes into different review threads on the server."
+- id: d
+  text: "A branch protection rule that limits which lines of a file can be committed together."
+answer:
+- b
+explanation:
+  correct: "Git builds a commit from the index, the staging area. A file is staged when its current version is marked to go into the next commit, so she can stage the typo fix, commit it, then stage the feature work for a second commit."
+  wrong:
+    a: "Deleting the working file throws away the uncommitted work she wants to keep. Nothing about a remote branch separates changes inside one file."
+    c: "A pull request is a review and merge request for a whole branch. It does not split one working directory into two commits."
+    d: "Branch protection governs merges on the server. It has no role in selecting which lines of a local file enter a commit."
+sources:
+- url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+  title: "What is Git (Git SCM)"
+  checked: '2027-01-02'
+  expect:
+  - "staged means that you have marked"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

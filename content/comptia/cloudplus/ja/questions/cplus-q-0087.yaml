@@ -1,0 +1,44 @@
+id: cplus-q-0087
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Holt Street Bakeries は 3 台の仮想サーバーで古い注文ポータルを動かしています。1 週間前からサーバーは、脅威インテリジェンスの一覧にあるアドレスへ定期的に外向き接続を行っています。またポータルの版は、国がまとめた、実際に悪用されていることが知られる脆弱性の一覧にも載っています。"
+question: "証拠に合う対応はどれですか？"
+options:
+- id: a
+  text: "DDoS 保護の階層を上げ、Web ファイアウォールにレート ルールを追加する。"
+- id: b
+  text: "外向きのファイル転送を止めるデータ損失防止ポリシーを有効にする。"
+- id: c
+  text: "毎晩サーバーを再起動し、現在のパッチ計画を続ける。"
+- id: d
+  text: "ホストを踏み台にされた状態として隔離し、一覧にある脆弱性に今パッチを当てる。"
+answer:
+- d
+explanation:
+  correct: "既知の悪意あるアドレスへの定期的な外向き接続は、誰かのために働く侵害されたホストの兆候です。実際に悪用されている脆弱性はパッチの列の先頭に来ます。まず隔離してトラフィックを止め、次に侵入点を直します。"
+  wrong:
+    a: "DDoS 保護は内向きの量に対応します。これらのサーバーは外向きに接続しており、向きが逆です。"
+    b: "データ損失防止は承認された場所から出る機密データを見ます。侵害されたホストを特定せず、脆弱性にもパッチを当てません。"
+    c: "毎晩の再起動は症状を数分隠すだけです。現在の計画を続けると、悪用が知られる欠陥が開いたままになります。"
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "guardduty is a threat detection service"
+  - "data exfiltration and destruction"
+- url: https://www.cisa.gov/topics/cyber-threats-and-advisories
+  title: "Cyber Threats and Advisories (CISA)"
+  checked: '2027-01-02'
+  expect:
+  - "staying current on threats and risk factors"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

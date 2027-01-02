@@ -1,0 +1,43 @@
+id: cplus-q-0064
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Riverbend Manufacturing は本番のファイル共有をランサムウェアで失い、その後、攻撃者は同じサブスクリプションのボールトからバックアップを削除しました。復旧には 9 日かかりました。経営層は次の四半期の前にバックアップ設計の変更を承認しました。"
+question: "バックアップ削除の再発を最もよく防ぐ変更はどれですか？"
+options:
+- id: a
+  text: "バックアップの頻度を日次から 4 時間ごとに上げる。"
+- id: b
+  text: "ボールトを別のアカウントへ移し、Vault Lock 付きの不変バックアップを有効にする。"
+- id: c
+  text: "ボールトを同じサブスクリプション内の 2 つ目のリージョンへレプリケートする。"
+- id: d
+  text: "冗長性のために各ファイル サーバーへ 2 つ目のバックアップ エージェントを追加する。"
+answer:
+- b
+explanation:
+  correct: "攻撃者は本番とボールトの両方に届く資格情報を使いました。ボールトを独自のアクセス リストを持つ別のアカウントへ分けるとその経路が消え、不変性や Vault Lock は、管理者でも復旧ポイントを削除したり保持を短縮したりできないようにします。"
+  wrong:
+    a: "より頻繁なバックアップは、削除されたのと同じボールトの中により多くの復旧ポイントを作ります。"
+    c: "同じサブスクリプションの 2 つ目のリージョンには、盗まれた同じ資格情報で届きます。"
+    d: "2 つ目のエージェントは同じボールトへ書き、誰がそこから削除できるかを変えません。"
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+  title: What is AWS Backup (AWS)
+  checked: '2027-01-02'
+  expect:
+  - prevent anyone (including you) from deleting backups
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - locks recovery points to prevent modification
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

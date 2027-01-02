@@ -1,0 +1,43 @@
+id: cplus-q-0078
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer at Northgale Credit Union committed a database password to a configuration file in a public mirror eight months ago. A scan found the string this week and the credential still works. The security lead wants the class of mistake removed, not just this one value."
+question: "Which change most directly removes the risk of live credentials stored in source files?"
+options:
+- id: a
+  text: "Applying the CIS benchmark to the repository host and rescoring the server each quarter."
+- id: b
+  text: "Moving the secret into a managed secrets store and injecting it at runtime."
+- id: c
+  text: "Enabling encryption at rest on the database volume that stores the member records."
+- id: d
+  text: "Placing a web application firewall in front of the build dashboard."
+answer:
+- b
+explanation:
+  correct: "A managed secrets store holds the value outside the repository, and the pipeline fetches it at runtime, so a commit no longer contains a working credential. Rotation becomes one change in the store. Benchmark scoring and encryption protect other things."
+  wrong:
+    a: "A benchmark score measures the configuration of the host. It would not find a secret committed to a repository, and it does not stop the next one from being committed."
+    c: "Encryption at rest protects the stored database files. The password is what opens a normal login, so encryption leaves the leaked credential valid."
+    d: "A web application firewall inspects HTTP requests to a web resource and has no view of a password stored in a git repository."
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: "Security best practices in IAM (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "use temporary credentials"
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: "What is AWS KMS (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "protect your encryption key"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

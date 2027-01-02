@@ -1,0 +1,43 @@
+id: cplus-q-0062
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Marlowe Dental Group は 600 GB の画像ストアを、日曜の完全バックアップと毎晩の増分でバックアップしています。チェーンが週を通じて伸びるので復元にほぼ 1 日かかり、診療所には 4 時間の復旧目標があります。画像ストアは 1 晩で約 4 GB 変化し、ストレージ予算は週に約 300 GB まで増やせます。"
+question: "その予算の中で復旧目標を最もよく満たす変更はどれですか？"
+options:
+- id: a
+  text: "毎晩完全バックアップを実行し、増分を削除する。"
+- id: b
+  text: "スケジュールを保ち、正午にもう 1 つの増分を追加する。"
+- id: c
+  text: "バックアップを、アクセスの遅い安価なストレージ階層へ移す。"
+- id: d
+  text: "夜間の実行を差分バックアップに切り替え、週次の完全を保つ。"
+answer:
+- d
+explanation:
+  correct: "差分は最後の完全以降のすべての変更を運ぶので、復元は増分のチェーンではなく 2 つのオブジェクトを読みます。それで復元が短くなり、追加のストレージは 300 GB の予算に収まります。1 晩 4 GB なら、平日 5 回の増分は 20 GB を保存し、5 回の差分は 4、8、12、16、20 GB で合計 60 GB、差は 40 GB だけです。"
+  wrong:
+    a: "毎晩の完全は目標を満たしますが、週に 300 GB の増加が許す量をはるかに超えて保存します。"
+    b: "もう 1 つの増分はチェーンにもう 1 つの環を加え、復元を短くするのではなく長くします。"
+    c: "遅い階層は 1 ギガバイトあたりのコストを下げ、復元時間を増やすので、目標に反します。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+  title: Azure Backup overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - store backup data in a secured vault
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+  title: What is AWS Backup (AWS)
+  checked: '2027-01-02'
+  expect:
+  - create backup policies known as backup plans
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

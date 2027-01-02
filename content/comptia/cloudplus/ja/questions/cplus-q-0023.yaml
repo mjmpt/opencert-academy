@@ -1,0 +1,43 @@
+id: cplus-q-0023
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 病院の検査部門が、1 つのアプリケーションを動かす 6 台の仮想マシン用に可用性セットを作ります。セットには 3 つの障害ドメインと 5 つの更新ドメインがあります。設計者は、1 つの障害ドメインで何台を失うかと、保守のためにマシンがどう配置されるかを知りたいと考えています。
+question: 3 つの障害ドメインに 6 台を分散させると、この設計は何を与えますか？
+options:
+- id: a
+  text: 障害ドメインごとに 2 台、保守は更新ドメインを 1 つずつ再起動する。
+- id: b
+  text: 6 台が 1 つの障害ドメインに入り、保守はそれらをまとめて再起動する。
+- id: c
+  text: 障害ドメインごとに 3 台、保守は 2 つのドメインを同時に再起動する。
+- id: d
+  text: 障害ドメインごとに 1 台、保守は 1 台ずつ再起動する。
+answer:
+- a
+explanation:
+  correct: プラットフォームはセットで使える障害ドメインへマシンを分散させるので、6 台を 3 つのドメインに置くと各 2 台になります。1 つのドメインを失っても 4 台が動き続けます。計画保守は更新ドメインを 1 つずつ進むので、1 台が再起動している間も別の 1 台が応答できます。
+  wrong:
+    b: 障害ドメインはセットを集めるのではなく分けます。6 台が 1 つのドメインに入ると、そのドメインが単一障害点になります。
+    c: ドメインごとに 3 台なら合計 9 台が必要です。保守も 1 度に 1 つの更新ドメインだけを再起動し、2 つではありません。
+    d: ドメインごとに 1 台なら 6 つのドメインが必要で、セットが許すのは最大 3 つです。更新ドメインはマシンをまとめるもので、1 台ずつ再起動するわけではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+  title: Availability sets (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - 3 fault domains and 20 update domains
+  - one update domain is restarted
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

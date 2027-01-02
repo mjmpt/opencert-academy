@@ -1,0 +1,39 @@
+id: cplus-q-0083
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Cape Rowan Wineries is adding request inspection rules to its booking site two days before a holiday sale. The team has never run these rules in production and worries a strict rule will block real buyers during the busiest hour of the year."
+question: "What should the team do before the rules block traffic?"
+options:
+- id: a
+  text: "Turn the rules on in block mode and watch the error rate during the sale."
+- id: b
+  text: "Move the rules to the subnet network ACL so blocked traffic never reaches the site."
+- id: c
+  text: "Add a DDoS protection plan and delay the request rules until after the season."
+- id: d
+  text: "Run the new rules in count mode and review matches before switching to allow or block."
+answer:
+- d
+explanation:
+  correct: "A web application firewall can count requests that match a rule without changing how they are handled. That lets the team confirm the new settings and read the matches before switching the rule to allow or block. Blocking first on a sale day risks refusing buyers."
+  wrong:
+    a: "Blocking during the sale tests the rules on real buyers. A false positive at that hour turns into lost orders and support calls."
+    b: "Network ACLs match addresses and ports, not request content, so they cannot evaluate the inspection rules."
+    c: "DDoS protection addresses volume at the network layer and does not inspect request payloads, so it does not replace the rules."
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+  title: "What is AWS WAF (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "confirm your new configuration settings"
+  - "switch your rules to allow or block"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

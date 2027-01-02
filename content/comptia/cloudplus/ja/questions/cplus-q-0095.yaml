@@ -1,0 +1,39 @@
+id: cplus-q-0095
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Ironvale Mine は、運搬トラックの状態を HTTP 上の JSON で返す小さな API を公開しています。ベンダーの統合ガイドには、この API は標準の Web ライブラリで呼べ、リソースを中心に設計されていると書かれています。"
+question: "REST API の説明に合うものはどれですか？"
+options:
+- id: a
+  text: "接続を開いたままにし、双方向にフレームをやり取りするバイナリ プロトコル。"
+- id: b
+  text: "クライアントが欲しいフィールドを 1 回のクエリで指定するスキーマ言語。"
+- id: c
+  text: "遠隔手続き呼び出しの正式な契約を持つ XML のメッセージ形式。"
+- id: d
+  text: "リソースを公開し、標準の Web ライブラリとツールで呼べる HTTP サービス。"
+answer:
+- d
+explanation:
+  correct: "REST はリソースを公開し、通常の Web ライブラリとツールで呼ぶ HTTP サービスを表します。ステートレスな要求や統一インターフェイスなど、スタイルの制約に従うサービスが RESTful と見なされます。"
+  wrong:
+    a: "開いた接続を保ち双方向にフレームを交換する方式は WebSocket の説明です。REST は HTTP 上の通常の要求と応答のやり取りを使います。"
+    b: "スキーマに対するクエリでフィールドを選ぶのは GraphQL で、REST ではありません。"
+    c: "正式な契約を持つ XML の封筒は SOAP の説明です。REST はリソースの表現以外にメッセージの契約を要求しません。"
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Glossary/REST
+  title: "REST (MDN)"
+  checked: '2027-01-02'
+  expect:
+  - "a rest api means an http service"
+  - "services are deemed restful when they adhere"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

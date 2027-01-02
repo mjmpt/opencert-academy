@@ -1,0 +1,44 @@
+id: cplus-q-0025
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An operations team builds an availability set for two domain controllers. They deploy the first machine, stop and deallocate it while a network change is applied, then deploy the second. Both machines run, but a review finds them in the same fault domain. The team also wants the lowest possible latency between the two."
+question: "What caused the shared fault domain, and how should the team fix it?"
+options:
+- id: a
+  text: "The set had only one update domain left, so the second machine had nowhere else to go."
+- id: b
+  text: "The second machine was cloned from the first, which copied its fault domain assignment."
+- id: c
+  text: "Stopping the first machine freed its slot, so the second was placed there; redeploy without that pause."
+- id: d
+  text: "Two machines cannot be separated in one availability set, so a second set must be created."
+answer:
+- c
+explanation:
+  correct: "Azure's documentation describes this exact sequence: deploy the first machine, stop or deallocate it, deploy the second, and the second machine's disk can be created in the same fault domain. The fix is to deploy the set's machines without stopping or deallocating between them. Availability sets also keep machines closer than zones, which suits the latency requirement."
+  wrong:
+    a: "Update domains govern planned maintenance restarts and a set allows up to 20 of them. The shared placement came from the released slot, not from running out of update domains."
+    b: "A clone copies a disk, and the fault domain is assigned by the platform when a machine is created. Copying a disk does not copy a placement decision."
+    d: "A set spreads machines across up to three fault domains, so two machines can be separated. Creating a second set would leave each machine without a partner in its own set."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+  title: "Availability sets (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "might share a fault domain"
+  - "stop or deallocate vms between deployments"
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  title: "Virtual machines in Azure (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "physically separated zones within an azure region"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

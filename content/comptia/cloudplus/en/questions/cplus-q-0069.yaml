@@ -1,0 +1,43 @@
+id: cplus-q-0069
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retailer's monthly scan returns 4,200 rows, and 61 of them carry a critical base score. The platform team proposes installing every critical patch first, working down the score column. The security analyst points out that 40 of the 61 sit on internal hosts with no route from the internet, while two of the remainder sit on a payment gateway that takes traffic from the public internet."
+question: "Which step of vulnerability management is the analyst performing?"
+options:
+- id: a
+  text: "Identification, because each row is being matched to a host, a package and a version."
+- id: b
+  text: "Remediation, because the order in which patches are installed is being decided."
+- id: c
+  text: "Assessment, because a score is being weighed against exposure and business impact."
+- id: d
+  text: "Verification, because the patched hosts will be scanned again to confirm the change."
+answer:
+- c
+explanation:
+  correct: "Assessment is the step that turns a finding into a decision about order and treatment. A base score describes a flaw under assumptions that may not match the host, so reachability, internet exposure and the data on the machine decide what goes first. The analyst is comparing those local facts with the score, which is exactly the assessment step."
+  wrong:
+    a: "Identification already happened when the scanner produced the rows. Matching a row to a host and a version describes how the finding was built, not how its priority was set."
+    b: "Remediation changes something on the host or the network. Choosing which finding to fix first is a decision made before remediation begins, and no change has been proposed yet beyond the order."
+    d: "Verification comes after a change, when the installed version and a rescan confirm the fix. No patch has been installed in this scenario, so there is nothing to verify."
+sources:
+- url: https://www.cisecurity.org/controls/cis-controls-list
+  title: CIS Critical Security Controls (CIS)
+  checked: '2027-01-02'
+  expect:
+  - continuously assess and track vulnerabilities
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
+  checked: '2027-01-02'
+  expect:
+  - a catalog of security and privacy controls
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

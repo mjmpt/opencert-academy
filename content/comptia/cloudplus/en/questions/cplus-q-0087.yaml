@@ -1,0 +1,44 @@
+id: cplus-q-0087
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Holt Street Bakeries runs an old ordering portal on three virtual servers. For a week the servers have made regular outbound connections to addresses on threat intelligence lists. The portal version also appears on a national list of vulnerabilities known to be exploited in the wild."
+question: "Which response fits the evidence?"
+options:
+- id: a
+  text: "Raise the DDoS protection tier and add rate rules to the web firewall."
+- id: b
+  text: "Enable a data loss prevention policy that blocks outbound file transfers."
+- id: c
+  text: "Reboot the servers nightly and keep the current patch schedule."
+- id: d
+  text: "Isolate the hosts as zombie instances and patch the listed vulnerability now."
+answer:
+- d
+explanation:
+  correct: "Regular outbound connections to known malicious addresses are the signature of a compromised host working for someone else, and a vulnerability already exploited in the wild belongs at the top of the patch queue. Isolate first to stop the traffic, then fix the entry point."
+  wrong:
+    a: "DDoS protection addresses incoming volume. These servers are making outbound connections, which is the opposite direction."
+    b: "Data loss prevention watches sensitive data leaving approved places. It does not identify a compromised host or patch a vulnerability."
+    c: "Nightly reboots hide the symptom for minutes, and keeping the current schedule leaves the known exploited flaw open."
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "guardduty is a threat detection service"
+  - "data exfiltration and destruction"
+- url: https://www.cisa.gov/topics/cyber-threats-and-advisories
+  title: "Cyber Threats and Advisories (CISA)"
+  checked: '2027-01-02'
+  expect:
+  - "staying current on threats and risk factors"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

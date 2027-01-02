@@ -1,0 +1,39 @@
+id: cplus-q-0018
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある小売業者の注文アプリケーションは 1 つのデプロイ単位です。決済チームとフルフィルメント チームの両方がそれを変更する必要があり、リリースはどれも週 1 回の時間帯を待っています。両チームには独自のバックログとオンコールの当番があります。"
+question: "AWS のホワイトペーパーが説明するマイクロサービスのパターンに合う変更はどれですか？"
+options:
+- id: a
+  text: "1 つの単位のまま、決済チーム用に週 1 回のリリース時間帯をもう 1 つ追加します。"
+- id: b
+  text: "明確に定義された API を持つ疎結合の小さなサービスに分け、自律したチームが所有します。"
+- id: c
+  text: "アプリケーション全体をマネージド プラットフォームへ移し、両チームが 1 つのリリースを共有します。"
+- id: d
+  text: "データベースをスキーマに分け、両チームが同じ単位をより頻繁にデプロイできるようにします。"
+answer:
+- b
+explanation:
+  correct: "ホワイトペーパーは、マイクロサービスを小さく疎結合で、各サービスが定義された API を通して他のサービスと通信し、自律したチームが所有すると説明しています。両チームが詰まっている共有のリリース時間帯をなくすのは、この所有のモデルです。"
+  wrong:
+    a: "時間帯を 2 つにしても、共有のデプロイ単位とそれに伴う調整のコストは残ります。"
+    c: "マネージド プラットフォームが変えるのはプラットフォームを誰が運用するかで、アプリケーションの分け方やリリースの所有者ではありません。"
+    d: "1 つのデータベース内のスキーマはデプロイを分離しません。両チームはやはり同じ単位を出荷します。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "small, loosely coupled services"
+  - "communicate through well-defined apis"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

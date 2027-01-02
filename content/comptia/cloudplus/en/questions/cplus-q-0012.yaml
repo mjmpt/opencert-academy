@@ -1,0 +1,43 @@
+id: cplus-q-0012
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital's imaging archive must sync 4 TB nightly to a cloud region. Regulation requires the transfer to avoid the public internet, and the existing site-to-site VPN saturates at peak. The network team can order one new connection this quarter."
+question: "Which connection should the team order?"
+options:
+- id: a
+  text: "A second site-to-site VPN with a larger tunnel, because it stays encrypted."
+- id: b
+  text: "A content delivery network in front of the archive to absorb the peak."
+- id: c
+  text: "A dedicated private circuit to the region, because its traffic does not use the internet."
+- id: d
+  text: "A transit gateway with an internet gateway attachment to widen the path."
+answer:
+- c
+explanation:
+  correct: "A dedicated connection such as AWS Direct Connect or Azure ExpressRoute links the site to the provider over private facilities and keeps the traffic off the public internet, which is the regulatory constraint. Direct Connect uses BGP to exchange prefixes with the customer router."
+  wrong:
+    a: "A larger VPN tunnel is still an encrypted path across the public internet, so it fails the regulatory requirement."
+    b: "A content delivery network caches content near users. It does not create a private path from the hospital's network to the region."
+    d: "An internet gateway attachment routes traffic to the internet, which is the opposite of what the requirement asks for."
+sources:
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: "What is AWS Direct Connect (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "standard ethernet fiber-optic cable"
+- url: https://www.rfc-editor.org/rfc/rfc4271
+  title: "RFC 4271, Border Gateway Protocol 4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "inter-autonomous system routing protocol"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

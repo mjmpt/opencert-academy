@@ -1,0 +1,38 @@
+id: cplus-q-0035
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A builder's merchant receives delivery notes from suppliers as phone photos. An office clerk retypes the printed batch code from each photo into the stock system, which takes two hours a day and produces occasional wrong digits. The manager wants the code captured automatically, with uncertain reads flagged for a person."
+question: "Which cloud service feature fits this task?"
+options:
+- id: a
+  text: "Speech to text, because the clerk can read each code aloud into a microphone."
+- id: b
+  text: "Text translation, because the supplier notes arrive in several languages."
+- id: c
+  text: "An IoT message broker, because the photos arrive from a mobile device."
+- id: d
+  text: "Text detection in a vision API, because the code appears in a photograph."
+answer:
+- d
+explanation:
+  correct: "The input is an image and the wanted output is the characters printed in it. A vision service with text detection reads printed and handwritten text from an image and returns the recognized strings, which the office can then match to a stock record with a confidence threshold."
+  wrong:
+    a: "Speech to text turns audio into words. The note is a photograph, and asking a clerk to dictate it keeps the manual step the manager wants to remove."
+    b: "Translation converts text that is already in machine readable form into another language. Here the characters are pixels, so the first problem is reading, not translating."
+    c: "A broker moves messages between devices and services. It carries the photo but does not extract the code from it."
+sources:
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: "What is Amazon Rekognition (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "detect objects, text, unsafe content"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

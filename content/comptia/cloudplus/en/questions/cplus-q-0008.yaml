@@ -1,0 +1,39 @@
+id: cplus-q-0008
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A manufacturer's plant floor runs analytics that must stay within a few milliseconds of the machines, but the team still wants the provider's managed database and identity services from the nearby region. The plant is 40 kilometers from the regional datacenter."
+question: "Which placement option fits both constraints?"
+options:
+- id: a
+  text: "A second region on another continent, chosen for its lower price."
+- id: b
+  text: "A local zone, an extension of the region placed close to the users."
+- id: c
+  text: "An edge location of the content delivery network."
+- id: d
+  text: "A dedicated circuit to the region, which shortens the network path."
+answer:
+- b
+explanation:
+  correct: "A local zone extends a region into a location close to users and has its own connection to the internet, so compute sits near the plant while the region's managed services stay available. That matches both constraints. A local zone is not a separate region and not a cache."
+  wrong:
+    a: "Distance adds latency, and a lower price does not satisfy a millisecond requirement."
+    c: "A content delivery network edge caches content for delivery. It does not host the managed database and identity services the team wants."
+    d: "A dedicated circuit improves the path but still terminates in the region, which is farther from the plant floor than the local zone."
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+  title: "Regions and Availability Zones (Amazon EC2)"
+  checked: '2027-01-02'
+  expect:
+  - "own connections to the internet"
+  - "aws outposts brings native aws services"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

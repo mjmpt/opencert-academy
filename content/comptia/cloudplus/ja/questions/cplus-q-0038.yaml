@@ -1,0 +1,43 @@
+id: cplus-q-0038
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "6 社の競合する貨物輸送会社が、同じ関税表で貨物を分類しています。港湾当局は、その 6 社だけが使える共有の分類サービスを 1 つ求めています。ほかのテナントが載らないハードウェアで動かし、6 社が署名した共同運用契約で統治されます。各社は自社の輸送データを自社のアカウントに保ちます。"
+question: "港湾当局が求めているのはどの配備モデルですか？"
+options:
+- id: a
+  text: "プロバイダーの無関係な商業顧客と共有するパブリック クラウドのテナンシー"
+- id: b
+  text: "各社の自社システムをプロバイダーのネットワークに接続するハイブリッド配備"
+- id: c
+  text: "共通の使命とコンプライアンス要件を持つ組織が共有するコミュニティ クラウド"
+- id: d
+  text: "最大の会社専用にして、残る 5 社に貸し出すプライベート クラウド"
+answer:
+- c
+explanation:
+  correct: "コミュニティ クラウドは、共有の使命、規制当局、コンプライアンスの枠組みといった共通の関心を持つ複数の組織が共有します。1 つの関税表と 1 つの港湾当局の下にある 6 社はその定義に当てはまり、共有を成り立たせているのは共同運用契約です。"
+  wrong:
+    a: "パブリックのテナンシーは無関係な顧客を同じプロバイダーのハードウェアに載せるもので、港湾当局はそれを禁じています。パブリックでは共同運用契約の余地もありません。"
+    b: "ハイブリッドは、クラウドのリソースをクラウドの外のリソースに接続することを指します。このサービスは 1 つの共有システムで、各社の自社アカウントはここで説明しているモデルの一部ではありません。"
+    d: "プライベート クラウドは 1 つの組織に仕えるものです。余った容量を残る 5 社に貸しても、最大の会社が運用者になるだけで、同じ規制当局の下のテナントどうしの共同の取り決めではありません。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: Types of cloud computing (AWS)
+  checked: '2027-01-02'
+  expect:
+  - levels of control, flexibility, and management
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: The NIST Definition of Cloud Computing (NIST SP 800-145)
+  checked: '2027-01-02'
+  expect:
+  - three service models, and four deployment models
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

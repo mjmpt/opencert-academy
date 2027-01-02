@@ -1,0 +1,43 @@
+id: cplus-q-0028
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: チームのコスト レポートに、同じリージョンと同じサービスで支出が同じ 2 行があります。1 行は Production、もう 1 行は production というラベルです。チームはコンソールで手でタグを付けており、月間合計は正しいのにチーム別の表示が 2 つに分かれています。
+question: レポートに 2 つの別の行が現れるのはなぜですか？
+options:
+- id: a
+  text: コンソールが 2 回目のリソース群に別の通貨を適用した。
+- id: b
+  text: タグの値は大文字と小文字を区別するので、2 つのつづりは別の値。
+- id: c
+  text: レポートは、値に数字を含まないタグを行に分ける。
+- id: d
+  text: コンソールから書くと、API と違ってタグが 2 回課金される。
+answer:
+- b
+explanation:
+  correct: タグはキーと値の組で、キーも値も大文字と小文字を区別します。したがって Production と production は同じキーの別の値として数えられ、そのタグでグループ化したコスト レポートは行をそれぞれ作ります。つづりを統一するか、作成時に許す値を強制すると 2 行が 1 つにまとまります。
+  wrong:
+    a: タグが運ぶのはテキストで通貨ではありません。レポートは両方の行を同じ通貨で価格付けします。分かれるのは請求メタデータではなく値の文字列のためです。
+    c: グループ化は書かれたとおりの値の文字列を比較します。値に数字が含まれるかどうかは行の作られ方に影響しません。
+    d: タグはメタデータで、それ自体は課金されません。コンソールから書いても API から書いても、リソースには同じタグが付きます。
+sources:
+- url: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+  title: Tagging AWS resources (AWS)
+  checked: '2027-01-02'
+  expect:
+  - tag values are case sensitive
+  - tags are key and value pairs
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

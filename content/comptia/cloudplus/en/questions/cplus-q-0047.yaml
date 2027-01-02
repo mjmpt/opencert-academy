@@ -1,0 +1,43 @@
+id: cplus-q-0047
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Vantor Insurance must leave a colocation facility in 14 months. Its policy administration system is a monolith that slows every release, and one consultant has proposed rewriting it for cloud-native services before the move. The engineering lead knows the deadline cannot absorb a redesign of core components in parallel with the relocation of 300 workloads, and wants a plan that follows large migration guidance."
+question: "What sequencing should the plan follow?"
+options:
+- id: a
+  text: "Rehost or replatform during the move, then modernize the application after the migration completes"
+- id: b
+  text: "Refactor the policy system first, because a modern architecture removes migration risk"
+- id: c
+  text: "Retain the whole estate until the system rewrite finishes, then move everything at once"
+- id: d
+  text: "Retire the policy system, because a monolith that slows releases has no business value"
+answer:
+- a
+explanation:
+  correct: "AWS prescriptive guidance for large migrations states that refactoring during the move is the most complex strategy, and recommends rehosting, relocating or replatforming first and modernizing after the migration is complete. That ordering protects a fixed deadline."
+  wrong:
+    b: "Refactoring the core of a large estate in parallel with relocation is exactly the combination the guidance warns against, and it puts the 14 month deadline at risk."
+    c: "Retaining everything keeps the colocation cost and the lease problem untouched, and a big bang move after a rewrite concentrates every risk at once."
+    d: "A slow release cadence is an argument for later modernization, not for decommissioning the system the company sells policies with."
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - rehosting, relocating, or replatforming the application
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - azure migrate finds servers and databases
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

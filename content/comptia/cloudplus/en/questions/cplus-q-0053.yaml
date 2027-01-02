@@ -1,0 +1,43 @@
+id: cplus-q-0053
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Maplewood Day Schools is moving its student records and classroom tools to Google Cloud. Each of its four schools will get its own project so that cost and permissions are separate, and each school's usage will be billed to the district's single billing account. A new coordinator asks how resources, projects and billing accounts relate to one another."
+question: "Which statement matches the Google Cloud resource model?"
+options:
+- id: a
+  text: "Resources can be created at the billing account level and shared by every project automatically"
+- id: b
+  text: "Every allocated resource belongs to a project, and several projects can bill one account"
+- id: c
+  text: "Each project must have its own billing account, so the district needs four accounts"
+- id: d
+  text: "Projects can reach another project's resources without any network configuration"
+answer:
+- b
+explanation:
+  correct: "Google Cloud requires every resource you allocate and use to belong to a project, and the project is the organizing unit for permissions and settings. A project is associated with one billing account, and multiple projects can bill the same account, which is exactly the district's plan."
+  wrong:
+    a: "Resources do not live at the billing account level. The billing account pays for projects; it does not hold resources."
+    c: "A billing account can pay for several projects, so the district needs one account, not four. Each project links to a single billing account, and that account can serve all of them."
+    d: "A project cannot reach another project's resources unless shared VPC or VPC network peering is configured, so isolation is the default."
+sources:
+- url: https://cloud.google.com/docs/overview
+  title: Google Cloud documentation overview (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - must belong to a project
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: Azure quotas overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - request quota increases by subscription
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0023
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital lab builds an availability set for six virtual machines that run one application. The set has three fault domains and five update domains. The architect wants to know how many machines can be lost with one fault domain and how the machines are placed for maintenance."
+question: "With six machines spread across three fault domains, what does the design give?"
+options:
+- id: a
+  text: "Two machines per fault domain, and maintenance restarts one update domain at a time."
+- id: b
+  text: "Six machines in one fault domain, and maintenance restarts all of them together."
+- id: c
+  text: "Three machines per fault domain, and maintenance restarts two domains at once."
+- id: d
+  text: "One machine per fault domain, and maintenance restarts one machine at a time."
+answer:
+- a
+explanation:
+  correct: "The platform spreads machines across the fault domains available to the set, so six machines over three domains puts two in each. A single domain loss leaves four machines running. Planned maintenance works through update domains one at a time, which is why the set keeps a machine answering while another restarts."
+  wrong:
+    b: "Fault domains divide the set rather than gathering it. Six machines in one domain would make that domain a single point of failure."
+    c: "Three machines per domain would need nine machines in total. Maintenance also restarts a single update domain at a time, not two."
+    d: "One machine per fault domain would need six domains, and a set allows at most three. Update domains group machines; they do not restart one machine at a time."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+  title: "Availability sets (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "3 fault domains and 20 update domains"
+  - "one update domain is restarted"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

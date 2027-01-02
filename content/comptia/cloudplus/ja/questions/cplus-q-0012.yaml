@@ -1,0 +1,43 @@
+id: cplus-q-0012
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "病院の画像アーカイブは、毎晩 4 TB をクラウドのリージョンへ同期する必要があります。規制は転送が公衆インターネットを避けることを求めており、既存のサイト間 VPN はピーク時に飽和します。ネットワーク チームはこの四半期に 1 本の新しい接続を発注できます。"
+question: "チームはどの接続を発注すべきですか？"
+options:
+- id: a
+  text: "より大きなトンネルの 2 本目のサイト間 VPN。暗号化されたままだからです。"
+- id: b
+  text: "ピークを吸収するため、アーカイブの前に置くコンテンツ配信ネットワーク。"
+- id: c
+  text: "リージョンへの専用のプライベート回線。トラフィックがインターネットを使わないからです。"
+- id: d
+  text: "経路を広げるための、インターネット ゲートウェイ アタッチメント付きのトランジット ゲートウェイ。"
+answer:
+- c
+explanation:
+  correct: "AWS Direct Connect や Azure ExpressRoute のような専用接続は、サイトとプロバイダーをプライベートな設備で結び、トラフィックを公衆インターネットから外します。これが規制の制約です。Direct Connect は BGP を使って顧客ルーターとプレフィックスを交換します。"
+  wrong:
+    a: "より大きな VPN トンネルも公衆インターネットを渡る暗号化された経路なので、規制の要件を満たしません。"
+    b: "コンテンツ配信ネットワークはユーザーの近くにコンテンツをキャッシュします。病院のネットワークからリージョンへのプライベートな経路を作るものではありません。"
+    d: "インターネット ゲートウェイ アタッチメントはトラフィックをインターネットへ向けるので、要件が求めるものの正反対です。"
+sources:
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: "What is AWS Direct Connect (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "standard ethernet fiber-optic cable"
+- url: https://www.rfc-editor.org/rfc/rfc4271
+  title: "RFC 4271, Border Gateway Protocol 4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "inter-autonomous system routing protocol"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

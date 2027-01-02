@@ -1,0 +1,38 @@
+id: cplus-q-0066
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Fernwood Pharmacy は 3 月にテスト サーバーを停止し、二度と起動しませんでした。コンピュートの行は月次レポートから消えたのに、アカウントにはそのサーバーのディスクの請求が残っており、チームはインスタンスを停止すれば保存されたものはすべて保たれると思っていました。"
+question: "インスタンスの停止が実際に何をしたかを述べているのはどれですか？"
+options:
+- id: a
+  text: "サーバーのすべての請求を終え、両方のディスクの種類を保った。"
+- id: b
+  text: "すべての請求を終え、インスタンスを完全に削除した。"
+- id: c
+  text: "コンピュートの請求を続け、インスタンス ストアのデータを保った。"
+- id: d
+  text: "コンピュートの請求を止め、ボリュームの請求を保ち、インスタンス ストアのデータを失った。"
+answer:
+- d
+explanation:
+  correct: "停止したインスタンスはインスタンス使用の請求を受けませんが、アタッチされたボリュームは請求され続け、それがレポートの請求です。インスタンス ストア ボリュームはホストに結び付き、停止と起動を越えて残らないので、そこに書かれたものは消えます。"
+  wrong:
+    a: "停止が除くのはコンピュートの請求だけです。ボリュームは残り、費用を生み続けます。"
+    b: "インスタンスを完全に削除するのは終了で、起動し直しても戻せません。"
+    c: "コンピュートの請求は実際に止まり、インスタンス ストアの内容こそが残らないものです。"
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+  title: EC2 instance state changes (AWS)
+  checked: '2027-01-02'
+  expect:
+  - the instance has been permanently deleted
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

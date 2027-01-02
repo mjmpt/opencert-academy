@@ -1,0 +1,38 @@
+id: cplus-q-0097
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Kestrel Marina's operations team configures 14 Linux hosts by hand and sees drift between runs. They want a tool that reads a file declaring the desired state of each host, applies it over the network, and makes no change on a host that already matches."
+question: "Which tool and behavior match this requirement?"
+options:
+- id: a
+  text: "Terraform, because its configuration files create the hosts and their network each time it runs."
+- id: b
+  text: "Jenkins, because its plugins install packages on managed hosts when a pipeline succeeds."
+- id: c
+  text: "Ansible, because a playbook declares the desired state and leaves a matching host unchanged."
+- id: d
+  text: "Grafana, because its dashboards store the desired state of each host and apply it on a schedule."
+answer:
+- c
+explanation:
+  correct: "Ansible playbooks declare the desired state of local or remote systems. When a host already matches the state the playbook describes, Ansible makes no change, even if the playbook runs again, which is the idempotence the team wants."
+  wrong:
+    a: "Terraform manages infrastructure from configuration files and tracks state for the resources it creates. It does not apply a desired host configuration to existing servers in the way described."
+    b: "Jenkins runs pipeline jobs and extends through plugins. It is an automation server, not a state driven configuration tool for hosts."
+    d: "Grafana queries data sources and draws dashboards. It does not hold a desired state for hosts or apply configuration."
+sources:
+- url: https://docs.ansible.com/ansible/latest/getting_started/introduction.html
+  title: "Ansible introduction (Ansible)"
+  checked: '2027-01-02'
+  expect:
+  - "the state your playbook describes"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

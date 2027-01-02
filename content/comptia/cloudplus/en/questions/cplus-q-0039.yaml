@@ -1,0 +1,43 @@
+id: cplus-q-0039
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Slade and Fenn, an architecture firm, has no datacenter and does not want to build one. Its drawing archive is commercially sensitive, and the partners insist that no other customer ever runs on the same physical hosts. A hosting provider offers dedicated hosts in its facility with self-service provisioning, resource pooling and metered billing for the firm alone."
+question: "Which deployment model is the firm buying?"
+options:
+- id: a
+  text: "A private cloud, because the hardware is dedicated to one organization and operated for it"
+- id: b
+  text: "A public cloud, because the provider owns the facility and the hardware"
+- id: c
+  text: "A community cloud, because the provider serves many customers from the facility"
+- id: d
+  text: "On-premises infrastructure, because the hardware sits in a fixed building"
+answer:
+- a
+explanation:
+  correct: "The private cloud label follows ownership and tenancy, not the postal address. Hardware dedicated to one organization, with virtualization, self-service provisioning and metering, is a private cloud even when a provider hosts and operates it."
+  wrong:
+    b: "Public cloud means the provider's hardware is shared with unrelated customers. The partners ruled that out explicitly when they asked for dedicated hosts."
+    c: "A community cloud serves several organizations that share a common concern and governance. Here only one firm is a tenant, so there is no community to govern."
+    d: "On-premises describes resources on the organization's own site. The firm has no datacenter, and the self-service and metering features are cloud characteristics rather than plain owned infrastructure."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: Types of cloud computing (AWS)
+  checked: '2027-01-02'
+  expect:
+  - several different models and deployment strategies
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: Shared responsibility in the cloud (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - examples include microsoft 365, dynamics 365
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0060
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Barrow Marine Insurance は請求データベースを 1 台の仮想マシンで動かし、ライターは 1 つです。ベンダーのライセンスはソケット単位で価格が付き、ホストあたり 2 ソケットまで対応します。問い合わせは現在のサイズで使えるメモリを超え、チームは日曜にメンテナンス ウィンドウを確保しています。"
+question: "メモリの制限に対処するスケーリング操作はどれですか？"
+options:
+- id: a
+  text: "日曜のウィンドウで、インスタンスをより大きいメモリ タイプへリサイズする。"
+- id: b
+  text: "ロード バランサーの後ろに 3 台のインスタンスを追加し、問い合わせを分割する。"
+- id: c
+  text: "毎晩 2 台のインスタンスを追加するスケジュール ルールを作る。"
+- id: d
+  text: "データベースを、より多くのメモリを掲げるスポット インスタンスへ移す。"
+answer:
+- a
+explanation:
+  correct: "ライターが 1 つでソケット単位のライセンスでは、コピーに分割できません。だから修正は 1 台のインスタンスのメモリを増やすことです。それは垂直スケーリングで、通常は再起動が要るので、計画されたメンテナンス ウィンドウに置きます。"
+  wrong:
+    b: "コピーを追加しても読み取りが分割されるだけです。ライターが 1 つという前提とソケット単位のライセンスに反します。"
+    c: "インスタンスを追加するルールは、この方法で共有できないデータベースのコピーを増やします。"
+    d: "スポット容量は価格と中断リスクを変えるのであり、データベースが使えるメモリを変えません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  title: Autoscale overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - autoscale does not support vertical scaling
+- url: https://cloud.google.com/compute/docs/autoscaler
+  title: Autoscaling groups of instances (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - instances from a managed instance group
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

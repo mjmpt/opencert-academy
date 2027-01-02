@@ -1,0 +1,44 @@
+id: cplus-q-0084
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Dovetail Freight Exchange は公開エンドポイントから料金ファイルを配信しています。先月、1 週間で 2 つの問題が起きました。レイヤー 3 と 4 でのパケットの洪水と、アップロード ページの自動化された悪用に見える遅いフォーム送信です。"
+question: "両方の問題を覆う組み合わせはどれですか？"
+options:
+- id: a
+  text: "各インスタンスのネットワーク セキュリティ グループに、毎分の要求数を制限するルールを付ける。"
+- id: b
+  text: "ネットワーク層の DDoS 保護と、レイヤー 7 用の Web アプリケーション ファイアウォールを組み合わせる。"
+- id: c
+  text: "送信するファイルに機密レコードがないか検査するデータ損失防止ポリシーを置く。"
+- id: d
+  text: "各仮想マシンに、洪水のトラフィックを止めるエンドポイント保護エージェントを入れる。"
+answer:
+- b
+explanation:
+  correct: "DDoS 保護はレイヤー 3 と 4 の大量攻撃を扱い、守るアドレスに合わせて調整されます。Web アプリケーション ファイアウォールはレイヤー 7 で HTTP 要求を検査します。ベンダーのドキュメントは、まさにこの分担のために 2 つを組み合わせて説明します。どちらか 1 つでは両方のパターンを覆えません。"
+  wrong:
+    a: "セキュリティ グループはアドレス、ポート、プロトコルで絞り込みます。毎分の要求数を数えたり、要求の本文を読んだりしません。"
+    c: "データ損失防止は機密データがどこへ動くかを見ます。洪水の吸収やフォームの悪用の阻止には役割がありません。"
+    d: "エンドポイント エージェントはホストで動き、オペレーティング システムを見ます。リンクが飽和する前にネットワーク層の洪水を吸収しません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: "DDoS Protection overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "combined with application design best practices"
+  - "policy threshold is exceeded"
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+  title: "What is AWS WAF (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "aws waf is a web application firewall"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

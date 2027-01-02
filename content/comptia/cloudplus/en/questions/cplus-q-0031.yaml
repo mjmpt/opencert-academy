@@ -1,0 +1,43 @@
+id: cplus-q-0031
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A logistics firm runs its warehouse database on SQL Server installed on one Azure virtual machine. During a failed operating system patch the database is unavailable for four hours. The manager points to the managed database service agreement and asks why the platform did not restart the database on another host."
+question: "What explains the outage and the correct remedy?"
+options:
+- id: a
+  text: "The virtual machine size was too small to restart the database automatically."
+- id: b
+  text: "The region had no spare capacity, so the platform could not move the database."
+- id: c
+  text: "The database was on a platform tier whose service agreement excludes patching."
+- id: d
+  text: "Infrastructure as a service covers the host only, so availability needs its own mechanism."
+answer:
+- d
+explanation:
+  correct: "With SQL Server on a virtual machine the customer owns the operating system, the patches and the availability design. The infrastructure agreement covers the host, not the database, so the firm has to add a mechanism such as an availability group on a second machine, or move to a managed service that includes high availability."
+  wrong:
+    a: "Size does not trigger a database restart. The platform restarts a failed host, and the database that was not configured for high availability comes back with it, or not at all."
+    b: "The outage followed a failed patch inside the guest, not a capacity shortage. A host replacement would not preserve a database that had no second replica."
+    c: "Patching on this option is the customer's job by definition of the service. The managed tiers include maintenance; the virtual machine tier does not."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "guarantees sla for the infrastructure"
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+  title: "What is Azure SQL Database (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "is a fully managed service"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

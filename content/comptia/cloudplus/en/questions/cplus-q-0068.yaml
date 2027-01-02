@@ -1,0 +1,43 @@
+id: cplus-q-0068
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Selby Marine Supply scans its production subscription every Sunday with an authenticated agent scan. A penetration tester hired for another job found an unpatched web server in a development subscription that the scanner had never touched. The development subscription is six months old and carries the same billing tag as production. The security lead wants the program to cover everything the company owns before the next audit."
+question: "Which change most directly closes the gap the tester found?"
+options:
+- id: a
+  text: "Raise the scan frequency in the production subscription from weekly to daily."
+- id: b
+  text: "Build the target list from an inventory of every subscription the company owns, then scan all of them."
+- id: c
+  text: "Replace the authenticated agent scan with a network scan that probes open ports from outside."
+- id: d
+  text: "Ask the development team to run the scanner by hand each quarter and email the report to security."
+answer:
+- b
+explanation:
+  correct: "Scope is decided before any finding exists, and a target list drawn from one account or one tag can only find what it reaches. The CIS Controls ask for a plan that keeps assessing and tracking weaknesses on every enterprise asset, so the list has to come from an inventory of what the company owns. Adding the missing subscription to the inventory fixes the cause rather than this month's symptom."
+  wrong:
+    a: "Scanning the same hosts more often finds nothing new. The untested subscription stays outside the target list, so its server remains invisible however often production is scanned."
+    c: "A scan without a login reads banners and open ports. It would see the web server but miss most library versions, and it does nothing about the subscription nobody added to the target list."
+    d: "A quarterly manual scan depends on one team remembering to run it and send the output. It breaks the cadence, has no owner in security, and leaves the target list exactly as incomplete as it is today."
+sources:
+- url: https://www.cisecurity.org/controls/cis-controls-list
+  title: CIS Critical Security Controls (CIS)
+  checked: '2027-01-02'
+  expect:
+  - continuously assess and track vulnerabilities
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - enterprise patch management helps prevent compromises
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

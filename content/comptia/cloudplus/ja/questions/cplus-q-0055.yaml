@@ -1,0 +1,43 @@
+id: cplus-q-0055
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Wexley Museum Trust の監査で、アプリケーション ログが 7 日しか保たれていないことが分かりました。一方、同館の記録ポリシーは、支払いに触れるリクエストについては 90 日を求めています。ログはすでに中央のログ ワークスペースへ流れており、チームは最小の追加インフラで準拠する最短の道を探しています。"
+question: "保持要件を最小の追加インフラで満たす変更はどれですか？"
+options:
+- id: a
+  text: "ログ ワークスペースの保持設定を 90 日に延ばす。"
+- id: b
+  text: "各サーバーに 2 つ目のエージェントを追加し、ログをファイル共有へコピーする。"
+- id: c
+  text: "ログの詳細度を上げて、毎日より多くの行を書き込む。"
+- id: d
+  text: "ログ ワークスペースを、ストレージ単価の安いリージョンへ移す。"
+answer:
+- a
+explanation:
+  correct: "保持はログを入れるストアの性質なので、最短の道は、すでに受け取っているワークスペースの保持期間を変えることです。保持を延ばすとストレージ コストは上がり、収集の変更ではなくポリシーの判断です。"
+  wrong:
+    b: "ログをファイル共有へコピーすると、2 つ目の保持問題を抱える 2 つ目のストアができ、中央のワークスペースは 7 日後に記録を捨てたままです。"
+    c: "詳細度を上げると量とコストが増えます。すでに届いた記録がどれだけ保たれるかは延びません。"
+    d: "リージョンの選択は 1 ギガバイトあたりの価格を変えるのであり、ワークスペースに設定された保持期間を変えません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - log analytics workspaces collect log
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: '2027-01-02'
+  expect:
+  - set up alarms that continuously monitor
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0054
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Herriott Optics は毎晩、レンズの試験の生データ 900 GB をラボからクラウドのリージョンにアップロードしており、転送は 01:00 に始まる 2 時間の枠の中で終わらなければなりません。エンジニアは、より速く終わらせるために、ローカル ディスクが多いもっと大きいコンピュート インスタンスにジョブを移すよう提案しました。ラボのインターネット回線は 1 Gbps で、アップロードはすでにそれを飽和させています。"
+question: "エンジニアの提案が対応できていない要件はどれですか？"
+options:
+- id: a
+  text: "コンピュート容量。大きいインスタンスがアップロードに足りない CPU を補う"
+- id: b
+  text: "ストレージの耐久性。大きいローカル ディスクがデータの写しを多く保つ"
+- id: c
+  text: "保存時の暗号化。大きいインスタンスがデータを送り出す前に暗号化する"
+- id: d
+  text: "ネットワークのスループット。回線が転送を毎秒約 125 MB で抑える"
+answer:
+- d
+explanation:
+  correct: "2 時間は 7,200 秒で、その枠で 900 GB を移すには毎秒 125 MB、つまり 1 Gbps が必要です。回線はすでに飽和しているので、コンピュートを速くしても転送は短くなりません。要件はネットワークのスループットです。"
+  wrong:
+    a: "アップロードを制限しているのは回線で、CPU ではありません。大きいインスタンスは飽和した 1 Gbps の接続に帯域を足しません。"
+    b: "時間枠の中で終わらせる必要がある夜間の転送では、耐久性は制約ではありません。ローカル ディスクを増やしても回線は速くなりません。"
+    c: "暗号化は別の要件です。大きいインスタンスは、対象リージョンでデータが保存時に暗号化されるかどうかについて何も言いません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/
+  title: Microsoft Azure Well-Architected Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - build reliable, secure, and performant workloads
+- url: https://cloud.google.com/docs/overview
+  title: Google Cloud documentation overview (Google Cloud)
+  checked: '2027-01-02'
+  expect:
+  - must belong to a project
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,38 @@
+id: cplus-q-0089
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "At Caldera Analytics, main is protected. A developer opens a pull request that fixes a report query, and the merge button stays disabled even though one teammate has approved the change. The repository settings require a status check named unit-tests, and the latest run on the branch is still queued."
+question: "What must happen before the pull request can be merged?"
+options:
+- id: a
+  text: "The developer must commit directly to main and ask a reviewer to approve the change afterward."
+- id: b
+  text: "The developer must delete the branch and open a new pull request from a fork of the repository."
+- id: c
+  text: "The required status check must run and pass on the branch, in addition to the approval already given."
+- id: d
+  text: "The reviewer must remove branch protection for the repository and reapply it after the merge."
+answer:
+- c
+explanation:
+  correct: "Branch protection blocks a merge until every configured requirement is satisfied. One approval is met, but the required unit-tests check has not completed, so the merge waits for that check to run and pass on the branch."
+  wrong:
+    a: "Direct pushes to a protected main are the thing branch protection exists to prevent, and an approval after the fact is not a review of the change."
+    b: "Deleting the branch discards the open pull request. A fork is a collaboration choice, not a way around a check that has not finished."
+    d: "Turning protection off defeats the control and leaves the change unchecked. The setting is not the problem; the pending status check is."
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: "GitHub flow (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "branch protection settings may block merging"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

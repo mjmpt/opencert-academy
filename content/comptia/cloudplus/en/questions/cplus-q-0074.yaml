@@ -1,0 +1,39 @@
+id: cplus-q-0074
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An audit of a housing association's cloud subscription finds that a deployment pipeline authenticates with a long-lived access key belonging to an administrator account. The key is stored as a build variable, has full rights on the subscription, and has not been rotated in two years. The pipeline only writes objects to one storage prefix."
+question: "Which change best reduces the risk from this credential?"
+options:
+- id: a
+  text: "Rotate the access key every 90 days and keep the same permissions on it."
+- id: b
+  text: "Move the key into a secret store and restrict who can read the build variables."
+- id: c
+  text: "Require MFA on the administrator account that owns the access key."
+- id: d
+  text: "Replace the key with a workload identity limited to the one storage prefix."
+answer:
+- d
+explanation:
+  correct: "The pipeline needs to write to one prefix, so the credential should grant only that. A workload identity removes the stored secret as well, since the pipeline proves its identity at run time and receives a short-lived credential. Least privilege and no long-lived key in a variable address both halves of the finding."
+  wrong:
+    a: "Rotation limits how long a leaked key works, which is worth doing, but the credential still reaches the whole subscription. One stolen build variable between rotations is still full administrative access."
+    b: "A secret store reduces who can read the value and leaves the permission set unchanged. The pipeline still holds a key with full rights, and any job that can read the variable can still use it."
+    c: "MFA protects an interactive sign-in by a person. An access key used by automation does not present a second factor, so the requirement does nothing for this credential."
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+  title: What is IAM (AWS)
+  checked: '2027-01-02'
+  expect:
+  - securely control access to aws resources
+  - introduction to aws identity and access management
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

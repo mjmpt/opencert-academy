@@ -1,0 +1,43 @@
+id: cplus-q-0040
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Cass County は、選挙の夜に郡の管理下に置くことを法令が求めているため、集計サーバーを郡の事務所で動かしています。投票が締まったあとに大きなトラフィックを受ける公開の結果ポータルは、自動スケーリングを備えたパブリック クラウド プラットフォームで動いています。2 つのシステムは、郡のネットワーク チームが監視するサイト間 VPN で結果ファイルを交換します。"
+question: "郡の選挙システム全体はどのように分類すべきですか？"
+options:
+- id: a
+  text: "パブリック クラウド。結果ポータルとそのスケーリングがプロバイダーのプラットフォームにあるため"
+- id: b
+  text: "プライベート クラウド。集計サーバーが法令により郡の管理下に残るため"
+- id: c
+  text: "コミュニティ クラウド。郡とプロバイダーが 1 つの統治文書を共有しているため"
+- id: d
+  text: "ハイブリッド。クラウドとオンプレミスのリソースが接続され、処理をやり取りしているため"
+answer:
+- d
+explanation:
+  correct: "ハイブリッド配備は、クラウドのリソースとクラウドにないリソースの間で、基盤とアプリケーションを接続します。集計システムを動かす郡のハードウェアと、VPN でつないだパブリック クラウドのポータルがファイルをやり取りしている状態は、このモデルの典型的な形です。"
+  wrong:
+    a: "パブリックは、環境のうちポータル側の半分だけを説明しています。郡は集計サーバーも自サイトで運用しており、モデルの名前はそれを反映する必要があります。"
+    b: "集計サーバーだけならオンプレミスの基盤で、プライベート クラウドではありません。説明は法令が触れる部分ではなく、両方の半分を覆う必要があります。"
+    c: "コミュニティ クラウドは、複数の組織が共通の合意の下で 1 つのプラットフォームを共有することを意味します。郡とプロバイダーは使命を共有する対等な仲間ではありません。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: The NIST Definition of Cloud Computing (NIST SP 800-145)
+  checked: '2027-01-02'
+  expect:
+  - three service models, and four deployment models
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: Shared responsibility in the cloud (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - you own your data and identities
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

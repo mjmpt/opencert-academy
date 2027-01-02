@@ -152,6 +152,7 @@ certs:
   - { id: ct-linux, vendor: CompTIA, code: XK0-006, name: "Linux+", level: 2, domains: [networking], exam: linuxplus, url: "https://www.comptia.org/en-us/certifications/linux/" }
   - { id: ct-secx, vendor: CompTIA, code: CAS-005, name: "SecurityX", level: 4, domains: [security], exam: securityx, url: "https://www.comptia.org/en-us/certifications/securityx/" }
   - { id: ct-secai, vendor: CompTIA, code: CY0-001, name: "SecAI+", level: 3, domains: [security, ai], exam: secaiplus, url: "https://www.comptia.org/en-us/certifications/secai/" }
+  - { id: ct-cloud, vendor: CompTIA, code: CV0-004, name: "Cloud+", level: 2, domains: [cloud], exam: cloudplus, next: [ct-sec, ct-cysa], url: "https://www.comptia.org/en-us/certifications/cloud/" }
 
   # ISACA
   - { id: isaca-cisa, vendor: ISACA, code: CISA, name: "Certified Information Systems Auditor", level: 3, domains: [security, business], exam: cisa, url: "https://www.isaca.org/credentialing/cisa" }

@@ -1,0 +1,38 @@
+id: cplus-q-0021
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payments team runs its gateway in a container where the application listens on port 8443 and terminates TLS itself. The gateway must answer on the standard HTTPS port of the host, and nothing else on that host uses port 443. The team has a working image tag and no load balancer in front of the host."
+question: "Which docker run option publishes the gateway so that https://localhost reaches the process listening on 8443?"
+options:
+- id: a
+  text: "-p 8443:443, because the container port is written before the host port."
+- id: b
+  text: "-p 443:443, because the container must listen on the port the host publishes."
+- id: c
+  text: "-p 443:8443, because the host port is written before the container port."
+- id: d
+  text: "--expose 8443, because exposed ports are published on the host automatically."
+answer:
+- c
+explanation:
+  correct: "The published pair is host port first, container port second. Writing 443:8443 forwards connections arriving on host port 443 to port 8443 inside the container, which is where the process listens. Reversing the pair sends traffic to a port nothing is listening on."
+  wrong:
+    a: "The order in the pair is the other way round: the host port comes first. A reversed pair forwards host 8443 to container 443, so the standard HTTPS port stays closed."
+    b: "Publishing 443:443 assumes the process listens on 443 inside the container. The image listens on 8443, so the forward would reach a closed port."
+    d: "An exposed port is metadata used by images and tooling; it does not publish a port on the host. Only a mapping or an orchestrator Service makes the port reachable."
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: "Docker overview (Docker Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "its own network interfaces"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -92,6 +92,9 @@ var AllowedSourceDomains = []string{
 	"iapp.org",
 	// Council of Europe and European Court of Human Rights pages used by the CIPP/E track.
 	"coe.int",
+	// CompTIA Cloud+ track: the RPM Package Manager project and the GraphQL Foundation
+	// reference for package formats and API integration styles named in CV0-004.
+	"rpm.org", "graphql.org",
 }
 
 // ContentLanguages are the languages a content file may be written in. Course

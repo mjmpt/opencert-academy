@@ -1,0 +1,39 @@
+id: cplus-q-0072
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "ある語学学校のヘルプ デスクは、授業料の支払いフォームをメールで受け取り、カード番号はメッセージの本文に打ち込まれています。エージェントは同僚が支払いを処理できるよう共有メールボックスへ転送し、メッセージは今、毎晩バックアップされるチケット システムにあります。"
+question: "学校に対する支払いカード要件のスコープを最もよく減らす行動はどれですか？"
+options:
+- id: a
+  text: "チケット システムのバックアップを暗号化し、メッセージを記録として保つ。"
+- id: b
+  text: "メールボックスとチケットからカード データを除き、支払いをホスト型の支払いページ経由にする。"
+- id: c
+  text: "ヘルプ デスクに 1 つの共有ログインを与え、メールボックスを開けるアカウントを減らす。"
+- id: d
+  text: "メッセージを社内向けとラベル付けし、チケット システムを年次の監査スコープに加える。"
+answer:
+- b
+explanation:
+  correct: "PCI DSS は、カード会員データを保存、処理、送信する、またはそれを保持する環境のセキュリティに影響し得るすべての事業体に要件を定めます。メールボックスとチケットから番号を消すと、それらのシステムからデータが除かれ、ホスト型の支払いページは今後カード番号を学校のシステムに入れません。どちらの動きも、評価が覆う必要のある環境を縮めます。"
+  wrong:
+    a: "暗号化は要件の中の統制であり、要件から抜ける道ではありません。カード番号は依然としてチケット システムに保存され処理されるので、そのシステムはスコープに残り、バックアップも同じデータを運びます。"
+    c: "1 つの共有ログインは、誰が読んだかの記録なしで、より多くの人がデータを見られるようにします。リスクを集め、カード番号をメールボックスやチケットから除くことはしません。"
+    d: "カード データは社内分類ではなく、チケット システムを監査スコープに加えることは評価を縮めるのではなく大きくします。ラベルも、システムが何を保存するかを変えません。"
+sources:
+- url: https://www.pcisecuritystandards.org/standards/pci-dss/
+  title: PCI DSS (PCI Security Standards Council)
+  checked: '2027-01-02'
+  expect:
+  - designed to protect payment account data
+  - a baseline of technical and operational requirements
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

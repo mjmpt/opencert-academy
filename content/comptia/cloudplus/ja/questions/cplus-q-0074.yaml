@@ -1,0 +1,39 @@
+id: cplus-q-0074
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある住宅協会のクラウド サブスクリプションの監査で、デプロイ パイプラインが管理者アカウントに属する長期のアクセス キーで認証していることが分かりました。そのキーはビルド変数として保存され、サブスクリプションで完全な権利を持ち、2 年間ローテーションされていません。パイプラインは 1 つのストレージ プレフィックスにオブジェクトを書くだけです。"
+question: "この資格情報によるリスクを最もよく減らす変更はどれですか？"
+options:
+- id: a
+  text: "アクセス キーを 90 日ごとにローテーションし、同じ権限を保つ。"
+- id: b
+  text: "キーをシークレット ストアへ移し、ビルド変数を読める人を制限する。"
+- id: c
+  text: "アクセス キーを所有する管理者アカウントに MFA を要求する。"
+- id: d
+  text: "キーを、1 つのストレージ プレフィックスに限定したワークロード ID に置き換える。"
+answer:
+- d
+explanation:
+  correct: "パイプラインは 1 つのプレフィックスに書く必要があるので、資格情報はそれだけを許すべきです。ワークロード ID は保存されたシークレットもなくします。パイプラインは実行時に自分の ID を証明し、短命の資格情報を受け取るからです。最小権限と、変数に長期キーを置かないことは、指摘の両半分に対処します。"
+  wrong:
+    a: "ローテーションは漏れたキーが使える時間を限ります。やる価値はありますが、資格情報はサブスクリプション全体に届いたままです。ローテーションの間に盗まれた 1 つのビルド変数は、依然として完全な管理アクセスです。"
+    b: "シークレット ストアは値を読める人を減らしますが、権限の組は変わりません。パイプラインは完全な権利を持つキーを依然として持ち、変数を読めるジョブはどれでも使えます。"
+    c: "MFA は人の対話的なサインインを守ります。自動化が使うアクセス キーは第 2 の要素を提示しないので、この要求はこの資格情報に何もしません。"
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+  title: What is IAM (AWS)
+  checked: '2027-01-02'
+  expect:
+  - securely control access to aws resources
+  - introduction to aws identity and access management
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

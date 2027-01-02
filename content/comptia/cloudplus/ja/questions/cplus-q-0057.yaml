@@ -1,0 +1,43 @@
+id: cplus-q-0057
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Arden Tool Hire はすべての監視アラートを共有メールボックスへ送っています。ふつうの月曜にはそのメールボックスに 340 通が届き、待機エンジニアは読むのをやめています。先週は、チームの誰も気づく前に顧客が本物の障害を報告しました。"
+question: "アラートの価値を最もよく取り戻す変更はどれですか？"
+options:
+- id: a
+  text: "しきい値を 50 パーセントに下げて、チームが問題をより早く知るようにする。"
+- id: b
+  text: "しきい値に所有者を付け、最初の確認を伴うオンコールの宛先へルーティングする。"
+- id: c
+  text: "アラートを止め、誰かが毎朝ダッシュボードを見るようにする。"
+- id: d
+  text: "アラートを、プラットフォーム チームが持つ 2 つ目の共有メールボックスへ転送する。"
+answer:
+- b
+explanation:
+  correct: "アラートは、名前のある人が動くことを期待されているときだけ役に立ちます。だから修正は、意味のあるしきい値に所有者とオンコールの経路を組み合わせることです。トリアージと対応は、後付けではなくアラート設計の一部です。"
+  wrong:
+    a: "しきい値を下げると、チームがすでに無視している量が増え、雑音が悪化します。"
+    c: "アラートをなくすと、通知が習慣に置き換わり、03:00 や祝日に失敗します。"
+    d: "2 つ目の共有メールボックスは、対応する人ではなく、所有者のいない待ち行列をもう 1 つ増やします。"
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: '2027-01-02'
+  expect:
+  - set up alarms that continuously monitor
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use the azure monitor agent (ama)
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

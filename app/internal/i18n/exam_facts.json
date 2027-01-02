@@ -267,6 +267,9 @@
     "zh-hans": "75 (65 道计分，10 道不计分)",
     "zh-hant": "75 (65 題計分，10 題不計分)"
   },
+  "750 (scale 100-900)": {
+    "*": "750 (100-900)"
+  },
   "750 on a 100-1000 scale, compensatory": {
     "*": "750 (100-1000)"
   },
@@ -489,6 +492,11 @@
     "es": "opción múltiple",
     "ja": "多肢選択式",
     "pt-br": "múltipla escolha"
+  },
+  "not stated on the certification page": {
+    "es": "no se indica en la página de la certificación",
+    "ja": "認定ページに記載なし",
+    "pt-br": "não indicado na página da certificação"
   },
   "not stated (fees are set by local Exam Providers and Member Boards)": {
     "es": "no especificado (las tarifas las fijan los proveedores de examen y los Member Boards locales)",

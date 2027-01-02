@@ -1,0 +1,43 @@
+id: cplus-q-0058
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Bramble Home Insurance charts average CPU across 40 web servers and sees a steady 35 percent. During incidents one server saturates while that average stays flat. The team wants to spot the hot server without storing a log line for every request.
+question: Which change makes the saturated server visible?
+options:
+- id: a
+  text: Keep the group average and add a log alert for slow checkout requests.
+- id: b
+  text: Increase the sampling frequency of the existing group average metric.
+- id: c
+  text: Move the existing average metric to a store with a longer retention period.
+- id: d
+  text: Publish CPU per instance with an instance label and alert on the maximum.
+answer:
+- d
+explanation:
+  correct: "An average across 40 instances hides one saturated host, because the other 39 pull the number down. A metric that keeps the instance identifier as a label preserves that detail, and an alert on the maximum catches the host that is pinned."
+  wrong:
+    a: "A log alert fires after requests are already slow, and the average still cannot name the host that was hot."
+    b: "Sampling the same average more often measures it more precisely. It does not add per instance detail."
+    c: "Retention decides how far back a series can be queried, not how many labels each series carries."
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Overview (Prometheus)
+  checked: '2027-01-02'
+  expect:
+  - systems monitoring and alerting toolkit
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - analyzed using prometheus query language
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

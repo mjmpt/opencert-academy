@@ -1,0 +1,43 @@
+id: cplus-q-0052
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ostler Vineyards is provisioning seven virtual machines of 2 vCPU each, 14 vCPU in total, in its approved Azure region for a harvest logistics workload. The subscription's default compute quota in that region is 10 vCPU, current usage is 4 vCPU, and the quota is adjustable. Compliance requires the workload to stay in that region, and the deployment must run on Thursday."
+question: "What should the engineer do before Thursday?"
+options:
+- id: a
+  text: "Request a quota increase for the region, which costs nothing, and deploy after approval"
+- id: b
+  text: "Deploy in a nearby region with a larger default quota and move back after harvest"
+- id: c
+  text: "Pay a quota increase fee to raise the region limit before the deployment runs"
+- id: d
+  text: "Reduce the design to five machines so the current quota value covers the deployment"
+answer:
+- a
+explanation:
+  correct: "The quota is adjustable and the request for an increase carries no cost, so the correct step is to request the raise for that subscription and region and deploy once approved. Azure states there is no cost for requesting an increase."
+  wrong:
+    b: "Moving regions breaks the compliance requirement that pins the workload to the approved region, and migrating back after harvest doubles the work."
+    c: "There is no fee for requesting a quota increase. Charging is based on resource usage, not on the quota itself."
+    d: "Five machines of 2 vCPU still need 10 vCPU, while only 6 of the 10 vCPU quota remain unused, so the deployment would still exceed it."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: Azure quotas overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - request quota increases by subscription
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/
+  title: Microsoft Azure Well-Architected Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - meets the uptime and recovery targets
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0004
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team proposes running a document conversion service as a function on a managed platform. The conversion takes several minutes per document, and the current code keeps a session object in memory between requests to reuse a licensed library. The platform charges per invocation and limits how long one invocation may run."
+question: "What must the design change before the function model will work?"
+options:
+- id: a
+  text: "Move the service to infrastructure as a service so the guest operating system can cache the session."
+- id: b
+  text: "Increase the function memory allocation until the conversion finishes inside one request."
+- id: c
+  text: "Replace the managed platform with software as a service that converts documents on demand."
+- id: d
+  text: "Move session state and the licensed library into an external store, because each invocation starts fresh."
+answer:
+- d
+explanation:
+  correct: "A function is started by an event and holds no local state between invocations, and an execution has a time limit. Session data and licensed runtime state have to live outside the function, and long work must be split or moved to a longer-running service."
+  wrong:
+    a: "Infrastructure as a service changes the model instead of the design, and it returns the guest operating system the team wanted to stop managing. The session and the runtime still have to live somewhere outside the instance."
+    b: "More memory does not extend the execution limit or preserve memory between invocations. The session object still disappears."
+    c: "Software as a service would mean buying a finished conversion product, which abandons the code the team owns rather than adapting it."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+  title: "Types of cloud computing (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "higher level services that provide abstraction"
+- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  title: "Shared responsibility in the cloud (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "you're responsible for application configuration"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

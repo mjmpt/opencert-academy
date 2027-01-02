@@ -1,0 +1,43 @@
+id: cplus-q-0019
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "When a customer uploads an invoice, the ingestion service writes the file and then calls three other services: validation, notification, and archive. The ingestion service waits for all three calls before it answers the upload. One slow call now delays the response for every customer."
+question: "Which change reduces the delay without removing any step?"
+options:
+- id: a
+  text: "Move the steps that do not need an immediate answer onto a queue."
+- id: b
+  text: "Increase the timeout on each call so the slow service has more time."
+- id: c
+  text: "Retry each call three times before returning the response."
+- id: d
+  text: "Add a second cluster IP for the slow service to spread the requests."
+answer:
+- a
+explanation:
+  correct: "Fan-out multiplies latency: the caller waits for every synchronous call it makes. Moving notification and archive onto a queue keeps the response time tied to the work that must finish before the user is answered, and the queued steps drain in their own time."
+  wrong:
+    b: "A longer timeout makes the caller wait longer, not less, and it hides the slow dependency."
+    c: "Retrying adds load and delays the response further. Retries belong on queued work, with backoff."
+    d: "A second address for the same service does not reduce the latency of the call, and the stem describes one slow dependency."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "event driven architecture (eda)"
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: "Service (Kubernetes)"
+  checked: '2027-01-02'
+  expect:
+  - "cluster ip"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

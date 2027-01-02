@@ -1,0 +1,39 @@
+id: cplus-q-0086
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An auditor at Alderney Borough Council asks the cloud team how far back the built in audit event history goes for their region. The team has not created a trail and does not store events anywhere else yet."
+question: "What should the team tell the auditor?"
+options:
+- id: a
+  text: "The past 90 days of management events, viewable and immutable."
+- id: b
+  text: "The past 30 days of data events, downloaded on request."
+- id: c
+  text: "Seven years of management events, retained for audit purposes."
+- id: d
+  text: "Unlimited history, kept until the account is closed."
+answer:
+- a
+explanation:
+  correct: "Event history comes with every account and holds a viewable, searchable and immutable log of management events for 90 days in a region. Older events need a trail or a lake store, and neither has been set up for this account."
+  wrong:
+    b: "Thirty days is not the event history window, and data events are a separate, higher volume category that event history does not include by default."
+    c: "Multi year retention comes from a lake event data store with a chosen pricing option, not from the built in history."
+    d: "Event history has a fixed 90 day window. It does not keep an unlimited record."
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "past 90 days of management events"
+  - "viewable, searchable, downloadable, and immutable record"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

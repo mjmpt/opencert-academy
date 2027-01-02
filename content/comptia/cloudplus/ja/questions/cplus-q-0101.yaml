@@ -1,0 +1,39 @@
+id: cplus-q-0101
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Pinecrest Shipping は、Amazon API Gateway の REST API をバーストで呼び出す夜間のラベル印刷ジョブを追加しました。ジョブは毎分の開始時に 600 リクエストを送り、失敗を即座に再試行します。ゲートウェイはバーストの大部分に 429 応答を返し、バックエンド サーバーの CPU は低いままです。ステージのスロットル目標は、レート 50 リクエスト/秒、バースト 200 に設定されています。"
+question: "429 応答の原因に対処する変更はどれですか？"
+options:
+- id: a
+  text: "ジョブの間隔を空け、遅延付きの再試行を設定して、リクエストがステージのスロットル レート内に収まるようにする。"
+- id: b
+  text: "バックエンド インスタンスのサイズを上げ、サーバーがより多くの同時リクエストを受け付けられるようにする。"
+- id: c
+  text: "アカウント レベルのより高いスロットリング上限を得るため、API を別の AWS リージョンに移す。"
+- id: d
+  text: "429 応答の唯一の原因はクライアント別の上限なので、使用量プランと API キーを無効にする。"
+answer:
+- a
+explanation:
+  correct: "API Gateway はトークン バケットのスロットリングを、トラフィックがバックエンドに届く前にステージとメソッドのレベルで適用します。バーストが定常レートとバケット容量を超えるため、ジョブはリクエストを時間的に分散し、即座に再送せず遅延付きで再試行する必要があります。"
+  wrong:
+    b: "バックエンドの CPU は低く、サーバーはボトルネックではありません。スロットルは API Gateway がリクエストの到達前に適用します。"
+    c: "リージョンを移しても設定したスロットルを守る必要はなくならず、理由なく遅延とデータの配置を変えることになります。"
+    d: "クライアント別の使用量プランの上限は 1 つの層ですが、ステージとアカウントのスロットルも適用されます。キーを無効にすると上限を上げるのではなくクライアントの識別を失います。"
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: "Throttling for APIs in API Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "token bucket algorithm"
+  - "429 too many requests error responses"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

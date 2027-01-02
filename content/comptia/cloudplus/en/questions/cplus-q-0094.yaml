@@ -1,0 +1,38 @@
+id: cplus-q-0094
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Highmoor Bakery runs a wall display in its production kitchen that shows oven temperatures from a gateway. The display must update within a second of each reading, and the browser should not send a request every second to check for changes."
+question: "Which integration style fits a live display that needs updates pushed as readings arrive?"
+options:
+- id: a
+  text: "A REST endpoint polled by the browser every second for the latest oven reading."
+- id: b
+  text: "A WebSocket connection where the server sends each new reading as a frame after the handshake."
+- id: c
+  text: "A GraphQL query repeated on a timer with a longer timeout on the gateway."
+- id: d
+  text: "A SOAP request sent by the display each time the oven gateway records a change."
+answer:
+- b
+explanation:
+  correct: "A WebSocket starts with an HTTP handshake and then keeps a single connection open, so the server can send a message as frames whenever a reading arrives. That removes the delay and wasted requests of polling."
+  wrong:
+    a: "Polling asks again on a fixed interval, which adds up to a second of delay plus request overhead and gives nothing between polls."
+    c: "Repeating a GraphQL query is still polling. A longer timeout changes how long a request waits, not who initiates the update."
+    d: "A SOAP request from the display is also client initiated polling. The display would ask after the fact rather than receive the reading as it happens."
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc6455
+  title: "RFC 6455, The WebSocket Protocol (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "with an appropriate handshake"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0065
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Larkspur School District は、サポート終了まで 6 週間のリリースの Windows サーバーを 180 台持っています。運用部門は、通常の月次ウィンドウで Patch Manager が次のメジャー バージョンへ移せるかを尋ねます。アプリケーション ベンダーは新しいリリースだけをサポートします。"
+question: "チームは何を計画する必要がありますか？"
+options:
+- id: a
+  text: "新しいリリースを含むパッチ ベースラインを、月次ウィンドウで適用する。"
+- id: b
+  text: "180 台すべてでインプレイス アップグレードが終わるよう、より長いメンテナンス ウィンドウを取る。"
+- id: c
+  text: "パッチ ツールがメジャー バージョンを越えないので、新しいイメージからサーバーを再構築する。"
+- id: d
+  text: "アプリケーション ベンダーが認定したサーバーだけを対象にするパッチ ポリシー。"
+answer:
+- c
+explanation:
+  correct: "Patch Manager はサービス パックとマイナー バージョン アップグレードをインストールし、ノードをメジャー OS バージョンの間で移しません。その境界を越えるには、新しいリリースを作り、旧フリートの隣にデプロイしてワークロードを移す必要があり、パッチ ウィンドウではなく再構築です。"
+  wrong:
+    a: "ベースラインはバージョンの中でどの更新を適用するかを選びます。新しいメジャー リリースは届けられません。"
+    b: "長いウィンドウは、パッチ サービスが持たない機能を加えません。"
+    d: "ポリシーを認定済みサーバーに絞るのは妥当ですが、バージョンの境界は未解決のままです。"
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager (AWS)
+  checked: '2027-01-02'
+  expect:
+  - doesn't support upgrading major versions
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - identifying, prioritizing, acquiring, installing, and verifying
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

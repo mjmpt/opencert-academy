@@ -1,0 +1,39 @@
+id: cplus-q-0077
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある病院の請求チームは、1 つの仮想ネットワーク内の 40 台の Linux 仮想マシンを管理しています。すべてのマシンが公開アドレスを持ち、どのソースからでも SSH を受け入れ、管理者は共有のゲスト アカウントでサインインします。評価は、マシンがインターネットからインバウンド接続を受け入れず、各管理者がログで識別可能であることを要求します。"
+question: "両方の要件を最小の作り直しで満たす変更はどれですか？"
+options:
+- id: a
+  text: "SSH をオフィスのアドレス範囲に制限し、共有のゲスト アカウントを保つ。"
+- id: b
+  text: "ネットワークに踏み台ホストを配備し、公開アドレスを外し、名前付きアカウントを使う。"
+- id: c
+  text: "仮想マシンを 2 つ目の仮想ネットワークへ移し、公開アドレスを保つ。"
+- id: d
+  text: "ゲスト アカウントに MFA を有効にし、SSH ルールはそのままにする。"
+answer:
+- b
+explanation:
+  correct: "Azure Bastion は、仮想ネットワーク内のマシンへ RDP と SSH のセッションをポート 443 の TLS で仲介し、届くマシンは公開アドレス、エージェント、追加のクライアント ソフトウェアを必要としません。公開アドレスを外すと第 1 の要件を満たし、名前付きアカウントは各セッションをログで帰属可能にします。プレミアム層ではセッション記録も使えます。"
+  wrong:
+    a: "共有のゲスト アカウントは、どの管理者がサインインしたかを言えず、第 2 の要件は失敗したままです。ソースを制限しても公開アドレスは残り、評価はそれを外すよう求めています。"
+    c: "別の仮想ネットワークも、マシンが公開アドレスを持ちどのソースからでも SSH を受け入れる間はインターネットから届きます。移動は作業を増やすだけで、どちらの指摘も変えません。"
+    d: "共有アカウントの MFA は、誰かが第 2 の要素を持つことを証明するのであり、どの人がサインインしたかではありません。SSH ルールは開いたままなので、マシンはインターネットからのインバウンド接続を受け入れ続けます。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - secure connectivity over tls
+  - connect using the ssh or rdp client
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0107
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Sundial Energy は、TLS 1.3 だけを受け付けるポリシーに公開ロード バランサーを更新しました。ある取引先の計量ゲートウェイは今も TLS 1.2 でネゴシエーションし、静的な RSA 暗号スイートしか提供しません。ゲートウェイは HTTP リクエストが送られる前の TLS ハンドシェイクで失敗し、取引先のログにはハンドシェイク失敗が記録されています。他の取引先は通常どおり接続します。"
+question: "ハンドシェイク失敗の原因は何ですか？"
+options:
+- id: a
+  text: "取引先のゲートウェイのクライアント証明書が失効している。"
+- id: b
+  text: "ポリシー変更のあと、2 つの端点に共通のプロトコル バージョンと暗号スイートがない。"
+- id: c
+  text: "ロード バランサーが、取引先のリクエストを 429 応答でスロットリングしている。"
+- id: d
+  text: "取引先の時計がずれており、セッション チケットが期限切れになっている。"
+answer:
+- b
+explanation:
+  correct: "TLS 1.3 は静的な RSA 鍵交換を削除し、TLS 1.2 では使えない暗号スイートを使います。TLS 1.2 の静的な RSA スイートしか提供しないゲートウェイは、TLS 1.3 専用のリスナーと共通点がないため、認証や HTTP の前にハンドシェイクが失敗します。"
+  wrong:
+    a: "失効した証明書は、端点がプロトコルと暗号スイートで合意したあとに証明書アラートを生みます。開始時のネゴシエーション失敗ではありません。"
+    c: "スロットリングは接続が成立したあとの HTTP 429 応答です。この失敗は TLS ハンドシェイクの間に起きます。"
+    d: "時計のずれは証明書の有効性チェックに影響しますが、共通のスイートがないため証明書を交換する前にゲートウェイとリスナーは失敗します。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446
+  title: "RFC 8446, The Transport Layer Security Protocol 1.3 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "static rsa and diffie-hellman cipher suites"
+  - "cipher suite concept has been changed"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

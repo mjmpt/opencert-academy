@@ -1,0 +1,39 @@
+id: cplus-q-0091
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Eastgate Pharmacy runs its prescription label service through GitHub Actions. The build job passes on hosted runners, but a security scan needs to reach an internal database that is not on the public internet. The platform lead proposes adding a machine inside the pharmacy network."
+question: "Which GitHub Actions feature does the platform lead plan to use?"
+options:
+- id: a
+  text: "A reusable workflow stored in a public repository and called from the build job."
+- id: b
+  text: "A matrix strategy that runs the same job on several hosted operating systems at once."
+- id: c
+  text: "A job artifact uploaded by the build job and downloaded by the scan job after the merge."
+- id: d
+  text: "A self-hosted runner installed inside the pharmacy network to execute the job."
+answer:
+- d
+explanation:
+  correct: "GitHub Actions runs each job on a runner. Hosted runners cannot reach a private network, while a self-hosted runner can be placed inside the pharmacy network and execute the scan job there."
+  wrong:
+    a: "A reusable workflow shares job definitions between repositories. It still runs on whatever runner the job specifies, so it does not reach a private network by itself."
+    b: "A matrix runs copies of a job across operating systems on hosted runners. It multiplies coverage and does not change network placement."
+    c: "Artifacts pass files between jobs. They carry scan input and reports, but they do not give a job a network path into the pharmacy."
+sources:
+- url: https://docs.github.com/en/actions/get-started/understanding-github-actions
+  title: "Understanding GitHub Actions (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "executed on the same runner"
+  - "host your own self-hosted runners"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

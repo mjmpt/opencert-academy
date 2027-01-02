@@ -1,0 +1,39 @@
+id: cplus-q-0034
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.10
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A ticketing platform runs its web tier in an auto scaling group with a minimum of 4, a desired capacity of 6 and a maximum of 12 instances. During a sale the group reaches 12 instances and average CPU stays at 90 percent. The scaling policy keeps asking for two more instances every five minutes."
+question: "What happens next, and what should the team do?"
+options:
+- id: a
+  text: "The group holds at 12 because of its maximum, so the team must raise the ceiling."
+- id: b
+  text: "The group ignores the maximum while CPU stays above the threshold."
+- id: c
+  text: "The group removes the oldest instance so that a new one can take its place."
+- id: d
+  text: "The group doubles the desired capacity to 24 and then continues scaling."
+answer:
+- a
+explanation:
+  correct: "A group scales between its minimum and its maximum, and it never goes above this size. With the group already at 12 and CPU still high, the policy cannot add capacity until the maximum is raised, or the bottleneck outside the group is addressed."
+  wrong:
+    b: "The maximum is a hard bound that the policy cannot override. Exceeding it would leave the platform with no defined ceiling for the group."
+    c: "Replacing an instance would not add capacity, and the group has no reason to terminate a healthy instance. The desired count would stay at the maximum."
+    d: "Desired capacity is set by the policy inside the bounds, not multiplied. Doubling it to 24 would also exceed the maximum."
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+  title: "What is Amazon EC2 Auto Scaling (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "never goes above this size"
+  - "auto scaling groups use launch templates"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

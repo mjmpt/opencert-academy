@@ -1,0 +1,39 @@
+id: cplus-q-0092
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Fenwick Rail は時刻表のサービスを GitLab で管理しています。新しい担当者はパイプラインがどこに書かれているかを尋ねます。リポジトリには Jenkinsfile もワークフロー ファイルのフォルダーもなく、ルートにステージ、ジョブ、スクリプトを並べたファイルが 1 つあるだけです。"
+question: "このリポジトリでパイプラインを定義するファイルはどれですか？"
+options:
+- id: a
+  text: "リポジトリのルートにある .gitlab-ci.yml。GitLab のランナーが読み取る。"
+- id: b
+  text: "既定ブランチにコミットされ、ランナーが見つける Jenkinsfile。"
+- id: c
+  text: "ジョブをデータベースだけに保存する GitLab のプロジェクト設定ページ。"
+- id: d
+  text: "ステージとスクリプトをビルド引数に並べた Dockerfile。"
+answer:
+- a
+explanation:
+  correct: "GitLab はパイプラインの定義を .gitlab-ci.yml から読みます。このファイルがステージ、ジョブ、スクリプトを、変数とジョブの依存関係とともに宣言します。ランナーがジョブを引き取って実行します。"
+  wrong:
+    b: "Jenkinsfile は Jenkins のものです。GitLab CI はそれをパイプラインの定義として読みません。"
+    c: "プロジェクト設定は変数とランナーの登録を保持し、ジョブ定義は持ちません。パイプラインはリポジトリのファイルにあります。"
+    d: "Dockerfile はコンテナー イメージをビルドします。ステージやジョブ、いつ動くかは定義しません。"
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "defines the stages, jobs, and scripts"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

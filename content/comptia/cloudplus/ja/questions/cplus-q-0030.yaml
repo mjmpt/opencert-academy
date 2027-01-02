@@ -1,0 +1,47 @@
+id: cplus-q-0030
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 給与計算ベンダーは顧客に、自社アプリケーションが SQL Server 内の CLR ストアド プロシージャを呼ぶと伝えています。顧客は、自チームの誰も OS にパッチを当てないで済むプラットフォーム サービスを求め、アプリケーションは変えたくありません。
+question: 両方の要件に合う Azure SQL の選択肢はどれですか？
+options:
+- id: a
+  text: Azure SQL Managed Instance。CLR とインスタンス スコープの機能をサポートするプラットフォーム サービス。
+- id: b
+  text: Azure SQL Database の単一データベース。同じエンジン面を持つプラットフォーム サービス。
+- id: c
+  text: Azure SQL Database のエラスティック プール。多数のデータベースがリソースを共有するプラットフォーム サービス。
+- id: d
+  text: Azure 仮想マシン上の SQL Server。顧客がアセンブリをインストールできる。
+answer:
+- a
+explanation:
+  correct: CLR は Azure SQL Database ではサポートされませんが Azure SQL Managed Instance ではサポートされ、移行向けに SQL Server への完全なアクセスと機能互換も提供します。プラットフォーム サービスなので Microsoft がパッチを扱い、アプリケーションは依存する機能を保ちます。
+  wrong:
+    b: Azure SQL Database はマネージドですが CLR をサポートしません。選ぶとストアド プロシージャの書き直しが必要になります。
+    c: エラスティック プールは同じプラットフォーム エンジン上で多数のデータベースにリソースを共有します。同じ機能の境界を引き継ぐので、CLR は使えないままです。
+    d: 仮想マシンはエンジン全体を動かし CLR を置けますが、顧客が OS とエンジンにパッチを当てることになり、避けたい要件そのものです。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  title: Azure SQL Database and SQL Managed Instance (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - full sql server access and feature compatibility
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+  title: What is Azure SQL Database (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - is a multi-model database
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

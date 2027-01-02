@@ -1,0 +1,38 @@
+id: cplus-q-0090
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Dunmore Library の開発者は 1 つのファイルの誤字を直し、別のファイルで新しい検索機能の作業を始めました。作業ディレクトリからどちらの変更も捨てずに、誤字の修正を 1 つ目のコミット、機能の作業を 2 つ目のコミットにしたいと考えています。"
+question: "機能の作業を除いて誤字の修正だけを次のコミットに選べる Git の仕組みはどれですか？"
+options:
+- id: a
+  text: "作業ディレクトリからファイルを削除し、リモート ブランチから誤字の修正を復元する。"
+- id: b
+  text: "ステージング エリア。変更したファイルの現在の版を次のコミットのスナップショットに入れると印を付ける。"
+- id: c
+  text: "2 つの変更をサーバー上の別々のレビュー スレッドに分けるプル リクエスト。"
+- id: d
+  text: "どの行を一緒にコミットできるかを制限するブランチ保護ルール。"
+answer:
+- b
+explanation:
+  correct: "Git はインデックス、つまりステージング エリアからコミットを作ります。ファイルの現在の版を次のコミットへ入れると印を付けるとステージされ、誤字の修正をステージしてコミットし、次に機能の作業をステージして 2 つ目のコミットにできます。"
+  wrong:
+    a: "作業中のファイルを削除すると、残したい未コミットの作業が失われます。リモート ブランチは 1 つのファイル内の変更を分けません。"
+    c: "プル リクエストはブランチ全体のレビューとマージの要求です。1 つの作業ディレクトリを 2 つのコミットに分けません。"
+    d: "ブランチ保護はサーバー上のマージを統制します。ローカル ファイルのどの行をコミットに入れるかの選択には関係しません。"
+sources:
+- url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+  title: "What is Git (Git SCM)"
+  checked: '2027-01-02'
+  expect:
+  - "staged means that you have marked"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0070
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "パッチ ウィンドウは 06:00 に閉じます。変更記録は 60 台すべてにパッケージがインストールされたことを示し、エンジニアは 12 の重大な指摘を修復済みとして印を付けて帰ります。日曜のスキャンは、その 12 のうち 9 を再び報告します。8 台はウィンドウ中に電源が切れており、1 台はパッケージをインストールしたがサービスを再起動していませんでした。"
+question: "チームはどのステップを飛ばし、どの証拠がそのギャップを捕まえましたか？"
+options:
+- id: a
+  text: "検証。変更後のインストール済みバージョンと、組を消す再スキャン。"
+- id: b
+  text: "識別。同じホストとパッケージでより多くの指摘を並べる、より広いスキャン。"
+- id: c
+  text: "評価。日曜に戻ってきた 9 つの指摘に対する、より高い重大度スコア。"
+- id: d
+  text: "スコープ。電源の切れた 8 台を今後のスキャンから外す除外リスト。"
+answer:
+- a
+explanation:
+  correct: "NIST SP 800-40 はパッチ管理を識別、優先順付け、取得、インストール、検証として記述し、検証はその最後の活動です。インストールの記録は、ホストが修正版を動かしている証明ではありません。インストール済みバージョンを読み、サービスの再起動を確認し、再スキャンすれば、8 台がオフラインで 1 台が再起動を要したことが見えたはずです。"
+  wrong:
+    b: "指摘はすでに識別されていました。同じ 9 つの組が日曜のスキャンで戻ってきたのです。広いスキャンは行を増やすのであり、パッチを当てたホストで変更が効いたか確認しません。"
+    c: "修正の適用に失敗しても重大度は変わりません。9 つの組を再採点しても、8 台が電源の切れている間にパッケージを受け取らなかったことは明らかになりません。"
+    d: "8 台を除外するとサンプルから外れ、ギャップを閉じるのではなく隠します。電源が切れていたホストも、入れ直せば同じ欠陥を持っています。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - verifying the installation of patches
+  - identifying, prioritizing, acquiring, installing
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

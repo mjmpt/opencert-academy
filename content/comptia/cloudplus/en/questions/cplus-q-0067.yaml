@@ -1,0 +1,43 @@
+id: cplus-q-0067
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Stanhope Air Cargo has a reporting server whose operating system left vendor support last year. The application owner confirmed in June that the report now runs on a new platform. The audit committee asks what should happen to the old server before the financial year closes.
+question: What should the team do with the old server?
+options:
+- id: a
+  text: Confirm the data disposition, remove access, then delete the resource and its volumes.
+- id: b
+  text: Apply the latest available patches and keep the server for one more year.
+- id: c
+  text: Stop the instance and keep the volumes until the next audit cycle.
+- id: d
+  text: Migrate the server to a newer operating system in the next change window.
+answer:
+- a
+explanation:
+  correct: "End of life is a decision to stop running the resource, and the application has already moved. Decommissioning means settling what happens to the data, revoking the access paths, then deleting the resource and its volumes so the charges stop, with the decision recorded as evidence."
+  wrong:
+    b: "Patching an unsupported release does not extend its support and keeps an unused resource alive."
+    c: "Stopping keeps the volumes billing and leaves stale credentials in place, which is the pattern audits flag."
+    d: "An upgrade is right only if the workload still needs to run, and the owner confirmed that it does not."
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - preventive maintenance through enterprise patch management
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+  title: EC2 instance state changes (AWS)
+  checked: '2027-01-02'
+  expect:
+  - can be started at any time
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

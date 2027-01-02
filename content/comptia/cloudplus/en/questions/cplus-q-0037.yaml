@@ -1,0 +1,39 @@
+id: cplus-q-0037
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A community forum pipes every uploaded image through a moderation API and deletes anything the response labels as unsafe. A member's photo of a tomato sauce jar was removed as graphic content, and the appeal took two days because nobody had kept the response. The board asks how to keep automatic moderation without repeating the mistake."
+question: "Which change addresses the cause?"
+options:
+- id: a
+  text: "Remove the API and have a moderator read every upload before it is shown."
+- id: b
+  text: "Raise the number of images sent per request so the labels average out."
+- id: c
+  text: "Store each response, set a confidence threshold, and review results below it."
+- id: d
+  text: "Ask the API to return only the highest scoring label for each image."
+answer:
+- c
+explanation:
+  correct: "A moderation response carries detected labels along with confidence scores. Acting on every label treats a low confidence guess as a decision, and deleting without keeping the response makes an appeal impossible to investigate. Keeping the response, acting only above a threshold and queueing the rest for a person fixes both."
+  wrong:
+    a: "Manual review of every upload removes the cost and delay benefit of the API. It also discards the scores that make the borderline cases identifiable."
+    b: "Each image is scored on its own content. Batching more images into one request does not raise the confidence in a single label."
+    d: "Returning one label hides the competing labels and the score behind the choice. The team would lose the evidence needed to set a threshold or answer an appeal."
+sources:
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: "What is Amazon Rekognition (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "along with confidence scores"
+  - "detect objects, text, unsafe content"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

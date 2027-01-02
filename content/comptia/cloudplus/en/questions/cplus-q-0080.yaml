@@ -1,0 +1,39 @@
+id: cplus-q-0080
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Trelawney Health Analytics encrypts backup files before upload and keeps the encryption keys in a managed cloud key service. A new engineer asks why the service is needed at all when the backups are already encrypted, and what would happen if the key were stored beside them."
+question: "Which statement describes how a managed key service protects the root key?"
+options:
+- id: a
+  text: "Root keys are created, used and deleted inside the service and never leave it unencrypted."
+- id: b
+  text: "Data keys are stored beside the backups so a restore works without calling the service."
+- id: c
+  text: "Encrypting a key removes any need to control which principals can use it."
+- id: d
+  text: "Root keys are copied into each application configuration file for faster decryption."
+answer:
+- a
+explanation:
+  correct: "A managed key service keeps the root key of the hierarchy inside the service, protected by hardware modules, and the key never leaves unencrypted. Key policies then limit which trusted principals may use it. Storing key material with the data makes the encryption useless to anyone who copies the bucket."
+  wrong:
+    b: "Placing the data key beside the backup gives anyone who copies the bucket both the ciphertext and the key that decrypts it."
+    c: "Encrypting a key moves the problem one level up: the key that protects it still needs access control and its own protection."
+    d: "Copying a root key into a configuration file exposes key material to every reader of that file and defeats the service."
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: "What is AWS KMS (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "protect your encryption key"
+  - "protect its encryption key"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

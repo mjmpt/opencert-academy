@@ -1,0 +1,43 @@
+id: cplus-q-0049
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Palfrey Stadium's operations team applied its Terraform configuration from one engineer's laptop, where the state file still lives. When a second engineer ran a plan from her own machine, Terraform proposed creating a duplicate set of networks that already existed. The state file was last modified three weeks ago, and the laptop is due for replacement next month."
+question: "What should the team do to fix the root cause?"
+options:
+- id: a
+  text: "Commit the state file to the application repository so both engineers can read it"
+- id: b
+  text: "Move state to a remote backend with locking and access control, then plan from there"
+- id: c
+  text: "Delete the state file and let the next apply import every existing resource"
+- id: d
+  text: "Edit the state JSON by hand to add the missing network identifiers"
+answer:
+- b
+explanation:
+  correct: "The state file records which real objects belong to which resource instances, so every operator needs the same copy. HashiCorp recommends a remote backend or HCP Terraform for secure storage, collaboration and state locking, which prevents two plans from colliding."
+  wrong:
+    a: "A version control repository has no state locking, and state files can hold secrets, so the vendor documentation warns against this approach."
+    c: "Deleting state removes the bindings to live resources. The next apply would try to create duplicates rather than adopt what already exists."
+    d: "The state file is a JSON document the vendor says not to edit directly, and hand edits would not solve the second engineer's access problem."
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State (HashiCorp Terraform)
+  checked: '2027-01-02'
+  expect:
+  - terraform state command to perform basic modifications
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Introduction to Terraform (HashiCorp)
+  checked: '2027-01-02'
+  expect:
+  - define both cloud and on-prem resources
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

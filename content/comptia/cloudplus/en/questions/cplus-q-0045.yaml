@@ -1,0 +1,43 @@
+id: cplus-q-0045
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Bright Bay Fisheries runs a reporting database on a self-managed SQL Server. The operations team spends several hours a month on patching and license management, and the reporting workload itself is unchanged by the move. The migration plan moves the database to a managed database service and changes only the connection string in the reporting application."
+question: "Which application migration strategy does the plan use?"
+options:
+- id: a
+  text: "Rehost, because no application code is rewritten before or during the move"
+- id: b
+  text: "Replatform, because the move adopts a managed service with a small configuration change"
+- id: c
+  text: "Refactor, because the reporting workload is redesigned for the target platform"
+- id: d
+  text: "Retain, because the database stays on the current SQL Server installation"
+answer:
+- b
+explanation:
+  correct: "Replatform moves a workload to the cloud with a small, deliberate change such as adopting a managed database service. Swapping a self-managed database for a managed one and updating a connection string is the textbook shape of that strategy."
+  wrong:
+    a: "Rehost moves the workload with no changes at all. The database engine and its management model change here, so the move is more than a lift and shift."
+    c: "Refactor or re-architect redesigns the application architecture to gain cloud-native capabilities. A connection string change does no such redesign."
+    d: "Retain means the workload stays in its current environment. The plan explicitly moves it to a managed cloud service."
+sources:
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+  title: Migration strategies (AWS Prescriptive Guidance)
+  checked: '2027-01-02'
+  expect:
+  - rehosting, relocating, or replatforming the application
+- url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
+  title: Migration in the Cloud Adoption Framework (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - azure migrate finds servers and databases
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0076
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A scheduling service wants to read a customer's calendar so it can propose meeting times. The customer signs in to the service, sees a consent screen that lists calendar read access, and approves it. The service then calls the calendar provider's API with a token instead of the customer's password."
+question: "Which party issued that token to the scheduling service?"
+options:
+- id: a
+  text: "The resource server, after validating the customer's credentials on the first call."
+- id: b
+  text: "The client service, after receiving the customer's consent response and storing it."
+- id: c
+  text: "The authorization server, after authenticating the customer and obtaining approval."
+- id: d
+  text: "The resource owner, because the customer approved the request on the consent screen."
+answer:
+- c
+explanation:
+  correct: "RFC 6749 splits the flow into four roles: resource owner, client, resource server and authorization server. The authorization server authenticates the resource owner, obtains authorization, and then issues an access token to the client, which can be a third party. The customer is the resource owner who approves, and the calendar API is the resource server that accepts the token."
+  wrong:
+    a: "The resource server holds the calendar data and accepts the token on each call. It validates the token it receives rather than minting one, and it never sees the customer's password in this flow."
+    b: "The client is the scheduling service that asks for access. It receives and stores the token, and it may hold a refresh token to request another one, but it cannot issue tokens to itself."
+    d: "The customer is the resource owner. Approving on the consent screen is the authorization step, and the approval is what the authorization server relies on when it issues the token."
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: "RFC 6749 (IETF): The OAuth 2.0 Authorization Framework"
+  checked: '2027-01-02'
+  expect:
+  - authenticating with the authorization server
+  - requests a new access token
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

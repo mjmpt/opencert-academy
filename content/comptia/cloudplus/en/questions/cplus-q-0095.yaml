@@ -1,0 +1,39 @@
+id: cplus-q-0095
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Ironvale Mine exposes a small API that returns the status of haul trucks as JSON over HTTP. A vendor's integration guide says the API can be called with standard web libraries and is designed around resources."
+question: "Which description matches a REST API?"
+options:
+- id: a
+  text: "A binary protocol that keeps a connection open and exchanges frames in both directions."
+- id: b
+  text: "A schema language in which the client names the fields it wants in a single query."
+- id: c
+  text: "An XML message format with a formal contract for remote procedure calls."
+- id: d
+  text: "An HTTP service that exposes resources and can be called with standard web libraries and tools."
+answer:
+- d
+explanation:
+  correct: "REST describes an HTTP service that exposes resources and is called with ordinary web libraries and tools. Services are considered RESTful when they follow the constraints of the style, such as stateless requests and a uniform interface."
+  wrong:
+    a: "A persistent bidirectional frame connection describes WebSocket. REST uses ordinary request and response exchanges over HTTP."
+    b: "Selecting fields in a query against a schema describes GraphQL, not REST."
+    c: "An XML envelope with a formal contract describes SOAP. REST does not require a message contract beyond the resource representation."
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Glossary/REST
+  title: "REST (MDN)"
+  checked: '2027-01-02'
+  expect:
+  - "a rest api means an http service"
+  - "services are deemed restful when they adhere"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

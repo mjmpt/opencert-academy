@@ -1,0 +1,38 @@
+id: cplus-q-0097
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Kestrel Marina の運用チームは 14 台の Linux ホストを手で構成し、実行のたびに構成のずれが生じています。チームは、各ホストの望む状態を宣言したファイルを読み、ネットワーク越しに適用し、すでに一致するホストでは何も変えないツールを求めています。"
+question: "この要件に合うツールと動作はどれですか？"
+options:
+- id: a
+  text: "Terraform。構成ファイルが実行のたびにホストとネットワークを作る。"
+- id: b
+  text: "Jenkins。パイプラインが成功すると、プラグインが管理対象のホストにパッケージを入れる。"
+- id: c
+  text: "Ansible。プレイブックが望む状態を宣言し、一致するホストは変えない。"
+- id: d
+  text: "Grafana。ダッシュボードが各ホストの望む状態を保存し、決まった時刻に適用する。"
+answer:
+- c
+explanation:
+  correct: "Ansible のプレイブックはローカルまたはリモートのシステムの望む状態を宣言します。ホストがプレイブックの述べる状態とすでに一致していれば、プレイブックを再び実行しても Ansible は何も変えません。これがチームの求める冪等性です。"
+  wrong:
+    a: "Terraform は構成ファイルからインフラを管理し、作ったリソースの状態を追跡します。説明のような形で、既存のサーバーにホストの望む構成を適用するものではありません。"
+    b: "Jenkins はパイプライン ジョブを動かし、プラグインで拡張します。自動化サーバーで、ホスト向けの状態駆動の構成ツールではありません。"
+    d: "Grafana はデータ ソースに問い合わせ、ダッシュボードを描きます。ホストの望む状態を保持せず、構成を適用しません。"
+sources:
+- url: https://docs.ansible.com/ansible/latest/getting_started/introduction.html
+  title: "Ansible introduction (Ansible)"
+  checked: '2027-01-02'
+  expect:
+  - "the state your playbook describes"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

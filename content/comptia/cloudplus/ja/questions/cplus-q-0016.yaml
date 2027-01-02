@@ -1,0 +1,39 @@
+id: cplus-q-0016
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるチームは、費用を抑えるために再生成可能なサムネイルを S3 One Zone-IA に置いています。レビュー担当者は、サムネイルが元画像から 10 分ほどで再生成できることを踏まえ、そのクラスを選んだ理由を書面で説明するよう求めました。データ セットは小さく、チームは損失の後に再生成することに抵抗がありません。"
+question: "その選択を正当化する説明はどれですか？"
+options:
+- id: a
+  text: "One Zone-IA はオブジェクトを 3 つのゾーンに分散するので、1 つのゾーンの喪失は無害です。"
+- id: b
+  text: "One Zone-IA は再作成できるデータ向けで、Standard-IA より回復性が低いです。"
+- id: c
+  text: "One Zone-IA が安いのは、同じ 3 つのゾーンの中でより少ないコピーを保存するからです。"
+- id: d
+  text: "One Zone-IA は Standard-IA より耐久性が低く、そのため安いです。"
+answer:
+- b
+explanation:
+  correct: "One Zone-IA はオブジェクトのデータを 1 つの可用性ゾーンに保存し、そのため Standard-IA より安く、回復性も低くなります。AWS は、再作成できるデータやレプリカに勧めており、まさにサムネイルのケースです。このクラスは Standard-IA と同じ耐久性なので、引き換えになるのは回復性と可用性で、バイトを失う確率ではありません。"
+  wrong:
+    a: "One Zone-IA はデータを 1 つのゾーンに置きます。オブジェクトを 3 つのゾーンに分散するのは Standard-IA です。"
+    c: "節約は 1 つのゾーンを使うことから来ていて、3 つのゾーンの中でコピーを減らすことではありません。"
+    d: "AWS は、このクラスの耐久性が Standard-IA と同じだと述べています。下がるのは可用性と回復性です。"
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: "Storage classes for Amazon S3 (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "less expensive than s3 standard-ia"
+  - "not resilient to the physical loss"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

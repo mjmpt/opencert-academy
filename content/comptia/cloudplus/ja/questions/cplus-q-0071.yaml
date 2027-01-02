@@ -1,0 +1,39 @@
+id: cplus-q-0071
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある保険会社の請求アーカイブには、作成から 400 日後に記録を削除するライフサイクル ルールがあります。法務は記録チームに、ある請求紛争が訴訟になり、1 人の契約者のすべての記録を保全するよう求めます。次のライフサイクル実行は金曜に予定され、アーカイブは 35 日間の夜間スナップショットを保ちます。"
+question: "記録チームは金曜までに何をしなければなりませんか？"
+options:
+- id: a
+  text: "契約者の記録をノート PC へエクスポートし、ライフサイクル ルールをそのまま走らせる。"
+- id: b
+  text: "アーカイブ全体でライフサイクル ルールを 800 日に延ばす。"
+- id: c
+  text: "記録を新しいバケットへコピーし、アーカイブから原本を削除する。"
+- id: d
+  text: "対象の記録の廃棄を止め、それらを保持するスナップショットを保全する。"
+answer:
+- d
+explanation:
+  correct: "訴訟保全は、対象の記録に対する通常の廃棄スケジュールを止めます。ライフサイクル ルールは、そのオブジェクトについて止めない限り金曜に削除します。夜間のスナップショットもコピーを持つので、保全はそこにも届く必要があります。保全は法務が書面で解除するまで続き、解除日は記録チームが選ぶものではありません。"
+  wrong:
+    a: "ノート PC へのエクスポートは、アーカイブの証拠の連鎖を後に残す 1 つの管理されないコピーです。ライフサイクル ルールは金曜に原本を削除するので、紛争が依存する記録の組は消えます。"
+    b: "ルールをアーカイブ全体に延ばすと、争点でない記録の保持も変わり、なお固定の削除日を定めます。保全はより長い期間ではなく、解除されるまで廃棄を止めることです。"
+    c: "原本を削除すると、法務が保全を求めた記録を破壊します。コピーを移しても原本を保つ義務は消えず、削除そのものが証拠隠滅の認定になり得ます。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
+  checked: '2027-01-02'
+  expect:
+  - the controls are flexible and customizable
+  - a catalog of security and privacy controls
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

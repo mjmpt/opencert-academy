@@ -1,0 +1,43 @@
+id: cplus-q-0057
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Arden Tool Hire sends every monitoring alert to a shared mailbox. On an ordinary Monday the mailbox receives 340 messages, and the on-call engineer has stopped reading them. Last week a genuine outage was reported by a customer before anyone on the team noticed.
+question: Which change best restores the value of alerting?
+options:
+- id: a
+  text: Lower the threshold to 50 percent so the team hears about problems earlier.
+- id: b
+  text: Set thresholds with an owner and route them to an on-call target with a first check.
+- id: c
+  text: Turn off alerting and have someone review the dashboards each morning.
+- id: d
+  text: Forward the alerts to a second shared mailbox owned by the platform team.
+answer:
+- b
+explanation:
+  correct: "An alert is useful only when a named person is expected to act, so the fix combines a threshold that means something with an owner and a route to whoever is on call. Triage and response are part of alert design rather than an afterthought."
+  wrong:
+    a: "A lower threshold increases the volume that the team already ignores and makes the noise worse."
+    c: "Removing alerts replaces a notification with a habit that fails at 03:00 and on public holidays."
+    d: "A second shared mailbox adds another unowned queue instead of a person who responds."
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: '2027-01-02'
+  expect:
+  - set up alarms that continuously monitor
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  title: Azure Monitor overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use the azure monitor agent (ama)
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

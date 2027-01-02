@@ -1,0 +1,89 @@
+# CompTIA Cloud+, exam CV0-004 (V4). Facts read on the CompTIA certification page on 2027-01-02.
+# Domain names, weights, question maximum, duration, passing score, scale, languages and
+# retirement estimate come from that page. Objective titles and the objective list come from
+# the official CV0-004 exam objectives PDF (version 2.0, footer 10753-Sep2023) hosted on
+# CompTIA's own CDN, downloaded 2027-01-02. That CDN host is not in AllowedSourceDomains, so
+# lessons and questions cite the comptia.org certification page and vendor documentation.
+checked: 2027-01-02
+
+exams:
+  - id: cloudplus
+    vendor: CompTIA
+    name: "CompTIA Cloud+"
+    code: CV0-004
+    archetype: cloud-ops
+    version: "V4 (CV0-004), launched 2024-09-24"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "English and Japanese, read on the CompTIA Cloud+ certification page on 2027-01-02 (languages: English and Japanese). No other language is offered for CV0-004."
+    question_count: "maximum of 90 (multiple choice and performance-based)"
+    duration_minutes: 90
+    passing_score: "750 (scale 100-900)"
+    recommended_experience: "2 to 3 years of hands-on experience as a systems administrator or cloud engineer"
+    aliases: ["Cloud+", "Cloud Plus", "CV0-004", "CV0004", "CompTIA Cloud Plus", "Cloud+ V4"]
+    practice: { questions: 90, minutes: 90, scale_min: 100, scale_max: 900, pass: 750, note: "CompTIA lists a maximum of 90 questions, including performance-based items, in 90 minutes. Passing score 750 on a scale of 100 to 900." }
+    price_usd: "not stated on the certification page"
+    retirement: "usually three years after launch; CompTIA estimates 2027 (page read 2027-01-02)"
+    renewal: "Valid for three years; renew through CompTIA Continuing Education (page read 2027-01-02)"
+    version_notes: "V4 replaced V3 (CV0-003) when it launched on 2024-09-24. Domain weights, question maximum, duration, passing score and exam languages were read on the CompTIA Cloud+ certification page on 2027-01-02. Objective titles are quoted from the official CV0-004 exam objectives PDF, downloaded 2027-01-02."
+    sources:
+      - https://www.comptia.org/en-us/certifications/cloud/
+      - https://www.comptia.org/en-us/certifications/continuing-education/
+    domains:
+      - id: cplus-1
+        name: Cloud Architecture
+        weight: "23%"
+        objectives:
+          - { id: cplus-1.1, name: "Given a scenario, use the appropriate cloud service model" }
+          - { id: cplus-1.2, name: "Explain concepts related to service availability" }
+          - { id: cplus-1.3, name: "Explain cloud networking concepts" }
+          - { id: cplus-1.4, name: "Compare and contrast storage resources and technologies" }
+          - { id: cplus-1.5, name: "Explain the purpose of cloud-native design concepts" }
+          - { id: cplus-1.6, name: "Compare and contrast containerization concepts" }
+          - { id: cplus-1.7, name: "Compare and contrast virtualization concepts" }
+          - { id: cplus-1.8, name: "Summarize cost considerations related to cloud usage" }
+          - { id: cplus-1.9, name: "Explain the importance of database concepts" }
+          - { id: cplus-1.10, name: "Compare and contrast methods for optimizing workloads using cloud resources" }
+          - { id: cplus-1.11, name: "Identify evolving technologies in the cloud" }
+      - id: cplus-2
+        name: Deployment
+        weight: "19%"
+        objectives:
+          - { id: cplus-2.1, name: "Compare and contrast cloud deployment models" }
+          - { id: cplus-2.2, name: "Given a scenario, implement appropriate deployment strategies" }
+          - { id: cplus-2.3, name: "Summarize aspects of cloud migration" }
+          - { id: cplus-2.4, name: "Given a scenario, use code to deploy and configure cloud resources" }
+          - { id: cplus-2.5, name: "Given a set of requirements, provision the appropriate cloud resources" }
+      - id: cplus-3
+        name: Operations
+        weight: "17%"
+        objectives:
+          - { id: cplus-3.1, name: "Given a scenario, configure appropriate resources to achieve observability" }
+          - { id: cplus-3.2, name: "Given a scenario, configure appropriate scaling approaches" }
+          - { id: cplus-3.3, name: "Given a scenario, use appropriate backup and recovery methods" }
+          - { id: cplus-3.4, name: "Given a scenario, manage the life cycle of cloud resources" }
+      - id: cplus-4
+        name: Security
+        weight: "19%"
+        objectives:
+          - { id: cplus-4.1, name: "Explain vulnerability management concepts" }
+          - { id: cplus-4.2, name: "Compare and contrast aspects of compliance and regulation" }
+          - { id: cplus-4.3, name: "Given a scenario, implement identity and access management" }
+          - { id: cplus-4.4, name: "Given a scenario, apply security best practices" }
+          - { id: cplus-4.5, name: "Given a scenario, apply security controls in the cloud" }
+          - { id: cplus-4.6, name: "Given a scenario, monitor suspicious activities to identify common attacks" }
+      - id: cplus-5
+        name: DevOps Fundamentals
+        weight: "10%"
+        objectives:
+          - { id: cplus-5.1, name: "Explain source control concepts" }
+          - { id: cplus-5.2, name: "Explain concepts related to continuous integration/continuous deployment (CI/CD) pipelines" }
+          - { id: cplus-5.3, name: "Explain concepts related to integration of systems" }
+          - { id: cplus-5.4, name: "Explain the importance of tools used in DevOps environments" }
+      - id: cplus-6
+        name: Troubleshooting
+        weight: "12%"
+        objectives:
+          - { id: cplus-6.1, name: "Given a scenario, troubleshoot deployment issues" }
+          - { id: cplus-6.2, name: "Given a scenario, troubleshoot network issues" }
+          - { id: cplus-6.3, name: "Given a scenario, troubleshoot security issues" }

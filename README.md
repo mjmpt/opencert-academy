@@ -69,9 +69,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 133 current courses and one retired course across 33 vendor catalogs |
-| Lessons | 16,340 including 4,282 English originals |
-| Practice questions | 48,257 across all course languages |
+| Courses | 134 current courses and one retired course across 33 vendor catalogs |
+| Lessons | 16,406 including 4,315 English originals |
+| Practice questions | 48,845 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -80,7 +80,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | AWS | [AIF-C01](content/aws/aif-c01/en/intro.md), [AIP-C01](content/aws/aip-c01/en/intro.md), [DEA-C01](content/aws/aws-data-engineer/en/intro.md), [DOP-C02](content/aws/aws-devops-pro/en/intro.md), [SCS-C03](content/aws/aws-security-specialty/en/intro.md), [CLF-C02](content/aws/clf-c02/en/intro.md), [DVA-C03](content/aws/dva-c03/en/intro.md), [DVA-C02 (retired)](content/aws/dva-c02/en/intro.md), [MLA-C02](content/aws/mla-c02/en/intro.md), [SAA-C03](content/aws/saa-c03/en/intro.md), [SAP-C03](content/aws/sap-c03/en/intro.md), [SOA-C03](content/aws/soa-c03/en/intro.md) |
 | C++ Institute | [CPA-21-02](content/cpp-institute/cpa/en/intro.md), [CPE-20-01](content/cpp-institute/cpe/en/intro.md) |
 | Cisco | [200-901 (CCNA Automation)](content/cisco/ccna-auto/en/intro.md), [200-201](content/cisco/cbrops/en/intro.md), [200-301](content/cisco/ccna-v2/en/intro.md), [100-150](content/cisco/ccst-net/en/intro.md), [350-401](content/cisco/encor/en/intro.md) |
-| CompTIA | [CompTIA A+](content/comptia/aplus/en/intro.md), [CompTIA Cybersecurity Analyst (CySA+) V4](content/comptia/cysa/en/intro.md), [CompTIA Linux+ (V8)](content/comptia/linuxplus/en/intro.md), [CompTIA Network+](content/comptia/netplus/en/intro.md), [CompTIA PenTest+ (V3)](content/comptia/pentestplus/en/intro.md), [CompTIA SecAI+ (V1)](content/comptia/secaiplus/en/intro.md), [CompTIA Security+ (V8)](content/comptia/secplus-v8/en/intro.md), [CompTIA SecurityX (CAS-005)](content/comptia/securityx/en/intro.md) |
+| CompTIA | [CompTIA A+](content/comptia/aplus/en/intro.md), [CompTIA Cloud+](content/comptia/cloudplus/en/intro.md), [CompTIA Cybersecurity Analyst (CySA+) V4](content/comptia/cysa/en/intro.md), [CompTIA Linux+ (V8)](content/comptia/linuxplus/en/intro.md), [CompTIA Network+](content/comptia/netplus/en/intro.md), [CompTIA PenTest+ (V3)](content/comptia/pentestplus/en/intro.md), [CompTIA SecAI+ (V1)](content/comptia/secaiplus/en/intro.md), [CompTIA Security+ (V8)](content/comptia/secplus-v8/en/intro.md), [CompTIA SecurityX (CAS-005)](content/comptia/securityx/en/intro.md) |
 | Databricks | [Databricks Certified Data Engineer Associate](content/databricks/databricks-data-engineer-associate/en/intro.md), [Databricks Certified Generative AI Engineer Associate](content/databricks/dbx-genai/en/intro.md), [Databricks Certified Machine Learning Professional](content/databricks/databricks-machine-learning-professional/en/intro.md) |
 | FinOps Foundation | [FOCP](content/finops-foundation/focp/en/intro.md) |
 | GitHub | [GH-200](content/github/github-actions/en/intro.md), [GH-100](content/github/github-admin/en/intro.md), [GH-500](content/github/github-advanced-security/en/intro.md), [GH-300](content/github/github-copilot/en/intro.md), [GH-900](content/github/github-foundations/en/intro.md) |

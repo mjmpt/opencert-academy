@@ -1,0 +1,39 @@
+id: cplus-q-0022
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform team offers storage to developers through a cluster. The administrator created four PersistentVolumes of 50Gi each and no storage class. A developer creates a claim for 100Gi and asks why the pod that uses it stays pending after two days. The pod requests the claim as its only volume."
+question: "What explains the pending pod, and what change resolves it?"
+options:
+- id: a
+  text: "The claim must bind to a pod before a volume is chosen, so the pod should start first."
+- id: b
+  text: "The four volumes are too small in total, so all four must be bound to the one claim."
+- id: c
+  text: "The claim needs an access mode of ReadWriteMany before any volume can match it."
+- id: d
+  text: "A claim binds to one volume that meets its size, so a 100Gi volume or a storage class is needed."
+answer:
+- d
+explanation:
+  correct: "A claim binds one to one with a volume that satisfies its request, and a cluster of 50Gi volumes cannot satisfy a claim for 100Gi. The claim stays unbound, so the pod has nothing to mount and remains pending. Adding a 100Gi volume, or a storage class that can provision one, resolves it."
+  wrong:
+    a: "Binding happens before the pod is scheduled: a pod uses a claim that is already bound to a volume. Creating the pod first does not make a matching volume appear."
+    b: "A claim binds to a single volume, not to a group of them. Four 50Gi volumes give 200Gi in total but none of them meets the requested size."
+    c: "Access modes describe how the volume may be mounted, not how large it is. Changing the mode does not turn a 50Gi volume into a 100Gi one."
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: "Persistent Volumes (Kubernetes)"
+  checked: '2027-01-02'
+  expect:
+  - "binding is a one-to-one mapping"
+  - "claims will remain unbound indefinitely"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

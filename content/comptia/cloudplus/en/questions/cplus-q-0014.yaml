@@ -1,0 +1,39 @@
+id: cplus-q-0014
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A research group plans to keep 30 TB of completed project data in Google Cloud Storage. A reviewer may ask for a file at any time and expects it within milliseconds, and the group expects to open the data about twice a year."
+question: "Which class meets the access requirement at the lowest storage cost?"
+options:
+- id: a
+  text: "Archive storage, because it carries a 365-day minimum and the lowest storage price."
+- id: b
+  text: "Standard storage, because it has no minimum storage duration and no retrieval fee."
+- id: c
+  text: "Nearline storage, because it is designed for data read about once a month."
+- id: d
+  text: "Coldline storage, because it allows millisecond reads at a lower price than standard."
+answer:
+- a
+explanation:
+  correct: "Archive storage carries the lowest storage price, a 365-day minimum storage duration, and retrieval fees, and Google Cloud Storage still provides low latency access to data stored there. Two reads a year sits inside its intended pattern, and the 365-day minimum is no obstacle for a long-term archive."
+  wrong:
+    b: "Standard storage is for hot data and costs the most per gigabyte. Having no minimum duration does not make it cheaper for data read twice a year."
+    c: "Nearline targets data read about once a month. It is cheaper than standard and more expensive than the colder classes."
+    d: "Coldline targets data read at most once a quarter, which is warmer than this archive needs, and it is not the lowest cost class available."
+sources:
+- url: https://cloud.google.com/storage/docs/storage-classes
+  title: "Storage classes (Google Cloud)"
+  checked: '2027-01-02'
+  expect:
+  - "minimum storage duration"
+  - "archive storage has a slightly lower availability"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

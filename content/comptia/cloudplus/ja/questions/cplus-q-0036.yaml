@@ -1,0 +1,43 @@
+id: cplus-q-0036
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-1.11
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 丘のぶどう園は、農場事務所から最大 4 km 離れた段々に土壌水分プローブを 40 本置きます。各プローブは 3 年もつ必要のあるコイン電池で動き、1 時間に 1 回の測定値を報告し、商用電源にも有線ネットワークにも届きません。所有者は、独自のサーバー コードをできるだけ少なくして AWS で測定値を見たいと考えています。
+question: プローブに合う接続設計はどれですか？
+options:
+- id: a
+  text: 各プローブから 1 分ごとに HTTPS。要求と応答がステートレスだから。
+- id: b
+  text: AWS IoT Core for LoRaWAN を使う LoRaWAN。無線が長距離で低電力だから。
+- id: c
+  text: 各プローブから TLS 上の MQTT。持続的な接続が電池を節約するから。
+- id: d
+  text: 各プローブに携帯電話モデム。敷地内にゲートウェイが要らないから。
+answer:
+- b
+explanation:
+  correct: 数年もつコイン電池、4 km の到達距離、1 時間に 1 つの小さな測定値は、低電力広域無線を表します。LoRaWAN はその制約に合い、AWS IoT Core for LoRaWAN が無線機器とゲートウェイを接続して管理するので、独自のサーバー コードを設計から外せます。
+  wrong:
+    a: 1 分ごとの要求は無線を絶えず起こし、電池を消耗させます。HTTPS は、1 時間ごとの測定の間に眠る機器にも向きません。
+    c: MQTT は信頼できる回線と商用電源を持つ機器に合います。TLS セッションを保ち、数 km の地形を越えて再接続するのは、3 年もつコイン電池の設計ではありません。
+    d: 携帯電話モデムは 1 回の送信に低電力無線よりはるかに多くの電力を消費します。40 本分の契約とアンテナも請求に載ります。
+sources:
+- url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+  title: What is AWS IoT (AWS)
+  checked: '2027-01-02'
+  expect:
+  - aws iot core for lorawan
+  - publish and subscribe to messages
+review:
+  expert:
+    by: Hermes Japanese translation AI
+    date: '2027-01-02'
+  second:
+    by: Hermes Japanese editorial AI
+    date: '2027-01-02'
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0009
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "同じリージョンにある 2 つの Amazon VPC が、ピアリング接続で結ばれています。1 つ目の VPC のインスタンスは 2 つ目に到達できず、両側のセキュリティ グループはトラフィックを許可しています。2 つ目の VPC のルート テーブルには、1 つ目の VPC の範囲へのエントリがすでにあります。"
+question: "最も可能性が高い不足要素はどれですか？"
+options:
+- id: a
+  text: "トラフィックを運ぶため、両方の VPC にアタッチしたトランジット ゲートウェイ。"
+- id: b
+  text: "1 つ目の VPC のルート テーブルで、ピアリング接続を指すルート。"
+- id: c
+  text: "2 つ目の VPC に置き、1 つ目の範囲を許可するネットワーク ACL。"
+- id: d
+  text: "範囲を広告できるようにするため、両方の VPC に置くインターネット ゲートウェイ。"
+answer:
+- b
+explanation:
+  correct: "ピアリング接続は、ルートがそれを指している場所でだけトラフィックを運び、両側にそれぞれエントリが必要です。2 つ目の VPC にはあり、1 つ目にはないので、1 つ目の VPC からのトラフィックにはピアリング接続へ入る経路がありません。不足しているルートを追加すれば、既存のピアリング接続がトラフィックを運び始めます。"
+  wrong:
+    a: "トランジット ゲートウェイでも動きますが、すでにピアリング接続がある設計の穴を埋めるのではなく、ピアリングを置き換えることになります。"
+    c: "問題文には、セキュリティ グループがトラフィックを許可するとあります。2 つ目側のフィルターでは、1 つ目からの順方向の経路がないことを説明できません。"
+    d: "インターネット ゲートウェイは VPC をインターネットに接続します。それを通してプライベート範囲を送るのはピアリングの仕組みではなく、トラフィックを露出させます。"
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: "What is Amazon VPC (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "logically isolated virtual network"
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+  title: "Route tables for your VPC (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "each route specifies a destination"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

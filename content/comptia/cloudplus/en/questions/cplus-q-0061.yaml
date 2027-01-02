@@ -1,0 +1,43 @@
+id: cplus-q-0061
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Hollis Print Group runs two rules on one scale set. One scales out when average CPU passes 70 percent, and one scales in when it falls below 30 percent. Overnight, CPU sits at 20 percent, yet the group keeps its six instances and the monthly bill does not fall.
+question: Why is the group not scaling in?
+options:
+- id: a
+  text: The scale-out rule takes precedence while both rules exist in the profile.
+- id: b
+  text: The group has reached its maximum instance count and cannot change.
+- id: c
+  text: Scale-in requires every rule in the profile to be met, and one rule still is not.
+- id: d
+  text: Autoscale only removes instances that have been running for a full day.
+answer:
+- c
+explanation:
+  correct: "Azure evaluates scale-out rules with an OR and scale-in rules with an AND. One low CPU reading satisfies the scale-in rule, but the other rule in the profile also has to be satisfied before the group shrinks, which is why the count holds."
+  wrong:
+    a: "No rule type takes precedence. The difference is that scale-out needs any rule and scale-in needs all of them."
+    b: "Nothing in the scenario points at the maximum. The group is not growing either, and it sits at six instances."
+    d: "There is no one day minimum. Scale-in delay comes from rule logic and warmup behavior, not a fixed age."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  title: Autoscale overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - if any of the rules are met
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html
+  title: Dynamic scaling for Amazon EC2 (AWS)
+  checked: '2027-01-02'
+  expect:
+  - predefined increments based on cloudwatch alarms
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

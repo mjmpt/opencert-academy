@@ -1,0 +1,39 @@
+id: cplus-q-0106
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Quarry Street Bakery のオンライン注文サイトは、小規模な委託チームが作っています。コード レビューで、4 つのブランチにわたり 11 週間リポジトリにあったスクリプトに、クラウド ストレージのキーがハードコードされているのが見つかりました。そのキーは order exports バケットの読み取りと書き込みができます。チームはキーが他の誰かに使われたかをまだ確認しておらず、リポジトリはプライベートです。"
+question: "キーがどう使われたかを確認する前に、チームは何をすべきですか？"
+options:
+- id: a
+  text: "4 つのブランチを削除し、リポジトリの履歴を書き換えてキーを取り除く。"
+- id: b
+  text: "今後のアラートを静かにするため、キーを secret scanning の許可リストに追加する。"
+- id: c
+  text: "order exports を新しいバケット名に移し、同じキーを使い続ける。"
+- id: d
+  text: "直ちにキーをローテーションし、そのあとアクセス ログを確認して履歴からシークレットを削除する。"
+answer:
+- d
+explanation:
+  correct: "secret scanning の指針は、漏えいが検出されたら影響する資格情報を直ちにローテーションすることです。履歴から取り除くのは時間がかかり、シークレットを失効させません。ローテーションのあとでチームは使用状況を確認し、履歴の清掃がまだ必要かを判断できます。"
+  wrong:
+    a: "履歴の清掃はすでにコピーされたキーを失効させず、ローテーション前にブランチを削除すると資格情報は有効なまま残ります。"
+    b: "キーを許可すると、露出を直さないままアラートを隠します。secret scanning はハードコードされた資格情報を見つけるためのものです。"
+    c: "ファイルを別のバケットに移してもキーは失効せず権限も変わらないため、資格情報は有効で露出したままです。"
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "rotate the affected credential immediately"
+  - "secret scanning automatically detects credential leaks"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

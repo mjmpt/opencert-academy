@@ -1,0 +1,43 @@
+id: cplus-q-0050
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Tibbs Brewing は Azure のストレージと仮想ネットワークを 1 つのテンプレートから 3 つの環境にデプロイしています。チームは環境ごとにテンプレートを写して名前とサイズを手で編集し続け、写しに違いが出始めています。リードは、環境名を入力として受け取り、本番では大きいサイズを選び、入力からリソース名を組み立てる 1 つのテンプレートを求めています。"
+question: "リードはどのテンプレートの機能を使うべきですか？"
+options:
+- id: a
+  text: "環境ごとに別のテンプレートを用意し、違いを変更履歴に記録する"
+- id: b
+  text: "リソース名とサイズを固定値にして、どのデプロイでも同じ結果を出す"
+- id: c
+  text: "環境ごとにどの値を編集するかをテンプレートのコメントで説明する"
+- id: d
+  text: "パラメーター、変数、条件、関数を使ってデプロイ時に名前とサイズを導く"
+answer:
+- d
+explanation:
+  correct: "ARM テンプレートは、デプロイ時に渡すパラメーター、テンプレート内で再利用する変数、演算子と条件を使う式、名前を組み立てたりリソース グループの場所などの値を参照したりする関数に対応します。1 つのテンプレートで 3 つの環境すべてを扱えます。"
+  wrong:
+    a: "環境ごとに別のテンプレートを用意するのは、すでに写しの間のずれを生んだ手作業の写しです。"
+    b: "固定値にするとテンプレートはどこでも同じになり、チームが本当に必要としている環境ごとの違いが消えます。"
+    c: "コメントは人が手で行う編集を説明するものです。値を導くことはなく、写しがまた分かれていくのを許します。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+  title: What is Azure Resource Manager (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - use azure resource manager templates (arm templates)
+- url: https://developer.mozilla.org/en-US/docs/Glossary/JSON
+  title: JSON (MDN)
+  checked: '2027-01-02'
+  expect:
+  - json does not natively represent
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

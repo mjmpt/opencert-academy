@@ -1,0 +1,39 @@
+id: cplus-q-0101
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pinecrest Shipping added a nightly label-printing job that calls its Amazon API Gateway REST API in a burst. The job sends 600 requests at the start of each minute and retries any failure immediately. The gateway returns 429 responses for most of the burst, while the backend servers show low CPU. The stage throttling target is set to a rate of 50 requests per second and a burst of 200."
+question: "Which change addresses the cause of the 429 responses?"
+options:
+- id: a
+  text: "Pace the job and configure retries with a delay so requests stay within the stage throttling rate."
+- id: b
+  text: "Increase the backend instance size so the servers can accept more concurrent requests."
+- id: c
+  text: "Move the API to another AWS region to obtain a higher account-level throttling limit."
+- id: d
+  text: "Disable usage plans and API keys, because per-client limits are the only source of 429 responses."
+answer:
+- a
+explanation:
+  correct: "API Gateway applies token bucket throttling at the stage and method level before traffic reaches the backend. The burst exceeds the steady rate and bucket capacity, so the job must spread requests over time and retry with a delay instead of resending immediately."
+  wrong:
+    b: "Backend CPU is low, so the servers are not the bottleneck; the throttle is applied by API Gateway before requests reach them."
+    c: "Moving regions does not remove the need to respect the configured throttle, and it changes latency and data placement for no reason."
+    d: "Per-client usage plan limits are one layer, but stage and account throttles also apply, and disabling keys removes client identification rather than raising the limit."
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: "Throttling for APIs in API Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "token bucket algorithm"
+  - "429 too many requests error responses"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

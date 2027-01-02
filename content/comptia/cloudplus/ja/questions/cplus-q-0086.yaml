@@ -1,0 +1,39 @@
+id: cplus-q-0086
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Alderney Borough Council の監査人が、そのリージョンで組み込みの監査イベント履歴がどこまでさかのぼれるかをクラウド チームに尋ねます。チームは証跡を作成しておらず、イベントを別の場所にもまだ保管していません。"
+question: "チームは監査人に何と答えるべきですか？"
+options:
+- id: a
+  text: "過去 90 日分の管理イベントで、閲覧可能かつ不変。"
+- id: b
+  text: "過去 30 日分のデータ イベントで、要求に応じてダウンロードする。"
+- id: c
+  text: "監査目的で保持される 7 年分の管理イベント。"
+- id: d
+  text: "アカウントが閉じられるまで保つ無制限の履歴。"
+answer:
+- a
+explanation:
+  correct: "イベント履歴はすべてのアカウントに付いており、リージョンごとに管理イベントの閲覧可能で検索可能な不変のログを 90 日分持ちます。それより古いイベントには証跡かレイク ストアが必要で、このアカウントにはどちらも設定されていません。"
+  wrong:
+    b: "30 日はイベント履歴の期間ではありません。またデータ イベントは別の区分で量が多く、イベント履歴には既定では含まれません。"
+    c: "複数年の保持は、料金オプションを選んだレイクのイベント データ ストアから得られるもので、組み込みの履歴からは得られません。"
+    d: "イベント履歴の期間は 90 日で固定です。無制限の記録は保ちません。"
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "past 90 days of management events"
+  - "viewable, searchable, downloadable, and immutable record"
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

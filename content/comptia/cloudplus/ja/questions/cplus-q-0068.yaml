@@ -1,0 +1,43 @@
+id: cplus-q-0068
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Selby Marine Supply は本番サブスクリプションを毎週日曜に、認証済みエージェント スキャンでスキャンします。別の作業で雇われたペネトレーション テスターが、スキャナーが一度も触れていない開発サブスクリプションで未パッチの Web サーバーを見つけました。開発サブスクリプションは 6 か月前に作られ、本番と同じ請求タグを持っています。セキュリティ リードは、次の監査までにプログラムが会社の持つすべてを覆うようにしたいと考えています。"
+question: "テスターが見つけたギャップを最も直接に閉じる変更はどれですか？"
+options:
+- id: a
+  text: "本番サブスクリプションのスキャン頻度を週次から日次に上げる。"
+- id: b
+  text: "会社が持つすべてのサブスクリプションの棚卸しから対象リストを作り、すべてをスキャンする。"
+- id: c
+  text: "認証済みエージェント スキャンを、外から開いたポートを調べるネットワーク スキャンに置き換える。"
+- id: d
+  text: "開発チームに毎四半期に手でスキャナーを実行させ、レポートをセキュリティへメールさせる。"
+answer:
+- b
+explanation:
+  correct: "スコープは指摘が存在する前に決まり、1 つのアカウントや 1 つのタグから引いた対象リストは、届くものしか見つけられません。CIS Controls は、すべての企業資産で弱点の評価と追跡を続ける計画を求めます。だからリストは会社が持つものの棚卸しから来る必要があります。欠けたサブスクリプションを棚卸しに加えることは、今月の症状ではなく原因を直します。"
+  wrong:
+    a: "同じホストをより頻繁にスキャンしても新しいものは見つかりません。試されないサブスクリプションは対象リストの外に残るので、本番をどれだけ頻繁にスキャンしてもそのサーバーは見えません。"
+    c: "ログインなしのスキャンはバナーと開いたポートを読みます。Web サーバーは見えますが、ほとんどのライブラリ バージョンを見逃し、対象リストに誰も加えなかったサブスクリプションについては何もしません。"
+    d: "四半期ごとの手動スキャンは、1 つのチームが実行して出力を送るのを思い出すことに依存します。間隔が崩れ、セキュリティに所有者がなく、対象リストは今とまったく同じく不完全なままです。"
+sources:
+- url: https://www.cisecurity.org/controls/cis-controls-list
+  title: CIS Critical Security Controls (CIS)
+  checked: '2027-01-02'
+  expect:
+  - continuously assess and track vulnerabilities
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - enterprise patch management helps prevent compromises
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

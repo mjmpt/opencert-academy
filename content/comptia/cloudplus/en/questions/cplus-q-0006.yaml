@@ -1,0 +1,43 @@
+id: cplus-q-0006
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team deploys its API across three availability zones in one region and tells the risk committee that the workload now survives the loss of a region. No copies of the database exist outside that region, and no cross-region replication is configured."
+question: "What correction should the team make to that claim?"
+options:
+- id: a
+  text: "Nothing; three zones provide the same protection as three regions."
+- id: b
+  text: "The claim holds if the load balancer health checks run in each zone."
+- id: c
+  text: "Zones sit inside one region, and resources are not copied to other regions automatically."
+- id: d
+  text: "The claim holds if the database uses synchronous replication between zones."
+answer:
+- c
+explanation:
+  correct: "Availability zones are isolated locations inside a region, so a three-zone deployment addresses a zone failure. A region failure takes all three zones with it, and the provider does not copy resources into other regions unless you configure that replication."
+  wrong:
+    a: "Three zones are still inside a single region. They do not provide the isolation that a second region provides."
+    b: "Health checks move traffic between healthy zones. They do not create capacity in another region when the whole region is unavailable."
+    d: "Synchronous replication between zones improves durability inside the region. It is still one region, so the claim about regional loss remains wrong."
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+  title: "Regions and Availability Zones (Amazon EC2)"
+  checked: '2027-01-02'
+  expect:
+  - "multiple, isolated locations within each region"
+- url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+  title: "What are Azure regions and availability zones (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "separated groups of datacenters within a region"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

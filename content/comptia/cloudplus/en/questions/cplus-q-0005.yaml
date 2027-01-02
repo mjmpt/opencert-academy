@@ -1,0 +1,39 @@
+id: cplus-q-0005
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A customs filing service takes a snapshot every six hours and ships no transaction logs anywhere. The business has just agreed that a recovery point objective of one hour applies to those filings. Nobody has measured how long a restore takes."
+question: "What does the current design tell you about that target?"
+options:
+- id: a
+  text: "It cannot meet the target, because up to six hours of filings could be lost."
+- id: b
+  text: "It meets the target, because a snapshot restores the service within one hour."
+- id: c
+  text: "It meets the target, because the recovery time objective is the limit that applies."
+- id: d
+  text: "It cannot meet the target, because snapshots are not a supported backup method."
+answer:
+- a
+explanation:
+  correct: "The recovery point objective measures acceptable data loss in time. A six-hour snapshot interval leaves up to six hours of filings exposed, so the design misses a one-hour target. Meeting it needs more frequent copies or continuous log shipping to a second location."
+  wrong:
+    b: "Restore speed is the recovery time objective, not the recovery point objective. The question asks about data loss, and six hours of filings can vanish."
+    c: "The two targets are separate. The one-hour figure here is a data loss limit, and a snapshot interval of six hours does not satisfy it."
+    d: "Snapshots are a legitimate backup method. The problem is their frequency, not the method."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+  title: "Backup and recovery (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "recovery point objective (rpo)"
+  - "maximum acceptable amount of data loss"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published

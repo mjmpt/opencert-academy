@@ -1,0 +1,43 @@
+id: cplus-q-0043
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Whistlewood Holidays は予約サイトを Azure App Service でホストし、すべての変更をステージング スロットにデプロイしてから本番にスワップします。金曜日のスワップの 10 分後、サイトは決済ページでエラーを返し始めました。ステージング スロットには前の動くビルドが残っており、当番のエンジニアは最も速い安全な復旧を求めています。"
+question: "エンジニアは最初に何をすべきですか？"
+options:
+- id: a
+  text: "同じ 2 つのスロットをもう一度スワップし、本番を前の動くビルドに向ける"
+- id: b
+  text: "ステージング スロットを削除し、パイプラインから古いビルドを再デプロイする"
+- id: c
+  text: "本番プランをより大きい階層にスケールアップして決済エラーを吸収する"
+- id: d
+  text: "失敗したビルドをステージング スロットに再デプロイし、自動スワップを待つ"
+answer:
+- a
+explanation:
+  correct: "スロット スワップのあと、前の本番ビルドはステージング スロットにあります。だから同じスワップを繰り返すと、最後の正常なサイトが数分で戻ります。App Service のドキュメントは、悪いスワップに対するまさにその復旧経路を説明しています。"
+  wrong:
+    b: "スロットを削除すると、すでにウォームで動いているビルドを捨て、1 コマンドで戻せたものをパイプラインの時間をかけて作り直すことになります。"
+    c: "大きい階層は容量を変えますが、決済エラーを返しているコードは変えません。原因に触れないままコストと遅延を増やします。"
+    d: "再デプロイして別の自動スワップを待つと、失敗したビルドで前に進み、障害を終わらせるのではなく長引かせます。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots
+  title: Staging environments in Azure App Service (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - production slot is always the target slot
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+  title: Blue/green deployments (AWS)
+  checked: '2027-01-02'
+  expect:
+  - such as downtime and rollback capability
+review:
+  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
+  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+status: published

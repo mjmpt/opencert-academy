@@ -1,0 +1,38 @@
+id: cplus-q-0088
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new developer at Briarwood Press edits three files in the billing repository and runs a commit before leaving for the day. The next morning she asks a colleague what the repository actually stored when she ran that command, and whether the shared server has a copy yet."
+question: "What does a Git commit store for the project at that moment?"
+options:
+- id: a
+  text: "A snapshot of all tracked files at that moment, with a reference, a message, and a parent commit."
+- id: b
+  text: "A list of changed lines to be applied later to whatever version is current on the server."
+- id: c
+  text: "A copy of the working directory sent to the remote repository as soon as the command finishes."
+- id: d
+  text: "A merge of the local branch into the default branch, ready for the next push to publish."
+answer:
+- a
+explanation:
+  correct: "Git records a commit as a picture of the project at that point in time and stores a reference to it, along with the author, message, and parent commit. The commit is local until a push copies it to the remote."
+  wrong:
+    b: "Git does not store a patch to apply to a later version. Each commit holds the full state of the tree, which is why any commit can be checked out directly."
+    c: "Committing writes to the local repository only. The remote receives nothing until the developer pushes the branch."
+    d: "A commit does not merge branches or publish anything. A merge is a separate operation that combines histories, and a push is the step that shares them."
+sources:
+- url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+  title: "What is Git (Git SCM)"
+  checked: '2027-01-02'
+  expect:
+  - "stores a reference to that snapshot"
+review:
+  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
+  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+status: published
