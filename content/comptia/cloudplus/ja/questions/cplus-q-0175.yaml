@@ -1,0 +1,36 @@
+id: cplus-q-0175
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Northline Parts の注文ポータルは、先週廃止されたエンドポイントの IP アドレスを `api.northline.example` に返します。権威 DNS のレコードは新サービスを指し、そのアドレスへの直接リクエストも成功します。同じ VLAN のノート PC 2 台は新しいアドレスを解決しますが、ポータル ホストは DNS サーバーを変更しても古いアドレスを返します。"
+question: "残っている障害を最も適切に切り分ける確認はどれですか？"
+options:
+  - id: a
+    text: "portal host の resolver cache を調べ、古い結果を消して現在の address を再確認する。"
+  - id: b
+    text: "DHCP scope が満杯だと古い DNS 応答が残るため、VLAN のアドレス プールを増やす。"
+  - id: c
+    text: "経路制御によって resolver の返すアドレスが決まるため、ポータル ホストに default route を追加する。"
+  - id: d
+    text: "直接リクエストの成功は廃止済みエンドポイントを示すため、権威レコードを置き換える。"
+answer: [a]
+explanation:
+  correct: "古い応答が残るのはポータル ホストだけで、他の端末と権威レコードは新しいアドレスを示します。そのホストの resolver cache を調べ、古い結果を消して再照会します。"
+  wrong:
+    b: "DHCP scope の空きはアドレス割り当てに関係します。1 台に返された DNS 応答の内容は変えません。"
+    c: "route は名前解決後のパケット転送に関係します。resolver が返すアドレスを選びません。"
+    d: "権威レコードはすでに新サービスを示し、そのアドレスへの直接アクセスも成功しています。レコードを再度変更しても、ホストの古いキャッシュは消えません。"
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1034
+    title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+    checked: '2027-01-02'
+    expect:
+      - "resolvers are programs"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

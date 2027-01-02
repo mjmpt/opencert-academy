@@ -1,0 +1,36 @@
+id: cplus-q-0180
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regional deployment now fails when it requests a sixth GPU instance. The provider returns a quota error before creating the instance. Five instances are already running, and the account's quota page shows a limit of five for that instance family in the region. The template and permissions are unchanged from last week."
+question: "Which action is the soundest response before retrying the deployment?"
+options:
+  - id: a
+    text: "Change the template's image version because the quota error indicates an outdated component definition."
+  - id: b
+    text: "Move the sixth instance to another subnet in the same region and retry with the same account quota."
+  - id: c
+    text: "Check if the regional quota can rise, then request an increase or revise capacity."
+  - id: d
+    text: "Grant the deployment role broader permissions so the provider can bypass the regional instance limit."
+answer: [c]
+explanation:
+  correct: "The provider rejects creation before provisioning, and the account's regional quota is fully used. Confirm whether that quota can be raised, then request an increase or change the capacity plan before retrying."
+  wrong:
+    a: "The error and quota page identify a reached quota, not an outdated image or component definition. Changing the image will not create quota capacity."
+    b: "A subnet change does not raise an account quota scoped to the region and instance family."
+    d: "Permissions authorize actions but do not override a provider-enforced service quota."
+sources:
+  - url: https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html
+    title: "AWS service quotas (AWS General Reference)"
+    checked: '2027-01-02'
+    expect:
+      - "request-service-quota-increase"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

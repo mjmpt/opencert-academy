@@ -1,0 +1,36 @@
+id: cplus-q-0177
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Ridgeview Analytics' new web tier reports successful provisioning, but every new VM fails the service health check. The provider quota page shows headroom, the deployment activity log has no create errors, and all instances report running. The team has not opened boot diagnostics."
+question: "Which evidence should the operator check first to distinguish a guest startup fault from a network-path issue?"
+options:
+  - id: a
+    text: "Review the deployment activity record for a denied create or disk-attach operation, then compare it with the role policy."
+  - id: b
+    text: "Request more regional instance quota before restarting the health checks for the new web tier."
+  - id: c
+    text: "Open boot diagnostics and inspect each VM's serial output and screenshot around the failure time."
+  - id: d
+    text: "Raise the gateway retry rate and lengthen the health-check timeout for every backend in the pool."
+answer: [c]
+explanation:
+  correct: "A running control-plane state and successful provisioning do not show whether the guest OS completed startup. Boot diagnostics provides serial output and screenshots to check before changing the network path."
+  wrong:
+    a: "The activity record has no create error, and the prompt does not show a denied disk attach. Rechecking role policy does not reveal the guest's boot state."
+    b: "The quota page has headroom and the instances already exist. More quota does not diagnose why the guest or service health check is failing."
+    d: "Changing retries and timeouts can hide a startup fault. First establish from guest boot evidence whether the OS reached a usable state."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/boot-diagnostics
+    title: "Use boot diagnostics (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "collecting serial log information and screenshots"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

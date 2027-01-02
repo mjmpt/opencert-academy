@@ -1,0 +1,43 @@
+id: cplus-q-0184
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Harborlight Credit Union is adding five application servers to its Azure subscription in North Europe during a Saturday change window. Four servers already run in the region under a 48 vCPU quota, and each server needs 12 vCPU. A deployment attempt stops before the fifth server with a quota error. The on-call engineer needs the correct next step before planning the follow-up window."
+question: "What should the engineer do before scheduling the remaining server?"
+options:
+- id: a
+  text: "Resize the five servers to a larger VM family that offers more vCPU on each host."
+- id: b
+  text: "Raise the API request rate limit for the subscription and rerun the same template."
+- id: c
+  text: "Request 12 more vCPU, then schedule the fifth server after approval takes effect."
+- id: d
+  text: "Move the fifth server to another zone in North Europe, because each zone has a separate vCPU quota."
+answer:
+- c
+explanation:
+  correct: "The four running servers use 4 x 12 = 48 vCPU, which consumes the regional quota. The fifth needs 12 more, so request an increase of at least 12 vCPU and do not schedule it until the higher quota is approved and effective. A request does not provide immediate capacity."
+  wrong:
+    a: "A larger VM family changes the per-instance size, not the regional quota. The fifth 12-vCPU server would bring total use to 60 vCPU, above the 48-vCPU allowance."
+    b: "An API rate limit controls how many requests arrive per second and produces throttling errors, not a quota failure during resource creation."
+    d: "Availability zones share the same regional vCPU quota, so another zone does not add capacity to the subscription."
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: "Azure quotas overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "assigned number of resources"
+- url: https://learn.microsoft.com/en-us/azure/quotas/regional-quota-requests
+  title: "Increase regional vCPU quotas (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "for each subscription, in each region"
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

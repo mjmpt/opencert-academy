@@ -232,6 +232,8 @@
         focus: a.m === "learn" && reviewKinds.includes(a.focus) ? a.focus : undefined,
         typed: ids(a.typed).filter(function (id) { return questions.includes(id); }),
         unsure: ids(a.unsure).filter(function (id) { return questions.includes(id); }),
+        n: Number.isSafeInteger(a.n) && a.n >= num(a.c) && a.n <= questions.length ? a.n : undefined,
+        archived: a.archived ? lists(a.archived) : undefined,
         s: num(a.s), dl: num(a.dl), min: num(a.min), ids: questions, ord: lists(a.ord), ans: lists(a.ans), c: Math.min(num(a.c), questions.length), fin: num(a.fin), late: a.late === true
       });
       have[a.id] = true;
@@ -1187,7 +1189,7 @@
     history.appendChild(el("p", "adapt-note", t(done.length ? "dash.trend_p" : "dash.none")));
     var chart = el("ol", "dash-chart");
     done.forEach(function (a) {
-      var score = pct(a.c || 0, a.ids.length);
+      var score = pct(a.c || 0, a.n ?? a.ids.length);
       var item = el("li", "dash-chart-item"), link = el("a", "dash-chart-link");
       link.href = c.h + "practice/?a=" + encodeURIComponent(a.id);
       var mode = a.focus ? "adapt." + a.focus : a.m === "learn" ? "sim.mode_learn" : "sim.mode_exam";
@@ -1197,7 +1199,7 @@
       bar.max = 100;
       bar.value = score;
       bar.setAttribute("aria-label", t(mode));
-      link.append(bar, el("strong", "dash-chart-score", score + "%"), el("span", "dash-chart-count", (a.c || 0) + "/" + a.ids.length));
+      link.append(bar, el("strong", "dash-chart-score", score + "%"), el("span", "dash-chart-count", (a.c || 0) + "/" + (a.n ?? a.ids.length)));
       item.appendChild(link);
       chart.appendChild(item);
     });
@@ -1766,7 +1768,7 @@
       if (sims.length) {
         var tb = my.querySelector("[data-my-sims] tbody");
         sims.forEach(function (a) {
-          var tr2 = el("tr"), link = el("a", null, a.fin ? a.c + "/" + a.ids.length : tr(MT, "my.open"));
+          var tr2 = el("tr"), link = el("a", null, a.fin ? a.c + "/" + (a.n ?? a.ids.length) : tr(MT, "my.open"));
           link.href = idx[a.e].h + "practice/?a=" + encodeURIComponent(a.id);
           tr2.appendChild(el("td", null, day(a.s || Date.now())));
           tr2.appendChild(el("td", null, idx[a.e].n));
@@ -2411,6 +2413,27 @@
         fs.appendChild(lg);
         if (q.s) fs.appendChild(tagLang(el("p", "scenario", q.s), q.lang));
         fs.appendChild(tagLang(el("p", "stem", q.q), q.lang));
+        if (q.w) {
+          var correction = el("p", "notice warn");
+          correction.appendChild(tagLang(el("span", null, q.ec), q.lang));
+          fs.appendChild(correction);
+          // The pager restores unfinished selections by input value. Keep
+          // them visible but read-only, without offering a new answer.
+          fs.setAttribute("data-ungraded", "");
+          var historyOptions = el("div", "opts-in");
+          q.opts.forEach(function (option) {
+            var label = tagLang(el("label", "opt"), q.lang), input = el("input");
+            input.type = q.m ? "checkbox" : "radio";
+            input.disabled = true;
+            input.name = "q_" + id;
+            input.value = option[0];
+            label.append(input, doc.createTextNode(" " + option[1]));
+            historyOptions.appendChild(label);
+          });
+          fs.appendChild(historyOptions);
+          form.appendChild(fs);
+          return;
+        }
         fs.appendChild(el("p", "muted small pick", q.f ? t("quiz.fill_hint") : q.m ? fmt(t("sim.pick_many"), q.a.length) : t("sim.pick_one")));
         var opts = el("div", q.f ? "opts-in fillopts" : "opts-in");
         // Backups and old attempts must not hide, duplicate or invent choices.
@@ -2520,23 +2543,32 @@
         if (!refreshAttempt()) return;
         var ans = {}, typed = [], c = 0;
         A.ids.forEach(function (id) {
-          var v = [];
+          var q = byId[id], v = [];
           form.querySelectorAll('input[name="q_' + id + '"]:checked').forEach(function (x) { v.push(x.value); });
           var ti = form.querySelector('input[name="t_' + id + '"]');
-          if (!v.length && ti && byId[id].f) {
+          if (q.w) {
+            // Keep historical selections separate from answers that earn XP.
+            if (v.length) {
+              A.archived = A.archived || {};
+              A.archived[id] = v;
+            }
+            return;
+          }
+          if (!v.length && ti && q.f) {
             // Accepted spellings that are not option texts (same rule as the server).
-            var q = byId[id], norm = function (s) { s = String(s).trim().split(/\s+/).join(" "); return q.fc ? s.toLowerCase() : s; };
+            var norm = function (s) { s = String(s).trim().split(/\s+/).join(" "); return q.fc ? s.toLowerCase() : s; };
             var tv = norm(ti.value);
             if (tv && (q.acc || []).some(function (a) { return norm(a) === tv; })) v = q.a.slice(0, 1);
             // Credit a real typed attempt, without storing arbitrary input.
             else if (tv) typed.push(id);
           }
           if (v.length) ans[id] = v;
-          if (sameSet(v, byId[id].a)) c++;
+          if (sameSet(v, q.a)) c++;
         });
         A.ans = ans;
         if (typed.length) A.typed = typed;
         A.c = c;
+        A.n = A.ids.filter(function (id) { return !byId[id].w; }).length;
         A.fin = Date.now();
         A.late = !!(A.dl && A.fin > A.dl + 60e3);
         P.review = P.review || {};
@@ -2556,15 +2588,18 @@
     }
 
     function showResult(F, byId, A) {
-      var ex = F.exam, total = A.ids.length, c = A.c || 0, ans = A.ans || {};
-      var score = Math.round(ex.min + (total ? c / total : 0) * (ex.max - ex.min)), passed = score >= ex.pass;
+      var ex = F.exam, total = A.ids.length, gradable = A.n === undefined ? total : A.n, c = A.c || 0, ans = A.ans || {};
+      var score = Math.round(ex.min + (gradable ? c / gradable : 0) * (ex.max - ex.min)), passed = score >= ex.pass;
       body.textContent = "";
       var h1 = el("h1", null, t("result.title") + " ");
       h1.appendChild(el("span", A.m === "learn" ? "tag brand" : "tag", t(A.focus ? "adapt." + A.focus : A.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
       body.appendChild(h1);
       if (A.focus) {
-        body.appendChild(el("p", "score", fmt(t("result.score"), c, total, pct(c, total))));
+        body.appendChild(el("p", "score", fmt(t("result.score"), c, gradable, pct(c, gradable))));
         body.appendChild(el("p", "muted", t("adapt.note")));
+      } else if (A.n === 0 && total > 0) {
+        var withdrawn = A.ids.map(function (id) { return byId[id]; }).find(function (q) { return q && q.w; });
+        if (withdrawn) body.appendChild(tagLang(el("p", "notice warn", withdrawn.ec), withdrawn.lang));
       } else {
         var sec = el("section", "verdict " + (passed ? "pass" : "fail")), vs = el("div", "vscore");
         vs.appendChild(el("span", "big", score + (ex.pct ? "%" : "")));
@@ -2574,13 +2609,13 @@
         vline.appendChild(el("strong", null, t(passed ? "result.pass" : "result.fail")));
         vline.appendChild(doc.createTextNode(" · " + fmt(t(ex.pct ? "result.pass_mark_pct" : "result.pass_mark"), ex.pass) + (ex.passEst ? " (" + t("result.estimate") + ")" : "")));
         right.appendChild(vline);
-        right.appendChild(el("p", "score", fmt(t("result.score"), c, total, pct(c, total)) + " · " + fmt(t("result.wrong_n"), total - c)));
+        right.appendChild(el("p", "score", fmt(t("result.score"), c, gradable, pct(c, gradable)) + " · " + fmt(t("result.wrong_n"), gradable - c)));
         var tg = el("p", "target");
         tg.appendChild(icon("target"));
         tg.appendChild(doc.createTextNode(" " + fmt(t(ex.pct ? "result.target_pct" : "result.target"), ex.target)));
         if (score >= ex.target) { tg.appendChild(doc.createTextNode(" ")); tg.appendChild(el("b", null, t("result.target_met"))); }
         right.appendChild(tg);
-        right.appendChild(el("p", "muted small", t(c === total ? "adapt.note" : "guide.score")));
+        right.appendChild(el("p", "muted small", t(c === gradable ? "adapt.note" : "guide.score")));
         sec.appendChild(right);
         body.appendChild(sec);
         if (A.late) body.appendChild(el("p", "notice warn", t("result.late")));
@@ -2596,7 +2631,7 @@
       var gaps = new Map();
       A.ids.forEach(function (id) {
         var q = byId[id], lesson = related(q);
-        if (!lesson || sameSet(ans[id], q.a)) return;
+        if (q.w || !lesson || sameSet(ans[id], q.a)) return;
         var gap = gaps.get(lesson[1]) || { lesson: lesson, misses: 0, count: 0 };
         gap.count++;
         if (ans[id]?.length || A.typed?.includes(id)) gap.misses++;
@@ -2621,7 +2656,7 @@
       var tbl = el("table", "domains"), tb = el("tbody"), per = {};
       A.ids.forEach(function (id) {
         var q = byId[id], d = q && q.d;
-        if (!d) return;
+        if (!q || q.w || !d) return;
         per[d] = per[d] || [0, 0];
         per[d][1]++;
         if (sameSet(ans[id], q.a)) per[d][0]++;
@@ -2655,7 +2690,7 @@
       body.appendChild(again);
 
       body.appendChild(el("h2", null, t("result.review")));
-      var wrong = total - c;
+      var wrong = gradable - c;
       if (wrong) {
         var rf = el("p", "reviewfilter");
         [["#review-wrong", "result.only_wrong"], ["#review-all", "result.show_all"]].forEach(function (x) {
@@ -2671,11 +2706,11 @@
       list.id = "review-all";
       var repo = root.getAttribute("data-repo");
       A.ids.forEach(function (id, n) {
-        var q = byId[id], picked = ans[id] || [], ok = sameSet(picked, q.a);
-        var art = el("article", "q review " + (ok ? "right" : "wrong"));
+        var q = byId[id], picked = ans[id] || (q.w && A.archived?.[id]) || [], ok = !q.w && sameSet(picked, q.a);
+        var art = el("article", "q review " + (q.w ? "ungraded" : ok ? "right" : "wrong"));
         art.id = id;
         var qn = el("p", "qn", fmt(t("sim.question"), n + 1, total) + " · ");
-        qn.appendChild(el("strong", null, t(ok ? "result.right" : "result.wrong")));
+        if (!q.w) qn.appendChild(el("strong", null, t(ok ? "result.right" : "result.wrong")));
         qn.appendChild(doc.createTextNode(" "));
         qn.appendChild(el("span", "oid", (q.oids || []).join(" ")));
         art.appendChild(qn);
@@ -2683,9 +2718,11 @@
         art.appendChild(tagLang(el("p", "stem", q.q), q.lang));
         var ul = tagLang(el("ul", "opts"), q.lang);
         q.opts.forEach(function (o) {
-          var isA = q.a.indexOf(o[0]) >= 0, isP = picked.indexOf(o[0]) >= 0;
-          var li = el("li", (isA ? "is-answer " : "") + (isP ? "is-picked" : ""));
-          li.appendChild(el("span", "mark-col", isA ? "✓" : isP ? "✗" : ""));
+          var isA = !q.w && q.a.indexOf(o[0]) >= 0, isP = picked.indexOf(o[0]) >= 0;
+          var pickClass = isP ? (q.w ? "is-picked is-ungraded" : "is-picked") : "";
+          var marker = isA ? "✓" : (isP ? (q.w ? "•" : "✗") : "");
+          var li = el("li", (isA ? "is-answer " : "") + pickClass);
+          li.appendChild(el("span", "mark-col", marker));
           li.appendChild(doc.createTextNode(" " + o[1] + " "));
           if (isP) {
             var em = el("em", "muted", "(" + t("result.your_answer") + ")");
@@ -2697,14 +2734,18 @@
         art.appendChild(ul);
         if (!picked.length && !A.typed?.includes(id)) art.appendChild(el("p", "muted", t("result.your_answer") + ": " + t("result.none")));
         var exp = el("div", "explain");
-        exp.appendChild(tagLang(el("p", null, q.ec), q.lang));
-        if (q.ew) {
+        if (q.w) {
+          exp.appendChild(tagLang(el("p", "notice warn", q.ec), q.lang));
+        } else {
+          exp.appendChild(tagLang(el("p", null, q.ec), q.lang));
+        }
+        if (q.ew && !q.w) {
           exp.appendChild(el("p", "muted small", t("result.why_wrong")));
           var wl = tagLang(el("ul", "small"), q.lang);
           q.opts.forEach(function (o) { if (q.ew[o[0]]) wl.appendChild(el("li", null, o[1] + ": " + q.ew[o[0]])); });
           exp.appendChild(wl);
         }
-        var lesson = !ok && related(q);
+        var lesson = !q.w && !ok && related(q);
         if (lesson) {
           var link = el("a", "textlink", t("adapt.lesson") + " · " + lesson[0]);
           link.href = lesson[1];

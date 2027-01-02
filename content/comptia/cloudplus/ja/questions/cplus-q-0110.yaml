@@ -1,0 +1,44 @@
+id: cplus-q-0110
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >
+  Aster Biomed はコンテナ化したレポート処理ワーカーを実行し、中間結果をコンテナの書き込みレイヤーに保存しています。オーケストレーターが障害のあったコンテナを別ノードで置き換えると、レポートファイルが失われます。置き換え後のコンテナからもデータを利用できるようにする必要があります。
+question: >
+  データのライフサイクル要件に対応する変更はどれですか？
+options:
+  - id: a
+    text: "書き込みレイヤーにより多くのレポートファイルを保存できるよう、コンテナのメモリ上限を増やす。"
+  - id: b
+    text: "レポートファイル用の永続ストレージをマウントし、置き換え後のコンテナに接続する。"
+  - id: c
+    text: "コンテナ イメージに別のコピーを保存し、レポート実行のたびにイメージを再構築する。"
+  - id: d
+    text: "現在のノードでコンテナを維持し、障害後の自動置き換えを無効にする。"
+answer: [b]
+explanation:
+  correct: "コンテナの書き込みレイヤーはそのコンテナに結び付いています。永続ストレージならデータのライフサイクルを分離して、置き換え後のコンテナに提示できます。実際の接続方法とアクセス条件はストレージ側の仕様に従います。"
+  wrong:
+    a: "メモリを増やしても、コンテナの置き換え後に書き込みレイヤーのファイルは残りません。"
+    c: "イメージはコンテナを作るためのテンプレートであり、更新されるレポートの保存先には適しません。"
+    d: "置き換えを無効にすると復旧性が下がり、コンテナのレイヤーが永続化されるわけでもありません。"
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "types of persistent volumes"
+      - "persistent volumes"
+  - url: https://docs.docker.com/get-started/docker-overview/
+    title: "Docker overview (Docker Docs)"
+    checked: '2027-01-02'
+    expect:
+      - "this guide explains what a container is, what an image is, and where images come from"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

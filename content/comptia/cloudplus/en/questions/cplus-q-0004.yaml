@@ -7,36 +7,32 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A team proposes running a document conversion service as a function on a managed platform. The conversion takes several minutes per document, and the current code keeps a session object in memory between requests to reuse a licensed library. The platform charges per invocation and limits how long one invocation may run."
-question: "What must the design change before the function model will work?"
+scenario: "A team runs a document conversion service as a function on a managed platform. Each document takes several minutes to process. The code keeps a session object in memory between requests to reuse a licensed library. Sessions must remain available when the platform replaces an execution environment. The platform may reuse a warm environment, but the team cannot rely on that behavior."
+question: "What change makes the session handling reliable?"
 options:
 - id: a
-  text: "Move the service to infrastructure as a service so the guest operating system can cache the session."
+  text: "Move to infrastructure as a service and keep the session in the virtual machine's memory."
 - id: b
-  text: "Increase the function memory allocation until the conversion finishes inside one request."
+  text: "Increase the function's memory allocation until each conversion finishes in one request."
 - id: c
-  text: "Replace the managed platform with software as a service that converts documents on demand."
+  text: "Replace the managed platform with a software as a service product that converts documents on demand."
 - id: d
-  text: "Move session state and the licensed library into an external store, because each invocation starts fresh."
+  text: "Store session state externally; keep the licensed library as a deployment dependency if supported."
 answer:
 - d
 explanation:
-  correct: "A function is started by an event and holds no local state between invocations, and an execution has a time limit. Session data and licensed runtime state have to live outside the function, and long work must be split or moved to a longer-running service."
+  correct: "The execution environment can be reused, but the application must not depend on that behavior for session continuity. Store session data in a service designed to retain it. The licensed library can remain a deployment dependency if the platform supports it."
   wrong:
-    a: "Infrastructure as a service changes the model instead of the design, and it returns the guest operating system the team wanted to stop managing. The session and the runtime still have to live somewhere outside the instance."
-    b: "More memory does not extend the execution limit or preserve memory between invocations. The session object still disappears."
-    c: "Software as a service would mean buying a finished conversion product, which abandons the code the team owns rather than adapting it."
+    a: "A virtual machine can keep process memory while it runs, but it does not make that state durable across restarts or provide a managed function's invocation lifecycle. This changes the service model instead of correcting the function's state handling."
+    b: "More memory changes the resources available during execution. It does not guarantee that a later request will use the same execution environment."
+    c: "A SaaS product is a finished application, not a way to preserve this team's custom function session in a browser."
 sources:
-- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
-  title: "Types of cloud computing (AWS)"
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: "Understanding the Lambda execution environment lifecycle (AWS)"
   checked: '2027-01-02'
   expect:
-  - "higher level services that provide abstraction"
-- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
-  title: "Shared responsibility in the cloud (Microsoft Learn)"
-  checked: '2027-01-02'
-  expect:
-  - "you're responsible for application configuration"
+  - "dependency on this behavior"
+  - "limits the duration"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

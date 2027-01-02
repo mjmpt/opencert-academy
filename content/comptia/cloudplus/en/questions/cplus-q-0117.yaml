@@ -1,0 +1,46 @@
+id: cplus-q-0117
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform team stores its cloud network configuration in version control. A recent manual edit created drift, and another engineer is preparing a repeatable environment for a second region. The team wants reviewable changes and a way to compare declared configuration with deployed resources before applying updates."
+question: "Which workflow best addresses both needs?"
+options:
+  - id: a
+    text: "Keep one versioned infrastructure template and review its plan before applying environment inputs."
+  - id: b
+    text: "Record the console steps in a runbook and ask each engineer to repeat them in both regions."
+  - id: c
+    text: "Export each deployment and treat the latest resource snapshot as the desired configuration."
+  - id: d
+    text: "Apply the script in the second region, then compare its resources with production."
+answer: [a]
+explanation:
+  correct: "Versioned infrastructure code provides a repeatable declared configuration. A plan or equivalent preview can show proposed differences before changes are applied, helping the team review drift and the second-region deployment."
+  wrong:
+    b: "A runbook documents manual actions but does not itself provide a machine-checked comparison with declared infrastructure."
+    c: "Exporting the current state after changes records what exists. It does not establish that the result matches a reviewed desired configuration."
+    d: "A post-deployment inventory comparison comes too late to review the proposed changes before they affect the second region."
+sources:
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "terraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently."
+  - url: https://developer.hashicorp.com/terraform/language/state
+    title: "State (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "the primary purpose of terraform state is to store bindings between objects in a remote system and resource instances declared in your configuration."
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What is Azure Resource Manager (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "preview changes : use the what-if operation to preview changes before deploying the template."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

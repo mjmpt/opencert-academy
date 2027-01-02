@@ -1,13 +1,13 @@
 [
  [
   "Meridian Street Clinic: choosing the service model",
-  "The clinic moves its patient portal off two rented virtual machines. The board wants one answer: after the move, who is responsible for a missed operating system patch, and which model leaves the least work with the clinic's single engineer? Record the model choice and the patching duty that follows from it.",
+  "The clinic is replacing two IaaS virtual machines with a provider platform, but its developers will continue building and releasing a custom patient portal. The clinic has one engineer and wants the provider to operate the guest operating system and runtime. Record the service model, then identify who owns guest operating system patching under the old IaaS arrangement.",
   [
    [
     "cplus-q-0001",
     "Service model for the portal",
     "Infrastructure as a service, so the clinic keeps the servers and the operating system",
-    "Platform as a service, because the provider runs the operating system and runtime while the team ships code",
+    "Platform as a service, with provider-managed guest OS and runtime",
     "Software as a service, because the vendor supplies a finished portal and the clinic patches no servers",
     "Two developers will keep writing the portal code and do not want to manage servers.",
     "The provider runs the operating system and the runtime and the team ships an application and its settings, which is the platform model. Infrastructure as a service would leave the guest operating system with the clinic, and software as a service would not let the team ship its own code."
@@ -25,37 +25,37 @@
  ],
  [
   "Harborline Freight: recovery targets for the customs service",
-  "A customs filing service takes a snapshot every six hours and ships no transaction logs. The business has just signed a contract that names a maximum acceptable loss of one hour, and the risk committee wants the recovery site pattern that fits. Check the recovery point first, then choose the site pattern.",
+  "A customs filing service takes a snapshot every six hours and ships no transaction logs. The signed recovery plan sets a one-hour maximum data-loss window and a 15-minute recovery time. The secondary site must already have full production capacity before an incident, with no post-declaration scale-up. A recent failover drill measured 11 minutes from declaration to restored service. Check the recovery point, then select the site pattern that meets the stated capacity condition.",
   [
    [
     "cplus-q-0005",
     "Recovery point objective check",
     "It meets the target, because six hourly snapshots are frequent enough for most systems",
-    "It cannot meet the target, because up to six hours of filings could be lost",
+    "Change the copy interval to under one hour or ship transaction logs continuously.",
     "It meets the target, because the snapshot is copied to a second region",
     "The recovery point objective is measured in time, not in number of snapshots.",
-    "A snapshot every six hours leaves up to six hours of filings outside any recovery point, so the design cannot meet a one hour target. Copying a snapshot to another region changes where the data sits, not how much of it can be lost."
+    "The six-hour copy interval can expose up to six hours of filings, above the one-hour loss limit. Shorten the interval below one hour or ship transaction logs continuously, then test the resulting recovery point."
    ],
    [
     "cplus-q-0007",
     "Recovery site pattern for a fifteen minute restoration promise",
-    "A warm site, because the secondary is scaled up after the disaster is declared",
-    "A hot site, because the secondary runs at full capacity and failover is a traffic shift",
+    "A warm site, because it is already provisioned but still needs a measured scale-up after declaration",
+    "A hot site, already operating at full capacity.",
     "A cold site, because the contract only requires that data can be restored",
     "The contract promises restoration within 15 minutes with no manual rebuild step.",
-    "A hot site keeps a second environment running at full capacity, so recovery is a traffic switch rather than a rebuild. A warm site still needs a scale up step and a cold site needs hardware and installation, and neither fits a fifteen minute promise."
+    "The drill measured 11 minutes, within the 15-minute recovery target, and the plan requires full secondary capacity before the incident. A hot site meets that capacity condition without a post-declaration scale-up. A warm site could meet a short recovery target if tested, but it does not meet the stated no-scale-up condition. A cold site needs more preparation before service returns."
    ]
   ]
  ],
  [
   "Kestrel Ticketing: paths between two virtual networks",
-  "Two Amazon VPCs in the same region are joined by a peering connection, and the collector in the first VPC still cannot reach the database in the second. The same week, the hospital that shares the archive asks for a nightly 4 TB transfer that must stay off the public internet. Fix the path inside the region, then choose the connection for the archive.",
+  "Two Amazon VPCs in the same region are joined by peering. The second VPC has a route to the first, but the first VPC route table has no route to the database subnet in the second. The security groups already allow the collector's required database traffic. Separately, a hospital requires a nightly 4 TB transfer that must stay off the public internet. At a third site, one clinic rejects signed tokens as not yet valid. Its validator clock is 11 minutes behind the issuer, while other clinics work. Add the missing VPC route, choose the archive connection, and identify the service to restore for the clinic.",
   [
    [
     "cplus-q-0009",
     "Peering path between the two VPCs",
     "Add a second peering connection between the same two VPCs",
-    "Add a route in the first VPC's route table pointing at the peering connection",
+    "Add the missing route in VPC 1's table for VPC 2's database subnet",
     "Open all ports in both security groups to the other VPC range",
     "A peering connection exists and the security groups already allow the traffic.",
     "A peering connection carries traffic only where both route tables have a route to the other range. The connection exists, so the missing piece is the route entry in the first VPC's route table. Security groups that already allow the traffic do not explain the failure."
@@ -64,46 +64,64 @@
     "cplus-q-0012",
     "Connection for the nightly archive transfer",
     "A site to site VPN over the internet with encryption",
-    "A dedicated private circuit to the region, because its traffic does not use the internet",
+    "Use a dedicated private circuit to the region.",
     "A public internet path protected by TLS",
     "Regulation requires the transfer to avoid the public internet entirely.",
-    "A dedicated connection carries traffic on a private circuit between the site and the region, so it never uses the public internet. A VPN encrypts traffic but still sends it across the internet, and a public path with TLS does the same."
+    "The dedicated circuit avoids public transit. The VPN offered here runs over the internet, as does the public TLS connection."
+   ],
+   [
+    "cplus-q-0105",
+    "Time source for the clinic validator",
+    "Flush DNS for the identity provider and retry the sign-in.",
+    "Restore the clinic’s approved NTP source.",
+    "Expand the clinic DHCP scope so leases carry the issuer's time.",
+    "Only the clinic fails, and its validator is 11 minutes behind the issuer.",
+    "The validator's clock is behind the token's not-before time. Restore NTP synchronization for the clinic servers and verify their clock offset before retesting."
    ]
   ]
  ],
  [
   "Alderbridge University: tiers for a research archive",
-  "A research group keeps 30 TB of completed project data in Google Cloud Storage and an auditor may ask for any file once a year. Separately, a team stores rebuildable thumbnails in S3 One Zone-IA and has been asked to justify the class in writing. Choose the class for the archive and the justification for the thumbnails.",
+  "A research group keeps 30 TB of completed project data in Google Cloud Storage and an auditor may ask for a file about once a year. The objects will stay for at least three years. No regional price comparison is available, so choose by access pattern and storage-class conditions, not by an assumed lowest price. Separately, a team stores rebuildable thumbnails in S3 One Zone-IA. An access review finds that a vendor role for a nightly catalogue job can create IAM users and change billing settings, although the job only needs to read one S3 prefix. Choose the archive class, justify the thumbnail class, and narrow the vendor role while retaining the required job access.",
   [
    [
     "cplus-q-0014",
     "Storage class for the 30 TB archive",
-    "Standard storage, because it allows same day retrieval at any time",
-    "Archive storage, because it carries a 365 day minimum and the lowest storage price",
-    "Nearline storage, because it has no minimum storage duration and no retrieval cost",
-    "Access happens about once a year, and the group wants the lowest storage price.",
-    "Archive storage has the lowest storage price and a 365 day minimum storage duration, which suits data read about once a year. Standard storage costs the most per gigabyte, and nearline storage charges for retrieval and still carries a minimum duration."
+    "Standard storage for frequent reads and no minimum duration",
+    "Archive storage for annual reads",
+    "Nearline storage for monthly access",
+    "Compare the expected time between reads and the retention period.",
+    "Archive storage suits annual reads. Three years exceeds the 365-day minimum. Google Cloud Storage provides low-latency reads even for Archive. Standard and Nearline target more frequent access. Actual cost depends on location and usage."
    ],
    [
     "cplus-q-0016",
     "Justification for the One Zone-IA thumbnails",
-    "One Zone-IA keeps three copies across three availability zones",
+    "One Zone-IA keeps copies in three availability zones, so it has the same zone resilience as Standard-IA",
     "One Zone-IA is meant for data that can be recreated, and it is less resilient than Standard-IA",
-    "One Zone-IA has no minimum storage duration and no retrieval charge",
+    "One Zone-IA has no minimum storage duration or retrieval charge, unlike other infrequent-access tiers",
     "The thumbnails can be regenerated from the originals at any time.",
     "One Zone-IA stores data in a single availability zone, so it is less resilient than Standard-IA and suits data that can be recreated. It still carries a minimum storage duration and a retrieval charge, and it does not place three copies across three zones."
+   ],
+   [
+    "cplus-q-0108",
+    "Vendor role permissions for the catalogue job",
+    "Reset the vendor password and leave the administrator role unchanged.",
+    "Keep only prefix read access and audit prior use.",
+    "Rotate the bucket key without changing the role permissions.",
+    "Compare the role's permissions with the job's stated read-only scope.",
+    "Remove the IAM-user and billing permissions while retaining the required S3 read access. Then inspect the audit trail for actions the role allowed."
    ]
   ]
  ],
  [
   "Calder Vale Manufacturing: spreading and sizing the lab cluster",
-  "A materials lab builds an availability set for six virtual machines that run one application. The set uses three fault domains and five update domains. The same week, an in memory cache on a general purpose size shows constant memory pressure. Record the spread across domains and the size family to choose.",
+  "A materials lab is preparing six VMs for one application. Five VMs already use 6 vCPU each under a 40-vCPU regional allowance. The sixth VM needs another 6 vCPU, for a requested total of 36 vCPU, within the allowance. Its build job declares the paths `dist/server.rpm` and `dist/debug-symbols.tar` in `artifacts:paths`; a separate test job writes `reports/junit.xml` as a JUnit report artifact. The team must confirm what is in the build archive, how the VMs are spread, and which size family suits a memory-bound cache. The Azure availability set uses three fault domains and five update domains. Spread the VMs evenly across fault domains. Cache entries are evicted while CPU stays below 20%.",
   [
    [
     "cplus-q-0023",
     "Spread across fault and update domains",
     "Six machines per fault domain, restarted together during maintenance",
-    "Two machines per fault domain, and maintenance restarts one update domain at a time",
+    "Two VMs per fault domain, with one update domain handled at a time.",
     "One machine per update domain and three update domains in total",
     "The set has three fault domains and five update domains.",
     "Six machines across three fault domains gives two machines per fault domain, and the platform restarts one update domain at a time. The set has five update domains, not three, and a fault domain is not restarted as a unit."
@@ -111,53 +129,62 @@
    [
     "cplus-q-0024",
     "VM size family for the in memory cache",
-    "A compute optimized family, such as the F series, which adds CPU per core",
-    "A memory optimized family, such as the E series, which adds memory per vCPU",
+    "A compute optimized F-series size to increase the ratio of CPU to memory",
+    "A memory optimized E-series size",
     "A general purpose family, because it balances CPU and memory evenly",
     "The cache is evicting entries while CPU stays under 20 percent.",
-    "Memory optimized families such as the E series add memory per vCPU, which is the resource the cache is short of. A compute optimized family adds CPU the workload is not using, and another general purpose size keeps the same ratio that is already too low."
+    "The cache needs more memory per vCPU, not more compute. E-series sizes target that need. Check the actual memory and vCPU specifications before resizing."
+   ],
+   [
+    "cplus-q-0093",
+    "Contents of the build artifact archive",
+    "The archive includes every output from every job, including the JUnit report.",
+    "The archive has the declared RPM and symbols tar, not the separate JUnit report.",
+    "The archive includes the RPM only because GitLab excludes tar files from declared paths.",
+    "The build job declares both package paths, while the test job creates the report.",
+    "The job archive contains its declared RPM and symbols tar. The JUnit result is a report artifact from another job and is not included in that archive."
    ]
   ]
  ],
  [
   "Pinehurst Credit Union: an audit week with a bad release in it",
-  "Pinehurst Credit Union has its annual audit and a failed release in the same week. The cost report shows two identical lines for one team. Buyers time out after a web server moved to a new subnet. The release that broke the payment page is still running in production. The auditor asks for evidence that the imaging store restore works. Work through the four decisions in the order they reached the team.",
+  "Pinehurst Credit Union has its annual audit and a failed release in the same week. The cost report splits the same team into two lines because the tag key is `Team` on one resource and `team` on the other. Buyers open TCP connections from source port 49152 to server port 443. The subnet network ACL allows inbound TCP 443 from the buyer range and outbound traffic to that range only on TCP 443, not to destination port 49152. State the needed outbound ephemeral return allowance. Production initially served verified build 41 in the production slot; staging held candidate build 43. The first swap put build 43 into production and moved build 41 to staging. The new build caused the payment failure. The auditor also needs evidence that the imaging store can be restored. Work through the four decisions in the order they reached the team. The AWS cost lines have matching region, service and spend. Restore testing must be isolated from production.",
   [
    [
     "cplus-q-0028",
     "Two identical lines in the cost report",
-    "The provider bills the same resource twice when a tag is edited",
-    "The tag values are case sensitive, so the two spellings are different values",
-    "The report groups by region, so two regions produce two lines",
+    "The provider creates duplicate charges when a key's spelling changes across resources",
+    "Align the tag-key spelling across both resources before grouping the cost data.",
+    "The report splits costs because each resource belongs to a different region and service",
     "The two lines show the same region, the same service and the same spend.",
-    "Tag keys and values are case sensitive, so Production and production are two different values and the report splits them into two lines. The region and the service are the same on both lines, and a tag edit does not create a second charge."
+    "Tag keys and values are case sensitive, so `Team` and `team` are distinct keys and split the report grouping. The region, service and spend match. Normalize the key spelling in the billing tags; editing a tag does not create another charge."
    ],
    [
     "cplus-q-0081",
     "Buyers time out after the web server move",
     "The security group is stateless, so the reply needs its own rule",
-    "Network ACLs are stateless, so the response needs its own outbound allow rule",
+    "Allow outbound TCP to the buyer range on destination port 49152, then test the reply path.",
     "The new subnet needs a new internet gateway before any reply can leave",
     "The server answers locally and the subnet has a network ACL in front of it.",
-    "A network ACL is stateless, so a rule that allows the inbound request does not allow the reply, and the response needs its own outbound allow entry. A security group is stateful and would track the reply, and the server already answers locally, so the path out of the subnet is the problem."
+    "The network ACL is stateless, so its inbound TCP 443 allow does not authorize replies. Add an outbound allow from the server subnet to the buyer range for the ephemeral destination ports used by client connections, then verify the reply path."
    ],
    [
     "cplus-q-0043",
     "Recovery from the release that broke the payment page",
-    "Roll forward with a hotfix built on the broken release",
-    "Swap the same two slots again so production points at the previous working build",
-    "Delete the staging slot and recreate it from the repository",
+    "Build and test a corrective release from the failed build before deploying it to production.",
+    "Swap the same slots again to restore build 41, then verify production and payment health.",
+    "Recreate staging from the repository, rebuild the last known release, and validate it before deployment.",
     "The staging slot still holds the previous working build.",
-    "In a slot swap, the previous production build now sits in the staging slot, so swapping the same two slots again returns production to it in seconds. A hotfix takes longer than a swap, and recreating the slot discards the working build that is already deployed."
+    "Production initially served verified build 41, and staging held candidate build 43. The first swap put build 43 into production and moved build 41 to staging. After the staging copy of build 41 passes the payment health check, the second swap returns build 41 to production and moves build 43 to staging. Verify that production serves build 41 and the payment check passes."
    ],
    [
     "cplus-q-0063",
     "Evidence that the imaging store restore works",
-    "A backup report showing every job completed in green",
-    "A restore into the test subscription with elapsed time and a data check recorded",
-    "A screenshot of the vault policy and its retention range",
+    "A successful backup report plus a recent policy and retention review, without restoring data",
+    "Run a restore drill into an isolated account, record elapsed time and a data-integrity check.",
+    "A vault policy screenshot, documented retention window, and completed backup job report",
     "The auditor asks for evidence that a restore works, not that a backup ran.",
-    "A restore into a separate subscription with the elapsed time and a data check recorded shows both that the data can be recovered and how long it takes. A green backup report and a vault policy screenshot describe the backup job, not a tested restore."
+    "An isolated restore tests whether the data is usable and records how long recovery takes. A backup report or policy alone does not demonstrate recovery."
    ]
   ]
  ]

@@ -18,26 +18,12 @@ options:
   text: Scale-in requires every rule in the profile to be met, and one rule still is not.
 - id: d
   text: Autoscale only removes instances that have been running for a full day.
-answer:
-- c
-explanation:
-  correct: "Azure evaluates scale-out rules with an OR and scale-in rules with an AND. One low CPU reading satisfies the scale-in rule, but the other rule in the profile also has to be satisfied before the group shrinks, which is why the count holds."
-  wrong:
-    a: "No rule type takes precedence. The difference is that scale-out needs any rule and scale-in needs all of them."
-    b: "Nothing in the scenario points at the maximum. The group is not growing either, and it sits at six instances."
-    d: "There is no one day minimum. Scale-in delay comes from rule logic and warmup behavior, not a fixed age."
-sources:
-- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
-  title: Autoscale overview (Microsoft Learn)
-  checked: '2027-01-02'
-  expect:
-  - if any of the rules are met
-- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html
-  title: Dynamic scaling for Amazon EC2 (AWS)
-  checked: '2027-01-02'
-  expect:
-  - predefined increments based on cloudwatch alarms
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "Withdrawn: the cause is not given. At 20% CPU the only scale-in condition is met. Azure checks all scale-in conditions together, not both directions together. Check the minimum capacity, cooldown and activity log before diagnosing the delay.", "wrong": {"a": "The scale-out threshold is not met.", "b": "A maximum does not prevent a decrease.", "c": "The rule for increasing capacity is not a second scale-in condition.", "d": "There is no general one-day age requirement."}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-understanding-settings", "title": "Azure Monitor autoscale settings: multiple rules (Microsoft Learn)", "checked": "2027-01-02", "expect": ["all the scale-in rules are triggered", "if no scale-out rules are triggered"]}]
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
 status: published

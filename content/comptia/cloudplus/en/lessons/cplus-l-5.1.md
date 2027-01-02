@@ -26,6 +26,18 @@ sources:
     expect:
       - "pull requests are useful in this model because they start code review and general discussion about a set of changes before the changes are merged into the main development branch."
       - "a pull request brings together the context reviewers need to understand a change."
+  - url: https://git-scm.com/docs/git-merge
+    title: "git-merge Documentation (Git SCM)"
+    checked: 2027-01-02
+    expect:
+      - "join two or more development histories together"
+      - "incorporates changes from the named commits"
+  - url: https://git-scm.com/docs/git-rebase
+    title: "git-rebase Documentation (Git SCM)"
+    checked: 2027-01-02
+    expect:
+      - "transplant a series of commits onto a different starting point"
+      - "replay the commits, one by one, in order"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -57,7 +69,7 @@ A commit message is part of the review record. Write what changed and why, in th
 
 ## Branches keep unfinished work off the main line
 
-A branch in Git is a movable pointer to a commit. Creating one is cheap, which is why teams create one per change. The main branch stays as the version that is expected to deploy, and the branch holds work in progress until a reviewer accepts it.
+A branch in Git is a movable pointer to a commit. Creating one is cheap, which is why teams often create one per change. In this workflow, the main branch is the version expected to deploy, and a separate branch holds work in progress until a reviewer accepts it.
 
 The GitHub flow described in the GitHub documentation is a short loop around that idea: branch from the default branch, commit work to the branch, open a pull request, discuss and review the change, then merge. The same page recommends deleting the branch once the pull request is merged, so the list of active branches stays equal to the list of open changes.
 
@@ -96,12 +108,12 @@ Two conventions make review effective. First, separate mechanical changes from b
 
 When the review is complete and the checks pass, the branch is merged. Git offers three common shapes. A merge commit keeps the branch history and adds a commit with two parents. A squash merge combines the branch into one commit on main, which keeps main readable at the cost of the individual commits. A rebase replays the branch commits on top of the current main, producing a straight line of commits with new identifiers. The right choice depends on how the team reads history, and the team should pick one default rather than argue per change.
 
-After the merge, delete the branch. The GitHub flow page recommends it, and the reason is practical: a stale branch looks like active work, invites a second merge of the same change, and hides the real list of open changes. The commits remain reachable from main, so nothing is lost.
+After the merge, teams often delete the branch to keep the active branch list focused on unfinished work. What remains reachable depends on the merge method. A merge commit keeps the branch commits in the target history. A squash merge puts the combined change in a new commit, so the original branch commit IDs are not necessarily reachable from main. A rebase creates new commit IDs for the replayed changes; the original IDs are not the ones on main. A hosting service may retain pull request discussion and refs for a time, but do not promise that deleting a branch preserves every original commit. Before deletion, check the repository's retention policy and whether anyone still needs the branch-specific history.
 
 Push is a step in the loop, not an afterthought. A commit that lives only on a laptop is a snapshot with no witness. Pushing the branch early gives the reviewer a link, gives the continuous integration system something to build, and gives the team a copy that survives a stolen bag. Push the branch when the work starts, push again when it is ready for review, and let the pull request carry the conversation until the merge.
 
 :::exam-lens Separating commit, branch, pull request and merge
 
-Objective 5.1 tests whether you can name the unit each term refers to. A commit is a snapshot with its message and parent. A branch is a pointer that keeps work off the main line. A pull request is a request to merge one branch into another, plus the review and checks around it. A merge is the act that brings the commits into the target branch. The common wrong turn is answering that a pull request is a Git command or that committing publishes work. Committing is local; pushing shares it. A second is treating branch protection as a review: it blocks a merge until requirements are met, but a reviewer still has to read the diff.
+Objective 5.1 tests whether you can name the unit each term refers to. A commit is a snapshot with its message and parent. A branch is a pointer that names a commit and can hold a separate line of work in the team's workflow. A pull request is a request to merge one branch into another, plus the review and checks around it. A merge is the act that brings the commits into the target branch. The common wrong turn is answering that a pull request is a Git command or that committing publishes work. Committing is local; pushing shares it. A second is treating branch protection as a review: it blocks a merge until requirements are met, but a reviewer still has to read the diff.
 
 :::

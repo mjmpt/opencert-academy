@@ -7,13 +7,13 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: ja
-scenario: "Willowbrook Library のクラウド チームは、ベンダーに 1 つのストレージ バケットへ電子書籍ファイルをアップロードするロールを与えました。6 週間後のアクセス レビューで、ベンダーのロールがユーザーの作成と請求設定の変更も許可していると分かりました。管理者テンプレートからコピーしたためです。ベンダーのアクティビティ ログにユーザー作成はなく、先週変更された 2 つの請求設定は財務チーム自身の自動化によるものでした。図書館は露出を封じ込める必要があります。"
+scenario: "Willowbrook Library の AWS チームは、夜間カタログ ジョブのために Amazon S3 バケット内の特定プレフィックスを読み取る IAM ロールをベンダーに与えました。6 週間後のアクセス レビューで、そのロールが IAM ユーザーの作成と請求設定の変更も許可していると分かりました。管理者テンプレートからコピーしたためです。ベンダーのアクティビティ ログにユーザー作成はなく、先週変更された 2 つの請求設定は財務チーム自身の自動化によるものでした。図書館は露出を封じ込める必要があります。"
 question: "チームは最初にどのアクションを取るべきですか？"
 options:
 - id: a
-  text: "ロールをベンダーが必要とするストレージ権限に減らし、そのあと請求の変更と監査証跡を確認する。"
+  text: "ロールには必要な S3 プレフィックスの読み取り権限だけ残し、監査証跡を確認する。"
 - id: b
-  text: "ベンダーのパスワードをリセットし、次のログインで多要素認証を必須にする。"
+  text: "ベンダーのパスワードを更新し、次のサインインから多要素認証を必須にする。"
 - id: c
   text: "ベンダー アカウントを削除し、監査証跡を消すため同じロールで作り直す。"
 - id: d
@@ -21,17 +21,18 @@ options:
 answer:
 - a
 explanation:
-  correct: "ロールは作業に必要な以上の権限を与えており、動作中のアカウントに対する過剰な認可です。最初の対処は、ベンダーがファイルをアップロードできる状態を保ちながら余分な権限を外し、そのあとロールが許した内容について監査証跡を確認することです。"
+  correct: "ロールはカタログ ジョブに必要な範囲を超えています。必要な S3 読み取り権限を残して IAM ユーザー作成と請求の権限を外し、そのあとロールが許した操作について監査証跡を確認します。"
   wrong:
     b: "パスワード リセットと多要素認証は認証への対処で、レビューにベンダーのサインインが侵害された形跡はありません。広すぎるロールも残ります。"
-    c: "同じロールでアカウントを削除して作り直すと、広すぎる権限が残り、証拠も失われます。"
+    c: "同じロールでアカウントを削除して作り直しても過剰な権限は残り、認可リスクを抑えないままベンダーのアクセスを妨げることがあります。"
     d: "バケット キーのローテーションはロールの権限を減らしません。この所見はデータの露出ではなく認可の範囲です。"
 sources:
-- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
-  title: "About secret scanning (GitHub Docs)"
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: "Security best practices in IAM (AWS)"
   checked: '2027-01-02'
   expect:
-  - "targets for unauthorized access"
+  - "apply least-privilege permissions"
+  - "regularly review and remove unused users, roles, permissions, policies, and credentials"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

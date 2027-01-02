@@ -1,0 +1,39 @@
+id: cplus-q-0185
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Pinecrest Shipping runs a nightly label job that calls its Amazon API Gateway REST API in short bursts. Every 30 seconds the job sends 270 requests at once and retries failures immediately. The gateway returns 429 responses for most of the burst, while backend servers show low CPU. The stage target is 18 requests per second with a burst capacity of 54."
+question: "Which change addresses the cause of the 429 responses?"
+options:
+- id: a
+  text: "Pace the job and configure retries with a delay so requests stay within the stage throttling rate."
+- id: b
+  text: "Increase the backend instance size so the servers can accept more concurrent requests."
+- id: c
+  text: "Move the API to another AWS region to obtain a higher account-level throttling limit."
+- id: d
+  text: "Disable usage plans and API keys, because per-client limits alone cause 429 responses and stage throttles cannot return them."
+answer:
+- a
+explanation:
+  correct: "API Gateway applies token bucket throttling at the stage and method level before traffic reaches the backend. The 270-request burst exceeds the stated capacity of 54, and immediate retries create more requests while tokens refill at 18 per second. Pace the job and add delayed retries rather than resizing healthy backend servers."
+  wrong:
+    b: "Backend CPU is low, so the servers are not the bottleneck; the throttle is applied by API Gateway before requests reach them."
+    c: "Moving regions does not remove the need to respect the configured throttle, and it changes latency and data placement for no reason."
+    d: "Per-client usage plan limits are one layer, but stage and account throttles also apply, and disabling keys removes client identification rather than raising the limit."
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: "Throttling for APIs in API Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "token bucket algorithm"
+  - "429 too many requests error responses"
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

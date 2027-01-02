@@ -15,13 +15,13 @@ options:
 - id: b
   text: "Software as a service, because the vendor supplies a finished scheduling product and administers it."
 - id: c
-  text: "Platform as a service, because the provider runs the operating system and runtime while the team ships code."
+  text: "Platform as a service, where the provider runs the OS and runtime while the team deploys its code."
 - id: d
   text: "Function as a service, because each scheduling request starts a short-lived instance billed per invocation."
 answer:
 - c
 explanation:
-  correct: "Platform as a service hands the guest operating system and the runtime to the provider and leaves the application to the customer. That matches the constraint exactly: the team ships code and configuration, and no server patch window belongs to them."
+  correct: "Platform as a service leaves the guest operating system and managed runtime with the provider while the customer deploys the application. The team still maintains its code and application dependencies, but it does not manage the server."
   wrong:
     a: "Infrastructure as a service would satisfy the security team, but it keeps the guest operating system and runtime with the customer, which is the maintenance the team refused."
     b: "Software as a service removes the team's code from the picture, and the security team wants the scheduling logic to stay in house."

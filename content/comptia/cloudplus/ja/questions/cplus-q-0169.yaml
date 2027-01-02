@@ -1,0 +1,40 @@
+id: cplus-q-0169
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: プライベート アプリケーション エンドポイントは、技術者が IP アドレスで接続すると正常に応答します。あるサブネットのユーザーは内部ホスト名で開けません。パケット キャプチャではクライアントが
+  DNS クエリを送信していますが、応答がありません。そのサブネットからリゾルバーへの経路は到達可能です。
+question: チームが最初に調査すべき障害はどれですか？
+options:
+- id: a
+  text: すべてのクライアント端末で、アプリケーション リスナーがループバック アドレスだけにバインドされている。
+- id: b
+  text: サブネットのプライベート IPv4 アドレス範囲が枯渇し、DNS 応答を届けられない。
+- id: c
+  text: DNS リゾルバーまたはその戻り経路が、クライアントの名前解決クエリに応答できていない。
+- id: d
+  text: アプリケーション サーバーが、そのホスト名に古い TLS 暗号スイートを選択している。
+answer:
+- c
+explanation:
+  correct: 名前解決には、リゾルバーがクライアントのクエリに応答する必要があります。IP アドレスへの直接接続は成功し、DNS 応答がないため、アプリケーションを変更する前にリゾルバー サービスと戻り経路を調べます。
+  wrong:
+    a: ホスト名の名前解決で失敗し、IP アドレスへの直接接続は成功しています。ループバック限定のリスナーでは DNS 応答がない理由を説明できません。
+    b: アドレス割り当ての失敗を示す証拠はありません。報告された問題は DNS クエリへの応答がないことです。
+    d: TLS 暗号スイートの不一致は名前解決と接続確立の後に発生します。DNS 応答がないことは説明できません。
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1034
+  title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - introduction resolvers are programs that interface user programs to domain name servers.
+  - preferred name syntax the dns specifications attempt to be as general as possible in the rules mockapetris [page 10] rfc 1034 domain concepts and facilities november 1987 for constructing domain names.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

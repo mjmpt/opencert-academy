@@ -27,12 +27,18 @@ explanation:
     c: "既定ルールは最後に評価され、開いたフローで再評価されることはありません。また受信を拒否する側で、SSH を許可しません。"
     d: "セキュリティ管理者ルールは別の中央統制で、すでに確立した接続とは関係がありません。"
 sources:
-- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
-  title: "Azure network security overview (Microsoft Learn)"
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - "network security group contains network security rules"
-  - "default security rules applied by azure"
+  - network security group to be stateful
+  - existing connections remain uninterrupted
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
+  title: Azure network security overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - network security group contains network security rules
+  - default security rules applied by azure
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

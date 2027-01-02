@@ -82,16 +82,16 @@ The first identity in a new AWS account is the root user, which has complete acc
 |---|---|---|---|
 | Local users | A record on the resource itself | On the host or service | Break-glass accounts, appliances, small isolated systems |
 | Directory-based | A directory the resource can query | In the directory | Staff accounts in one organization |
-| Federation with SAML | A signed assertion from an identity provider | At the provider, never at the resource | Single sign-on across many SaaS products |
-| OpenID Connect | An identity token issued after an OAuth 2.0 flow | At the provider | Modern web and mobile applications |
-| Token-based | A bearer token or API key presented on each call | In the client, or a secret store | Service to service calls, automation |
-| Multifactor | A second factor in addition to a password | On the user's device | Every human sign-in, especially remote |
+| Federation with SAML | A signed assertion from an identity provider | At the provider, never at the resource | Browser-based single sign-on across many SaaS products |
+| OpenID Connect | An identity token issued after an OAuth 2.0 flow | At the provider | Web and mobile applications that need an identity token |
+| Token-based | A bearer token or API key presented on each call | In the client, or a secret store | Service-to-service calls and automation |
+| Multifactor authentication | An additional factor checked during sign-in | On the user's device or another approved factor | Human sign-ins where policy requires it, especially remote access |
 
-Multifactor authentication sits beside these models rather than replacing one. Entra multifactor authentication prompts for a second form of identification during sign-in, drawn from three categories: something the user knows, something the user has, and a biometric such as a fingerprint or face scan. A stolen password alone stops being enough. Entra can prompt users and groups for that extra verification, and conditional access policies narrow when the prompt appears, so a registered corporate device signs in quietly while a personal laptop must present a second factor.
+Multifactor authentication sits beside these identity models rather than replacing one. Entra multifactor authentication prompts for additional verification during sign-in, using methods from categories such as something the user knows, something the user has, or a biometric. A stolen password alone can then be insufficient. Conditional Access policy can apply the prompt under configured conditions. For example, an organization might require a second factor for an unmanaged device while allowing a registered corporate device under a different policy.
 
 ## Federation keeps the password at the provider
 
-Federation means the resource never sees the password. The user authenticates at an identity provider, the provider signs an assertion or issues a token, and the resource accepts it because it trusts that provider. SAML is the older form of that exchange. OpenID Connect is the newer one, built on the OAuth 2.0 flow, and it suits applications that need an identity token.
+Federation means the resource does not receive the user's password during the federated sign-in flow. The user authenticates at an identity provider, which signs an assertion or issues a token that a trusting resource accepts. SAML is an assertion-based federation protocol. OpenID Connect adds an identity layer on top of OAuth 2.0 and is suited to applications that need an identity token.
 
 Microsoft's identity family shows how the boundary moves with the audience. Entra ID serves staff and their apps. External ID handles customers and business guests. Workload ID covers applications, services and containers that need an identity of their own, which is how a GitHub Actions workflow can reach a subscription without a stored secret. The college's pipeline key is exactly that case: the pipeline proves who it is at run time and receives a short-lived credential instead of a key that never expires.
 
@@ -122,7 +122,7 @@ Two operational details matter at 3 a.m. IAM is eventually consistent: a change 
 
 ## Bastion hosts replace the public management port
 
-Azure Bastion is a managed platform service that brokers RDP and SSH sessions to virtual machines inside a virtual network. It connects over TLS on port 443 from the portal or from the native SSH or RDP client on the administrator's computer, and the virtual machines it reaches need no public address, no agent and no extra client software. Because the host has no public address, it is not exposed to port scanning from the internet. The service needs a dedicated subnet in the basic, standard and premium tiers, and the standard and premium tiers add features such as native client connections, shareable links and, at the premium tier, session recording for compliance.
+Azure Bastion is a managed platform service that brokers RDP and SSH sessions to virtual machines inside a virtual network. It connects over TLS on port 443 from the portal or from the native SSH or RDP client on the administrator's computer, and the virtual machines it reaches need no public address, no agent and no extra client software. Because the host has no public address, it is not exposed to port scanning from the internet. Azure Bastion has four SKUs: Developer, Basic, Standard and Premium. Developer uses shared infrastructure and does not require a virtual network. Basic, Standard and Premium require a dedicated AzureBastionSubnet and a public IP address. Premium also supports private-only deployment without a public IP. Standard and Premium add native client connections and shareable links. Premium adds session recording. Choose a SKU against the required connection and deployment features, not as though there were only three tiers.
 
 | Approach | Public address on the host | Credential at the host | Session record |
 |---|---|---|---|
@@ -149,6 +149,43 @@ annual effort at one review per quarter = 20 x 4 = 80 hours
 ```
 
 Twenty hours a quarter is affordable, and it is the reason to reduce assignments before the review rather than during it: a role removed at design time is a row nobody argues about four times a year. The first review found 214 assignments to accounts that had left or changed team.
+
+Treat the disclosed key as an incident. After invalidation, compare the replacement role with observed calls. A 30-day report informs review but cannot prove unseen permissions are unnecessary. Ask the service owner about rare operations before removal.
+
+:::brief Interactive IAM change review
+
+The college's build pipeline used a key that appeared in a repository. Use this simulated decision path to choose the first response and then constrain the replacement identity. Each choice advances to the next decision. The exercise models decisions only. It does not connect to a cloud account or change credentials.
+
+:::
+
+```oca-lab
+{
+  "id": "cplus-iam-access-review",
+  "type": "branch",
+  "title": "Review a disclosed key and its replacement role",
+  "start": "exposed",
+  "nodes": {
+    "exposed": {
+      "prompt": "A pipeline key was committed to a repository and is still valid. What is the first safe response?",
+      "choices": [
+        {"label": "Keep the same key active in a vault and wait for the next scan", "verdict": "error", "outcome": "The secret still works.", "explain": "A vault secures storage, not a credential already disclosed.", "next": "replacement"},
+        {"label": "Revoke or rotate it, update callers, then test the old key", "verdict": "best", "outcome": "Containment is verified.", "explain": "Invalidate it, update callers, and prove the former value fails.", "next": "replacement"},
+        {"label": "Remove the visible line and assume history cleanup revokes the key", "verdict": "error", "outcome": "The credential remains active.", "explain": "Deleting text does not revoke a key or remove all history copies.", "next": "replacement"}
+      ]
+    },
+    "replacement": {
+      "prompt": "The replacement role has 46 actions, but 9 appeared in the last 30 days. How should the team narrow it?",
+      "choices": [
+        {"label": "Keep all 46 actions because the pipeline is trusted and monitored", "verdict": "error", "outcome": "The broad grant remains.", "explain": "Review permissions against task needs, not trust."},
+        {"label": "Remove the other 37 actions now because the report did not observe them", "verdict": "error", "outcome": "A rare task may fail.", "explain": "A 30-day window may miss rare deployment or recovery work."},
+        {"label": "Review the 37 unused actions with the owner, then test a narrower role", "verdict": "best", "outcome": "The role is reduced with evidence.", "explain": "Confirm the gap with the owner, narrow permissions, and test required operations."}
+      ]
+    }
+  }
+}
+```
+
+A vault does not revoke a key.
 
 :::exam-lens Splitting identity questions into three parts
 

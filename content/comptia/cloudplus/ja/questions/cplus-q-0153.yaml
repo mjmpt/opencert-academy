@@ -1,0 +1,38 @@
+id: cplus-q-0153
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  運用チームは、夜間に新しいコンピュート インスタンスが起動し、見慣れないプロセスが動作していることを確認しました。ワークロードの基準値には予定されたバッチ処理がなく、チームはクラウドのデータ ソースとログを分析して疑わしい活動を検出するマネージド サービスを求めています。
+question: >-
+  チームの検出目的に最も適合する対応はどれですか？
+options:
+  - id: a
+    text: "見慣れないプロセスを早く終わらせるため、インスタンスのサイズを大きくする。"
+  - id: b
+    text: "マネージド脅威検出サービスでクラウドのデータ ソースとログを分析し、検出結果を得る。"
+  - id: c
+    text: "インスタンスの課金タグを延長し、ワークロードを予定済みとして分類する。"
+  - id: d
+    text: "証拠を収集する前に、インスタンスへのネットワーク ルートを追加する。"
+answer: [b]
+explanation:
+  correct: "マネージド脅威検出サービスは、クラウドのデータ ソースとログを継続的に分析し、疑わしい活動を特定できます。インスタンスのサイズやタグから活動が正当だと推測せず、検出結果を確認して調査します。"
+  wrong:
+    a: "容量を変更しても、そのプロセスが悪意のあるものか承認済みかは判定できません。"
+    c: "課金タグはメタデータであり、インスタンスやプロセスが承認済みであることを証明しません。"
+    d: "調査前にルーティングを変更すると、検出要件に対応せずに証拠や接続性を変える可能性があります。"
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "amazon guardduty is a threat detection service that continuously monitors, analyzes, and processes aws data sources and logs in your aws environment."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

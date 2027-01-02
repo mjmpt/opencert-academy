@@ -15,7 +15,7 @@ options:
 - id: b
   text: "The claim holds if the load balancer health checks run in each zone."
 - id: c
-  text: "Zones sit inside one region, and resources are not copied to other regions automatically."
+  text: "All zones sit within one region; resources are not copied elsewhere automatically."
 - id: d
   text: "The claim holds if the database uses synchronous replication between zones."
 answer:

@@ -1,0 +1,36 @@
+id: cplus-q-0114
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "地方病院では、地域の契約により機器を直接管理する必要があるため、患者の予約システムを自院の施設に置く必要があります。公開予約ポータルはすでにクラウド プロバイダー上で動作しており、2 つの環境は管理されたプライベート接続でデータを交換しています。"
+question: "この構成を表すデプロイ モデルはどれですか？"
+options:
+  - id: a
+    text: "予約機器を病院が管理するため、プライベート クラウドです。"
+  - id: b
+    text: "医療機関に似た義務があるため、コミュニティ クラウドです。"
+  - id: c
+    text: "患者ポータルにインターネットからアクセスできるため、全体もパブリック クラウドです。"
+  - id: d
+    text: "オンプレミスとパブリック クラウドのリソースを連携するハイブリッド クラウドです。"
+answer: [d]
+explanation:
+  correct: "オンプレミス環境とプロバイダーのクラウド リソースをサービス用に接続して組み合わせています。これはハイブリッド デプロイです。"
+  wrong:
+    a: "予約システムは個別に管理されていても、環境全体にはパブリック クラウドのポータルも含まれます。"
+    b: "複数の組織に似た規制上の義務があるだけでは、組織間でクラウド環境を共有していることにはなりません。"
+    c: "ポータルの一部にインターネットからアクセスできても、連携した構成全体がパブリック クラウドになるわけではありません。"
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "each type provides you with different levels of control, flexibility, and management."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

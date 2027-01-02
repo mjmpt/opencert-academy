@@ -1,0 +1,44 @@
+id: cplus-q-0173
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator can sign in to a cloud console with multifactor authentication and can list deployment
+  resources. A deployment action is denied. The audit record identifies the operator and requested action,
+  and the assigned role contains no permission for that action.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether the identity provider is returning a valid authentication token for the operator.
+- id: b
+  text: Whether the operator's network address is included in the DNS resolver's forwarding rules.
+- id: c
+  text: Whether the deployment service has enough compute capacity in the selected region.
+- id: d
+  text: Whether an appropriate role grants the required action at the narrowest suitable scope.
+answer:
+- d
+explanation:
+  correct: The operator authenticated and can perform other allowed actions. The denied deployment action
+    points to an authorization gap, so inspect the role and scope.
+  wrong:
+    a: The successful console sign-in with MFA indicates authentication completed. The evidence points
+      to missing authorization for one action.
+    b: DNS forwarding does not grant cloud resource permissions, and the prompt records a policy denial.
+    c: Capacity can cause a service deployment failure, but the recorded cause is an absent permission
+      in the assigned role.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: '2027-01-02'
+  expect:
+  - apply least-privilege permissions
+  - regularly review and remove unused users, roles, permissions, policies, and credentials
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

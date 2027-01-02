@@ -1,0 +1,36 @@
+id: cplus-q-0114
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A regional hospital must keep patient scheduling services on its own premises because a local contract requires direct control of the equipment. Its public appointment portal already runs in a provider cloud, and the two environments exchange data over a managed private connection."
+question: "Which deployment model describes the combined environment?"
+options:
+  - id: a
+    text: "A private cloud, because the hospital retains control of its scheduling equipment."
+  - id: b
+    text: "A community cloud, because healthcare organizations share similar obligations."
+  - id: c
+    text: "A public cloud, because the patient portal is reachable from the internet."
+  - id: d
+    text: "A hybrid cloud, because on-premises and public cloud resources work together."
+answer: [d]
+explanation:
+  correct: "The scenario combines an on-premises environment with provider cloud resources connected for the service. That is a hybrid deployment."
+  wrong:
+    a: "The scheduling system may be privately controlled, but the complete environment also includes the public cloud portal."
+    b: "Similar regulatory obligations do not establish that multiple organizations share a cloud environment."
+    c: "Internet reachability of one portal does not make the entire combined deployment public cloud."
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "each type provides you with different levels of control, flexibility, and management."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

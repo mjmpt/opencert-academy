@@ -1,0 +1,45 @@
+id: cplus-q-0141
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  ファイル サービスの夜間バックアップ ジョブは完了と報告されました。ストレージ障害の後に復元テストを行うと、その日の早い時間に変更されたファイルが復元先のディレクトリにありません。ジョブ ログによると、バックアップはその変更より前に完了しており、それ以降の復旧ポイントはありません。
+question: >-
+  復旧ポイントの間隔による欠落に最も直接対処する変更はどれですか？
+options:
+  - id: a
+    text: "スケジュールは変えずに、フル バックアップの保持期間を延ばす。"
+  - id: b
+    text: "既存の夜間バックアップのコピーを別リージョンへ移す。"
+  - id: c
+    text: "日中にも復旧ポイントを追加し、その整合性を検証する。"
+  - id: d
+    text: "ストレージ障害の検出後に、同じ夜間ジョブをもう一度実行する。"
+answer: [c]
+explanation:
+  correct: "最新の復旧ポイントは、失われた変更より前のものです。スケジュールの頻度を上げると、復旧ポイント間のデータ量を減らせます。整合性の確認により、新しい復旧ポイントを利用できるか検証します。"
+  wrong:
+    a: "保持期間を延ばすと古い復旧ポイントは残せますが、失われた変更より後のポイントは作成されません。"
+    b: "別リージョンへのコピーはサイト障害への保護を強化できますが、同じ古いポイントを複製しても時間の欠落は解消しません。"
+    d: "障害の発生後に始めたジョブでは、すでに失われたデータを取得できません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+  - url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+    title: "Backup and recovery (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "recovery point objective (rpo)"
+      - "maximum acceptable amount of data loss"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

@@ -17,21 +17,20 @@ options:
 - id: c
   text: "Ansible。プレイブックが各ホストのログを検索し、要約を出力する。"
 - id: d
-  text: "Docker。イメージがログ ファイルを保ち、新しい行が届くと再起動する。"
+  text: "Docker。新しいログ行が届くたびにログを索引付けし、ダッシュボードで自動的に可視化する。"
 answer:
 - a
 explanation:
-  correct: "ELK スタックはログを集め、検索できる索引に保存し、ダッシュボードで可視化します。OpenSearch と OpenSearch Dashboards は使われる場所で同じ役割を果たし、ドキュメントはデータを探り可視化するダッシュボードを説明します。"
+  correct: Logstash がログを取り込み、Elasticsearch が日時やステータス コードで検索できるように索引を作り、Kibana がエラーの推移をグラフで表示します。
   wrong:
     b: "Terraform は構成ファイルからインフラを作り、版を管理します。アプリケーションのログを索引付けも検索もしません。"
     c: "Ansible はホストを構成します。ホストをまたぐ場当たりの検索は、ログの保持やダッシュボードの方法ではありません。"
     d: "Docker はアプリケーションをコンテナーに包んで動かします。検索できるログ ストアや時間ごとの図は提供しません。"
 sources:
-- url: https://docs.opensearch.org/latest/
-  title: "OpenSearch documentation (OpenSearch)"
+- url: https://aws.amazon.com/what-is/elk-stack/
+  title: What is the ELK Stack? (AWS)
   checked: '2027-01-02'
-  expect:
-  - "explore and visualize your data"
+  expect: ["aggregate logs from all your systems and applications"]
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

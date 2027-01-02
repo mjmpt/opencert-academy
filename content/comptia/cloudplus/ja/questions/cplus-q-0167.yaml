@@ -1,0 +1,38 @@
+id: cplus-q-0167
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Lumen Ferry は GitLab build pipeline を夜間に実行しています。開発者が正午に小さな修正を push しましたが、変更がテストされるのは次の定期実行時です。コード更新の後すぐに自動テストの結果を得たいと考えています。"
+question: "この要件に最も合う pipeline の変更はどれですか？"
+options:
+- id: a
+  text: "開発者に、次回のリリース チケットへ変更のスクリーンショットを添付してもらう。"
+- id: b
+  text: "夜間 runner のサイズを大きくし、定期 pipeline の完了を早める。"
+- id: c
+  text: "夜間スケジュールを維持し、テスト出力を別の dashboard に移してリリース チケットにリンクを記載する。"
+- id: d
+  text: "code push を pipeline の trigger に設定し、更新後にテスト ジョブを実行する。"
+answer: [d]
+explanation:
+  correct: "pipeline は commit を契機に実行できます。code push 後に動くよう設定すれば、夜間スケジュールを待たずに変更後の自動ジョブを開始できます。"
+  wrong:
+    a: "スクリーンショットには見た目を記録できますが、テストを実行したり結果を報告したりしません。"
+    b: "大きな runner は実行開始後の所要時間を短縮する場合がありますが、夜間 pipeline の開始時刻は変わりません。"
+    c: "dashboard に結果を表示できても、出力先を変えるだけでは更新後にテストを起動できません。"
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "each time it's triggered, for example, by a commit"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

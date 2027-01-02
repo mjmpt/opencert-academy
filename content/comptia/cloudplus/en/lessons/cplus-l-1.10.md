@@ -26,6 +26,12 @@ sources:
     expect:
       - "up to 30 minutes per invocation"
       - "you write a handler function"
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+    title: "Understanding the Lambda execution environment lifecycle (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "Lambda can reuse the environment"
+      - "You should not assume that the execution environment will persist indefinitely"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -48,7 +54,7 @@ The pillar groups the work into capabilities: performance requirements, resource
 
 The three compute shapes differ in who owns the operating system and in what the unit of scaling is. A virtual machine gives you a full guest operating system, so you can install anything and you also patch everything. A container shares the host kernel, starts in about a second, and packages the application with its dependencies, so the unit is small and the host still needs maintenance. A serverless function has no server to patch at all: you write a handler, connect a trigger, and the platform runs it.
 
-Lambda's own documentation describes three compute primitives. Event functions run your code when an event or an API call arrives, with no servers to manage, and each call is independent, keeping nothing between invocations. Web functions run an HTTP server and serve concurrent requests per execution environment. MicroVMs give an isolated environment per user or job with a lifespan of up to 8 hours. Event functions allow up to 30 minutes per invocation. Those limits decide placement: a 40 minute photogrammetry run does not fit a 30 minute invocation, so it belongs on a virtual machine or a container, while the job submission and notification steps fit a function.
+Lambda's documentation describes event functions, web functions, and microVMs as different compute primitives. Event functions run code in response to events or API calls. Their execution environments may be reused, but the function must not depend on local state surviving between invocations. Web functions run an HTTP server and serve concurrent requests per execution environment. MicroVMs provide an isolated environment per user or job. AWS documents a 30-minute maximum for event-function invocations and up to 8 hours for microVMs. Those limits decide placement: a 40 minute photogrammetry run does not fit an event-function invocation, so it belongs on a virtual machine or a container, while job submission and notification can fit a function.
 
 | Shape | Start time | State between runs | Scaling unit | Patching |
 |---|---|---|---|---|
@@ -80,15 +86,15 @@ The compute decision and the workflow decision are separate. A workflow can call
 
 ## Storage: IOPS and throughput are different budgets
 
-IOPS counts operations per second. Throughput counts bytes per second. A workload that reads 4 KB records at random is limited by IOPS; a workload that streams 4 MB frames is limited by throughput. The same device can be fast for one and slow for the other, because each operation carries fixed overhead that a large transfer amortizes.
+IOPS counts operations per second. Throughput counts bytes per second. A workload that reads 4 KiB records randomly can be limited by IOPS; a workload that streams 4 MiB frames can be limited by throughput. The same device can perform well for one and poorly for the other, because each operation carries fixed overhead that a large transfer amortizes.
 
 ```text
-random 4 KB reads at 3,000 IOPS
-  = 3,000 x 4 KB per second
-  = 12,000 KB per second
-  = about 11.7 MB per second
+random 4 KiB reads at 3,000 IOPS
+  = 3,000 x 4 KiB per second
+  = 12,000 KiB per second
+  = about 11.7 MiB per second
 
-sequential 1 MB reads at 3,000 IOPS would be 3,000 MB per second,
+sequential 1 MiB reads at 3,000 IOPS would be 3,000 MiB per second,
 which most single volumes cannot deliver, so the limit moves to throughput.
 ```
 

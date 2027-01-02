@@ -1,0 +1,45 @@
+id: cplus-q-0126
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  保険金請求処理会社が、旧式のアプリケーションをクラウド プロバイダーへ移行します。季節的な需要に対応するため、受付と書類処理の各コンポーネントを個別にスケールさせる必要がありますが、現在のモノリスではできません。承認済みの計画では、移行前に各コンポーネントをサービスに分割し、インターフェースを再設計します。
+question: >-
+  承認済みの設計に最も合う移行方法はどれですか？
+options:
+  - id: a
+    text: "どのコンポーネントも移行する前に、アプリケーションを独立したサービスへ再設計する。"
+  - id: b
+    text: "データベースをプロバイダーの互換性あるマネージド サービスへ再プラットフォーム化し、VM ワークロードは小さな変更で移す。"
+  - id: c
+    text: "アプリケーション全体をデータセンターに残し、新しいクラウド レポート ツールへ接続して、データベース ホストの保守はチームで続ける。"
+  - id: d
+    text: "アプリケーションを廃止し、保険金請求処理を手作業に置き換える。"
+answer: [a]
+explanation:
+  correct: "リ・アーキテクトでは、移行先に合わせてアプリケーションを再設計します。承認済みの計画はモノリスを分割し、個別にスケールできるようコンポーネント間のインターフェースを変更します。"
+  wrong:
+    b: "リプラットフォームはアプリケーションを大きく変えずに基盤を変更する方法です。予定されているサービス分割やインターフェースの再設計には当たりません。"
+    c: "アプリケーションをオンプレミスに残しても、承認済みのクラウド移行やモノリスのスケーリング制約には対応できません。"
+    d: "シナリオはアプリケーションの移行と再設計を求めており、廃止や手作業への置き換えではありません。"
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "rehosting, relocating, or replatforming the application"
+      - "the applications that you want to decommission or archive"
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+    title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "microsoft provides an enterprise class availability sla"
+      - "sql server on azure virtual machines allows full control over the database engine"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

@@ -11,7 +11,7 @@ scenario: コミュニティ フォーラムはアップロードされたすべ
 question: 原因に対処する変更はどれですか？
 options:
 - id: a
-  text: API を外し、モデレーターがすべてのアップロードを表示前に読む。
+  text: API を外し、フォーラムに表示する前にモデレーターがすべてのアップロードを目視確認する。
 - id: b
   text: 1 回の要求で送る画像数を増やし、ラベルを平均化させる。
 - id: c
@@ -27,12 +27,17 @@ explanation:
     b: 各画像は自分の内容で採点されます。1 回の要求により多くの画像をまとめても、1 つのラベルの信頼度は上がりません。
     d: ラベルを 1 つだけ返すと、競合するラベルと選択の背景のスコアが隠れます。チームはしきい値を決めたり異議に答えたりする根拠を失います。
 sources:
-- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
-  title: What is Amazon Rekognition (AWS)
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/labels.html
+  title: Detecting objects and concepts (AWS)
   checked: '2027-01-02'
   expect:
-  - along with confidence scores
-  - detect objects, text, unsafe content
+  - percentage score for how much confidence
+  - accuracy of each detected label
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html
+  title: Moderating content (AWS)
+  checked: '2027-01-02'
+  expect:
+  - human moderators can review a much smaller set of content
 review:
   expert:
     by: Hermes Japanese translation AI

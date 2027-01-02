@@ -1,0 +1,38 @@
+id: cplus-q-0166
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a pull request review at Redwood Energy, a developer's branch and the default branch both changed the same deployment setting. The hosting service reports a merge conflict, and the reviewer wants the developer to retain the intended setting from each change before merging."
+question: "What should the developer do next?"
+options:
+- id: a
+  text: "Delete the pull request and force-push the default branch over both sets of changes."
+- id: b
+  text: "Resolve the conflicting content on the branch, review the combined result, then commit and update the pull request."
+- id: c
+  text: "Approve the pull request without editing it, because a merge tool can select the incoming branch's value and keep the default branch's value in a second setting."
+- id: d
+  text: "Create a release tag and ask the reviewer to select which branch should be discarded."
+answer: [b]
+explanation:
+  correct: "A merge conflict means the changes need a deliberate resolution. The developer should reconcile the conflicting content on the working branch, inspect the combined result, and update the pull request for review before merging."
+  wrong:
+    a: "Overwriting the default branch can discard valid work and does not resolve the conflict through review."
+    c: "A merge service cannot infer which of two competing settings reflects the intended configuration. The conflict needs an explicit resolution."
+    d: "A release tag marks a version. It does not resolve conflicting file content or provide a safe choice between branches."
+sources:
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+  title: "About pull requests (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "review changes before merging"
+  - "resolve merge conflicts"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

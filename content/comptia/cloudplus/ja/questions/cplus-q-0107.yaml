@@ -7,32 +7,32 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "Sundial Energy は、TLS 1.3 だけを受け付けるポリシーに公開ロード バランサーを更新しました。ある取引先の計量ゲートウェイは今も TLS 1.2 でネゴシエーションし、静的な RSA 暗号スイートしか提供しません。ゲートウェイは HTTP リクエストが送られる前の TLS ハンドシェイクで失敗し、取引先のログにはハンドシェイク失敗が記録されています。他の取引先は通常どおり接続します。"
+scenario: "Sundial Energy は公開ロード バランサーを TLS 1.3 だけを受け付けるよう更新しました。ある取引先の計量ゲートウェイが対応するのは TLS 1.2 だけです。HTTP リクエストが送られる前の TLS ハンドシェイクで失敗し、取引先のログにはハンドシェイク失敗が記録されています。他の取引先は通常どおり接続します。"
 question: "ハンドシェイク失敗の原因は何ですか？"
 options:
 - id: a
   text: "取引先のゲートウェイのクライアント証明書が失効している。"
 - id: b
-  text: "ポリシー変更のあと、2 つの端点に共通のプロトコル バージョンと暗号スイートがない。"
+  text: "TLS バージョンが重ならず、HTTP の前にハンドシェイクが止まる。"
 - id: c
   text: "ロード バランサーが、取引先のリクエストを 429 応答でスロットリングしている。"
 - id: d
-  text: "取引先の時計がずれており、セッション チケットが期限切れになっている。"
+  text: "取引先の時計がずれて証明書の有効期間チェックに失敗し、TLS ハンドシェイクが拒否された。"
 answer:
 - b
 explanation:
-  correct: "TLS 1.3 は静的な RSA 鍵交換を削除し、TLS 1.2 では使えない暗号スイートを使います。TLS 1.2 の静的な RSA スイートしか提供しないゲートウェイは、TLS 1.3 専用のリスナーと共通点がないため、認証や HTTP の前にハンドシェイクが失敗します。"
+  correct: "端点に共通して対応するプロトコル バージョンがありません。リスナーは TLS 1.3 だけを受け付け、取引先は TLS 1.2 だけを提示するため、TLS のネゴシエーションでバージョンを選べず、HTTP の前にハンドシェイクが止まります。"
   wrong:
-    a: "失効した証明書は、端点がプロトコルと暗号スイートで合意したあとに証明書アラートを生みます。開始時のネゴシエーション失敗ではありません。"
-    c: "スロットリングは接続が成立したあとの HTTP 429 応答です。この失敗は TLS ハンドシェイクの間に起きます。"
-    d: "時計のずれは証明書の有効性チェックに影響しますが、共通のスイートがないため証明書を交換する前にゲートウェイとリスナーは失敗します。"
+    a: "証明書の失効は TLS の証明書処理中に確認されます。端点が TLS のネゴシエーションを始めたあとに起きるため、このバージョン不一致の説明にはなりません。"
+    c: "スロットリングは接続が成立したあとの HTTP 429 応答です。この失敗は TLS のネゴシエーション中に起きます。"
+    d: "時計のずれは証明書の有効性チェックに影響しますが、端点の TLS バージョンが異なるため、このハンドシェイクは先に進めません。"
 sources:
 - url: https://www.rfc-editor.org/rfc/rfc8446
   title: "RFC 8446, The Transport Layer Security Protocol 1.3 (IETF)"
   checked: '2027-01-02'
   expect:
-  - "static rsa and diffie-hellman cipher suites"
-  - "cipher suite concept has been changed"
+  - "clienthello extension can be used to negotiate"
+  - "negotiate the version of TLS to use"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

@@ -320,13 +320,22 @@ func (lib *Library) Check() []Problem {
 		if len(q.Options) < 3 {
 			add(q.Path, "needs at least three options")
 		}
-		if len(q.Answer) == 0 {
+		if q.Withdrawn && !q.SavedAttemptsOnly {
+			add(q.Path, "withdrawn question must be saved-attempts-only")
+		}
+		if q.Withdrawn && len(q.Answer) != 0 {
+			add(q.Path, "withdrawn question must not have an answer")
+		}
+		if !q.Withdrawn && len(q.Answer) == 0 {
 			add(q.Path, "missing answer")
 		}
-		if q.Type == "single" && len(q.Answer) != 1 {
+		if q.Withdrawn && strings.TrimSpace(q.Explanation.Correct) == "" {
+			add(q.Path, "withdrawn question needs a correction explanation")
+		}
+		if !q.Withdrawn && q.Type == "single" && len(q.Answer) != 1 {
 			add(q.Path, "single-answer item has %d answers", len(q.Answer))
 		}
-		if q.Type == "multi" && len(q.Answer) < 2 {
+		if !q.Withdrawn && q.Type == "multi" && len(q.Answer) < 2 {
 			add(q.Path, "multi-answer item needs two or more answers")
 		}
 		if q.Fill() {

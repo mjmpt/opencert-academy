@@ -1,0 +1,46 @@
+id: cplus-q-0115
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "小売業者がチェックアウト API の背後にあるサービスを新しいバージョンに置き換えます。新版は残りのワークロードに展開する前に、本番インスタンスの小規模なグループで試験する必要があります。エラー率が上がれば、チームは現行バージョンにすぐ戻せます。"
+question: "この要件に最も適したデプロイ戦略はどれですか？"
+options:
+  - id: a
+    text: "ローリング デプロイを使い、少数のインスタンス単位で全体を更新する。"
+  - id: b
+    text: "カナリア デプロイを使い、まず少数のインスタンスで新バージョンを試験する。"
+  - id: c
+    text: "インプレース デプロイを使い、変更時間帯に稼働中のバージョンを上書きする。"
+  - id: d
+    text: "ブルーグリーン デプロイを使い、準備済み環境へ全リクエストを一度に切り替える。"
+answer: [b]
+explanation:
+  correct: "カナリア デプロイでは、新バージョンを少数のインスタンスで試験してから残りへ展開します。結果を監視し、必要ならカナリアを取り下げられます。"
+  wrong:
+    a: "ローリング デプロイはインスタンスをバッチ単位で置き換えます。カナリアのように限定したグループで先にリリースを試す方法ではありません。"
+    c: "インプレース変更は稼働中のデプロイを変更する方法で、新版を少数のインスタンスに分けて試すものではありません。"
+    d: "ブルーグリーンでは通常、準備済み環境間でトラフィックを切り替えます。このケースは全環境の一括切り替えではなく、最初に少数のインスタンスで試す要件です。"
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "a deployment provides declarative updates for pods and replicasets ."
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+    title: "Blue/green deployments (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "blue/green deployments can mitigate common risks associated with deploying software, such as downtime and rollback capability."
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you can also use a phased approach, known as a canary deployment, to test a new ami or launch template on a small set of instances before rolling it out to the whole group."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

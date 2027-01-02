@@ -1,0 +1,45 @@
+id: cplus-q-0128
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  トランザクション サービスのデータベース ボリュームには、ピーク時に 6,000 IOPS と 250 MiB/s のスループットが必要です。現在のクラウド ブロック ボリュームは IOPS の目標を満たしますが、スループットは必要値に届きません。プロバイダーでは、ボリューム サイズや IOPS とは別にスループットを設定できます。ワークロードとインスタンスは必要な速度に対応できます。
+question: >-
+  測定された不足に直接対応するプロビジョニング変更はどれですか？
+options:
+  - id: a
+    text: "スループット設定は変更せず、ボリューム サイズだけを増やす。"
+  - id: b
+    text: "ボリュームのプロビジョニング済みスループットを必要値以上に増やす。"
+  - id: c
+    text: "取得コストの低いコールド オブジェクト ストレージ階層へボリュームを移す。"
+  - id: d
+    text: "スループットは必要値未満のまま、IOPS 設定を増やす。"
+answer: [b]
+explanation:
+  correct: "証拠から不足しているのはスループットで、IOPS はすでに目標を満たしています。指定されたプロバイダーではスループットを別にプロビジョニングできるため、その設定を上げ、ボリュームとインスタンスの上限も確認します。"
+  wrong:
+    a: "シナリオではスループットをボリューム サイズとは別に設定します。サイズだけを増やしても設定済みスループットは直接増えません。"
+    c: "オブジェクト アーカイブ階層は、このデータベース ワークロードに必要なブロック ボリュームの性能特性を提供しません。"
+    d: "スループット設定を必要値未満に保ったまま IOPS を増やしても、スループットの制限は解決しません。"
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you provision and pay for iops and throughput separately from storage"
+      - "you can scale performance independently of the volume size"
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+    title: "Performance efficiency pillar (AWS Well-Architected)"
+    checked: '2027-01-02'
+    expect:
+      - "select, configure, and scale the compute options"
+      - "meet your latency and throughput requirements"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

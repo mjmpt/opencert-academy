@@ -1,0 +1,43 @@
+id: cplus-q-0171
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data-processing VM deployment fails its startup health check after a team changes the selected
+  Azure size. The application requires 24 GiB of memory, while the chosen size provides 16 GiB. CPU use
+  is low, and the image and network settings are unchanged.
+question: Which correction addresses the evidence?
+options:
+- id: a
+  text: Select a VM size with at least 24 GiB of memory, then rerun the deployment health check to verify startup.
+- id: b
+  text: Add a second DNS server to the subnet, then retry startup without changing the existing VM size.
+- id: c
+  text: Increase the application startup timeout, keep the current memory allocation, and rerun the health check.
+- id: d
+  text: Change the VM to a larger disk type because disk throughput supplies the missing memory.
+answer:
+- a
+explanation:
+  correct: The selected VM size has less memory than the stated workload requirement. Choose a size with
+    sufficient memory, then verify the deployment again.
+  wrong:
+    b: The prompt reports a memory shortfall, not failed name resolution. A second resolver does not add
+      VM memory.
+    c: A longer timeout cannot supply the memory required by the workload.
+    d: Disk type affects storage characteristics, not the VM's allocated system memory.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview
+  title: Sizes for virtual machines in Azure (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - the 'e' family of vm size series are one of azure's memory-optimized vm instances.
+  - the 'eb' family of vm size series are one of azure's memory-optimized vm instances.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

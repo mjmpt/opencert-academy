@@ -1,0 +1,41 @@
+id: cplus-q-0119
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "3 つの大学が共同で資金を出し、共有研究データ用のクラウド環境を利用します。この環境は各大学に限られ、共通の研究セキュリティ要件があります。各大学はキャンパス ネットワークを個別に維持し、共有環境に接続します。"
+question: "共有環境を最も適切に表すデプロイ モデルはどれですか？"
+options:
+  - id: a
+    text: "1 つの大学とその内部研究チーム専用のプライベート クラウドです。"
+  - id: b
+    text: "大学グループ以外の組織も利用できるパブリック クラウドです。"
+  - id: c
+    text: "各大学が個別に所有して運用するオンプレミス デプロイです。"
+  - id: d
+    text: "共通要件を持つ組織が共有するコミュニティ クラウドです。"
+answer: [d]
+explanation:
+  correct: "コミュニティ クラウドは、共通要件を持つ組織のグループが共有します。シナリオでは、3 大学が共同で資金を出し、利用をその大学に限定しています。"
+  wrong:
+    a: "1 組織専用のプライベート クラウドでは、3 大学が共同利用する環境を表せません。"
+    b: "環境の利用者は指定された機関に限られ、一般や無関係な組織には開放されていません。"
+    c: "各大学はキャンパス ネットワークを維持しますが、共有研究環境はグループで共同利用するクラウド デプロイです。"
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+    checked: '2027-01-02'
+    expect:
+      - "this cloud model is composed of five essential characteristics, three service models, and four deployment models."
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "as cloud computing has grown in popularity, several different models and deployment strategies have emerged to help meet specific needs of different users."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

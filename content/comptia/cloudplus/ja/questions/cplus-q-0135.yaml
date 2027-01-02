@@ -1,0 +1,42 @@
+id: cplus-q-0135
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  ドキュメント アーカイブの使用量が想定より速く増えています。アップロードが失敗する前に
+  容量を拡張できるよう、使用率が 85% を超えた状態が 10 分続いたらアラートが必要です。
+  監視サービスはすでにストレージ使用率メトリックを収集していますが、チームはまだアラートを
+  設定していません。
+question: >-
+  要件を直接満たす可観測性の変更はどれですか？
+options:
+  - id: a
+    text: "使用率が 85% を 10 分超えたらアラートする。"
+  - id: b
+    text: "ログの保持期間を延ばし、毎日終わりにアップロード エラーを検索する。"
+  - id: c
+    text: "各アップロードに分散トレースを追加し、週次レビューで確認する。"
+  - id: d
+    text: "使用率を表示するダッシュボードを作り、毎朝チームが確認する。"
+answer: [a]
+explanation:
+  correct: "メトリック アラームで、必要な期間にわたってストレージ使用率のしきい値を評価し、超過時に担当者へ通知できます。これにより、アップロードが失敗する前に対応する時間を確保できます。"
+  wrong:
+    b: "ログの保持期間を延ばすと収集済みの記録は長く残りますが、毎日の検索では必要なタイミングで通知できません。"
+    c: "トレースは個々のアップロード経路の診断に役立ちますが、要件はストレージ使用率の継続的な超過に対するアラートです。"
+    d: "ダッシュボードにはメトリックが表示されますが、朝の手動確認ではしきい値超過を見逃す可能性があり、要求されたアラートも送信されません。"
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "set up alarms that continuously monitor cloudwatch metrics against user-defined thresholds."
+      - "configure alarms based on the collected data."
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

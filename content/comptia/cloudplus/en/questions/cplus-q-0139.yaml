@@ -1,0 +1,53 @@
+id: cplus-q-0139
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A checkout request crosses an API, an order service, and a payment service. Metrics show
+  higher latency and aggregated logs show errors, but responders cannot tell which service
+  delayed a specific request or where it failed.
+question: >-
+  Which observability change would best help responders follow one request across the services?
+options:
+  - id: a
+    text: "Increase the retention period for the existing aggregated application logs."
+  - id: b
+    text: "Add a dashboard with separate CPU and memory charts for each service."
+  - id: c
+    text: "Create an alert when the overall checkout error rate exceeds its threshold."
+  - id: d
+    text: "Instrument distributed traces with request context propagation and collect the spans from each service."
+answer: [d]
+explanation:
+  correct: "A distributed trace links timed spans for work performed across services. Propagating request context lets responders inspect the path and locate the slow or failing segment for an individual request."
+  wrong:
+    a: "Longer log retention preserves more existing entries, but it does not connect one request's work across the service boundaries."
+    b: "CPU and memory charts can show resource pressure, but they do not reveal the sequence or duration of this request's service calls."
+    c: "An error-rate alert can signal a broader problem, but it does not identify the path or failing span for one request."
+sources:
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "telemetry data such as traces, metrics, and logs"
+      - "the code must emit traces"
+  - url: https://opentelemetry.io/docs/concepts/context-propagation/
+    title: "Context propagation (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "context propagation allows traces to build causal"
+      - "track the full flow of a request across service boundaries"
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "metrics, logs, traces, and events"
+      - "single observability experience"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

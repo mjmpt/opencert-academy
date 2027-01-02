@@ -1,0 +1,39 @@
+id: cplus-q-0158
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "サービス用サブネットではカスタム ネットワーク ACL を使用しています。受信ルールには、198.51.100.0/24 からの TCP を拒否するルール 100 と、同じ範囲からの TCP 443 を許可するルール 200 があります。範囲内のクライアントは HTTPS サービスに接続できませんが、セキュリティ グループでは受信 443 が許可されています。"
+question: "この競合を解消する変更はどれですか？"
+options:
+- id: a
+  text: "セキュリティ グループに同じ TCP 443 許可ルールを、より高い優先度で追加する。"
+- id: b
+  text: "TCP 443 の限定的な許可ルールを、拒否ルールより小さい番号へ移動する。"
+- id: c
+  text: "受信ルールを変更する前に、クライアントの一時ポート用の送信許可ルールを追加する。"
+- id: d
+  text: "ネットワーク ACL を、HTTPS 要求を許可する WAF ルールに置き換える。"
+answer:
+- b
+explanation:
+  correct: "ネットワーク ACL は番号の小さいルールから評価し、最初に一致したルールを適用します。そのため、ルール 100 の拒否がルール 200 の許可より先に適用されます。TCP 443 の限定的な許可を拒否より小さい番号に移し、意図した送信元範囲でテストします。"
+  wrong:
+    a: "サブネット ACL が先にトラフィックを拒否するため、セキュリティ グループの許可ルールを追加しても要求は成功しません。"
+    c: "ここで示されている障害は受信ルールの競合です。送信の一時ポート許可は、別の応答経路の問題に対処します。"
+    d: "WAF は HTTP および HTTPS 要求を検査できますが、サブネット ACL で先に適用された拒否を上書きしません。"
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: "Network ACLs (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "we evaluate the rules in order, starting with the lowest numbered rule"
+  - "if the traffic matches a rule, the rule is applied and we do not evaluate any additional rules"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

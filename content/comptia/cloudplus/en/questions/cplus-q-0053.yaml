@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - must belong to a project
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: Azure quotas overview (Microsoft Learn)
+- url: https://cloud.google.com/billing/docs/how-to/view-linked
+  title: View projects linked to Cloud Billing accounts (Google Cloud)
   checked: '2027-01-02'
   expect:
-  - request quota increases by subscription
+  - linked to one or more projects
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

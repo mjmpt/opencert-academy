@@ -7,11 +7,11 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: Fernwood Pharmacy stopped a test server in March and never restarted it. The compute line dropped off the monthly report, yet the account still shows a charge for the server's disks, and the team assumed stopping the instance preserved everything stored on it.
+scenario: A deployment engineer stops an EBS-backed EC2 instance before a planned week-long maintenance. The instance has an attached EBS data volume and an instance store volume. The engineer expects both volumes to be available after the instance is started again.
 question: Which statement describes what stopping the instance actually did?
 options:
 - id: a
-  text: It ended all charges for the server and preserved both disk types.
+  text: It ended all server charges while preserving both persistent volumes and temporary instance store data.
 - id: b
   text: It ended all charges and deleted the instance permanently.
 - id: c

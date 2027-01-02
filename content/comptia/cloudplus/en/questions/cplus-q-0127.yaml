@@ -1,0 +1,54 @@
+id: cplus-q-0127
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A platform team maintains Terraform configuration for three test environments.
+  A pull request changes the instance count and adds a route. The team requires
+  malformed configuration and unintended resource changes to be caught before
+  the change reaches the shared test account.
+question: >-
+  What should the team do before applying the change?
+options:
+  - id: a
+    text: "Apply the pull request directly, then use the state file to undo any unwanted changes."
+  - id: b
+    text: "Run configuration validation and inspect a plan against the test account before approval."
+  - id: c
+    text: "Copy the state file into version control so reviewers can compare its contents with the configuration."
+  - id: d
+    text: "Make the route change manually in each environment, then update the template after deployment."
+answer: [b]
+explanation:
+  correct: "Validation can catch malformed configuration, and a plan previews proposed resource changes against the target environment. Reviewing both before apply helps the team detect an unintended replacement or route change while keeping the configuration versioned and repeatable."
+  wrong:
+    a: "Applying first exposes the shared account to the unreviewed change. State records resource bindings and is not a general undo mechanism for unwanted changes."
+    c: "The state file is not the configuration source for review and may contain sensitive values. Keep the declared change in version control and use a plan for review."
+    d: "Manual changes in each environment bypass the versioned configuration and can leave the environments inconsistent."
+sources:
+  - url: https://developer.hashicorp.com/terraform/language/state
+    title: "State (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "the primary purpose of terraform state is to store bindings"
+      - "we recommend storing state in hcp terraform or a remote backend"
+  - url: https://developer.hashicorp.com/terraform/cli/commands/plan
+    title: "terraform plan command reference (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "understand plan output"
+      - "will be updated in-place"
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "build, change, and version cloud and on-prem resources"
+      - "human-readable configuration files that you can version, reuse, and share"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

@@ -1,0 +1,47 @@
+id: cplus-q-0110
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Aster Biomed runs a containerized report worker that writes intermediate
+  results to its writable container layer. When the orchestrator replaces a
+  failed container on another node, the report files are gone. The team needs
+  the data to remain available to a replacement container.
+question: >
+  Which change addresses the data-lifecycle requirement?
+options:
+  - id: a
+    text: "Increase the container memory limit so the writable layer can hold more report files."
+  - id: b
+    text: "Mount persistent storage for the report files and attach it to the replacement container."
+  - id: c
+    text: "Store another copy in the container image and rebuild the image after each report run."
+  - id: d
+    text: "Keep the container on its current node and disable automatic replacement after a failure."
+answer: [b]
+explanation:
+  correct: "A container's writable layer is tied to that container. Persistent storage provides a separate data lifecycle that can be presented to a replacement container, subject to the storage system's attachment and access rules."
+  wrong:
+    a: "More memory does not make files in the container's writable layer survive replacement."
+    c: "An image is a template for creating containers, not a practical destination for changing report output."
+    d: "Disabling replacement reduces recovery capability and still does not make the container layer durable."
+sources:
+  - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "types of persistent volumes"
+      - "persistent volumes"
+  - url: https://docs.docker.com/get-started/docker-overview/
+    title: "Docker overview (Docker Docs)"
+    checked: '2027-01-02'
+    expect:
+      - "this guide explains what a container is, what an image is, and where images come from"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

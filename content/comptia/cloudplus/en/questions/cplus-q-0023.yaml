@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The platform spreads machines across the fault domains available to the set, so six machines over three domains puts two in each. A single domain loss leaves four machines running. Planned maintenance works through update domains one at a time, which is why the set keeps a machine answering while another restarts."
+  correct: "The platform places the set's VMs across the fault domains available to it, so six VMs across three domains gives two per domain. Losing one domain removes two VMs, leaving four. Planned maintenance proceeds one update domain at a time. That placement supports resilience, but the application still needs its own health and availability design."
   wrong:
     b: "Fault domains divide the set rather than gathering it. Six machines in one domain would make that domain a single point of failure."
     c: "Three machines per domain would need nine machines in total. Maintenance also restarts a single update domain at a time, not two."

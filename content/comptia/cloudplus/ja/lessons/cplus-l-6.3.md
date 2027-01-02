@@ -64,8 +64,8 @@ GitHub の secret scanning は、シークレットが使われる前に保護�
 露出の計算が、ローテーションを先にする理由を示します:
 
 ```text
-commit_date = 2027-01-03
-detection_date = 2027-03-14
+commit_date = 2026-01-03
+detection_date = 2026-03-14
 exposure_days = (31-3) + 28 + 14
               = 28 + 28 + 14
               = 70 days

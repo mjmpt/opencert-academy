@@ -11,7 +11,7 @@ scenario: 丘のぶどう園は、農場事務所から最大 4 km 離れた段�
 question: プローブに合う接続設計はどれですか？
 options:
 - id: a
-  text: 各プローブから 1 分ごとに HTTPS。要求と応答がステートレスだから。
+  text: 各プローブから 1 分ごとに HTTPS。要求のたびに接続し直せば、スリープ中の無線を保つ必要がないため。
 - id: b
   text: AWS IoT Core for LoRaWAN を使う LoRaWAN。無線が長距離で低電力だから。
 - id: c
@@ -23,16 +23,15 @@ answer:
 explanation:
   correct: 数年もつコイン電池、4 km の到達距離、1 時間に 1 つの小さな測定値は、低電力広域無線を表します。LoRaWAN はその制約に合い、AWS IoT Core for LoRaWAN が無線機器とゲートウェイを接続して管理するので、独自のサーバー コードを設計から外せます。
   wrong:
-    a: 1 分ごとの要求は無線を絶えず起こし、電池を消耗させます。HTTPS は、1 時間ごとの測定の間に眠る機器にも向きません。
-    c: MQTT は信頼できる回線と商用電源を持つ機器に合います。TLS セッションを保ち、数 km の地形を越えて再接続するのは、3 年もつコイン電池の設計ではありません。
-    d: 携帯電話モデムは 1 回の送信に低電力無線よりはるかに多くの電力を消費します。40 本分の契約とアンテナも請求に載ります。
+    a: 1 分間隔に合わせるには HTTPS で頻繁に送信する必要があり、1 時間ごとの報告スケジュールと電池寿命の目標に合いません。
+    c: MQTT は要件にある長距離・低電力の無線リンクを提供しません。接続を維持しても、その無線リンクの要件はなくなりません。
+    d: 携帯電話モデムは各プローブ地点で利用可能な携帯網に依存します。このシナリオが求めているのは、農場事務所まで届く低電力広域リンクです。
 sources:
-- url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
-  title: What is AWS IoT (AWS)
+- url: https://docs.aws.amazon.com/iot-wireless/latest/developerguide/what-is-iot-wireless.html
+  title: What is AWS IoT Wireless? (AWS)
   checked: '2027-01-02'
   expect:
-  - aws iot core for lorawan
-  - publish and subscribe to messages
+  - these wireless devices use the low power wide area networking (lpwan) communication protocol
 review:
   expert:
     by: Hermes Japanese translation AI

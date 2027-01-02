@@ -27,6 +27,18 @@ sources:
     expect:
       - "a catalog of security and privacy controls"
       - "supports organizations using the privacy controls"
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+    title: "SOC 2 Type 2 (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["operating effectively over a specified time period"]
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+    title: "ISO/IEC 27001 (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["formally specifies an information security management system"]
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-csa-star-attestation
+    title: "CSA STAR Attestation (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["independent third-party assessments such as csa star attestation"]
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -47,7 +59,7 @@ status: published
 
 所在は技術的な質問で、エンジニアが変えられるものです。バイトが保存される場所で、プライマリ リージョン、レプリカ、バックアップ、スナップショット、ログ、メタデータ、サポート アクセスに使う経路を含みます。規制当局は所在のルールを課しました。侵害は法的な理論ではなく、レプリケーションの既定でした。
 
-| 質問 | 決めること | 答えが住む場所 | 変えられる人 |
+| 質問 | 決めること | 確認資料の主な所在 | 変更を担当する人 |
 |---|---|---|---|
 | 所有 | 誰が記録をエクスポート、削除、開示できるか | 契約とデータ処理条項 | 調達と弁護士 |
 | 主権 | どの法体系がデータに及ぶか | プロバイダーの構造、再委託先、契約条項 | 弁護士とプロバイダーとの交渉 |
@@ -101,14 +113,14 @@ copies after the primary database is deleted = 280
 
 標準は、誰が証拠を作るか、何を覆うかが異なります。PCI セキュリティ標準評議会が発行する PCI DSS は、支払いアカウント データを守るために書かれた技術的および運用上の要件の基準です。対象は、カード会員データを保存、処理、送信する事業体、またはそれを保持する環境のセキュリティに影響し得る事業体で、加盟店、処理事業者、アクワイアラー、イシュアー、サービス プロバイダーを含みます。
 
-SOC 2 は、トラスト サービス基準に対するプロバイダーの統制について、明示した期間とシステムに関する独立した会計士の報告です。ISO 27001 はマネジメント システムの標準で、認定機関からの証明書はプロバイダーのマネジメント システムが適合していると言います。クラウド セキュリティ アライアンスは非営利組織で、クラウド コントロール マトリックス、合意に基づく評価質問票、プロバイダーが評価を載せる STAR レジストリを発行します。レジストリには 2,500 を超える登録があり、各登録のレベルが重要です。NIST SP 800-53 は、組織が選び調整する統制のカタログです。
+SOC 2 Type 2 は、明示した期間とシステムについて、プロバイダーの統制をトラスト サービス基準に照らして独立した CPA が検証した報告です。ISO/IEC 27001 はマネジメント システムの標準で、認証機関が発行する証明書はプロバイダーのマネジメント システムの適合を示します。クラウド セキュリティ アライアンスは、Cloud Controls Matrix と Consensus Assessments Initiative Questionnaire を公開する非営利組織です。STAR プログラムには Level 1 の自己評価と、認証または証明を含む Level 2 の第三者評価があります。公開レジストリには評価が掲載されるため、個別の登録とレベルを確認します。NIST SP 800-53 は、組織が選び調整する統制のカタログです。
 
 | 標準 | 何であるか | 生む証拠 | 証明しないもの |
 |---|---|---|---|
-| PCI DSS | 支払いアカウント データの要件基準 | 資格を持つ評価者か社内評価者による評価、および外部スキャン | 無関係なシステムや自社アプリケーション コードが安全であること |
-| SOC 2 | 期間についての独立した統制の報告 | 範囲と期間を明示した会計士の報告 | プロバイダーの他のサービスや自社の設定が対象に含まれること |
-| ISO 27001 | マネジメント システムの標準 | 認定機関からの証明書 | 特定の統制が自分の必要どおりに働くこと |
-| CSA STAR | 評価レベル付きのレジストリ登録 | プロバイダーが公開する自己評価または監査結果 | 登録を読まないと分からない到達レベル |
+| PCI DSS | 支払いアカウント データの要件基準 | 適用される検証経路で求められる評価証拠と外部スキャン | 無関係なシステムや自社アプリケーション コードが安全であること |
+| SOC 2 | 独立した CPA による、期間を明示したサービス組織の統制に関する報告 | 対象範囲と期間を記した CPA の報告 | プロバイダーの他のサービスや自社の設定が対象に含まれること |
+| ISO/IEC 27001 | マネジメント システムの標準 | 認証機関が発行する証明書 | 特定の統制が必要どおりに機能すること |
+| CSA STAR | 評価レベルを持つクラウド セキュリティ保証プログラム | Level 1 の自己評価、または Level 2 の第三者評価の登録 | すべての登録サービスが同じ評価範囲やレベルであること |
 | NIST SP 800-53 | 選択可能な統制のカタログ | 評価を受けられる調整済みの統制基準 | それ自体での認証 |
 
 NIST は SP 800-53 と ISO/IEC 27001:2022、NIST サイバーセキュリティ フレームワークの間の対応表を公開し、こうした対応付けは常に 1 対 1 ではなく、同等性を仮定すべきでないと注意しています。その注意は表のすべての行に当てはまる正しい直観です。対応表は監査人との会話の出発点で、監査人が求めた評価の代わりには決してなりません。

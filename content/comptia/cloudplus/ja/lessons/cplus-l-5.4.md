@@ -31,7 +31,35 @@ sources:
     checked: 2027-01-02
     expect:
       - "jenkins is a highly extensible product whose functionality can be extended through the installation of plugins."
-      - "there are also tutorials geared to developers who want to orchestrate and automate building their project in jenkins using pipeline and view the results with the pipeline graph view plugin."
+  - url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+    title: "What is Git (Git SCM)"
+    checked: 2027-01-02
+    expect:
+      - "a series of snapshots of a miniature filesystem"
+  - url: https://docs.github.com/en/actions/get-started/understand-github-actions
+    title: "Understanding GitHub Actions (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "continuous integration and continuous delivery (ci/cd) platform"
+      - "a workflow is a configurable automated process"
+  - url: https://docs.docker.com/learn/content/what-is-a-container/
+    title: "What is a container? (Docker Docs)"
+    checked: 2027-01-02
+    expect:
+      - "a container is an ordinary process on your computer"
+      - "a registry, a repository, and a tag"
+  - url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+    title: "Overview (Kubernetes)"
+    checked: 2027-01-02
+    expect:
+      - "platform for managing containerized workloads and services"
+      - "takes care of scaling and failover"
+  - url: https://grafana.com/docs/grafana/latest/introduction/
+    title: "About Grafana (Grafana)"
+    checked: 2027-01-02
+    expect:
+      - "query, visualize, alert on, and explore your metrics, logs, and traces"
+      - "wherever they are stored"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -48,9 +76,9 @@ Harlan 水道局は、表計算の 9 つのツールで顧客請求ポータル�
 
 Git は何が変わったかの記録です。スナップショットを親へのポインター、作者、メッセージ、時刻とともに保存し、ブランチは主線を離れて作業するポインターです。Git が請求アプリのソース、パイプライン定義、他のツールが読む設定ファイルを持ちます。Git を外すとポータルは止まりませんが、履歴とレビューの記録が消え、他のツールの前提が崩れます。
 
-Jenkins は自動化サーバーです。コードをチェックアウトし、ビルドし、テストし、結果を公開するパイプライン ジョブを動かします。ドキュメントは、プラグインで機能が伸びる拡張性の高い製品と述べます。プラグインは強みであり保守の費用です。コントローラーはほとんど何とでも統合でき、各プラグインは更新とパッチの部品です。Jenkins を残すチームは通常、オンプレミスのジョブ、古いビルド論理、ホスト版のないプラグインのためです。
+Jenkins は自動化サーバーです。コードをチェックアウトし、ビルドし、テストし、結果を公開するパイプライン ジョブを動かします。プラグイン システムで機能を拡張できますが、導入したプラグインごとに保守と更新の対象が増えます。その柔軟性や既存の統合が、Jenkins を自分たちで運用する負担に見合うかをチームが判断します。
 
-GitHub Actions は、GitHub 上のリポジトリで同じ役割を果たす CI/CD のホスト版です。ワークフローはリポジトリ内で定義し、ジョブはホストまたはセルフホストのランナーで動き、サービスがスケジュールを扱います。チームは両方を使えます。データセンターの従来のパイプラインに Jenkins、新しいサービスに GitHub Actions という分け方で、水道局も同じです。
+GitHub Actions は、リポジトリのワークフローを自動化する CI/CD プラットフォームです。ワークフローは YAML で定義し、プッシュやプル リクエストなどのイベント、スケジュール、手動実行で動かせます。ジョブは GitHub ホストまたはセルフホストのランナーで動きます。Jenkins と同じビルドやテスト作業を担えますが、単に Jenkins をホスト型にしたものではありません。水道局の例のように、データセンターの従来パイプラインに Jenkins、新しいサービスに GitHub Actions を併用できます。
 
 ## Ansible による構成管理
 
@@ -107,7 +135,7 @@ Grafana はメトリクスや他の時系列のダッシュボード層です。
 | ツール | 分類 | 担う役割 | 出力 |
 |---|---|---|
 | Git | バージョン管理 | コードと設定のスナップショット、ブランチ、履歴を記録 | リポジトリの履歴 |
-| GitHub Actions | ホスト版の CI/CD | プッシュとプル リクエストで、ホストまたはセルフホストのランナーがワークフローを実行 | ビルドとテストの結果 |
+| GitHub Actions | CI/CD プラットフォーム | 設定したリポジトリ イベント、スケジュール、または手動実行で、ホストまたはセルフホストのランナーがワークフローを実行 | ビルドとテストの結果 |
 | Jenkins | 自動化サーバー | 統合用のプラグインとともにパイプライン ジョブを実行 | ビルドとテストの結果 |
 | Ansible | 構成管理 | 宣言した状態を既存のホストへ適用 | 構成されたホスト |
 | Terraform | コードとしてのインフラ | 設定ファイルからクラウドとオンプレのリソースを作り変える | 管理されたインフラと状態 |

@@ -1,0 +1,38 @@
+id: cplus-q-0166
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Redwood Energy の pull request レビュー中に、開発者のブランチと default branch の両方で同じデプロイ設定が変更されました。ホスティング サービスは merge conflict を報告しています。レビュー担当者は、マージ前に両方の変更で意図された設定を残すよう求めています。"
+question: "開発者は次に何をすべきですか？"
+options:
+- id: a
+  text: "pull request を削除し、両方の変更を default branch への force push で上書きする。"
+- id: b
+  text: "ブランチ上で競合内容を解決し、統合後の結果を確認してからコミットし、pull request を更新する。"
+- id: c
+  text: "merge tool が incoming branch の値を選択し、default branch の値も別の設定項目に残せるため、ファイルを編集せず pull request を承認する。"
+- id: d
+  text: "release tag を作成し、どちらのブランチを破棄するかレビュー担当者に選んでもらう。"
+answer: [b]
+explanation:
+  correct: "merge conflict は、変更を意図的に解決する必要があることを示します。開発者は作業ブランチ上で競合内容を調整し、統合後の結果を確認して、マージ前のレビュー用に pull request を更新します。"
+  wrong:
+    a: "default branch を上書きすると有効な作業を失うおそれがあり、レビューを通じた競合解決にもなりません。"
+    c: "マージ サービスは、競合する設定のどちらが意図されたものか判断できません。明示的な解決が必要です。"
+    d: "release tag はバージョンを示します。ファイル内容の競合を解決したり、安全なブランチ選択を行ったりするものではありません。"
+sources:
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+  title: "About pull requests (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "review changes before merging"
+  - "resolve merge conflicts"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

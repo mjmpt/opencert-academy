@@ -21,18 +21,18 @@ options:
 answer:
 - a
 explanation:
-  correct: "イベント履歴はすべてのアカウントに付いており、リージョンごとに管理イベントの閲覧可能で検索可能な不変のログを 90 日分持ちます。それより古いイベントには証跡かレイク ストアが必要で、このアカウントにはどちらも設定されていません。"
+  correct: "イベント履歴は既定で有効になり、リージョンごとの管理イベントを閲覧、検索できる不変のログとして 90 日間保持します。データ イベントは表示しません。それより古い活動や継続的な記録には、Trail またはイベント データ ストアを設定し、対象範囲と保持期間を確認します。"
   wrong:
     b: "30 日はイベント履歴の期間ではありません。またデータ イベントは別の区分で量が多く、イベント履歴には既定では含まれません。"
     c: "複数年の保持は、料金オプションを選んだレイクのイベント データ ストアから得られるもので、組み込みの履歴からは得られません。"
     d: "イベント履歴の期間は 90 日で固定です。無制限の記録は保ちません。"
 sources:
-- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
-  title: "What is AWS CloudTrail (AWS)"
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+  title: Working with CloudTrail event history (AWS)
   checked: '2027-01-02'
   expect:
-  - "past 90 days of management events"
-  - "viewable, searchable, downloadable, and immutable record"
+  - past 90 days of management events
+  - immutable record of the past 90 days of management events
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

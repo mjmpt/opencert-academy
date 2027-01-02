@@ -14,6 +14,13 @@ sources:
     expect:
       - "what a container is, what an image is"
       - "where images come from"
+  - url: https://docs.docker.com/engine/network/port-publishing/
+    title: "Port publishing and mapping (Docker Docs)"
+    checked: 2027-01-02
+    expect:
+      - "publishing container ports is insecure by default"
+      - "only the docker host can access the published container port"
+      - "map port 8080 on the docker host to tcp port 80"
   - url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
     title: "Persistent Volumes (Kubernetes)"
     checked: 2027-01-02
@@ -54,19 +61,51 @@ An image is the read-only package a container starts from: operating system file
 
 Each container has its own network namespace, so a web server listening on port 80 inside the container is not reachable on port 80 of the host by default. Port mapping publishes one host port to one container port. The host forwards connections it receives on the published port to the container port.
 
+Each row describes a different boundary. `127.0.0.1:8080:80` binds the published host port to the IPv4 loopback interface, so a remote host cannot reach it through that binding. By contrast, `8080:80` publishes on all host addresses by default and can expose the service beyond the host. A firewall may still block or allow packets, but it does not change which host address Docker bound. Binding to loopback is not a substitute for checking firewall rules, cloud security groups, or any separate proxy.
+
+Use the local simulation to compare the safe bind with the broader publish. It does not start Docker or change a host firewall.
+
+```oca-lab
+{
+  "id": "cloudplus-l16-docker-loopback",
+  "type": "terminal",
+  "title": "Publish a container port only to the local host",
+  "prompt": "A developer needs local browser access to the container's port 80 on host port 8080. Publish the port only on IPv4 loopback.",
+  "trademark": "Local simulated Docker command based on Docker documentation. Docker is a trademark of Docker, Inc. OpenCert Academy is not affiliated with or endorsed by Docker, Inc.",
+  "promptText": "docker$",
+  "hostTitle": "Simulated Docker shell",
+  "inputLabel": "Command",
+  "placeholder": "Enter the docker run command",
+  "welcome": "Simulated shell only. No container is started and no host firewall is changed.",
+  "envBadge": "Local simulation",
+  "tasks": [
+    {
+      "id": "bind-loopback",
+      "prompt": "Run nginx with host port 8080 bound only to 127.0.0.1 and mapped to container port 80.",
+      "hint": "docker run --rm --name site -p 127.0.0.1:8080:80 nginx:stable",
+      "accept": ["^docker run --rm --name site -p 127\\.0\\.0\\.1:8080:80 nginx:stable$"],
+      "output": "SIMULATED: site listens on container port 80. Docker publishes host 127.0.0.1:8080 to that port. Remote interfaces are not bound.",
+      "success": "The command binds the host side to IPv4 loopback. This limits reachability through this published port, but does not replace checking other firewall and proxy paths.",
+      "diagnostics": [
+        {
+          "match": "^docker run --rm --name site -p 8080:80 nginx:stable$",
+          "why": "Without a host IP, Docker publishes on all host addresses by default. Bind 127.0.0.1 explicitly for host-only access."
+        }
+      ]
+    }
+  ]
+}
 ```
-docker run -d --name site -p 8080:80 -v site-uploads:/var/lib/site site:2027.01
-# host 8080  ->  container 80   (the process listens on 80 inside)
-# curl http://localhost:8080/   reaches that process
-```
+
+The simulation does not establish that a real firewall is correctly configured. It teaches the Docker binding only. Verify the actual host's publish settings and packet filters before exposing a service.
 
 Read the pair left to right: host port first, container port second. The common mistake is to reverse them, or to map 8080:8080 when the image listens on 80. In an orchestrator the same idea appears as containerPort in the pod spec plus a Service that gives the pod a stable address. A Service gets its own cluster IP and DNS name, so other pods call a name instead of an address.
 
 | Traffic source | Port mapping | What changes |
 |---|---|---|
-| Same host, testing | 8080:80 | Nothing outside the host is exposed |
-| Host port already in use | 8081:80 | The container port stays 80 |
-| Load balancer in front | 443:8443 | TLS ends at the balancer |
+| Same host, testing | `127.0.0.1:8080:80` | Published port binds to IPv4 loopback |
+| All host interfaces | `8080:80` | Can be reachable beyond the host, subject to network filters |
+| Host port already in use | `127.0.0.1:8081:80` | The container port stays 80 |
 | Orchestrator Service | containerPort 80 | Callers use the Service name |
 
 ## Ephemeral by default, persistent on purpose
@@ -75,7 +114,7 @@ Container storage falls into two camps. The writable layer is ephemeral: it belo
 
 Docker gives two ways to put data outside the container: a named volume that Docker manages, and a bind mount that maps a host path into the container. Kubernetes goes further with two API objects. A PersistentVolume represents storage in the cluster with a lifecycle of its own, independent of any pod that uses it. A PersistentVolumeClaim is a request for storage with a size and an access mode; the control plane binds the claim to a matching volume one to one.
 
-That binding has consequences worth knowing. A claim stays unbound until a volume that satisfies it exists, so a cluster holding only 50Gi volumes will not satisfy a claim for 100Gi. Access modes matter as much as size: ReadWriteOnce, ReadOnlyMany, ReadWriteMany, and ReadWriteOncePod describe how many nodes or pods may mount the volume. When a claim is deleted, the volume's reclaim policy decides whether the data is kept for manual cleanup, deleted, or recycled, though Kubernetes marks the recycle policy deprecated in favor of dynamic provisioning. A team that treats a claim as disposable can lose a database that way.
+That binding has consequences worth knowing. A claim stays unbound until a volume that satisfies it exists, so a cluster holding only 50Gi volumes will not satisfy a claim for 100Gi. Access modes matter as much as size: ReadWriteOnce permits read-write mounting by one node and can be used by multiple pods on that node; ReadOnlyMany and ReadWriteMany describe multi-node modes when the storage supports them; ReadWriteOncePod restricts mounting to one pod. Access modes primarily define matching and mount constraints, not a universal guarantee of concurrent write safety. A team that treats a claim as disposable can lose a database when its reclaim policy deletes the backing storage.
 
 | Storage option | Survives container restart | Survives pod replacement | Typical content |
 |---|---|---|---|
@@ -87,7 +126,7 @@ That binding has consequences worth knowing. A claim stays unbound until a volum
 
 A stand-alone container is managed by hand: one docker run per instance, a script to restart it, and a person to notice when it died. That is acceptable for a build agent or a single internal tool. It stops being acceptable when several copies must run, when a release must not drop requests, and when a host failure must not take the service down.
 
-Kubernetes describes the desired state in a Deployment. The Deployment owns ReplicaSets, the ReplicaSets own pods, and a controller moves the real state toward the declared one. A rolling update replaces pods gradually: the new ReplicaSet scales up while the old one scales down, so the service keeps answering. The old ReplicaSet stays in the history, which is what makes a rollback a revision change rather than a rebuild.
+Kubernetes describes the desired state in a Deployment. The Deployment owns ReplicaSets, the ReplicaSets own pods, and a controller moves the real state toward the declared one. A rolling update replaces pods gradually. The new ReplicaSet scales up while the old one scales down. Whether the service keeps answering depends on readiness checks, available capacity, and rollout settings such as maxUnavailable. The old ReplicaSet stays in the history, which can make rollback a revision change rather than a rebuild.
 
 ```yaml
 apiVersion: apps/v1
@@ -117,7 +156,7 @@ spec:
             claimName: site-uploads
 ```
 
-Three replicas here means three pods, each with its own writable layer, all mounting the same claim. Note what the Deployment does not do: it does not make an application stateless, and it does not choose storage. Both remain design decisions.
+Three replicas here means three pods, each with its own writable layer. This example does not specify the claim's access mode or storage implementation. One shared claim can be mounted by multiple pods only when the volume's mode and driver support the placement. ReadWriteOnce allows multiple pods on the same node, not arbitrary multi-node mounting. If replicas can land on different nodes, use storage with a supported shared access mode or give each pod its own claim, for example through a StatefulSet. The Deployment itself does not make an application stateless or choose durable storage.
 
 ## Registries, repositories and tags
 

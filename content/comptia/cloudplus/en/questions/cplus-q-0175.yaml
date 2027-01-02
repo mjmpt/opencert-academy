@@ -1,0 +1,36 @@
+id: cplus-q-0175
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Northline Parts' order portal resolves `api.northline.example` to an address from last week's retired endpoint. The authoritative DNS record now points to the replacement service, and direct requests to that address succeed. Two laptops on the same VLAN resolve the current address, while the portal host continues returning the old one after its DNS server is changed."
+question: "Which check best isolates the remaining fault?"
+options:
+  - id: a
+    text: "Inspect the portal host's resolver cache, clear the stale entry, then verify the current address."
+  - id: b
+    text: "Increase the VLAN address pool because a full DHCP scope can preserve an old DNS answer."
+  - id: c
+    text: "Add a default route on the portal host because routing selects which address its resolver returns."
+  - id: d
+    text: "Replace the authoritative record because the successful direct request proves it still names the retired endpoint."
+answer: [a]
+explanation:
+  correct: "Only the portal host keeps the old answer, while peer clients and the authoritative record show the replacement. Check that host's resolver cache, clear the stale result, and query again."
+  wrong:
+    b: "DHCP scope capacity affects address assignment, not the contents of a DNS answer already returned to one host."
+    c: "A route affects packet forwarding after address resolution. It does not choose the address returned by the resolver."
+    d: "The authoritative record already identifies the replacement, and direct access to that address succeeds. Replacing it again would not clear the host's stale cached answer."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1034
+    title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+    checked: '2027-01-02'
+    expect:
+      - "resolvers are programs"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

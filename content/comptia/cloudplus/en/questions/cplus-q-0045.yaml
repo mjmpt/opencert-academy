@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Rehost, because no application code is rewritten before or during the move"
 - id: b
-  text: "Replatform, because the move adopts a managed service with a small configuration change"
+  text: "Replatform, because adopting a managed service is a small deliberate change"
 - id: c
   text: "Refactor, because the reporting workload is redesigned for the target platform"
 - id: d

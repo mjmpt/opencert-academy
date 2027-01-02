@@ -1,0 +1,43 @@
+id: cplus-q-0113
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >
+  公立大学は学生向けアプリケーションのデータベースを Azure へ移行します。アプリケーションには SQL Server との互換性が必要です。運用チームは定期的なデータベース バックアップとメンテナンスを Microsoft に任せたいと考えています。ゲスト OS へのアクセスや独自のデータベース エンジン設定は必要ありません。
+question: >
+  要件に最も合うデプロイ オプションはどれですか？
+options:
+  - id: a
+    text: "Azure 仮想マシンで SQL Server を実行し、データベース バックアップを大学の管理対象にする。"
+  - id: b
+    text: "仮想マシン上で自己管理データベースを使い、独自のバックアップ スクリプトとメンテナンス予定を設定する。"
+  - id: c
+    text: "フル マネージドの Azure SQL Database を使い、必要なアプリケーション互換性を確認する。"
+  - id: d
+    text: "データベースをオンプレミスに残し、プライベート ネットワーク接続でアプリケーションにつなぐ。"
+answer: [c]
+explanation:
+  correct: "Azure SQL Database は、バックアップと一般的なメンテナンス機能を備えたフル マネージド データベース サービスです。移行前に、選択する Azure SQL のデプロイ オプションでアプリケーション互換性を確認します。"
+  wrong:
+    a: "Azure 仮想マシン上の SQL Server では、エンジンと OS をより細かく制御できますが、大学側の運用作業が増えます。"
+    b: "自己管理データベースと独自スクリプトでは、バックアップとメンテナンスを大学が担当するため、希望に合いません。"
+    d: "オンプレミスのデータベースなら既存の配置を維持できますが、Azure のマネージド サービスへ移す要件を満たしません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+    title: "What is Azure SQL Database (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "fully managed service"
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+    title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "full control over the database engine"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

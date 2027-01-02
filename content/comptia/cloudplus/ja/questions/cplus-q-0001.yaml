@@ -15,13 +15,13 @@ options:
 - id: b
   text: "Software as a Service です。ベンダーが完成した運行計画製品を提供して管理するからです。"
 - id: c
-  text: "Platform as a Service です。プロバイダーが OS とランタイムを運用し、チームはコードを出荷するからです。"
+  text: "Platform as a Service です。OS とランタイムはプロバイダーが運用し、チームはコードをデプロイします。"
 - id: d
   text: "Function as a Service です。各実行要求が短命のインスタンスを起動し、呼び出しごとに課金されるからです。"
 answer:
 - c
 explanation:
-  correct: "Platform as a Service は、ゲスト オペレーティング システムとランタイムをプロバイダーに渡し、アプリケーションを顧客に残します。制約にそのまま合います。チームはコードと構成を出荷し、サーバーのパッチ作業は 1 つもチームのものではありません。"
+  correct: "Platform as a Service では、ゲスト オペレーティング システムとマネージド ランタイムをプロバイダーに任せ、顧客がアプリケーションをデプロイします。チームはコードとアプリケーションの依存関係を保守しますが、サーバーは管理しません。"
   wrong:
     a: "Infrastructure as a Service ならセキュリティ チームの要件は満たせますが、ゲスト OS とランタイムが顧客に残り、チームが断った保守そのものになります。"
     b: "Software as a Service ではチームのコードが話から消えます。セキュリティ チームは運行計画のロジックを社内に置くことを求めています。"

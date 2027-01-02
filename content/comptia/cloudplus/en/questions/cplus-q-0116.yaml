@@ -1,0 +1,36 @@
+id: cplus-q-0116
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manufacturer is moving a supported inventory application from its private data center to a cloud virtual machine. The application uses a compatible operating system and database, and the team wants the smallest initial code change while preserving the existing application architecture."
+question: "Which migration strategy best matches this first move?"
+options:
+  - id: a
+    text: "Rehost the application on cloud infrastructure with minimal application changes."
+  - id: b
+    text: "Refactor the application into independent services before moving any workload."
+  - id: c
+    text: "Retain the application in the data center and leave it outside the migration scope."
+  - id: d
+    text: "Retire the application and replace its inventory functions with a new product."
+answer: [a]
+explanation:
+  correct: "Rehosting moves an application to the target environment with few or no changes to its architecture. That matches the stated first move and constraints."
+  wrong:
+    b: "Refactoring changes the application structure. The team explicitly wants to preserve its current architecture during this move."
+    c: "Retaining leaves the workload where it is, so it does not perform the requested move to the cloud."
+    d: "Retiring decommissions the application rather than moving the existing supported workload."
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "instead, we recommend rehosting, relocating, or replatforming the application and then modernizing the application after the migration is complete."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

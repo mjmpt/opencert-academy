@@ -1,0 +1,46 @@
+id: cplus-q-0117
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "プラットフォーム チームはクラウド ネットワーク設定をバージョン管理しています。最近の手動編集で構成ドリフトが発生し、別のエンジニアが第 2 リージョン用の再現可能な環境を準備しています。チームは変更をレビューでき、更新を適用する前に宣言した設定とデプロイ済みリソースを比較したいと考えています。"
+question: "両方の要件に最も適したワークフローはどれですか？"
+options:
+  - id: a
+    text: "1 つのテンプレートをバージョン管理し、環境入力の適用前にプランをレビューする。"
+  - id: b
+    text: "コンソール操作を手順書に記録し、各エンジニアに両リージョンで同じ操作を依頼する。"
+  - id: c
+    text: "変更のたびに現在のリソースをエクスポートし、そのスナップショットを目標設定として扱う。"
+  - id: d
+    text: "レビューしていないスクリプトを第 2 リージョンに適用し、そのあと本番のリソース一覧と比較する。"
+answer: [a]
+explanation:
+  correct: "バージョン管理されたインフラストラクチャ コードは、再現可能な宣言済み設定を提供します。プランなどのプレビューで適用前の差分を示せば、ドリフトと第 2 リージョンへの展開をレビューできます。"
+  wrong:
+    b: "手順書は手作業を文書化しますが、宣言済みインフラストラクチャとの機械的な比較をそれ自体では提供しません。"
+    c: "変更後の状態をエクスポートすると実在する内容は記録できますが、レビュー済みの目標設定と一致することは確認できません。"
+    d: "デプロイ後のインベントリ比較では、第 2 リージョンに影響する前に提案変更をレビューできません。"
+sources:
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "terraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently."
+  - url: https://developer.hashicorp.com/terraform/language/state
+    title: "State (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "the primary purpose of terraform state is to store bindings between objects in a remote system and resource instances declared in your configuration."
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
+    title: "What is Azure Resource Manager (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "preview changes : use the what-if operation to preview changes before deploying the template."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

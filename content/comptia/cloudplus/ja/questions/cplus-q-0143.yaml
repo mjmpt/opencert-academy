@@ -1,0 +1,45 @@
+id: cplus-q-0143
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  チェックアウト処理の遅延中、ダッシュボードにはレイテンシの上昇が表示されますが、要求の詳細はありません。アプリケーションは構造化ログを出力していますが、監視ワークスペースには対象サービスの記録がありません。テスト要求のトレースは表示されています。
+question: >-
+  最初に行うべき可観測性の確認はどれですか？
+options:
+  - id: a
+    text: "サービスのログ収集経路、フィルター、時間範囲を確認する。"
+  - id: b
+    text: "レイテンシ警告が消えるようにアラートのしきい値を上げる。"
+  - id: c
+    text: "アプリケーションが過負荷か確認する前に、レプリカを追加する。"
+  - id: d
+    text: "ログの保持期間を延ばし、欠落した記録が現れるのを待つ。"
+answer: [a]
+explanation:
+  correct: "アプリケーションはログを出力していますが、ワークスペースには届いていません。不完全な表示から結論を出す前に、収集、フィルター、時間範囲を確認します。トレースが見えても、ログ取り込みが機能する証拠にはなりません。"
+  wrong:
+    b: "しきい値の変更は症状を隠す可能性があり、欠落した診断記録を復旧しません。"
+    c: "ボトルネックを確かめずにスケールすると、欠落ログの理由を説明しないまま容量だけ変える可能性があります。"
+    d: "保持設定は収集済みデータを保存する期間を制御します。取り込まれなかった記録は取得できません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "collects logs and metrics"
+      - "metrics, logs, traces, and events"
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "traces, metrics, and logs"
+      - "the code must emit traces"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

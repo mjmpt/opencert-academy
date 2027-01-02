@@ -1,0 +1,42 @@
+id: cplus-q-0150
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A cloud operations group has employees in two offices and a central identity
+  provider. The security team wants staff to use their existing organizational
+  sign-in and receive temporary credentials for cloud access, with MFA enforced
+  by the identity workflow.
+question: >-
+  Which access design best fits these requirements?
+options:
+  - id: a
+    text: "Create a separate long-term access key for each employee and require scheduled manual rotation."
+  - id: b
+    text: "Share one local administrator account, then record its use in an audit log."
+  - id: c
+    text: "Give each employee a permanent local account and ask them to enable MFA later."
+  - id: d
+    text: "Federate staff through the identity provider and issue temporary role credentials."
+answer: [d]
+explanation:
+  correct: "Federation connects staff access to the organizational identity provider, while role-based temporary credentials avoid relying on long-term keys for routine access. MFA can be required in the sign-in flow."
+  wrong:
+    a: "Long-term keys create persistent credentials and manual rotation work instead of using the stated identity provider and temporary access model."
+    b: "A shared local account weakens individual identity attribution and does not meet the requirement for federated staff sign-in."
+    c: "Permanent local accounts do not use the central identity provider, and making MFA optional later fails the stated enforcement requirement."
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "require human users to use federation with an identity provider to access aws using temporary credentials"
+      - "require multi-factor authentication (mfa)"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

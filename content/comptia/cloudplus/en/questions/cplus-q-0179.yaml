@@ -1,0 +1,37 @@
+id: cplus-q-0179
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After a gateway update, one partner's TLS connection fails before authentication. The gateway log says `no shared cipher`; other clients complete TLS 1.3 handshakes, and the partner's diagnostic shows it offers only a TLS 1.2 static-RSA suite. The partner confirms its client cannot be updated during this change window."
+question: "What is the best next step for the operator?"
+options:
+  - id: a
+    text: "Reset the partner's application password because the gateway rejected its identity during login."
+  - id: b
+    text: "Increase the partner's role permissions so its client can negotiate the gateway's cipher."
+  - id: c
+    text: "Lower the gateway's TLS policy without checking whether the older suite is approved for this service."
+  - id: d
+    text: "Confirm protocol and cipher overlap, then use an approved endpoint or schedule the client upgrade."
+answer: [d]
+explanation:
+  correct: "The failure occurs before authentication, and the client offers only a TLS 1.2 static-RSA suite that TLS 1.3 does not use. Verify the supported overlap and choose an approved compatible path or schedule a client upgrade."
+  wrong:
+    a: "The gateway reports no shared cipher before authentication. A password reset cannot change the client's offered TLS algorithms."
+    b: "Role permissions apply after a connection authenticates. They cannot create cipher compatibility during the TLS handshake."
+    c: "Changing the security policy without confirming approval can re-enable weaker negotiation. The evidence calls for checking compatibility and an approved transition."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9846.html
+    title: "RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3 (IETF)"
+    checked: '2027-01-02'
+    expect:
+      - "the transport layer security (tls) protocol version 1.3"
+      - "static rsa and diffie-hellman cipher suites have been removed"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0162
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Harborline Foods では、2 人のエンジニアが本番ブランチを安定させたまま、同じデプロイ用マニフェストを更新する必要があります。それぞれが独立して作業し、統合前に変更をレビューに提出します。"
+question: "この作業に適したソース管理の方法はどれですか？"
+options:
+- id: a
+  text: "2 人とも本番ブランチを直接編集し、各自のローカル ファイルを手作業で照合して差分を調整し、レビュー担当者へ結果を共有する。"
+- id: b
+  text: "各自がブランチを作成して変更をコミットし、マージ前にレビュー用の pull request を開く。"
+- id: c
+  text: "一人がマニフェストを共有ドライブに置き、レビュー後にもう一人が上書きする。"
+- id: d
+  text: "編集ごとにタグを作成し、最も新しいタグをレビューの議論場所として使う。"
+answer: [b]
+explanation:
+  correct: "ブランチを使うと、default branch を変更せずに独立して作業できます。pull request では、マージ前に提案された変更をレビューし、議論できます。"
+  wrong:
+    a: "本番ブランチを直接編集すると、分離されたレビュー手順がなくなり、未完成の変更が入るおそれがあります。スクリーンショットでは統合可能な履歴を作れません。"
+    c: "共有ドライブでは、バージョン管理されたブランチ履歴や、変更を統合する前の構造化されたレビューを提供できません。"
+    d: "タグは履歴上の時点を示します。レビューの議論場所でも、並行した変更を統合する方法でもありません。"
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: "GitHub flow (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "a space to work without affecting the default branch"
+  - "review your work"
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+  title: "About pull requests (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "start code review and general discussion"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

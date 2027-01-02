@@ -32,7 +32,12 @@ sources:
   checked: '2027-01-02'
   expect:
   - "manage configuration, plugins, infrastructure, and state"
-  - "use the terraform cli to manage configuration"
+- url: https://developer.hashicorp.com/terraform/language/state/purpose
+  title: "Purpose of Terraform state (HashiCorp)"
+  checked: '2027-01-02'
+  expect:
+  - "map terraform config to the real world"
+  - "uses its own state structure"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

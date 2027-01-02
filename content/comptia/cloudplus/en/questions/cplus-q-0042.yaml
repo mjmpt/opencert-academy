@@ -7,31 +7,32 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Petrou Motors runs its parts catalog on Kubernetes with a deployment that declares 20 replicas. During a busy promotion the platform team must update the container image without dropping below 18 available pods and without ever running more than 23 pods at once. The team is editing the strategy block of the deployment manifest before the change window opens."
-question: "Which pair of rolling update settings produces those bounds?"
+scenario: "Petrou Motors runs its parts catalog on Kubernetes with a Deployment set to 20 replicas. During a promotion, the team needs at least 18 available replicas and a nominal active target no higher than 23. The capacity plan separately allows for terminating Pods that may overlap with replacements. The team is setting the rolling update strategy before the change window."
+question: "Which settings meet the availability floor and nominal active target?"
 options:
 - id: a
-  text: "maxUnavailable 4 and maxSurge 0, which removes four pods before each new pod starts"
+  text: "maxUnavailable 4 and maxSurge 0, allowing availability to fall to 16 while replacements start"
 - id: b
-  text: "maxUnavailable 0 and maxSurge 6, which adds six pods before any old pod is removed"
+  text: "maxUnavailable 0 and maxSurge 6, keeping all 20 available while permitting 26 active replicas"
 - id: c
-  text: "maxUnavailable 2 and maxSurge 3, which keeps 18 available and caps the total at 23"
+  text: "maxUnavailable 2 and maxSurge 3, giving a floor of 18 and a nominal target of 23 replicas"
 - id: d
-  text: "maxUnavailable 25 percent and maxSurge 25 percent, which uses the defaults for both fields"
+  text: "maxUnavailable 25 percent and maxSurge 25 percent, the default pair for both fields"
 answer:
 - c
 explanation:
-  correct: "With 20 replicas, maxUnavailable 2 sets the floor at 20 minus 2, which is 18 available pods, and maxSurge 3 sets the ceiling at 20 plus 3, which is 23 pods in total. Both bounds are met by that pair and by no other option listed."
+  correct: "For 20 desired replicas, maxUnavailable 2 permits an availability floor of 18, and maxSurge 3 gives a nominal active target of 23. These settings meet the stated controller targets. They do not guarantee an absolute cap on Pod objects or peak resource use, because terminating Pods can overlap with replacements."
   wrong:
-    a: "A maxUnavailable of 4 allows the controller to drop to 16 available pods, two below the floor the promotion can tolerate."
-    b: "A maxSurge of 6 allows 26 pods in total, three above the ceiling, even though availability would stay high."
-    d: "The 25 percent defaults round to 5 unavailable pods and 5 surge pods on a 20 replica deployment, which breaks both bounds at once."
+    a: "A maxUnavailable of 4 permits availability to fall to 16, below the required floor, even though maxSurge 0 adds no nominal surge."
+    b: "A maxSurge of 6 gives a nominal target of 26 replicas, above the limit, although maxUnavailable 0 preserves the availability floor."
+    d: "At 20 desired replicas, the 25 percent defaults resolve to 5 unavailable and 5 surge replicas. The availability floor would be 15 and the nominal target 25."
 sources:
 - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
   title: Deployments (Kubernetes)
   checked: '2027-01-02'
   expect:
   - updates pods in a rolling update fashion
+  - doesn't count terminating pods when calculating the number of availablereplicas
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

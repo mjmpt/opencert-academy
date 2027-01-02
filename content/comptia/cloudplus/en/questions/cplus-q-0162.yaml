@@ -1,0 +1,43 @@
+id: cplus-q-0162
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "At Harborline Foods, two engineers need to update the same deployment manifest while keeping the production branch stable. Each should work independently, then submit changes for review before they are combined."
+question: "Which source control approach supports this workflow?"
+options:
+- id: a
+  text: "Both engineers edit the production branch, then compare their local files and manually reconcile differences before release."
+- id: b
+  text: "Each engineer creates a branch, commits changes there, and opens a pull request for review before merging."
+- id: c
+  text: "One engineer copies the manifest to a shared drive, and the other overwrites it after review."
+- id: d
+  text: "The team creates a tag for each edit and uses the newest tag as the review discussion."
+answer: [b]
+explanation:
+  correct: "A branch provides a separate place to make changes without altering the default branch. A pull request brings the proposed changes into review and discussion before merging."
+  wrong:
+    a: "Editing the production branch directly removes the isolated review step and can expose incomplete changes. Screenshots do not provide a mergeable history."
+    c: "A shared drive does not preserve a versioned branch history or provide a structured review before combining edits."
+    d: "A tag identifies a point in history. It is not a review thread or a way to combine parallel edits."
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: "GitHub flow (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "a space to work without affecting the default branch"
+  - "review your work"
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+  title: "About pull requests (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "start code review and general discussion"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

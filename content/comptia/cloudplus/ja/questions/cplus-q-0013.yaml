@@ -15,7 +15,7 @@ options:
 - id: b
   text: "1 台の仮想マシンにアタッチしたマネージド ディスク。"
 - id: c
-  text: "各ワークステーションから SMB でマウントする Azure Files。"
+  text: "Azure Files を SMB 共有として各ワークステーションからマウントする。"
 - id: d
   text: "ワークステーション間でファイルを渡すためのキュー。"
 answer:

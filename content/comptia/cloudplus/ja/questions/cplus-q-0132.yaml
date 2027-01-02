@@ -1,0 +1,39 @@
+id: cplus-q-0132
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  食事配達サービスでは、毎晩 01:00 にメニューを取り込む処理が始まり、完了まで約 35 分かかります。夜間の通信量は少ない一方、開始時刻は毎日同じで、02:00 のレポート作成までに処理を終える必要があります。CPU アラートに反応した後で容量を追加しても、間に合わない夜がありました。チームは処理開始前にインスタンスを準備し、レポート時間帯の後で減らしたいと考えています。
+question: >-
+  この繰り返し可能なワークロードに最も合うスケーリング方法はどれですか？
+options:
+  - id: a
+    text: "担当者が処理の開始を確認してから手動でスケールアウトし、レポート作成後に容量を減らす。"
+  - id: b
+    text: "CPU のしきい値を超えた時点で追加し、しきい値が下がったら減らす。"
+  - id: c
+    text: "01:00 より前に容量を増やし、レポート時間帯が終わった後に減らすようスケジュールする。"
+  - id: d
+    text: "取り込み処理が始まったことを示すイベントを受け取ってから容量を追加する。"
+answer: [c]
+explanation:
+  correct: "毎日同じ時刻に始まる処理なので、スケジュールによるスケーリングで開始前に容量を増やし、決まったレポート時間帯の後で減らせます。インスタンスの準備にかかる時間を見込んでスケジュールを設定します。"
+  wrong:
+    a: "毎晩、担当者が反応する必要があり、処理開始後の対応になる可能性があります。"
+    b: "CPU しきい値による方法は実測負荷に反応しますが、このシナリオでは追加が遅れたことがあります。決まった開始時刻より前に容量を準備できません。"
+    d: "処理開始後に受け取るイベントへの反応では、要求されている事前の容量準備になりません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "autoscale scales out if any of the rules are met."
+      - "set up metrics and schedules in rules"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

@@ -1,0 +1,42 @@
+id: cplus-q-0133
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A payroll service must remain online while an administrator recovers one
+  accidentally deleted report from an Azure VM backup. The VM and its other
+  files are healthy, and the recovery point contains the report. The change
+  record requires restoring only that file without replacing the running VM.
+question: >-
+  Which recovery action best meets the requirement?
+options:
+  - id: a
+    text: "Restore the entire VM from the recovery point and replace the running instance."
+  - id: b
+    text: "Restore the VM disks to a new VM, then move the report into the running service."
+  - id: c
+    text: "Use item-level recovery to copy only the report from the recovery point."
+  - id: d
+    text: "Create a new backup of the healthy VM and search that recovery point for the deleted report."
+answer: [c]
+explanation:
+  correct: "Item-level recovery exposes files in a VM recovery point so the required file can be copied without restoring the entire VM or its disks. That meets the request to recover one report while leaving the running instance in place."
+  wrong:
+    a: "Replacing the running VM is broader than the one-file recovery requested and interrupts the healthy service."
+    b: "Restoring disks and creating another VM recovers more infrastructure than needed and does not preserve the current instance as requested."
+    d: "A new backup captures the VM's current state. It cannot include a file that was already deleted before that backup."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-azure-restore-files-from-vm
+    title: "Recover files and folders from Azure VM backup (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "recover individual files and folders"
+      - "without restoring an entire VM or disk"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

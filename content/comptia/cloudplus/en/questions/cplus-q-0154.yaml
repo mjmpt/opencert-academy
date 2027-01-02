@@ -1,0 +1,40 @@
+id: cplus-q-0154
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A team deploys a vendor patch to 40 cloud instances after assessing a known
+  vulnerability. The automation job reports success, but the security ticket
+  requires evidence that the affected instances received the update.
+question: >-
+  Which verification step best closes the vulnerability-management task?
+options:
+  - id: a
+    text: "Mark the finding resolved from the deployment job status alone."
+  - id: b
+    text: "Wait for the next scheduled scan without checking the deployment inventory or per-instance patch state."
+  - id: c
+    text: "Confirm that the change request was approved and close the finding."
+  - id: d
+    text: "Check installed patch state on the affected instances and reconcile exceptions."
+answer: [d]
+explanation:
+  correct: "A successful automation job does not by itself prove that every target received the patch. Verify installation on the affected instances and resolve any exceptions before closing the finding."
+  wrong:
+    a: "A job status reports the automation outcome, but it does not establish the patch state on each affected instance."
+    b: "Deferring verification leaves the current remediation status unknown and may delay handling failed targets."
+    c: "Approval authorizes a change but does not confirm that the update was installed."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

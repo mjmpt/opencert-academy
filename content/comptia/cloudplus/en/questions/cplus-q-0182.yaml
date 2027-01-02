@@ -1,0 +1,19 @@
+id: cplus-q-0182
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Azure scale set has eight workers, a minimum of four and a maximum of twelve. Its active autoscale profile adds one worker above 75% CPU. Two separate rules each remove one worker: CPU below 35% and queue depth below 10. Cooldown has elapsed. For the full evaluation window CPU is 22% and queue depth is 18."
+question: "What does the next evaluation do?"
+options: [{"id": "a", "text": "Drop to seven because CPU is low."}, {"id": "b", "text": "Grow to nine because the queue exceeds ten."}, {"id": "c", "text": "Stay at eight because the queue is not below ten."}, {"id": "d", "text": "Drop to six by combining both decreases."}]
+answer: ["c"]
+explanation: {"correct": "No scale-out condition fires. Both scale-in rules must trigger. The CPU test passes but the queue test fails, so capacity stays at eight.", "wrong": {"a": "Low CPU satisfies just one of the two decrease conditions.", "b": "Queue depth is not a trigger to increase capacity in this profile.", "d": "The queue test fails. Even if both fired, Azure would not add the two decreases together."}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-understanding-settings", "title": "Azure Monitor autoscale settings: multiple rules (Microsoft Learn)", "checked": "2027-01-02", "expect": ["all the scale-in rules are triggered", "if no scale-out rules are triggered"]}]
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
+status: published

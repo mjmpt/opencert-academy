@@ -1,0 +1,39 @@
+id: cplus-q-0155
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "ある地域の決済プラットフォームが、小売業者に PCI DSS の年次準拠証明書を提出しました。小売業者のアーキテクチャ台帳には、別のサポート ベンダーが決済の異議申し立て記録を閲覧できることも記載されていますが、その証明書にはプラットフォームと小売業者だけが記載されています。記録にはアカウント データが含まれる可能性がありますが、データ フロー図もサービス プロバイダー間の責任分担書も添付されていません。"
+question: "この証明書を信頼する前に、小売業者は何を確認すべきですか？"
+options:
+- id: a
+  text: "サポート ベンダーのアクセスとデータ フローが評価対象に含まれ、責任分担が文書化されているか。"
+- id: b
+  text: "プラットフォームの証明書の署名日が、小売業者の直近の内部監査日より新しいか。"
+- id: c
+  text: "サポート ベンダーも同じクラウド プロバイダーを使うか。"
+- id: d
+  text: "小売業者が、プラットフォームの証明書を接続された全サービスの準拠証明として扱えるか。"
+answer:
+- a
+explanation:
+  correct: "台帳には、アカウント データを含む可能性がある記録にアクセスする別の事業者が記載されています。証明書を信頼する前に、その事業者と関連するデータ フローが評価対象か、責任分担が文書化されているかを確認します。PCI DSS の情報では、同基準の要件は決済アカウント データの保護を目的とし、カード決済処理に関わる事業体に適用されると説明されています。"
+  wrong:
+    b: "署名日が新しくても、評価対象の当事者、システム、データ フローは分かりません。"
+    c: "同じプロバイダーやリージョンを使っても、サポート ベンダーのアクセスが評価対象か、責任が割り当てられているかは確認できません。"
+    d: "特定の当事者向けの証明書だけでは、接続されたすべてのサービスが評価対象または準拠済みとは証明できません。"
+sources:
+- url: https://www.pcisecuritystandards.org/standards/pci-dss/
+  title: "PCI DSS (PCI Security Standards Council)"
+  checked: '2027-01-02'
+  expect:
+  - "pci dss provides a baseline of technical and operational requirements"
+  - "entities involved in payment card processing"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

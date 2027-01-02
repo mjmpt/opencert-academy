@@ -1,0 +1,42 @@
+id: cplus-q-0118
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "メディア企業が新しい取り込みサービス用のストレージを用意します。サービスは大きなオブジェクトを一度書き込み、最初の 1 か月は頻繁に読み取ります。その後はアクセスがまれになりますが、コンプライアンス要件によりオブジェクトは直ちに取得できる必要があります。不要なディスク性能のプロビジョニング費用は避けたいと考えています。"
+question: "明示されたアクセス要件と取得要件に最も合うリソースはどれですか？"
+options:
+  - id: a
+    text: "読み取り前に復元操作が必要な低コストのアーカイブ層を使う。"
+  - id: b
+    text: "ピーク IOPS に合わせたブロック ボリュームを用意し、すべての取り込みワーカーにマウントする。"
+  - id: c
+    text: "オブジェクト ストレージを使い、最初は頻繁にアクセスする層、その後はオンラインの低頻度アクセス層にする。"
+  - id: d
+    text: "保持期間を通じて、高スループットの固定層を持つファイル共有を使い、読み取り量が減っても設定を維持する。"
+answer: [c]
+explanation:
+  correct: "独立した大きなオブジェクトにはオブジェクト ストレージが合います。最初の 1 か月は頻繁なアクセス層を使い、その後はオンラインの低頻度アクセス層で取得の即時性を保ちながら継続費用を下げられます。"
+  wrong:
+    a: "読み取り前の復元を必要とするアーカイブ層は、直ちに取得するという明示要件と矛盾します。"
+    b: "シナリオはオブジェクトへの書き込みを示しており、共有ブロック ストレージやピーク IOPS のプロビジョニングは求めていません。"
+    d: "高スループットの固定ファイル共有では、ワークロードに不要な性能水準の費用が続きます。"
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Storage classes for Amazon S3 (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "by default, objects in s3 are stored in the s3 standard storage class, however amazon s3 offers a range of other storage classes for the objects that you store."
+      - "for performance-sensitive use cases (those that require millisecond access time) and frequently accessed data, amazon s3 provides the following storage classes:"
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Google Cloud)"
+    checked: '2027-01-02'
+    expect:
+      - "cloud storage provides low latency access to data stored as archive storage."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

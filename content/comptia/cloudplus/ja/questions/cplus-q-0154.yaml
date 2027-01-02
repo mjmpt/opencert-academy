@@ -1,0 +1,38 @@
+id: cplus-q-0154
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  チームは既知の脆弱性に対応するベンダー パッチを、40 台のクラウド インスタンスへ展開しました。自動化ジョブは成功を報告していますが、セキュリティ チケットでは対象インスタンスが更新を受け取った証拠が必要です。
+question: >-
+  脆弱性管理タスクを完了するために最も適切な確認手順はどれですか？
+options:
+  - id: a
+    text: "デプロイ ジョブの状態だけで検出結果を解決済みにする。"
+  - id: b
+    text: "次回の予定スキャンを待ち、デプロイ インベントリも対象インスタンスのパッチ状態も確認しない。"
+  - id: c
+    text: "変更要求が承認済みであることを確認し、検出結果を閉じる。"
+  - id: d
+    text: "対象インスタンスのインストール済みパッチ状態を確認し、例外を照合する。"
+answer: [d]
+explanation:
+  correct: "自動化ジョブの成功だけでは、すべての対象にパッチが適用されたとは確認できません。対象インスタンスでインストール状態を検証し、例外を解決してから検出結果を閉じます。"
+  wrong:
+    a: "ジョブの状態は自動化の結果を示しますが、対象インスタンスごとのパッチ状態を証明しません。"
+    b: "検証を先送りすると、現時点の修復状況が不明なままとなり、失敗した対象への対応が遅れる可能性があります。"
+    c: "承認は変更を許可しますが、更新がインストールされたことは確認しません。"
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

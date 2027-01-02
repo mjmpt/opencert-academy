@@ -13,7 +13,7 @@ options:
 - id: a
   text: "The developer must commit directly to main and ask a reviewer to approve the change afterward."
 - id: b
-  text: "The developer must delete the branch and open a new pull request from a fork of the repository."
+  text: "The developer must close the pull request, delete the branch, and open a new pull request from a fork of the repository."
 - id: c
   text: "The required status check must run and pass on the branch, in addition to the approval already given."
 - id: d

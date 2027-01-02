@@ -1,0 +1,39 @@
+id: cplus-q-0173
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 運用担当者は多要素認証でクラウド コンソールにサインインでき、デプロイ リソースを一覧表示できます。デプロイ操作は拒否されました。監査記録には担当者と要求された操作が記録され、割り当て済みロールにはその操作の権限がありません。
+question: 管理者が最初に確認すべきことは何ですか？
+options:
+- id: a
+  text: ID プロバイダーが担当者に有効な認証トークンを返しているかどうか。
+- id: b
+  text: 担当者のネットワーク アドレスが DNS リゾルバーの転送ルールに含まれるかどうか。
+- id: c
+  text: 選択したリージョンでデプロイ サービスに十分なコンピュート容量があるかどうか。
+- id: d
+  text: 必要な操作を適切な最小範囲で許可するロールがあるかどうか。
+answer:
+- d
+explanation:
+  correct: 担当者は認証済みで、許可された他の操作もできます。拒否されたデプロイ操作は認可の不足を示すため、ロールと適用範囲を確認します。
+  wrong:
+    a: MFA によるコンソールへのサインインが成功しており、証拠は 1 つの操作に対する認可不足を示します。
+    b: DNS 転送はクラウド リソースの権限を付与しません。プロンプトにはポリシーによる拒否が記録されています。
+    c: 容量不足ならデプロイ サービスの失敗原因になり得ますが、記録された原因は割り当て済みロールの権限不足です。
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: '2027-01-02'
+  expect:
+  - apply least-privilege permissions
+  - regularly review and remove unused users, roles, permissions, policies, and credentials
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

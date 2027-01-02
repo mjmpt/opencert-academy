@@ -7,13 +7,13 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "Northgale Credit Union の開発者が 8 か月前、公開ミラーの構成ファイルにデータベースのパスワードをコミットしました。今週のスキャンがその文字列を見つけ、資格情報はまだ有効です。セキュリティ責任者は、この 1 つの値だけでなく、この種の誤りをなくしたいと考えています。"
-question: "ソース ファイルに保存された有効な資格情報のリスクを最も直接なくす変更はどれですか？"
+scenario: "Northgale Credit Union の開発者は 8 か月前、公開ミラーの構成ファイルにデータベースのパスワードをコミットしました。セキュリティ チームは昨日そのパスワードを無効化してローテーションし、アプリケーションを更新して、古い値では認証に失敗することを確認しました。チームは今後のコミットで同じ種類の誤りを防ぎたいと考えています。"
+question: "今後、資格情報をソース ファイルに保存しないようにする変更はどれですか？"
 options:
 - id: a
-  text: "リポジトリのホストに CIS ベンチマークを適用し、四半期ごとにサーバーを再採点する。"
+  text: "リポジトリ ホストに CIS ベンチマークを適用し、スキャン範囲を確認してサーバー構成を四半期ごとに再採点する。"
 - id: b
-  text: "シークレットを管理されたシークレット ストアへ移し、実行時に注入する。"
+  text: "今後の資格情報は管理されたシークレット ストアに保管し、実行時に注入する。"
 - id: c
   text: "会員レコードを保存するデータベース ボリュームで保存時の暗号化を有効にする。"
 - id: d
@@ -21,23 +21,29 @@ options:
 answer:
 - b
 explanation:
-  correct: "管理されたシークレット ストアは値をリポジトリの外に持ち、パイプラインが実行時に取得するので、コミットに有効な資格情報が含まれなくなります。ローテーションもストアの 1 か所の変更で済みます。ベンチマークの採点と暗号化は別のものを守ります。"
+  correct: "チームは漏えいしたパスワードを無効化してローテーションし、依存するアプリケーションを更新して、古い値では認証に失敗することを確認しました。今後のコミットでは、管理されたシークレット ストアで置き換えた値をソースの外に保ち、許可されたジョブへ実行時に渡します。"
   wrong:
     a: "ベンチマークの点数はホストの構成を測ります。リポジトリにコミットされたシークレットを見つけられず、次のコミットも防げません。"
-    c: "保存時の暗号化は保存されたデータベース ファイルを守ります。パスワードは通常のログインを開く鍵なので、暗号化しても漏れた資格情報は有効なままです。"
+    c: "保存時の暗号化はデータベース ファイルを守ります。今後のコミットから資格情報を除くことも、実行時に管理された方法で取得することもできません。"
     d: "Web アプリケーション ファイアウォールは Web リソースへの HTTP 要求を検査し、git リポジトリに保存されたパスワードは見えません。"
 sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded.html
+  title: Move hardcoded secrets to AWS Secrets Manager
+  checked: '2027-01-02'
+  expect:
+  - we recommend that you rotate them and store them in secrets manager
+  - retrieves the secret directly from secrets manager
 - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
-  title: "Security best practices in IAM (AWS)"
+  title: Security best practices in IAM (AWS)
   checked: '2027-01-02'
   expect:
-  - "use temporary credentials"
+  - use temporary credentials
 - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
-  title: "What is AWS KMS (AWS)"
+  title: What is AWS KMS (AWS)
   checked: '2027-01-02'
   expect:
-  - "protect your encryption key"
+  - protect your encryption key
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Luna high AI Q5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ72", date: "2027-01-02" }
 status: published

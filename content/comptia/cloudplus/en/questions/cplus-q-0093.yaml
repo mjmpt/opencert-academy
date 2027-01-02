@@ -7,7 +7,7 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Glasswing Games builds a Linux game server on GitLab CI. The test job writes a JUnit XML report, and the build job writes an RPM file plus a tar archive of debug symbols. The release manager wants the archive downloaded by job name and asks whether the JUnit report will be inside it."
+scenario: "Glasswing Games builds a Linux game server on GitLab CI. In the build job, the team declares `dist/server.rpm` and `dist/debug-symbols.tar` under `artifacts:paths`. The test job produces a JUnit XML report separately. The release manager downloads the latest build artifacts archive by job name and branch and asks whether the report will be inside it."
 question: "What should the team expect when the artifacts archive is downloaded by job name and branch?"
 options:
 - id: a
@@ -15,7 +15,7 @@ options:
 - id: b
   text: "The archive contains only the RPM package, because GitLab treats tar archives as source code and excludes them."
 - id: c
-  text: "The archive contains the RPM and the tar archive, while report artifacts such as the JUnit results are not included."
+  text: "The archive includes both declared build paths, but not the JUnit report produced by the separate test job."
 - id: d
   text: "The archive contains nothing until a release is created, because artifacts are deleted after every pipeline run."
 answer:

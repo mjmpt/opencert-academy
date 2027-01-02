@@ -1,0 +1,47 @@
+id: cplus-q-0144
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A document-processing service receives irregular upload bursts. Workers spend
+  most of each burst waiting for storage reads, so CPU remains low while the
+  pending-job queue grows beyond its service target. The team wants capacity to
+  respond to the backlog instead of relying on CPU or a calendar schedule.
+question: >-
+  Which scaling signal should the team configure?
+options:
+  - id: a
+    text: "A CPU threshold that adds workers only after processor utilization rises."
+  - id: b
+    text: "Add workers when queue depth exceeds its target."
+  - id: c
+    text: "A weekly schedule that adds the same worker count at a fixed time."
+  - id: d
+    text: "A manual action after users report that processing is delayed."
+answer: [b]
+explanation:
+  correct: "Queue depth measures the pending work that the workers need to process. A triggered rule based on that signal can add capacity when the backlog exceeds the target, even when storage waits keep CPU low. Set limits and verify that added workers can access the storage service."
+  wrong:
+    a: "CPU does not reflect this workload's backlog while workers wait on storage, so this signal can remain below its threshold as the queue grows."
+    c: "A fixed schedule does not match irregular upload bursts and could add capacity when there is no backlog."
+    d: "Manual action follows reported impact and does not respond consistently to a growing queue."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "scale your application based on metrics like cpu usage, queue length"
+      - "metric-based"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

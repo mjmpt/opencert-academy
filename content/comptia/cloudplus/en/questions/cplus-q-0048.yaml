@@ -15,7 +15,7 @@ options:
 - id: b
   text: "A larger default instance size so environment differences matter less"
 - id: c
-  text: "Declarative templates stored in version control and deployed through a review pipeline"
+  text: "Declarative templates in version control, deployed through review"
 - id: d
   text: "A monthly export of the production resource group kept on a file share"
 answer:

@@ -1,0 +1,20 @@
+item	locale	reviewer	date	final verification and disposition
+intro	en,ja	Astra AI	2027-01-02	180 active, not 186; distinguish linear practice score from official scoring. Supersedes W and RW intermediate counts. Current binary understands withdrawn.
+P1:0001	en,ja	Astra AI	2027-01-02	Custom code with provider runtime needs PaaS. Development constraint present before hint.
+P1:0002	en,ja	Astra AI	2027-01-02	Old IaaS guest remains customer responsibility, not the new platform.
+P2:0005	en,ja	Astra AI	2027-01-02	Six hours exceeds one. Shorter interval or log shipping, then measure.
+P2:0007	en,ja	Astra AI	2027-01-02	11 minutes meets 15. Full capacity without scale-up excludes the offered warm site.
+P3:0009	en,ja	Astra AI	2027-01-02	Reverse route and traffic allowed. Add missing forward route, not another peering.
+P3:0012	en,ja	Astra AI	2027-01-02	Private circuit avoids internet. Qualified VPN explanation to the offered path.
+P3:0105	en,ja	Astra AI	2027-01-02	Validator 11 minutes slow needs NTP. Corrected Japanese grading slot, not DNS.
+P4:0014	en,ja	Astra AI	2027-01-02	Corrected both grading slots to Archive, annual reads and three-year retention. Low latency. Q14 now quotes fictional monthly storage rates: 1 below 4, 10 and 20, no inference about total cost. Same options and key.
+P4:0016	en,ja	Astra AI	2027-01-02	Rebuildable objects can tolerate single-zone loss.
+P4:0108	en,ja	Astra AI	2027-01-02	Corrected both grading slots. Remove excess rights, keep prefix read and audit. Password change leaves permissions unchanged.
+P5:0023	en,ja	Astra AI	2027-01-02	Moved three fault and five update domains into brief. Six divided by three gives two per fault domain. 36 vCPU fits 40.
+P5:0024	en,ja	Astra AI	2027-01-02	Low CPU and cache pressure support memory optimization. Confirm actual sizing.
+P5:0093	en,ja	Astra AI	2027-01-02	Build paths include RPM and symbols, not separate test report.
+P6:0028	en,ja	Astra AI	2027-01-02	AWS key case differs, other billing factors match.
+P6:0081	en,ja	Astra AI	2027-01-02	Return destination 49152 denied despite inbound 443. Permit reply and verify.
+P6:0043	en,ja	Astra AI	2027-01-02	Verify 41, swap back so 43 returns to staging, test payment.
+P6:0063	en,ja	Astra AI	2027-01-02	Isolated restore with duration and integrity, not backup job status.
+export	en,ja	Astra AI	2027-01-02	Supersedes RW slot and length results. Tested both wrong choices then retry and feedback on all 34 fields in Chromium. Longest-label trial 4/17 and 6/17, timed 23/90 and 26/90 respectively. Single draws. No verbatim bank answer reuse. Full scan and export gate passed, 21829 pages 779.9 MB. Chromium and WebKit timed, course, lesson, checkpoint, project and practice passed. EN Chromium offline passed.

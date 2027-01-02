@@ -1,0 +1,40 @@
+id: cplus-q-0168
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: リリース チームが新しい AWS Region に 2 つ目のワーカー プールをデプロイします。インフラストラクチャ テンプレートの検証は通りますが、サービスは要求されたインスタンス数を拒否します。アカウント
+  ダッシュボードでは、その Region の利用可能なクォータがチームの想定より低く表示されています。変更時間は残り 90 分です。
+question: チームが次に行うべきことは何ですか？
+options:
+- id: a
+  text: テンプレートのタイムアウトを延ばし、デプロイが完了するまで同じインスタンス要求を再試行する。
+- id: b
+  text: その Region のクォータを確認し、可能なら初期プールを縮小して、必要容量の引き上げを申請する。
+- id: c
+  text: 同じ Region の別の Availability Zone にワーカー プールを移す。クォータは Zone ごとに適用されるためである。
+- id: d
+  text: 別のアカウントを作成し、そのデフォルト クォータで直ちに全デプロイをまかなう。
+answer:
+- b
+explanation:
+  correct: チームは Region ごとのサービス クォータとアカウントの現在値を確認します。初期要求を減らすか、引き上げを申請できますが、承認や反映は即時とは限りません。
+  wrong:
+    a: タイムアウトを延ばしてもアカウントのクォータは変わらず、同じ要求は失敗し続ける可能性があります。
+    c: 特に記載がなければ、文書化されたクォータの範囲は個別の Availability Zone ではなく Region です。
+    d: 新しいアカウントは短時間で確実に解決する方法ではありません。実際のクォータは低いことがあり、引き上げも即時ではありません。
+sources:
+- url: https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html
+  title: AWS service quotas (AWS)
+  checked: '2027-01-02'
+  expect:
+  - 'from the aws cli: use the list-service-quotas and list-aws-default-service-quotas aws cli commands.'
+  - 'from the aws cli: use the request-service-quota-increase aws cli command.'
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

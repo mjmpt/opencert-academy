@@ -1,0 +1,37 @@
+id: cplus-q-0178
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Eastmere Labs moved a worker VM to a new segment. The VM emits frames tagged with VLAN 44, but the shared hypervisor uplink's trunk list contains only VLANs 10 and 30. Switch counters show tagged VLAN 44 frames being discarded at that uplink; a peer on VLAN 30 still reaches the service. The network plan assigns the worker to VLAN 44."
+question: "Which change best matches the switch evidence while preserving the shared uplink design?"
+options:
+  - id: a
+    text: "Add the worker subnet prefix to the cloud route table and leave the uplink VLAN list unchanged."
+  - id: b
+    text: "Replace the DNS resolver so the worker receives an address associated with the allowed VLAN 30."
+  - id: c
+    text: "Change the shared uplink to access mode on VLAN 44, removing its current tagged network support."
+  - id: d
+    text: "Allow VLAN 44 on the shared trunk and verify the discard counter stops increasing."
+answer: [d]
+explanation:
+  correct: "The VM sends the planned VLAN 44 tag, but the shared trunk allows only VLANs 10 and 30 and counts VLAN 44 frames as discarded. Add the expected VLAN to the trunk list and confirm the counter and connectivity."
+  wrong:
+    a: "A route table operates above the local switching decision. It cannot make a trunk accept frames whose VLAN tag is excluded."
+    b: "The worker is already assigned to the planned VLAN 44. Changing name resolution does not correct a switch discard for that tag."
+    c: "An access port carries one untagged VLAN and would remove the shared trunk's support for its other tagged networks. Preserve trunk mode and allow the needed VLAN."
+sources:
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html
+    title: "Configure VLAN Trunking (Cisco)"
+    checked: '2027-01-02'
+    expect:
+      - "ethernet trunks carry the traffic of multiple vlans over a single link"
+      - "preventing traffic from those vlans from passing over the trunk"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

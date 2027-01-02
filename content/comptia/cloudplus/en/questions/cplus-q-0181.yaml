@@ -1,0 +1,19 @@
+id: cplus-q-0181
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A media indexer on EC2 reads a 100 GiB regional gp3 volume. During a load test the volume delivers its configured 125 MiB/s at 1,000 IOPS, an average of 128 KiB per read. It has 3,000 IOPS provisioned. The instance can sustain 600 MiB/s and the same read pattern must reach 250 MiB/s without changing the volume type."
+question: "Which single change removes the configured bottleneck?"
+options: [{"id": "a", "text": "Increase the volume size to 200 GiB."}, {"id": "b", "text": "Set gp3 throughput to 250 MiB/s."}, {"id": "c", "text": "Increase provisioned IOPS to 6,000."}, {"id": "d", "text": "Move to an instance rated for 1,200 MiB/s."}]
+answer: ["b"]
+explanation: {"correct": "The required rate doubles. At the same I/O size that takes 2,000 IOPS, below the 3,000 already provisioned. The instance has room. Set the throughput on the volume itself.", "wrong": {"a": "Adding capacity does not raise the configured gp3 throughput.", "c": "More IOPS leave the 125 MiB/s setting in place.", "d": "The present instance already exceeds the target."}}
+sources: [{"url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html", "title": "General purpose SSD volumes (Amazon EBS)", "checked": "2027-01-02", "expect": ["baseline throughput performance of 125 MiB/s", "maximum of 2,000 MiB/s"]}]
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
+status: published

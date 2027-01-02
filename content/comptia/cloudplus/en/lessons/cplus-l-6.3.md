@@ -64,8 +64,8 @@ GitHub secret scanning automatically detects credential leaks so the secret can 
 The arithmetic of exposure explains why rotation comes first:
 
 ```text
-commit_date = 2027-01-03
-detection_date = 2027-03-14
+commit_date = 2026-01-03
+detection_date = 2026-03-14
 exposure_days = (31-3) + 28 + 14
               = 28 + 28 + 14
               = 70 days

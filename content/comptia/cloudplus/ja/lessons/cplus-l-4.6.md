@@ -21,11 +21,29 @@ sources:
     expect:
       - "aws cloudtrail lake is a managed data lake for capturing, storing, accessing, and analyzing user and api activity on aws for audit and security purposes."
       - "the cloudtrail console provides a user interface for performing many cloudtrail tasks such as: viewing recent events and event history for your aws account."
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html
+    title: "Identity-based policy examples for AWS CloudTrail (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "this policy grants permissions to view the cloudtrail console"
+      - "cloudtrail:lookupevents"
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html
+    title: "CloudTrail Lake availability change (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "existing customers can continue to use the service as normal"
+      - "cloudtrail lake will only receive critical bug fixes and security updates"
   - url: https://www.cisa.gov/topics/cyber-threats-and-advisories
     title: "Cyber Threats and Advisories (CISA)"
     checked: 2027-01-02
     expect:
       - "by staying current on threats and risk factors, cisa helps ensure our nation is protected against serious cyber dangers."
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities
+    title: "Reducing the Significant Risk of Known Exploited Vulnerabilities (CISA)"
+    checked: 2027-01-02
+    expect:
+      - "prioritize remediation of the listed vulnerabilities to reduce the likelihood of compromise by known threat actors"
+      - "the vulnerability has been actively exploited in the wild"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -67,15 +85,15 @@ deviation              = 96 minus 12 = 84 points above the weekend profile
 
 ## アラートが届いたときに監査証跡を読む
 
-CloudTrail はイベントを保つ方法を 3 つ提供し、その選択は 1 週間を超えて続くインシデントで意味を持ちます。イベント履歴は、リージョン内の過去 90 日間の管理イベントを検索できるビューで、自動で利用できます。証跡は、チームが管理するストレージへ継続的な記録を届けます。CloudTrail Lake はイベントを管理ストアに保ち、料金オプションで選んだ保持期間で何年にもわたる監査分析に使えます。
+CloudTrail にはイベントを扱う 3 つの経路があり、インシデントが 1 週間を超える場合はその制限が重要です。イベント履歴は、1 つの AWS リージョンにおける過去 90 日分の管理イベントを、閲覧、検索、ダウンロードできる不変の記録として提供します。利用可否はアカウントの権限でも制御されます。すべてのアカウント利用者が見られる、またはデータイベントも完全に含むと考えてはいけません。Trail はチームが管理するストレージへ継続的な記録を配信できます。CloudTrail Lake はイベント データ ストア向けのマネージド クエリ サービスですが、2026 年 5 月 31 日以降、新規顧客は利用を開始できません。既存顧客は引き続き利用できますが、AWS によると受け取るのは重大なバグ修正とセキュリティ更新だけです。Lake を前提に設計する前に、顧客として利用可能か確認します。耐久性のある監査記録には、適切なイベント選択、保持期間、アクセス制御、削除への保護を備えた Trail またはイベント データ ストアを構成し、配信と取得を検証します。
 
 | 保持の経路 | 期間 | 誰が届くか | 向く用途 |
 |---|---|---|---|
-| イベント履歴 | 過去 90 日、不変 | アカウントの誰でも、設定不要 | 新しいインシデントの第一報 |
-| ストレージへの証跡 | ストレージが保つ限り | バケットにアクセスできるチーム | 継続的な記録、ツールへの受け渡し |
-| CloudTrail Lake | 複数年の保持オプション | クエリを実行するアナリスト | 監査とセキュリティ調査 |
+| イベント履歴 | リージョンごとの過去 90 日間の管理イベント | 必要なイベント参照権限を持つ主体 | 最近のインシデントを最初に調べる |
+| 保護されたストレージへの Trail | ストレージとライフサイクル設定による | 保存先とログへの権限を持つ主体 | イベント履歴の期間を超える継続記録 |
+| CloudTrail Lake のイベント データ ストア | 既存顧客のみ。保持は構成による | クエリ権限を持つ許可済みユーザー | 既存顧客がイベント フィールドを横断して検索 |
 
-Kellerman College にとって 90 日の窓は、マイニングの足場をたどるのに十分です。年に 1 度来て前の春について尋ねる大学の監査担当者には、Lake か証跡の経路だけが答えます。
+Kellerman College では、対応者にイベント参照権限があれば、イベント履歴を使って最近のマイニング侵入経路を調べられます。ただし、それだけでは長期アーカイブになりません。大学は保護されたストレージへの Trail を構成し、保持とアクセスを別々に定義して、変更後に必要なイベントを取得できるか試すべきです。既存の CloudTrail Lake 顧客はイベント データ ストアを引き続き利用できますが、新規顧客は公表済みの期限後に Lake を新たな構成として選べません。
 
 ## 症状を攻撃タイプに対応づける
 
@@ -94,7 +112,7 @@ Kellerman College にとって 90 日の窓は、マイニングの足場をた�
 
 ## 所見を変更に変える
 
-CISA は現在のセキュリティ問題、脆弱性、悪用を記述したアラートと勧告を公開し、Known Exploited Vulnerabilities カタログを優先付けの入力として保っています。Kellerman の古い Web アプリケーションはその一覧にあり、緊急性の議論は決着します。実環境で悪用されていると知られた欠陥は、バックログの項目ではありません。
+CISA はアラートと勧告を公開し、Known Exploited Vulnerabilities カタログを脆弱性の優先順位付けに使う情報源として管理しています。この架空の事例では、カタログに該当すると判断する前に、製品、バージョン、CVE が正確に一致するか確認します。CISA は、掲載された脆弱性への対応を優先して侵害リスクを下げるよう勧めています。掲載情報は緊急度の判断材料ですが、露出、利用可能な修正、組織の対応手順を確認する代わりにはなりません。
 
 :::warning 学期を待つパッチ
 

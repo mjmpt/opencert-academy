@@ -25,13 +25,13 @@ explanation:
   wrong:
     a: 組の順序は逆で、ホスト ポートが先です。逆の組はホストの 8443 をコンテナーの 443 へ転送するので、標準の HTTPS ポートは閉じたままです。
     b: 443:443 の公開は、プロセスがコンテナー内の 443 で待ち受けると仮定しています。イメージは 8443 で待ち受けるので、転送先は閉じたポートになります。
-    d: 公開はイメージとツールが使うメタデータで、ホストにポートを公開しません。ポートを到達可能にするのはマッピングかオーケストレーターの Service だけです。
+    d: 公開はイメージやコンテナーのメタデータで、ホスト ポートのマッピングは作りません。このブリッジ ネットワークのポートをホスト外から使えるようにするには、-p または --publish を使います。
 sources:
-- url: https://docs.docker.com/get-started/docker-overview/
-  title: Docker overview (Docker Docs)
+- url: https://docs.docker.com/engine/network/port-publishing/
+  title: Port publishing and mapping (Docker Docs)
   checked: '2027-01-02'
   expect:
-  - its own network interfaces
+  - map port 8080 on the docker host to tcp port 80 in the container.
 review:
   expert:
     by: Hermes Japanese translation AI

@@ -7,11 +7,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A new developer at Briarwood Press edits three files in the billing repository and runs a commit before leaving for the day. The next morning she asks a colleague what the repository actually stored when she ran that command, and whether the shared server has a copy yet."
+scenario: "A new developer at Briarwood Press edits three files in the billing repository, stages all three, and commits before leaving for the day. The next morning she asks a colleague what the repository actually stored when she ran that command, and whether the shared server has a copy yet."
 question: "What does a Git commit store for the project at that moment?"
 options:
 - id: a
-  text: "A snapshot of all tracked files at that moment, with a reference, a message, and a parent commit."
+  text: "A snapshot of the staged project state, with a reference, a message, and a parent commit."
 - id: b
   text: "A list of changed lines to be applied later to whatever version is current on the server."
 - id: c

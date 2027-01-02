@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A manufacturer's plant floor runs analytics that must stay within a few milliseconds of the machines, but the team still wants the provider's managed database and identity services from the nearby region. The plant is 40 kilometers from the regional datacenter."
+scenario: "A manufacturer's plant floor runs analytics close to its machines to reduce network latency. The team also uses the provider's managed database and identity services in the nearby region. The plant is 40 kilometers from the regional datacenter."
 question: "Which placement option fits both constraints?"
 options:
 - id: a

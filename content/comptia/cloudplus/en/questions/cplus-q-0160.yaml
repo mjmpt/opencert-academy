@@ -1,0 +1,38 @@
+id: cplus-q-0160
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vulnerability report flags CVE-2026-4312 on a production VM because its inventory lists package version 4.8. The change ticket says the vendor patch was installed yesterday, but the report was generated from a cached inventory snapshot from last week. No post-change scan or installation evidence is attached."
+question: "What is the most useful next verification step?"
+options:
+- id: a
+  text: "Close the finding because the change ticket states that the patch was installed."
+- id: b
+  text: "Rebuild the VM from a new image before checking the installed package version."
+- id: c
+  text: "Assign the finding to the application team because the scanner used an old snapshot."
+- id: d
+  text: "Check the installed package against the vendor fix and run a fresh scan afterward."
+answer:
+- d
+explanation:
+  correct: "The report and ticket describe different points in time, so neither proves the current package state. Verify the installed version on the affected VM against the vendor's fix and collect fresh scan evidence before closing or remediating the finding. Patch management includes verifying installation, not only scheduling or recording a change."
+  wrong:
+    a: "A ticket records a claimed change, but without installation evidence or a current scan it does not prove that the patch is present."
+    b: "Rebuilding is a disruptive remediation choice before confirming whether the patch is already installed or identifying a failed update."
+    c: "An old scanner snapshot explains the stale evidence but does not establish the current vulnerability state or assign the right owner."
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+  checked: '2027-01-02'
+  expect:
+  - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

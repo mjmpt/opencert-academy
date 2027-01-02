@@ -236,6 +236,7 @@ func (lib *Library) inheritTranslations() {
 			q.ObjectiveIDs = b.ObjectiveIDs
 		}
 		q.SavedAttemptsOnly = b.SavedAttemptsOnly
+		q.Withdrawn = b.Withdrawn
 		if q.Type == "" {
 			q.Type = b.Type
 		}

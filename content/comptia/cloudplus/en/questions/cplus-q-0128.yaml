@@ -1,0 +1,49 @@
+id: cplus-q-0128
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A transaction service needs 6,000 IOPS at peak and 250 MiB/s throughput for
+  a database volume. Its current cloud block volume meets the IOPS target but
+  tops out below the throughput requirement. The provider lets the team set
+  throughput separately from volume size and IOPS. The workload and instance
+  can support the requested rate.
+question: >-
+  Which provisioning change directly addresses the measured shortfall?
+options:
+  - id: a
+    text: "Increase the volume size only, leaving the throughput setting unchanged."
+  - id: b
+    text: "Raise the volume's provisioned throughput to at least the required rate."
+  - id: c
+    text: "Move the volume to a colder object storage tier with lower retrieval cost."
+  - id: d
+    text: "Increase the IOPS setting while keeping throughput below the requirement."
+answer: [b]
+explanation:
+  correct: "The evidence identifies throughput as the unmet requirement, while IOPS already meets its target. The stated provider supports provisioning throughput separately, so raise that setting and confirm the volume and instance limits."
+  wrong:
+    a: "The scenario says throughput is provisioned separately from volume size. Increasing size alone does not directly raise the configured throughput."
+    c: "An object archive tier does not provide the required block-volume performance profile for this database workload."
+    d: "More IOPS does not resolve a throughput limit when the throughput setting remains below the required rate."
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you provision and pay for iops and throughput separately from storage"
+      - "you can scale performance independently of the volume size"
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+    title: "Performance efficiency pillar (AWS Well-Architected)"
+    checked: '2027-01-02'
+    expect:
+      - "select, configure, and scale the compute options"
+      - "meet your latency and throughput requirements"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

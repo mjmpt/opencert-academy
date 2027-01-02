@@ -15,7 +15,7 @@ options:
 - id: b
   text: "Canary release, because a small user share limits the blast radius of each patch"
 - id: c
-  text: "Rolling update, because batches keep the service available while instances are replaced"
+  text: "Rolling update, replacing instances in batches to keep service available"
 - id: d
   text: "Blue-green, because the old environment stays live and recovery is one traffic switch"
 answer:

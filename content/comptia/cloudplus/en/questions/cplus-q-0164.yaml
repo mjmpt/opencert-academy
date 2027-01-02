@@ -1,0 +1,37 @@
+id: cplus-q-0164
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regional utility's meter service must notify billing and outage analytics when a reading arrives. The teams deploy those services independently, and a temporary analytics outage should not make the meter request wait for analytics to recover."
+question: "Which integration pattern best addresses the deployment and availability requirements?"
+options:
+- id: a
+  text: "Publish a meter-reading event to a message broker so each consumer can process it asynchronously."
+- id: b
+  text: "Call both consumer APIs synchronously from the meter request, wait for their responses, and retry failed calls before replying."
+- id: c
+  text: "Store the reading in a shared file and require both teams to poll it on the same interval."
+- id: d
+  text: "Combine billing and analytics into one service release so both teams deploy together."
+answer: [a]
+explanation:
+  correct: "An event-driven integration can publish the reading as an event for independent consumers. Asynchronous messaging decouples the meter request from each consumer's immediate availability and allows teams to deploy their services separately."
+  wrong:
+    b: "Synchronous calls make the meter request depend on both consumers responding. An analytics outage can therefore delay the request."
+    c: "Polling a shared file couples consumers to a storage format and polling schedule, and does not provide an event notification when a reading arrives."
+    d: "Combining the services forces coordinated releases, contrary to the teams' requirement to deploy independently."
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "api driven, event driven, and data streaming"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

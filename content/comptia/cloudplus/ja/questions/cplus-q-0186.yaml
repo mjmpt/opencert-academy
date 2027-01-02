@@ -1,0 +1,45 @@
+id: cplus-q-0186
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Maple City Library は、130 台の電子書籍リーダーを 1 つのフラットなサブネットに置いています。サブネットは /25 で DHCP スコープは 1 つあり、ネットワーク チームは通常どおりネットワーク アドレスとブロードキャスト アドレスを予約しました。既存の端末はリースを保持していますが、朝のシフト後に電源を入れた端末はアドレスを取得できず、リンクローカル アドレスにフォールバックします。DHCP サーバーのエラーはログに出ていません。"
+question: "新しい電子書籍リーダーがアドレスを取得できないのはなぜですか？"
+options:
+- id: a
+  text: "DNS サーバーが、新しい電子書籍リーダーからの再帰的な問い合わせを拒否している。"
+- id: b
+  text: "NTP サーバーが遠すぎるため、電子書籍リーダーがリース時間を拒否している。"
+- id: c
+  text: "DHCP スコープの使用可能アドレス数が電子書籍リーダーの台数より少なく、プールが枯渇している。"
+- id: d
+  text: "DHCP サーバーに既定ルートがなく、オファーがサブネットの外に出られない。"
+answer:
+- c
+explanation:
+  correct: 「/25 には合計 128 個のアドレスがあります。ネットワーク アドレスとブロードキャスト アドレスを予約すると、130 台に対して 126 個が残り、4 個不足します。既存のリースは続きますが、新しいクライアント用の空きアドレスがスコープにありません。」
+  wrong:
+    a: "DNS はクライアントがアドレスを持ったあとに使います。症状はアドレス自体を取得できないことです。"
+    b: "NTP は DHCP リースを発行せず、時刻のずれがクライアントのアドレス取得を妨げることはありません。"
+    d: "サーバーのルート欠落は他のサブネットへのオファーに影響します。ここではクライアントは同じサブネットにいて、スコープが不足しています。"
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1878
+  title: "RFC 1878, Variable Length Subnet Table for IPv4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "number of available network and host addresses"
+  - "255.255.255.128"
+- url: https://www.rfc-editor.org/rfc/rfc2131
+  title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "client broadcasts a dhcpdiscover message"
+  - "finite lease"
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

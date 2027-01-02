@@ -1,0 +1,38 @@
+id: cplus-q-0148
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  プラットフォーム チームが 3 つのクラウド サブスクリプションをスキャンし、インターネットに公開された 2 つのサービスで重大な CVE、隔離されたテスト ホストで低深刻度の検出結果を確認しました。変更審査会は、どの修復チケットを先に予定すべきか尋ねています。
+question: >-
+  この優先順位の判断を最も適切に支援する対応はどれですか？
+options:
+  - id: a
+    text: "隔離ホストを先に修正する。更新による本番への影響が小さいため。"
+  - id: b
+    text: "検出結果をスキャナーの検出日時だけで並べ替え、深刻度やサービスの公開状況は比較しない。"
+  - id: c
+    text: "深刻度と公開状況を評価し、公開サービスの修復を優先する。"
+  - id: d
+    text: "次回の月次スキャンで確認され、チームが再評価できるまで、両方の重大な検出結果を閉じたままにする。"
+answer: [c]
+explanation:
+  correct: "脆弱性管理には評価と修復が含まれます。深刻度と公開状況は、どの検出結果に先に対応するかを判断する材料です。インターネットに公開されたサービスの重大な検出結果は、隔離された低深刻度の検出結果より優先度が高くなります。"
+  wrong:
+    a: "本番への影響が小さくても、他の検出結果の高い深刻度と公開状況を上回る理由にはなりません。"
+    b: "検出順だけでは、深刻度、公開状況、修復の必要性を評価できません。"
+    d: "再スキャンを待つと、既知の重大な検出結果が公開サービスに残り、リスクに基づく対応が遅れます。"
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

@@ -1,0 +1,43 @@
+id: cplus-q-0184
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "Harborlight Credit Union は土曜の変更ウィンドウで、North Europe の Azure サブスクリプションにアプリケーション サーバー 5 台を追加します。リージョンの 48 vCPU クォータのもとで、12 vCPU のサーバー 4 台がすでに稼働しています。5 台目の前でデプロイ試行がクォータ エラーにより停止します。当番のエンジニアは次の変更ウィンドウを計画する前に、正しい手順を判断する必要があります。"
+question: "残りのサーバーを予定に入れる前に、エンジニアは何をすべきですか？"
+options:
+- id: a
+  text: "5 台のサーバーを、各ホストでより多くの vCPU を提供する大きい VM ファミリにサイズ変更する。"
+- id: b
+  text: "サブスクリプションの API リクエスト レート上限を引き上げ、同じテンプレートを再実行する。"
+- id: c
+  text: "12 vCPU の増加を申請し、承認後に 5 台目を予定する。"
+- id: d
+  text: "5 台目のサーバーを同じリージョン内の別の可用性ゾーンに移動する。"
+answer:
+- c
+explanation:
+  correct: "稼働中の 4 台は 4 × 12 = 48 vCPU を使い、リージョン クォータを使い切っています。5 台目には 12 vCPU の追加が必要です。少なくとも 12 vCPU の増加を申請し、引き上げが承認され有効になるまで予定に入れないでください。申請だけでは容量はすぐに増えません。"
+  wrong:
+    a: "大きい VM ファミリはインスタンスごとのサイズを変えるだけで、リージョン クォータは変わりません。5 台目の 12 vCPU を加えると合計 60 vCPU となり、48 vCPU の上限を超えます。"
+    b: "API のレート上限は 1 秒あたりに届くリクエスト数を制御し、スロットリング エラーを生みます。リソース作成時のクォータ失敗ではありません。"
+    d: "可用性ゾーンは同じリージョンの vCPU クォータを共有するため、別のゾーンはサブスクリプションの容量を増やしません。"
+sources:
+- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
+  title: "Azure quotas overview (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "assigned number of resources"
+- url: https://learn.microsoft.com/en-us/azure/quotas/regional-quota-requests
+  title: "Increase regional vCPU quotas (Microsoft Learn)"
+  checked: '2027-01-02'
+  expect:
+  - "for each subscription, in each region"
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

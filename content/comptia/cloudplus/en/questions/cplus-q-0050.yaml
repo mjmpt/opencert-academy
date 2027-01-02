@@ -11,13 +11,13 @@ scenario: "Tibbs Brewing deploys its Azure storage and virtual network from one 
 question: "Which template features should the lead use?"
 options:
 - id: a
-  text: "Separate templates per environment with the differences recorded in a change log"
+  text: "Separate templates per environment and record differences in a change log"
 - id: b
-  text: "Hard-coded resource names and sizes so every deployment produces the same result"
+  text: "Hard-code names and sizes to make deployments consistent"
 - id: c
-  text: "Comments in the template explaining which values to edit for each environment"
+  text: "Comments showing which values staff should edit per environment"
 - id: d
-  text: "Parameters, variables, conditionals and functions to derive names and sizes at deployment"
+  text: "Parameters, variables, conditionals and functions to derive deployment values"
 answer:
 - d
 explanation:

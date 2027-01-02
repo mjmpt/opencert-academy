@@ -27,8 +27,8 @@ sources:
     checked: 2027-01-02
     expect:
       - "recovery time objective (rto)"
+      - "active-passive warm standby"
       - "recovery point objective (rpo)"
-      - "the maximum acceptable time to restore business operations after a disaster occurs"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -87,12 +87,12 @@ rto:  dns_ttl 300 s + restore 2400 s + verify 600 s
       = 55 minutes  -> compare with target before signing off
 ```
 
-Those two numbers, plus budget, select the recovery pattern. Microsoft's guidance names two standby patterns. A cold standby region keeps almost nothing running until a disaster is declared, so failover means a full deployment. A warm standby region has some infrastructure already deployed and running at reduced capacity, which makes failover faster than cold. The third pattern in common use, a hot site, runs the secondary at full production capacity, so failover is mostly a traffic shift. Moving up that ladder cuts recovery time and raises the monthly bill, because you are paying for capacity that sits idle.
+A warm standby is not automatically too slow for a tight recovery target. Its actual RTO depends on what is already running, the capacity it can reach, traffic switching, and tested dependencies. Its RPO depends on the replication path and interval. A warm environment can reach an RPO measured in seconds and an RTO measured in minutes when those outcomes have been demonstrated, but the label alone proves neither. A reduced-capacity standby may need time to scale and may not meet a target that requires full capacity immediately. State the required capacity and measured failover times before comparing cost. Budget approval by itself does not rule warm standby out.
 
 | Pattern | What runs in the secondary | Typical RTO | RPO depends on | Cost |
 |---|---|---|---|---|
 | Cold standby | Almost nothing until declared | Longest | Last backup copied out | Lowest |
-| Warm standby | Minimal compute at reduced capacity | Medium | Replication interval to the secondary | Medium |
+| Warm standby | Infrastructure is already running at reduced capacity | Depends on measured scaling and failover | Replication path and interval | Medium, varies by capacity |
 | Hot site | Full production capacity | Shortest | Synchronous or near real time replication | Highest |
 | Backup and restore only | Storage, no standby environment | Longest, plus rebuild | Backup schedule | Lowest, slowest |
 
@@ -106,7 +106,7 @@ No. Asynchronous replication leaves a window of up to the interval between copie
 
 ## Checking that the targets hold
 
-A target that has never been exercised is a wish. Microsoft's guidance is blunt about this: tabletop exercises build familiarity, and only drills run against production can show that a plan meets its RTO and RPO under real conditions. Test recovery in a non-production environment first, then move to production drills, and test component-level targets as well as the whole workload. Partial failover deserves its own test, because it can keep part of a service running without declaring a full disaster.
+A target that has never been exercised is an assumption. Microsoft's guidance calls for structured, tested, and documented disaster recovery plans aligned to recovery targets. Start with a controlled non-production exercise that includes the workload's dependencies, then use carefully scoped production failover tests where they are safe and approved. Record measured recovery times and data points. Test component-level targets as well as the whole workload. Partial failover deserves its own test, because it can keep part of a service running without declaring a full disaster.
 
 Two details break recovery targets more often than the database does. The first is dependent steps that nobody wrote down: DNS records, traffic routing, connection strings, and certificate trust. The second is the plan itself. If the runbook and the credentials live only in the region that failed, the team cannot read them. Keep the documentation, scripts, and recovery assets in a location that survives the event they are meant for.
 

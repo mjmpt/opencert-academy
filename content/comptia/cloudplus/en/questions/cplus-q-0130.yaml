@@ -1,0 +1,48 @@
+id: cplus-q-0130
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A customer portal runs 12 replicas behind a load balancer. The team must deploy
+  a compatible release with no planned outage, keep at least 10 replicas serving
+  requests during the change, and avoid provisioning a second full environment.
+  The current release can remain active while individual replicas are replaced.
+question: >-
+  Which deployment strategy best fits these constraints?
+options:
+  - id: a
+    text: "Use a rolling deployment, replacing replicas in controlled batches while monitoring availability."
+  - id: b
+    text: "Use a blue-green deployment, provisioning a complete parallel environment before switching traffic."
+  - id: c
+    text: "Use an in-place deployment that stops all replicas before installing the new release."
+  - id: d
+    text: "Use a canary deployment that sends all customer traffic to the new release for a full day."
+answer: [a]
+explanation:
+  correct: "A rolling deployment replaces instances in batches, allowing the existing release and available replicas to serve traffic during the change. The team must size each batch so at least 10 replicas remain available."
+  wrong:
+    b: "Blue-green requires a parallel environment in this scenario, which conflicts with the stated constraint against provisioning a second full environment."
+    c: "Stopping all replicas would create an outage and violate the minimum availability requirement."
+    d: "Sending all traffic to the new release is not a limited canary, and keeping it for a day does not meet the stated controlled replacement approach."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "the deployment updates pods in a rolling update fashion"
+      - "a deployment provides declarative updates for pods and replicasets"
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+    title: "Blue/green deployments (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "mitigate common risks associated with deploying software"
+      - "rollback capability"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

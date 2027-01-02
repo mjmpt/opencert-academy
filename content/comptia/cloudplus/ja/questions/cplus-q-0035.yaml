@@ -27,11 +27,11 @@ explanation:
     b: 翻訳は、すでに機械可読な形のテキストを別の言語へ変えます。ここでは文字がピクセルなので、最初の問題は翻訳ではなく読み取りです。
     c: ブローカーは機器とサービスの間でメッセージを運びます。写真は運びますが、そこからコードを抽出しません。
 sources:
-- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
-  title: What is Amazon Rekognition (AWS)
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html
+  title: Detecting text (Amazon Rekognition)
   checked: '2027-01-02'
   expect:
-  - detect objects, text, unsafe content
+  - convert the detected text into machine-readable text
 review:
   expert:
     by: Hermes Japanese translation AI

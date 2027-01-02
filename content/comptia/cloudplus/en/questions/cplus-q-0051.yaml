@@ -15,9 +15,9 @@ options:
 - id: b
   text: "A provider fault, because a plan must never propose removing an access rule it did not create"
 - id: c
-  text: "Configuration drift, handled by codifying the rule or closing it and recording which choice won"
+  text: "Configuration drift, handled by codifying the rule or removing it and recording the choice"
 - id: d
-  text: "A failed deployment, fixed by reapplying the last good template version from the repository"
+  text: "A failed deployment, fixed by reapplying the last good template"
 answer:
 - c
 explanation:
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - bindings between objects in a remote system
-- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
-  title: What is Azure Resource Manager (Microsoft Learn)
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference (HashiCorp Terraform)
   checked: '2027-01-02'
   expect:
-  - deploy the same template many times
+  - change the remote system to match your configuration
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

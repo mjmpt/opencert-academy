@@ -1,0 +1,11 @@
+reviewer	date	language	item	focus	finding	resolution
+Luna high AI	2027-01-02	en	cplus-q-0109	technical, localization	Drafted service discovery case; key is A and caller independence is tested against cached Kubernetes Service documentation.	Draft authored, awaiting independent technical and editorial review.
+Luna high AI	2027-01-02	ja	cplus-q-0109	technical, translation	Japanese draft preserves the English scenario, answer meaning, option IDs and service discovery rationale.	Draft authored, awaiting independent Japanese review.
+Luna high AI	2027-01-02	en	cplus-q-0110	technical, localization	Drafted container data lifecycle case; persistent storage is distinguished from container writable layer and image.	Draft authored, awaiting independent technical and editorial review.
+Luna high AI	2027-01-02	ja	cplus-q-0110	technical, translation	Japanese draft preserves the English scenario, answer meaning, option IDs and persistence explanation.	Draft authored, awaiting independent Japanese review.
+Luna high AI	2027-01-02	en	cplus-q-0111	technical, localization	Drafted availability set case; avoids treating fault and update domains as a guarantee of uninterrupted service.	Draft authored, awaiting independent technical and editorial review.
+Luna high AI	2027-01-02	ja	cplus-q-0111	technical, translation	Japanese draft preserves the English availability limitation and keyed decision.	Draft authored, awaiting independent Japanese review.
+Luna high AI	2027-01-02	en	cplus-q-0112	technical, localization	Drafted tag consistency and cost allocation case; distinguishes metadata correction from budget or commitment changes.	Draft authored, awaiting independent technical and editorial review.
+Luna high AI	2027-01-02	ja	cplus-q-0112	technical, translation	Japanese draft preserves tag-key distinction and cost-allocation rationale.	Draft authored, awaiting independent Japanese review.
+Luna high AI	2027-01-02	en	cplus-q-0113	technical, localization	Drafted managed versus self-managed database selection; states compatibility should be verified before migration.	Draft authored, awaiting independent technical and editorial review.
+Luna high AI	2027-01-02	ja	cplus-q-0113	technical, translation	Japanese draft preserves requirements, keyed choice and administration trade-off.	Draft authored, awaiting independent Japanese review.

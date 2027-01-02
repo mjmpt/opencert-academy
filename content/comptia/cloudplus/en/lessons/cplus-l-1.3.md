@@ -85,11 +85,30 @@ A subnet is an address range inside the virtual network. On AWS, one subnet live
 
 Routes decide where traffic from a subnet or gateway goes. AWS describes a route table as the traffic controller for the VPC and creates a main route table when the VPC is created. Each route names a destination, a CIDR block or a prefix list, plus a target: an internet gateway, NAT gateway, peering connection, or VPN. Matching is by destination address, and the longest matching prefix wins, which is why a specific route beats a broad one.
 
-```text
-10.0.0.0/16 divided into /20 subnets
-subnets        = 2^(20-16) = 16 blocks
-addresses each = 2^(32-20) = 4,096
+```oca-lab
+{
+  "id": "cloudplus-l13-subnet-math",
+  "type": "subnet",
+  "title": "Divide a VPC range into equal subnets",
+  "prompt": "A cloud network has 10.0.0.0/16. Divide it into /20 subnets. Calculate the subnet count and the total IPv4 addresses in each block. This arithmetic does not subtract provider-reserved addresses.",
+  "trademark": "Generic IPv4 CIDR exercise based on AWS VPC documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "cidr": "10.0.0.0/16",
+  "questions": [
+    {
+      "label": "Number of /20 blocks",
+      "answer": "16",
+      "explain": "The prefix grows by four bits, so 2^(20-16) equals 16 equal blocks."
+    },
+    {
+      "label": "Total IPv4 addresses in each /20",
+      "answer": "4096",
+      "explain": "A /20 leaves 12 host bits. 2^12 equals 4,096 total addresses before provider-specific reservations."
+    }
+  ]
+}
 ```
+
+This lab calculates address-space geometry, not an allocation promise. AWS reserves addresses in each IPv4 subnet, and other providers have their own rules. A usable-host count must name the provider and subnet type. The route table also needs a destination and target for traffic to leave the local prefix; CIDR arithmetic alone does not create connectivity.
 
 ```text
 Destination        Target
@@ -107,7 +126,7 @@ Azure applies the same logic with different defaults. Azure sends traffic betwee
 
 Peering joins two virtual networks so resources in each can reach the other. Azure peering works between networks in the same region or in different regions. AWS peering routes traffic between the resources in two VPCs. Each pair needs its own connection, so ten networks that must talk to each other need forty-five connections if you mesh them all.
 
-A transit gateway replaces the mesh with a hub. AWS calls it a transit hub for joining virtual private clouds and on-premises networks, and it attaches to VPCs, VPN connections, a Direct Connect gateway, peering connections to other transit gateways, and network appliances. Two details matter. Every attachment belongs to one route table, and a route table can hold many attachments. A transit gateway carries 8500-byte frames between VPC, Direct Connect, connect, and peering attachments, while traffic over VPN connections is limited to 1500 bytes. A workload that sends large frames through a VPN will see them dropped or fragmented even though the same frame crosses the hub happily.
+A transit gateway replaces the mesh with a hub. AWS calls it a transit hub for joining virtual private clouds and on-premises networks, and it attaches to VPCs, VPN connections, a Direct Connect gateway, peering connections to other transit gateways, and network appliances. Two details matter. Every attachment belongs to one route table, and a route table can hold many attachments. A transit gateway supports an MTU of 8500 bytes for packets between VPC, Direct Connect, Transit Gateway Connect, and peering attachments. Traffic over VPN connections can have an MTU of 1500 bytes. A workload that sends larger IP packets through a VPN can encounter fragmentation or drops, depending on packet handling and path settings, even though the same packet size is within the transit gateway limit on supported non-VPN attachments.
 
 | Option | Connects | Address plan | When it fits |
 |---|---|---|---|

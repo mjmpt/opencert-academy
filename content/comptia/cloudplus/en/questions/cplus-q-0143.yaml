@@ -1,0 +1,47 @@
+id: cplus-q-0143
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  During a checkout slowdown, the dashboard shows high latency but no request
+  details. The application emits structured logs, yet the monitoring workspace
+  has no entries for the affected service. A trace from a test request is visible.
+question: >-
+  Which observability check should come first?
+options:
+  - id: a
+    text: "Check the log collection path, filters, and time range for the service."
+  - id: b
+    text: "Increase the alert threshold so the latency warning clears."
+  - id: c
+    text: "Add more replicas before checking whether the application is overloaded."
+  - id: d
+    text: "Extend log retention, then wait for the missing records to appear."
+answer: [a]
+explanation:
+  correct: "The application emits logs, but none arrive in the workspace. Check collection, filters, and time bounds before drawing conclusions from an incomplete view. The visible trace does not establish that log ingestion works."
+  wrong:
+    b: "Changing the threshold can hide the symptom and does not restore missing diagnostic records."
+    c: "Scaling before confirming the bottleneck may change capacity without explaining the missing logs."
+    d: "Retention controls how long collected data remains available. It does not retrieve records that were never ingested."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "collects logs and metrics"
+      - "metrics, logs, traces, and events"
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "traces, metrics, and logs"
+      - "the code must emit traces"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

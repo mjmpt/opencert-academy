@@ -1,0 +1,43 @@
+id: cplus-q-0109
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Northwind Clinics is splitting its appointment service from its notification
+  service. During a test, replicas of the notification service are replaced
+  with new addresses, and the appointment service still has a fixed list of
+  the old addresses. The team wants callers to locate healthy notification
+  instances without editing caller configuration for each replacement.
+question: >
+  Which design change best meets the requirement?
+options:
+  - id: a
+    text: "Publish the notification service through a stable service name and update its endpoint membership as replicas change."
+  - id: b
+    text: "Keep the current replica addresses in a shared file, then have callers reload it and check for stale entries after each replacement."
+  - id: c
+    text: "Give every notification replica a permanent address and reserve those addresses in the network plan."
+  - id: d
+    text: "Move both services into one process so the caller can invoke notifications without a network lookup."
+answer: [a]
+explanation:
+  correct: "A stable service name separates the caller from the changing addresses of individual replicas. A service discovery mechanism can direct callers to current endpoints, which supports the intended loose coupling."
+  wrong:
+    b: "The shared file still makes callers depend on a maintained address list and requires a reload after changes."
+    c: "Reserved addresses preserve the dependency on specific replica addresses instead of letting callers discover current endpoints."
+    d: "Combining the services removes a network lookup but abandons the planned service boundary and independent deployment."
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "headless service"
+      - "service discovery mechanism"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

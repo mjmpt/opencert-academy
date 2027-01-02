@@ -1,0 +1,53 @@
+id: cplus-q-0123
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A regional archive service must retain 40 TB of infrequently read records. The
+  retention policy requires a second copy in another region, but restores are
+  rare and may take several hours. The team has a firm monthly storage budget
+  and does not need millisecond retrieval. Its draft plan uses a high-IOPS block
+  volume for every copy and places both copies in one region.
+question: >
+  Which change best satisfies the stated requirements?
+options:
+  - id: a
+    text: "Use a low-cost archive object tier for the copies and place the second copy in another region."
+  - id: b
+    text: "Keep high-IOPS block volumes, compress copies, and store them in the same region."
+  - id: c
+    text: "Move both block-volume copies to a second availability zone and schedule hourly reads."
+  - id: d
+    text: "Use a regional file share for both copies and increase its throughput allocation."
+answer: [a]
+explanation:
+  correct: "The records are rarely read, tolerate slower restores, and require regional separation. An archive object tier and a copy in another region align storage cost and location with those requirements."
+  wrong:
+    b: "Compression may reduce stored bytes, but the plan still uses a high-cost block tier and leaves both copies in one region."
+    c: "A second availability zone is not a second region, and more frequent reads do not meet the stated retention requirement."
+    d: "A file share and higher throughput do not address the archive access pattern or the required regional copy."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Storage classes for Amazon S3 (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "amazon s3 offers a range of other storage classes"
+      - "for storing backups"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you provision and pay for iops and throughput separately from storage"
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects within and across regions (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "across amazon s3 buckets in different aws regions"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

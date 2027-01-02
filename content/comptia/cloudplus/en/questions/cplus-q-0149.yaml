@@ -1,0 +1,40 @@
+id: cplus-q-0149
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >-
+  A retailer is moving its payment application to a cloud environment. The
+  compliance lead needs a standard whose stated purpose includes protecting
+  payment account data, rather than a general cloud security reference.
+question: >-
+  Which reference best matches that requirement?
+options:
+  - id: a
+    text: "Use a cloud provider's general architecture guidance as the payment-data standard."
+  - id: b
+    text: "Use PCI DSS as the baseline for payment account data protection requirements."
+  - id: c
+    text: "Use the organization's internal retention schedule as a replacement for a security standard."
+  - id: d
+    text: "Use a workload availability target to define payment-data security controls."
+answer: [b]
+explanation:
+  correct: "PCI DSS provides a baseline of technical and operational requirements designed to protect payment account data. The team should use the standard's supporting documents to determine applicable controls for its environment."
+  wrong:
+    a: "General architecture guidance may inform design, but it is not the payment-account-data standard identified in the requirement."
+    c: "A retention schedule can define local data handling periods, but it does not replace a security standard for payment account data."
+    d: "An availability objective describes service continuity, not the security requirements for payment account data."
+sources:
+  - url: https://www.pcisecuritystandards.org/standards/pci-dss/
+    title: "PCI DSS (PCI Security Standards Council)"
+    checked: '2027-01-02'
+    expect:
+      - "pci dss provides a baseline of technical and operational requirements designed to protect payment account data."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

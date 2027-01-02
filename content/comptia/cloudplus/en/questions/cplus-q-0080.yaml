@@ -11,7 +11,7 @@ scenario: "Trelawney Health Analytics encrypts backup files before upload and ke
 question: "Which statement describes how a managed key service protects the root key?"
 options:
 - id: a
-  text: "Root keys are created, used and deleted inside the service and never leave it unencrypted."
+  text: "Root keys stay within the service and never leave it unencrypted."
 - id: b
   text: "Data keys are stored beside the backups so a restore works without calling the service."
 - id: c

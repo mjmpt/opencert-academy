@@ -35,7 +35,7 @@ Northfleet Ferries runs 240 virtual machines in a colocation hall whose lease en
 
 ## Seven strategies, and the six names in the objective
 
-AWS Prescriptive Guidance counts seven strategies for moving applications into its cloud, and teams write them as seven Rs: retire, retain, rehost, relocate, repurchase, replatform, and refactor or re-architect. The CV0-004 objective lists six of them under application migration strategies: rehost, replatform, re-architect, retain, retire and refactor. Re-architect and refactor are the same idea under two labels, so the six names cover the seven options minus the two variants, relocate and repurchase, that appear in vendor guidance.
+AWS Prescriptive Guidance describes seven application migration strategies, often called the 7 Rs: retire, retain, rehost, relocate, repurchase, replatform, and refactor or re-architect. The CV0-004 objective names six terms: rehost, replatform, re-architect, retain, retire, and refactor. Refactor and re-architect are overlapping labels, not two extra distinct choices in the AWS list. Learn the six terms as printed in the objective, and recognize relocate and repurchase as additional strategies in AWS guidance.
 
 Each strategy answers a different question. Rehost asks how to move the workload unchanged. Replatform asks which small changes make it cheaper or safer to run in the target. Refactor asks what the application should become if it were designed for the target. Retain asks why it should stay where it is. Retire asks whether it should exist at all.
 

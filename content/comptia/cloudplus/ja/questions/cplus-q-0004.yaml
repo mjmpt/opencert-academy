@@ -7,36 +7,32 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: ja
-scenario: "あるチームが、文書変換サービスをマネージド プラットフォーム上の関数として動かすことを提案しています。変換は 1 文書あたり数分かかり、現在のコードは、ライセンス済みのライブラリを再利用するために要求間でセッション オブジェクトをメモリに保持しています。プラットフォームは呼び出しごとに課金し、1 回の呼び出しの実行時間に上限があります。"
-question: "関数モデルが成り立つ前に、設計をどう変える必要がありますか？"
+scenario: "あるチームは、マネージド プラットフォーム上の関数として文書変換サービスを運用しています。文書 1 件の処理には数分かかります。現在のコードは、ライセンス済みライブラリを再利用するため、要求間でセッション オブジェクトをメモリに保持しています。プラットフォームが実行環境を置き換えても、セッションを利用できる必要があります。プラットフォームはウォームな環境を再利用する場合がありますが、チームはその動作を前提にできません。"
+question: "セッションを確実に扱うには、何を変更しますか？"
 options:
 - id: a
-  text: "Infrastructure as a Service へサービスを移し、ゲスト オペレーティング システムがセッションをキャッシュできるようにします。"
+  text: "Infrastructure as a Service に移し、仮想マシンのメモリにセッションを保持します。"
 - id: b
-  text: "1 回の要求で変換が終わるまで、関数のメモリ割り当てを増やします。"
+  text: "関数のメモリ割り当てを増やし、文書 1 件の変換を 1 回の呼び出しで終えます。"
 - id: c
-  text: "マネージド プラットフォームを、文書をオンデマンドで変換する Software as a Service に置き換えます。"
+  text: "マネージド プラットフォームを、文書をオンデマンドで変換する Software as a Service 製品に置き換えます。"
 - id: d
-  text: "呼び出しは毎回まっさらな状態で始まるので、セッションの状態とライセンス済みのライブラリを外部ストアへ移します。"
+  text: "対応するプラットフォームなら、ライセンス済みライブラリを依存関係に含め、セッション状態は関数の外に保存します。"
 answer:
 - d
 explanation:
-  correct: "関数はイベントで起動され、呼び出しの間にローカルの状態を持たず、1 回の実行には時間の上限があります。セッション データとライセンス済みのランタイム状態は関数の外に置く必要があり、長い処理は分割するか、より長く動くサービスへ移す必要があります。"
+  correct: "実行環境は再利用される場合がありますが、セッションを継続するためにその動作へ依存してはいけません。保持が必要なセッション データは、保存用のサービスに置きます。ライセンス済みライブラリは、プラットフォームが対応していればデプロイ時の依存関係として含められます。"
   wrong:
-    a: "Infrastructure as a Service は設計ではなくモデルを変えるもので、チームが管理をやめたいと思っていたゲスト オペレーティング システムを戻してしまいます。セッションとランタイムは、やはりインスタンスの外のどこかに置く必要があります。"
-    b: "メモリを増やしても実行時間の上限は延びず、呼び出しの間にメモリが保たれることもありません。セッション オブジェクトはやはり消えます。"
-    c: "Software as a Service は完成した変換製品を買うということで、チームが持つコードを適応させるのではなく捨てることになります。"
+    a: "仮想マシンは稼働中にプロセスのメモリを保持できますが、再起動を越えて状態を永続化する保証にはなりません。また、マネージド関数の呼び出しモデルとは異なります。これは関数の状態処理を直すのではなく、サービス モデルを変えます。"
+    b: "メモリを増やすと実行中に使えるリソースは変わりますが、後続の要求が同じ実行環境を使う保証にはなりません。"
+    c: "SaaS は完成したアプリケーションです。ブラウザーに状態を置いても、このチーム独自の関数セッションを保持する方法にはなりません。"
 sources:
-- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
-  title: "Types of cloud computing (AWS)"
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: "Understanding the Lambda execution environment lifecycle (AWS)"
   checked: '2027-01-02'
   expect:
-  - "higher level services that provide abstraction"
-- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
-  title: "Shared responsibility in the cloud (Microsoft Learn)"
-  checked: '2027-01-02'
-  expect:
-  - "you're responsible for application configuration"
+  - "dependency on this behavior"
+  - "limits the duration"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

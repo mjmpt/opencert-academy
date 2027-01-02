@@ -7,8 +7,8 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A research group plans to keep 30 TB of completed project data in Google Cloud Storage. A reviewer may ask for a file at any time and expects it within milliseconds, and the group expects to open the data about twice a year."
-question: "Which class meets the access requirement at the lowest storage cost?"
+scenario: "A research group plans to keep 30 TB of completed project data in Google Cloud Storage. A reviewer may ask for a file at any time and expects it within milliseconds, and the group expects to open the data about twice a year. The group will retain each object for three years. Its fictional regional quote lists monthly storage charges per GiB in billing units: Standard 20, Nearline 10, Coldline 4, Archive 1. Compare storage alone, excluding retrieval and operation fees."
+question: "Which class meets the access requirement with the lowest monthly storage charge?"
 options:
 - id: a
   text: "Archive storage, because it carries a 365-day minimum and the lowest storage price."
@@ -21,11 +21,11 @@ options:
 answer:
 - a
 explanation:
-  correct: "Archive storage carries the lowest storage price, a 365-day minimum storage duration, and retrieval fees, and Google Cloud Storage still provides low latency access to data stored there. Two reads a year sits inside its intended pattern, and the 365-day minimum is no obstacle for a long-term archive."
+  correct: "Archive has the lowest quoted storage rate: 1 unit per GiB per month versus 4, 10 and 20. Three years exceeds its 365-day minimum. Archive supports low-latency access. Retrieval charges matter for total cost but are outside this comparison."
   wrong:
-    b: "Standard storage is for hot data and costs the most per gigabyte. Having no minimum duration does not make it cheaper for data read twice a year."
-    c: "Nearline targets data read about once a month. It is cheaper than standard and more expensive than the colder classes."
-    d: "Coldline targets data read at most once a quarter, which is warmer than this archive needs, and it is not the lowest cost class available."
+    b: "Standard costs 20 units in this quote. Its lack of a minimum duration does not reduce the quoted storage rate."
+    c: "Nearline costs 10 units, more than Archive for the same stored volume."
+    d: "Coldline also supports low-latency reads, but its quoted rate is 4 units rather than 1."
 sources:
 - url: https://cloud.google.com/storage/docs/storage-classes
   title: "Storage classes (Google Cloud)"

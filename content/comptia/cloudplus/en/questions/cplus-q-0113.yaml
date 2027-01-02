@@ -1,0 +1,46 @@
+id: cplus-q-0113
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A public university is moving its student application database to Azure.
+  The application requires SQL Server compatibility, and the operations team
+  wants Microsoft to handle routine database backups and maintenance. It does
+  not need guest operating-system access or custom database-engine settings.
+question: >
+  Which deployment option best matches these requirements?
+options:
+  - id: a
+    text: "Run SQL Server on an Azure virtual machine and assign the university to manage its database backups."
+  - id: b
+    text: "Use a self-managed database on a virtual machine with a custom backup script and maintenance schedule."
+  - id: c
+    text: "Use a fully managed Azure SQL Database and configure the required application compatibility."
+  - id: d
+    text: "Keep the database on premises and connect the application to it through a private network link."
+answer: [c]
+explanation:
+  correct: "Azure SQL Database is a fully managed database service with built-in backups and common maintenance operations. The team should verify application compatibility with the chosen Azure SQL deployment option before migration."
+  wrong:
+    a: "SQL Server on an Azure virtual machine provides more engine and operating-system control, but leaves more administration with the university."
+    b: "A self-managed database and custom scripts keep backup and maintenance work with the university, contrary to its stated preference."
+    d: "An on-premises database can preserve the existing deployment, but does not meet the goal of moving the database to a managed Azure service."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
+    title: "What is Azure SQL Database (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "fully managed service"
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+    title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "full control over the database engine"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

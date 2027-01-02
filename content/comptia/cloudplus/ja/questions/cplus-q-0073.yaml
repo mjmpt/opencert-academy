@@ -15,29 +15,23 @@ options:
 - id: b
   text: "公開フレームワークに合わせた統制の対応表のスプレッドシート。"
 - id: c
-  text: "対象のサービスと期間を覆う SOC 2 レポート。"
+  text: "対象のサービスと期間を評価した Type 2 SOC 2 レポート。"
 - id: d
   text: "保有する認証を並べたベンダーのマーケティング ページ。"
 answer:
 - c
 explanation:
-  correct: "SOC 2 レポートは独立した会計士が作り、明示した期間と明示したシステムについて、トラスト サービス基準に対するプロバイダーの統制を述べます。それは監査人が求めたもの、つまり外部の調査、名前のある期間、定義されたスコープに一致します。読者は、契約のサービスがレポートの覆うシステムかどうかを依然として確かめる必要があります。"
+  correct: "Type 2 SOC 2 レポートは、サービス組織が説明するシステムと該当する Trust Services Criteria に照らし、一定期間の統制を独立に評価したものです。外部の評価を一定期間について求める監査人の要件に合います。病院は、契約対象のサービスがレポートのシステム記述に含まれることも確認します。"
   wrong:
     a: "自己評価質問票はベンダーがベンダーについて書くものです。準備として有用で、レジストリの登録は誠意の証拠になり得ますが、独立した誰も回答を調べていません。"
-    b: "対応表は 2 組の統制が対応することを示します。NIST は、対応付けが正確に一致することはまれで、そこから同等性を仮定すべきでないと注意しています。だからスプレッドシートは調査の代わりになりません。"
+    b: "対応表は、ベンダーが自社の統制をフレームワークにどう対応付けているかを示せますが、統制が説明どおりに運用されたかを独立に調べるものではありません。"
     d: "マーケティング ページは、スコープも期間も調査者も示さない主張です。そこに並ぶ認証は、会社の別の部分や、病院が買わないサービスのものかもしれません。"
 sources:
-- url: https://cloudsecurityalliance.org/
-  title: Cloud Security Alliance (CSA)
+- url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+  title: SOC 2 Type 2 (Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - publishing to csa's star registry
-  - building customer trust with star
-- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
-  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
-  checked: '2027-01-02'
-  expect:
-  - supports organizations using the privacy controls
+  - operating effectively over a specified time period
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

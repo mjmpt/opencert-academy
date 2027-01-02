@@ -1,0 +1,39 @@
+id: cplus-q-0156
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Aster Foods federates its cloud console access through the corporate identity provider. A deployment engineer signs in successfully and can read a test resource, but an API call to update the production service returns AccessDenied. The audit event identifies the expected federated role, and its policy permits read actions but contains no update action."
+question: "What should the cloud administrator check first?"
+options:
+- id: a
+  text: "Replace the identity provider because successful sign-in does not prove that federation is configured correctly."
+- id: b
+  text: "Compare the requested API action with the role's effective permissions and the approved deployment task."
+- id: c
+  text: "Create a local administrator account for the engineer and use it for the production update."
+- id: d
+  text: "Disable audit logging until the deployment finishes, then retry the same federated request."
+answer:
+- b
+explanation:
+  correct: "Authentication succeeded and the event names the expected role. The observed permission set has read actions but not the requested update action. Compare the request, effective role permissions, and approved task, then make only an authorized least-privilege change if one is needed."
+  wrong:
+    a: "The successful sign-in and expected role event do not point to a federation failure. The evidence instead identifies a missing authorization action."
+    c: "A local administrator account would bypass the intended access path and grant more access than the deployment task requires."
+    d: "Disabling audit logging hides useful evidence and does not add the missing permission."
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: "Security best practices in IAM (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "apply least-privilege permissions"
+  - "use iam access analyzer to validate your iam policies"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

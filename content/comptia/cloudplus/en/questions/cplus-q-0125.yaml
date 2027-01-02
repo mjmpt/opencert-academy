@@ -1,0 +1,54 @@
+id: cplus-q-0125
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A ticketing service deploys a new release to a small production slice while
+  the rest stays on the current version. The release dashboard shows a higher
+  error rate only on the new slice. Customer traffic can be shifted by version,
+  and the team wants to limit exposure while retaining a quick return path.
+question: >
+  What should the release engineer do next?
+options:
+  - id: a
+    text: "Continue expanding the new slice so the error rate can be averaged across more users."
+  - id: b
+    text: "Replace every production instance in place, then compare the error rate after the rollout."
+  - id: c
+    text: "Pause the rollout, shift traffic away from the new slice, and investigate before another canary step."
+  - id: d
+    text: "Deploy the release to a separate environment, then switch all production traffic before checking its error metrics."
+answer: [c]
+explanation:
+  correct: "The new slice is already showing a regression. Pausing and shifting traffic away limits exposure, while the current version remains available for service and comparison."
+  wrong:
+    a: "Expanding a slice with a higher error rate exposes more customers and obscures the signal instead of containing the regression."
+    b: "An in-place replacement removes the controlled comparison and can spread the observed failure to all instances."
+    d: "Switching all traffic before checking the new environment's metrics removes the staged exposure control the team needs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots
+    title: "Set up staging environments in Azure App Service (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "make sure that the production slot is always the target slot"
+      - "after it's warmed up in the source slot"
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+    title: "Blue/green deployments (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "mitigate common risks associated with deploying software"
+      - "rollback capability"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "known as a canary deployment"
+      - "small set of instances"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

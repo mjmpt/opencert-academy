@@ -1,0 +1,42 @@
+id: cplus-q-0174
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: デプロイ パイプラインは午前中にリソースを正常に作成しました。午後の大規模ロールアウトでは API 呼び出しがスロットリング応答を返し始め、再試行によって失敗率が悪化します。デプロイ
+  ID には必要な権限があり、サービスの正常性にも問題はありません。
+question: チームが最初に変更すべきことは何ですか？
+options:
+- id: a
+  text: 失敗した API 呼び出しをすぐ再送するために、再試行頻度を上げる。
+- id: b
+  text: 再試行にバックオフを適用し、同時要求を減らし、該当するアカウントとリージョンの API 制限を確認する。
+- id: c
+  text: サービスがより多くの API 要求を受け付けるよう、デプロイ ID に管理者権限を付与する。
+- id: d
+  text: API クォータの範囲を確認せず、すべてのリソースを別の Availability Zone に移す。
+answer:
+- b
+explanation:
+  correct: 問題は認可やサービス正常性ではなく要求のスロットリングを示しています。同時要求を減らし、再試行を調整し、適用される制限を確認します。
+  wrong:
+    a: 即時再試行は要求負荷を増やし、スロットリングを悪化させる可能性があります。
+    c: ID には既に必要な権限があります。管理者権限を付けても API 要求制限は上がりません。
+    d: シナリオには制限が Zone 単位である根拠がありません。まず該当するアカウントとリージョンの制限を確認します。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: Throttling for APIs in API Gateway (AWS)
+  checked: '2027-01-02'
+  expect:
+  - 'amazon api gateway provides four basic types of throttling-related settings: aws throttling limits
+    are applied across all accounts and clients in a region.'
+  - you can specify a throttling rate , which is the rate, in requests per second, that tokens are added
+    to the token bucket.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

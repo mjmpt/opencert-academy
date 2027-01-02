@@ -20,11 +20,35 @@ sources:
     expect:
       - "the .gitlab-ci.yml file defines the stages, jobs, and scripts that make up your ci/cd pipeline, including variables, job dependencies, and when and how each job runs."
       - "a runner then executes the pipeline's jobs."
+  - url: https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/
+    title: "Merge request pipelines (GitLab Docs)"
+    checked: 2027-01-02
+    expect:
+      - "run on the contents of the source branch only"
+      - "tests the result of merging the source and target branches together"
+  - url: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+    title: "Store and share data with workflow artifacts (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "passing data between jobs in a workflow"
+      - "upload-artifact and download-artifact actions"
   - url: https://docs.gitlab.com/ci/jobs/job_artifacts/
     title: "Job artifacts (GitLab Docs)"
     checked: 2027-01-02
     expect:
       - "report artifacts (for example, junit test results) are not included in the artifacts archive downloaded by job name and branch."
+  - url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication
+    title: "Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "permissions:"
+      - "contents: read"
+  - url: https://docs.gitlab.com/ci/variables/
+    title: "CI/CD variables (GitLab Docs)"
+    checked: 2027-01-02
+    expect:
+      - "code pushed to the .gitlab-ci.yml file could compromise your variables."
+      - "connect with an external secrets management provider"
   - url: https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html
     title: "Package management basics (Debian)"
     checked: 2027-01-02
@@ -54,7 +78,11 @@ Skylark Tickets はチケット販売アプリを開発者のノート PC から
 
 自動化がループを頼れるものにします。1 台のノート PC でだけ動くビルドには隠れた入力があります。ツールの版、環境変数、前の実験の残りファイルです。ランナーは既知のイメージから始まるので、隠れた入力はパイプライン定義に宣言します。その宣言がドキュメントにもなります。次のエンジニアはランナーと同じファイルを読むからです。
 
-コード統合は接続点も覆います。各自のテストに通る 2 ブランチでも、組み合わせると衝突し得ます。パイプラインはブランチ単体でなくマージ結果をビルドすべきです。GitHub と GitLab では、プル リクエストやマージ リクエストが開いたとき、更新されたときに起きます。
+## マージ対象になるコミットを確認する
+
+ソース ブランチへのプッシュで起動したパイプラインは、そのブランチのコミットを確認します。これは早いフィードバックとして役立ちますが、ターゲット ブランチの変更後も通ることを証明しません。GitLab は違いを明示しています。マージ リクエスト パイプラインはソース ブランチの内容で動き、ターゲット ブランチの内容を無視します。一方、merged results pipeline はソースとターゲットを一時的にマージした結果をテストします。後者は設定で有効にする選択肢であり、すべてのマージ リクエスト パイプラインが自動でそうなるわけではありません。GitHub Actions は pull request イベントでワークフローを実行できますが、トリガーだけではチェック対象のコミットやマージ結果は決まりません。緑の結果をマージ候補の証拠として扱う前に、イベントとチェックアウトされた ref を確認します。
+
+それぞれのテストに通った 2 つのブランチでも、結合時に衝突することがあります。ターゲット ブランチの変更が、ソース ブランチの前提を無効にすることもあります。プラットフォームとプロジェクト設定が対応していれば、マージ結果のチェックを選び、そのステータスが現在の候補に対応することを確かめます。ソース ブランチの実行は早いフィードバックとして残しますが、マージ結果をテストしたものとは説明しません。
 
 ## ジョブ、ランナー、定義の場所
 
@@ -95,7 +123,7 @@ build:
       - dist/
 ```
 
-2 つのスニペットは違う構文で同じ考えを記述します。トリガーがパイプラインを始め、ステージが作業を順序付け、各ジョブは依存関係を宣言しない限り新しい環境で動きます。ビルド ジョブは願いではなく、宣言した依存関係でテスト ジョブを待ちます。
+2 つのスニペットは違う構文で同じ考えを記述します。トリガーがパイプラインを始め、ステージやジョブ依存関係が順序を制御します。`needs: test` のような依存関係は `build` が `test` を待つようにしますが、両方のジョブが同じランナーやファイル システムを使う意味ではありません。GitHub-hosted job は通常それぞれ別のランナー インスタンスで動きます。ジョブ間でファイルを渡すには、生成側のジョブで成果物としてアップロードし、受け取り側のジョブでダウンロードします。GitLab では生成ジョブに `artifacts:paths` を宣言し、利用側のジョブに依存関係または `needs` を設定して成果物を利用できるようにします。パスと生成元を明記します。単に後で実行されるジョブが、前のジョブの作業領域を使えるとは限りません。
 
 ホスト型ランナーが既定なのは、保守が要らないからです。セルフホストは、ジョブがプライベート ネットワークの経路、ライセンスのあるツール、ホストを超えるメモリを要するときに意味を持ちます。代償は運用です。チームがパッチを当て、規模を変え、守るマシンになり、侵害されればネットワークが許すものに届きます。
 
@@ -138,7 +166,91 @@ retention_30_days = 12,240 x 30
 
 成果物とパッケージを保つレジストリには可視性の設定があり、誰が取得できるかを決めます。パブリック リポジトリは誰でも読め、オープンソース プロジェクトと基本イメージに向きます。プライベート リポジトリは資格情報を要求し、内部のビルドや顧客データ、独自コードを含むものに向きます。
 
-可視性は唯一の統制ではありません。パイプラインに与えるアクセス トークンは、通常そのジョブのリポジトリへのプッシュだけに限定され、短命です。コミット ID に結び付いた不変のタグはデプロイが特定のビルドを指せるようにし、latest のような動くタグはテストとデプロイの間に別のイメージを指せます。パブリック リポジトリは公開した層をすべて見せるので、イメージに焼き込まれたシークレットは内部の誤りではなく公開の開示です。
+可視性だけが統制ではありません。ワークフローのトークンにはジョブが必要とする権限だけを与え、資格情報はワークフロー ファイルではなく保護されたシークレットか外部のシークレット ストアに置きます。GitHub Actions ではトークン権限を明示できます。GitLab は `.gitlab-ci.yml` の変更で変数が漏れる可能性を警告し、外部シークレット プロバイダーを案内しています。資格情報の有効期間と範囲はプロバイダーと設定によって異なるため、短命または狭い範囲だと決めつけず確認します。不変のタグをコミット ID に結び付ければ、デプロイが特定のビルドを曖昧さなく参照できます。一方、latest のような可変タグはテストとデプロイの間に別のイメージを指すことがあります。パブリック リポジトリでは公開した層がすべて見えるため、イメージに埋め込まれたシークレットは内部の誤りではなく公開情報の漏えいです。
+
+```oca-lab
+{
+  "id": "cplus-l-5.2-pipeline-check",
+  "type": "branch",
+  "title": "パイプラインの証拠を追う",
+  "prompt": "表示されたパイプライン結果をたどり、それぞれが何を証明し、何を証明しないかを確認します。",
+  "trademark": "公開製品ドキュメントに基づく GitHub Actions と GitLab CI/CD の例題です。OpenCert Academy は各ベンダーから独立しています。",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "ソース ブランチのパイプラインは緑です。その実行後にターゲット ブランチが変更されました。マージを承認する前に、どの証拠を確認しますか？",
+      "choices": [
+        {
+          "label": "両ブランチが別々に合格したので、結合後のリビジョンを確認せずにソース ブランチの結果を証明として扱う。",
+          "verdict": "avoid",
+          "outcome": "それぞれの実行では、結合された候補はテストされていません。",
+          "explain": "各コミットが単独で通っても、組み合わせが通るとは限りません。"
+        },
+        {
+          "label": "現在のマージ結果パイプラインが、ソースと変更後のターゲットを合わせてテストしたか確認する。",
+          "verdict": "best",
+          "outcome": "現在のマージ候補に対する証拠を確認しています。",
+          "explain": "ソース ブランチの結果だけでは、その後のターゲット ブランチの変更は含まれません。",
+          "next": "result"
+        },
+        {
+          "label": "最終ステータスが分かる前でも、プル リクエストが開いてパイプラインが始まったので承認する。",
+          "verdict": "avoid",
+          "outcome": "開始された実行は、現在の候補を確認した成功済みチェックではありません。",
+          "explain": "最終ステータスと、実行が評価したリビジョンの両方を確認します。"
+        }
+      ]
+    },
+    "result": {
+      "prompt": "プロジェクトは GitLab を使っています。緑のマージ リクエスト パイプラインはソース ブランチの内容だけで動きました。何が確認できましたか？",
+      "choices": [
+        {
+          "label": "チェックが緑なので、デプロイ ジョブが動いていなくても本番へのデプロイが成功したことです。",
+          "verdict": "avoid",
+          "outcome": "テスト パイプラインの成功は、デプロイが実行または成功した証拠ではありません。",
+          "explain": "ビルド、テスト、公開、デプロイはそれぞれ異なるパイプライン作業です。"
+        },
+        {
+          "label": "マージ リクエストに属するため、パイプラインの種類に関係なくターゲット ブランチも含まれたことです。",
+          "verdict": "avoid",
+          "outcome": "テスト対象はマージ リクエストという表示ではなく、パイプラインの種類で決まります。",
+          "explain": "ソース ブランチのマージ リクエスト パイプラインはターゲット ブランチの内容を無視します。"
+        },
+        {
+          "label": "このソース ブランチのリビジョンが設定されたジョブに通ったことです。ソースとターゲットのマージ結果が通ったことではありません。",
+          "verdict": "best",
+          "outcome": "結論を、実際にパイプラインが実行したリビジョンに限定しています。",
+          "explain": "一時的なマージ結果をテストするには、別途 merged results pipeline を設定します。",
+          "next": "handoff"
+        }
+      ]
+    },
+    "handoff": {
+      "prompt": "テスト ジョブが `dist/app.tar` を作ります。後続の build ジョブには `needs: test` があり、別のランナーで動きます。ファイルをどう渡しますか？",
+      "choices": [
+        {
+          "label": "テスト ジョブで `dist/app.tar` を成果物としてアップロードし、後続ジョブがそれをダウンロードするよう設定する。",
+          "verdict": "best",
+          "outcome": "必要なファイル転送が明示され、パイプライン定義で確認できます。",
+          "explain": "ジョブの順序制御は、ランナーのローカル作業領域を転送しません。"
+        },
+        {
+          "label": "`needs: test` があるので、後続ジョブは先行ジョブの後に動き、別ランナーでも同じ作業領域を読めると考える。",
+          "verdict": "avoid",
+          "outcome": "依存関係はジョブの順序を制御しますが、ランナーの作業領域を共有しません。",
+          "explain": "成果物のパスと生成元のジョブを宣言します。"
+        },
+        {
+          "label": "後続ジョブで同じ名前のファイルを作り直し、内容の一致を確かめずにテスト済みと呼ぶ。",
+          "verdict": "avoid",
+          "outcome": "2 回目の出力は、先にテストしたファイルと異なる場合があります。",
+          "explain": "デプロイで同じ成果物を使う必要があるなら、テスト済みの出力を転送します。"
+        }
+      ]
+    }
+  }
+}
+```
 
 :::exam-lens パイプラインの部品とその名前
 

@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Commit the state file to the application repository so both engineers can read it"
 - id: b
-  text: "Move state to a remote backend with locking and access control, then plan from there"
+  text: "Use a remote backend with locking support and access controls"
 - id: c
   text: "Delete the state file and let the next apply import every existing resource"
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The state file records which real objects belong to which resource instances, so every operator needs the same copy. HashiCorp recommends a remote backend or HCP Terraform for secure storage, collaboration and state locking, which prevents two plans from colliding."
+  correct: "The state file records which real objects belong to which resource instances, so every operator needs the same copy. HashiCorp recommends a remote backend or HCP Terraform for secure storage and collaboration. The selected backend must support locking to prevent concurrent operations from colliding."
   wrong:
     a: "A version control repository has no state locking, and state files can hold secrets, so the vendor documentation warns against this approach."
     c: "Deleting state removes the bindings to live resources. The next apply would try to create duplicates rather than adopt what already exists."
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - terraform state command to perform basic modifications
-- url: https://developer.hashicorp.com/terraform/intro
-  title: Introduction to Terraform (HashiCorp)
+- url: https://developer.hashicorp.com/terraform/language/state/locking
+  title: State Locking (HashiCorp Terraform)
   checked: '2027-01-02'
   expect:
-  - define both cloud and on-prem resources
+  - not all backends support locking
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

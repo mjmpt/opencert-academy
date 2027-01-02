@@ -34,6 +34,7 @@ launch() {
 
 launch vet go vet ./...
 launch test go test ./...
+launch banktest python3 -B -m unittest discover -s ../tools/content -p 'test_review_bank.py'
 launch lint "$TMP/oca" lint
 if [ "${1:-}" = "-links" ]; then
 	launch check "$TMP/oca" check -release -links
@@ -70,5 +71,9 @@ for entry in $pids; do
 	fi
 done
 [ "$fail" = 0 ] || exit 1
+
+if [ -n "${OCA_CLOUDPLUS_QA_EXPORT:-}" ]; then
+	python3 ../tools/content/review_bank.py "$OCA_CLOUDPLUS_QA_EXPORT" cloudplus en ja --release-qa
+fi
 
 echo "All checks passed."

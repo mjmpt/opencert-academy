@@ -1,0 +1,53 @@
+id: cplus-q-0127
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  プラットフォーム チームは、3 つのテスト環境用に Terraform 構成を管理しています。
+  プルリクエストでインスタンス数を変更し、ルートを追加します。共有テスト アカウントに
+  変更を適用する前に、構成の誤りと意図しないリソース変更を検出する必要があります。
+question: >-
+  変更を適用する前に、チームが行うべきことは何ですか？
+options:
+  - id: a
+    text: "プルリクエストを直接 apply し、不要な変更があれば state ファイルで元に戻す。"
+  - id: b
+    text: "構成を検証し、承認前にテスト アカウントを対象とする plan を確認する。"
+  - id: c
+    text: "レビュー担当者が構成と比較できるよう、state ファイルをバージョン管理に入れる。"
+  - id: d
+    text: "各環境でルートを手動変更してから、デプロイ後にテンプレートを更新する。"
+answer: [b]
+explanation:
+  correct: "構成の検証で記述ミスを見つけられ、plan で対象環境に対するリソース変更案を確認できます。apply の前に両方をレビューすれば、意図しない置換やルート変更を検出し、構成をバージョン管理して再現性を保てます。"
+  wrong:
+    a: "先に apply すると、未レビューの変更を共有アカウントに適用することになります。state はリソースの対応関係を記録するもので、不要な変更を一般的に元へ戻す手段ではありません。"
+    c: "state ファイルはレビュー対象の構成そのものではなく、機密値を含む場合もあります。宣言した変更はバージョン管理し、plan で確認します。"
+    d: "各環境での手動変更はバージョン管理された構成を迂回し、環境間に差異を生む可能性があります。"
+sources:
+  - url: https://developer.hashicorp.com/terraform/language/state
+    title: "State (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "the primary purpose of terraform state is to store bindings"
+      - "we recommend storing state in hcp terraform or a remote backend"
+  - url: https://developer.hashicorp.com/terraform/cli/commands/plan
+    title: "terraform plan command reference (HashiCorp Terraform)"
+    checked: '2027-01-02'
+    expect:
+      - "understand plan output"
+      - "will be updated in-place"
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "build, change, and version cloud and on-prem resources"
+      - "human-readable configuration files that you can version, reuse, and share"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

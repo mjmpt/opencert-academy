@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: "GraphQL は 1 つのスキーマを公開し、クライアントが関連するレコードをまたいで欲しいフィールドを名指しできます。予約画面は宿泊客、部屋、請求のフィールドを 1 回のクエリで取得できます。スキーマに対する検証が、不正なクエリを早く見つけます。"
   wrong:
-    b: "REST のリソースは別々に指します。パスを 1 つの URL にまとめるのは REST の機能でなく、画面ごとに独自のエンドポイントが要ります。"
+    b: "REST では、複数のリソース パスを 1 つの URL にまとめる標準方式は定義されていません。この画面用のエンドポイントを追加することはできますが、要求されたクライアントによるフィールド選択にはなりません。"
     c: "SOAP のメッセージは操作の決まった契約を持ちます。1 つの封筒が、関連するレコードをまたぐフィールド選択のクエリになるわけではありません。"
     d: "WebSocket 接続はライブや双方向のトラフィックのフレームを運びます。画面のデータ取得に使うと接続の管理が増え、クエリの形が要ることは変わりません。"
 sources:
@@ -33,6 +33,12 @@ sources:
   expect:
   - "composing services into a unified schema"
   - "ensures query correctness through validation rules"
+- url: https://graphql.org/learn/queries/
+  title: "Queries (GraphQL Foundation)"
+  checked: '2027-01-02'
+  expect:
+  - "asking for specific fields on objects"
+  - "the server knows exactly what fields the client is asking for"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

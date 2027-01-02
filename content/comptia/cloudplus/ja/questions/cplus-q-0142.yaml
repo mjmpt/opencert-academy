@@ -1,0 +1,44 @@
+id: cplus-q-0142
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  本番 VM のパッチ適用ウィンドウは成功を報告しましたが、管理コンソールではゲスト エージェントが切断状態です。パッチ インベントリには以前のカーネル バージョンが表示され、次のデプロイは今夜の予定です。チームは先に進む前に、セキュリティ更新がインストール済みである証拠を必要としています。
+question: >-
+  次に行う最適な対応はどれですか？
+options:
+  - id: a
+    text: "パッチ ジョブが成功を返したため、更新を完了扱いにする。"
+  - id: b
+    text: "VM を今すぐ再起動し、カーネル更新が反映されたと見なす。"
+  - id: c
+    text: "状態を確認する前に、同じ更新をすべての本番 VM に展開する。"
+  - id: d
+    text: "エージェント接続を復旧し、ゲストのパッチ状態を確認してから、インストール済みバージョンを検証する。"
+answer: [d]
+explanation:
+  correct: "オーケストレーション ジョブの成功は、ゲストへの更新インストールを証明しません。管理情報を復旧し、パッチ状態を調べて、更新後のバージョンを確認してから依存します。"
+  wrong:
+    a: "インベントリには古いカーネルが表示されており、エージェント切断中はゲストの状態も確認できません。"
+    b: "再起動だけではパッケージがインストールされたことを確認できません。インストール状態とバージョンを検証します。"
+    c: "未検証の変更をすべての本番システムへ広げると、証拠不足を解消しないままリスクが増えます。"
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+    title: "AWS Systems Manager Patch Manager (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "automates the process of patching managed nodes"
+      - "aws doesn't test patches before making them available"
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "identifying, prioritizing, acquiring, installing, and verifying the installation"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

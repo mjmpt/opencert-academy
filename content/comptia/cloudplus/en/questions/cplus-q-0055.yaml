@@ -27,11 +27,11 @@ explanation:
     c: "Higher verbosity increases volume and cost. It does not extend how long a record that already arrived is kept."
     d: "Region choice changes the price per gigabyte, not the retention period configured on the workspace."
 sources:
-- url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-  title: Azure Monitor overview (Microsoft Learn)
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure
+  title: Manage data retention in a Log Analytics workspace (Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - log analytics workspaces collect log
+  - configure the default analytics retention period
 - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
   title: What is Amazon CloudWatch (AWS)
   checked: '2027-01-02'

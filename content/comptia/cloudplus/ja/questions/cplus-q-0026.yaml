@@ -15,7 +15,7 @@ options:
 - id: b
   text: フリート全体をスポット容量にし、プロバイダーが回収するたびに自動で置き換える。
 - id: c
-  text: マシン数が変わらないので、30 台すべてを従量課金にする。
+  text: 予約や Savings Plans を使わず 30 台すべてを従量課金にする。台数は一定だが、承認済みのプランならベースラインに割引を適用できる。
 - id: d
   text: 1 台ごとに専有ホストを使う。ホストは 1 年分の価格を固定するため。
 answer:
@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: コミットメントは安定して予測できる負荷を低い単価に変えます。1 年か 3 年の予約または Savings Plans はオンデマンド単価を下回る節約をもたらし、計測したベースライン分だけ買えば、増加分だけがオンデマンド価格にさらされます。コミットメントはリソースではなく価格を変えるので、注文システムは動き続けます。
   wrong:
-    b: スポット容量は 2 分前の警告で回収されることがあり、注文システムはそれを受け入れられません。またコミットメント制度の外にあるので、スポットの支出はプランに数えられません。
+    b: スポット容量は 2 分前の警告で回収されることがあり、注文システムはそれを受け入れられません。料金のコミットメントは、中断可能なインスタンスを信頼できるものにはしません。
     c: 一定の台数はまさにコミットメントの対象です。24 時間の負荷に 2 年分のオンデマンド単価を払うと、割引を取り逃がします。
     d: 専有ホストは隔離とライセンスのために売られ、マシンが使うかどうかにかかわらずホスト単位で課金されます。30 台のベースライン向けの割引手段ではありません。
 sources:
@@ -37,6 +37,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - provide a billing discount
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+  title: Use Spot Instances (AWS)
+  checked: '2027-01-02'
+  expect:
+  - two-minute warning before it is interrupted
 review:
   expert:
     by: Hermes Japanese translation AI

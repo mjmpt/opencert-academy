@@ -1,0 +1,47 @@
+id: cplus-q-0136
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A reporting database has one active writer and cannot distribute its current
+  workload across additional nodes. The existing VM repeatedly approaches its
+  memory limit, and the provider supports a planned resize to a larger VM size.
+  The team wants more memory per database instance without adding database nodes.
+question: >-
+  Which scaling change best matches these constraints?
+options:
+  - id: a
+    text: "Scale horizontally by adding database instances and splitting the current workload across them."
+  - id: b
+    text: "Scale vertically by resizing the existing VM to provide more memory per instance."
+  - id: c
+    text: "Schedule extra workers during a reporting window."
+  - id: d
+    text: "Increase the autoscaling group's maximum while keeping the VM size unchanged."
+answer: [b]
+explanation:
+  correct: "Vertical scaling changes the capacity of an existing instance. A planned resize provides more memory to the single-writer database without adding nodes, as the scenario requires. Confirm the provider's resize limits and plan for any restart or service interruption."
+  wrong:
+    a: "Horizontal scaling adds instances, but the stated database cannot distribute its current workload across additional nodes."
+    c: "Scheduled workers address a time-based increase in workload, not the current per-instance memory limit."
+    d: "A higher group maximum permits more instances but does not increase memory in the existing VM."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "time-based"
+      - "every saturday at 8 am"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

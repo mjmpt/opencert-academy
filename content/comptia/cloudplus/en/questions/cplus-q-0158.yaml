@@ -1,0 +1,39 @@
+id: cplus-q-0158
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A service subnet uses a custom network ACL. Its inbound rules include a deny for TCP traffic from 198.51.100.0/24 at rule 100 and an allow for TCP 443 from that same range at rule 200. Clients in the range cannot reach the HTTPS service, although its security group permits inbound 443."
+question: "Which change best resolves the conflict?"
+options:
+- id: a
+  text: "Add the same TCP 443 allow rule to the security group with a higher priority."
+- id: b
+  text: "Move the narrow TCP 443 allow rule to a lower rule number than the deny."
+- id: c
+  text: "Add an outbound allow rule for client ephemeral ports before changing inbound rules."
+- id: d
+  text: "Replace the network ACL with a WAF rule that permits HTTPS requests."
+answer:
+- b
+explanation:
+  correct: "A network ACL evaluates numbered rules from the lowest number and applies the first match. The deny at rule 100 therefore takes precedence over the allow at rule 200. Put the specific TCP 443 allow at a lower rule number than the deny, then test the intended source range."
+  wrong:
+    a: "The subnet ACL denies the traffic before the security group decision can make the request succeed."
+    c: "The stated failure is an inbound rule conflict. An outbound ephemeral-port rule addresses a different return-path issue."
+    d: "A WAF can inspect HTTP and HTTPS requests, but it does not override the subnet ACL's earlier deny."
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: "Network ACLs (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "we evaluate the rules in order, starting with the lowest numbered rule"
+  - "if the traffic matches a rule, the rule is applied and we do not evaluate any additional rules"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

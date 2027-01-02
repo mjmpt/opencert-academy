@@ -1,0 +1,48 @@
+id: cplus-q-0147
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A payment API alert fires for a sharp error-rate increase. The metric is from
+  one region, but the alert message has no request identifiers. A recent trace
+  sample shows failures only after calls to the inventory service. The on-call
+  team needs the next diagnostic step.
+question: >-
+  What should the responder do first?
+options:
+  - id: a
+    text: "Correlate the affected time window with inventory-service logs and traces."
+  - id: b
+    text: "Restart every payment API instance to clear any process-level errors."
+  - id: c
+    text: "Raise the error alert threshold while the service continues processing."
+  - id: d
+    text: "Extend metric retention before collecting details from the affected region."
+answer: [a]
+explanation:
+  correct: "The trace sample narrows the failing path to calls after the inventory service. Correlate logs and traces for the same region and time window to identify the failing request and component before selecting a response."
+  wrong:
+    b: "Restarting all instances can disrupt service and discards a chance to identify whether the failure is isolated to a dependency."
+    c: "Raising the threshold changes alert behavior but does not explain the error increase or isolate its source."
+    d: "Retention may preserve metrics longer, but the immediate evidence points to correlating the current request path and logs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "metrics, logs, traces, and events"
+      - "understand the health, performance, and reliability"
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "traces, metrics, and logs"
+      - "analyzing telemetry data"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

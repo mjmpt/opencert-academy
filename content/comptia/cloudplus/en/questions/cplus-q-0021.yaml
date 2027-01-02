@@ -25,13 +25,13 @@ explanation:
   wrong:
     a: "The order in the pair is the other way round: the host port comes first. A reversed pair forwards host 8443 to container 443, so the standard HTTPS port stays closed."
     b: "Publishing 443:443 assumes the process listens on 443 inside the container. The image listens on 8443, so the forward would reach a closed port."
-    d: "An exposed port is metadata used by images and tooling; it does not publish a port on the host. Only a mapping or an orchestrator Service makes the port reachable."
+    d: "An exposed port is image or container metadata; it does not create a host port mapping. Use -p or --publish to make this bridge-network port available outside the host."
 sources:
-- url: https://docs.docker.com/get-started/docker-overview/
-  title: "Docker overview (Docker Docs)"
+- url: https://docs.docker.com/engine/network/port-publishing/
+  title: "Port publishing and mapping (Docker Docs)"
   checked: '2027-01-02'
   expect:
-  - "its own network interfaces"
+  - "map port 8080 on the docker host to tcp port 80 in the container."
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

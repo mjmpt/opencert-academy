@@ -153,6 +153,7 @@
     // true, false, or null when nothing was picked. The right options carry
     // class "right" only where the page already shows the answer.
     var verdict = function (it) {
+      if (it.hasAttribute("data-ungraded")) return null;
       var ok = true, any = false;
       options(it).forEach(function (inp) {
         var right = !!(inp.closest("label") && inp.closest("label").classList.contains("right"));
@@ -264,7 +265,7 @@
       cur = n;
       items.forEach(function (it, k) { it.classList.toggle("is-current", k === n); });
       if (pos) pos.textContent = String(n + 1);
-      var last = n === items.length - 1, done = !!shown[ids[n]];
+      var last = n === items.length - 1, done = !!shown[ids[n]] || items[n].hasAttribute("data-ungraded");
       if (prev) prev.disabled = n === 0;
       if (check) check.hidden = done;
       if (next) {
@@ -283,7 +284,7 @@
     };
 
     var forward = function () {
-      if (checks && check && !shown[ids[cur]]) { reveal(cur); return; }
+      if (checks && check && !shown[ids[cur]] && !items[cur].hasAttribute("data-ungraded")) { reveal(cur); return; }
       if (cur < items.length - 1) go(cur + 1, true);
       else if (finish) finish.click();
     };

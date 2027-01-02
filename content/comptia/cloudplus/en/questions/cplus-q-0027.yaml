@@ -23,8 +23,8 @@ answer:
 explanation:
   correct: "Spot capacity is reclaimed when the provider needs it, and the interruption comes with a two minute warning before the instance stops. Two minutes is enough to write a checkpoint but not to finish a 25 minute render. Checkpointing turns the remaining work into a short resume, while the group keeps replacing the instance."
   wrong:
-    a: "A reservation removes the interruption risk, but it also removes the spot price the studio wants to keep. It solves the wasted work by paying for a different product."
-    b: "A savings plan discounts an hourly spend and does not protect an instance from reclamation. It also does not cover spot usage, so the fleet would remain interruptible."
+    a: "A reservation changes the purchase arrangement, not the render's ability to resume after lost work. Moving away from Spot also gives up the price the studio wants to keep."
+    b: "A Savings Plan is a billing discount, not protection against Spot interruption. The instance can still be reclaimed, so the fleet remains interruptible."
     c: "A larger maximum gets a new instance sooner, which shortens the recovery. The frame that was in progress is still lost, so the wasted work is unchanged."
 sources:
 - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html

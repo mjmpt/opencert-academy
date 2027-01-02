@@ -13,7 +13,7 @@ options:
 - id: a
   text: "リソースは課金アカウントの階層で作成でき、すべてのプロジェクトと自動で共有される"
 - id: b
-  text: "割り当てたリソースはすべてプロジェクトに属し、複数のプロジェクトが 1 つのアカウントに請求できる"
+  text: "リソースはプロジェクトに属し、複数プロジェクトを課金アカウントにリンクできる"
 - id: c
   text: "各プロジェクトに独自の課金アカウントが必要なので、学区には 4 つのアカウントが要る"
 - id: d
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - must belong to a project
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: Azure quotas overview (Microsoft Learn)
+- url: https://cloud.google.com/billing/docs/how-to/view-linked
+  title: View projects linked to Cloud Billing accounts (Google Cloud)
   checked: '2027-01-02'
   expect:
-  - request quota increases by subscription
+  - linked to one or more projects
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

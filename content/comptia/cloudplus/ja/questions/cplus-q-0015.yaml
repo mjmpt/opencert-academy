@@ -18,22 +18,12 @@ options:
   text: "このワークロードが io2 を必要とするのは、マルチアタッチも必要とする場合だけです。"
 - id: d
   text: "gp3 の上限は 250 MiB/s なので、そのボリュームでは 300 MiB/s に届きません。"
-answer:
-- d
-explanation:
-  correct: "汎用 SSD の gp3 は、1 ボリュームあたり最大 16,000 IOPS と 250 MiB/s と記載されています。16 KiB の I/O では 16,000 IOPS がすでに 250 MiB/s に等しく、IOPS を上げてもスループットは上限を超えません。1,000 MiB/s と記載された io2 を使うか、データを複数のボリュームに分けるのが解決策です。"
-  wrong:
-    a: "gp3 は 64,000 IOPS まで伸びません。その数字は io2 のもので、gp3 のスループット上限は 250 MiB/s です。"
-    b: "st1 は 500 MiB/s に達しますが、HDD の種別についての主張は誤りです。SSD の種別である io2 は 1,000 MiB/s と記載されています。"
-    c: "io2 はより高性能な SSD ファミリーで、ここで決め手になる要件はマルチアタッチではなくスループットです。"
-sources:
-- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
-  title: "Amazon EBS volume types (AWS)"
-  checked: '2027-01-02'
-  expect:
-  - "pay for iops and throughput separately"
-  - "general purpose ssd"
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "出題取り消し：設定の誤りを正しく指摘した選択肢がありません。AWS リージョン内の Amazon EBS gp3 ではスループットを別に設定します。インスタンスと I/O 経路が対応していれば、300 MiB/s はボリュームの上限内です。", "wrong": {"a": "IOPS だけでは目標スループットを設定できません。", "b": "SSD でも 250 MiB/s を超えられます。", "c": "マルチアタッチの要否ではスループットの設定を説明できません。", "d": "250 MiB/s は gp3 の上限ではありません。"}}
+sources: [{"url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html", "title": "General purpose SSD volumes (Amazon EBS)", "checked": "2027-01-02", "expect": ["baseline throughput performance of 125 MiB/s", "maximum of 2,000 MiB/s"]}]
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
 status: published

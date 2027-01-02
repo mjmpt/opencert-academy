@@ -7,7 +7,7 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: ja
-scenario: "Glasswing Games は GitLab CI で Linux 向けゲーム サーバーをビルドしています。テスト ジョブは JUnit の XML レポートを書き、ビルド ジョブは RPM ファイルとデバッグ シンボルの tar アーカイブを書きます。リリース責任者はジョブ名でアーカイブをダウンロードしたいと考え、JUnit レポートもその中にあるかを尋ねます。"
+scenario: "Glasswing Games は GitLab CI で Linux 向けゲーム サーバーをビルドしています。ビルド ジョブでは `artifacts:paths` に `dist/server.rpm` と `dist/debug-symbols.tar` を宣言しています。テスト ジョブは別に JUnit XML レポートを作ります。リリース責任者はジョブ名とブランチを指定して最新のビルド成果物アーカイブをダウンロードし、レポートも入るか尋ねます。"
 question: "成果物のアーカイブをジョブ名とブランチでダウンロードすると、チームは何を予想すべきですか？"
 options:
 - id: a

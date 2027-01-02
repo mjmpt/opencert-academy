@@ -11,7 +11,7 @@ scenario: "A community forum pipes every uploaded image through a moderation API
 question: "Which change addresses the cause?"
 options:
 - id: a
-  text: "Remove the API and have a moderator read every upload before it is shown."
+  text: "Remove the API and require a moderator to inspect every upload before it can appear on the forum."
 - id: b
   text: "Raise the number of images sent per request so the labels average out."
 - id: c
@@ -27,12 +27,17 @@ explanation:
     b: "Each image is scored on its own content. Batching more images into one request does not raise the confidence in a single label."
     d: "Returning one label hides the competing labels and the score behind the choice. The team would lose the evidence needed to set a threshold or answer an appeal."
 sources:
-- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
-  title: "What is Amazon Rekognition (AWS)"
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/labels.html
+  title: "Detecting objects and concepts (AWS)"
   checked: '2027-01-02'
   expect:
-  - "along with confidence scores"
-  - "detect objects, text, unsafe content"
+  - "percentage score for how much confidence"
+  - "accuracy of each detected label"
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html
+  title: "Moderating content (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "human moderators can review a much smaller set of content"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

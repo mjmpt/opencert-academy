@@ -11,7 +11,7 @@ scenario: "建築事務所の Slade and Fenn にはデータセンターがな�
 question: "この事務所が買っているのはどの配備モデルですか？"
 options:
 - id: a
-  text: "プライベート クラウド。ハードウェアが 1 つの組織専用で、その組織のために運用されるため"
+  text: "プライベート クラウド。クラウド基盤を 1 つの組織だけが使うため"
 - id: b
   text: "パブリック クラウド。施設とハードウェアをプロバイダーが所有しているため"
 - id: c
@@ -27,16 +27,11 @@ explanation:
     c: "コミュニティ クラウドは、共通の関心と統治を共有する複数の組織に仕えます。ここでは 1 社だけがテナントなので、統治するコミュニティがありません。"
     d: "オンプレミスは、組織自身のサイトにあるリソースを指します。この事務所にはデータセンターがなく、セルフサービスと計測は所有するだけの基盤ではなくクラウドの性質です。"
 sources:
-- url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
-  title: Types of cloud computing (AWS)
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: The NIST Definition of Cloud Computing (NIST SP 800-145)
   checked: '2027-01-02'
   expect:
-  - several different models and deployment strategies
-- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
-  title: Shared responsibility in the cloud (Microsoft Learn)
-  checked: '2027-01-02'
-  expect:
-  - examples include microsoft 365, dynamics 365
+  - three service models, and four deployment models
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

@@ -25,7 +25,28 @@ sources:
     checked: 2027-01-02
     expect:
       - "lesson 13 federation learn how graphql federation enables modular, scalable apis by composing services into a unified schema."
-      - "lesson 6 validation see how graphql ensures query correctness through validation rules and how common errors are detected early."
+  - url: https://www.w3.org/TR/soap12-part1/
+    title: "SOAP Version 1.2 Part 1: Messaging Framework (W3C)"
+    checked: 2027-01-02
+    expect:
+      - "using xml technologies, an extensible messaging framework"
+      - "soap envelope"
+  - url: https://www.w3.org/TR/wsdl20/
+    title: "Web Services Description Language Version 2.0 (W3C)"
+    checked: 2027-01-02
+    expect:
+      - "an xml language for describing web services"
+  - url: https://www.rfc-editor.org/rfc/rfc5531
+    title: "RPC: Remote Procedure Call Protocol Specification Version 2 (IETF)"
+    checked: 2027-01-02
+    expect:
+      - "remote procedure call (rpc) version 2 protocol"
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/publish-subscribe.html
+    title: "Publish-subscribe pattern (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "decouples a message sender"
+      - "asynchronous communications"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -40,7 +61,7 @@ A research lab at Valemont University feeds instrument readings into a student p
 
 ## REST treats resources as addresses over HTTP
 
-A REST API is an HTTP service that exposes resources and can be called with ordinary web libraries and tools. MDN's glossary puts it that way for beginners and adds the formal side: a service is considered RESTful when it adheres to the constraints of the style. In practice those constraints mean requests are stateless, each resource has an identifier, and the standard HTTP methods carry the operations.
+A REST API commonly uses HTTP and standard web tooling, but not every HTTP API follows all REST constraints. In a RESTful design, resources have identifiers and interactions follow the style's constraints. Requests are designed to be stateless, and HTTP methods commonly express operations such as reading or changing a resource. Responses can be cached when the response's cache directives and request allow it.
 
 ```http
 GET /v1/instruments/17/readings?limit=2 HTTP/1.1
@@ -50,13 +71,13 @@ Host: portal.example.edu
 [{"id": 8841, "celsius": 21.4}, {"id": 8842, "celsius": 21.5}]
 ```
 
-REST is the default for public APIs because the tooling is everywhere and a browser can call it. The weakness appears on screens that need several related objects. Each object is its own address, so the client makes several calls, and each call returns the whole representation even when the screen needs two fields. Responses can be cached by URL, which is a real strength for read-heavy data that changes slowly.
+REST is widely used for HTTP APIs because standard tooling can call it. A screen that needs several related objects might make several calls, depending on how the API is designed. An endpoint can also return more fields than a particular screen uses, but that is not required by REST. HTTP caching can help when the response's cache directives and request allow it.
 
 ## SOAP and RPC call an operation by name
 
-SOAP and RPC sit at the other end of the design spectrum: the client names an operation rather than a resource. SOAP carries an XML message with an envelope and a formal contract, usually described in a WSDL document, and it has been the standard choice in enterprise and regulated integrations where message-level security and transaction rules were defined early. The cost is weight: verbose payloads, tooling that generates classes from the contract, and a contract that changes with the service.
+SOAP and RPC take an operation-oriented approach: the client invokes an operation rather than addressing a resource. SOAP defines an XML-based messaging framework with an envelope and extensible headers. A service description can use WSDL to describe its interface and messages. Security and transaction behavior depend on additional specifications and the service design; SOAP alone does not provide a universal message-security or transaction policy. The XML envelope and generated tooling can add payload and maintenance overhead.
 
-RPC takes the idea more directly. The client invokes a remote procedure as if it were a local function, passing typed arguments and receiving a result. Modern frameworks such as gRPC use this shape over HTTP/2 with compact binary encoding. RPC is efficient between services owned by the same team, because the interface is a function signature. It couples the caller to that signature, so a change to an argument list breaks callers unless the interface is versioned.
+RPC takes the idea more directly. The client invokes a remote procedure as if it were a local function, passing arguments and receiving a result. Implementations define the procedure interface and how values are represented on the wire. That interface couples the caller to the service: changing an argument or result can break callers unless the change remains compatible or a new interface version is introduced.
 
 ## GraphQL asks for the fields it needs
 
@@ -85,13 +106,13 @@ socket.addEventListener("message", (event) => {
 });
 ```
 
-For the wall display, the gateway or a relay holds the connection and pushes each reading as a frame, so the delay is the network path rather than a polling interval. The price is state. A persistent connection occupies memory on the server, needs a load balancer that understands upgrades, and must reconnect after a network drop. Authentication happens at the handshake, so a token that expires during a long connection needs a deliberate policy.
+For the wall display, the gateway or a relay holds the connection and pushes each reading as a frame, so the delay is the network path rather than a polling interval. The price is state. A persistent connection occupies memory on the server, needs a load balancer that understands upgrades, and must reconnect after a network drop. For browser clients, authentication can be tied to the HTTP handshake, for example through existing session credentials, but the application must choose and enforce its authentication and authorization policy. A token that expires during a long connection also needs a deliberate policy.
 
 ## Event-driven integration separates producer from consumer
 
 An event-driven design goes one step further: the producer announces that something happened, and consumers react when they are ready. The producer publishes to a broker, queue, or topic and does not know who reads it. The archive service and the wall display relay can both subscribe to the same stream of readings without the instrument gateway changing.
 
-That decoupling is the reason event-driven designs fit fan-out. Adding a consumer does not touch the producer, and a slow consumer stops itself rather than slowing the instrument. The trade is that delivery becomes part of the design. Consumers must tolerate repeated messages by making their handling idempotent, and the team must decide what happens to a message that fails repeatedly, usually by moving it to a dead-letter queue after a set number of attempts. The event schema also becomes a contract that needs versioning, because old and new consumers may run at the same time.
+That decoupling can support fan-out when a broker or queue buffers delivery: a producer can publish without calling each consumer directly. It does not guarantee that a slow consumer can never affect the producer. Queue limits, backpressure, retries, and synchronous processing can still create coupling. Consumers should tolerate duplicate delivery when the system can retry messages, often by making handling idempotent. Teams also need a policy for repeated failures, such as a dead-letter queue, and version their event schema while old and new consumers coexist.
 
 ## Matching the style to the traffic
 

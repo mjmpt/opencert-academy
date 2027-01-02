@@ -1,0 +1,41 @@
+id: cplus-q-0152
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A booking site is adding a managed web application firewall rule for a new
+  request pattern. The team has a test window and wants to observe matching
+  requests before deciding whether the rule should block them.
+question: >-
+  Which control configuration best supports this test?
+options:
+  - id: a
+    text: "Add a subnet ACL rule that blocks every request to the site during the test window."
+  - id: b
+    text: "Disable request inspection until the team has reviewed production traffic manually."
+  - id: c
+    text: "Configure the WAF rule to monitor matching requests before switching it to block."
+  - id: d
+    text: "Enable DDoS protection and treat its traffic signals as the WAF rule result."
+answer: [c]
+explanation:
+  correct: "A WAF can monitor HTTP and HTTPS requests, and its rule handling can be tested before changing the rule to allow or block matches. This lets the team observe the new pattern without immediately enforcing a block."
+  wrong:
+    a: "A broad subnet ACL block does not test the application request pattern and could interrupt unrelated traffic."
+    b: "Disabling inspection provides no evidence about which requests match the proposed rule."
+    d: "DDoS protection addresses a different control purpose and does not report whether this WAF rule matches the request pattern."
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+    title: "What is AWS WAF (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "aws waf is a web application firewall that lets you monitor the http and https requests"
+      - "confirm your new configuration settings before you switch your rules to allow or block matching requests"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

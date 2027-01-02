@@ -1,0 +1,45 @@
+id: cplus-q-0146
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  定期メンテナンス レポートでは、14 台の VM にパッチを適用したと記録されています。サービス ダッシュボードでは 11 台の更新が確認できますが、残り 3 台は古いエージェント バージョンを示し、最近のチェックインもありません。これらのワークロードは引き続きトラフィックを処理しています。変更チケットは 1 時間後に終了予定です。
+question: >-
+  最も妥当なライフサイクル記録を残す対応はどれですか？
+options:
+  - id: a
+    text: "フリートの大半で期待した更新が確認できたため、チケットを閉じる。"
+  - id: b
+    text: "レポートのパッチ件数に合わせるため、3 台の VM をインベントリから削除する。"
+  - id: c
+    text: "3 台を再起動し、メンテナンスを成功として記録する。"
+  - id: d
+    text: "3 台を例外として未完了にし、チェックインを復旧してからパッチ状態を確認する。"
+answer: [d]
+explanation:
+  correct: "3 台のパッチ状態には最新の証拠がありません。例外として追跡し、管理上の可視性を取り戻して、変更を閉じる前にインストールを検証します。"
+  wrong:
+    a: "大半で成功しても、残りのシステムが確認されたことや、全台を対象にした変更記録が整ったことにはなりません。"
+    b: "稼働中のワークロードをインベントリから除くと、ライフサイクル状態の食い違いを解決せずに隠すことになります。"
+    c: "再起動だけではパッチがインストールされた証拠にならず、成功記録は利用可能な証拠を誤って示します。"
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "identifying, prioritizing, acquiring, installing, and verifying the installation"
+      - "enterprise patch management"
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+    title: "AWS Systems Manager Patch Manager (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "patching managed nodes"
+      - "predefined patch baselines"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

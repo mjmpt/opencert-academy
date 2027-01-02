@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: "GraphQL exposes one schema and lets the client name the fields it wants across related records, so the booking screen can fetch guest, room, and invoice fields in a single query. Validation against the schema catches malformed queries early."
   wrong:
-    b: "REST resources are addressed separately. Combining paths into one URL is not a REST feature and would require a custom endpoint per screen."
+    b: "REST does not define a standard way to combine several resource paths into one URL. A service could add an endpoint for this screen, but that would not provide the requested client-selected fields."
     c: "SOAP messages carry a fixed contract for operations. One envelope does not become a field selection query across related records."
     d: "A WebSocket connection carries frames for live or bidirectional traffic. Using it to fetch a screen of data adds connection management without removing the need for a shape of query."
 sources:
@@ -33,6 +33,12 @@ sources:
   expect:
   - "composing services into a unified schema"
   - "ensures query correctness through validation rules"
+- url: https://graphql.org/learn/queries/
+  title: "Queries (GraphQL Foundation)"
+  checked: '2027-01-02'
+  expect:
+  - "asking for specific fields on objects"
+  - "the server knows exactly what fields the client is asking for"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

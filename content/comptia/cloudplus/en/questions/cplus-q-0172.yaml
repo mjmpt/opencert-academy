@@ -1,0 +1,45 @@
+id: cplus-q-0172
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new private subnet can reach its local database but cannot reach a partner network over an
+  established VPN. The VPN is up, and the partner confirms its route back to the cloud range. Other subnets
+  using the same VPN work. The new subnet has no route entry for the partner CIDR.
+question: What is the most likely correction?
+options:
+- id: a
+  text: Add the partner CIDR to the new subnet's route table with the VPN connection as the target.
+- id: b
+  text: Replace the VPN with a public internet gateway so the partner route can be learned automatically.
+- id: c
+  text: Change the database storage class because local database access is the only traffic that works.
+- id: d
+  text: Disable subnet isolation and rely on the VPN to create a route in every subnet automatically.
+answer:
+- a
+explanation:
+  correct: The new subnet lacks a route for the partner network. Add an appropriate route using the VPN
+    connection as its target, then test the path.
+  wrong:
+    b: The VPN is already up and serves other subnets. A public internet gateway is not a substitute for
+      the private partner route.
+    c: Storage class does not determine network routing, and the prompt identifies a missing destination
+      route.
+    d: A VPN connection does not automatically add the required route to every subnet's route table.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+  title: Route tables for your VPC (AWS)
+  checked: '2027-01-02'
+  expect:
+  - you can use route tables to specify which networks your vpc can communicate with, such as other vpcs
+    or on-premises networks.
+  - when you create a vpc, we also create the main route table for the vpc.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

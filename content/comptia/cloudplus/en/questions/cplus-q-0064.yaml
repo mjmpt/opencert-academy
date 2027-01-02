@@ -11,9 +11,9 @@ scenario: Riverbend Manufacturing lost its production file shares to ransomware,
 question: Which change best prevents a repeat of the backup deletion?
 options:
 - id: a
-  text: Increase the backup frequency from daily to every four hours.
+  text: Increase the backup frequency from daily to every four hours, keeping each new recovery point in the existing vault the stolen credential could reach.
 - id: b
-  text: Move the vault to a separate account and enable immutable backups with vault lock.
+  text: Move the vault to a separate account with independently restricted access and enable immutable backups with vault lock.
 - id: c
   text: Replicate the vault to a second region inside the same subscription.
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "The attacker used credentials that could reach both production and the vault. Separating the vault into another account with its own access list removes that path, and immutability or vault lock stops even an administrator from deleting recovery points or shortening retention."
+  correct: "The attacker used credentials that could reach both production and the vault. A separate account with independently restricted access reduces that shared credential path. Immutability or vault lock prevents recovery points from being deleted or retention from being shortened, including by an administrator covered by the lock."
   wrong:
     a: "More frequent backups produce more recovery points inside the same vault that was deleted."
     c: "A second region in the same subscription is still reachable with the same stolen credential."

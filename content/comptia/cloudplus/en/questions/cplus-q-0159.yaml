@@ -1,0 +1,44 @@
+id: cplus-q-0159
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud operations team receives an alert for an analytics VM. Its outbound DNS queries now include a mining-pool domain, and the VM's GPU usage rose sharply outside the scheduled batch window. The deployment record contains no mining workload, and the account's normal baseline has no comparable activity."
+question: "What is the best initial response to the suspected activity?"
+options:
+- id: a
+  text: "Add the mining-pool domain to the routine allowlist so the analytics job can finish."
+- id: b
+  text: "Increase the VM's GPU quota and watch whether the unusual utilization continues."
+- id: c
+  text: "Correlate the DNS and process evidence with audit events, then verify the instance's authorized workload."
+- id: d
+  text: "Delete the VM and its attached disks immediately, then close the alert as resolved."
+answer:
+- c
+explanation:
+  correct: "The mining-pool DNS activity, unexpected GPU use, and baseline deviation match a suspicious cryptomining pattern. Correlate the process and DNS evidence with cloud audit events and the deployment record to determine how the workload started and whether it was authorized."
+  wrong:
+    a: "Allowlisting the destination would permit the suspicious traffic instead of containing it or explaining the unexpected workload."
+    b: "Increasing capacity could support the suspected unauthorized workload and would not establish why it appeared."
+    d: "Immediate deletion can destroy evidence and does not establish whether other resources or credentials were affected."
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "unauthorized cryptomining activity"
+  - "guardduty is a threat detection service"
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "actions taken by a user, role, or an aws service are recorded as events in cloudtrail"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

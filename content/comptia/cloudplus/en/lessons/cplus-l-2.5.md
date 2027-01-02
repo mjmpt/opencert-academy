@@ -89,17 +89,17 @@ The finished design names each resource, its size, its region, the requirement i
 ```text
 monthly estimate (example unit prices)
   4 compute instances x 78          = 312
-  object storage 400 GB x 0.02      = 8
+  object storage 530 GB x 0.02     = 10.60
   managed warehouse, small tier     = 240
   network egress, 50 GB x 0.09      = 4.50
-  total                             = 564.50 per month
-  ceiling                           = 700 per month, headroom 135.50
+  total                             = 567.10 per month
+  ceiling                           = 700 per month, headroom 132.90
 quota check
   compute instances required 4, current usage in region 18, default quota 20
-  -> request increase to 40 before deployment, no cost
+  -> request quota of at least 22, then add a documented safety margin
 ```
 
-Two things make this submission credible. The headroom of 135.50 is stated against the ceiling so a 1.5 times volume forecast can be tested quickly: storage grows by about 14.5 GB a month, so the storage line barely moves. The quota check names the resource, the region, the current usage and the requested value, so the request can be filed the same day.
+The two-year raw volume is about 353.2 GB using decimal units, before replication and overhead. At 1.5 times the current volume, the storage requirement is about 529.8 GB. The revised 530 GB estimate is still below the monthly ceiling in this example. The quota example also needs at least 22 instances if 18 are already in use and the design adds four, before any safety margin. Request a quota that covers the planned peak rather than choosing 40 without a stated reason.
 
 ## When the requirements conflict
 

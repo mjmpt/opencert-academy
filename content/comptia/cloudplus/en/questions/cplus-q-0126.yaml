@@ -1,0 +1,49 @@
+id: cplus-q-0126
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A claims processor is moving a legacy application to a cloud provider.
+  Seasonal demand requires the intake and document-processing components to
+  scale independently, but the current monolith cannot do that. The approved
+  plan is to split those components into services and redesign their interfaces
+  before launch.
+question: >-
+  Which migration approach best matches the approved design?
+options:
+  - id: a
+    text: "Re-architect the application into independent services before moving any component."
+  - id: b
+    text: "Replatform the database to the provider-managed compatible service and move the VM workload with limited changes."
+  - id: c
+    text: "Keep the application on-premises and connect a cloud reporting tool, so the team still maintains its database hosts."
+  - id: d
+    text: "Retire the application and replace claims processing with a manual workflow."
+answer: [a]
+explanation:
+  correct: "Re-architecting redesigns an application for the target environment. The approved plan splits the monolith and changes component interfaces to support independent scaling."
+  wrong:
+    b: "Replatforming changes an underlying platform with limited application changes. It does not describe the planned service decomposition and interface redesign."
+    c: "Keeping the application on premises does not carry out the approved cloud migration or solve the monolith's scaling constraint."
+    d: "The scenario calls for moving and redesigning the application, not retiring it or replacing its work with a manual process."
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "rehosting, relocating, or replatforming the application"
+      - "the applications that you want to decommission or archive"
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+    title: "Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "microsoft provides an enterprise class availability sla"
+      - "sql server on azure virtual machines allows full control over the database engine"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

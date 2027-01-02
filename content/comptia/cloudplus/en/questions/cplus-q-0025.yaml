@@ -15,7 +15,7 @@ options:
 - id: b
   text: "The second machine was cloned from the first, which copied its fault domain assignment."
 - id: c
-  text: "Stopping the first machine freed its slot, so the second was placed there; redeploy without that pause."
+  text: "Stopping or deallocating between deployments can place the second VM's disk in the first VM's fault domain; deploy the VMs without that pause."
 - id: d
   text: "Two machines cannot be separated in one availability set, so a second set must be created."
 answer:

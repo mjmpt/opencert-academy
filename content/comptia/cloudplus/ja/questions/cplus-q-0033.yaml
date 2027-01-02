@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: 地図サービスは大きな標高タイルを、2 MB の長い順次書き込みでブロック ボリュームへ書きます。監視では、ボリュームの 1 秒あたりのメガバイトがチームの予想を大きく下回り、操作数はプロビジョニングした IOPS を大きく下回っています。各書き込みは 1 操作です。
+scenario: 地図サービスは大きな標高タイルを、2 MB の長い順次書き込みでブロック ボリュームへ書きます。監視では、ボリュームのスループットが設定済みの上限に達し、操作数はプロビジョニングした IOPS を大きく下回っています。接続先インスタンスの EBS 帯域には余裕があり、各書き込みは 1 操作です。
 question: ジョブはどの上限に当たっており、チームは何を変えるべきですか？
 options:
 - id: a
@@ -32,6 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - meet your latency and throughput requirements
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  title: Amazon EBS volume types (AWS)
+  checked: '2027-01-02'
+  expect:
+  - provision and pay for iops and throughput separately from storage
 review:
   expert:
     by: Hermes Japanese translation AI

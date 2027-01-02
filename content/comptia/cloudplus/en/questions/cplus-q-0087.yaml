@@ -17,11 +17,11 @@ options:
 - id: c
   text: "Reboot the servers nightly and keep the current patch schedule."
 - id: d
-  text: "Isolate the hosts as zombie instances and patch the listed vulnerability now."
+  text: "Isolate the hosts, investigate scope, then remove persistence and remediate the exploited flaw."
 answer:
 - d
 explanation:
-  correct: "Regular outbound connections to known malicious addresses are the signature of a compromised host working for someone else, and a vulnerability already exploited in the wild belongs at the top of the patch queue. Isolate first to stop the traffic, then fix the entry point."
+  correct: "Repeated connections from the servers to threat-listed addresses are suspicious outbound activity and justify incident containment. Isolate the hosts first, then investigate the scope while preserving evidence. After containment, remove persistence and remediate the exploited vulnerability, then verify the systems before reconnecting them. CISA's KEV catalog is an input to prioritization, not a substitute for assessing affected assets."
   wrong:
     a: "DDoS protection addresses incoming volume. These servers are making outbound connections, which is the opposite direction."
     b: "Data loss prevention watches sensitive data leaving approved places. It does not identify a compromised host or patch a vulnerability."
@@ -33,11 +33,17 @@ sources:
   expect:
   - "guardduty is a threat detection service"
   - "data exfiltration and destruction"
-- url: https://www.cisa.gov/topics/cyber-threats-and-advisories
-  title: "Cyber Threats and Advisories (CISA)"
+- url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+  title: NIST SP 800-61 Rev. 3 Incident Response
   checked: '2027-01-02'
   expect:
-  - "staying current on threats and risk factors"
+  - incident response recommendations and considerations
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: CISA Known Exploited Vulnerabilities Catalog
+  checked: '2027-01-02'
+  expect:
+  - authoritative source of vulnerabilities that have been exploited in the wild
+  - input to their vulnerability management prioritization framework
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

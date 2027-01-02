@@ -11,9 +11,9 @@ scenario: "A media team wants to move a video transcoding step from virtual mach
 question: "What must the team know before choosing the function?"
 options:
 - id: a
-  text: "Event functions can run for up to 8 hours, so only the memory size needs tuning."
+  text: "Event functions can run for up to 8 hours, so a single long invocation is suitable and memory is the only setting to tune."
 - id: b
-  text: "An event function is limited to 30 minutes per invocation, so a 40 minute job does not fit."
+  text: "An event function is limited to 30 minutes per invocation, so a single 40 minute job does not fit."
 - id: c
   text: "The function needs an attached file system before any CPU heavy work can start."
 - id: d

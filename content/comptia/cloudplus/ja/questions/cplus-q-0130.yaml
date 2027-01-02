@@ -1,0 +1,45 @@
+id: cplus-q-0130
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  顧客ポータルはロード バランサー配下で 12 個のレプリカを稼働させています。計画停止なしで互換性のあるリリースを展開し、変更中も少なくとも 10 個のレプリカで要求を処理し、完全な環境をもう 1 つ用意せずに済ませる必要があります。個々のレプリカを置き換える間、現行リリースは稼働を続けられます。
+question: >-
+  これらの制約に最も合うデプロイ戦略はどれですか？
+options:
+  - id: a
+    text: "稼働状況を監視しながら、制御されたバッチごとにレプリカを置き換えるローリング デプロイを使う。"
+  - id: b
+    text: "リリースの切り替え前に並行する完全な環境を用意し、準備後にトラフィックを移すブルーグリーン デプロイを使う。"
+  - id: c
+    text: "新リリースのインストール前にすべてのレプリカを停止するインプレース デプロイを使う。"
+  - id: d
+    text: "新リリースにすべての顧客トラフィックを 1 日間送るカナリー デプロイを使う。"
+answer: [a]
+explanation:
+  correct: "ローリング デプロイではインスタンスをバッチごとに置き換えるため、変更中も現行リリースと利用可能なレプリカでトラフィックを処理できます。少なくとも 10 個を利用可能に保てるよう、バッチ サイズを決める必要があります。"
+  wrong:
+    b: "このシナリオのブルーグリーンでは並行環境が必要となり、完全な環境をもう 1 つ用意しないという制約に反します。"
+    c: "すべてのレプリカを停止するとサービスが中断し、最低可用性要件にも違反します。"
+    d: "新リリースへ全トラフィックを送る方法は限定的なカナリーではありません。1 日間維持しても、制御された置き換えという要件に合いません。"
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "the deployment updates pods in a rolling update fashion"
+      - "a deployment provides declarative updates for pods and replicasets"
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/bluegreen-deployments.html
+    title: "Blue/green deployments (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "mitigate common risks associated with deploying software"
+      - "rollback capability"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

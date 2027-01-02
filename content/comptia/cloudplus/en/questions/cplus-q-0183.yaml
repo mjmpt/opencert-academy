@@ -1,0 +1,43 @@
+id: cplus-q-0183
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Larkspur School District has 180 Windows servers on a release that leaves support in six weeks. Operations uses AWS Systems Manager Patch Manager and asks whether it can move them to the next major version during the monthly window. The application vendor supports only the newer release.
+question: What does the team need to plan for?
+options:
+- id: a
+  text: A patch baseline that includes the new release, applied in the monthly window.
+- id: b
+  text: Extend the monthly maintenance window so the in-place upgrade can finish across all 180 servers, one at a time.
+- id: c
+  text: Plan an OS upgrade or image migration outside Patch Manager, validate with the vendor, then stage rollout.
+- id: d
+  text: A patch policy that targets only the servers the application vendor has certified.
+answer:
+- c
+explanation:
+  correct: "AWS Systems Manager Patch Manager does not perform operating system major-version upgrades. The team must plan a separate, supported OS upgrade or image migration, validate it with the application vendor, and stage the 180-server rollout. This is a Patch Manager limitation, not a rule that every patch tool or operating system requires a rebuild."
+  wrong:
+    a: "A baseline selects which updates apply inside a version. It cannot deliver a new major release."
+    b: "A longer window does not add a capability the patching service does not have."
+    d: "Scoping the policy to certified servers is sensible, but it leaves the version boundary unsolved."
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager (AWS)
+  checked: '2027-01-02'
+  expect:
+  - doesn't support upgrading major versions
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
+  checked: '2027-01-02'
+  expect:
+  - identifying, prioritizing, acquiring, installing, and verifying
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

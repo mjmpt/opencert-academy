@@ -1,0 +1,36 @@
+id: cplus-q-0177
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Ridgeview Analytics の新しい web tier は provisioning 成功と報告されますが、新規 VM はすべて service health check に失敗します。provider quota page には空きがあり、deployment activity log に create error はなく、全 instance は running 状態です。チームはまだ boot diagnostics を開いていません。"
+question: "guest の起動障害と network path の問題を分けるため、operator が最初に確認すべき証拠はどれですか？"
+options:
+  - id: a
+    text: "deployment activity record で create または disk attach の拒否を調べ、role policy と照合する。"
+  - id: b
+    text: "新しい web tier の health check を再起動する前に、regional instance quota の追加を申請する。"
+  - id: c
+    text: "boot diagnostics を開き、障害時刻付近の各 VM の serial output と screenshot を調べる。"
+  - id: d
+    text: "pool 内の全 backend について gateway retry rate を上げ、health check timeout を延ばす。"
+answer: [c]
+explanation:
+  correct: "control plane が running と示し、provisioning が成功しても、guest OS の起動完了は分かりません。network path を変える前に boot diagnostics の serial output と screenshot を確認します。"
+  wrong:
+    a: "activity record に create error はなく、disk attach の拒否も示されていません。role policy を再確認しても guest の起動状態は分かりません。"
+    b: "quota page には空きがあり、instance もすでに存在します。quota を増やしても guest や service health check の失敗原因は分かりません。"
+    d: "retry と timeout の変更は起動障害を隠すことがあります。まず guest の起動証拠から OS が利用可能な状態まで進んだか確認します。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/boot-diagnostics
+    title: "Use boot diagnostics (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "collecting serial log information and screenshots"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

@@ -18,22 +18,12 @@ options:
   text: "Request an 8 vCPU quota increase, or deploy five servers now and wait for the increase."
 - id: d
   text: "Move the sixth server to a different availability zone inside the same region."
-answer:
-- c
-explanation:
-  correct: "Six servers at 8 vCPU need 48 vCPU, which is 8 more than the 40 vCPU quota. A quota is a count of resources in the subscription and region, so the fix is to request an increase or fit within 40 vCPU by running five servers."
-  wrong:
-    a: "A larger VM family changes the per-instance size, not the total vCPU count, and the deployment still needs 48 vCPU or more."
-    b: "An API rate limit controls how many requests arrive per second and produces throttling errors, not a quota failure during resource creation."
-    d: "Availability zones share the same regional vCPU quota, so another zone does not add capacity to the subscription."
-sources:
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: "Azure quotas overview (Microsoft Learn)"
-  checked: '2027-01-02'
-  expect:
-  - "assigned number of resources"
-  - "request quota increases"
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "Withdrawn: no option guarantees completion in this window. Five servers already consume 40 vCPUs. Request at least 8 more for the sixth and confirm the effective quota and capacity before rescheduling.", "wrong": {"a": "More vCPUs per server increase demand.", "b": "API rate is not the regional vCPU quota.", "c": "The first five already exist and immediate approval is not guaranteed.", "d": "The other zone shares the regional quota."}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/quotas/quotas-overview", "title": "Azure quotas overview (Microsoft Learn)", "checked": "2027-01-02", "expect": ["assigned number of resources", "request quota increases"]}, {"url": "https://learn.microsoft.com/en-us/azure/quotas/regional-quota-requests", "title": "Increase regional vCPU quotas (Microsoft Learn)", "checked": "2027-01-02", "expect": ["for each subscription, in each region"]}]
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
 status: published

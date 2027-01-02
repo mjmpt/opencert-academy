@@ -1,0 +1,37 @@
+id: cplus-q-0165
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "エンジニア チームの小さな Web service は、開発者の laptop とテスト環境で動作が異なります。アプリケーションと実行時依存関係を含む再現可能なパッケージを作り、container として実行したいと考えています。"
+question: "このパッケージのビルドに最も直接適したツールはどれですか？"
+options:
+- id: a
+  text: "Grafana。service の metric をテスト環境向けの dashboard に変換する。"
+- id: b
+  text: "Terraform。infrastructure 設定から cloud resource を作成する。"
+- id: c
+  text: "Docker。アプリケーションと実行時コンポーネントをまとめ、container の作成に使う image をビルドする。"
+- id: d
+  text: "Ansible。宣言された host 設定を remote system に適用する。"
+answer: [c]
+explanation:
+  correct: "Docker は container image をビルドします。image にはアプリケーションと実行に必要な要素をまとめられ、チームの各環境で container を作成できます。"
+  wrong:
+    a: "Grafana はデータの照会と可視化に使います。dashboard はアプリケーションや実行環境をパッケージ化しません。"
+    b: "Terraform は infrastructure を作成します。サービスを実行する resource の準備には使えますが、container image のビルドは行いません。"
+    d: "Ansible は playbook から system を構成します。host 管理には使えますが、container image のビルドに直接使うツールではありません。"
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: "Docker overview (Docker Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "what a container is, what an image is"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

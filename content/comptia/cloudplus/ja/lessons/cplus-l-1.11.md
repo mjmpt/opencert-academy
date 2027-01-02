@@ -25,7 +25,24 @@ sources:
     checked: 2027-01-02
     expect:
       - "detect objects, text, unsafe content"
-      - "any image or video file that's stored in amazon s3"
+  - url: https://docs.aws.amazon.com/rekognition/latest/dg/how-it-works-types.html
+    title: "Understanding Rekognition's types of analysis (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "the types of analysis that the amazon rekognition image api"
+      - "amazon rekognition custom labels can identify the objects and scenes in images that are specific to your business needs by training a machine learning model."
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html
+    title: "Device communication protocols (AWS IoT Core)"
+    checked: 2027-01-02
+    expect:
+      - "publish and subscribe"
+      - "protocol overhead"
+  - url: https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2027-01-02
+    expect:
+      - "intended for voluntary use"
+      - "Govern, Map, Measure, and Manage"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -46,7 +63,7 @@ Hollowbrook Dairy は温度センサーを付けたタンカーで牛乳を運�
 
 ## 画像 API: Rekognition が返すもの
 
-`Amazon Rekognition` は静止画と動画を分析するマネージド サービスです。`API` は画像か動画 (`Amazon S3` に保存済みのファイルを含む) を受け取り、呼び出し側が求めた機能を返します。物体、場面、概念の検出、印字と手書きの文字検出、不適切コンテンツのラベル、顔分析、顔比較、業務固有の物体向けカスタム ラベルです。コンテンツ モデレーションの応答は検出ラベルを信頼度スコア付きで返すので、カテゴリごとにしきい値を設定できます。
+`Amazon Rekognition` は画像と動画を分析するマネージド サービスです。API には、物体や場面のラベル付け、文字検出、コンテンツ モデレーション、顔分析など、それぞれ別の処理があります。保存済み動画とストリーミング動画で利用できる処理は同じではありません。選ぶ前に、対象のメディア形式がその処理でサポートされるか確認します。`Rekognition Custom Labels` は別の機能で、業務固有の物体や場面を扱うため、ラベル付きの例を使ってチームがモデルを学習させます。事前構築済みのラベル検出ではありません。モデレーション応答には検出ラベルと信頼度が含まれ、カテゴリごとのしきい値を決める材料になります。
 
 | 機能 | 入力 | 呼び出し側が使う出力 |
 |---|---|---|
@@ -60,7 +77,7 @@ Hollowbrook Dairy は温度センサーを付けたタンカーで牛乳を運�
 
 ## 人のレビューが入る場所
 
-`API` の答えは事実ではなく確率です。テキスト検出は桁を読み違えることがあり、感情スコアは皮肉を読み違え、モデレーション ラベルは両方向に誤ります。本番の設計には 3 つが要ります。信頼度のしきい値、それを下回るケースの待ち行列、苦情を後から調べられるよう入力ごとにモデルの返答を記録する履歴です。
+`API` の結果が自動的に確認済みの事実になるわけではありません。処理によっては信頼度が返り、別の処理では検証を要する結果が返ります。文字検出は桁を読み違えることがあり、感情分析は皮肉を読み違え、モデレーションは見落としや誤検出を起こすことがあります。本番設計では、結果の確認方法、不確かなケースの送付先、苦情を後から調べるために入力ごとの応答を記録する方法を定めます。
 
 ガバナンスは設計の一部で、後付けの書類ではありません。`NIST` は任意の AI リスク管理フレームワークを公開しており、2023 年の初版は、信頼性を最初の設計から開発、デプロイ、評価まで目標として扱うよう組織に求めています。フレームワークは改訂中で、`NIST` は 2026 年 12 月に更新草案を公開し、2027 年 2 月 8 日まで意見を募っています。小さなチームにとって実務的な版は短いものです。そのサービスを何に使い、どんなデータを見せ、低い信頼度の結果を誰がレビューし、誤った答えをどう直すかを書き留めます。モデルがゲートでの顔照合のように人について判断するなら、監査者が求めるのはその記録です。
 
@@ -76,7 +93,7 @@ payload: {"ts": "2027-01-02T05:10:00Z", "c": 3.8, "battery": 91}
 rule:   if c > 6.0 for 10 minutes, publish to the operations alert topic
 ```
 
-トピックは経路付けのキーです。ブローカーはトピックに一致するすべての購読者へメッセージを届けます。だからアラート ルール、履歴ストア、ダッシュボードが同じ測定値を、機器がどれも知らないまま受け取れます。
+トピックは経路付けのキーです。ブローカーは、トピックに一致する購読を持ち、アクセス ポリシーで許可された接続中の購読者へメッセージを届けます。そのため、機器が個々の利用者を知らなくても、アラート ルール、履歴ストア、ダッシュボードが同じ測定値を受け取れます。
 
 ## 機器と回線に合うプロトコルを選ぶ
 
@@ -87,7 +104,7 @@ rule:   if c > 6.0 for 10 minutes, publish to the operations alert topic
 | `MQTT` | `TCP` 上の publish と subscribe | 小さなメッセージ、多数の購読者 | 持続的な接続が要る |
 | `MQTT over WSS` | `WebSocket` 上の publish と subscribe | プロキシとファイアウォールを通る | 素の `MQTT` よりオーバーヘッドが大きい |
 | `HTTPS` | 要求と応答 | 使い慣れたツール、ステートレス | 機器は要求ごとに問い合わせるか送る |
-| `LoRaWAN` | 長距離、低電力の無線 | 数年分のバッテリー、数 km の到達距離 | 非常に小さなペイロード、低いメッセージ頻度 |
+| `LoRaWAN` | 長距離、低電力の無線 | 低電力で長距離のリンク向けに設計 | 小さなペイロードと低いメッセージ頻度が一般的な制約 |
 
 設計の選択が 2 つ続きます。1 つ目、ゲートウェイが集約できるなら高頻度の生の測定値をクラウドへ送りません。1 分に 1 つの要約を報告するゲートウェイの方が安く、保存も簡単です。2 つ目、機器の資格情報をアプリケーションの資格情報と分けます。侵害されたセンサーは、自分のトピックにだけ publish できるべきです。
 

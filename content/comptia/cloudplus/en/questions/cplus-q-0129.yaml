@@ -1,0 +1,47 @@
+id: cplus-q-0129
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A design firm has one cloud-hosted application for its own staff. The provider
+  owns and operates the physical hosts, but no other customer is allowed to use
+  the firm's environment. Auditors require the firm to document its deployment
+  model. There is no connection to an on-premises estate or another cloud.
+question: >-
+  Which description is most accurate?
+options:
+  - id: a
+    text: "It is public cloud because the provider owns and operates hosts, despite access being limited to this tenant."
+  - id: b
+    text: "It is hybrid cloud because the provider and customer share responsibility."
+  - id: c
+    text: "It is community cloud because the application is used by a defined group."
+  - id: d
+    text: "It is private cloud because the environment is for one organization, even though a provider operates it."
+answer: [d]
+explanation:
+  correct: "A private cloud is provisioned for the exclusive use of one organization. The organization does not have to own or operate the physical infrastructure itself."
+  wrong:
+    a: "Provider ownership does not by itself make a deployment public. The scenario says the environment is exclusive to one organization."
+    b: "Shared responsibility describes duties, not a hybrid deployment. The scenario identifies no connected cloud and non-cloud estate."
+    c: "A community cloud serves multiple organizations with shared concerns. The described environment is for one firm only."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+    checked: '2027-01-02'
+    expect:
+      - "this cloud model is composed of five essential characteristics"
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "different models and deployment strategies"
+      - "different levels of control, flexibility, and management"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

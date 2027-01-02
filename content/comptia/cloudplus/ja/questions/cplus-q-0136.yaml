@@ -1,0 +1,47 @@
+id: cplus-q-0136
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  レポート用データベースにはアクティブな書き込みノードが 1 台あり、現在のワークロードを
+  追加ノードへ分散できません。既存 VM のメモリ使用量は繰り返し上限に近づいており、
+  プロバイダーは計画的に大きな VM サイズへ変更できます。データベース ノードを増やさずに、
+  1 台あたりのメモリを増やしたいと考えています。
+question: >-
+  この制約に最も合うスケーリング変更はどれですか？
+options:
+  - id: a
+    text: "データベース インスタンスを追加し、現在のワークロードを分割して水平スケールする。"
+  - id: b
+    text: "既存 VM のサイズを変更し、1 台あたりのメモリを増やして垂直スケールする。"
+  - id: c
+    text: "レポート処理の時間帯に追加ワーカーを用意するようスケジュールする。"
+  - id: d
+    text: "VM サイズは変えずに、オートスケーリング グループの最大数を増やす。"
+answer: [b]
+explanation:
+  correct: "垂直スケーリングでは既存インスタンスの容量を変更します。計画的にサイズを変更すれば、シナリオの要件どおり、ノードを増やさずにシングルライター データベースへメモリを追加できます。プロバイダーのサイズ上限を確認し、再起動やサービス中断が必要かを計画します。"
+  wrong:
+    a: "水平スケーリングではインスタンスを追加しますが、シナリオのデータベースは現在のワークロードを追加ノードへ分散できません。"
+    c: "ワーカーをスケジュールする方法は時間帯による負荷増加に対応するもので、現在のインスタンスごとのメモリ上限には対処しません。"
+    d: "グループの最大数を増やすとインスタンス数は増やせますが、既存 VM のメモリは増えません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "time-based"
+      - "every saturday at 8 am"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

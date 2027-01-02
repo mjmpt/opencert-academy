@@ -1,0 +1,41 @@
+id: cplus-q-0122
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "クラウド運用チームは、テスト環境と本番環境に共通の YAML インフラストラクチャ テンプレートを管理しています。ネットワーク構成は同じですが、インスタンス サイズとレプリカ数は環境ごとに異なります。現在、エンジニアはデプロイ前に値を手動編集しており、2 つのファイルに差が生じ始めています。"
+question: "デプロイの再現性を高め、構成ドリフトを減らすには、チームは何を変更すべきですか？"
+options:
+  - id: a
+    text: "環境ごとに別のテンプレートを手作業で管理し、レビュー時に比較する。"
+  - id: b
+    text: "環境値を共有スプレッドシートに保存し、デプロイ時にテンプレートへコピーする。"
+  - id: c
+    text: "テンプレートを 1 つに保ち、デプロイ時に一貫して渡す環境入力を明示する。"
+  - id: d
+    text: "サイズとレプリカ設定を削除し、デプロイごとにプロバイダーが個別に値を選ぶようにする。"
+answer: [c]
+explanation:
+  correct: "再利用可能なテンプレートと明示的な入力を使えば、共通設定を 1 つのバージョン管理された定義に保ちつつ、環境別の値を一貫して渡せます。手作業による編集と差異を減らせます。"
+  wrong:
+    a: "テンプレートを分けると設定が重複するため、レビューしても環境間の差異が続く可能性があります。"
+    b: "スプレッドシートから値をコピーする方法は手動変更に依存し、デプロイ定義の再現性を高めません。"
+    d: "必要な設定を削除しても、テスト環境と本番環境の異なる要件を保てず、一貫したプロビジョニングも保証できません。"
+sources:
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "hashicorp terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share."
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: "What is AWS CloudFormation (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "when you provision your infrastructure with cloudformation, the cloudformation template describes exactly what resources are provisioned and their settings."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

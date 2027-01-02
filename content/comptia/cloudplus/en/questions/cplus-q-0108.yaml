@@ -7,11 +7,11 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Willowbrook Library's cloud team gives a vendor a role to upload ebook files to one storage bucket. Six weeks later an access review finds the vendor's role also allows creating users and changing billing settings, because it was copied from an administrator template. The vendor's activity log shows no user creation, and the two billing settings changed last week trace to the finance team's own automation. The library needs to contain the exposure."
+scenario: "Willowbrook Library's AWS team gives a vendor an IAM role to read a specific prefix in one Amazon S3 bucket for a nightly catalogue job. Six weeks later, an access review finds the role also allows creating IAM users and changing billing settings because it was copied from an administrator template. The vendor's activity log shows no user creation, and the two billing settings changed last week trace to the finance team's own automation. The library needs to contain the exposure."
 question: "Which action should the team take first?"
 options:
 - id: a
-  text: "Reduce the role to the storage permissions the vendor needs, then review the billing changes and audit trail."
+  text: "Keep only required S3 prefix read access on the role, then review its audit trail."
 - id: b
   text: "Reset the vendor's password and require multifactor authentication at the next login."
 - id: c
@@ -21,17 +21,18 @@ options:
 answer:
 - a
 explanation:
-  correct: "The role grants more than the task requires, which is excess authorization on a working account. The first fix is to remove the extra permissions while keeping the vendor able to upload files, then review the audit trail for anything the role allowed."
+  correct: "The role grants more than the catalog job requires. Remove the IAM-user and billing permissions while retaining the required S3 read access, then review the audit trail for actions the role allowed."
   wrong:
     b: "Password reset and MFA address authentication, and nothing in the review shows the vendor's sign-in was compromised. They also leave the over-broad role in place."
-    c: "Deleting and recreating the account with the same role leaves the over-broad permissions in place and discards evidence."
+    c: "Deleting and recreating the account with the same role leaves the excessive permissions in place and can disrupt the vendor's access without containing the authorization risk."
     d: "Rotating a bucket key does not reduce the role's permissions, and the finding is authorization scope rather than data exposure."
 sources:
-- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
-  title: "About secret scanning (GitHub Docs)"
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: "Security best practices in IAM (AWS)"
   checked: '2027-01-02'
   expect:
-  - "targets for unauthorized access"
+  - "apply least-privilege permissions"
+  - "regularly review and remove unused users, roles, permissions, policies, and credentials"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

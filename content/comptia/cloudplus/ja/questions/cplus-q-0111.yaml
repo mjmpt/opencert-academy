@@ -1,0 +1,44 @@
+id: cplus-q-0111
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >
+  デザイン会社は、1 つの Azure availability set に 2 台の仮想マシンを配置しています。計画されたホスト メンテナンス中に 1 台が停止し、もう 1 台は利用できました。アプリケーション チームは、2 台をセットに入れても、常に別々のハードウェアで稼働する保証にはならない理由を確認しています。
+question: >
+  availability set の役割を最も適切に説明しているものはどれですか？
+options:
+  - id: a
+    text: "各 VM のメモリをすべてのホストへ複製し、両方のコピーで要求を処理できるようにする。"
+  - id: b
+    text: "VM ごとに専用の物理ホストを予約し、メンテナンスによるすべての停止を防ぐ。"
+  - id: c
+    text: "VM を障害・更新ドメインに分散し、共通リスクを抑える。"
+  - id: d
+    text: "VM をクラスターに変換し、アプリケーション セッションを別ホストで自動的に再開する。"
+answer: [c]
+explanation:
+  correct: "Azure は availability set 内の VM に障害ドメインと更新ドメインを割り当てます。この配置は共通のハードウェア障害や計画更新への同時影響を減らせますが、すべての VM が常時利用可能である保証ではありません。"
+  wrong:
+    a: "availability set は配置とメンテナンスの仕組みであり、VM 間でメモリを複製する機能ではありません。"
+    b: "セットは VM ごとの専用物理ホストを保証せず、メンテナンスによるすべての停止をなくすものでもありません。"
+    d: "availability set はアプリケーションをクラスター化せず、セッションの複製も行いません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+    title: "Availability sets (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "fault domains"
+      - "availability sets distribute vms across multiple fault domains, improving reliability."
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+    title: "Virtual machines in Azure (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "availability of your virtual machines"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

@@ -1,0 +1,39 @@
+id: cplus-q-0161
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "財務チームは、監査スケジュールに基づきクラウド コントロール プレーンのアクティビティを 400 日間保持する必要があります。管理者がプロバイダーの組み込みイベント履歴を検索すると、必要な記録は見つかりましたが、画面で参照できる管理イベントは過去 90 日分だけです。アカウントには、イベントのエクスポートも別のアーカイブも設定されていません。"
+question: "指定された保持期間を満たすため、チームは何をすべきですか？"
+options:
+- id: a
+  text: "イベント履歴のページ サイズを増やして、より古い記録を表示する。"
+- id: b
+  text: "イベントを永続アーカイブにエクスポートし、400 日間の保持要件を満たすか確認する。"
+- id: c
+  text: "現在のイベント履歴ビューに頼り、年次監査の際にスクリーンショットを保存する。"
+- id: d
+  text: "直近 90 日間のイベントをアーカイブにコピーし、それ以前の期間もカバー済みとみなす。"
+answer:
+- b
+explanation:
+  correct: "プロバイダーのイベント履歴で参照できるのは過去 90 日間で、指定された 400 日間より短い期間です。対応するエクスポートと永続アーカイブを設定し、必要な保持期間を構成して検証したうえで、既存の不足期間には別途対処します。"
+  wrong:
+    a: "ページ サイズを変えても、一度に表示する記録数が変わるだけで、イベント履歴に保持される期間は延びません。"
+    c: "年次監査のときだけスクリーンショットを保存しても、400 日間の連続したイベント記録にはなりません。"
+    d: "利用できる 90 日分をアーカイブしても、要件期間のそれ以前のイベントは補えません。"
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "event history provides a viewable, searchable, downloadable, and immutable record of the past 90 days"
+  - "cloudtrail provides three ways to record events"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

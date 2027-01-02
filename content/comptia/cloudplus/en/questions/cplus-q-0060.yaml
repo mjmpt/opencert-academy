@@ -7,11 +7,11 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: Barrow Marine Insurance runs a claims database on one virtual machine with a single writer. The vendor license is priced per socket and supports two sockets per host. Queries now exceed the memory available at the current size, and the team holds a maintenance window on Sunday.
+scenario: Barrow Marine Insurance runs a claims database on one virtual machine with a single writer. The vendor license permits one database host and allows up to two sockets on that host. Queries now exceed the memory available at the current size, and the team holds a maintenance window on Sunday.
 question: Which scaling action addresses the memory limit?
 options:
 - id: a
-  text: Resize the instance to a larger memory type during the Sunday window.
+  text: Resize within the two-socket limit to a larger-memory instance during the Sunday window.
 - id: b
   text: Add three more instances behind a load balancer and split the queries.
 - id: c

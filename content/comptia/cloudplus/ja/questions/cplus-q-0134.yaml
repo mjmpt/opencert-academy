@@ -1,0 +1,44 @@
+id: cplus-q-0134
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  地域の診療所では、院内スケジュールサービスを実行する Linux VM が 6 台あります。ベンダーからセキュリティ更新が提供されましたが、連携プラグインとの動作は未検証です。変更ポリシーでは、メンテナンス時間帯を設け、残りの本番 VM に更新を展開する前に結果を記録する必要があります。
+question: >-
+  これらの要件に最も沿うライフサイクル上の対応はどれですか？
+options:
+  - id: a
+    text: "6 台すべてにすぐ更新を適用し、連携に問題が起きたら記録する。"
+  - id: b
+    text: "サービスは院内向けなので、次回のハードウェア更新までパッチを保留する。"
+  - id: c
+    text: "VM を新しいインスタンスに置き換え、未検証の更新は適用しない。"
+  - id: d
+    text: "メンテナンス時間帯に 1 台で試し、結果を記録してから展開する。"
+answer: [d]
+explanation:
+  correct: "要件では、広範囲に展開する前にメンテナンス時間帯を設け、テスト結果を記録する必要があります。代表 VM で試すと、最初の変更範囲を抑えつつプラグインとの互換性を確認できます。"
+  wrong:
+    a: "テスト前にすべての VM を更新すると、必要な順序が逆になり、互換性のない変更でサービス全体に影響する可能性があります。"
+    b: "院内向けのサービスにも、明示されたセキュリティ更新があります。無関係なハードウェア更新まで待っても、更新管理の要件を満たしません。"
+    c: "インスタンスを置き換えても、更新がプラグインと動作するかは確認できません。また、シナリオで求められていない別の変更になります。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/update-manager/overview
+    title: "Azure Update Manager overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "schedule updates within a defined maintenance window."
+      - "flexible patching options"
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

@@ -1,0 +1,40 @@
+id: cplus-q-0148
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A platform team scans three cloud subscriptions and finds a critical CVE on
+  two internet-facing services and a low-severity finding on an isolated test
+  host. The change board asks which remediation ticket should be scheduled first.
+question: >-
+  Which action best supports that prioritization decision?
+options:
+  - id: a
+    text: "Patch the isolated host first because its update has a lower chance of disrupting production."
+  - id: b
+    text: "Sort findings only by scanner detection date, without comparing severity or service exposure."
+  - id: c
+    text: "Assess severity and exposure, then prioritize remediation for the exposed services."
+  - id: d
+    text: "Close both critical findings until the next monthly scan confirms them and the team can reassess."
+answer: [c]
+explanation:
+  correct: "Vulnerability management includes assessment and remediation. Severity and exposure help the team decide which findings need action first. The exposed services make the critical findings the stronger priority than the isolated low-severity finding."
+  wrong:
+    a: "Lower disruption risk does not outweigh the higher severity and public exposure stated for the other findings."
+    b: "Detection order alone does not assess severity, exposure, or remediation need."
+    d: "Waiting for another scan leaves known critical findings on exposed services without a risk-based response."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

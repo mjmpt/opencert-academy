@@ -18,22 +18,12 @@ options:
   text: "The workload needs io2 only if it also requires multi-attach support."
 - id: d
   text: "gp3 tops out at 250 MiB/s, so the plan cannot reach 300 MiB/s on that volume."
-answer:
-- d
-explanation:
-  correct: "General purpose SSD gp3 is listed at up to 16,000 IOPS and 250 MiB/s per volume. At 16 KiB per I/O, 16,000 IOPS already equals 250 MiB/s, so raising IOPS cannot lift throughput past the cap. io2, listed at 1,000 MiB/s, or splitting the data across volumes, is the fix."
-  wrong:
-    a: "gp3 does not scale to 64,000 IOPS; that figure belongs to io2. Its throughput ceiling is 250 MiB/s."
-    b: "st1 reaches 500 MiB/s, but the claim about HDD types is false: io2, an SSD type, lists 1,000 MiB/s."
-    c: "io2 is the higher performance SSD family, and multi-attach is not the deciding requirement here; throughput is."
-sources:
-- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
-  title: "Amazon EBS volume types (AWS)"
-  checked: '2027-01-02'
-  expect:
-  - "pay for iops and throughput separately"
-  - "general purpose ssd"
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "Withdrawn: none of these options identifies the configuration error. On a regional Amazon EBS gp3 volume, provision throughput separately. A target of 300 MiB/s is within the volume limits if the instance and I/O path support it.", "wrong": {"a": "IOPS alone do not set the throughput target.", "b": "An SSD can exceed 250 MiB/s.", "c": "Multi-Attach does not explain the throughput setting.", "d": "The 250 MiB/s ceiling is not a gp3 limit."}}
+sources: [{"url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html", "title": "General purpose SSD volumes (Amazon EBS)", "checked": "2027-01-02", "expect": ["baseline throughput performance of 125 MiB/s", "maximum of 2,000 MiB/s"]}]
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
 status: published

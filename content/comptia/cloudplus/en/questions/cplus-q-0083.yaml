@@ -17,7 +17,7 @@ options:
 - id: c
   text: "Add a DDoS protection plan and delay the request rules until after the season."
 - id: d
-  text: "Run the new rules in count mode and review matches before switching to allow or block."
+  text: "Run the rules in count mode, review matches, then choose allow or block."
 answer:
 - d
 explanation:

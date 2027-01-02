@@ -17,11 +17,11 @@ options:
 - id: c
   text: "毎晩サーバーを再起動し、現在のパッチ計画を続ける。"
 - id: d
-  text: "ホストを踏み台にされた状態として隔離し、一覧にある脆弱性に今パッチを当てる。"
+  text: "ホストを隔離して影響範囲を調べ、その後で永続化の仕組みを除去し、悪用された欠陥を修正する。"
 answer:
 - d
 explanation:
-  correct: "既知の悪意あるアドレスへの定期的な外向き接続は、誰かのために働く侵害されたホストの兆候です。実際に悪用されている脆弱性はパッチの列の先頭に来ます。まず隔離してトラフィックを止め、次に侵入点を直します。"
+  correct: "脅威情報の一覧にあるアドレスへの反復した外向き接続は不審な活動であり、インシデントの封じ込めが必要です。まずホストを隔離し、証拠を保全しながら影響範囲を調べます。封じ込めの後、永続化の仕組みを除去して悪用された脆弱性を修正し、再接続の前にシステムを確認します。CISA の KEV カタログは優先順位付けの参考情報であり、影響を受けた資産の評価に代わるものではありません。"
   wrong:
     a: "DDoS 保護は内向きの量に対応します。これらのサーバーは外向きに接続しており、向きが逆です。"
     b: "データ損失防止は承認された場所から出る機密データを見ます。侵害されたホストを特定せず、脆弱性にもパッチを当てません。"
@@ -33,11 +33,17 @@ sources:
   expect:
   - "guardduty is a threat detection service"
   - "data exfiltration and destruction"
-- url: https://www.cisa.gov/topics/cyber-threats-and-advisories
-  title: "Cyber Threats and Advisories (CISA)"
+- url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+  title: NIST SP 800-61 Rev. 3 Incident Response
   checked: '2027-01-02'
   expect:
-  - "staying current on threats and risk factors"
+  - incident response recommendations and considerations
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: CISA Known Exploited Vulnerabilities Catalog
+  checked: '2027-01-02'
+  expect:
+  - authoritative source of vulnerabilities that have been exploited in the wild
+  - input to their vulnerability management prioritization framework
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

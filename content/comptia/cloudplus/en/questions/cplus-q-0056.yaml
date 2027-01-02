@@ -11,11 +11,11 @@ scenario: A checkout request at Kestrel Payment Services calls an authorization 
 question: What should the team add to answer the question from one view?
 options:
 - id: a
-  text: A dashboard that charts average CPU for each of the three services.
+  text: A dashboard that charts each service's average CPU, memory use and request count over time.
 - id: b
   text: A log filter that drops debug lines written by the fraud service.
 - id: c
-  text: Trace context propagated across all three calls, with a span recorded per call.
+  text: Propagate shared trace context and record a timed span for each downstream request.
 - id: d
   text: A longer retention period on the log workspace for the checkout service.
 answer:

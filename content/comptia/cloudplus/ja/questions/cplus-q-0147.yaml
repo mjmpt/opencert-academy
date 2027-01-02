@@ -1,0 +1,45 @@
+id: cplus-q-0147
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  決済 API でエラー率の急上昇を示すアラートが発生しました。メトリックは 1 つのリージョンのものですが、アラート メッセージには要求 ID がありません。最近のトレース サンプルでは、在庫サービスへの呼び出し後にのみ失敗が発生しています。オンコール チームは次の診断手順を必要としています。
+question: >-
+  対応担当者が最初に行うべきことは何ですか？
+options:
+  - id: a
+    text: "対象時間帯を在庫サービスのログとトレースに照合する。"
+  - id: b
+    text: "プロセス レベルのエラーを消すため、決済 API のすべてのインスタンスを再起動する。"
+  - id: c
+    text: "サービスが処理を続ける間に、エラー アラートのしきい値を上げる。"
+  - id: d
+    text: "対象リージョンの詳細を収集する前に、メトリックの保持期間を延ばす。"
+answer: [a]
+explanation:
+  correct: "トレース サンプルから、在庫サービス呼び出し後の経路に失敗が絞られます。同じリージョンと時間帯のログおよびトレースを照合し、対応を選ぶ前に失敗した要求とコンポーネントを特定します。"
+  wrong:
+    b: "すべてのインスタンスを再起動するとサービスが中断する可能性があり、依存先に限定された障害かを特定する機会も失います。"
+    c: "しきい値を上げるとアラートの動作は変わりますが、エラー増加の理由や発生元は分かりません。"
+    d: "保持期間を延ばすとメトリックを長く保存できますが、直近の証拠では現在の要求経路とログの照合が必要です。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "metrics, logs, traces, and events"
+      - "understand the health, performance, and reliability"
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "traces, metrics, and logs"
+      - "analyzing telemetry data"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

@@ -25,7 +25,24 @@ sources:
     checked: 2027-01-02
     expect:
       - "detect objects, text, unsafe content"
-      - "any image or video file that's stored in amazon s3"
+  - url: https://docs.aws.amazon.com/rekognition/latest/dg/how-it-works-types.html
+    title: "Understanding Rekognition's types of analysis (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "the types of analysis that the amazon rekognition image api"
+      - "amazon rekognition custom labels can identify the objects and scenes in images that are specific to your business needs by training a machine learning model."
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html
+    title: "Device communication protocols (AWS IoT Core)"
+    checked: 2027-01-02
+    expect:
+      - "publish and subscribe"
+      - "protocol overhead"
+  - url: https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/
+    title: "AI Risk Management Framework (NIST)"
+    checked: 2027-01-02
+    expect:
+      - "intended for voluntary use"
+      - "Govern, Map, Measure, and Manage"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -46,7 +63,7 @@ The practical consequence is that the work moves from model building to integrat
 
 ## Vision APIs: what Rekognition returns
 
-Amazon Rekognition is a managed service that analyses still images and video. Its API accepts an image or video, including files already stored in Amazon S3, and returns features the caller asked for: object, scene and concept detection, text detection for printed and handwritten text, unsafe content labels, facial analysis, face comparison, and custom labels for objects specific to a business. The content moderation response returns detected labels with confidence scores, which allows a threshold to be set per category.
+Amazon Rekognition is a managed service for image and video analysis. Its APIs provide separate operations for tasks such as object and scene labels, text detection, content moderation, and facial analysis. Stored video and streaming video do not support identical operations, so check the operation's media-type support before choosing it. Rekognition Custom Labels is a separate capability: a team trains a model with labeled examples for business-specific objects or scenes. It is not a prebuilt label call. Moderation responses include detected labels and confidence values, which can inform a category-specific threshold.
 
 | Capability | Input | Output the caller uses |
 |---|---|---|
@@ -60,7 +77,7 @@ For the dairy, text detection reads batch codes from delivery notes, and custom 
 
 ## Where the human review sits
 
-An API answer is a probability, not a fact. A text detection call can return a misread digit, a sentiment score can misread sarcasm, and a moderation label can be wrong in both directions. A production design needs three things: a confidence threshold, a queue for the cases below it, and a record of what the model returned for each input so a complaint can be investigated later.
+An API result is not automatically a verified fact. Some operations return confidence values, while others return a result that still needs validation. Text detection can misread a digit, sentiment analysis can misread sarcasm, and moderation can miss content or flag it incorrectly. A production design should define how results are checked, where uncertain cases go, and what response was returned for each input so a complaint can be investigated later.
 
 Governance is part of the design, not paperwork after it. NIST publishes a voluntary AI risk management framework, first released in 2023, that asks organizations to treat trustworthiness as a goal from the first design sketch through development, deployment and evaluation. The framework is being revised: NIST released a draft update in December 2026 and is taking public comments until February 8, 2027. For a small team the practical version is short: write down what the service is used for, what data it sees, who reviews a low confidence result, and how a wrong answer is corrected. If a model will make a decision about a person, such as a face match at a gate, that record is what an auditor will ask for.
 
@@ -76,7 +93,7 @@ payload: {"ts": "2027-01-02T05:10:00Z", "c": 3.8, "battery": 91}
 rule:   if c > 6.0 for 10 minutes, publish to the operations alert topic
 ```
 
-The topic is the routing key. A broker delivers a message to every subscriber that matches the topic, which is what lets an alerting rule, a historian, and a dashboard all receive the same reading without the device knowing about any of them.
+The topic is the routing key. The broker delivers a message to connected subscribers whose subscriptions match the topic and whose access policy allows delivery. An alerting rule, a historian, and a dashboard can therefore receive the same reading without the device knowing about each consumer.
 
 ## Choosing a protocol for the device and the link
 
@@ -87,7 +104,7 @@ The protocol follows the constraint. A sensor on a battery with a low bandwidth 
 | MQTT | Publish and subscribe over TCP | Small messages, many subscribers | Needs a persistent connection |
 | MQTT over WSS | Publish and subscribe over WebSocket | Traverses proxies and firewalls | More overhead than plain MQTT |
 | HTTPS | Request and response | Familiar tooling, stateless | Device must poll or push per request |
-| LoRaWAN | Long range, low power radio | Years of battery, kilometres of range | Very small payloads, low message rate |
+| LoRaWAN | Long range, low power radio | Designed for low-power, long-range links | Small payloads and low message rates are common constraints |
 
 Two design choices follow. First, do not send raw high frequency readings to the cloud if the gateway can aggregate them; a gateway that reports one summary per minute costs less and is easier to store. Second, keep the device credential separate from the application credential. A compromised sensor should be able to publish its own topic and nothing else.
 

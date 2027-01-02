@@ -29,13 +29,38 @@ sources:
       - "minimum storage duration"
       - "99.999999999% annual durability"
       - "low-cost, highly durable storage service"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "deliver a consistent baseline throughput performance of 125 mib/s"
+      - "maximum of 2,000 mib/s"
+      - "can provision additional iops"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "volume throughput up to 4,000 mib/s"
+      - "provisioned iops up to 256,000"
+      - "nitro-based instances"
+  - url: https://aws.amazon.com/s3/pricing/
+    title: "Amazon S3 pricing and minimum storage durations (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "S3 Glacier Deep Archive"
+      - "180 days"
   - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
     title: "Amazon EBS volume types (AWS)"
     checked: 2027-01-02
     expect:
-      - "optimized for transactional workloads"
-      - "throughput optimized hdd and cold hdd"
-      - "pay for iops and throughput separately"
+      - "99.99999999% (10 nines)"
+      - "99.9999% (6 nines)"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "synchronously replicates your data across two availability zones"
+      - "two availability zones in the same aws region"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -75,7 +100,7 @@ GB 単位で課金する同じ形を、Google Cloud のストレージも名前�
 | ホット | S3 Standard | Standard | なし | 料金なし |
 | ウォーム | S3 Standard-IA | Nearline | 30 日 | 料金あり (GB 単位) |
 | コールド | Glacier Instant Retrieval | Coldline | 90 日 | 料金あり (GB 単位) |
-| アーカイブ | S3 Glacier Deep Archive | Archive | 365 日 | 料金あり。S3 は先に復元が必要 |
+| アーカイブ | S3 Glacier Deep Archive | Archive | Deep Archive は 180 日、Google Archive は 365 日 | 料金あり。S3 は先に復元が必要 |
 
 プロバイダーがその階層を何と呼んでも、データを移す前に 3 つの列を読みます。GB あたりの料金、取得料金、最小期間です。
 
@@ -83,7 +108,7 @@ GB 単位で課金する同じ形を、Google Cloud のストレージも名前�
 
 ディスクの種類は、コストの判断の前に性能の判断です。AWS によれば、SSD ボリュームは小さな読み書きが多いトランザクション ワークロード向きで、そこでは IOPS が重要です。HDD ボリュームは大きなストリーミング ワークロード向きで、そこではスループットが重要です。
 
-汎用 SSD の gp3 は 1 ボリュームあたり最大 16,000 IOPS と 250 MiB/s を提供し、サイズは 1 GiB から 16 TiB です。プロビジョンド IOPS SSD の io2 は 64,000 IOPS と 1,000 MiB/s に達し、16 KiB の操作で平均遅延が 500 マイクロ秒未満、耐久性は汎用と HDD ファミリーの 99.8% から 99.9% に対して 99.999% です。HDD 側では、スループット最適化 HDD (st1) が 1 MiB の I/O で 500 IOPS と 500 MiB/s に達し、コールド HDD (sc1) は 250 IOPS と 250 MiB/s に達します。
+汎用 SSD の gp3 は基準性能として 3,000 IOPS と 125 MiB/s を提供します。ボリューム容量とは別に性能を調整でき、AWS の現行ドキュメントでは 1 ボリュームあたり最大 80,000 IOPS、2,000 MiB/s とされています。ただし IOPS とスループットの比率、および接続先インスタンスの上限が適用されます。プロビジョンド IOPS SSD の io2 は、より安定した低遅延 I/O が必要なワークロード向けです。AWS は、対応する Nitro ベースのインスタンスで io2 Block Express が最大 256,000 IOPS、4,000 MiB/s に達すると記載しています。インスタンス側の上限で実効値が低くなる場合があります。従来の 64,000 IOPS と 1,000 MiB/s は、対応する io2 Block Express の現行最大値ではありません。サイズを決める前に、ボリュームとインスタンスの現行表を確認してください。
 
 覚えやすい型があります。HDD は 1 MiB の I/O で測るのは大きなブロックを順に動かす作りだからで、SSD は 16 KiB の I/O で測るのは小さなランダム操作を多数こなす作りだからです。
 
@@ -100,7 +125,7 @@ st1 at 500 IOPS, 1 MiB per I/O
 throughput = 500 x 1 MiB = 500 MiB/s       (the st1 cap)
 ```
 
-gp3 ボリュームは最大 IOPS でも 250 MiB/s のスループット上限をすでに使い切るので、300 MiB/s を求めるワークロードは gp3 の IOPS を上げても満たせません。1,000 MiB/s を掲げる io2 か、データを複数ボリュームに分ける方法が必要です。ストレージのチケットで最も多い見積もりの誤りはこれです。IOPS を 2 倍にしても、上限がスループットだったので変化が測れません。
+同じ計算で、ワークロードの I/O パターンとプロバイダーの上限を分けて考えられます。16,000 IOPS、1 回あたり 16 KiB なら、算術上は 250 MiB/s です。この値は gp3 の現行上限である 1 ボリュームあたり 2,000 MiB/s を下回ります。したがって 300 MiB/s の要件は、gp3 ボリュームの上限だけでは否定できません。ボリュームを選ぶ前に、プロビジョニングした IOPS とスループットの比率、および接続先インスタンスの EBS 帯域を確認します。インスタンス側の上限に達しているなら IOPS を増やしても改善しません。
 
 同じ算術はオブジェクトにも当てはまります。1 枚 60 KB ほどのサムネイルを 100,000 枚アップロードする研究所は、およそ 5.7 GiB を保存しますが、低頻度アクセス クラスでは全オブジェクトが 128 KB の最小値で課金されます。
 
@@ -117,7 +142,7 @@ billed  = 100,000 x 128 KB = 12,800,000 KB = 12.2 GiB
 
 Azure は別の道を取ります。データの複数のコピーを保存し、データセンター間や地理的なリージョン間でレプリケートするかを選べます。冗長性のオプションはストレージ アカウントに属するので、リージョン コピーが要る設計は早めにアカウント構成を計画します。
 
-ブロック ボリュームは単一の場所に結び付くので、耐久性の範囲のもう一方の端にあります。EBS は汎用 SSD と HDD の種別で 99.8% から 99.9% の耐久性を掲げ、これは年間故障率 0.1% から 0.2% で、io2 では 99.999% です。Multi-AZ ボリュームは gp3 で 99.9999%、io2 でナイン 10 個まで引き上げますが、待機ゾーンへの同期書き込みの代償があります。リージョンの喪失に耐える必要があるものには、スナップショットとオブジェクト レプリケーションが答えです。
+EBS は、単一 AZ と Multi-AZ ボリュームで異なる耐久性目標を示しています。単一 AZ の io2 は 99.999%、他の単一 AZ ボリューム種別は 99.8% から 99.9% を目標に設計されています。Multi-AZ の gp3 は 99.9999%、io2 は 99.99999999% を目標に設計されています。Multi-AZ は、第 2 の可用性ゾーンにある待機系へ同期レプリケーションする明示的なボリューム構成です。すべての gp3 や io2 ボリュームに備わる性質ではありません。これらの数値を使う前に、ボリューム種別と構成を確認してください。リージョンをまたぐ復旧には、スナップショットとオブジェクト レプリケーションが別の選択肢として残ります。
 
 ## 参照を壊さずにデータを階層間で移す
 

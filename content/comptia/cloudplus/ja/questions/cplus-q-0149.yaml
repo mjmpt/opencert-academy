@@ -1,0 +1,38 @@
+id: cplus-q-0149
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: >-
+  小売企業が決済アプリケーションをクラウド環境へ移行します。コンプライアンス担当者は、一般的なクラウド セキュリティの参考資料ではなく、決済アカウント データの保護を目的に含む標準を必要としています。
+question: >-
+  この要件に最も合致する参照先はどれですか？
+options:
+  - id: a
+    text: "クラウド プロバイダーの一般的なアーキテクチャ ガイダンスを決済データ標準として使う。"
+  - id: b
+    text: "PCI DSS を決済アカウント データ保護要件の基準として使う。"
+  - id: c
+    text: "組織内の保持スケジュールをセキュリティ標準の代わりに使う。"
+  - id: d
+    text: "ワークロードの可用性目標で決済データのセキュリティ管理策を定義する。"
+answer: [b]
+explanation:
+  correct: "PCI DSS は、決済アカウント データの保護を目的とする技術面および運用面の要件の基準を示します。チームは標準の関連文書を参照し、環境に適用する管理策を判断します。"
+  wrong:
+    a: "一般的なアーキテクチャ ガイダンスは設計の参考になりますが、要件が示す決済アカウント データの標準ではありません。"
+    c: "保持スケジュールは組織内のデータ取り扱い期間を定められますが、決済アカウント データのセキュリティ標準に代わるものではありません。"
+    d: "可用性目標はサービス継続性を表し、決済アカウント データのセキュリティ要件ではありません。"
+sources:
+  - url: https://www.pcisecuritystandards.org/standards/pci-dss/
+    title: "PCI DSS (PCI Security Standards Council)"
+    checked: '2027-01-02'
+    expect:
+      - "pci dss provides a baseline of technical and operational requirements designed to protect payment account data."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

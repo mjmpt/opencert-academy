@@ -1,0 +1,42 @@
+id: cplus-q-0131
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Northline Parcel's nightly reconciliation job writes a success record, but its dashboard only shows host CPU and memory. The finance team needs an alert if the job fails to finish by 02:15, before staff begin settlement at 03:00. Logs are already collected centrally, and an operator cannot watch the dashboard overnight."
+question: "Which observability change best meets the requirement?"
+options:
+  - id: a
+    text: "Publish a completion metric and alert when it remains absent past the job's deadline."
+  - id: b
+    text: "Keep the dashboard open and ask an operator to refresh it after the nightly run."
+  - id: c
+    text: "Increase the log retention period so a missing completion event is stored longer."
+  - id: d
+    text: "Add trace sampling for the job and review the sampled traces the next morning."
+answer: [a]
+explanation:
+  correct: "A completion metric makes the job's state measurable. Configure missing data as breaching for this success-only metric so the alarm can notify the owner when no completion value arrives by the deadline. Centralized logs remain useful for diagnosis, but waiting for a person to inspect them does not meet the overnight notification requirement."
+  wrong:
+    b: "A dashboard displays state but does not notify anyone by itself. The scenario also says no operator can watch it overnight."
+    c: "Longer retention preserves existing records. It does not create a timely signal or route an alert when the job has not completed."
+    d: "Traces help locate time spent across calls. Sampling and next-morning review do not provide the required deadline alert."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you can set up alarms that continuously monitor cloudwatch metrics against user-defined thresholds."
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html
+    title: "Configuring how CloudWatch alarms treat missing data (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "missing data points as any of the following"
+      - "breaching"
+review:
+  expert: { by: "Luna high AI N4", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

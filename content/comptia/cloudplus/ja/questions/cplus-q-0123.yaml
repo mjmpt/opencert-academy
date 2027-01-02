@@ -1,0 +1,49 @@
+id: cplus-q-0123
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >
+  地域のアーカイブ サービスでは、普段は読まない記録 40 TB を保持する必要があります。保持ポリシーは別リージョンに 2 つ目のコピーを求めていますが、復元はまれで、数時間かかってもかまいません。月間ストレージ予算には上限があり、ミリ秒単位の取得は不要です。現在の案では、すべてのコピーに高 IOPS のブロック ボリュームを使い、両方を同じリージョンに置いています。
+question: >
+  要件を最も適切に満たす変更はどれですか？
+options:
+  - id: a
+    text: "低コストのアーカイブ オブジェクト階層を使い、必要な 2 つ目のコピーを別リージョンに配置する。"
+  - id: b
+    text: "高 IOPS のブロック ボリュームを維持し、コピーを圧縮して同じリージョンに保存する。"
+  - id: c
+    text: "両方のブロック ボリュームのコピーを 2 つ目の可用性ゾーンに移し、1 時間ごとに読み取る。"
+  - id: d
+    text: "両方のコピーにリージョン ファイル共有を使い、割り当てるスループットを増やす。"
+answer: [a]
+explanation:
+  correct: "記録はほとんど読まれず、復元の遅さを許容し、リージョン分離が必要です。アーカイブ オブジェクト階層と別リージョンのコピーなら、ストレージ コストと場所を要件に合わせられます。"
+  wrong:
+    b: "圧縮で保存バイト数を減らせる場合はありますが、高コストのブロック階層を使い続け、両方のコピーを同じリージョンに残します。"
+    c: "別の可用性ゾーンは別リージョンではありません。読み取り回数を増やしても保持要件は満たせません。"
+    d: "ファイル共有とスループットの増加では、アーカイブのアクセス パターンや別リージョンのコピー要件に対応できません。"
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Storage classes for Amazon S3 (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "amazon s3 offers a range of other storage classes"
+      - "for storing backups"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you provision and pay for iops and throughput separately from storage"
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+    title: "Replicating objects within and across regions (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "across amazon s3 buckets in different aws regions"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

@@ -57,11 +57,11 @@ The trade-offs are different in kind. Horizontal scaling is limited by the appli
 
 The objectives list six approaches, and the useful way to read them is by what each one watches.
 
-Triggered scaling reacts to a threshold crossing. A rule says that average CPU above 70 percent adds instances, and the action fires when the metric crosses it. It is simple and always reacts after the load has arrived.
+Triggered scaling applies an action when a monitored condition crosses a threshold. A rule might add instances when average CPU exceeds 70 percent. It responds to the configured signal, which can be a resource metric or a queue-depth metric.
 
-Load-based scaling works from a measure of demand rather than resource use. Google Cloud's autoscaler compares actual utilization with a target you set, and its documentation uses 75 percent CPU as an example. The group stays near that level because each evaluation moves it again.
+Load-based scaling adjusts capacity to keep a workload near a selected utilization or throughput target. Google Cloud's autoscaler compares actual utilization with a target you set, and its documentation uses 75 percent CPU as an example. The group stays near that level as evaluations adjust capacity. The distinction from a simple threshold rule is the target the policy tries to maintain, not whether the input is resource usage.
 
-Event-driven scaling starts from a signal that work is waiting. A queue length above a threshold and a message arriving on a topic are both events. This is the only approach that reacts to backlog rather than to load already in progress, which is why queue consumers scale well on it.
+Event-driven scaling reacts to discrete work signals, such as a message arriving on a topic, or to a backlog signal such as queue depth. These approaches can overlap: a queue-depth threshold can be configured as a triggered rule, while an event-based worker can react to arrivals. Choose the policy by the signal and control behavior the platform supports.
 
 Scheduled scaling follows the calendar. Azure's rules can be time-based, for example every Saturday at 8 am, and Google Cloud allows a scaling schedule with a start time, a duration and a recurrence, up to 128 schedules per instance group. A schedule fits a pattern known in advance where being late is expensive.
 
@@ -101,18 +101,65 @@ limits:
   maximum: 20
 ```
 
-Read that policy against the 07:00 rush. The group starts the morning at 6 instances, each carrying about 120 orders per minute, so it can take 720 orders per minute. The slot release produces 1,800 orders per minute.
+Read that policy against the 07:00 rush. The group starts the morning at 6 instances, each carrying about 120 orders per minute, so it can take 720 orders per minute. The slot release triples demand to 2,160 orders per minute.
 
 ```text
 needed_instances = orders_per_minute / orders_per_instance
-                 = 1,800 / 120
-                 = 15 instances
+                 = 2,160 / 120
+                 = 18 instances
 
 capacity_at_maximum = 20 x 120
                     = 2,400 orders per minute
 ```
 
-Two things follow from those numbers. The group needs 15 instances and its maximum allows 20, so the ceiling is not the constraint. The step, however, is: a breach at 75 percent adds 30 instances to 6, which would be 36, and the group stops at its maximum of 20. That is the behavior you want on a bad morning, and it is why the maximum comes from the capacity arithmetic rather than from habit.
+The group needs 18 instances, and its maximum allows 20, so the capacity ceiling can cover this stated demand. The step size still needs a cap: if the 75 percent alarm fires while the group has 6 instances, adding 30 requests 36, but the configured maximum stops the group at 20. The group can then serve up to 2,400 orders per minute at the stated per-instance rate. That is a configured limit, not a guarantee that every instance is healthy or that startup completes before the peak.
+
+```oca-lab
+{
+  "id": "cplus-l-3.2-scale-rules",
+  "type": "branch",
+  "title": "Read scale rules and capacity limits",
+  "prompt": "Use the supplied policy and measurements to decide what the autoscaler can do.",
+  "start": "peak",
+  "nodes": {
+    "peak": {
+      "prompt": "The group has 8 instances and a maximum of 22. Each serves 150 orders per minute. Demand triples from 1,200 to 3,600 orders per minute. The scale-out step requests 18 more instances. What capacity result should the operator record?",
+      "choices": [
+        {
+          "label": "The 18-instance step is applied to eight, so 26 instances handle all 3,600 orders per minute despite the maximum.",
+          "verdict": "avoid",
+          "outcome": "The calculation ignores the group maximum.",
+          "explain": "The step requests an increase, but the configured maximum limits desired capacity to 22."
+        },
+        {
+          "label": "At the cap, 22 instances provide 3,300 orders per minute, below the 3,600 demand.",
+          "next": "scalein",
+          "verdict": "best",
+          "outcome": "The configured ceiling and its assumptions are visible.",
+          "explain": "Demand needs 24 instances at the stated rate. The request for 26 is capped at 22, which yields 3,300 orders per minute only if those instances are ready and serving. That is 300 below the stated demand."
+        }
+      ]
+    },
+    "scalein": {
+      "prompt": "Later, CPU is 18 percent. The profile minimum is 8. Its only scale-in rule is CPU below 25 percent. A separate scale-out rule is CPU above 75 percent. What explains a group that stays at 8?",
+      "choices": [
+        {
+          "label": "The rule engine treats a false scale-out condition as a blocker, so the group keeps all 8 until CPU rises above 75 percent.",
+          "verdict": "avoid",
+          "outcome": "A rule for adding capacity is misread as a scale-in gate.",
+          "explain": "Scale-out rules govern adding capacity. They do not become scale-in conditions. The stated minimum explains why the group stays at 8."
+        },
+        {
+          "label": "CPU is below the 25 percent scale-in threshold, but the minimum is 8; the scale-out rule is separate.",
+          "verdict": "best",
+          "outcome": "The observed floor follows from the minimum setting.",
+          "explain": "At 18 percent CPU the sole scale-in rule is true. The minimum prevents capacity falling below 8. A scale-out rule is not an additional condition that must be met for scale-in."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Minimums, maximums and the delay on the way down
 
@@ -120,7 +167,7 @@ Scaling out is fast and scaling in is slow, on purpose. Google Cloud's autoscale
 
 AWS expresses the same idea through warmup and cooldown: desired capacity is what you want the group to have, and current capacity is what has finished warmup and is ready to serve. A policy that counts instances still warming up will believe the group is larger than it is.
 
-Azure's rule logic adds one detail that catches people. With several rules in a profile, scale-out happens if any rule is met, while scale-in happens only if all of them are met. The documentation describes this as an OR for scaling out and an AND for scaling in. Adding capacity early is cheap, removing it early is not. Google Cloud resolves multiple signals by calculating a recommendation per signal and taking the largest number, which produces the same conservative outcome.
+Azure's rule logic adds one detail that catches people. Scale-out rules are evaluated for adding capacity: scaling out happens if any scale-out rule is met. Scale-in is evaluated against the scale-in rules: it happens only if all scale-in rules are met, and the minimum capacity still applies. A scale-out rule is not an extra scale-in condition. Adding capacity early is usually less risky than removing it too early. Google Cloud similarly calculates a recommendation per signal and selects the largest recommendation, which is conservative about removing capacity.
 
 ## When only vertical scaling fits
 
@@ -144,4 +191,4 @@ A team sets a scale-in rule on average CPU and watches the group shrink two minu
 
 The Thursday change replaces the manual routine with a target utilization policy on the web tier, a scheduled rule that raises the minimum at 06:45 on weekdays, and a maximum of 20 instances derived from the 2,400 orders per minute arithmetic. The database keeps its planned resize window and is left out of the policy entirely.
 
-On the following Monday the group reaches 15 instances by 07:04 and is back to 6 by 10:30. Nobody opens a console to make that happen, and the afternoon is quiet on the invoice as well as on the graph. The team's next task is a capacity test that pushes past 2,400 orders per minute, because a maximum nobody has tested is a guess with a number attached.
+On the following Monday the group reaches 18 instances by 07:04 and is back to 6 by 10:30. Nobody opens a console to make that happen, and the afternoon is quiet on the invoice as well as on the graph. The team's next task is a capacity test that pushes past 2,400 orders per minute, because a maximum nobody has tested is a guess with a number attached.

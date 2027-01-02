@@ -25,12 +25,24 @@ sources:
     expect:
       - "when you encrypt data, you need to protect your encryption key."
       - "if you encrypt your key, you need to protect its encryption key."
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+    title: "AWS KMS keys (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "customer managed keys"
+      - "a kms key represents a container for top-level key material"
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
     title: "Security best practices in IAM (AWS)"
     checked: 2027-01-02
     expect:
       - "apply least-privilege permissions"
       - "use iam access analyzer to generate least-privilege policies based on access activity"
+  - url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+    title: "Removing sensitive data from a repository (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "first revoke or rotate the secret"
+      - "you generally don't need to rewrite repository history"
   - url: https://kubernetes.io/docs/concepts/security/overview/
     title: "Overview of Cloud Native Security (Kubernetes)"
     checked: 2027-01-02
@@ -72,11 +84,11 @@ quarterly hardening cycle
 
 Patching belongs in the same cycle. A benchmark score from last year describes a fleet that no longer exists; the score and the patch level move together.
 
-## Root keys live in a managed service, not next to the data
+## KMS key material stays in the managed service
 
-Encryption at rest was on for the bucket, so the leaked key was the whole problem: it could decrypt everything. The AWS KMS overview explains why key handling has its own rules. A data key must itself be protected, and the key that wraps it needs the same care. The chain ends at a root key, and a managed key service exists to hold that one: keys are created inside the service, used there, and deleted there, and they never leave it in readable form.
+Encryption at rest was enabled for the bucket, but that does not make an exposed access key harmless. The key may allow the operations granted to its identity, including reading objects. AWS KMS separates data keys from KMS keys: a KMS key protects a data key, and the KMS key material remains within the service. This is not a generic "root key" that every application must hold. Access policies still decide which principals can request cryptographic operations.
 
-The practical consequence for Cartwell is that the storage bucket should hold encrypted data plus a reference to a key identifier, never the key material itself. Applications call the key service at runtime. Access to the root key is governed by a key policy that names the roles allowed to decrypt, so a leaked application configuration no longer equals a leak of data.
+For this example, the bucket stores encrypted objects and the encrypted data key or service metadata needed for decryption, depending on the storage integration. The application requests the required operation from KMS rather than retrieving the KMS key material. IAM and key policies determine which principals may make that request. Encryption at rest does not make an over-permissioned storage identity safe.
 
 ## Least privilege is a policy file, not a promise
 
@@ -90,7 +102,7 @@ permissions_used_30d = 9
 reduction            = 46 minus 9 = 37 actions to review and remove
 ```
 
-A condition tightens it further. The rewritten policy keeps the nine actions and adds a condition that requests must arrive over TLS, so the remaining permission cannot be exercised over an unencrypted channel.
+A condition tightens it further. The rewritten policy keeps the nine reviewed actions and adds a condition that requests must use TLS. The JSON below is an excerpt showing two of those actions, not the complete nine-action policy.
 
 ```json
 {
@@ -103,7 +115,7 @@ A condition tightens it further. The rewritten policy keeps the nine actions and
 
 :::warning The hardcoded fallback that survives the fix
 
-After the rotation, a developer leaves the old key in the code as a fallback "in case the secrets service is down". The fallback defeats the rotation: the leaked value still works, and nobody sees it because the happy path never touches it. Delete the credential from the repository history, add a secret scan to the pipeline, and fail the build when a commit adds a key shaped string. Recovery code that contains a live credential is an incident waiting for a calendar slot.
+After the rotation, a developer leaves the old key in the code as a fallback "in case the secrets service is down". The fallback defeats the rotation: the disclosed value remains usable until the provider revokes it, whether or not a vault also stores the replacement. Treat disclosure as credential compromise. Revoke the exposed key or rotate it so the old value stops working. Update every dependent job or service to use the replacement, then make a controlled request with the old value and confirm authentication fails. Check logs for use during the exposure window and investigate unexpected calls. Remove the credential from tracked files and, where needed, repository history after invalidation. History cleanup cannot replace revocation. Add a secret scan to the pipeline and fail a build when a commit introduces a credential. Do not retain a live key as a fallback. Recovery code that contains a valid credential is still an active exposure.
 
 :::
 
@@ -117,7 +129,7 @@ The contractor's key was long-lived: issued once, valid until someone rotates it
 | Temporary role credentials | Assumed by a workload or person for a session | Expire automatically, no rotation step | Workloads on cloud compute and CI jobs |
 | Federated identity | An identity provider asserts who the user is | Session ends, provider can revoke | Human access, per request |
 
-Multifactor authentication belongs in the same picture for any human sign-in that cannot be federated, and the root account of a cloud platform should be protected the way a master key is: stored away, rarely used, monitored. API security follows from the same design. Requests to a management API carry credentials, so short-lived tokens, least privilege scopes and audit trails of every call are the controls that make an API safe to expose.
+Use multifactor authentication for human sign-ins where policy requires it, especially for privileged or remote access. The root account of a cloud platform should be protected like a master key: stored securely, rarely used and monitored. API security follows the same design. Management API requests carry credentials, so short-lived tokens, least-privilege scopes and audit trails for calls are important controls, with authorization and exposure reviewed for the specific API.
 
 ## Containers and buckets inherit the same rules
 
@@ -127,6 +139,6 @@ Object storage takes the policy file approach from earlier: one bucket per data 
 
 :::exam-lens Choosing the practice that answers the question
 
-Objective 4.4 tests matching a scenario to the security practice that fixes it. The decision rule: identify what went wrong, then pick the control that owns it. A credential in source code is a secrets management problem, and rotating it or moving it to a managed store fixes it. Access granted by network location is a zero trust problem, and per request authentication fixes it. Broad permissions are a least privilege problem, and a policy scoped to observed activity fixes it. The common wrong turn is picking an encryption control for a key handling problem, or a network control for an identity problem. Encryption at rest does not help when the attacker holds a valid key.
+Objective 4.4 tests matching a scenario to the security practice that fixes it. The decision rule: identify what went wrong, then pick the control that owns it. A credential in source code is a secrets management problem: revoke or rotate the exposed value first, then store and use its replacement through a managed mechanism. Access granted by network location is a zero trust problem, and per-request authentication and authorization help address it. Broad permissions are a least privilege problem, and a policy narrowed with usage data plus owner review can reduce unnecessary access. The common wrong turn is picking an encryption control for a key handling problem, or a network control for an identity problem. Encryption at rest does not help when the attacker holds a valid key.
 
 :::

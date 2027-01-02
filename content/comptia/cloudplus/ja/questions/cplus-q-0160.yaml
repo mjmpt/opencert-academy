@@ -1,0 +1,38 @@
+id: cplus-q-0160
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "脆弱性レポートは、本番 VM の CVE-2026-4312 を指摘しています。資産台帳にはパッケージ バージョン 4.8 とあります。変更チケットにはベンダー パッチを昨日適用したと記されていますが、レポートは先週のキャッシュ済み資産スナップショットから生成されました。変更後のスキャン結果もインストールの証拠も添付されていません。"
+question: "次に行う最も有用な確認は何ですか？"
+options:
+- id: a
+  text: "変更チケットにパッチ適用済みとあるため、この指摘を閉じる。"
+- id: b
+  text: "インストール済みパッケージのバージョンを確認する前に、VM を新しいイメージから再構築する。"
+- id: c
+  text: "スキャナーが古いスナップショットを使ったため、この指摘をアプリケーション チームに割り当てる。"
+- id: d
+  text: "VM 上のパッケージ状態を確認し、ベンダーの修正内容と照合してから新しいスキャンを実行する。"
+answer:
+- d
+explanation:
+  correct: "レポートとチケットは異なる時点の情報であり、どちらも現在のパッケージ状態を証明しません。対象 VM のインストール済みバージョンをベンダーの修正内容と照合し、指摘を閉じたり修正したりする前に新しいスキャンの証拠を取得します。パッチ管理には、変更を予定または記録するだけでなく、インストールの確認も含まれます。"
+  wrong:
+    a: "チケットには変更を実施したという記録がありますが、インストールの証拠や最新スキャンがなければパッチの存在は証明されません。"
+    b: "パッチがすでに入っているか、更新が失敗したかを確認する前の再構築は、影響の大きい修正です。"
+    c: "古いスキャナー スナップショットは証拠が古い理由にはなりますが、現在の脆弱性状態や適切な担当者は確定しません。"
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+  checked: '2027-01-02'
+  expect:
+  - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

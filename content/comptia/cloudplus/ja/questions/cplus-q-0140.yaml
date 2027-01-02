@@ -1,0 +1,44 @@
+id: cplus-q-0140
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  チェックアウト API は 6 台のインスタンスで稼働しています。10:00 に CPU 使用率が 82% となり、オートスケーラーは 2 台を追加しました。10:04 には CPU 使用率が 38% まで下がりましたが、グループには 8 台が残っています。アクティビティ ログには増加アクションだけが記録されています。サービス責任者は、なぜ 6 台に戻らないのか確認を求めています。
+question: >-
+  運用担当者が最初に確認すべきことは何ですか？
+options:
+  - id: a
+    text: "ロード バランサーのターゲット グループで、全インスタンスが正常かつ要求を処理中として認識されているか。"
+  - id: b
+    text: "このメトリックに対するスケールイン ルールとしきい値が設定されているか。"
+  - id: c
+    text: "インスタンス イメージに現在のビルドが含まれるか。"
+  - id: d
+    text: "後の急増時に、オートスケーラーがさらに 2 台を追加できるか。"
+answer: [b]
+explanation:
+  correct: "ログにあるのはスケールアウト アクションだけです。CPU 使用率が低いだけでは、スケールイン アクションが設定されているとは判断できません。スケールイン ルール、メトリック、しきい値、最小サイズを確認します。"
+  wrong:
+    a: "ロード バランサーへの登録状況はトラフィック配信に影響しますが、スケーリング ログに縮小アクションがない理由にはなりません。"
+    c: "イメージのバージョンはアプリケーションの動作に影響しますが、証拠が示すのはスケールイン条件の欠落または未達です。"
+    d: "追加のスケールアウト容量は後の増加に関するもので、すでに追加された 2 台の削除には関係しません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "autoscale scales out if any of the rules are met"
+      - "when the conditions in the rules are met"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

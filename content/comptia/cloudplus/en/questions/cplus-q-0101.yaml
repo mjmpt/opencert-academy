@@ -33,7 +33,8 @@ sources:
   expect:
   - "token bucket algorithm"
   - "429 too many requests error responses"
+saved_attempts_only: true
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
 status: published

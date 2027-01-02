@@ -1,0 +1,48 @@
+id: cplus-q-0137
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A design firm takes a full file backup every Sunday. Its selected backup platform supports
+  both incremental and differential backups for this file set. The nightly backup window is
+  short, and the team can tolerate a longer restore that uses the Sunday copy plus each
+  night's changes. It must restore the file set to Wednesday's close of business.
+question: >-
+  Which backup method best fits the stated backup-window and restore requirements?
+options:
+  - id: a
+    text: "Run a new full backup every night and restore Wednesday's copy."
+  - id: b
+    text: "Take an incremental backup each night and restore the Sunday full plus Monday through Wednesday's incrementals."
+  - id: c
+    text: "Take differential backups nightly and restore Sunday's full backup plus Wednesday's accumulated changes since Sunday."
+  - id: d
+    text: "Replicate the live file share to another region and use that copy as the backup chain."
+answer: [b]
+explanation:
+  correct: "Each incremental captures changes since the preceding backup. To reach Wednesday, restore the Sunday full and apply the Monday, Tuesday, and Wednesday incrementals in order. This keeps the nightly backup work focused on changes, at the cost of a longer restore chain."
+  wrong:
+    a: "A nightly full copy could restore Wednesday directly, but it does not fit the short backup window as well as a changes-only method."
+    c: "A differential method would use the Sunday full and Wednesday's cumulative changes, but the question specifically accepts a longer chain to reduce nightly backup work."
+    d: "Replication can copy current state to another region, but it does not by itself provide the requested dated backup chain or recovery point."
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "incremental backups"
+      - "only the changes"
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

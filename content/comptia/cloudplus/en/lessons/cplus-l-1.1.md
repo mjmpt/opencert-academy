@@ -21,6 +21,33 @@ sources:
     expect:
       - "different levels of control, flexibility, and management"
       - "higher level services that provide abstraction"
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+    title: "Understanding the Lambda execution environment lifecycle (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "lambda execution environment"
+      - "open database connections"
+      - "Lambda can reuse the environment"
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html
+    title: "Configuring provisioned concurrency (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "provisioned concurrency"
+
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+    title: "Flex Consumption plan hosting (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "billing execution-time + always-ready instances"
+      - "always ready baseline costs"
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    title: "Functions Scale (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "billing is based on number of executions, execution time, and memory used"
+      - "cost of any always ready instances"
+      - "the plan you choose also impacts the costs"
+
   - url: https://csrc.nist.gov/pubs/sp/800/145/final
     title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
     checked: 2027-01-02
@@ -41,24 +68,24 @@ Meridian Street Clinic runs its patient portal on two virtual machines in a rent
 
 ## Where the provider's job ends and yours starts
 
-Every service model is a line drawn across the technology stack. Below the line the provider runs hardware, hypervisor, and platform. Above it, you run what the model leaves: code, configuration, identities, and data. Microsoft's shared responsibility page draws that line in a different place for each classic model, and it lists the same four customer duties in all of them: data, endpoints, user accounts, and access management. Those four do not move, whichever model you pick.
+Every service model is a line drawn across the technology stack. Below the line the provider runs hardware, hypervisor, and platform. Above it, you run what the model leaves: code, configuration, identities, and data. Microsoft's shared responsibility page draws that line in a different place for each classic model, and it lists the same four customer duties in all of them: data, endpoints, user accounts, and access management. Those duties remain with the customer, but they are not the only shared areas. The page also distinguishes application, network, and client-device responsibilities. Use the service-specific matrix rather than treating every layer as exclusively owned by one side. The provider secures the platform it operates; the customer still configures and protects the workload and its data.
 
 Under infrastructure as a service, the customer keeps the virtual machine, the guest operating system, and the application. The provider keeps the physical hosts, the datacenter network, and the virtualization layer. Virtual Machines, disk storage, and virtual networks are the examples the Microsoft page places here.
 
 Under platform as a service, the provider also runs the operating system and the runtime. The customer uploads an application and configures it. App Service, Azure Functions, SQL Database, and Storage are the platform examples the page gives.
 
-Under software as a service, the customer receives a finished application, such as Microsoft 365 or Dynamics 365, and administers the tenant: users, permissions, data, and the devices that reach it. Under function as a service, the provider runs the runtime, starts an instance when an event arrives, and removes it when the work is done. The customer supplies the function, its trigger, its identity, and its settings.
+Under software as a service, the customer receives a finished application, such as Microsoft 365 or Dynamics 365, and administers the tenant: users, permissions, data, and the devices that reach it. The provider operates the application service and its underlying platform. The customer remains responsible for how the tenant is configured and used, including accounts, access, and data. Under function as a service, the provider manages the execution platform, while the customer supplies the function, trigger, identity, and settings. A function invocation is not a promise that a new process or machine is created each time. Providers may reuse a warm execution environment, but local state is not a durable store and reuse is not guaranteed.
 
 | Layer | IaaS | PaaS | SaaS | FaaS |
 |---|---|---|---|---|
 | Physical hosts, network, hypervisor | Provider | Provider | Provider | Provider |
 | Guest operating system and runtime | Customer | Provider | Provider | Provider |
-| Application code | Customer | Shared | Shared | Customer |
+| Application code | Customer | Customer | Provider | Customer |
 | Configuration and settings | Customer | Customer | Customer | Customer |
 | Data, identities, endpoints, accounts | Customer | Customer | Customer | Customer |
 | Example named on the Microsoft page | Virtual Machines | App Service | Microsoft 365 | Azure Functions |
 
-The page also splits three areas that are shared rather than owned, which is what the Shared entries in that table mark. Applications: under IaaS the customer owns the deployed application; under PaaS and SaaS the provider runs part of the stack, while the customer still owns application configuration, code security, and access permissions. On network rules: under IaaS the customer configures firewalls and segmentation; under PaaS the provider supplies a baseline and the customer configures application-level rules; under SaaS the provider runs network security. Client devices: in every model the customer handles endpoint protection.
+The page also shows that responsibility for applications, network rules, and client devices varies by service model. For applications, the customer supplies and secures code on IaaS and PaaS, while the provider operates the SaaS application. SaaS customers still configure the tenant and control identities, access, and data. For network rules, under IaaS the customer configures firewalls and segmentation; under PaaS the provider supplies a baseline and the customer configures application-level rules; under SaaS the provider runs network security. For client devices, the customer handles endpoint protection in every model.
 
 ## Reading a requirement as a model choice
 
@@ -72,21 +99,21 @@ If the requirement is a business function with an administrative console, a lice
 
 If the work is short, triggered by an event, and needs no server to hold state between calls, FaaS fits inside the platform family.
 
-The arithmetic below decides many real cases. A clinic with twelve virtual machines, two patch cycles a month, and about an hour and a half per host per cycle spends this much staff time on guest patching alone:
+The arithmetic below decides many real cases. The brief says the clinic runs two virtual machines. With two hosts, two patch cycles a month, and about an hour and a half per host per cycle, staff spend this much time on guest patching alone:
 
 ```text
 guest_os_patching_hours = hosts x patches_per_month x hours_per_host
-                        = 12 x 2 x 1.5
-                        = 36 hours per month
+                        = 2 x 2 x 1.5
+                        = 6 hours per month
 ```
 
-Thirty-six hours is four and a half working days. No price list in the two quotes shows that number, and it is the number the clinic is actually trying to buy back. If a model removes the guest operating system from the customer's list, it removes that line too. Ask the same question for each model you compare: which recurring task disappears, and which one only changes owner?
+Six hours is three quarters of a working day. This is a local estimate, not a vendor figure. If the clinic later confirms that it has twelve hosts, the same assumptions produce 36 hours. Keep the inventory and the arithmetic aligned. No price list in the two quotes shows the staff time, and it is one cost the clinic is trying to reduce. A managed model can move guest operating system patching to the provider, but it does not remove customer work such as application configuration, identity administration, and data protection. Ask which recurring task disappears and which one only changes owner.
 
 ## FaaS is a narrower promise than PaaS
 
-FaaS is easy to misread as a discount on PaaS. The difference is the unit of work. A PaaS service usually hosts a process that stays up and answers requests; a function is started by an event, runs, and ends. Between invocations the function holds no local state, so session data, queues, and files belong in an external store.
+FaaS is easy to misread as a discount on PaaS. PaaS provides a managed platform for application code, and hosting behavior depends on the service. Some PaaS offerings host continuously running applications; others, such as Azure Functions, execute code in response to triggers. FaaS describes that event-driven execution model, not a guarantee of a newly created process for every invocation. A reused execution environment can retain process-local data between invocations, but a later invocation can run in a different environment or after the old one is reset. Do not rely on local state for continuity. Put session data, queues, and files in an external store.
 
-That shape buys two things. Capacity follows events, so a quiet night costs nothing to run. The provider also makes the scaling decisions that would otherwise be a team's job. It imposes limits as well: an execution has a time limit, a burst of events can arrive faster than instances start, and a first call after a quiet period is slower than a warm one.
+FaaS billing depends on the provider and hosting plan. Charges can include invocation count, execution duration, memory, or other configured resources, and free allowances vary. Check the current pricing page before estimating. A plan without continuously running capacity may have no idle execution charge, while always-ready or provisioned capacity can incur charges while idle. Reuse of a warm environment can reduce startup delay, but neither reuse nor a free idle bill is universal.
 
 For the clinic, an appointment reminder is a good function. It fires when a booking is created or changed, sends a message, and finishes. The portal itself is a poor function: it holds sessions, serves pages, and expects a process to be there. One team can use both models in the same subscription.
 

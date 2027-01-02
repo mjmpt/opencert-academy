@@ -1,0 +1,39 @@
+id: cplus-q-0109
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >
+  Northwind Clinics は予約サービスと通知サービスを分離しています。テスト中に通知サービスのレプリカが新しいアドレスで置き換わりましたが、予約サービスには古いアドレスの一覧が固定されています。置き換えのたびに呼び出し側の設定を編集せず、正常な通知サービスのインスタンスを呼び出せるようにしたいと考えています。
+question: >
+  要件を最も適切に満たす設計変更はどれですか？
+options:
+  - id: a
+    text: "通知サービスを安定したサービス名で公開し、レプリカの変更に合わせてエンドポイントのメンバーを更新する。"
+  - id: b
+    text: "現在のレプリカのアドレスを共有ファイルに記載し、置き換え後に呼び出し側で再読み込みして古い項目がないか確認する。"
+  - id: c
+    text: "通知レプリカごとに永続的なアドレスを割り当て、そのアドレスをネットワーク計画で予約する。"
+  - id: d
+    text: "両方のサービスを 1 つのプロセスにまとめ、ネットワーク検索なしで通知を呼び出せるようにする。"
+answer: [a]
+explanation:
+  correct: "安定したサービス名を使うと、呼び出し側は個々のレプリカの変動するアドレスに依存しません。サービス検出の仕組みで現在のエンドポイントへ接続でき、サービス間の疎結合を保てます。"
+  wrong:
+    b: "共有ファイルでも呼び出し側は管理対象のアドレス一覧に依存し、変更後の再読み込みが必要です。"
+    c: "予約済みアドレスでも特定レプリカのアドレスへの依存が残り、最新のエンドポイントを検出できません。"
+    d: "サービスをまとめればネットワーク検索は不要になりますが、予定していた境界と独立したデプロイを失います。"
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "headless service"
+      - "service discovery mechanism"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

@@ -11,7 +11,7 @@ scenario: "Ostler Vineyards is provisioning seven virtual machines of 2 vCPU eac
 question: "What should the engineer do before Thursday?"
 options:
 - id: a
-  text: "Request a quota increase for the region, which costs nothing, and deploy after approval"
+  text: "Request a regional quota increase, then deploy after approval"
 - id: b
   text: "Deploy in a nearby region with a larger default quota and move back after harvest"
 - id: c

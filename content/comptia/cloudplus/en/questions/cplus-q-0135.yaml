@@ -1,0 +1,42 @@
+id: cplus-q-0135
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A document archive is filling faster than expected. Operators need an alert when
+  the archive's storage utilization stays above 85% for 10 minutes so they can
+  expand capacity before uploads fail. The monitoring service already collects a
+  storage-utilization metric, but the team has configured no alert for it.
+question: >-
+  Which observability change directly meets the requirement?
+options:
+  - id: a
+    text: "Set a 10-minute alarm at 85% utilization."
+  - id: b
+    text: "Increase log retention and search for upload errors at the end of each day."
+  - id: c
+    text: "Add distributed tracing to each upload and inspect traces during the weekly review."
+  - id: d
+    text: "Build a dashboard that displays utilization and ask the team to check it each morning."
+answer: [a]
+explanation:
+  correct: "A metric alarm can evaluate the storage-utilization threshold over the required period and notify operators when it is breached. That gives the team time to respond before uploads fail."
+  wrong:
+    b: "Longer log retention preserves collected records, but a daily search does not provide the requested timely notification."
+    c: "Traces can help diagnose an individual upload path, but the requirement is an alert on sustained storage utilization."
+    d: "A dashboard displays the metric, but a morning manual check can miss the sustained threshold and does not send the requested alert."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "set up alarms that continuously monitor cloudwatch metrics against user-defined thresholds."
+      - "configure alarms based on the collected data."
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

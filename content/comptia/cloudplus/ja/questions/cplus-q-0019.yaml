@@ -21,17 +21,22 @@ options:
 answer:
 - a
 explanation:
-  correct: "ファンアウトは遅延を掛け算にします。呼び出し元は、自分が行う同期的な呼び出しをすべて待ちます。通知とアーカイブをキューへ移せば、応答時間は利用者に答える前に終わらせる必要がある作業だけに結び付き、キューに入ったステップは自分のペースで処理されます。"
+  correct: "同期的なファンアウトでは、呼び出し元は必要な呼び出しの完了を待つため、遅い依存先が 1 つあるだけで応答が遅れることがあります。アップロードの結果に検証が必要なら、検証は同期のままにします。呼び出し元が即時の結果ではなく受付確認だけを必要とする場合に限り、通知とアーカイブをキューへ移します。"
   wrong:
     b: "タイムアウトを長くすると呼び出し元の待ち時間は短くならず長くなり、遅い依存を覆い隠します。"
     c: "再試行は負荷を増やし、応答をさらに遅らせます。再試行はバックオフ付きで、キューに入った作業に置くものです。"
     d: "同じサービスに 2 つ目のアドレスを追加しても呼び出しの遅延は減りません。問題文が描いているのは 1 つの遅い依存です。"
 sources:
-- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
-  title: "Microservices on AWS (AWS whitepaper)"
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+  title: "What is Amazon Simple Queue Service? (AWS)"
   checked: '2027-01-02'
   expect:
-  - "event driven architecture (eda)"
+  - "decouple distributed software systems and components"
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html
+  title: "REL04-BP02 Implement loosely coupled dependencies (AWS Well-Architected Framework)"
+  checked: '2027-01-02'
+  expect:
+  - "components that do not need an immediate response"
 - url: https://kubernetes.io/docs/concepts/services-networking/service/
   title: "Service (Kubernetes)"
   checked: '2027-01-02'

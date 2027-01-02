@@ -89,17 +89,17 @@ batch rate         = 483.8 MB / 10800 s = 44.8 KB per second average
 ```text
 monthly estimate (example unit prices)
   4 compute instances x 78          = 312
-  object storage 400 GB x 0.02      = 8
+  object storage 530 GB x 0.02     = 10.60
   managed warehouse, small tier     = 240
   network egress, 50 GB x 0.09      = 4.50
-  total                             = 564.50 per month
-  ceiling                           = 700 per month, headroom 135.50
+  total                             = 567.10 per month
+  ceiling                           = 700 per month, headroom 132.90
 quota check
   compute instances required 4, current usage in region 18, default quota 20
-  -> request increase to 40 before deployment, no cost
+  -> request quota of at least 22, then add a documented safety margin
 ```
 
-この提出を信頼できるものにする点が 2 つあります。余裕 135.50 は上限に対して示されているので、量が 1.5 倍の予測をすぐに試せます。ストレージは 1 か月に約 14.5 GB 増えるので、ストレージの行はほとんど動きません。クォータの確認はリソース、リージョン、現在の使用量、要求する値を示すので、同じ日に申請できます。
+複製とオーバーヘッドを含める前の 2 年分の生データ量は、10 進単位で約 353.2 GB です。現在量の 1.5 倍では、必要なストレージは約 529.8 GB です。修正後の 530 GB の見積もりは、この例の月額上限内に収まります。クォータの例では、現在 18 インスタンスを使用し、設計で 4 つ追加するため、安全余裕を加える前でも少なくとも 22 が必要です。理由を示さず 40 を選ぶのではなく、計画上のピークを満たすクォータを申請します。
 
 ## 要件が衝突するとき
 

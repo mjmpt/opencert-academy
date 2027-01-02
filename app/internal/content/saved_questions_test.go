@@ -4,14 +4,14 @@ import "testing"
 
 func TestSavedQuestionsStayOutOfPractice(t *testing.T) {
 	live := &Question{ID: "current", Exam: "x", Lang: "en", Status: "published", ObjectiveIDs: []string{"d"}}
-	prior := &Question{ID: "prior", Exam: "x", Lang: "en", Status: "published", SavedAttemptsOnly: true, ObjectiveIDs: []string{"d"}}
+	prior := &Question{ID: "prior", Exam: "x", Lang: "en", Status: "published", SavedAttemptsOnly: true, Withdrawn: true, ObjectiveIDs: []string{"d"}}
 	translated := &Question{ID: "prior", Exam: "x", Lang: "es", Status: "published"}
 	base := []*Question{live, prior}
 	lib := &Library{Registry: Registry{Exams: []Exam{{ID: "x", Domains: []Domain{{ID: "d"}}}}}, Questions: []*Question{live, prior, translated}, englishByExam: map[string][]*Question{"x": base}}
 	lib.index()
 	lib.inheritTranslations()
-	if !translated.SavedAttemptsOnly {
-		t.Fatal("translation lost replay restriction")
+	if !translated.SavedAttemptsOnly || !translated.Withdrawn {
+		t.Fatal("translation lost replay restriction or withdrawal state")
 	}
 	for _, l := range []string{"en", "es"} {
 		want := map[string]int{"en": 1, "es": 0}[l]

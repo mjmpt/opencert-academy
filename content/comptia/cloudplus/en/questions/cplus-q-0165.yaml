@@ -1,0 +1,37 @@
+id: cplus-q-0165
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering team has a small web service that behaves differently on developer laptops and in the test environment. They want a repeatable package containing the application and its runtime dependencies, then plan to run that package in containers."
+question: "Which tool is the most direct fit for building that package?"
+options:
+- id: a
+  text: "Grafana, which turns service metrics into dashboards for the test environment."
+- id: b
+  text: "Terraform, which provisions cloud resources from versioned infrastructure configuration."
+- id: c
+  text: "Docker, which builds a container image bundling the application and its runtime components for execution."
+- id: d
+  text: "Ansible, which applies declared host configuration to remote systems."
+answer: [c]
+explanation:
+  correct: "Docker builds container images. An image packages the application and the components needed to run it, and can be used to create containers in the team's environments."
+  wrong:
+    a: "Grafana is used to query and visualize data. A dashboard does not package the application or its runtime."
+    b: "Terraform provisions infrastructure. It can create resources where the service runs, but it does not build the service's container image."
+    d: "Ansible configures systems from playbooks. It can help manage hosts, but it is not the direct tool for building a container image."
+sources:
+- url: https://docs.docker.com/get-started/docker-overview/
+  title: "Docker overview (Docker Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "what a container is, what an image is"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

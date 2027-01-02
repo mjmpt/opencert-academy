@@ -1,0 +1,36 @@
+id: cplus-q-0116
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "製造会社が、サポート対象の在庫管理アプリケーションを自社データセンターからクラウド VM へ移します。アプリケーションは互換性のある OS とデータベースを使っており、チームは既存のアーキテクチャを保ちながら初期のコード変更を最小限にしたいと考えています。"
+question: "この最初の移行に最も合う戦略はどれですか？"
+options:
+  - id: a
+    text: "アプリケーションをほとんど変更せず、クラウド インフラストラクチャへ再ホストする。"
+  - id: b
+    text: "ワークロードを移す前に、アプリケーションを独立したサービスへリファクタリングする。"
+  - id: c
+    text: "アプリケーションをデータセンターに残し、移行対象から外す。"
+  - id: d
+    text: "アプリケーションを廃止し、在庫管理機能を新製品に置き換える。"
+answer: [a]
+explanation:
+  correct: "再ホストは、アプリケーションのアーキテクチャをほとんど、またはまったく変更せずに移行先へ移す方法です。提示された最初の移行と制約に合います。"
+  wrong:
+    b: "リファクタリングはアプリケーションの構造を変更します。チームは今回、現在のアーキテクチャを維持したいと明示しています。"
+    c: "リテンションではワークロードを元の場所に残すため、求められたクラウドへの移行になりません。"
+    d: "廃止は既存のサポート対象ワークロードを移すのではなく、アプリケーションを終了する方法です。"
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "instead, we recommend rehosting, relocating, or replatforming the application and then modernizing the application after the migration is complete."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

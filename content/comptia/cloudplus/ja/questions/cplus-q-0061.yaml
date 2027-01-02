@@ -18,26 +18,12 @@ options:
   text: "スケール インはプロファイルのすべてのルールが満たされる必要があり、1 つのルールがまだ満たされていない。"
 - id: d
   text: "自動スケールは、丸 1 日動き続けたインスタンスしか削除しない。"
-answer:
-- c
-explanation:
-  correct: "Azure はスケール アウト ルールを OR で、スケール イン ルールを AND で評価します。低い CPU の 1 つの読み取りはスケール イン ルールを満たしますが、グループが縮む前にプロファイルのもう 1 つのルールも満たす必要があり、だから数が保たれます。"
-  wrong:
-    a: "ルールの種類に優先はありません。違いは、スケール アウトはどれか 1 つのルールでよく、スケール インはすべてを要することです。"
-    b: "シナリオのどこにも最大は示されていません。グループは増えてもおらず、6 インスタンスでとどまっています。"
-    d: "1 日の最小という規則はありません。スケール インの遅れはルールの論理とウォームアップの挙動から来るのであり、決まった経過時間ではありません。"
-sources:
-- url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
-  title: Autoscale overview (Microsoft Learn)
-  checked: '2027-01-02'
-  expect:
-  - if any of the rules are met
-- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html
-  title: Dynamic scaling for Amazon EC2 (AWS)
-  checked: '2027-01-02'
-  expect:
-  - predefined increments based on cloudwatch alarms
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "出題取り消し：原因を特定する情報がありません。CPU 使用率が 20% なら、唯一のスケールイン条件を満たします。Azure がまとめて評価するのはスケールインの条件で、増減両方向の条件ではありません。最小インスタンス数、クールダウン、アクティビティ ログを確認します。", "wrong": {"a": "スケールアウトのしきい値に達していません。", "b": "上限に達しても台数を減らせます。", "c": "台数を増やすルールは、もう一つのスケールイン条件ではありません。", "d": "一律に 1 日間の稼働を求める規則はありません。"}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-understanding-settings", "title": "Azure Monitor autoscale settings: multiple rules (Microsoft Learn)", "checked": "2027-01-02", "expect": ["all the scale-in rules are triggered", "if no scale-out rules are triggered"]}]
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
 status: published

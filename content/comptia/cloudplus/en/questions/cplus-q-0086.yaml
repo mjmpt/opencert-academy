@@ -21,18 +21,18 @@ options:
 answer:
 - a
 explanation:
-  correct: "Event history comes with every account and holds a viewable, searchable and immutable log of management events for 90 days in a region. Older events need a trail or a lake store, and neither has been set up for this account."
+  correct: "Event history is enabled by default and holds a viewable, searchable and immutable log of regional management events for 90 days. It does not show data events. For older activity or a continuous record, configure a trail or event data store, then verify its scope and retention."
   wrong:
     b: "Thirty days is not the event history window, and data events are a separate, higher volume category that event history does not include by default."
     c: "Multi year retention comes from a lake event data store with a chosen pricing option, not from the built in history."
     d: "Event history has a fixed 90 day window. It does not keep an unlimited record."
 sources:
-- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
-  title: "What is AWS CloudTrail (AWS)"
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+  title: Working with CloudTrail event history (AWS)
   checked: '2027-01-02'
   expect:
-  - "past 90 days of management events"
-  - "viewable, searchable, downloadable, and immutable record"
+  - past 90 days of management events
+  - immutable record of the past 90 days of management events
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

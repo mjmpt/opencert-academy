@@ -33,7 +33,14 @@ sources:
   expect:
   - "client broadcasts a dhcpdiscover message"
   - "finite lease"
+- url: https://www.rfc-editor.org/rfc/rfc1878
+  title: "RFC 1878, Variable Length Subnet Table for IPv4 (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - "number of available network and host addresses"
+  - "255.255.255.0"
+saved_attempts_only: true
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
 status: published

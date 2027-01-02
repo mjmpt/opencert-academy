@@ -1,0 +1,44 @@
+id: cplus-q-0124
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >
+  デザイン会社が顧客ポータルとレポート サービスを 1 つのクラウド プロバイダーへ移します。基盤となるインフラストラクチャは一般の利用者に開放され、顧客ごとのアカウントは分離されています。サービスはそのプラットフォームで稼働し、そこでデータをやり取りします。別の旧式給与システムはオンプレミスに残りますが、このプロジェクトのサービスとは接続していません。
+question: >
+  このプロジェクトのプラットフォームを表すデプロイ モデルはどれですか？
+options:
+  - id: a
+    text: "デザイン会社がサービスへのサインインを制御するため、プライベート クラウドです。"
+  - id: b
+    text: "会社には別のオンプレミス給与システムもあるため、ハイブリッド クラウドです。"
+  - id: c
+    text: "ほかの会社も同じプロバイダーを利用できるため、コミュニティ クラウドです。"
+  - id: d
+    text: "対象のサービスがプロバイダーのクラウド プラットフォームで稼働するため、パブリック クラウドです。"
+answer: [d]
+explanation:
+  correct: "ポータルとレポート サービスはプロバイダーのクラウドで稼働し、そこでデータをやり取りします。別の給与システムはこのプロジェクトと統合されていないため、説明されたプラットフォームはパブリック クラウドです。"
+  wrong:
+    a: "サインインを制限しても、基盤となるデプロイが 1 組織専用のプライベート クラウドになるわけではありません。"
+    b: "オンプレミスの給与システムは対象サービスと接続されていないと明記されています。"
+    c: "無関係なプロバイダー利用者がいるだけでは、この会社のデプロイがコミュニティ クラウドになるわけではありません。"
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "each type provides you with different levels of control, flexibility, and management."
+      - "a cloud-based application is fully deployed in the cloud"
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+    checked: '2027-01-02'
+    expect:
+      - "this cloud model is composed of five essential characteristics, three service models, and four deployment models."
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

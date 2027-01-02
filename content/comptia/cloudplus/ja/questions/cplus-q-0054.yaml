@@ -7,11 +7,11 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "Herriott Optics は毎晩、レンズの試験の生データ 900 GB をラボからクラウドのリージョンにアップロードしており、転送は 01:00 に始まる 2 時間の枠の中で終わらなければなりません。エンジニアは、より速く終わらせるために、ローカル ディスクが多いもっと大きいコンピュート インスタンスにジョブを移すよう提案しました。ラボのインターネット回線は 1 Gbps で、アップロードはすでにそれを飽和させています。"
+scenario: "Herriott Optics は毎晩、レンズ試験の生データ 900 GB をラボからクラウドのリージョンにアップロードしています。容量は 10 進単位で、転送は 01:00 に始まる 2 時間の枠内に終わらなければなりません。エンジニアは、より大きなコンピュート インスタンスと多いローカル ディスクにジョブを移すよう提案しました。ラボのインターネット回線は 1 Gbps で、アップロードはすでに回線を飽和させています。"
 question: "エンジニアの提案が対応できていない要件はどれですか？"
 options:
 - id: a
-  text: "コンピュート容量。大きいインスタンスがアップロードに足りない CPU を補う"
+  text: "コンピュート容量。大きいインスタンスで CPU を補う"
 - id: b
   text: "ストレージの耐久性。大きいローカル ディスクがデータの写しを多く保つ"
 - id: c
@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "2 時間は 7,200 秒で、その枠で 900 GB を移すには毎秒 125 MB、つまり 1 Gbps が必要です。回線はすでに飽和しているので、コンピュートを速くしても転送は短くなりません。要件はネットワークのスループットです。"
+  correct: "2 時間は 7,200 秒です。10 進単位では 900 GB は 7,200 ギガビットなので、理想的な 1 Gbps 回線でもプロトコルのオーバーヘッドを含める前に枠を使い切ります。飽和した回線には余裕がなく、コンピュートを速くしても転送時間は短くなりません。要件はネットワークのスループットです。"
   wrong:
     a: "アップロードを制限しているのは回線で、CPU ではありません。大きいインスタンスは飽和した 1 Gbps の接続に帯域を足しません。"
     b: "時間枠の中で終わらせる必要がある夜間の転送では、耐久性は制約ではありません。ローカル ディスクを増やしても回線は速くなりません。"
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - build reliable, secure, and performant workloads
-- url: https://cloud.google.com/docs/overview
-  title: Google Cloud documentation overview (Google Cloud)
+- url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+  title: Performance efficiency pillar (AWS Well-Architected)
   checked: '2027-01-02'
   expect:
-  - must belong to a project
+  - latency and throughput requirements
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

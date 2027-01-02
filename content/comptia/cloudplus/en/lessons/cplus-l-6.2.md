@@ -39,6 +39,18 @@ sources:
       - "429 too many requests"
       - "503 service unavailable"
       - "504 gateway timeout"
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "Classless Inter-domain Routing (CIDR) (IETF)"
+    checked: 2027-01-02
+    expect:
+      - "prefix"
+      - "classless inter-domain routing"
+  - url: https://www.rfc-editor.org/rfc/rfc1878
+    title: "RFC 1878, Variable Length Subnet Table for IPv4 (IETF)"
+    checked: 2027-01-02
+    expect:
+      - "variable length subnets from 1 to 32"
+      - "number of available network and host addresses"
   - url: https://www.rfc-editor.org/rfc/rfc4762
     title: "RFC 4762, Virtual Private LAN Service (IETF)"
     checked: 2027-01-02
@@ -65,7 +77,7 @@ Work outward in this order: link and switch port, IP address and scope, default 
 
 ## DHCP leases and scope exhaustion
 
-RFC 2131 defines DHCP as a lease mechanism. A client broadcasts a DHCPDISCOVER message, a server offers parameters, the client sends a DHCPREQUEST, and the selected server commits the binding with a DHCPACK. A server sends a DHCPNAK when the client's idea of its address is wrong or its lease has expired, and a client sends a DHCPDECLINE when an address appears to be in use. The lease is finite, so clients renew over time and addresses return to the pool after release or expiry.
+RFC 2131 defines DHCP as a lease mechanism. A client broadcasts a DHCPDISCOVER message, a server offers parameters, the client sends a DHCPREQUEST, and the selected server commits the binding with a DHCPACK. During address verification, a server should send a DHCPNAK when the requested address is incorrect or belongs to the wrong network. A client sends DHCPDECLINE when it detects that an offered address is already in use. Lease expiry is a separate lifecycle event and does not by itself establish that the server must send a DHCPNAK. The lease is finite, so clients renew over time and addresses return to the pool after release or expiry.
 
 Scope exhaustion is a count problem, not a protocol failure. Existing clients keep renewing their leases, so the fault often appears only when a new device joins or a device returns after a long absence. The new client sends its discover message and receives no offer because the pool has no free address. It may then fall back to a link-local address and lose connectivity. Check the pool size against the number of devices and the lease duration before restarting the server.
 
@@ -81,7 +93,40 @@ shortfall = 300-254
           = 46
 ```
 
-Forty-six scanners cannot fit. Moving to a /23 raises the usable address count to 510, and splitting the lab into two subnets solves the same problem without renumbering the whole site.
+The `/24` does not have 300 usable addresses. Splitting that same block into smaller subnets cannot create more address space. A `/23` contains 512 total IPv4 addresses, with 510 conventional usable host addresses because the network and broadcast addresses are reserved. It can hold 300 scanners only if the organization has an unallocated, correctly aligned `/23` block and the gateway, switch VLANs, routes, firewall rules, and DHCP scope are updated consistently. For example, `10.44.8.0/23` spans `10.44.8.0` through `10.44.9.255`. If only the existing `/24` is available, the team must obtain additional address space or redistribute devices into other already allocated, reachable networks. Merely dividing the current block does not solve the shortage. A `/23` also puts all 300 devices in one broadcast domain unless the design deliberately splits them and provisions enough address space for both subnets.
+
+```oca-lab
+{
+  "id": "cplus-l-6-2-subnet-capacity",
+  "type": "subnet",
+  "title": "Size a scanner network without inventing addresses",
+  "prompt": "The current /24 has only 254 conventional usable host addresses. A new, aligned /23 has been approved for the scanner VLAN. Calculate its boundaries and capacity before updating DHCP and routes.",
+  "trademark": "Illustrative browser simulation based on CompTIA Cloud+ CV0-004 objective 6.2 and public networking standards. CompTIA and Cloud+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA.",
+  "cidr": "10.44.8.0/23",
+  "questions": [
+    {
+      "label": "Subnet mask in dotted decimal",
+      "answer": "255.255.254.0",
+      "explain": "A /23 has 23 network bits. The third octet contains seven network bits, so its mask value is 128+64+32+16+8+4+2 = 254."
+    },
+    {
+      "label": "Network address",
+      "answer": "10.44.8.0",
+      "explain": "A /23 spans two values in the third octet. The aligned block begins at an even third octet, 8."
+    },
+    {
+      "label": "Broadcast address",
+      "answer": "10.44.9.255",
+      "explain": "The block includes third-octet values 8 and 9. The final address is 10.44.9.255."
+    },
+    {
+      "label": "Conventional usable host addresses",
+      "answer": "510",
+      "explain": "A /23 has 2^(32-23) = 512 total addresses. Subtract the network and broadcast addresses to get 510."
+    }
+  ]
+}
+```
 
 ## DNS failures look like application failures
 

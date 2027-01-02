@@ -1,0 +1,41 @@
+id: cplus-q-0172
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 新しいプライベート サブネットはローカル データベースには到達できますが、確立済み VPN 経由でパートナー ネットワークに到達できません。VPN は稼働中で、パートナー側はクラウド範囲への戻り経路を確認しています。同じ
+  VPN を使う他のサブネットは動作します。新しいサブネットにはパートナー CIDR の経路がありません。
+question: 最も可能性の高い修正は何ですか？
+options:
+- id: a
+  text: 新しいサブネットのルート テーブルにパートナー CIDR を追加し、VPN 接続をターゲットにする。
+- id: b
+  text: パブリック インターネット ゲートウェイに VPN を置き換え、パートナー経路が自動学習されるようにする。
+- id: c
+  text: ローカル データベースへの通信だけが成功するため、データベースのストレージ クラスを変更する。
+- id: d
+  text: サブネット分離を無効にし、VPN がすべてのサブネットに自動で経路を作るようにする。
+answer:
+- a
+explanation:
+  correct: 新しいサブネットにパートナー ネットワークへの経路がありません。VPN 接続をターゲットにする適切な経路を追加し、通信経路をテストします。
+  wrong:
+    b: VPN は稼働しており、他のサブネットで利用されています。パブリック インターネット ゲートウェイはプライベートなパートナー経路の代替ではありません。
+    c: ストレージ クラスはネットワーク ルーティングを決めません。シナリオでは宛先経路の欠落が示されています。
+    d: VPN 接続だけでは、各サブネットのルート テーブルに必要な経路は自動追加されません。
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+  title: Route tables for your VPC (AWS)
+  checked: '2027-01-02'
+  expect:
+  - you can use route tables to specify which networks your vpc can communicate with, such as other vpcs
+    or on-premises networks.
+  - when you create a vpc, we also create the main route table for the vpc.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

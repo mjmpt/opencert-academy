@@ -11,13 +11,13 @@ scenario: "Sunridge Cinema Group は週末のチケットの大半を金曜の 1
 question: "この要件に合うスケーリングの方法はどれですか？"
 options:
 - id: a
-  text: "CPU が 80 パーセントを超えたらインスタンスを追加するトリガー ルール。"
+  text: "CPU が 80 パーセントを超えたらインスタンスを追加し、需要が下がったら減らすトリガー ルール。"
 - id: b
   text: "金曜の 18:00 より前に最小値を引き上げるスケジュール ルール。"
 - id: c
   text: "当番エンジニアが毎週金曜に行う手動の増加。"
 - id: d
-  text: "金曜の午後に Web 層を垂直にリサイズすること。"
+  text: "金曜のピーク中に CPU が上がってから Web 層を垂直にリサイズする。"
 answer:
 - b
 explanation:
@@ -25,7 +25,7 @@ explanation:
   wrong:
     a: "しきい値ルールは CPU が上がってからしか反応しません。それはチームがなくしたい遅れです。"
     c: "手動スケーリングは誰かが金曜の夕方に思い出すことに依存し、休日を越えられません。"
-    d: "垂直スケーリングはインスタンスのサイズを変え、通常は再起動が要るので、ピーク時の停止になります。"
+    d: "垂直スケーリングはインスタンスのサイズを変えますが、既知の需要より前に容量を用意せず、ピーク中に反応します。"
 sources:
 - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
   title: Autoscale overview (Microsoft Learn)

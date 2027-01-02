@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Azure SQL Managed Instance, a platform service that supports CLR and instance scoped features."
 - id: b
-  text: "Azure SQL Database single database, a platform service with the same engine surface."
+  text: "Azure SQL Database single database, a managed service for one database, but without CLR support."
 - id: c
   text: "Azure SQL Database elastic pool, a platform service for many databases sharing resources."
 - id: d
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - "full sql server access and feature compatibility"
-- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
-  title: "What is Azure SQL Database (Microsoft Learn)"
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison
+  title: "Compare SQL Database Engine Features (Microsoft Learn)"
   checked: '2027-01-02'
   expect:
-  - "is a multi-model database"
+  - "common language runtime"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

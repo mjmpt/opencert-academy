@@ -1,0 +1,19 @@
+id: cplus-q-0181
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "EC2 のメディア索引サービスが、AWS リージョン内の 100 GiB の gp3 ボリュームを読み取ります。負荷試験では 1,000 IOPS で設定値の 125 MiB/s に達し、読み取り 1 回あたり平均 128 KiB でした。設定済みの IOPS は 3,000 です。インスタンスは 600 MiB/s を維持できます。ボリュームタイプと読み取りパターンを変えずに 250 MiB/s を達成する必要があります。"
+question: "設定上の制約を取り除く変更はどれですか？"
+options: [{"id": "a", "text": "ボリュームを 200 GiB に拡張する。"}, {"id": "b", "text": "gp3 のスループットを 250 MiB/s に設定する。"}, {"id": "c", "text": "プロビジョニングした IOPS を 6,000 に増やす。"}, {"id": "d", "text": "1,200 MiB/s に対応するインスタンスに移行する。"}]
+answer: ["b"]
+explanation: {"correct": "必要な速度は現在の 2 倍です。I/O サイズが同じなら 2,000 IOPS で足り、設定済みの 3,000 IOPS を下回ります。インスタンスにも余裕があるため、ボリュームのスループットを設定します。", "wrong": {"a": "容量を増やしても gp3 のスループット設定は変わりません。", "c": "IOPS を増やしても 125 MiB/s の設定が残ります。", "d": "現在のインスタンスでも目標速度を超えられます。"}}
+sources: [{"url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html", "title": "General purpose SSD volumes (Amazon EBS)", "checked": "2027-01-02", "expect": ["baseline throughput performance of 125 MiB/s", "maximum of 2,000 MiB/s"]}]
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
+status: published

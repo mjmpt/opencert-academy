@@ -11,7 +11,7 @@ scenario: "Fenwick Rail keeps its timetable service in GitLab. A new hire asks w
 question: "Which file defines the pipeline in this repository?"
 options:
 - id: a
-  text: "The .gitlab-ci.yml file at the repository root, read by the GitLab runner."
+  text: "The .gitlab-ci.yml file at the repository root defines the pipeline, and runners execute its jobs."
 - id: b
   text: "A Jenkinsfile committed to the default branch and discovered by the runner."
 - id: c

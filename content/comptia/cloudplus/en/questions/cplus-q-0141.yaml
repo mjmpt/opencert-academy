@@ -1,0 +1,48 @@
+id: cplus-q-0141
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A file service reports that its nightly backup job completed. After a storage
+  failure, the restore test finds that the recovered directory is missing files
+  changed earlier that day. The job log shows the backup completed before those
+  changes, and no later recovery point exists.
+question: >-
+  Which change most directly addresses the recovery-point gap?
+options:
+  - id: a
+    text: "Increase retention for the nightly full backup so older recovery points remain available longer."
+  - id: b
+    text: "Move the existing nightly backup copy to a second region."
+  - id: c
+    text: "Create additional recovery points during the day and verify their integrity."
+  - id: d
+    text: "Run the same nightly job again after the storage failure is detected."
+answer: [c]
+explanation:
+  correct: "The latest recovery point predates the lost changes. A more frequent schedule can reduce the amount of data between recovery points. Integrity checks help confirm that the new points can be used."
+  wrong:
+    a: "Longer retention preserves older points, but it does not create a point after the changes that are missing."
+    b: "A second region can improve protection against a site failure, but copying the same older point does not close the time gap."
+    d: "A job started after the failure cannot capture data that was already lost."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+  - url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+    title: "Backup and recovery (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "recovery point objective (rpo)"
+      - "maximum acceptable amount of data loss"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

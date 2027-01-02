@@ -1,0 +1,36 @@
+id: cplus-q-0176
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Aster Vale's repository scanner reports a cloud API token in a public commit from a contractor's fork. The commit was removed from the current branch, but the provider's audit log shows successful calls using that token yesterday. The contractor's account still has a separate, valid sign-in session."
+question: "What should the security team do first to contain this finding?"
+options:
+  - id: a
+    text: "Force a password reset for the contractor and leave the API token active until the next review."
+  - id: b
+    text: "Revoke or rotate the exposed token, then review its use in the provider's audit records."
+  - id: c
+    text: "Rewrite the repository history before changing the token so the scanner can no longer find it."
+  - id: d
+    text: "Block the contractor's network address and keep the exposed token available to the job."
+answer: [b]
+explanation:
+  correct: "The audit log confirms use of the exposed token. Revoke or rotate that credential first so copied material can no longer authenticate, then investigate the recorded calls."
+  wrong:
+    a: "A password reset changes the contractor's sign-in credential, not the exposed API token. Leaving the token active preserves the immediate access path."
+    c: "History cleanup does not invalidate a credential already copied or used. Contain the token before deciding what repository cleanup is needed."
+    d: "An address block does not invalidate a token that may be used elsewhere. The job must receive a replacement credential through an approved path."
+sources:
+  - url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+    title: "About secret scanning (GitHub Docs)"
+    checked: '2027-01-02'
+    expect:
+      - "secret scanning automatically detects credential leaks"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

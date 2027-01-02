@@ -1,0 +1,39 @@
+id: cplus-q-0133
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  給与処理サービスを稼働させたまま、管理者が Azure VM のバックアップから誤って削除したレポートを 1 件復元する必要があります。VM とほかのファイルは正常で、復旧ポイントには対象のレポートがあります。変更記録では、稼働中の VM を置き換えず、そのファイルだけを復元するよう求めています。
+question: >-
+  要件を満たす復旧方法はどれですか？
+options:
+  - id: a
+    text: "復旧ポイントから VM 全体を復元し、稼働中のインスタンスと置き換える。"
+  - id: b
+    text: "VM のディスクを新しい VM に復元し、レポートを稼働中のサービスへ移す。"
+  - id: c
+    text: "項目単位の復旧を使い、復旧ポイントからレポートだけをコピーする。"
+  - id: d
+    text: "正常な VM の新しいバックアップを作成し、その復旧ポイントから削除済みレポートを探す。"
+answer: [c]
+explanation:
+  correct: "項目単位の復旧では、VM の復旧ポイント内のファイルにアクセスして、必要なファイルだけをコピーできます。VM 全体やディスク全体を復元せずにレポートを回収できるため、稼働中のインスタンスを維持する要件にも合います。"
+  wrong:
+    a: "稼働中の VM を置き換える方法は、1 件のファイルだけを復旧する要件より範囲が広く、正常なサービスを中断します。"
+    b: "ディスクを復元して別の VM を作る方法は必要以上に広い復旧で、現在のインスタンスをそのまま維持する要件にも合いません。"
+    d: "新しいバックアップには現在の VM の状態が記録されます。作成前に削除されたファイルは含まれません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-azure-restore-files-from-vm
+    title: "Recover files and folders from Azure VM backup (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "recover individual files and folders"
+      - "without restoring an entire VM or disk"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

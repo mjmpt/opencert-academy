@@ -1,0 +1,45 @@
+id: cplus-q-0168
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release team deploys a second worker pool in a new AWS Region. The infrastructure template
+  validates, but the service rejects the requested instance count. The account dashboard shows lower available
+  quota there than the team expected. The change window ends in 90 minutes.
+question: What should the team do next?
+options:
+- id: a
+  text: Increase the template timeout and retry the same instance request until the deployment finishes.
+- id: b
+  text: Check the Region's quota, stage a smaller pool if viable, and request more capacity for the required deployment.
+- id: c
+  text: Move the worker pool to a different availability zone in the same Region because quotas apply
+    only to zones.
+- id: d
+  text: Create another account and assume its default quota will immediately cover the full deployment.
+answer:
+- b
+explanation:
+  correct: The team should verify the Region-specific service quota and current account value. It can
+    lower the initial request or request an increase, but approval and effect are not immediate.
+  wrong:
+    a: A longer timeout does not change the account quota, so the same request can continue to fail.
+    c: The documented quota scope is the Region unless a quota says otherwise, not an individual availability
+      zone.
+    d: A new account is not a dependable short-window fix. Its actual quota may be lower, and increases
+      are not immediate.
+sources:
+- url: https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html
+  title: AWS service quotas (AWS)
+  checked: '2027-01-02'
+  expect:
+  - 'from the aws cli: use the list-service-quotas and list-aws-default-service-quotas aws cli commands.'
+  - 'from the aws cli: use the request-service-quota-increase aws cli command.'
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

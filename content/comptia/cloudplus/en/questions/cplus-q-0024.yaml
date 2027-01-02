@@ -13,7 +13,7 @@ options:
 - id: a
   text: "A compute optimized family, which raises the CPU to memory ratio."
 - id: b
-  text: "A memory optimized family, such as the E series, which adds memory per vCPU."
+  text: "A memory optimized family, such as the E series."
 - id: c
   text: "A storage optimized family, which increases local disk throughput."
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "Azure's E family belongs to the memory optimized group, built for workloads that need more memory relative to vCPU count. A cache holding a working set in RAM fits that shape, and moving to a memory optimized size addresses the pressure without paying for compute the workload does not use."
+  correct: "Azure's E family belongs to the memory optimized group, built for workloads that need more memory relative to vCPU count. A cache holding a working set in RAM fits that shape. Select a size with enough memory and no more cores than the workload needs to limit unused compute capacity."
   wrong:
     a: "Compute optimized sizes add vCPU relative to memory. The workload is short of memory and has spare CPU, so this family moves the ratio the wrong way."
     c: "Storage optimized sizes favor local disk throughput and IOPS. An in-memory cache does not read from local disk for its lookups."

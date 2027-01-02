@@ -1,0 +1,43 @@
+id: cplus-q-0132
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A meal-delivery service runs a nightly menu import that begins at 01:00 and
+  takes about 35 minutes. Traffic is quiet overnight, but the import has the same
+  start time each day and must finish before the 02:00 reporting window. CPU
+  alerts have caused capacity to arrive late on some nights. The team wants to
+  prepare instances shortly before the import and reduce them after the window.
+question: >-
+  Which scaling approach best matches this repeatable workload pattern?
+options:
+  - id: a
+    text: "Wait for an operator's signal, then add instances and remove them after the report."
+  - id: b
+    text: "Scale out whenever a CPU threshold is crossed, then scale in when the threshold falls."
+  - id: c
+    text: "Schedule capacity increases before 01:00 and a later decrease after the reporting window."
+  - id: d
+    text: "Add capacity only when an event reports that the import has already started."
+answer: [c]
+explanation:
+  correct: "The import has a predictable daily schedule, so scheduled scaling can add capacity before it starts and reduce it after the known reporting period. The schedule should leave enough time for instances to become ready."
+  wrong:
+    a: "Manual scaling depends on an operator reacting each night and may happen after the work has begun."
+    b: "A CPU threshold reacts to measured load, but the scenario says that response has arrived late. It does not prepare capacity ahead of the fixed start time."
+    d: "An event received after the import starts is reactive. It cannot provide the requested advance capacity."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "autoscale scales out if any of the rules are met."
+      - "set up metrics and schedules in rules"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

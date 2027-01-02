@@ -10,6 +10,7 @@ on:
       - "content/**"
       - "data/**"
       - "app/**"
+      - "tools/content/review_bank.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -39,6 +40,8 @@ jobs:
         # Fails if any internal link has no page behind it.
         # -base "" builds for the root of the custom domain (opencertacademy.org).
         run: go run ./cmd/oca static -out ../_site -base "" -repo "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - name: Check Cloud+ assessment coverage and answer cues
+        run: python3 tools/content/review_bank.py _site cloudplus en ja --release-qa
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

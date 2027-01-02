@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A mapping service writes large elevation tiles to a block volume in long sequential writes of 2 MB each. Monitoring shows the volume delivering far fewer megabytes per second than the team expected, while its operation count sits well below the provisioned IOPS figure. Each write is one operation."
+scenario: "A mapping service writes large elevation tiles to a block volume in long sequential writes of 2 MB each. Monitoring shows the volume at its configured throughput ceiling, while its operation count sits well below the provisioned IOPS figure. The attached instance has unused EBS bandwidth, and each write is one operation."
 question: "Which limit is the job hitting, and what should the team change?"
 options:
 - id: a
@@ -32,6 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - "meet your latency and throughput requirements"
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+  title: "Amazon EBS volume types (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "provision and pay for iops and throughput separately from storage"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

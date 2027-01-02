@@ -21,11 +21,29 @@ sources:
     expect:
       - "aws cloudtrail lake is a managed data lake for capturing, storing, accessing, and analyzing user and api activity on aws for audit and security purposes."
       - "the cloudtrail console provides a user interface for performing many cloudtrail tasks such as: viewing recent events and event history for your aws account."
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html
+    title: "Identity-based policy examples for AWS CloudTrail (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "this policy grants permissions to view the cloudtrail console"
+      - "cloudtrail:lookupevents"
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html
+    title: "CloudTrail Lake availability change (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "existing customers can continue to use the service as normal"
+      - "cloudtrail lake will only receive critical bug fixes and security updates"
   - url: https://www.cisa.gov/topics/cyber-threats-and-advisories
     title: "Cyber Threats and Advisories (CISA)"
     checked: 2027-01-02
     expect:
       - "by staying current on threats and risk factors, cisa helps ensure our nation is protected against serious cyber dangers."
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities
+    title: "Reducing the Significant Risk of Known Exploited Vulnerabilities (CISA)"
+    checked: 2027-01-02
+    expect:
+      - "prioritize remediation of the listed vulnerabilities to reduce the likelihood of compromise by known threat actors"
+      - "the vulnerability has been actively exploited in the wild"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -67,15 +85,15 @@ Unnecessary open ports are both a symptom and a cause. A port that no service ne
 
 ## Reading the audit trail when the alert lands
 
-CloudTrail offers three ways to keep events, and the choice matters for an incident that outlasts the week. Event history gives a searchable view of management events for the last 90 days in a region, available automatically. Trails deliver a continuing record to storage the team controls. CloudTrail Lake keeps events in a managed store for audit analysis over years, with retention chosen by pricing option.
+CloudTrail offers three event paths, and their limits matter when an incident outlasts the week. Event history provides a viewable, searchable, downloadable and immutable record of the past 90 days of management events in one AWS Region. Its use is still governed by the account's permissions. Do not treat it as visible to every account user or as a complete record of data events. A trail can deliver an ongoing record to storage the team controls. CloudTrail Lake is a managed query service for event data stores, but since May 31, 2026 it is closed to new customers. Existing customers can continue to use it, although AWS says it will receive only critical bug fixes and security updates. Check customer eligibility before designing around Lake. For a durable audit record, configure a trail or event data store with suitable event selection, retention, access controls and protection against deletion, then verify delivery and retrieval.
 
 | Retention path | How long | Who reaches it | Fits |
 |---|---|---|---|
-| Event history | Past 90 days, immutable | Anyone in the account, no setup | First look at a fresh incident |
-| Trail to storage | As long as the storage keeps it | Team with access to the bucket | Ongoing record, handoff to tools |
-| CloudTrail Lake | Multi year retention options | Analysts running queries | Audit and security investigations |
+| Event history | Past 90 days of management events per Region | Principals with the required event lookup permissions | First look at a recent incident |
+| Trail to protected storage | According to storage and lifecycle settings | Principals granted access to the destination and logs | Ongoing record beyond the event-history window |
+| CloudTrail Lake event data store | Existing customers only, retention depends on configuration | Authorized users with query permissions | Queries across event fields for existing customers |
 
-For Kellerman College the 90 day window is enough to trace the mining foothold. For the university's auditors, who arrive once a year and ask about last spring, only the Lake or trail path answers.
+For Kellerman College, Event history can help trace a recent mining foothold when the responder has permission to look up events. It does not by itself provide a long-term archive. The college should configure a trail to protected storage, define retention and access separately, and test that the required events can be retrieved after the change. Existing CloudTrail Lake customers may continue using their event data stores, but a new customer cannot select Lake as a new architecture after the published cutoff.
 
 ## Matching symptoms to attack types
 
@@ -94,7 +112,7 @@ Two of these deserve a second look. Exfiltration and destruction of data can lea
 
 ## Turning the finding into a change
 
-CISA publishes alerts and advisories that describe current security problems, vulnerabilities and exploits, and it keeps the Known Exploited Vulnerabilities catalog as an input to prioritization. Kellerman's outdated web application turns out to be on that list, which settles the argument about urgency: a flaw known to be exploited in the wild is not a backlog item.
+CISA publishes alerts and advisories and maintains the Known Exploited Vulnerabilities catalog as an input to vulnerability prioritization. In this fictional case, the team checks the exact product, version and CVE before treating it as a catalog match. CISA recommends prioritizing listed vulnerabilities to reduce compromise risk. The listing informs the urgency decision; it does not replace checking exposure, available remediation and the organization's response process.
 
 :::warning The patch that waits for the semester
 

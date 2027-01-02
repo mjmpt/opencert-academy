@@ -67,7 +67,7 @@ Loose coupling has a testable meaning. A change inside one service should not fo
 
 ## Fan-out, retries and the multiplier on failure
 
-Fan-out is one incoming event that triggers work in several places. The pattern is normal in modern designs and the AWS whitepaper treats event-driven architecture as one of its three core patterns. The arithmetic is what makes it interesting. If a checkout calls four downstream services synchronously, the caller waits for the slowest of the four, and its availability is the product of the four availabilities rather than the minimum. Add a retry and every failure is multiplied by the number of attempts.
+Fan-out is one incoming event that triggers work in several places. The pattern is normal in modern designs and the AWS whitepaper treats event-driven architecture as one of its three core patterns. The arithmetic is what makes it interesting. If the four required downstream services fail independently and every synchronous call is necessary, the caller's availability is the product of their availabilities, not the minimum. Correlated failures or optional calls change that calculation. The caller still waits for the slowest required synchronous response. Add retries and every failing dependency can multiply attempted work.
 
 ```text
 checkout -> inventory   (synchronous)

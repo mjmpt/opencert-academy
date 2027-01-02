@@ -1,0 +1,41 @@
+id: cplus-q-0138
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A company has approved retirement of a cloud-hosted reporting service after its users move
+  to a replacement. A legal hold requires the source records to remain retrievable for two
+  years, but the application compute is no longer needed.
+question: >-
+  What should the administrator do as part of the service lifecycle closeout?
+options:
+  - id: a
+    text: "Leave the servers powered on but remove the users' application access."
+  - id: b
+    text: "Move the entire reporting stack and its data dependencies to another cloud region, then continue operating it there."
+  - id: c
+    text: "Preserve the required records under the hold, verify retrieval, then decommission the unneeded compute."
+  - id: d
+    text: "Delete the records with the application and rely on the replacement service's new data."
+answer: [c]
+explanation:
+  correct: "The service is approved for retirement, but its source records remain subject to a two-year hold. Preserve them in an approved retrievable form, test access, and then shut down the unneeded application compute."
+  wrong:
+    a: "Removing user access does not retire the service or remove the cost and maintenance of its running servers."
+    b: "Moving the stack relocates the service instead of retiring it, and the scenario says its compute is no longer needed."
+    d: "The legal hold applies to the source records. New data in the replacement does not satisfy the stated retention requirement for those records."
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "retire this is the migration strategy"
+      - "decommission or archive"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

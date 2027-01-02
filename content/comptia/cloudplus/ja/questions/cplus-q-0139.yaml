@@ -1,0 +1,51 @@
+id: cplus-q-0139
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  チェックアウト要求は API、注文サービス、決済サービスを通過します。メトリックでは遅延の増加が見え、集約ログにはエラーが記録されていますが、対応担当者は個別の要求について、どのサービスが遅延したか、どこで失敗したかを特定できません。
+question: >-
+  複数サービスを通過する 1 件の要求を追跡するために、最も有効な可観測性の変更はどれですか？
+options:
+  - id: a
+    text: "既存の集約アプリケーション ログの保持期間を延長する。"
+  - id: b
+    text: "サービスごとに CPU とメモリを分けたダッシュボードを追加する。"
+  - id: c
+    text: "チェックアウト全体のエラー率がしきい値を超えたときにアラートを作成する。"
+  - id: d
+    text: "分散トレースを計装し、要求コンテキストを伝播させて、各サービスのスパンを収集する。"
+answer: [d]
+explanation:
+  correct: "分散トレースは、サービス間で実行された処理の時間付きスパンを関連付けます。要求コンテキストを伝播させると、個別要求の経路を調べて、遅延または失敗した区間を特定できます。"
+  wrong:
+    a: "ログの保持期間を延ばせば既存の記録は長く残りますが、サービス境界をまたぐ 1 件の要求の処理は関連付けられません。"
+    b: "CPU とメモリのグラフはリソース圧迫の把握に役立ちますが、この要求が呼び出したサービスの順序や所要時間は示しません。"
+    c: "エラー率のアラートは広範な問題を知らせますが、個別要求の経路や失敗したスパンは特定しません。"
+sources:
+  - url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    title: "What is OpenTelemetry (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "telemetry data such as traces, metrics, and logs"
+      - "the code must emit traces"
+  - url: https://opentelemetry.io/docs/concepts/context-propagation/
+    title: "Context propagation (OpenTelemetry)"
+    checked: '2027-01-02'
+    expect:
+      - "context propagation allows traces to build causal"
+      - "track the full flow of a request across service boundaries"
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    title: "Azure Monitor overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "metrics, logs, traces, and events"
+      - "single observability experience"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

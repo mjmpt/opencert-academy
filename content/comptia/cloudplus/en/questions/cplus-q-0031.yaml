@@ -17,13 +17,13 @@ options:
 - id: c
   text: "The database was on a platform tier whose service agreement excludes patching."
 - id: d
-  text: "Infrastructure as a service covers the host only, so availability needs its own mechanism."
+  text: "Add a replica and failover mechanism, or choose a managed database with suitable high availability."
 answer:
 - d
 explanation:
-  correct: "With SQL Server on a virtual machine the customer owns the operating system, the patches and the availability design. The infrastructure agreement covers the host, not the database, so the firm has to add a mechanism such as an availability group on a second machine, or move to a managed service that includes high availability."
+  correct: "On an Azure VM, the customer has administrative control over SQL Server and the underlying OS. That control does not provide database failover by itself. The firm must configure and test a second replica and failover mechanism, or choose a managed database service whose high-availability design meets its needs."
   wrong:
-    a: "Size does not trigger a database restart. The platform restarts a failed host, and the database that was not configured for high availability comes back with it, or not at all."
+    a: "The size of the VM does not determine whether an operating system patch failure fails over. The scenario gives no second database replica or configured failover mechanism."
     b: "The outage followed a failed patch inside the guest, not a capacity shortage. A host replacement would not preserve a database that had no second replica."
     c: "Patching on this option is the customer's job by definition of the service. The managed tiers include maintenance; the virtual machine tier does not."
 sources:

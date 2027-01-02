@@ -18,26 +18,12 @@ options:
   text: A rebuild of the servers from a new image, because patch tooling does not cross major versions.
 - id: d
   text: A patch policy that targets only the servers the application vendor has certified.
-answer:
-- c
-explanation:
-  correct: "Patch Manager installs service packs and minor version upgrades, and it does not move a node between major operating system versions. Crossing that boundary means building the new release, deploying it beside the old fleet and moving workloads, which is a rebuild rather than a patch window."
-  wrong:
-    a: "A baseline selects which updates apply inside a version. It cannot deliver a new major release."
-    b: "A longer window does not add a capability the patching service does not have."
-    d: "Scoping the policy to certified servers is sensible, but it leaves the version boundary unsolved."
-sources:
-- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
-  title: AWS Systems Manager Patch Manager (AWS)
-  checked: '2027-01-02'
-  expect:
-  - doesn't support upgrading major versions
-- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
-  title: Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)
-  checked: '2027-01-02'
-  expect:
-  - identifying, prioritizing, acquiring, installing, and verifying
+answer: []
+saved_attempts_only: true
+withdrawn: true
+explanation: {"correct": "Withdrawn: AWS Patch Manager cannot perform this major upgrade, but a rebuild is not necessarily required. Check whether an in-place upgrade is supported or migrate to a new image.", "wrong": {"a": "A baseline does not provide a major OS upgrade.", "b": "Extra time does not change Patch Manager support.", "c": "Rebuilding is an option, not a requirement.", "d": "Changing scope does not change the supported operations."}}
+sources: [{"url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html", "title": "AWS Systems Manager Patch Manager (AWS)", "checked": "2027-01-02", "expect": ["doesn't support upgrading major versions"]}, {"url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final", "title": "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)", "checked": "2027-01-02", "expect": ["identifying, prioritizing, acquiring, installing, and verifying"]}, {"url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/serverupgrade.html", "title": "Upgrade an EC2 Windows instance (AWS)", "checked": "2027-01-02", "expect": ["an in-place upgrade operates on an existing instance"]}]
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
 status: published

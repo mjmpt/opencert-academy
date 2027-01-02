@@ -1,0 +1,36 @@
+id: cplus-q-0120
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "給与サービス事業者が、ステートレスな Web サービスを複数インスタンスで更新する必要があります。旧版と新版は同時に動作でき、運用チームは各バッチがヘルス チェックに合格してから次のバッチを開始したいと考えています。トラフィックを切り替えるための別環境はありません。"
+question: "チームが選択すべきデプロイ戦略はどれですか？"
+options:
+  - id: a
+    text: "ローリング デプロイを使い、ヘルス チェック後に管理されたバッチ単位でインスタンスを置き換える。"
+  - id: b
+    text: "カナリア デプロイを使い、新バージョンに測定した割合のリクエストを送る。"
+  - id: c
+    text: "ブルーグリーン デプロイを使い、第 2 環境を準備してからトラフィックを切り替える。"
+  - id: d
+    text: "インプレース デプロイを使い、サービスの状態を確認する前に全インスタンスを更新する。"
+answer: [a]
+explanation:
+  correct: "ローリング デプロイはインスタンスをバッチ単位で更新します。バッチ間のヘルス チェックが指定された制御に合い、展開中は旧版と新版を共存させられます。"
+  wrong:
+    b: "カナリアは新版へ送るトラフィックを限定しますが、要件はバッチ置換とバッチ間のヘルス ゲートです。"
+    c: "ブルーグリーンでは切り替え用に準備済みの第 2 環境が必要ですが、シナリオでは利用できません。"
+    d: "チームが求めているのは次のバッチに進む前の確認であり、状態確認前の全台更新ではありません。"
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "rolling update deployment the deployment updates pods in a rolling update fashion (gradually scale down the old replicasets and scale up the new one) when .spec.strategy.type==rollingupdate ."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

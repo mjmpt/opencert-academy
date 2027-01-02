@@ -15,7 +15,7 @@ options:
 - id: b
   text: "プロバイダーの不具合。自分が作っていないアクセス規則の削除を plan が提案してはならない"
 - id: c
-  text: "構成のドリフトで、規則をコードにするか閉じるかを選び、どちらを採ったか記録して扱う"
+  text: "構成のドリフトで、規則をコードにするか削除するか決めて記録する"
 - id: d
   text: "失敗したデプロイで、リポジトリから最後の正常なテンプレート版を再適用すると直る"
 answer:
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - bindings between objects in a remote system
-- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview
-  title: What is Azure Resource Manager (Microsoft Learn)
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference (HashiCorp Terraform)
   checked: '2027-01-02'
   expect:
-  - deploy the same template many times
+  - change the remote system to match your configuration
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

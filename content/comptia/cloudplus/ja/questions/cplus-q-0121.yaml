@@ -1,0 +1,36 @@
+id: cplus-q-0121
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "オンライン出版社が、自社管理のデータベース アプリケーションをクラウド プロバイダーへ移します。データベース エンジンの互換性はありますが、チームはデータベース VM をプロバイダーのマネージド データベース サービスに置き換え、接続先を更新する予定です。アプリケーションの再設計やサービス分割は行いません。"
+question: "予定している変更を最も適切に表す移行戦略はどれですか？"
+options:
+  - id: a
+    text: "プラットフォームを変えず、データベース スタック全体を同等のクラウド VM に再ホストする。"
+  - id: b
+    text: "アプリケーションへの限定的な変更で、データベースをマネージド サービスに再プラットフォーム化する。"
+  - id: c
+    text: "アプリケーションをサービスに分割し、データ アクセス層を再設計する。"
+  - id: d
+    text: "データベースをオンプレミスに残し、Web 層だけを移して接続経路も更新する。この変更は別の移行作業として管理する。"
+answer: [b]
+explanation:
+  correct: "リプラットフォームでは、自社管理のデータベース VM からマネージド サービスへの移行のように基盤の一部を変え、アプリケーションには限定的な変更を加えます。"
+  wrong:
+    a: "再ホストはプラットフォームをほとんど変えずに既存スタックを移します。計画では VM をマネージド データベース サービスに置き換えます。"
+    c: "リファクタリングはアプリケーションを再設計しますが、シナリオでは分割も再設計もしないとしています。"
+    d: "リテンションではデータベースを現在の場所に残すため、プロバイダーのサービスへ移す計画に反します。"
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "for a list of migration patterns for the replatform migration strategy, see replatform on the aws prescriptive guidance website."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

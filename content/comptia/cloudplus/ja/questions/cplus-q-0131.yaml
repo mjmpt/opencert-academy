@@ -1,0 +1,42 @@
+id: cplus-q-0131
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Northline Parcel の夜間照合ジョブは成功記録を書き込みますが、ダッシュボードにはホストの CPU とメモリしか表示されません。財務チームは、03:00 の決済作業開始前に、02:15 までにジョブが完了しなければアラートを受け取る必要があります。ログはすでに中央で収集されており、夜間にダッシュボードを監視する担当者はいません。"
+question: "要件を最も適切に満たす可観測性の変更はどれですか？"
+options:
+  - id: a
+    text: "完了メトリックを発行し、期限を過ぎても値がない場合にアラートを出す。"
+  - id: b
+    text: "ダッシュボードを開いたままにし、夜間ジョブの後に担当者が更新する。"
+  - id: c
+    text: "完了イベントを長く保存するため、ログの保持期間を延ばす。"
+  - id: d
+    text: "ジョブにトレースのサンプリングを追加し、翌朝に対象を確認する。"
+answer: [a]
+explanation:
+  correct: "完了メトリックでジョブの状態を測定できます。この成功時だけ値が出るメトリックでは、欠損データを違反として扱うよう設定すると、期限までに完了値が届かない場合にアラートで担当者へ通知できます。中央ログは原因調査に役立ちますが、人が確認するのを待つ方法では夜間の通知要件を満たしません。"
+  wrong:
+    b: "ダッシュボードは状態を表示しますが、それだけでは誰にも通知しません。また、夜間に監視できる担当者はいません。"
+    c: "保持期間を延ばすと既存の記録を長く残せます。ジョブ未完了を期限どおりに検出してアラートを送る仕組みにはなりません。"
+    d: "トレースは呼び出し間の処理時間の調査に役立ちます。サンプリングして翌朝確認しても、必要な期限アラートにはなりません。"
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "you can set up alarms that continuously monitor cloudwatch metrics against user-defined thresholds."
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html
+    title: "Configuring how CloudWatch alarms treat missing data (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "missing data points as any of the following"
+      - "breaching"
+review:
+  expert: { by: "Luna high AI N4", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

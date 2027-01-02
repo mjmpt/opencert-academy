@@ -1,0 +1,38 @@
+id: cplus-q-0163
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Aster Transit has a GitLab pipeline that builds a billing service and then deploys it to a test environment. A recent change reached testing even though a unit test failed, because the test command was placed in a separate manual job that was never run."
+question: "What should the team change so the pipeline runs the test before deployment?"
+options:
+- id: a
+  text: "Move the test command into a dashboard note and ask the release operator to inspect the displayed result before approving deployment."
+- id: b
+  text: "Replace the pipeline definition with a Dockerfile that runs after deployment."
+- id: c
+  text: "Keep the test job manual and mark the deployment as successful when the build finishes."
+- id: d
+  text: "Define an automated test job in the pipeline and place it in a stage that completes before the deployment stage."
+answer: [d]
+explanation:
+  correct: "A CI/CD pipeline defines stages, jobs, and scripts. Making the test an automated job in an earlier stage lets the pipeline execute it before deployment rather than relying on an operator to remember a separate manual step."
+  wrong:
+    a: "A dashboard note does not execute the test or make its result a pipeline dependency. It leaves the same manual gap in place."
+    b: "A Dockerfile describes how to build an image. It does not replace the pipeline's job and stage definition."
+    c: "A manual test can remain unrun, so it cannot gate the deployment. A successful build alone does not establish that the unit test passed."
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "defines the stages, jobs, and scripts"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

@@ -58,7 +58,7 @@ Pergola Tickets sells seats for small music venues, and its one big event each s
 
 Each control in front of a workload reads a different part of the traffic. A network ACL sees a subnet and a packet. A network security group sees a resource and a connection. A web application firewall sees an HTTP request and its headers, path and body. DDoS protection sees traffic volume and patterns across the network edge. Buy one and you get one view.
 
-Pergola's three problems map cleanly onto that list. The flood is volume, handled at the network layer. The credential stuffing and the scraping arrive as valid HTTP requests, so only a control that reads requests can tell them from a buyer.
+Pergola's three problems map to different layers. The flood is a volume problem, handled at the network layer. Credential stuffing and scraping arrive as HTTP requests. A WAF can inspect request details and apply suitable detection or rate limits, but it does not guarantee that every malicious request can be distinguished from a buyer.
 
 ## Security groups and network ACLs: stateful versus stateless
 
@@ -71,20 +71,20 @@ Both filter by address and port. They differ in where they apply and whether the
 | Web application firewall | HTTP and HTTPS request | Request aware | Rules, managed rule groups, count mode | Block injection, scraping, bad bots |
 | DDoS protection | Public IP at the edge | Adaptive profile | Thresholds learned from traffic | Absorb volumetric floods |
 
-A network ACL is stateless. AWS documents the consequence: a rule that allows inbound traffic does not automatically allow the response back out. Both directions need their own rules. Every subnet carries exactly one network ACL, and a subnet nobody assigned lands on the default ACL. Rules carry numbers from 1 to 32766 and are evaluated in order from the lowest, so teams leave gaps such as 100, 110, 120 to insert rules later.
+A network ACL is stateless. AWS documents the consequence: an inbound allow does not automatically allow the response back out. Every direction needs its own rule. Consider a client at 203.0.113.24 using source port 49152 to reach the checkout service at TCP 443. The inbound rule matches destination port 443. The service's reply travels outbound from port 443 to the client's destination port 49152, so the outbound rule must allow that destination port toward the client address. The exact ephemeral port range depends on the client operating system and configuration. This example fixes one observed flow only. Do not copy its narrow range as a universal client range. Every subnet carries exactly one network ACL, and a subnet nobody assigned lands on the default ACL. AWS ACL rules are numbered from 1 through 32766 and evaluated from the lowest number, so teams leave gaps such as 100, 110 and 120 for later changes.
 
 A network security group is stateful. If it allows an inbound connection, the response is allowed without a matching outbound rule. Rules run in priority order, lower numbers first, and the first match ends evaluation. Removing a rule that allowed a connection does not cut the sessions already open, which is why a blocked attacker can keep an established session until it closes. In Azure, security admin rules from Virtual Network Manager are evaluated before network security group rules, so a central team can enforce a deny that no local rule overrides.
 
 ```text
+observed client: 203.0.113.24, TCP source port 49152
+service: checkout, TCP port 443
 subnet acl, inbound, evaluated lowest number first
-  100  allow tcp 443 from 203.0.113.0/24    # partner callback range
-  110  deny  tcp 3389 from 0.0.0.0/0        # no remote desktop from anywhere
-  120  allow tcp 443 from 0.0.0.0/0         # public checkout
-subnet acl, outbound
-  100  allow tcp 1024-65535 to 0.0.0.0/0    # return traffic, because stateless
+  100  allow tcp 443 from 203.0.113.24/32       # request to service
+subnet acl, outbound, evaluated lowest number first
+  100  allow tcp 49152 to 203.0.113.24/32       # reply to this observed client port
 ```
 
-The last line is the mistake most teams make once. The inbound allow works, the connection arrives, and the reply is dropped because nothing permits the outbound half.
+In Pergola's incident capture, the inbound 443 rule existed but the outbound ACL had no matching rule for the reply's destination port. The request reached the service, but the reply was dropped at the subnet boundary. Confirm both directions from the packet flow before changing an ACL. A broad ephemeral range may be required for a real client population, but define it from the supported clients and scope the destination addresses where possible.
 
 ## A web application firewall reads the request
 
@@ -109,6 +109,51 @@ Endpoint protection runs on the servers and laptops themselves: agent based anti
 Data loss prevention addresses a different question: not who is attacking, but where sensitive data is allowed to go. DLP policies identify, monitor and protect sensitive information such as card numbers, health records and financial data across email, file shares, endpoint devices and cloud applications. Policies can warn a user with a tip, block a share, or quarantine an item, and they run in a simulation mode first so the team can measure false positives before enforcement. For Pergola, a DLP rule that stops a support agent from emailing a spreadsheet of buyer card numbers is unrelated to the onsale flood, and it should not be filed under the same project.
 
 IAM policies belong to this list as well, because a firewall in front of an over privileged role protects very little. Every control above assumes the identity calling the service is scoped to what it needs. A WAF that blocks scraping does nothing about a storage role that can read every bucket.
+
+The packet capture is enough to state the fault precisely: client 203.0.113.24 sent from TCP port 49152 to service port 443. The inbound ACL allowed the request. The response from service port 443 to client port 49152 had no matching outbound allow. Keep that observed flow separate from a broad production rule. First confirm the client population and its ephemeral port range, then test both directions after the change.
+
+:::brief Interactive ACL flow review
+
+Pergola has one failed HTTPS flow. Use the packet facts to diagnose the ACL and choose a scoped correction. This is a rule-review simulation, not a live firewall. It does not configure a cloud network.
+
+:::
+
+```oca-lab
+{
+  "id": "cplus-acl-return-flow",
+  "type": "branch",
+  "title": "Trace the stateless ACL return path",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "Client 203.0.113.24:49152 sent TCP traffic to the service on port 443. Inbound port 443 is allowed. The reply is dropped. What evidence should you inspect next?",
+      "choices": [
+        {"label": "Inspect the outbound rule for client port 49152 and its address", "verdict": "best", "outcome": "The response path is tested.", "explain": "A stateless ACL evaluates the response separately. Its destination is the client's ephemeral port.", "next": "change"},
+        {"label": "Add another inbound allow for TCP port 443 from that client", "verdict": "error", "outcome": "The missing direction is unchanged.", "explain": "The request already passes the inbound rule. The observed failure is on the outbound response.", "next": "change"},
+        {"label": "Check whether the ACL stores accepted connection state", "verdict": "error", "outcome": "The state model is wrong.", "explain": "Network ACLs are stateless. The response requires a matching outbound rule.", "next": "change"}
+      ]
+    },
+    "change": {
+      "prompt": "The outbound rule is absent. What is a defensible correction for this observed client?",
+      "choices": [
+        {"label": "Allow every outbound port to every destination address", "verdict": "error", "outcome": "The rule is broader than the evidence.", "explain": "A blanket rule exposes unrelated destinations and ports. Define the actual supported client range and scope.", "next": "verify"},
+        {"label": "Allow TCP destination port 443 back toward the client address", "verdict": "error", "outcome": "The reply's destination is still wrong.", "explain": "Port 443 is the service destination for the request. The reply goes to the client's ephemeral port.", "next": "verify"},
+        {"label": "Allow TCP destination port 49152 to client address 203.0.113.24/32", "verdict": "best", "outcome": "The observed reply is permitted narrowly.", "explain": "The response destination is the client's source port. A /32 limits this example to the observed client.", "next": "verify"}
+      ]
+    },
+    "verify": {
+      "prompt": "After the rule change, what confirms the correction without assuming all clients use the same port range?",
+      "choices": [
+        {"label": "Copy port 49152 to every client because this connection now works", "verdict": "error", "outcome": "One observed port is treated as universal.", "explain": "A single flow does not establish the ephemeral range used by all supported clients."},
+        {"label": "Retest both directions, then derive production scope from supported clients", "verdict": "best", "outcome": "The rule and its production scope are checked.", "explain": "Verify the request and response, then use supported client configurations to set the range."},
+        {"label": "Allow all outbound ports to every address and skip another test", "verdict": "error", "outcome": "The rule is broad and unverified.", "explain": "A broad allow exceeds the evidence and does not confirm the intended flow."}
+      ]
+    }
+  }
+}
+```
+
+A successful test of one client proves only that flow. For a production ACL, identify the supported operating systems and configured ephemeral ranges, inspect other required outbound traffic, and keep destinations limited to the service's actual clients. Then test a normal connection and confirm that unrelated traffic remains denied.
 
 :::exam-lens Placing the control at the right layer
 

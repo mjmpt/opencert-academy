@@ -1,0 +1,39 @@
+id: cplus-q-0138
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  企業は、利用者が後継サービスへ移行したため、クラウド上のレポート サービスを廃止することを承認しました。法的保全により、元の記録は 2 年間検索可能な状態で保持する必要がありますが、アプリケーションのコンピュート リソースは不要になりました。
+question: >-
+  サービスのライフサイクル終了処理として、管理者が行うべきことはどれですか？
+options:
+  - id: a
+    text: "サーバーを稼働させたまま、利用者のアプリケーション アクセスを削除する。"
+  - id: b
+    text: "レポート スタック全体とデータ依存関係を別のクラウド リージョンへ移動し、そこで運用を継続する。"
+  - id: c
+    text: "必要な記録を保全して検索を検証し、不要なコンピュート リソースを廃止する。"
+  - id: d
+    text: "アプリケーションと一緒に記録を削除し、後継サービスの新しいデータに依存する。"
+answer: [c]
+explanation:
+  correct: "サービスの廃止は承認されていますが、元の記録には 2 年間の保全要件があります。承認された方法で検索可能な状態を保ち、アクセスをテストした後、不要なアプリケーションのコンピュート リソースを停止します。"
+  wrong:
+    a: "利用者のアクセスを削除してもサービス自体は廃止されず、稼働サーバーの費用と保守も残ります。"
+    b: "スタックの移動はサービスの廃止ではなく配置先の変更です。シナリオではコンピュート リソースは不要です。"
+    d: "法的保全の対象は元の記録です。後継サービスの新しいデータでは、指定された保持要件を満たしません。"
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "retire this is the migration strategy"
+      - "decommission or archive"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

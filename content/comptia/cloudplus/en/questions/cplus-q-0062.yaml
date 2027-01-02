@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Marlowe Dental Group backs up a 600 GB imaging store with a full backup on Sunday and an incremental each night. Restores take most of a day because the chain grows all week, and the practice has a four hour recovery target. The imaging store changes by about 4 GB a night, and the storage budget can rise by about 300 GB a week."
+scenario: "Marlowe Dental Group backs up a 600 GB imaging store with a full backup on Sunday and one incremental on each of five weekday nights. Each night changes 4 GB of previously unchanged blocks. A test restore of the weekly full plus five incrementals takes 18 hours. A test using the same full plus the latest differential takes 3 hours 20 minutes, including data validation. The practice has a four hour recovery target and can add up to 300 GB of backup data per week."
 question: Which change best meets the recovery target within that budget?
 options:
 - id: a
@@ -17,14 +17,14 @@ options:
 - id: c
   text: Move the backups to a cheaper storage tier with slower access.
 - id: d
-  text: Switch the nightly runs to differential backups and keep the weekly full.
+  text: Use nightly differential backups and retain the weekly full.
 answer:
 - d
 explanation:
-  correct: "A differential carries everything changed since the last full, so a restore reads two objects instead of a chain of incrementals. That shortens the restore, and the extra storage stays inside the 300 GB budget: at 4 GB a night the five weekday incrementals store 20 GB, while the five differentials store 4, 8, 12, 16 and 20 GB, 60 GB in total, only 40 GB more."
+  correct: "A differential contains the blocks changed since the latest full, so the restore uses that full and one differential. The measured 3 hour 20 minute restore, including validation, meets the four hour target. With five weekday runs and 4 GB of distinct changed blocks per night, incrementals store 20 GB beyond the full. Differentials store 4, 8, 12, 16 and 20 GB, or 60 GB beyond the full, an increase of 40 GB. That is within the 300 GB weekly allowance."
   wrong:
     a: "A nightly full would meet the target, but it stores far more than a 300 GB weekly increase allows."
-    b: "Another incremental adds a further link to the chain and makes the restore longer, not shorter."
+    b: "A midday incremental can reduce the age of the latest recovery point, but it does not shorten the measured 18-hour restore path to the four-hour target."
     c: "A slower tier lowers cost per gigabyte and increases restore time, which works against the target."
 sources:
 - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - store backup data in a secured vault
-- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
-  title: What is AWS Backup (AWS)
+- url: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/differential-backups-sql-server?view=sql-server-ver17
+  title: Differential backups (SQL Server, Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - create backup policies known as backup plans
+  - captures only the data that has changed since that full backup
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

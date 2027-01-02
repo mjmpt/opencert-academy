@@ -11,7 +11,7 @@ scenario: "A hillside vineyard places 40 soil moisture probes across terraces up
 question: "Which connectivity design fits the probes?"
 options:
 - id: a
-  text: "HTTPS from each probe every minute, because request and response is stateless."
+  text: "HTTPS from each probe every minute, because short stateless requests avoid maintaining a session."
 - id: b
   text: "LoRaWAN with AWS IoT Core for LoRaWAN, because the radio is long range and low power."
 - id: c
@@ -23,16 +23,15 @@ answer:
 explanation:
   correct: "A coin cell lasting years, a 4 km reach and one small reading per hour describe a low power wide area radio. LoRaWAN fits those constraints, and AWS IoT Core for LoRaWAN connects and manages the wireless devices and gateways, which keeps custom server code out of the design."
   wrong:
-    a: "A request every minute wakes the radio constantly and drains the cell. HTTPS is also a poor fit for a device that sleeps between hourly readings."
-    c: "MQTT suits a device with a reliable link and mains power. Keeping a TLS session alive and reconnecting over kilometres of terrain is not a three year coin cell design."
-    d: "A cellular modem draws far more power per transmission than a low power radio. It also puts 40 subscriptions and antennas on the bill."
+    a: "HTTPS would require frequent transmissions to meet a one-minute interval, which conflicts with the stated one-hour reporting schedule and battery-life goal."
+    c: "MQTT does not provide the long-range, low-power radio link in the requirements. A persistent connection does not remove that radio requirement."
+    d: "A cellular modem depends on usable mobile-network coverage at each probe. The scenario instead calls for a low-power wide-area link to the farm office."
 sources:
-- url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
-  title: "What is AWS IoT (AWS)"
+- url: https://docs.aws.amazon.com/iot-wireless/latest/developerguide/what-is-iot-wireless.html
+  title: "What is AWS IoT Wireless? (AWS)"
   checked: '2027-01-02'
   expect:
-  - "aws iot core for lorawan"
-  - "publish and subscribe to messages"
+  - "these wireless devices use the low power wide area networking (lpwan) communication protocol"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

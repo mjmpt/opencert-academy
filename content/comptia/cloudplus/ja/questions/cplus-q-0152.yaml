@@ -1,0 +1,39 @@
+id: cplus-q-0152
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  予約サイトに新しい要求パターン向けのマネージド Web Application Firewall ルールを追加します。チームにはテスト期間があり、ルールでブロックするか判断する前に、一致する要求を観察したいと考えています。
+question: >-
+  このテストに最も適した管理策の構成はどれですか？
+options:
+  - id: a
+    text: "テスト期間中、サイトへのすべての要求をブロックするサブネット ACL ルールを追加する。"
+  - id: b
+    text: "チームが本番トラフィックを手動で確認するまで、要求の検査を無効にする。"
+  - id: c
+    text: "一致する要求を WAF ルールで監視し、その後にブロックへ切り替える。"
+  - id: d
+    text: "DDoS 保護を有効にし、そのトラフィック シグナルを WAF ルールの結果として扱う。"
+answer: [c]
+explanation:
+  correct: "WAF は HTTP および HTTPS 要求を監視でき、ルールを許可またはブロックへ切り替える前に処理をテストできます。新しいパターンを観察してから適用できるため、直ちにブロックする必要はありません。"
+  wrong:
+    a: "広範なサブネット ACL によるブロックでは、アプリケーション要求のパターンをテストできず、無関係なトラフィックまで中断する可能性があります。"
+    b: "検査を無効にすると、提案されたルールに一致する要求について証拠を得られません。"
+    d: "DDoS 保護は別の目的の管理策であり、この WAF ルールが要求パターンに一致するかは示しません。"
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+    title: "What is AWS WAF (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "aws waf is a web application firewall that lets you monitor the http and https requests"
+      - "confirm your new configuration settings before you switch your rules to allow or block matching requests"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

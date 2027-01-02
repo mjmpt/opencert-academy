@@ -28,6 +28,20 @@ sources:
     expect:
       - "a catalog of security and privacy controls"
       - "the controls are flexible and customizable"
+  - url: https://docs.aws.amazon.com/inspector/latest/user/findings-types.html
+    title: "Amazon Inspector finding types (AWS)"
+    checked: 2027-01-02
+    expect: ["the cve system is a reference method"]
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2027-01-02
+    expect: ["produce a numerical score reflecting its severity"]
+  - url: https://access.redhat.com/security/updates/backporting
+    title: "Security Backporting (Red Hat)"
+    checked: 2027-01-02
+    expect:
+      - "backporting is common among vendors like red hat"
+      - "apply the fixes to our previously released versions"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -64,21 +78,21 @@ Pemberton のエクスポートは 320 ホストのうち 288 のエージェン
 
 ## 指摘はスコアではなく、資産と CVE である
 
-特定は、スキャン出力を人が行動できる指摘に変えます。指摘は 1 組を名指しします。この資産、この弱点です。弱点は通常 CVE 識別子でラベル付けされ、これは 1 製品の 1 つの公開された欠陥の公開名です。CVE は製品と影響を受けるバージョンを記述します。あなたのホスト、データ、ネットワークについては何も言わず、それ自体の優先度も持ちません。
+特定は、スキャン出力を人が行動できる指摘に変えます。指摘は 1 組を名指しします。この資産、この弱点です。CVE ID は公開された脆弱性に付く標準識別子で、CVE レコードには問題の説明と参照情報が載ります。レコードには影響を受ける製品バージョンや修正済みバージョンが含まれる場合があります。識別子自体は重大度スコアではありません。CVSS 基本スコアも重大度を表すもので、このホスト固有のリスクを示すものではありません。
 
-2 つの帰結があります。1 つの CVE は多くのホストに現れるので、長いエクスポートははるかに少ない判断に畳まれます。またバージョンの一致は証拠ではなく手がかりです。ディストリビューションは上流のバージョン文字列を保ったまま修正をバックポートすることが多く、スキャナーはディスクに存在するが読み込まれないコンポーネントも指摘します。
+2 つの帰結があります。1 つの CVE は多くのホストに現れるので、長いエクスポートははるかに少ない判断に畳まれます。Red Hat は、ベンダーが以前にリリースしたパッケージ バージョンへセキュリティ修正をバックポートすると説明しています。上流のバージョン文字列だけに頼らず、ベンダーのアドバイザリとパッケージのビルドを確認してください。
 
 ```json
 {
   "finding_id": "VULN-2027-0142",
   "asset": "grain-intake-07",
   "account": "prod-eu",
-  "cve": "CVE-2026-XXXX",
+  "cve": "CVE-YYYY-NNNN (illustrative placeholder)",
   "package": "libtiff 4.4.0-1ubuntu3",
   "fixed_in": "4.4.0-1ubuntu4",
   "base_score": 8.8,
   "reachable_from_internet": false,
-  "first_seen": "2027-01-05",
+  "first_seen": "2026-10-07",
   "owner": "operations-platform"
 }
 ```
@@ -95,6 +109,7 @@ NIST SP 800-53 の改訂 5 は、リスク評価、構成管理、システム�
 critical pairs = 12
 critical pairs on hosts reachable from the internet = 5
 critical pairs open longer than one monthly window = 8
+of those eight, pairs on internet-reachable hosts = 5
 share past one cycle = 8 / 12 = 67 percent
 ```
 
@@ -140,4 +155,4 @@ NIST SP 800-40 の改訂 4 は、エンタープライズのパッチ管理を 5
 
 修復は 1 ページに収まります。スコープは 4 アカウントすべてへのタグ クエリと週次の棚卸し差分になります。エクスポートは誰かが読む前に資産と CVE で重複を除き、所有者の欄は同じタグから埋めます。評価はスコアの隣に露出を記録するので、露出した 5 つの重大な組が先頭に立ちます。各組に対処、名前のある所有者、日付が付きます。確認はチケットを閉じる前の再スキャンを要求し、エージェントのない 32 ホストは独自のチケットになります。
 
-数値は弁護しやすい形で動きます。同じ 610 の組と 74 の CVE ID が存在し、順序が議論可能になった分だけ待ち行列が縮みます。監査人が戻ったとき、協同組合はスコープの声明、露出の理由付け、各インストールの証拠、受け入れた各リスクの理由を示せます。それが、行を生むスキャナーとリスクを減らすプログラムの違いです。
+優先順位を付けても件数は変わりません。74 件の CVE ID に対して資産と脆弱性の組は 610 件のままです。修正を検証するか、承認された別の対応を記録してから指摘をクローズします。監査人が戻ったとき、協同組合はスコープの声明、露出の理由付け、各インストールの証拠、受け入れた各リスクの理由を示せます。それが、行を生むスキャナーとリスクを減らすプログラムの違いです。

@@ -1,0 +1,40 @@
+id: cplus-q-0157
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A build log in a public repository contains a long-lived API credential. The repository's secret scanner raises an alert, and the cloud audit log shows no use of the credential since the build. The release team has already removed the string from the current branch, but old commits remain reachable."
+question: "What is the necessary first response to the exposed credential?"
+options:
+- id: a
+  text: "Revoke or rotate it, update dependent systems, and verify that the old value is rejected."
+- id: b
+  text: "Keep it active while the repository history is rewritten, because the audit log shows no recent use."
+- id: c
+  text: "Move the same credential into a secrets manager and remove the alert after the next scan."
+- id: d
+  text: "Change the repository to private and wait for the next scheduled access review."
+answer:
+- a
+explanation:
+  correct: "A credential exposed in a reachable repository must be treated as compromised even when the available log shows no recent use. Revoke or rotate it, update systems that depend on it, and test that the previous value is rejected. Removing text from the current branch or history does not invalidate the credential."
+  wrong:
+    b: "A quiet audit log does not prove the credential was never copied or used elsewhere. History rewriting does not revoke it."
+    c: "Storing the same exposed value securely does not make the old value safe. Invalidate it before relying on a replacement."
+    d: "A private repository does not invalidate a credential that was already exposed, and waiting leaves it usable."
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "secret scanning automatically detects credential leaks"
+  - "they become targets for unauthorized access"
+  - "rotate the affected credential immediately to prevent unauthorized access"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

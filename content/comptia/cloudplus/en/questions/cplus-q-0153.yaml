@@ -1,0 +1,41 @@
+id: cplus-q-0153
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  An operations team sees a new compute instance running overnight with an
+  unfamiliar process. The workload baseline shows no scheduled batch job, and
+  the team wants a managed service to analyze cloud data sources and logs for
+  suspicious activity.
+question: >-
+  Which action best fits the team's detection goal?
+options:
+  - id: a
+    text: "Increase the instance size so the unfamiliar process finishes sooner."
+  - id: b
+    text: "Use a managed threat detection service to analyze cloud data sources and logs for findings."
+  - id: c
+    text: "Extend the instance's billing tag and classify the workload as scheduled."
+  - id: d
+    text: "Add a network route to the instance before collecting any evidence."
+answer: [b]
+explanation:
+  correct: "A managed threat detection service can continuously analyze cloud data sources and logs to identify suspicious activity. The team should review the resulting finding and investigate the instance rather than infer that its activity is legitimate from its size or tags."
+  wrong:
+    a: "Changing capacity does not determine whether the process is malicious or authorized."
+    c: "A billing tag is metadata and does not establish that the instance or process is approved."
+    d: "Changing routing before investigating can alter evidence or connectivity without addressing the detection requirement."
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "amazon guardduty is a threat detection service that continuously monitors, analyzes, and processes aws data sources and logs in your aws environment."
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

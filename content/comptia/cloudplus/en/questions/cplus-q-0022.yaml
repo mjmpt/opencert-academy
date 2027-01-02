@@ -17,7 +17,7 @@ options:
 - id: c
   text: "The claim needs an access mode of ReadWriteMany before any volume can match it."
 - id: d
-  text: "A claim binds to one volume that meets its size, so a 100Gi volume or a storage class is needed."
+  text: "A 100Gi volume or a storage class that provisions one is needed."
 answer:
 - d
 explanation:

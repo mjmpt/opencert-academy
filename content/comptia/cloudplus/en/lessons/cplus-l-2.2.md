@@ -46,22 +46,22 @@ Blue-green keeps two identical environments, one live and one idle. You deploy t
 
 Canary sends the new version to a small share of real users first, watches error rates and latency, and widens the share in steps. It catches problems that only real traffic finds, such as a cache pattern that misbehaves at scale. It needs monitoring that can tell the two versions apart, and a controlled way to widen or stop the split.
 
-Rolling replaces instances of the service in batches, keeping the service at capacity while it updates. It needs no double capacity and no traffic split, because instances themselves come and go behind the same name. Recovery means rolling the batch back or reversing the update.
+Rolling replaces instances of the service in batches. A controller can keep enough healthy instances available while it replaces the old ones, but the result depends on readiness checks, capacity limits, and the rollout settings. A rolling strategy does not mean zero downtime by itself. It usually avoids a full duplicate environment, although a surge setting can temporarily add instances. Recovery means stopping the rollout and restoring a known revision or applying a tested reverse change.
 
-In-place updates the running instances directly. It is the shortest path and needs no extra capacity, and it is the pattern that produced the 22 minute outage. Its use should be limited to environments that cannot hold a second copy, such as a single host that is rebuilt from a template anyway.
+In-place updates the running instances directly. It can use the fewest extra resources, but a failure can affect the instances being changed and recovery can require a redeploy or restore. It is a reasonable fit for a single host that is rebuilt from a template, or a low-impact service with an approved maintenance window and a tested recovery path. Do not select it for a customer-facing service solely because the tool offers it as the first button.
 
 | Strategy | Extra capacity during release | Traffic control | Fast rollback | Best fit |
 |---|---|---|---|---|
 | Blue-green | Double for the duration | One switch between environments | Yes, a switch back | Releases that must have one-step recovery |
 | Canary | One small copy plus its share | Percentage split by version | Stop and drop the small copy | Changes whose risk shows only under real traffic |
-| Rolling | A batch over capacity | None, same entry point | Reverse the batch | Steady services updated on a schedule |
-| In-place | None | None | Redeploy or restore | Single hosts and lab systems |
+| Rolling | Usually limited, configured surge may add instances | Usually one service endpoint, routing depends on platform | Stop and restore a known revision or reverse change | Services that can tolerate batches and have health checks |
+| In-place | None or minimal | None, instances are updated directly | Redeploy or restore if prepared | Single hosts, internal services, approved maintenance windows |
 
 ## How each pattern shifts traffic
 
-The mechanics differ by platform, and the platform pages show three implementations. On Azure App Service, a deployment slot is a live app with its own host name; you deploy to a staging slot, validate it, and swap the slot into production with no dropped requests. The documentation is explicit that the production slot must always be the target of the swap, so the operation prepares and warms the new version before production ever points at it. After the swap, the old version sits in the staging slot ready to swap back.
+The mechanics differ by platform, and the platform pages show three implementations. On Azure App Service, a deployment slot is a live app with its own host name. You can deploy to a staging slot, validate it, and swap the slot with the production slot. A swap prepares the source slot before the routing change, but do not describe the operation as an unconditional guarantee that no request is dropped. The documentation says production should be the target of the swap. Afterward, the old version occupies the staging slot, which can support a swap back if the application and its data changes remain compatible.
 
-In Kubernetes, a deployment manages pods behind a service, and a rolling update replaces old pods with new ones at a controlled rate. Two settings govern the rate: maxUnavailable, how many pods may be down during the update, and maxSurge, how many pods may be created above the desired count. The documentation gives both a default of 25 percent and shows examples where a 30 percent maxUnavailable keeps at least 70 percent of pods available while the update runs.
+In Kubernetes, a Deployment manages Pods and a rolling update replaces old Pods with new ones at a controlled rate. Two settings govern the rollout: `maxUnavailable`, the allowed unavailable replicas relative to the desired count, and `maxSurge`, the allowed extra replicas above that count. These values can be integers or percentages. The Kubernetes documentation specifies defaults of 25 percent for both in a RollingUpdate strategy. A 30 percent `maxUnavailable` setting therefore permits up to roughly that fraction to be unavailable, with integer rounding applied by the controller. Check the actual manifest and platform version rather than treating an example as a service guarantee.
 
 ```yaml
 kind: Deployment
@@ -88,22 +88,76 @@ spec:
 
 Last month's outage took 40 minutes to repair because recovery meant rebuilding the previous state by hand. Compare the rollback paths the strategies offer. Blue-green rolls back by pointing traffic at the old environment, which is minutes of work because the old version never stopped running. App Service makes this concrete: if the swapped-in version misbehaves, you swap the same two slots again to get the last known good site back. Kubernetes keeps revision history and can roll a deployment back to an earlier revision with one command. Canary rolls back by closing the small traffic split. In-place rollback means redeploying an older build, which is only fast if the older build was kept and tested. Where no second copy can exist, in-place is the only option left, and even then it earns its place only for a small change to an internal service inside an agreed maintenance window.
 
-The franchise council asked for a written release plan. The plan's key line is the rollback trigger: the metric that must stay within bounds, and the action taken when it does not. A release plan without a rollback trigger is a hope. The council also asked who stops the release. Name one role with authority to halt a rollout and one signal, such as an error rate above baseline for five minutes, that triggers the stop without discussion.
+The franchise council asked for a written release plan. Its key line is the rollback trigger: the metric that must stay within bounds, and the action taken when it does not. The plan should name the role authorized to stop the rollout and the signal that triggers a pause. For example, the team might choose an error rate above its agreed baseline for five minutes. Set the threshold from the service's own operating data.
 
 ## A worked rollout with the arithmetic shown
 
-For the checkout service the team runs 12 replicas. With maxUnavailable 1 and maxSurge 2, the controller keeps at least 11 pods available and creates no more than 14 pods in total while the update runs:
+For the checkout service the team runs 12 desired replicas. With `maxUnavailable: 1` and `maxSurge: 2`, the rollout settings permit at least 11 available replicas and up to 2 new replicas above the desired count. The nominal rollout target is therefore 14 active replicas. This is not a hard bound on every Pod object or on instantaneous resource use: terminating Pods can remain until their grace period ends while replacements start. Capacity planning must account for that overlap, readiness behavior, and application resource requests.
 
 ```text
-availability floor = replicas minus maxUnavailable = 12-1 = 11
-capacity ceiling   = replicas plus maxSurge       = 12+2 = 14
-batches            = 12 old pods replaced at 2 new pods per wave
-                     12 / 2 = 6 waves, each wave: add 2, wait ready, retire 2 old
+availability floor = desired replicas - maxUnavailable = 12 - 1 = 11
+nominal active target = desired replicas + maxSurge = 12 + 2 = 14
+illustrative replacement waves = 12 old replicas / 2 new replicas per wave = 6
 ```
 
-The team pairs this with a canary rule at the entry point: the first 5 percent of sessions go to the new version in a separate staging slot for one hour before the rolling update starts. The two patterns are not rivals; small shares of live traffic early and batched replacement after is a common combination for a service that cannot afford a second full environment.
+The six waves are a planning illustration, not a controller guarantee. The controller advances based on readiness and termination, and real rollout timing can vary. The team pairs the rollout with a canary stage at the entry point: first route 5 percent of live sessions to the new version, observe errors and latency for one hour, then proceed with the rolling update only if the release criteria pass. A staging slot is an isolated validation destination, not itself proof of a canary receiving real user traffic. Combining patterns is possible when routing and platform behavior support it, but the plan must say which stage receives live traffic and what stops progression.
+
+
+## Try the rollout decision
+
+Use this simulated branch exercise to separate rollout safety from the arithmetic of surge capacity. The first decision asks whether the service is ready to receive real traffic. The second asks whether the rollout may proceed when the configured capacity is not the whole resource picture. A blue-green environment can make the first validation step safer, but it does not remove shared database compatibility or health-check requirements. The labels below describe this exercise only. They are not vendor controls.
+
+```oca-lab
+{
+  "id": "cloudplus-22-rollout-guard-v1",
+  "type": "branch",
+  "title": "Gate a checkout rollout",
+  "start": "validation",
+  "nodes": {
+    "validation": {
+      "prompt": "The new checkout build passes staging tests. Its health signal is still above the agreed error threshold. What should the release lead do?",
+      "choices": [
+        {
+          "label": "Send the remaining traffic to the new version because staging passed.",
+          "verdict": "avoid",
+          "outcome": "The release expands while its stated health condition is failing.",
+          "explain": "A successful staging check is not evidence that the live error threshold has recovered."
+        },
+        {
+          "label": "Keep production traffic on the known version, investigate, and rerun the release checks before widening traffic.",
+          "verdict": "best",
+          "outcome": "The current customer path stays on the known version while the failed signal is investigated.",
+          "explain": "A staging pass does not override an unhealthy release signal. Canary traffic should not widen while its stop condition is true.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "The Deployment requests 12 replicas, maxUnavailable is 1, and maxSurge is 2. During a wave, old Pods are terminating after their grace period while replacements start. What should the capacity plan assume?",
+      "choices": [
+        {
+          "label": "Use 14 as the nominal active target, then budget for terminating Pod overlap and actual resource requests.",
+          "verdict": "best",
+          "outcome": "The plan distinguishes rollout settings from peak resource use.",
+          "explain": "The 12 plus 2 arithmetic is useful, but the team must also account for termination grace periods, readiness, and requested resources."
+        },
+        {
+          "label": "Treat 14 as the absolute resource ceiling because maxSurge is 2.",
+          "verdict": "avoid",
+          "outcome": "The plan can undercount temporary resource use during termination overlap.",
+          "explain": "maxSurge constrains additional replicas relative to the desired count, but terminating Pods can remain while new Pods start."
+        }
+      ]
+    }
+  },
+  "trademark": "Simulated rollout decision exercise based on Kubernetes Deployment documentation. Kubernetes is a registered trademark of The Linux Foundation. Azure and Azure App Service are trademarks of Microsoft Corporation. OpenCert Academy is not affiliated with these organizations."
+}
+```
+
+The first choice protects the stated stop condition, not a generic preference for slow releases. If the threshold clears and the release criteria pass, the plan can advance through its declared stages. The second decision tests a separate constraint: a desired replica count and a surge setting describe controller behavior, but they do not prove that the underlying cluster has enough CPU or memory for the rollout. For a stateful service, include data compatibility and recovery checks before switching traffic. Keep those conditions visible in the change record rather than hiding them in an operator's memory.
 
 ## Data changes are the part the patterns do not fix
+
 
 Every strategy above swaps code and configuration. None of them rolls back a database column. If the release adds a column, keep the write path compatible: write both shapes for one release, read the new shape, and drop the old shape in a later release. If a release rewrites a stored procedure, the rollback plan must name the database change separately from the application switch. Blue-green makes this decision unavoidable, because at the moment of the traffic switch both environments talk to the same data tier and the schema must accept both versions.
 

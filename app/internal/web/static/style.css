@@ -857,6 +857,7 @@ em.cp .i { width: .9em; height: .9em; vertical-align: -.1em; }
 .opts li { padding: .45em .75em; margin-bottom: 4px; border: 1px solid transparent; border-radius: var(--r-sm); }
 .opts li.is-answer { background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
 .opts li.is-picked:not(.is-answer) { background: var(--err-bg); border-color: color-mix(in srgb, var(--err) 40%, transparent); }
+.opts li.is-picked.is-ungraded { background: var(--surface); border-color: var(--line); }
 .mark-col { display: inline-block; width: 1.2em; font-weight: 700; font-style: normal; }
 .explain { border-top: 1px dotted var(--line-2); margin-top: .6em; padding-top: .5em; }
 .report summary { cursor: pointer; color: var(--muted); font-size: .86rem; }

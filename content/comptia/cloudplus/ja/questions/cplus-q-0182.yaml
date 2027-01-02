@@ -1,0 +1,19 @@
+id: cplus-q-0182
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Azure のスケール セットは現在 8 台で、最小 4 台、最大 12 台です。有効な自動スケール プロファイルでは CPU 使用率が 75% を超えると 1 台増やします。1 台減らすルールは 2 つあり、CPU 使用率が 35% 未満の場合とキューの長さが 10 未満の場合です。クールダウンは終了し、評価期間を通じて CPU 使用率は 22%、キューの長さは 18 です。"
+question: "次の評価で台数はどうなりますか？"
+options: [{"id": "a", "text": "CPU 使用率が低いため 7 台に減る。"}, {"id": "b", "text": "キューの長さが 10 を超えているため 9 台に増える。"}, {"id": "c", "text": "キューの長さが 10 未満ではないため 8 台のまま。"}, {"id": "d", "text": "両方の削減台数を合計して 6 台に減る。"}]
+answer: ["c"]
+explanation: {"correct": "スケールアウトの条件は成立しません。スケールインには両方のルールの成立が必要です。CPU の条件だけが成立し、キューの条件は成立しないので 8 台を維持します。", "wrong": {"a": "CPU 使用率が低いだけでは、削減条件の一方しか満たしません。", "b": "このプロファイルではキューの長さは増設の条件ではありません。", "d": "キューの条件が成立していません。両方が成立しても減らす台数は合算しません。"}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-understanding-settings", "title": "Azure Monitor autoscale settings: multiple rules (Microsoft Learn)", "checked": "2027-01-02", "expect": ["all the scale-in rules are triggered", "if no scale-out rules are triggered"]}]
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ1", date: "2027-01-02" }
+status: published

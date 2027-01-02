@@ -11,13 +11,13 @@ scenario: Sunridge Cinema Group sells most weekend tickets between 18:00 and 21:
 question: Which scaling approach fits this requirement?
 options:
 - id: a
-  text: A triggered rule that adds instances when CPU passes 80 percent.
+  text: A triggered rule that adds instances when CPU passes 80 percent and removes them after demand falls.
 - id: b
   text: A scheduled rule that raises the minimum before 18:00 on Fridays.
 - id: c
   text: A manual increase performed by the duty engineer each Friday.
 - id: d
-  text: A vertical resize of the web tier on Friday afternoon.
+  text: A vertical resize of the web tier after CPU rises during the Friday peak.
 answer:
 - b
 explanation:
@@ -25,7 +25,7 @@ explanation:
   wrong:
     a: "A threshold rule reacts only after CPU has risen, which is the delay the team wants to remove."
     c: "Manual scaling depends on someone remembering on a Friday evening and does not survive holidays."
-    d: "Vertical scaling changes the size of an instance and usually needs a restart, which is downtime at peak."
+    d: "A vertical resize changes instance size but reacts during the peak rather than placing capacity ahead of the known demand."
 sources:
 - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
   title: Autoscale overview (Microsoft Learn)

@@ -71,7 +71,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 |---|---|
 | Courses | 134 current courses and one retired course across 33 vendor catalogs |
 | Lessons | 16,406 including 4,315 English originals |
-| Practice questions | 48,845 across all course languages |
+| Practice questions | 49,001 across all course languages, including saved-attempt records |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 

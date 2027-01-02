@@ -32,6 +32,12 @@ sources:
     expect:
       - "when you provision your infrastructure with cloudformation, the cloudformation template describes exactly what resources are provisioned and their settings."
       - "if at any point you need to reverse changes to your infrastructure, you can use a previous version of your template."
+  - url: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    title: "Validating tasks: check mode and diff mode (Ansible)"
+    checked: 2027-01-02
+    expect:
+      - "modules that support check mode report the changes they would have made."
+      - "modules that do not support check mode report nothing and do nothing."
   - url: https://developer.mozilla.org/en-US/docs/Glossary/JSON
     title: "JSON (MDN)"
     checked: 2027-01-02
@@ -55,20 +61,54 @@ Ashgrove Institute の材料ラボは、大学院生 3 人と技術員 1 人が�
 
 Azure は同じ考え方に別の構文を使います。ここでのコードとしてのインフラは Azure Resource Manager テンプレート、つまりリソースとそのプロパティを宣言する JSON ファイルです。ドキュメントはテンプレートを冪等と呼び、同じテンプレートをもう一度適用してもリソースの種類は意図した状態のままになります。また、what-if 操作が何かを実行する前に作成、更新、削除をプレビューします。
 
-CloudFormation はテンプレートとスタックを使います。テンプレートはリソースとその設定を記述し、そこからスタックを作るとリソースがプロビジョニングされ、依存関係も処理されます。変更が失敗した場合は、テンプレートの以前のバージョンで元に戻せます。
+CloudFormation はテンプレートとスタックを使います。テンプレートはリソースと設定を記述し、スタックはまとめて管理するリソースを記録します。変更セットは更新を適用する前に、提案された変更をプレビューします。以前のテンプレートはバージョン管理に残し、レビューして元に戻す案を作れるようにします。古いテンプレートを再適用しても、データ変更や外部への副作用が自動的に元に戻るわけではありません。ロールバック手順では、それらを別に特定する必要があります。
 
 | ツールまたは形式 | ファイルの形 | 状態を保つもの | 変更前のプレビュー |
 |---|---|---|---|
 | Terraform | HCL の構成 | 状態ファイルまたはリモート バックエンド | terraform plan (ID 単位の差分) |
 | ARM テンプレート | JSON テンプレート | Azure Resource Manager | what-if 操作 |
 | CloudFormation | JSON または YAML のテンプレート | CloudFormation のスタック | 変更セット |
-| Ansible | YAML のプレイブック | 対象システム自身 | チェック モードの実行 |
+| Ansible | YAML のプレイブック | モジュールが対象システムと望ましい状態を照合 | `ansible-playbook --check`。モジュールの対応範囲に限られるシミュレーション |
+
+
+## 構成ロジックを試す
+
+このブラウザー演習はクラウド アカウントに接続せず、リソースも作成しません。再現可能なデプロイにつながる小さなスクリプト判断、環境入力、条件、算術、決定的な名前を確認します。出力はシミュレーションした plan の要約です。実際のワークフローでは、apply の前に Provider による検証と plan または what-if の確認が必要です。
+
+```oca-lab
+{
+  "id": "cloudplus-24-iac-plan-v1",
+  "type": "code",
+  "lang": "python",
+  "file": "plan_names.py",
+  "title": "再現可能なデプロイ計画を計算する",
+  "prompt": "production では基本ノード数を 2 倍にし、それ以外の環境では変更しない条件を完成させます。nodes の 1 からの名前を作り、個数と各名前を出力してください。production の期待出力は 6 ノード、ashgrove-prod-1 から ashgrove-prod-6 です。",
+  "trademark": "HashiCorp Terraform および Microsoft Azure Resource Manager ドキュメントに基づく構成シミュレーション演習です。Terraform は HashiCorp の商標です。Microsoft および Azure は Microsoft Corporation の商標です。OpenCert Academy はこれらの組織と提携していません。",
+  "hint": "if environment == \"prod\": の次の行をインデントして nodes = base_count * 2 とします。print(nodes) の後で index を使って range(1, nodes + 1) を反復し、接頭辞と environment と str(index) をハイフンでつないで出力します。",
+  "starter": "environment = \"prod\"\nbase_count = 3\nnodes = base_count\n# Apply the production rule here.\nprint(nodes)\n# Print each planned name here.\n",
+  "tests": [
+    {
+      "name": "環境ごとに条件分岐して台数を計算する",
+      "mustMatch": "if\\s+environment\\s*==\\s*[\\\"]prod[\\\"]\\s*:\\s*nodes\\s*=\\s*base_count\\s*\\*\\s*2",
+      "failMsg": "基本台数は 3 のまま、本番環境ではその 2 倍にする条件を加えます。"
+    },
+    {
+      "name": "各ノードの名前を規則に従って生成する",
+      "mustMatch": "for\\s+index\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*nodes\\s*\\+\\s*1\\s*\\)\\s*:\\s*print\\(",
+      "expectOutput": "6\nashgrove-prod-1\nashgrove-prod-2\nashgrove-prod-3\nashgrove-prod-4\nashgrove-prod-5\nashgrove-prod-6",
+      "failMsg": "台数を出力してから、1 から nodes まで反復し、名前を 1 行ずつ出力します。"
+    }
+  ]
+}
+```
+
+シミュレーション出力の成功が確認するのは、演習に示した算術と命名だけです。Provider がリソース定義を受理することや、アカウントにクォータがあることは確認しません。実際のデプロイでは、リソース型、リージョン、権限、ポリシー、容量、必要な承認を確認します。生成した plan を証拠として残し、適用前に実際のプレビューと意図した変更を比較してください。
 
 ## 状態: ツールが照合する台帳
 
 宣言的なツールは、自分が作った実オブジェクトがどれかを知る必要があります。Terraform はそれを状態ファイルに保ち、構成内のどのリソース インスタンスに、どのリモート オブジェクト (リソース ID) が属するかを記録します。操作の前に状態を実際の環境に対して更新し、その像を構成と比べて何を変えるか決めます。
 
-ファイルは JSON ドキュメントで、HashiCorp は手で編集しないよう警告し、基本的な変更には terraform state コマンドを指します。既定では構成の隣に terraform.tfstate としてバックアップ付きで置かれ、1 人なら問題ありませんがチームには危険です。チーム向けには HCP Terraform かリモート バックエンドを挙げ、状態を安全に保管してロック付きで共有するよう勧めます。また、そうした制御がないバージョン管理システムは、ファイルにシークレットが含まれうるため避けるよう警告します。
+ファイルは JSON ドキュメントで、HashiCorp は手で編集しないよう警告し、基本的な変更には terraform state コマンドを指します。既定では構成の隣に terraform.tfstate としてバックアップ付きで置かれ、1 人なら問題ありませんがチームには危険です。チームでは、HCP Terraform または、安全な共有アクセスとロックを構成したリモート バックエンドを使います。すべてのバックエンドに同じ機能があると仮定せず、その機能とアクセス制御を確認してください。状態ファイルにはシークレットが含まれる場合があるため、こうした保護なしにバージョン管理へ保存しないでください。
 
 これが、うまくいく作り直しと、ほぼうまくいく作り直しの違いです。Ashgrove のコンソールでの作り直しは、スケジュールの存在を記録するものがなかったためバックアップ スケジュールを失いました。状態ファイルとテンプレートは、リソースと、ツールがそれを所有しているという事実の両方を記録します。
 
@@ -88,6 +128,8 @@ Terraform の状態ファイルは属性値を保存し、その属性の一部�
 
 テンプレートのスクリプト ロジックは意図的に小さいものです。変数やパラメーターは環境ごとに異なる値を持ち、条件はサイズや数を選び、演算子は値を比べ、関数は文字列を変換して名前を作り、データ型は入力を正しく保ちます。
 
+次はロジック部分であり、そのままデプロイできる完全な構成ではありません。型付き入力、条件式、演算子、補間による名前の組み立て、再現可能な命名を示しています。実際のデプロイには、対象環境に存在する Provider とリソース型、および Provider 固有の必須プロパティが必要です。依存関係を宣言した後で `terraform validate` を実行すると、構成の構造を確認できます。構文検証に合格しても、選んだサイズ、権限、クォータ、可用性設定が要件を満たす証明にはなりません。
+
 ```hcl
 variable "environment" {
   type    = string
@@ -105,9 +147,8 @@ locals {
   nodes       = local.is_prod ? var.node_count * 2 : var.node_count
 }
 
-resource "cloud_compute_instance" "instrument" {
-  count = local.nodes
-  name  = "${local.name_prefix}-${count.index + 1}"
+output "planned_names" {
+  value = [for index in range(local.nodes) : "${local.name_prefix}-${index + 1}"]
 }
 ```
 
@@ -115,7 +156,7 @@ ARM テンプレートでの同じ考え方は、パラメーター、変数、�
 
 ## バージョン管理、テスト、監査証跡
 
-バージョン管理されたテンプレートは、ラボに変更履歴を与えます。誰がファイアウォール規則を、いつ変えたか、その前のファイルがどうだったかです。以前のバージョンのテンプレートは以前の環境の動く記述なので、ロールバック経路も与えます。CloudFormation のドキュメントはこの点を直接述べています。テキスト テンプレートの差分を追うことは、開発者がソース コードの変更を追うのと同じように、インフラの変更を追うことです。
+バージョン管理されたテンプレートは、ラボに変更履歴を与えます。誰がファイアウォール規則を、いつ変えたか、その前のファイルがどうだったかです。以前のテンプレートはロールバック案を作る助けになりますが、実環境がそのバージョンと今も一致することを証明せず、外部への副作用も元に戻しません。plan または変更セットを現在の環境と比較し、元に戻す操作を適用する前に、データとサービスの互換性を確認します。
 
 テストには 3 つの段階があります。構文とスキーマの検証は、デプロイ前に不正なファイルを捕まえます。本番以外のアカウントに対する plan や what-if の実行は、予期しない置き換え (ディスクを削除して作り直す変更など) を捕まえます。ポリシーのチェックとテンプレートのリンターは、必須タグやパブリック アクセス設定など、組織が強制する規則を捕まえます。ラボでは、パイプラインがすべての PR で検証と plan を実行し、マージされた変更だけが測定器アカウントに適用できます。
 

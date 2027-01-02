@@ -27,6 +27,18 @@ sources:
     expect:
       - "a catalog of security and privacy controls"
       - "supports organizations using the privacy controls"
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+    title: "SOC 2 Type 2 (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["operating effectively over a specified time period"]
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+    title: "ISO/IEC 27001 (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["formally specifies an information security management system"]
+  - url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-csa-star-attestation
+    title: "CSA STAR Attestation (Microsoft Learn)"
+    checked: 2027-01-02
+    expect: ["independent third-party assessments such as csa star attestation"]
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -101,14 +113,14 @@ That is the number that belongs in the erasure ticket. A lifecycle rule that exp
 
 Standards differ in who produces the evidence and what it covers. PCI DSS, published by the PCI Security Standards Council, is a baseline of technical and operational requirements written to protect payment account data. Its audience is any entity that stores, processes or transmits cardholder data, or that could affect the security of the environment holding it, which includes merchants, processors, acquirers, issuers and service providers.
 
-SOC 2 is a report from an independent accountant on a provider's controls against trust services criteria, for a stated period and a stated system. ISO/IEC 27001 is a management system standard, and a certificate from an accredited body says the provider's management system conforms. The Cloud Security Alliance is a not-for-profit that publishes the Cloud Controls Matrix, the consensus assessment questionnaire and the STAR registry, where providers list assessments; the registry holds more than 2,500 entries, and the level of each entry matters. NIST SP 800-53 is a catalog of controls that organizations select and tailor.
+SOC 2 Type 2 is a report from an independent CPA on a provider's controls against trust services criteria, for a stated period and a stated system. ISO/IEC 27001 is a management system standard, and a certificate from a certification body says the provider's management system conforms. The Cloud Security Alliance is a not-for-profit that publishes the Cloud Controls Matrix and the Consensus Assessments Initiative Questionnaire. Its STAR program has a Level 1 self-assessment and Level 2 third-party assessment paths, including certification or attestation. The public registry lists assessments, so check the specific entry and level. NIST SP 800-53 is a catalog of controls that organizations select and tailor.
 
 | Standard | What it is | Evidence produced | What it does not prove |
 |---|---|---|---|
-| PCI DSS | Requirements baseline for payment account data | Assessment by a qualified or internal assessor, plus external scans | That unrelated systems, or your own application code, are secure |
-| SOC 2 | Independent report on controls for a period | Report from an accountant, with scope and period stated | That the provider's other services, or your configuration, are covered |
-| ISO/IEC 27001 | Management system standard | Certificate from an accredited certification body | That a specific control works as you need it to |
-| CSA STAR | Registry listing with assessment levels | Self assessment or audit result published by the provider | Which level was reached unless you read the listing |
+| PCI DSS | Requirements baseline for payment account data | Assessment evidence, with external scans where required by the validation path | That unrelated systems, or your own application code, are secure |
+| SOC 2 Type 2 | Independent CPA report on service-organization controls for a stated period | Report from a CPA, with scope and period stated | That the provider's other services, or your configuration, are covered |
+| ISO/IEC 27001 | Management system standard | Certificate from a certification body | That a specific control works as you need it to |
+| CSA STAR | Cloud security assurance program with assessment levels | Level 1 self-assessment or Level 2 third-party assessment entry | That every listed service has the same assessment scope or level |
 | NIST SP 800-53 | Catalog of selectable controls | A tailored control baseline you can be assessed against | Certification by itself |
 
 NIST publishes crosswalks between SP 800-53 and ISO/IEC 27001:2022 and the NIST Cybersecurity Framework, and it cautions that such mappings are not always one to one and that equivalency should not be assumed. That caution is the right instinct for every row of the table. A mapping document is a starting point for a conversation with an auditor, never a substitute for the assessment the auditor asked for.

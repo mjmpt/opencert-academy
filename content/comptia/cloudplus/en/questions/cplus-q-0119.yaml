@@ -1,0 +1,41 @@
+id: cplus-q-0119
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Three universities jointly fund a cloud environment used only for shared research data. The arrangement is limited to those institutions, which have the same research security requirements. Each university keeps its separate campus network and connects to the shared environment."
+question: "Which deployment model best describes the shared environment?"
+options:
+  - id: a
+    text: "A private cloud dedicated to one university and its internal research teams."
+  - id: b
+    text: "A public cloud open for use by organizations outside the university group."
+  - id: c
+    text: "An on-premises deployment owned and operated separately by each university."
+  - id: d
+    text: "A community cloud shared by organizations with common requirements."
+answer: [d]
+explanation:
+  correct: "A community cloud is shared by a defined group of organizations with common requirements. The scenario states that the environment is jointly funded and restricted to the three universities."
+  wrong:
+    a: "A private cloud dedicated to one organization does not describe an environment jointly used by three universities."
+    b: "The environment is restricted to the named institutions, not open to the public or unrelated organizations."
+    c: "Each university maintains its campus network, but the shared research environment is a cloud deployment used jointly by the group."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+    checked: '2027-01-02'
+    expect:
+      - "this cloud model is composed of five essential characteristics, three service models, and four deployment models."
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "as cloud computing has grown in popularity, several different models and deployment strategies have emerged to help meet specific needs of different users."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

@@ -1,0 +1,44 @@
+id: cplus-q-0170
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cloud engineer discovers that an API access key was copied into a public issue tracker. The
+  key belongs to a deployment identity with broad permissions. The audit log shows no unfamiliar actions,
+  and the next release is scheduled in two hours.
+question: What is the best immediate response?
+options:
+- id: a
+  text: Remove the key from the visible issue and leave it active because the audit log has no unfamiliar
+    actions.
+- id: b
+  text: Add a network allowlist to the identity and wait for the next scheduled key rotation.
+- id: c
+  text: Disable the key, replace it through the approved process, update dependents, and review recent activity.
+- id: d
+  text: Rename the deployment identity and keep the same key so the pipeline configuration does not change.
+answer:
+- c
+explanation:
+  correct: Treat the exposed credential as compromised even without observed misuse. Revoke or disable
+    it, replace it safely, update dependent automation, and examine its activity.
+  wrong:
+    a: Removing visible text does not invalidate a credential that may already have been copied.
+    b: A network restriction can reduce exposure but does not neutralize the disclosed key or meet the
+      immediate containment need.
+    d: Renaming an identity leaves the exposed key usable and does not contain the credential risk.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "rotate the affected credential immediately"
+  - "remove secrets from your git history"
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

@@ -64,11 +64,11 @@ Traces answer "where in the path". One trace is a tree of spans, one span per ca
 
 For the 09:00 release, the three signals would have told three different parts of one story. The metric shows the 95th percentile checkout time rising at 09:02. The log shows a connection pool timeout at 09:03. The trace splits one slow purchase into 0.4 seconds at the edge, 0.2 seconds in authentication, 8.2 seconds in the payment call, and 0.2 seconds writing the order, which sums to the nine seconds the customer saw.
 
-## Instrument once and export to a backend
+## Instrument separately from the backend
 
-OpenTelemetry describes itself as a framework and toolkit for producing, collecting and exporting telemetry. It also states that it is not an observability backend: storage and visualization are left to other tools. That split is the useful part. Instrumentation is a decision you make once, in code or through an agent. The place where the data is stored is a decision you can change later, and during a migration the OpenTelemetry collector can receive data, process it, and export the same stream to two backends while you compare them.
+OpenTelemetry describes itself as a framework and toolkit for producing, collecting and exporting telemetry. It also states that it is not an observability backend: storage and visualization are left to other tools. This separation is useful. Instrumentation can be implemented in application code or through an agent, while the storage destination is a separate choice that can change later. During a migration, a collector can receive and process telemetry, then export it to the configured backends for comparison.
 
-The project's stated principles are that you own the data you generate and that one set of APIs and conventions covers every language. Its components run from a specification and the OpenTelemetry protocol to semantic conventions, language SDKs, automatic instrumentation that produces data without code changes, and the collector.
+OpenTelemetry components include a specification and protocol, semantic conventions, language SDKs, automatic instrumentation that can produce data without code changes, and the collector.
 
 | Signal | Question it answers | What drives cost | Typical retention | Example |
 |---|---|---|---|---|
@@ -91,13 +91,13 @@ Here is what the volume looks like for one checkout service. It writes a 600 byt
 bytes_per_day = line_bytes x requests_per_second x seconds_per_day
               = 600 x 50 x 86,400
               = 2,592,000,000 bytes
-              = 2.59 GB per day
+              = 2.592 GB per day (decimal GB)
 
-30_day_retention = 2.59 GB x 30 = 77.8 GB
+30_day_retention = 2.592 GB x 30 = 77.76 GB = 77.8 GB rounded
 
 debug_lines_removed (90 percent of lines):
-              2.59 GB x 0.10 = 0.259 GB per day
-              0.259 GB x 30 = 7.8 GB over 30 days
+              2.592 GB x 0.10 = 0.2592 GB per day
+              0.2592 GB x 30 = 7.776 GB = 7.8 GB rounded
 ```
 
 Two numbers come out of that block. Keeping everything for 30 days stores 77.8 GB of a service that emits one line per request. Filtering the 90 percent of lines that are debug output leaves 7.8 GB, and the error lines an operator actually reads are still there.

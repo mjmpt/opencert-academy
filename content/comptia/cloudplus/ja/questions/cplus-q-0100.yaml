@@ -18,22 +18,12 @@ options:
   text: "8 vCPU のクォータ増加を申請する、または 5 台を今デプロイして増加を待つ。"
 - id: d
   text: "6 台目のサーバーを同じリージョン内の別の可用性ゾーンに移動する。"
-answer:
-- c
-explanation:
-  correct: "8 vCPU のサーバー 6 台には 48 vCPU が必要で、40 vCPU のクォータより 8 多い数です。クォータはサブスクリプションとリージョン内のリソース数なので、対処は増加を申請するか、5 台にして 40 vCPU 以内にとどめることです。"
-  wrong:
-    a: "大きい VM ファミリはインスタンスごとのサイズを変えるだけで、vCPU の合計は変わりません。デプロイには 48 vCPU 以上が必要なままです。"
-    b: "API のレート上限は 1 秒あたりに届くリクエスト数を制御し、スロットリング エラーを生みます。リソース作成時のクォータ失敗ではありません。"
-    d: "可用性ゾーンは同じリージョンの vCPU クォータを共有するため、別のゾーンはサブスクリプションの容量を増やしません。"
-sources:
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: "Azure quotas overview (Microsoft Learn)"
-  checked: '2027-01-02'
-  expect:
-  - "assigned number of resources"
-  - "request quota increases"
+answer: []
+explanation: {"correct": "出題取り消し。この作業枠での完了を保証する選択肢はありません。既存の 5 台で 40 vCPU を使い切っています。6 台目には少なくとも 8 vCPU の追加を申請し、上限の変更と容量を確認してから再計画します。", "wrong": {"a": "各サーバーの vCPU を増やすと必要な総数も増えます。", "b": "API のレートとリージョンの vCPU 上限は別です。", "c": "5 台はすでに稼働しており、即時承認の保証もありません。", "d": "別のゾーンでもリージョン上限は共通です。"}}
+sources: [{"url": "https://learn.microsoft.com/en-us/azure/quotas/quotas-overview", "title": "Azure quotas overview (Microsoft Learn)", "checked": "2027-01-02", "expect": ["assigned number of resources", "request quota increases"]}, {"url": "https://learn.microsoft.com/en-us/azure/quotas/regional-quota-requests", "title": "Increase regional vCPU quotas (Microsoft Learn)", "checked": "2027-01-02", "expect": ["for each subscription, in each region"]}]
+saved_attempts_only: true
+withdrawn: true
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
 status: published

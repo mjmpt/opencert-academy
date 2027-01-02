@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A ticket at Bluewater Marine Supply says the new web server answers locally but buyers time out. The subnet network ACL has one inbound rule allowing TCP 443 from anywhere. The server security group allows 443 inbound and all outbound traffic."
+scenario: "A ticket at Bluewater Marine Supply says the new web server answers locally but buyers time out. A client's TCP connection uses source port 49152 and destination port 443. The subnet has a custom network ACL with an inbound rule allowing TCP 443 from any source, but no outbound rule allowing the server's reply to destination port 49152. The server security group allows inbound 443 and all outbound traffic."
 question: "What explains the timeouts?"
 options:
 - id: a
@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "Network ACLs are stateless and keep no record of earlier traffic. A rule allowing inbound 443 does not permit the reply, so an outbound rule for the ephemeral ports is required as well. The security group is stateful and already allows the return traffic."
+  correct: "Network ACLs are stateless and keep no record of earlier traffic. The custom ACL permits inbound 443 but has no outbound rule for the client's ephemeral destination port, so the response is denied. The security group is stateful and already permits return traffic, but it cannot override the subnet ACL."
   wrong:
     a: "Network ACLs are stateless and they attach to subnets, not to an interface. The interface level filter is the security group."
     b: "Security groups are the stateful control, and this one already allows all outbound traffic, so it cannot be the cause."
@@ -34,6 +34,6 @@ sources:
   - "each subnet in your vpc"
   - "associated with a network acl"
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Luna high AI technical review", date: "2027-01-02" }
+  second: { by: "Astra AI return path review", date: "2027-01-02" }
 status: published

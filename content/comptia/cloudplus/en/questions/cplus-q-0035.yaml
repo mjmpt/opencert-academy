@@ -27,11 +27,11 @@ explanation:
     b: "Translation converts text that is already in machine readable form into another language. Here the characters are pixels, so the first problem is reading, not translating."
     c: "A broker moves messages between devices and services. It carries the photo but does not extract the code from it."
 sources:
-- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
-  title: "What is Amazon Rekognition (AWS)"
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html
+  title: "Detecting text (Amazon Rekognition)"
   checked: '2027-01-02'
   expect:
-  - "detect objects, text, unsafe content"
+  - "convert the detected text into machine-readable text"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

@@ -15,29 +15,23 @@ options:
 - id: b
   text: "The control mapping spreadsheet aligned to a published framework."
 - id: c
-  text: "A SOC 2 report covering the service and the period in question."
+  text: "A Type 2 SOC 2 report covering the service and the period in question."
 - id: d
   text: "The vendor's marketing page that lists the certifications it holds."
 answer:
 - c
 explanation:
-  correct: "A SOC 2 report is produced by an independent accountant and describes a provider's controls against trust services criteria for a stated period and a stated system. That matches what the auditor asked for: an outside examination, a named period and a defined scope. The reader still has to check that the service in the contract is the system the report covers."
+  correct: "A Type 2 SOC 2 report is an independent examination of controls over a period, for the service organization's described system and the applicable trust services criteria. That matches the request for an outside examination over a stated period. The hospital must still confirm that the report's system description includes the service in its contract."
   wrong:
     a: "A self-assessment questionnaire is written by the vendor about the vendor. It is useful preparation, and a registry listing of one can be evidence of good faith, but nobody independent examined the answers."
-    b: "A mapping shows that two sets of controls correspond. NIST warns that a crosswalk is rarely an exact match and that equivalency should not be assumed from one, so a spreadsheet cannot stand in for an examination."
+    b: "A mapping spreadsheet can show how the vendor says its controls align to a framework, but it does not independently examine whether those controls operated as described."
     d: "A marketing page is a claim with no scope, period or examiner named. Certifications listed there may belong to a different part of the company or to a service the hospital does not buy."
 sources:
-- url: https://cloudsecurityalliance.org/
-  title: Cloud Security Alliance (CSA)
+- url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+  title: SOC 2 Type 2 (Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - publishing to csa's star registry
-  - building customer trust with star
-- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
-  title: Security and Privacy Controls for Information Systems (NIST SP 800-53 Rev. 5)
-  checked: '2027-01-02'
-  expect:
-  - supports organizations using the privacy controls
+  - operating effectively over a specified time period
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

@@ -265,22 +265,23 @@ type ExportResult struct {
 // staticQuestion is one practice question in a question file. The answer key
 // and objectives come from the English item, the text from the translation.
 type staticQuestion struct {
-	ID       string            `json:"id"`
-	Domain   string            `json:"d"`
-	Obj      string            `json:"o"`
-	OIDs     []string          `json:"oids"`
-	Multi    bool              `json:"m,omitempty"`
-	Fill     bool              `json:"f,omitempty"`
-	FoldCase bool              `json:"fc,omitempty"`
-	Accept   []string          `json:"acc,omitempty"`
-	Lang     string            `json:"lang"`
-	Scenario string            `json:"s,omitempty"`
-	Question string            `json:"q"`
-	Options  [][2]string       `json:"opts"`
-	Answer   []string          `json:"a"`
-	Correct  string            `json:"ec"`
-	Wrong    map[string]string `json:"ew,omitempty"`
-	Sources  [][2]string       `json:"src,omitempty"`
+	ID        string            `json:"id"`
+	Domain    string            `json:"d"`
+	Obj       string            `json:"o"`
+	OIDs      []string          `json:"oids"`
+	Multi     bool              `json:"m,omitempty"`
+	Fill      bool              `json:"f,omitempty"`
+	FoldCase  bool              `json:"fc,omitempty"`
+	Accept    []string          `json:"acc,omitempty"`
+	Lang      string            `json:"lang"`
+	Scenario  string            `json:"s,omitempty"`
+	Question  string            `json:"q"`
+	Options   [][2]string       `json:"opts"`
+	Answer    []string          `json:"a"`
+	Withdrawn bool              `json:"w,omitempty"`
+	Correct   string            `json:"ec"`
+	Wrong     map[string]string `json:"ew,omitempty"`
+	Sources   [][2]string       `json:"src,omitempty"`
 }
 
 type staticDomain struct {
@@ -591,7 +592,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 					continue
 				}
 				sq := staticQuestion{ID: q.ID, OIDs: q.ObjectiveIDs, Multi: q.Multi(), Fill: q.Fill(), FoldCase: q.FoldCase, Accept: q.Accept, Lang: lq.Lang,
-					Scenario: lq.Scenario, Question: lq.Question, Answer: q.Answer,
+					Scenario: lq.Scenario, Question: lq.Question, Answer: q.Answer, Withdrawn: q.Withdrawn,
 					Correct: lq.Explanation.Correct, Wrong: lq.Explanation.Wrong}
 				if len(q.ObjectiveIDs) > 0 {
 					sq.Domain = s.lib.DomainOf(q.ObjectiveIDs[0])

@@ -1,0 +1,46 @@
+id: cplus-q-0144
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  ドキュメント処理サービスには、不規則なアップロードの集中があります。各集中時、ワーカーは
+  ストレージ読み取りを待つ時間が長く、CPU は低いままでも処理待ちキューが目標を超えて増えます。
+  チームは CPU やカレンダーの予定に頼らず、滞留量に応じて容量を増やしたいと考えています。
+question: >-
+  チームが設定すべきスケーリング シグナルはどれですか？
+options:
+  - id: a
+    text: "CPU 使用率が上昇した後でのみワーカーを追加する、CPU しきい値。"
+  - id: b
+    text: "キューが目標を超えたらワーカーを増やす。"
+  - id: c
+    text: "毎週決まった時刻に同じ数のワーカーを追加する、週次スケジュール。"
+  - id: d
+    text: "利用者から処理遅延の報告を受けてから実行する、手動アクション。"
+answer: [b]
+explanation:
+  correct: "キュー深度はワーカーが処理する待機中の作業量を測ります。このシグナルに基づくトリガー ルールなら、ストレージ待ちで CPU が低くても、滞留量が目標を超えた時点で容量を追加できます。上限を設定し、追加ワーカーがストレージにアクセスできることも確認します。"
+  wrong:
+    a: "このワークロードでは、ワーカーがストレージを待っている間の滞留量を CPU が示しません。キューが増えても、CPU はしきい値未満のままの場合があります。"
+    c: "固定スケジュールは不規則なアップロード集中に合わず、キューがないときにも容量を追加する可能性があります。"
+    d: "手動対応は影響の報告後に行われ、増加するキューに一貫して反応できません。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "scale your application based on metrics like cpu usage, queue length"
+      - "metric-based"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

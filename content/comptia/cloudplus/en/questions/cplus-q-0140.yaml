@@ -1,0 +1,47 @@
+id: cplus-q-0140
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A checkout API has 6 instances. At 10:00, CPU reaches 82% and the autoscaler
+  adds 2 instances. At 10:04, CPU is 38%, but the group still has 8 instances.
+  The activity log shows only an increase action. The service owner asks why the
+  group did not return to 6.
+question: >-
+  What should the operator verify first?
+options:
+  - id: a
+    text: "Whether the load balancer target group marks every instance healthy and serving requests."
+  - id: b
+    text: "Whether a scale-in rule and its threshold are configured for this metric."
+  - id: c
+    text: "Whether the instance image contains the current application build."
+  - id: d
+    text: "Whether the autoscaler can add two more instances during a later spike."
+answer: [b]
+explanation:
+  correct: "The log records a scale-out action only. A low CPU reading does not itself prove a scale-in action is configured. Check the scale-in rule, metric, threshold, and minimum size."
+  wrong:
+    a: "Load-balancer membership can affect traffic delivery, but it does not explain why no decrease action appears in the scaling log."
+    c: "An image version can affect application behavior, but the evidence points to a missing or unmet scale-in condition."
+    d: "Additional scale-out capacity concerns a later increase, not removal of the two instances already added."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    title: "Autoscale overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "autoscale scales out if any of the rules are met"
+      - "when the conditions in the rules are met"
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "several ways for you to scale your auto scaling groups"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

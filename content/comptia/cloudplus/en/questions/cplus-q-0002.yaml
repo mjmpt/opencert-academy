@@ -11,7 +11,7 @@ scenario: "An internal audit at Copperfield Bank samples a virtual machine runni
 question: "Under infrastructure as a service, which task stays with the customer?"
 options:
 - id: a
-  text: "Patching the guest operating system on each virtual machine."
+  text: Patching each virtual machine's guest operating system.
 - id: b
   text: "Maintaining the physical hosts that run the hypervisor."
 - id: c

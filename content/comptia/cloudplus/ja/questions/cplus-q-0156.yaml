@@ -1,0 +1,39 @@
+id: cplus-q-0156
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Aster Foods は、社内 ID プロバイダーを通じてクラウド コンソールへのアクセスをフェデレーションしています。デプロイ担当者は正常にサインインし、テスト リソースを読み取れますが、本番サービスを更新する API 呼び出しは AccessDenied になります。監査イベントには想定どおりのフェデレーション ロールが記録され、そのポリシーには読み取りアクションはありますが、更新アクションはありません。"
+question: "クラウド管理者が最初に確認すべきことは何ですか？"
+options:
+- id: a
+  text: "ID プロバイダー自体を交換する。サインイン成功だけではフェデレーション設定が正しいとは限らない。"
+- id: b
+  text: "要求された API アクションを、ロールの実効権限と承認済みデプロイ作業に照らして確認する。"
+- id: c
+  text: "担当者用のローカル管理者アカウントを作成し、それで本番更新を実行する。"
+- id: d
+  text: "デプロイが終わるまで監査ログを無効にしてから、同じフェデレーション要求を再試行する。"
+answer:
+- b
+explanation:
+  correct: "認証は成功し、イベントには想定したロールが記録されています。確認できた権限には読み取りアクションがあり、要求された更新アクションがありません。要求、ロールの実効権限、承認済み作業を比較し、必要な場合だけ最小権限の変更を承認手順に沿って行います。"
+  wrong:
+    a: "サインイン成功と想定したロールのイベントは、フェデレーション障害を示していません。証拠が示すのは認可アクションの不足です。"
+    c: "ローカル管理者アカウントは意図されたアクセス経路を迂回し、デプロイ作業に必要な範囲を超える権限を与えます。"
+    d: "監査ログを無効にすると有用な証拠が失われ、不足している権限も追加されません。"
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: "Security best practices in IAM (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "apply least-privilege permissions"
+  - "use iam access analyzer to validate your iam policies"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

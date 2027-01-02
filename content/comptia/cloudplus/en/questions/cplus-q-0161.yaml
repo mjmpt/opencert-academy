@@ -1,0 +1,39 @@
+id: cplus-q-0161
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance team must retain cloud control-plane activity for 400 days under its audit schedule. An administrator searches the provider's built-in event history and finds the expected records, but the interface exposes management events from only the past 90 days. The account has no configured export or separate archive for those events."
+question: "What should the team do to meet the stated retention period?"
+options:
+- id: a
+  text: "Increase the event-history page size so that older records become visible."
+- id: b
+  text: "Export the events to a durable archive and verify its retention meets the 400-day requirement."
+- id: c
+  text: "Rely on the current event-history view and save screenshots during the annual audit."
+- id: d
+  text: "Copy the latest 90 days of events into the archive and assume the earlier period is covered."
+answer:
+- b
+explanation:
+  correct: "The provider's event history exposes only the past 90 days, which is shorter than the stated 400-day retention period. Configure a supported export and durable archive, set and verify the required retention, and address the existing gap separately."
+  wrong:
+    a: "Page size changes how many visible records appear at once, not the age range retained in event history."
+    c: "Screenshots during an annual audit do not preserve a continuous 400-day event record."
+    d: "Archiving the available 90 days does not supply events from the earlier portion of the required period."
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "event history provides a viewable, searchable, downloadable, and immutable record of the past 90 days"
+  - "cloudtrail provides three ways to record events"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

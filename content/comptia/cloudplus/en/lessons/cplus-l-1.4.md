@@ -29,13 +29,38 @@ sources:
       - "minimum storage duration"
       - "99.999999999% annual durability"
       - "low-cost, highly durable storage service"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "deliver a consistent baseline throughput performance of 125 mib/s"
+      - "maximum of 2,000 mib/s"
+      - "can provision additional iops"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "volume throughput up to 4,000 mib/s"
+      - "provisioned iops up to 256,000"
+      - "nitro-based instances"
+  - url: https://aws.amazon.com/s3/pricing/
+    title: "Amazon S3 pricing and minimum storage durations (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "S3 Glacier Deep Archive"
+      - "180 days"
   - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
     title: "Amazon EBS volume types (AWS)"
     checked: 2027-01-02
     expect:
-      - "optimized for transactional workloads"
-      - "throughput optimized hdd and cold hdd"
-      - "pay for iops and throughput separately"
+      - "99.99999999% (10 nines)"
+      - "99.9999% (6 nines)"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "synchronously replicates your data across two availability zones"
+      - "two availability zones in the same aws region"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -75,7 +100,7 @@ Google Cloud Storage uses the same shape with different names and durations. Sta
 | Hot | S3 Standard | Standard | None | No fee |
 | Warm | S3 Standard-IA | Nearline | 30 days | Fee |
 | Cold | Glacier Instant Retrieval | Coldline | 90 days | Fee |
-| Archive | S3 Glacier Deep Archive | Archive | 365 days | Fee; S3 needs a restore first |
+| Archive | S3 Glacier Deep Archive | Archive | 180 days for Deep Archive, 365 days for Google Archive | Fee; S3 needs a restore first |
 
 Whatever the provider calls the tier, read three columns before you move data: the per-gigabyte rate, the retrieval charge, and the minimum duration.
 
@@ -83,7 +108,7 @@ Whatever the provider calls the tier, read three columns before you move data: t
 
 Disk type is a performance decision before it is a cost decision. AWS says SSD volumes suit transactional workloads with frequent small reads and writes, where IOPS is the measure that matters. HDD volumes suit large streaming workloads, where throughput is the measure that matters.
 
-General purpose SSD gp3 offers up to 16,000 IOPS and 250 MiB/s per volume, with sizes from 1 GiB to 16 TiB. Provisioned IOPS SSD io2 reaches 64,000 IOPS and 1,000 MiB/s, with an average latency under 500 microseconds for 16 KiB operations, and carries 99.999% durability against the 99.8% to 99.9% of the general purpose and HDD families. On the HDD side, Throughput Optimized HDD (st1) reaches 500 IOPS at 1 MiB per I/O and 500 MiB/s, while Cold HDD (sc1) reaches 250 IOPS and 250 MiB/s.
+General purpose SSD gp3 provides a baseline of 3,000 IOPS and 125 MiB/s, with provisioned performance that can be scaled separately from volume size. Current AWS documentation lists ceilings of 80,000 IOPS and 2,000 MiB/s per volume, subject to the volume's IOPS-to-throughput ratio and the attached instance's limits. Provisioned IOPS SSD io2 is for workloads that need more consistent, low-latency I/O. AWS lists up to 256,000 IOPS and 4,000 MiB/s for io2 Block Express on eligible Nitro-based instances. The instance can impose a lower effective limit. The older 64,000 IOPS and 1,000 MiB/s figures do not describe the current maximum for eligible io2 Block Express volumes. Check the current volume and instance tables before sizing.
 
 The pattern is easy to remember once you see it: HDDs are measured with a 1 MiB I/O size because they are built to move large blocks sequentially, and SSDs are measured with 16 KiB I/O because they are built for many small random operations.
 
@@ -100,7 +125,7 @@ st1 at 500 IOPS, 1 MiB per I/O
 throughput = 500 x 1 MiB = 500 MiB/s       (the st1 cap)
 ```
 
-A gp3 volume at its maximum IOPS already saturates its 250 MiB/s throughput cap, so a workload asking for 300 MiB/s cannot be served by raising IOPS on gp3. It needs io2, which lists 1,000 MiB/s, or it needs the data split across volumes. This is the most common sizing mistake in storage tickets: someone doubles IOPS and measures no change because throughput was the limit.
+The same calculation helps separate a workload's request pattern from the provider's limit. At 16,000 IOPS with 16 KiB per I/O, the arithmetic yields 250 MiB/s. That result is below gp3's current 2,000 MiB/s per-volume ceiling. A 300 MiB/s requirement therefore is not ruled out by the gp3 volume ceiling alone. Check the provisioned IOPS-to-throughput ratio and the attached instance's EBS bandwidth before selecting a volume. Raising IOPS does not help if an instance-level throughput cap is already binding.
 
 The same arithmetic applies to objects. A lab that uploads 100,000 small thumbnail files of about 60 KB each stores roughly 5.7 GiB of data, but on an infrequent access class every object is billed at the 128 KB minimum:
 
@@ -117,7 +142,7 @@ Durability and availability are different promises. Durability is the chance the
 
 Azure Storage takes a different route. The platform stores multiple copies of your data, and you can choose to replicate it across datacenters or geographic regions. The redundancy option belongs to the storage account, so a design that needs regional copies has to plan the account layout early.
 
-Block volumes sit at the other end of the durability range, because they are tied to a single location. EBS lists 99.8% to 99.9% durability for general purpose SSD and HDD types, which is an annual failure rate of 0.1% to 0.2%, and 99.999% for io2. Multi-AZ volumes raise that to 99.9999% for gp3 and ten nines for io2, at the cost of a synchronous write to a standby zone. Snapshots and object replication remain the answer for anything that must survive the loss of a region.
+EBS documents separate durability targets for single-AZ and Multi-AZ volumes. Single-AZ io2 volumes are designed for 99.999% durability; other single-AZ volume types are designed for 99.8% to 99.9%. Multi-AZ gp3 volumes are designed for 99.9999%, and Multi-AZ io2 volumes for 99.99999999%. Multi-AZ is an explicit volume configuration that synchronously replicates to a standby in a second Availability Zone. It is not a property of every gp3 or io2 volume. Check the volume type and configuration before using these figures. Snapshots and object replication remain separate options for recovery across Regions.
 
 ## Moving data between tiers without breaking lookups
 

@@ -20,6 +20,12 @@ sources:
     expect:
       - "stores recovery points : store backup data in a secured vault, which maintains recovery points."
       - "centralized monitoring and management : azure backup provides built-in monitoring and alerting capabilities in a recovery services vault."
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-create-rs-vault
+    title: "Create and configure Recovery Services vaults (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "if you use azure as a primary backup storage endpoint, continue to use the default geo-redundant storage (grs)"
+      - "if you don't use azure as a primary backup storage endpoint, choose locally redundant storage (lrs) to reduce storage costs."
   - url: https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction
     title: "About Azure VM backup (Microsoft Learn)"
     checked: 2027-01-02
@@ -40,7 +46,7 @@ status: published
 
 :::brief Northgate University Lab dataset loss
 
-A research assistant at Northgate University Lab runs a cleanup script against the wrong directory at 14:00 on a Friday and deletes four years of instrument readings. The lab backs up on Sunday nights and nightly after that, so the files exist. The restore starts at 15:00 and finishes at 00:10 the next morning, because it has to replay a full backup and five incrementals in sequence. The department has a four hour recovery target in its grant agreement, and the readings from Friday morning are gone in any case. The review asks two questions: what did the schedule promise, and when did anyone last restore from it?
+A research assistant at Northgate University Lab runs a cleanup script against the wrong directory at 14:00 on a Friday and deletes four years of instrument readings. The last successful nightly backup finished at 02:00 that morning. The restore response starts at 15:00 and completes at 00:10 the next day after replaying a full backup and five incrementals. The department's grant agreement sets an RTO of four hours, measured from the 14:00 incident, not from the later start of the restore. The review asks two questions: how far did the recovery miss its target, and when did anyone last restore from this chain?
 
 :::
 
@@ -72,26 +78,79 @@ differential scheme (Mon 40, Tue 80, Wed 120, Thu 160, Fri 200):
 extra cost of the differential scheme = 1,400 minus 1,000 = 400 GB
 ```
 
-The differential scheme stores 400 GB more in that week. In exchange, the Friday restore reads two objects instead of six, which is the difference between a restore that finished at 00:10 and one that meets a four hour target.
+The differential scheme stores 400 GB more in that week. In exchange, the Friday restore reads two objects instead of six. In the measured example, that reduces restore work from 9 hours 10 minutes to 3 hours 20 minutes. With the one-hour response delay, total outage is still 4 hours 20 minutes, so the four-hour RTO remains unmet.
 
 ## RPO picks the schedule, RTO picks the recovery method
 
-Two terms carry most of the decision. The recovery point objective is the volume of data loss a business can accept, expressed as time. The recovery time objective is the longest acceptable outage between the failure and restored operations. The first one sets how often you must protect the data. The second one sets how you must be able to restore it.
+Two terms carry most of the decision. The recovery point objective is the volume of data loss a business can accept, expressed as time. The recovery time objective is the longest acceptable time from an incident until business operations are restored. The first target sets how often you must protect the data. The second sets the deadline the recovery plan must meet. Recovery design and restore testing show whether the selected method can meet that deadline.
 
 ```text
 instrument_table:
   measured_data_set        = 800 GB
   current_schedule         = full Sunday 02:00, incremental 02:00 daily
-  measured_restore_friday  = 9 h 10 min  (6 objects: full + 5 incrementals)
+  incident_time           = Friday 14:00
+  restore_response_start  = Friday 15:00
+  restore_complete        = Saturday 00:10
+  response_delay          = 1 h
+  measured_restore        = 9 h 10 min (15:00 to 00:10)
+  total_outage             = 10 h 10 min (14:00 to 00:10)
   rto                      = 4 h
-  gap                      = 9 h 10 min minus 4 h = 5 h 10 min over target
+  over_target              = 10 h 10 min minus 4 h = 6 h 10 min
 
-  rpo                      = 1 h for instrument results
-  worst_case_loss          = 24 h  (one nightly run)
-  shortfall                = 24 h / 1 h = 24 times the allowed loss
+  last_successful_backup  = Friday 02:00
+  rpo_target               = 1 h
+  data_age_at_incident     = 12 h
+  rpo_overrun              = 12 h minus 1 h = 11 h
 ```
 
-Both numbers fail, and they fail for different reasons. The restore chain is too long for the four hour target, which the differential scheme addresses by cutting six objects to two. The nightly schedule cannot meet a one hour RPO whatever the backup type is, because one run a day leaves up to a day unprotected. Meeting that requirement needs transaction log backups at a shorter interval or replication of the data as it changes.
+The restore chain misses the RTO by 6 hours 10 minutes when the clock starts at the incident. The measured restore itself takes 9 hours 10 minutes, but that is not the whole outage because response begins one hour after the deletion. The last successful backup is 12 hours old at the incident, so it also misses the one-hour RPO by 11 hours. The differential scheme shortens the chain, but it does not repair the response delay or change how often data is protected.
+
+```oca-lab
+{
+  "id": "cplus-l-3.3-recovery-timeline",
+  "type": "branch",
+  "title": "Measure the recovery timeline",
+  "prompt": "Separate response delay from restore time, then compare the incident timeline with the RTO.",
+  "start": "timeline",
+  "nodes": {
+    "timeline": {
+      "prompt": "An incident starts Friday at 14:00. Restore response begins at 15:00 and completes Saturday at 00:10. The RTO is 4 hours from incident start. How should the result be recorded?",
+      "choices": [
+        {
+          "label": "Restore duration is 9 hours 10 minutes; total outage is 10 hours 10 minutes, exceeding RTO by 6 hours 10 minutes.",
+          "next": "improve",
+          "verdict": "best",
+          "outcome": "The response delay and restore duration are both counted.",
+          "explain": "15:00 to 00:10 is 9 hours 10 minutes. The incident began at 14:00, so the total outage is 10 hours 10 minutes, 6 hours 10 minutes beyond the four-hour target."
+        },
+        {
+          "label": "The RTO is met because the restore takes 9 hours 10 minutes after the recovery team starts work.",
+          "verdict": "avoid",
+          "outcome": "The elapsed time is compared with the wrong start point.",
+          "explain": "The RTO clock starts at the incident, not at the later restore start. The actual elapsed outage is 10 hours 10 minutes."
+        }
+      ]
+    },
+    "improve": {
+      "prompt": "A tested differential chain reduces restore work to 3 hours 20 minutes, but response still begins one hour after the incident. The RTO remains 4 hours from incident start. What follows?",
+      "choices": [
+        {
+          "label": "Total outage is 4 hours 20 minutes, still 20 minutes over target; reduce response delay or restore duration and retest.",
+          "verdict": "best",
+          "outcome": "The revised method is closer but still fails the RTO.",
+          "explain": "One hour of response delay plus 3 hours 20 minutes of restore time equals 4 hours 20 minutes. The plan needs at least 20 minutes of improvement and a measured retest."
+        },
+        {
+          "label": "The RTO is met because the differential restore alone finishes in 3 hours 20 minutes.",
+          "verdict": "avoid",
+          "outcome": "The response time is omitted from the outage measurement.",
+          "explain": "The target starts when the incident begins. The one-hour delay counts, making total outage 4 hours 20 minutes."
+        }
+      ]
+    }
+  }
+}
+```
 
 Schedules and retention belong in a policy: Azure Backup defines them in a backup policy, and AWS Backup applies backup plans by tag, so a resource added on a Thursday is covered on Friday.
 
@@ -99,7 +158,7 @@ Schedules and retention belong in a policy: Azure Backup defines them in a backu
 
 A backup on the same array as the production data is a copy, not a backup. The architecture page in the source set draws the same line: a backup is a copy stored separately from the primary system, so that loss or corruption on the primary does not take it with it. In cloud terms that means a separate storage account or vault, usually in a separate region.
 
-Replication choices decide how far away the copy is. Azure Backup offers more than one replication type: local redundancy keeps three copies inside one storage scale unit in a single datacenter, while geo-redundant storage is the default and recommended option and sends the data to a second region that may be hundreds of miles distant. AWS Backup can copy a backup to other regions on demand or as part of a scheduled plan, and supports cross-account management so one policy covers every account in an organization.
+Replication choices decide how far away the copy is. Azure Backup offers several vault redundancy options. When Azure is the primary backup storage endpoint, the documented default is geo-redundant storage (GRS). If Azure is not the primary endpoint, Microsoft recommends locally redundant storage (LRS) to reduce storage cost. If the requirement is data availability without downtime in a region while guaranteeing data residency, the vault can use zone-redundant storage (ZRS). Choose the option against the recovery scope and residency requirement, rather than treating GRS as the default for every deployment. AWS Backup can copy a backup to other regions on demand or as part of a scheduled plan, and supports cross-account management so one policy covers every account in an organization.
 
 Distance is not the only threat. A compromised administrator credential can delete backups reachable from the same account. Two controls address that. AWS Backup marks the content of each backup as immutable and offers vault lock, which prevents anyone, including the account owner, from deleting a backup or shortening its retention period, in a write-once-read-many model. Azure Backup provides soft delete, which keeps deleted backup data for a set window, and immutable backup, which locks recovery points against modification or deletion. Put the vault in a separate account or subscription with its own access list, and the credential that deletes production data no longer reaches the copy.
 
@@ -123,7 +182,7 @@ Recovery options decide what the test exercises. In-place recovery writes the ba
 
 :::exam-lens Type, chain, then target
 
-This objective turns on matching a backup type to a recovery requirement rather than ranking the types. Decide from the chain: a full backup restores alone, a differential needs the last full, and an incremental needs the full plus every increment since it. Then apply the targets: RPO sets how often you back up, RTO sets how many objects a restore may read. The common wrong turn is answering that incremental backups restore faster than differentials, or that a differential resets after each run; it resets only after a full. A second wrong turn is treating a snapshot in the same region as a complete answer, when the vault copy is what survives deletion.
+This objective turns on matching a backup type to a recovery requirement rather than ranking the types. Decide from the chain: a full backup restores alone, a differential needs the last full, and an incremental needs the full plus every increment since it. The recovery time objective is the deadline from incident to restored operations. It does not set a fixed number of objects in a restore chain. The chain is one factor that affects whether the tested recovery can meet the deadline. The common wrong turn is answering that incremental backups restore faster than differentials, or that a differential resets after each run; it resets only after a full. A second wrong turn is treating a snapshot in the same region as a complete answer, when the vault copy is what survives deletion.
 
 :::
 
@@ -135,6 +194,6 @@ A team stores backups in a vault inside the same subscription as production, wit
 
 ## Back to the lab dataset
 
-The lab moves to a differential scheme on weekdays, which cuts the Friday restore to two objects and brings the measured time to 3 hours 20 minutes, inside the four hour target. The instrument results table gets transaction log backups at a shorter interval so the worst case loss falls inside the one hour objective, and the rest of the share stays on the nightly schedule.
+The lab moves to a differential scheme on weekdays, and a tested restore now takes 3 hours 20 minutes. The team still waits one hour after the incident before starting recovery. Total outage is therefore 4 hours 20 minutes, 20 minutes beyond the four-hour RTO. They must shorten the response delay or the restore and retest. The instrument results table also gets transaction log backups at a shorter interval so the worst case loss falls inside the one-hour RPO. The rest of the share stays on the nightly schedule.
 
 Two things are written into the grant report. The first is a restore test on the first Tuesday of each quarter, with the elapsed time and the checksum result recorded. The second is a note that the Friday morning readings were never recoverable, because no backup type restores a change that was never captured.

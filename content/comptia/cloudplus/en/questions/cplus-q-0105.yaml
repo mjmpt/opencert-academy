@@ -7,32 +7,38 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Bayside Dental Group uses a cloud identity provider that requires signed tokens valid for five minutes. At 08:00, clinicians at one clinic cannot sign in, and the error says the token is not yet valid. Application logs from that clinic show timestamps 11 minutes behind the identity provider, while other clinics sign in normally. The clinic's servers use an internal time source that was changed during a firewall migration."
+scenario: "Bayside Dental Group uses a cloud identity provider that issues signed JWTs with a not-before time of 08:00 UTC and a five-minute validity window. At 08:00 UTC, clinicians at one clinic cannot sign in because the clinic's application validator says the token is not yet valid. Its logs show the validator's clock at 07:49 UTC, 11 minutes behind the issuer; other clinics sign in normally. The clinic's servers use an internal time source changed during a firewall migration."
 question: "Which service should the team restore first?"
 options:
 - id: a
   text: "The NTP time synchronization for the clinic's servers."
 - id: b
-  text: "The DNS zone for the identity provider, because names fail to resolve."
+  text: "Flush the identity provider's DNS cache because the clinic may have a stale address."
 - id: c
   text: "The DHCP scope for the clinic, because leases carry the wrong time."
 - id: d
-  text: "The HTTP load balancer, because 502 responses are being logged."
+  text: "Reconfigure the HTTP load balancer's health probe because it may mark the clinic service unhealthy."
 answer:
 - a
 explanation:
-  correct: "NTP keeps system clocks synchronized across hosts. An 11-minute offset makes a freshly issued five-minute token appear to be from the future, so the identity provider rejects it. Restoring time synchronization is the first fix; DNS and DHCP are working because the clients reach the identity provider."
+  correct: "NTP keeps host clocks synchronized. The issuer sets the token's not-before claim to 08:00 UTC, but the clinic validator's clock reads 07:49 UTC. The validator therefore compares the claim with a clock that is 11 minutes behind. Restore the clinic servers' time source and verify their offset before retesting. The evidence points to the validator's time configuration, not to an issuer delay."
   wrong:
-    b: "A DNS failure would stop the client from finding the provider, not produce a token validity error with a clock offset visible in the logs."
+    b: "The scenario identifies a token time-validity failure and an 11-minute clock offset at the validator, not a DNS resolution fault."
     c: "DHCP assigns addresses and options, not the running system clock; the servers keep time through NTP."
     d: "A load balancer fault would produce connection or gateway errors, and the reported error is a token validity failure with skewed timestamps."
 sources:
-- url: https://www.rfc-editor.org/rfc/rfc5905
-  title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
-  checked: '2027-01-02'
-  expect:
-  - "synchronize computer clocks"
-  - "primary servers are assigned stratum one"
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: '2027-01-02'
+    expect:
+    - "synchronize computer clocks"
+    - "primary servers are assigned stratum one"
+  - url: https://www.rfc-editor.org/rfc/rfc7519
+    title: "RFC 7519, JSON Web Token (JWT) (IETF)"
+    checked: '2027-01-02'
+    expect:
+    - "claim identifies the time before which the jwt must not be accepted"
+    - "if any of the listed steps fail, then the jwt must be rejected"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

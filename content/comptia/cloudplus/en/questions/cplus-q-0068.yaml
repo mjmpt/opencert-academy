@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Raise the scan frequency in the production subscription from weekly to daily."
 - id: b
-  text: "Build the target list from an inventory of every subscription the company owns, then scan all of them."
+  text: "Build the target list from an inventory of all company subscriptions, then scan each listed scope."
 - id: c
   text: "Replace the authenticated agent scan with a network scan that probes open ports from outside."
 - id: d
@@ -24,7 +24,7 @@ explanation:
   correct: "Scope is decided before any finding exists, and a target list drawn from one account or one tag can only find what it reaches. The CIS Controls ask for a plan that keeps assessing and tracking weaknesses on every enterprise asset, so the list has to come from an inventory of what the company owns. Adding the missing subscription to the inventory fixes the cause rather than this month's symptom."
   wrong:
     a: "Scanning the same hosts more often finds nothing new. The untested subscription stays outside the target list, so its server remains invisible however often production is scanned."
-    c: "A scan without a login reads banners and open ports. It would see the web server but miss most library versions, and it does nothing about the subscription nobody added to the target list."
+    c: "A network scan may identify reachable services, but changing scan method does not add the missing subscription to the target list or close the inventory gap."
     d: "A quarterly manual scan depends on one team remembering to run it and send the output. It breaks the cadence, has no owner in security, and leaves the target list exactly as incomplete as it is today."
 sources:
 - url: https://www.cisecurity.org/controls/cis-controls-list

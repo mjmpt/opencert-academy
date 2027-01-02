@@ -1,0 +1,37 @@
+id: cplus-q-0178
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "Eastmere Labs が worker VM を新しい segment に移しました。VM は VLAN 44 の tag を付けた frame を送りますが、共有 hypervisor uplink の trunk list には VLAN 10 と 30 だけがあります。switch counter では VLAN 44 の tagged frame が uplink で破棄され、VLAN 30 の peer は service に到達します。network plan では worker は VLAN 44 に割り当てられています。"
+question: "共有 uplink の設計を保ちながら、switch の証拠に合う変更はどれですか？"
+options:
+  - id: a
+    text: "uplink VLAN list は変えずに、worker subnet prefix を cloud route table に追加する。"
+  - id: b
+    text: "worker が許可済み VLAN 30 に対応する address を受け取るよう、DNS resolver を置き換える。"
+  - id: c
+    text: "共有 uplink を VLAN 44 の access mode にし、現在の tagged network 対応を取り除く。"
+  - id: d
+    text: "trunk の allowed list に VLAN 44 を追加し、discard counter を確認する。"
+answer: [d]
+explanation:
+  correct: "VM は計画どおり VLAN 44 の tag を送り、共有 trunk は VLAN 10 と 30 だけを許可し、VLAN 44 の frame を破棄しています。必要な VLAN を trunk list に加え、counter と接続を再確認します。"
+  wrong:
+    a: "route table はローカル switching の上位で処理されます。VLAN tag が除外された frame を trunk に受け入れさせることはできません。"
+    b: "worker はすでに計画上の VLAN 44 に割り当てられています。名前解決を変えても、その tag に対する switch の破棄は直りません。"
+    c: "access port は単一の untagged VLAN を運び、共有 trunk が他の tagged network を扱う機能を失わせます。trunk mode を保ち、必要な VLAN を許可します。"
+sources:
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html
+    title: "Configure VLAN Trunking (Cisco)"
+    checked: '2027-01-02'
+    expect:
+      - "ethernet trunks carry the traffic of multiple vlans over a single link"
+      - "preventing traffic from those vlans from passing over the trunk"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

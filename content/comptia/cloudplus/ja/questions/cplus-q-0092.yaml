@@ -11,9 +11,9 @@ scenario: "Fenwick Rail は時刻表のサービスを GitLab で管理してい
 question: "このリポジトリでパイプラインを定義するファイルはどれですか？"
 options:
 - id: a
-  text: "リポジトリのルートにある .gitlab-ci.yml。GitLab のランナーが読み取る。"
+  text: "リポジトリのルートにある .gitlab-ci.yml がパイプラインを定義し、ランナーがそのジョブを実行する。"
 - id: b
-  text: "既定ブランチにコミットされ、ランナーが見つける Jenkinsfile。"
+  text: "既定ブランチにコミットし、Jenkins サーバーがパイプライン定義として読み込む Jenkinsfile。"
 - id: c
   text: "ジョブをデータベースだけに保存する GitLab のプロジェクト設定ページ。"
 - id: d

@@ -1,0 +1,36 @@
+id: cplus-q-0176
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Aster Vale の repository scanner が、委託先の fork にある公開 commit から cloud API token を検出しました。commit は現在の branch から削除済みですが、provider の audit log には昨日その token を使った成功リクエストがあります。委託先のアカウントには、別の有効なサインイン セッションも残っています。"
+question: "この所見を封じ込めるため、security team が最初に行うべきことはどれですか？"
+options:
+  - id: a
+    text: "委託先に password reset を強制し、次のレビューまで API token は有効なままにする。"
+  - id: b
+    text: "露出した token を revoke または rotate し、audit record で利用を確認する。"
+  - id: c
+    text: "scanner で見つからないよう、token を変更する前に repository の history を書き換える。"
+  - id: d
+    text: "委託先の network address を遮断し、露出した token はジョブで使える状態にしておく。"
+answer: [b]
+explanation:
+  correct: "audit log は露出した token の利用を示しています。まずその credential を revoke または rotate し、コピーされた値で認証できないようにしてから記録済みの呼び出しを調べます。"
+  wrong:
+    a: "password reset は委託先のサインイン credential を変えますが、露出した API token は変わりません。token を有効なままにすると、直ちに使える経路が残ります。"
+    c: "history を消しても、すでにコピーまたは利用された credential は無効になりません。必要な repository cleanup を決める前に token を封じ込めます。"
+    d: "address の遮断では、別の場所から使われる可能性がある token は無効になりません。ジョブには承認された経路で交換用 credential を渡します。"
+sources:
+  - url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+    title: "About secret scanning (GitHub Docs)"
+    checked: '2027-01-02'
+    expect:
+      - "secret scanning automatically detects credential leaks"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

@@ -13,7 +13,7 @@ options:
 - id: a
   text: "状態ファイルをアプリケーションのリポジトリにコミットし、2 人とも読めるようにする"
 - id: b
-  text: "状態をロックとアクセス制御を備えたリモート バックエンドに移し、そこから plan を実行する"
+  text: "ロックとアクセス制御に対応するリモート バックエンドを使う"
 - id: c
   text: "状態ファイルを削除し、次の適用で既存のリソースをすべてインポートさせる"
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: "状態ファイルは、どの実オブジェクトがどのリソース インスタンスに属するかを記録するので、すべての運用者が同じ写しを持つ必要があります。HashiCorp は安全な保管、協業、状態のロックのためにリモート バックエンドか HCP Terraform を勧めており、それにより 2 つの plan が衝突するのを防げます。"
+  correct: "状態ファイルは、どの実オブジェクトがどのリソース インスタンスに属するかを記録するので、すべての運用者が同じ写しを持つ必要があります。HashiCorp は安全な保管と協業にリモート バックエンドか HCP Terraform を勧めています。並行操作の衝突を防ぐには、ロックに対応するバックエンドを選ぶ必要があります。"
   wrong:
     a: "バージョン管理のリポジトリには状態のロックがなく、状態ファイルはシークレットを含みうるので、ベンダーのドキュメントはこの方法を避けるよう警告しています。"
     c: "状態を削除すると、稼働中のリソースとの対応が消えます。次の適用は、すでにあるものを取り込むのではなく複製を作ろうとします。"
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - terraform state command to perform basic modifications
-- url: https://developer.hashicorp.com/terraform/intro
-  title: Introduction to Terraform (HashiCorp)
+- url: https://developer.hashicorp.com/terraform/language/state/locking
+  title: State Locking (HashiCorp Terraform)
   checked: '2027-01-02'
   expect:
-  - define both cloud and on-prem resources
+  - not all backends support locking
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

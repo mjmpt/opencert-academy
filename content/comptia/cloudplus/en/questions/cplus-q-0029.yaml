@@ -21,9 +21,9 @@ options:
 answer:
 - c
 explanation:
-  correct: "The access pattern is a single key lookup repeated thousands of times a second with a sub-millisecond target. An in-memory key-value data store keeps the mapping in RAM and answers by key, which is the shape the request describes. Expiry is a property of the entry, not a reason to choose a time series store."
+  correct: "The workload performs repeated lookups by one exact key, which matches a key-value store's data model. Choose storage by the dominant access pattern. The stated expiry is an entry lifecycle rule, not a time-range query requirement."
   wrong:
-    a: "A relational database can hold the table, but a join and a disk-backed read add latency at this volume. Nothing in the requirement asks for a join."
+    a: "A relational database can store sessions, but the stated lookup does not need a join to the customer record."
     b: "A graph store is chosen for traversal of relationships. The portal never walks from a session to related records; it reads one value by key."
     d: "A time series store is organized around timestamped measurements queried by range. The portal queries by token, not by time."
 sources:

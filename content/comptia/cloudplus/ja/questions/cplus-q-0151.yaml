@@ -1,0 +1,40 @@
+id: cplus-q-0151
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  レポート サービスは、夜間エクスポートを暗号化されたオブジェクト ストレージに保存しています。パートナーの Amazon S3 バケットへコピーを送信していますが、クライアントは現在 HTTP と HTTPS の両方を受け入れます。セキュリティ要件では、ネットワークを通過する間もレポート内容を保護する必要があります。
+question: >-
+  転送中の保護要件を最も適切に満たす変更はどれですか？
+options:
+  - id: a
+    text: "S3 バケット ポリシーで HTTPS を必須とし、平文 HTTP の要求をすべて拒否する。"
+  - id: b
+    text: "保存済みデータが暗号化されているため、HTTP を許可する。"
+  - id: c
+    text: "プロトコルを変更せず、パートナーの固定 IP アドレスからの転送だけを許可する。"
+  - id: d
+    text: "各エクスポートにチェックサムを付けて転送後に検証し、HTTP も引き続き許可する。"
+answer: [a]
+explanation:
+  correct: "HTTPS は TLS を使って転送中のデータを暗号化します。HTTPS を必須にして HTTP を拒否すれば転送経路を保護できます。保存オブジェクトの暗号化では、平文の HTTP 転送は保護されません。"
+  wrong:
+    b: "サーバー側暗号化は保存済みオブジェクトを保護しますが、別の HTTP 転送は暗号化しません。"
+    c: "IP 制限は接続元を限定しますが、HTTP 経由で転送中のレポート内容は暗号化されません。"
+    d: "チェックサムはファイルの変更検出に役立ちますが、HTTP で転送中の内容を暗号化しません。"
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+    title: "Protecting data in transit with encryption (Amazon S3)"
+    checked: '2027-01-02'
+    expect:
+      - "http transmits data in plain text"
+      - "https adds a security layer by encrypting data using transport layer security (tls)."
+      - "enforce encryption of data in transit to amazon s3"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

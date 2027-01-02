@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "Bluewater Marine Supply のチケットによると、新しい Web サーバーはローカルでは応答しますが、購入者はタイムアウトします。サブネットのネットワーク ACL には、どこからでも TCP 443 を許可する受信ルールが 1 つあります。サーバーのセキュリティ グループは 443 の受信とすべての送信トラフィックを許可しています。"
+scenario: "Bluewater Marine Supply のチケットによると、新しい Web サーバーはローカルでは応答しますが、購入者はタイムアウトします。クライアントの TCP 接続は、送信元ポート 49152、宛先ポート 443 です。サブネットのカスタム ネットワーク ACL には、任意の送信元からの TCP 443 を許可する受信ルールがありますが、サーバーから宛先ポート 49152 へ返す応答を許可する送信ルールはありません。サーバーのセキュリティ グループは、受信 443 とすべての送信トラフィックを許可しています。"
 question: "タイムアウトの原因は何ですか？"
 options:
 - id: a
@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "ネットワーク ACL はステートレスで、前のトラフィックの記録を持ちません。受信 443 を許可するルールは応答を許可しないので、一時ポートへの送信ルールも必要です。セキュリティ グループはステートフルで、戻りのトラフィックをすでに許可しています。"
+  correct: "ネットワーク ACL はステートレスで、前のトラフィックの記録を持ちません。カスタム ACL は受信 443 を許可していますが、クライアントの一時的な宛先ポートへの送信ルールがないため、応答は拒否されます。セキュリティ グループはステートフルで戻りのトラフィックを許可しますが、サブネット ACL の拒否を上書きできません。"
   wrong:
     a: "ネットワーク ACL はステートレスで、インターフェイスではなくサブネットに付きます。インターフェイス層のフィルターがセキュリティ グループです。"
     b: "セキュリティ グループがステートフルな統制で、これがすでにすべての送信を許可しているので、原因にはなりません。"
@@ -34,6 +34,6 @@ sources:
   - "each subnet in your vpc"
   - "associated with a network acl"
 review:
-  expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
-  second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
+  expert: { by: "Luna high AI technical review", date: "2027-01-02" }
+  second: { by: "Astra AI return path review", date: "2027-01-02" }
 status: published

@@ -1,0 +1,47 @@
+id: cplus-q-0134
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A regional clinic has six Linux VMs that run an internal scheduling service.
+  The vendor has released a security update, but the clinic has not tested it
+  with its integration plug-in. The change policy requires a maintenance window
+  and a recorded result before the update reaches the remaining production VMs.
+question: >-
+  Which lifecycle action best follows these requirements?
+options:
+  - id: a
+    text: "Apply the update to all six VMs immediately, then document any integration failures."
+  - id: b
+    text: "Defer the update until the next hardware refresh because the service is internal."
+  - id: c
+    text: "Replace the VMs with new instances and leave the existing update untested."
+  - id: d
+    text: "Schedule a window, test one VM, and record the result before rollout."
+answer: [d]
+explanation:
+  correct: "The stated lifecycle process requires a maintenance window and a test result before broader rollout. Testing a representative VM checks compatibility with the plug-in while limiting the initial change scope."
+  wrong:
+    a: "Updating every VM before testing reverses the required order and could expose the whole service to an incompatible change."
+    b: "An internal service still has a stated security update. Waiting for unrelated hardware replacement does not address the requirement to manage updates."
+    c: "Replacing instances does not test whether the update works with the plug-in. It also introduces a separate change not requested by the scenario."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/update-manager/overview
+    title: "Azure Update Manager overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "schedule updates within a defined maintenance window."
+      - "flexible patching options"
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "enterprise patch management is the process of identifying, prioritizing, acquiring, installing, and verifying the installation of patches"
+review:
+  expert: { by: "Luna high AI G132", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

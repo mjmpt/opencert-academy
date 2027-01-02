@@ -1,0 +1,37 @@
+id: cplus-q-0164
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "地域電力会社の meter service は、計測値が届いたとき billing と outage analytics に通知する必要があります。各チームはサービスを独立してデプロイします。analytics が一時停止しても、復旧まで meter request を待たせたくありません。"
+question: "デプロイと可用性の要件に最も合う統合パターンはどれですか？"
+options:
+- id: a
+  text: "meter-reading event を message broker に発行し、各 consumer が非同期に処理する。"
+- id: b
+  text: "meter request から両方の consumer API を同期的に呼び、各応答を待って失敗した呼び出しを再試行する。"
+- id: c
+  text: "計測値を共有ファイルに保存し、両チームに同じ間隔で読み取りを要求する。"
+- id: d
+  text: "billing と analytics を一つのサービス リリースにまとめ、両チームが同時にデプロイする。"
+answer: [a]
+explanation:
+  correct: "イベント駆動型の統合では、計測値をイベントとして発行し、各 consumer が独立して処理できます。非同期メッセージングにより、meter request は各 consumer の即時可用性に依存せず、チームも別々にデプロイできます。"
+  wrong:
+    b: "同期呼び出しでは、meter request が両方の consumer の応答に依存します。analytics が停止すると、request が遅れる可能性があります。"
+    c: "共有ファイルの polling は、consumer を保存形式と読み取り間隔に結び付けます。計測値の到着時にイベント通知を行う方式ではありません。"
+    d: "サービスをまとめると、要件に反して両チームのリリース調整が必要になります。"
+sources:
+- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
+  title: "Microservices on AWS (AWS whitepaper)"
+  checked: '2027-01-02'
+  expect:
+  - "api driven, event driven, and data streaming"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

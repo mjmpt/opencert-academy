@@ -1,0 +1,45 @@
+id: cplus-q-0137
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  設計会社は毎週日曜にファイルのフル バックアップを取得します。選択したバックアップ プラットフォームは、このファイル一式に対してインクリメンタル方式と差分方式の両方をサポートしています。夜間バックアップの時間枠は短い一方、日曜のコピーと各夜の変更分を使う復元には時間がかかっても構いません。水曜の業務終了時点までファイル一式を復元する必要があります。
+question: >-
+  指定されたバックアップ時間枠と復元要件に最も合う方法はどれですか？
+options:
+  - id: a
+    text: "毎晩新しいフル バックアップを実行し、水曜のコピーを復元する。"
+  - id: b
+    text: "毎晩インクリメンタル バックアップを取得し、日曜のフル バックアップと月曜から水曜までの各増分を順番に復元する。"
+  - id: c
+    text: "毎晩差分バックアップを取得し、日曜のフル バックアップと日曜以降の変更がすべて含まれる水曜の差分バックアップを復元する。"
+  - id: d
+    text: "稼働中のファイル共有を別リージョンに複製し、そのコピーをバックアップ チェーンとして使用する。"
+answer: [b]
+explanation:
+  correct: "各インクリメンタル バックアップには直前のバックアップ以降の変更が含まれます。水曜の状態に戻すには、日曜のフル バックアップに月曜、火曜、水曜の増分を順番に適用します。夜間の処理を変更分に絞れる一方、復元チェーンは長くなります。"
+  wrong:
+    a: "毎晩のフル コピーから水曜の状態を直接復元できますが、変更分だけを取得する方式ほど短いバックアップ時間枠には合いません。"
+    c: "差分方式なら日曜のフル バックアップと水曜までの累積変更を使えますが、この設問では夜間の処理を減らす代わりに長いチェーンを許容しています。"
+    d: "複製は現在の状態を別リージョンにコピーできますが、それだけでは指定された日時のバックアップ チェーンや復旧ポイントを提供しません。"
+sources:
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "incremental backups"
+      - "only the changes"
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+review:
+  expert: { by: "Luna high AI G136", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

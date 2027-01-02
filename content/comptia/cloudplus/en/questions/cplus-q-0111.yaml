@@ -1,0 +1,47 @@
+id: cplus-q-0111
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A design studio runs two virtual machines in one Azure availability set.
+  During planned host maintenance, one VM is paused while the other remains
+  available. The application team asks why placing both VMs in the set did
+  not guarantee that they would always run on separate hardware.
+question: >
+  Which explanation best describes the availability set's role?
+options:
+  - id: a
+    text: "It replicates each VM's memory to every host, so both copies can keep serving requests."
+  - id: b
+    text: "It reserves a dedicated physical host for each VM and prevents all maintenance pauses."
+  - id: c
+    text: "It spreads VMs across fault and update domains to reduce shared risk."
+  - id: d
+    text: "It converts the VMs into a cluster that automatically restarts application sessions on another host."
+answer: [c]
+explanation:
+  correct: "Azure assigns fault and update domains to VMs in an availability set. This placement can reduce exposure to shared hardware faults and planned updates, but it is not a guarantee that every VM stays continuously available."
+  wrong:
+    a: "An availability set is a placement and maintenance construct, not memory replication between VM copies."
+    b: "The set does not promise a dedicated physical host for each VM or eliminate every maintenance interruption."
+    d: "An availability set does not turn an application into a cluster or provide application-session replication."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview
+    title: "Availability sets (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "fault domains"
+      - "availability sets distribute vms across multiple fault domains, improving reliability."
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+    title: "Virtual machines in Azure (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "availability of your virtual machines"
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

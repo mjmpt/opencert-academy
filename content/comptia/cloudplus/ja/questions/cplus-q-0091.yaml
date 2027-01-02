@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "Eastgate Pharmacy は処方ラベルのサービスを GitHub Actions で動かしています。ビルド ジョブはホスト版のランナーで合格しますが、セキュリティ スキャンは公開インターネットにない社内データベースへ届く必要があります。プラットフォーム責任者は薬局のネットワーク内にマシンを追加すると提案しています。"
+scenario: "Eastgate Pharmacy は処方ラベルのサービスを GitHub Actions で動かしています。データベース移行ジョブは、公開インターネットにない社内データベースに接続できません。GitHub ホスト版ランナーにはそのネットワークへの経路がないためです。プラットフォーム責任者は薬局のネットワーク内にマシンを追加すると提案しています。"
 question: "プラットフォーム責任者が使う予定の GitHub Actions の機能はどれですか？"
 options:
 - id: a
@@ -21,18 +21,18 @@ options:
 answer:
 - d
 explanation:
-  correct: "GitHub Actions は各ジョブをランナーで動かします。ホスト版のランナーはプライベート ネットワークに届きませんが、セルフホスト ランナーは薬局のネットワーク内に置き、そこでスキャン ジョブを実行できます。"
+  correct: "GitHub Actions は各ジョブをランナーで動かします。このホスト版ランナーにはプライベート データベースへの経路がありません。チームは薬局のネットワーク内にセルフホスト ランナーを設置して管理し、スキャン ジョブをそこで実行できます。"
   wrong:
     a: "再利用可能なワークフローはリポジトリ間でジョブ定義を共有します。実行はジョブが指定するランナーで行われ、それだけでプライベート ネットワークに届くわけではありません。"
     b: "マトリックスはホスト版ランナーでオペレーティング システムごとにジョブの写しを動かします。網羅は増えますが、ネットワーク上の位置は変わりません。"
     c: "成果物はジョブ間でファイルを渡します。スキャンの入力とレポートを運びますが、ジョブに薬局へのネットワーク経路を与えません。"
 sources:
-- url: https://docs.github.com/en/actions/get-started/understanding-github-actions
-  title: "Understanding GitHub Actions (GitHub Docs)"
+- url: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners
+  title: "Self-hosted runners (GitHub Docs)"
   checked: '2027-01-02'
   expect:
-  - "executed on the same runner"
-  - "host your own self-hosted runners"
+  - "install software available on your local network"
+  - "a system that you deploy and manage"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

@@ -7,31 +7,32 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Marigold Insurance runs its claims portal on a managed application platform. Last month the platform provider announced that the runtime version used by the portal will reach end of support in 30 days. A deployment today fails during the build step with a message that the runtime image is no longer available, even though the same pipeline succeeded three weeks ago and no infrastructure quotas changed."
-question: "What is the most likely cause of the build failure?"
+scenario: "Marigold Insurance runs its claims portal on Azure App Service. Thirty days ago, Microsoft announced that the portal's Node.js runtime version would reach end of support in 30 days. That end-of-support date is today. Deployment validation now marks the configured runtime unsupported. The same pipeline passed three weeks ago, and no quota or route changed."
+question: "What is the most likely cause of the deployment failure?"
 options:
 - id: a
   text: "The subscription has reached its quota for application instances in the region."
 - id: b
-  text: "The pipeline is being throttled by the platform API because builds run too often."
+  text: "The pipeline is being throttled by the platform API because frequent builds exceed a configured request rate and are being rejected before deployment starts."
 - id: c
   text: "The virtual network route to the build service has been withdrawn."
 - id: d
-  text: "A component definition references a runtime version that has been deprecated and removed."
+  text: "A retired runtime version remains in the deployment definition."
 answer:
 - d
 explanation:
-  correct: "The failure appears at the build step, names the runtime image, and follows an end of support notice. That is a deprecated component definition, not a capacity or network limit; the pipeline must be updated to a supported runtime version and retested."
+  correct: "Pre-deployment validation identifies a runtime that has reached end of support. The definition needs a currently supported version; this is not a resource count or rate limit."
   wrong:
-    a: "Quota failures occur when a countable resource is created, and the scenario reports no quota change; the build cannot find its runtime image."
-    b: "Throttling produces rate errors such as 429 and would affect request timing, not a missing runtime image during build."
-    c: "A missing route would break connectivity to the build service and typically affect all builds, not one image lookup after an announced retirement."
+    a: "A quota error concerns a countable resource, but the failure occurs during runtime validation before resources are created."
+    b: "Throttling produces rate errors such as 429; this failure names an unsupported runtime instead."
+    c: "A missing route would prevent contact with a service, but validation identifies the configured runtime version as unsupported."
 sources:
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: "Azure quotas overview (Microsoft Learn)"
+- url: https://learn.microsoft.com/en-us/azure/app-service/language-support-policy
+  title: "Language runtime support policy (Microsoft Learn)"
   checked: '2027-01-02'
   expect:
-  - "quotas were previously referred to as limits"
+  - "retiring end-of-support stacks"
+  - "you must upgrade the app to a supported language version"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

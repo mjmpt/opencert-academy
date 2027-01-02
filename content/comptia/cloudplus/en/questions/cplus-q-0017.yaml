@@ -17,7 +17,7 @@ options:
 - id: c
   text: "Kubernetes replaces them with its own metric store and log database."
 - id: d
-  text: "Kubernetes leaves logging, monitoring, and alerting to you and offers metric export."
+  text: "Kubernetes leaves those tools to users, while supporting metric export."
 answer:
 - d
 explanation:

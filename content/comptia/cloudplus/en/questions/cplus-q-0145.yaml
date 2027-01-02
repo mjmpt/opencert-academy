@@ -1,0 +1,47 @@
+id: cplus-q-0145
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A database restore job finishes without an error, but the application reports
+  missing rows after recovery. The backup catalog lists the expected recovery
+  point, while the restore runbook has never been exercised against this database.
+question: >-
+  What should the team do before treating the backup as recoverable?
+options:
+  - id: a
+    text: "Extend retention to preserve the same recovery point for a longer period."
+  - id: b
+    text: "Create another full backup and infer recoverability from its completion status."
+  - id: c
+    text: "Restore a copy in isolation and validate database integrity and required records."
+  - id: d
+    text: "Replicate the backup to another location without testing a restore."
+answer: [c]
+explanation:
+  correct: "A completed job and a catalog entry do not establish that the database can be restored correctly. Test a recovery in isolation and verify integrity and required data before relying on the backup."
+  wrong:
+    a: "Retention preserves a recovery point but does not show that it restores valid data."
+    b: "A new job's completion status does not verify the restore procedure or the recovered database contents."
+    d: "A second copy can improve location resilience, but an untested copy still has unverified recoverability."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+  - url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+    title: "Backup and recovery (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "regularly test restores to validate backups"
+      - "recovery time objective (rto) the maximum acceptable time to restore business operations after a disaster occurs."
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

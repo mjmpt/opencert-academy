@@ -25,6 +25,35 @@ sources:
     checked: 2027-01-02
     expect:
       - "one of azure's memory-optimized vm instances"
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview
+    title: "Hyper-V virtualization in Windows Server and Windows (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "advanced features like live migration, high availability, and disaster recovery"
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/use-gpu-with-clustered-vm
+    title: "Use GPUs with Discrete Device Assignment in clustered VMs (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "allows you to dedicate one or more physical gpus to a vm"
+      - "the cluster restarts the vm on another server in the cluster"
+  - url: https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction
+    title: "Introduction to Azure Elastic SAN (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "simplifies deploying, scaling, managing, and configuring a storage area network"
+      - "using the internet small computer systems interface (iscsi) protocol"
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction
+    title: "Introduction to Azure Files (Microsoft Learn)"
+    checked: 2027-01-02
+    expect:
+      - "azure files provides fully managed file shares"
+      - "industry-standard smb and nfs protocols"
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "Virtual eXtensible Local Area Network (VXLAN), RFC 7348 (IETF)"
+    checked: 2027-01-02
+    expect:
+      - "inner mac frame is encapsulated"
+      - "24-bit value used to designate the individual vxlan overlay network"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -55,11 +84,11 @@ The size you choose sets the shape: vCPU count, memory, storage options, and net
 
 A stand-alone host is a single point of failure. The guest survives a reboot of the host only if the host comes back, and it does not survive a failed power supply or a bad memory module. That can be acceptable for a lab machine that can be rebuilt in an hour. It is not acceptable for a service with an uptime promise.
 
-A cluster adds three things: several hosts that share a management plane, shared storage that any host can reach, and a scheduler that can start a virtual machine on another host when one fails. That last behavior is the whole point. The scheduler restarts guests elsewhere when a host is lost, and it moves guests off a host before planned maintenance. The price is complexity: shared storage, a quorum of management nodes, and network configuration that every host must get right.
+A cluster groups hosts so that a platform can coordinate virtual machines across them. Hyper-V documents high availability and live migration as enterprise features. For a clustered VM with a GPU assigned through Discrete Device Assignment, Microsoft documents failover by restarting the VM on another host when that host has enough GPU capacity. GPU assignment and migration support depend on the Windows Server release and configuration, so verify the current DDA support matrix before planning maintenance or promising mobility. These behaviors depend on the platform, hardware, and configuration. Do not treat every cluster as a guarantee that every guest will restart elsewhere.
 
-Host affinity rules sit on top of the scheduler. A rule can keep a group of virtual machines on the same host, keep two virtual machines apart, or pin a machine to a set of hosts. Affinity is how licensing and performance requirements get expressed. Two application servers that chat constantly may run better on the same host, while two domain controllers must never share a host. The rule constrains placement; it does not guarantee uptime.
+Host affinity rules constrain placement. Depending on the platform, an administrator can express that virtual machines should run together or apart, or restrict a VM to eligible hosts. Use those rules only when the platform documents the rule and its effect. A placement rule does not itself provide failover or guarantee uptime.
 
-Hardware pass-through takes the opposite approach to isolation. Instead of presenting a virtual device, the hypervisor hands a physical device, such as a GPU, an HBA, or a network adapter, directly to one guest. The guest gets full driver access and native performance. The cost is that the device is bound to that guest: live migration usually stops being possible, snapshots may not capture device state, and clustering features that depend on moving the machine become unavailable. A passed-through device also cannot be shared with another guest unless the hardware and driver support partitioning.
+Hardware pass-through assigns a physical device to a guest instead of presenting only a virtual device. In Microsoft's documented DDA example, one or more physical GPUs are dedicated to a VM. That example also shows why the feature must be checked against cluster behavior: DDA GPU VMs can fail over under documented prerequisites. GPU assignment and migration support depend on the Windows Server release and configuration, so verify the current support matrix before planning maintenance or promising mobility. Other devices and hypervisors can have different sharing, snapshot, and migration limits, so verify those limits for the chosen platform.
 
 ## Fault domains, update domains and the maintenance window
 
@@ -95,26 +124,24 @@ Calder Vale hit exactly that. Two copies of one machine registered the same lice
 
 ## Local disk, SAN and NAS
 
-Storage for virtual machines comes in three shapes, and the difference is what the host sees. Local disk is attached to the host itself. It is the simplest and often the fastest option, and it ties the guest to that host. A virtual machine on local disk cannot be restarted on another host, which removes the main reason to cluster.
+Storage choices differ by attachment and access model. Local disks are attached to one host in this example, so another host cannot use them as shared cluster storage without an additional replication or migration mechanism. A storage area network (SAN) presents block storage to compute systems. Azure Elastic SAN is one vendor example: its volumes connect to compute resources over iSCSI. The host or guest then works with blocks rather than a shared directory. Confirm multi-host access and coordination rules for the specific SAN and file system before mounting a volume read-write from more than one host.
 
-A storage area network presents block devices over a dedicated network, usually Fibre Channel or iSCSI. The host sees a LUN as if it were a local disk, formats it with its own file system, and mounts it. Block storage suits databases and clustered file systems because the guest controls the layout. It needs a separate network, zoning, and multipath configuration, and two hosts must not mount the same block device read-write unless a cluster file system coordinates them.
+Network attached storage (NAS) presents shared files over a network protocol. Azure Files, for example, provides network file shares using SMB or NFS. Multiple clients can use a share subject to the service's protocol, permissions, and consistency behavior. That does not make every NAS suitable for every workload. Check throughput, latency, locking, and application requirements before placing a database or VM disk on a file share.
 
-Network attached storage presents files rather than blocks, over NFS or SMB. Several hosts can mount the same share at once, which makes NAS the usual home for ISO images, templates, and shared folders. Performance is bounded by the file protocol and the network, so a NAS is a poor fit for a latency-sensitive database.
-
-| Option | Host sees | Shared by several hosts | Typical use |
+| Option | Access model | Example or constraint | Typical use |
 |---|---|---|---|
-| Local disk | Block device on the host | No | Scratch, single-host labs |
-| SAN | Block LUN over Fibre Channel or iSCSI | Yes, with cluster coordination | Databases, cluster storage |
-| NAS | File share over NFS or SMB | Yes | Templates, ISOs, shared files |
+| Local disk | Device attached to one host | Not shared across hosts by itself | Scratch, single-host lab |
+| SAN | Block storage over a storage network | Azure Elastic SAN uses iSCSI | Block workloads that need managed shared storage |
+| NAS | Files over a network protocol | Azure Files supports SMB and NFS shares | User files and application file shares |
 
 ## Overlay networks and VM networks
 
-A virtual machine network is the familiar construct: a virtual switch on each host, port groups tagged with a VLAN, and guests with addresses from that segment. Traffic between two guests on the same host stays on the host. Traffic between hosts crosses a physical link tagged with the VLAN. The design is easy to reason about, and it inherits the scaling limits of VLAN identifiers and of the physical network.
+A VM network connects guest interfaces through the host's virtual networking and the physical network. VLANs are one way to separate traffic on that network. The exact switching and routing behavior depends on the hypervisor and network configuration.
 
-An overlay network builds a virtual topology on top of that physical fabric. The hypervisor wraps each guest frame in an outer header and sends it across the underlay to the host that holds the destination guest. VXLAN is the common example. The underlay only needs IP reachability between hosts; the overlay carries the tenant or segment identity in its own header. Overlays make it practical to give each tenant its own address space and to move a guest between hosts without changing its IP address, at the cost of a few bytes of encapsulation and a harder troubleshooting path, because a packet capture on the physical network shows the outer header.
+An overlay adds a logical network over an underlay. VXLAN is a documented example: it encapsulates an inner Ethernet frame with outer headers and carries a 24-bit VXLAN Network Identifier (VNI) for the overlay. The underlay must forward the encapsulated traffic between the relevant tunnel endpoints. The overlay identifier separates logical segments, but it does not remove the need for working underlay connectivity. Troubleshooting should check both the inner guest traffic and the outer path between endpoints.
 
 :::exam-lens Placing a feature by what it changes
 
-Objective 1.7 covers matching a virtualization feature to the problem it solves. Apply one rule: decide whether the requirement is about placement, about identity, or about device access. Affinity rules answer placement; a template with customization answers identity; pass-through answers device access and gives up mobility. The common wrong turn is treating a clone as a new machine. It is a copy of an old one until it is generalized. A second wrong turn is expecting a clustered host to provide high availability for a guest whose disk is local, or expecting an overlay to remove the need for IP routing in the underlay.
+Objective 1.7 covers matching a virtualization feature to the problem it solves. Apply one rule: decide whether the requirement is about placement, about identity, or about device access. Affinity rules answer placement; a template with customization answers identity; pass-through answers device access. Check live migration and restart-based failover separately. A VM that can restart on another GPU host might still need downtime to move. The common wrong turn is treating a clone as a new machine. It is a copy of an old one until it is generalized. A second wrong turn is expecting a clustered host to provide high availability for a guest whose disk is local, or expecting an overlay to remove the need for IP routing in the underlay.
 
 :::

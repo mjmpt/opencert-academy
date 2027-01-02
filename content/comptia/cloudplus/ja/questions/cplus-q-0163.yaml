@@ -1,0 +1,38 @@
+id: cplus-q-0163
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Aster Transit には、billing service をビルドしてテスト環境へデプロイする GitLab pipeline があります。最近の変更は unit test が失敗してもテスト環境に届きました。テスト コマンドが別の手動ジョブにあり、実行されなかったためです。"
+question: "デプロイ前に pipeline がテストを実行するには、何を変更しますか？"
+options:
+- id: a
+  text: "テスト コマンドをダッシュボードのメモに移し、リリース担当者に表示結果を確認してデプロイを承認してもらう。"
+- id: b
+  text: "pipeline 定義を、デプロイ後に実行する Dockerfile に置き換える。"
+- id: c
+  text: "テスト ジョブは手動のままにし、ビルド完了時にデプロイ成功と記録する。"
+- id: d
+  text: "pipeline に自動テスト ジョブを定義し、デプロイより前に完了する stage に配置する。"
+answer: [d]
+explanation:
+  correct: "CI/CD pipeline は stage、job、script を定義します。テストを前段の自動 job にすれば、担当者の手動操作に頼らず、デプロイ前に実行できます。"
+  wrong:
+    a: "ダッシュボードのメモはテストを実行せず、結果を pipeline の依存関係にもできません。手動で確認する抜け道が残ります。"
+    b: "Dockerfile はイメージのビルド方法を記述します。pipeline の job と stage の定義を置き換えるものではありません。"
+    c: "手動テストは未実行のまま残る可能性があるため、デプロイの条件になりません。ビルド成功だけでは unit test の合格を確認できません。"
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "defines the stages, jobs, and scripts"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

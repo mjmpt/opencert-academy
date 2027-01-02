@@ -1,0 +1,36 @@
+id: cplus-q-0180
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "regional deployment が 6 台目の GPU instance を要求すると失敗します。provider は instance を作成する前に quota error を返します。5 台はすでに稼働中で、account の quota page にはその region の instance family の上限が 5 と表示されています。template と permission は先週から変更されていません。"
+question: "deployment を再試行する前に行う適切な対応はどれですか？"
+options:
+  - id: a
+    text: "quota error は component definition の古さを示すため、template の image version を変更する。"
+  - id: b
+    text: "同じ account quota のまま 6 台目を別 subnet に移動し、再試行する。"
+  - id: c
+    text: "regional quota を増やせるか確認し、増加を申請するか deployment capacity を見直す。"
+  - id: d
+    text: "provider が regional instance limit を回避できるよう、deployment role の permission を広げる。"
+answer: [c]
+explanation:
+  correct: "provider は作成前に拒否しており、account の regional quota も使い切っています。その quota を増やせるか確認し、再試行の前に増加を申請するか capacity plan を変更します。"
+  wrong:
+    a: "error と quota page が示すのは上限到達で、image や component definition の古さではありません。image を変えても quota の空きは増えません。"
+    b: "subnet を変えても region と instance family に適用される account quota は増えません。"
+    d: "permission は操作を許可しますが、provider が適用する service quota を上書きしません。"
+sources:
+  - url: https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html
+    title: "AWS service quotas (AWS General Reference)"
+    checked: '2027-01-02'
+    expect:
+      - "request-service-quota-increase"
+review:
+  expert: { by: "Luna high AI N10", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

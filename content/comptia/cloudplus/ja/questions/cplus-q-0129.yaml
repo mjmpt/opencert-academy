@@ -1,0 +1,44 @@
+id: cplus-q-0129
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  デザイン会社は自社スタッフ向けのクラウド ホスト型アプリケーションを 1 つ運用しています。物理ホストはプロバイダーが所有して運用しますが、他の顧客はこの会社の環境を利用できません。監査人はデプロイ モデルの記録を求めています。オンプレミス環境や別のクラウドとの接続はありません。
+question: >-
+  最も正確な説明はどれですか？
+options:
+  - id: a
+    text: "プロバイダー所有の物理ホストなので、利用者が 1 社だけでもパブリック クラウドです。"
+  - id: b
+    text: "プロバイダーと顧客が責任を分担するため、ハイブリッド クラウドです。"
+  - id: c
+    text: "定義されたグループがアプリケーションを使うため、コミュニティ クラウドです。"
+  - id: d
+    text: "環境は 1 つの組織専用なので、運用者がプロバイダーでもプライベート クラウドです。"
+answer: [d]
+explanation:
+  correct: "プライベート クラウドは 1 つの組織だけが利用するために用意されます。組織自身が物理インフラを所有または運用する必要はありません。"
+  wrong:
+    a: "プロバイダーが所有するだけでデプロイがパブリックになるわけではありません。シナリオでは 1 つの組織専用です。"
+    b: "責任共有は義務の分担であり、ハイブリッド デプロイを意味しません。シナリオにクラウドと非クラウド環境の接続はありません。"
+    c: "コミュニティ クラウドは共通の関心事を持つ複数組織向けです。ここで説明されている環境は 1 社専用です。"
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "The NIST Definition of Cloud Computing (NIST SP 800-145)"
+    checked: '2027-01-02'
+    expect:
+      - "this cloud model is composed of five essential characteristics"
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "different models and deployment strategies"
+      - "different levels of control, flexibility, and management"
+review:
+  expert: { by: "Luna high AI N3", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

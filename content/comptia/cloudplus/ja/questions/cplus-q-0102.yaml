@@ -7,8 +7,8 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "Marigold Insurance は、マネージド アプリケーション プラットフォームで請求ポータルを動かしています。先月、プラットフォームのプロバイダーは、ポータルが使うランタイム バージョンが 30 日後にサポート終了になると発表しました。今日のデプロイはビルドの段階で失敗し、ランタイム イメージがもう利用できないというメッセージが出ます。同じパイプラインは 3 週間前に成功しており、インフラストラクチャのクォータも変わっていません。"
-question: "ビルド失敗の最も可能性の高い原因は何ですか？"
+scenario: "Marigold Insurance は Azure App Service で請求ポータルを運用しています。30 日前、Microsoft はポータルの Node.js ランタイム バージョンが 30 日後にサポート終了になると発表しました。その終了日は今日です。現在、デプロイ検証で設定済みランタイムがサポート対象外と判定されます。同じパイプラインは 3 週間前に成功し、クォータやルートに変更はありません。"
+question: "デプロイ失敗の最も可能性の高い原因は何ですか？"
 options:
 - id: a
   text: "サブスクリプションが、リージョン内のアプリケーション インスタンスのクォータに達した。"
@@ -17,21 +17,22 @@ options:
 - id: c
   text: "ビルド サービスへの仮想ネットワーク ルートが削除された。"
 - id: d
-  text: "コンポーネント定義が、非推奨になり削除されたランタイム バージョンを参照している。"
+  text: "廃止されたランタイム バージョンがデプロイ定義に残っている。"
 answer:
 - d
 explanation:
-  correct: "失敗はビルドの段階で現れ、ランタイム イメージを名指しし、サポート終了の通知に続いて起きています。これは非推奨のコンポーネント定義であり、容量やネットワークの上限ではありません。パイプラインをサポートされるランタイム バージョンに更新し、再テストする必要があります。"
+  correct: "デプロイ前の検証が、サポート終了に達したランタイムを特定しています。定義を現在サポートされるバージョンに変える必要があり、リソース数やレート上限の問題ではありません。"
   wrong:
-    a: "クォータの失敗は数えられるリソースが作成されるときに起きますが、シナリオにクォータの変化はなく、ビルドはランタイム イメージを見つけられません。"
-    b: "スロットリングは 429 などのレート エラーを生み、リクエストのタイミングに影響します。ビルド中のランタイム イメージ不在ではありません。"
-    c: "ルートの欠落はビルド サービスへの接続を壊し、通常はすべてのビルドに影響します。発表された廃止のあとの 1 つのイメージ検索ではありません。"
+    a: "クォータ エラーは数えられるリソースに関するものですが、この失敗はリソース作成前のランタイム検証で起きています。"
+    b: "スロットリングは 429 などのレート エラーを生みます。この失敗ではサポート対象外のランタイムが名指しされています。"
+    c: "ルートがなければサービスに接続できませんが、検証が示しているのは設定済みランタイム バージョンがサポート対象外であることです。"
 sources:
-- url: https://learn.microsoft.com/en-us/azure/quotas/quotas-overview
-  title: "Azure quotas overview (Microsoft Learn)"
+- url: https://learn.microsoft.com/en-us/azure/app-service/language-support-policy
+  title: "Language runtime support policy (Microsoft Learn)"
   checked: '2027-01-02'
   expect:
-  - "quotas were previously referred to as limits"
+  - "retiring end-of-support stacks"
+  - "you must upgrade the app to a supported language version"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

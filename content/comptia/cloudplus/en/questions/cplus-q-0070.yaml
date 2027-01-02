@@ -11,7 +11,7 @@ scenario: "A patch window closes at 06:00. The change record shows the package i
 question: "Which step did the team skip, and which evidence would have caught the gap?"
 options:
 - id: a
-  text: "Verification: the installed version after the change and a rescan that clears the pair."
+  text: "Verification: read each installed version, confirm service restart, and rescan per host."
 - id: b
   text: "Identification: a wider scan that lists more findings on the same hosts and packages."
 - id: c

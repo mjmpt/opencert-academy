@@ -32,11 +32,6 @@ sources:
   checked: '2027-01-02'
   expect:
   - three service models, and four deployment models
-- url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
-  title: Shared responsibility in the cloud (Microsoft Learn)
-  checked: '2027-01-02'
-  expect:
-  - you own your data and identities
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

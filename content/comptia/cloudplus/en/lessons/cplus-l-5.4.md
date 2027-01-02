@@ -31,7 +31,35 @@ sources:
     checked: 2027-01-02
     expect:
       - "jenkins is a highly extensible product whose functionality can be extended through the installation of plugins."
-      - "there are also tutorials geared to developers who want to orchestrate and automate building their project in jenkins using pipeline and view the results with the pipeline graph view plugin."
+  - url: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+    title: "What is Git (Git SCM)"
+    checked: 2027-01-02
+    expect:
+      - "a series of snapshots of a miniature filesystem"
+  - url: https://docs.github.com/en/actions/get-started/understand-github-actions
+    title: "Understanding GitHub Actions (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "continuous integration and continuous delivery (ci/cd) platform"
+      - "a workflow is a configurable automated process"
+  - url: https://docs.docker.com/learn/content/what-is-a-container/
+    title: "What is a container? (Docker Docs)"
+    checked: 2027-01-02
+    expect:
+      - "a container is an ordinary process on your computer"
+      - "a registry, a repository, and a tag"
+  - url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+    title: "Overview (Kubernetes)"
+    checked: 2027-01-02
+    expect:
+      - "platform for managing containerized workloads and services"
+      - "takes care of scaling and failover"
+  - url: https://grafana.com/docs/grafana/latest/introduction/
+    title: "About Grafana (Grafana)"
+    checked: 2027-01-02
+    expect:
+      - "query, visualize, alert on, and explore your metrics, logs, and traces"
+      - "wherever they are stored"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -48,9 +76,9 @@ Harlan Water Authority runs its customer billing portal with nine tools listed i
 
 Git is the record of what changed. It stores snapshots of the repository with a parent pointer, an author, a message, and a timestamp, and branches are pointers that let work happen away from the main line. For the water authority, Git holds the billing application source, the pipeline definitions, and the configuration files that other tools read. Removing Git would not stop the portal, but it would remove the history and the review trail that every other tool assumes.
 
-Jenkins is an automation server. It runs pipeline jobs that check out code, build it, run tests, and publish results, and its documentation describes it as a highly extensible product whose functionality grows through installed plugins. The plugin model is the strength and the maintenance cost. A Jenkins controller can integrate with almost anything, and each plugin is another component to update and patch. Teams that keep Jenkins usually do so for on-premises jobs, older build logic, or plugins that have no hosted equivalent.
+Jenkins is an automation server. It runs pipeline jobs that check out code, build it, run tests, and publish results. Its plugin system makes it extensible, and each installed plugin adds another component to maintain and update. Teams choose whether that flexibility and their existing integrations justify operating Jenkins themselves.
 
-GitHub Actions is the hosted version of the same job for repositories on GitHub. Workflows are defined in the repository, jobs run on hosted or self-hosted runners, and the service handles the scheduling. A team may run both: Jenkins for legacy pipelines inside the datacenter and GitHub Actions for a newer service, which is exactly the split at the water authority.
+GitHub Actions is a CI/CD platform for automating repository workflows. A workflow is defined in YAML and can run for events such as a push or pull request, on a schedule, or manually. Jobs run on GitHub-hosted or self-hosted runners. It can cover the same build and test work as Jenkins, but it is not simply a hosted version of Jenkins. A team may use both: Jenkins for a legacy pipeline inside the datacenter and GitHub Actions for a newer service, as in the water authority's example.
 
 ## Configuration management with Ansible
 
@@ -107,7 +135,7 @@ Grafana is the dashboard layer for metrics and other time series. It queries dat
 | Tool | Category | Job it owns | Output |
 |---|---|---|---|
 | Git | Version control | Records snapshots, branches and history of code and configuration | Repository history |
-| GitHub Actions | Hosted CI/CD | Runs workflows on push and pull request using hosted or self-hosted runners | Build and test results |
+| GitHub Actions | CI/CD platform | Runs workflows for configured repository events, schedules, or manual dispatch using hosted or self-hosted runners | Build and test results |
 | Jenkins | Automation server | Runs pipeline jobs with plugins for integrations | Build and test results |
 | Ansible | Configuration management | Applies declared state to existing hosts | Configured hosts |
 | Terraform | Infrastructure as code | Creates and changes cloud and on-prem resources from configuration files | Managed infrastructure and state |

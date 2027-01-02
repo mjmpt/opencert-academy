@@ -7,31 +7,32 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "Stanton Racecourses の棚卸しで、18 台の仮想マシン上の 6 つのアプリケーションが見つかりました。平均の CPU とメモリの使用率は 90 日間 5 パーセント未満のままです。その期間、4 つには外部からの接続がなく、2 つは別の部門が買った重複で、どれにも名前の挙がったビジネス所有者がいません。移行プログラムは、どのウェーブの計画も始まる前にこのグループをどうするか決めようとしています。"
-question: "これらのアプリケーションに最初に当てはまる移行戦略はどれですか？"
+scenario: "Stanton Racecourses の棚卸しで、14 か月間利用者がいない旧式のベンダー ポータルが見つかりました。業務担当者と技術担当者は依存関係、記録、契約、規制上の義務を確認しました。レポートは保管済みで、このポータルに依存するワークロードはなく、継続する業務価値や義務もないと確認しています。担当者は移行ウェーブの計画前に廃止を承認しました。"
+question: "確認済みの処置方針に合う移行戦略はどれですか？"
 options:
 - id: a
-  text: "リホスト。仮想マシンをそのままクラウドに移せるため"
+  text: "リホスト。使用率が低くても移行方法は変わらないため、仮想マシンを変更せずに移します"
 - id: b
-  text: "リプラットフォーム。使用率の低さが、ワークロードを作り替えやすいことを示すため"
+  text: "リプラットフォーム。アプリケーションを使い続けながら、ランタイムやサービスを小さく変更します"
 - id: c
-  text: "リテイン。そのまま置けば動いているシステムに触れずに済むため"
+  text: "リテイン。依存関係や義務のために残す必要がある場合、アプリケーションを現在の場所に置きます"
 - id: d
-  text: "リタイア。業務価値のないアプリケーションを廃止すれば費用が消えるため"
+  text: "リタイア。価値や義務がないと確認して廃止する"
 answer:
 - d
 explanation:
-  correct: "CPU とメモリの平均が 5 パーセント未満のアプリケーションはゾンビ アプリケーションと分類され、AWS のガイダンスはリタイア戦略を指します。廃止すれば、誰も所有していないワークロードを移す手間を使う前に、ホストとセキュリティの費用が消えます。"
+  correct: "使用率が低いだけでは、アプリケーションに業務価値がないとは判断できません。ここでは担当者が依存関係、記録、契約、規制上の義務を確認し、価値も継続義務もなく、廃止が承認されたと確認しています。AWS のガイダンスでは、廃止またはアーカイブするアプリケーションにリタイアを適用し、業務価値がない場合も含めています。"
   wrong:
-    a: "リホストはマシンを変更せずに移し、その費用とパッチ未適用のリスクをそのまま新しい環境に持ち込みます。"
-    b: "リプラットフォームはワークロードの動かし方を最適化しますが、所有者も価値もないアプリケーションに手間を使うことになります。"
-    c: "リテインは、組織が移行の準備ができていない、または規則のために残す必要があるワークロード向けです。ここには、アプリケーションを残さなければならない理由がありません。"
+    a: "リホストはアプリケーションをほとんど、またはまったく変更せずに移します。廃止が承認されたワークロードまで移してしまいます。"
+    b: "リプラットフォームはアプリケーションを使い続けながら実行方法を変えます。確認済みの方針は最適化ではなく廃止です。"
+    c: "リテインは、ワークロードを残す必要がある、または移行の準備ができていない場合に使います。担当者は残す必要のある依存関係や義務を確認していません。"
 sources:
 - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
   title: Migration strategies (AWS Prescriptive Guidance)
   checked: '2027-01-02'
   expect:
-  - the migration strategy for the applications
+  - retire this is the migration strategy for the applications that you want to decommission or archive
+  - there is no business value in retaining the application or moving it to cloud
 - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
   title: Migration in the Cloud Adoption Framework (Microsoft Learn)
   checked: '2027-01-02'

@@ -1,0 +1,46 @@
+id: cplus-q-0174
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A deployment pipeline creates resources successfully in the morning. During a larger afternoon
+  rollout, API calls begin returning throttling responses, and retries make the failure rate worse. The
+  deployment identity still has the required permissions, and service health is normal.
+question: What should the team change first?
+options:
+- id: a
+  text: Increase the retry rate so every failed API call is submitted again immediately.
+- id: b
+  text: Pace retries, reduce concurrent calls, and check the account and regional API limits.
+- id: c
+  text: Grant the deployment identity administrator access so the service accepts more API requests.
+- id: d
+  text: Move all resources to a different availability zone without checking the API quota scope.
+answer:
+- b
+explanation:
+  correct: The evidence points to request throttling, not an authorization or service-health problem.
+    Reduce request pressure, pace retries, and check the applicable limits.
+  wrong:
+    a: Immediate retries increase request pressure and can worsen throttling.
+    c: The identity already has the required permissions. Administrator access does not raise an API request
+      limit.
+    d: The scenario gives no evidence that the limit is zone-scoped. Verify the applicable account and
+      regional limit first.
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: Throttling for APIs in API Gateway (AWS)
+  checked: '2027-01-02'
+  expect:
+  - 'amazon api gateway provides four basic types of throttling-related settings: aws throttling limits
+    are applied across all accounts and clients in a region.'
+  - you can specify a throttling rate , which is the rate, in requests per second, that tokens are added
+    to the token bucket.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

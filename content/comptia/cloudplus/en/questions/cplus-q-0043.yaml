@@ -11,7 +11,7 @@ scenario: "Whistlewood Holidays hosts its booking site in Azure App Service and 
 question: "What should the engineer do first?"
 options:
 - id: a
-  text: "Swap the same two slots again so production points at the previous working build"
+  text: "Swap the slots again to restore the previous working build"
 - id: b
   text: "Delete the staging slot and redeploy the older build from the pipeline"
 - id: c
@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "After a slot swap the old production build sits in the staging slot, so repeating the same swap restores the last known good site in moments. App Service documentation describes exactly that recovery path for a bad swap."
+  correct: "After a slot swap the old production build sits in the staging slot, so repeating the same swap restores the last known good site promptly. App Service documentation describes exactly that recovery path for a bad swap."
   wrong:
     b: "Deleting the slot throws away the working build that is already warmed and serving, then spends pipeline minutes rebuilding what was one command away."
     c: "A larger tier changes capacity, not the code that is returning payment errors. It adds cost and delay without addressing the cause."

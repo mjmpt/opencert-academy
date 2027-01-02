@@ -15,7 +15,7 @@ options:
 - id: b
   text: "A content delivery network in front of the archive to absorb the peak."
 - id: c
-  text: "A dedicated private circuit to the region, because its traffic does not use the internet."
+  text: A dedicated private circuit to the region, outside the public internet.
 - id: d
   text: "A transit gateway with an internet gateway attachment to widen the path."
 answer:

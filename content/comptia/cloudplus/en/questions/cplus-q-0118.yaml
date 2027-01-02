@@ -1,0 +1,42 @@
+id: cplus-q-0118
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A media company is provisioning storage for a new ingestion service. The service writes large objects once, then reads them frequently during the first month. After that, access is rare, but compliance requires the objects to remain immediately retrievable. The team wants to avoid paying for provisioned disk performance it does not need."
+question: "Which resource choice best meets the stated access and retrieval requirements?"
+options:
+  - id: a
+    text: "Use a low-cost archive tier that requires a restore operation before objects can be read."
+  - id: b
+    text: "Use a provisioned block volume sized for peak IOPS, mounted by every ingestion worker."
+  - id: c
+    text: "Use object storage with a frequent-access tier first, then an online infrequent-access tier."
+  - id: d
+    text: "Use a file share with a fixed high-throughput tier, keeping that setting even after reads become rare."
+answer: [c]
+explanation:
+  correct: "Object storage fits large independent objects. A frequent-access tier supports the first month's reads, and an online infrequent-access tier can reduce ongoing storage cost while keeping retrieval immediate."
+  wrong:
+    a: "An archive tier that requires restoration conflicts with the explicit requirement for immediate retrieval."
+    b: "The scenario describes object writes and does not require shared block storage or provisioned peak IOPS."
+    d: "A fixed high-throughput file share retains the cost of a performance level the workload does not need."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Storage classes for Amazon S3 (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "by default, objects in s3 are stored in the s3 standard storage class, however amazon s3 offers a range of other storage classes for the objects that you store."
+      - "for performance-sensitive use cases (those that require millisecond access time) and frequently accessed data, amazon s3 provides the following storage classes:"
+  - url: https://cloud.google.com/storage/docs/storage-classes
+    title: "Storage classes (Google Cloud)"
+    checked: '2027-01-02'
+    expect:
+      - "cloud storage provides low latency access to data stored as archive storage."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

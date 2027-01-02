@@ -11,7 +11,7 @@ scenario: "Vantor Insurance must leave a colocation facility in 14 months. Its p
 question: "What sequencing should the plan follow?"
 options:
 - id: a
-  text: "Rehost or replatform during the move, then modernize the application after the migration completes"
+  text: "Rehost or replatform during migration, then modernize afterward"
 - id: b
   text: "Refactor the policy system first, because a modern architecture removes migration risk"
 - id: c

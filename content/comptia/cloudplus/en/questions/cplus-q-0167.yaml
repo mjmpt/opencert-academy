@@ -1,0 +1,38 @@
+id: cplus-q-0167
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "At Lumen Ferry, GitLab runs the build pipeline overnight. A developer pushes a small fix at noon, but the change is not tested until the scheduled run. The team wants feedback from the automated test job soon after each code update."
+question: "Which pipeline change best meets that need?"
+options:
+- id: a
+  text: "Ask the developer to attach a screenshot of the change to the next release ticket."
+- id: b
+  text: "Increase the overnight runner size so the scheduled pipeline completes sooner."
+- id: c
+  text: "Keep the nightly schedule and move the test output into a separate dashboard with a link in the release ticket."
+- id: d
+  text: "Configure a pipeline trigger for code pushes so the test job runs after the update."
+answer: [d]
+explanation:
+  correct: "A pipeline can be triggered by a commit. Configuring the pipeline to run after code is pushed starts the automated job close to the change, rather than waiting for the overnight schedule."
+  wrong:
+    a: "A screenshot records what someone saw but does not execute the test or report its result."
+    b: "A larger runner may reduce execution time after a run starts, but it does not change when the nightly pipeline begins."
+    c: "A dashboard can display results, but moving output there does not trigger a test after each update."
+sources:
+- url: https://docs.gitlab.com/ci/
+  title: "GitLab CI/CD (GitLab Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "each time it's triggered, for example, by a commit"
+  - "a runner then executes the pipeline's jobs"
+review:
+  expert: { by: "Luna high AI N8", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

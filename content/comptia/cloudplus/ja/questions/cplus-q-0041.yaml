@@ -13,7 +13,7 @@ options:
 - id: a
   text: "インプレース更新。影響を受けるインスタンスだけが変わり、追加の容量が要らないため"
 - id: b
-  text: "カナリア リリース。実トラフィックの小さな割合を先に晒し、証拠に基づいて広げるため"
+  text: "カナリア リリース。実トラフィックの少数を先に試し、観測結果に基づいて対象を広げるため"
 - id: c
   text: "ブルーグリーン リリース。トラフィックが 2 つ目の同一環境に完全に切り替わるため"
 - id: d
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - such as downtime and rollback capability
-- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-  title: Deployments (Kubernetes)
+- url: https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/canary-deployments.html
+  title: Canary deployments (AWS)
   checked: '2027-01-02'
   expect:
-  - declarative updates for pods and replicasets
+  - first increment is a small percentage of the traffic
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

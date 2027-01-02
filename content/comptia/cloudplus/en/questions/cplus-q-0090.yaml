@@ -11,7 +11,7 @@ scenario: "A developer at Dunmore Library has fixed a typo in one file and start
 question: "Which Git mechanism lets her choose the typo fix for the next commit while leaving the feature work out?"
 options:
 - id: a
-  text: "Deleting the file from the working directory and restoring the typo fix from the remote branch."
+  text: "Staging the whole working directory so both files enter the next commit together."
 - id: b
   text: "The staging area, where she marks the current version of the changed file for the next commit snapshot."
 - id: c
@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: "Git builds a commit from the index, the staging area. A file is staged when its current version is marked to go into the next commit, so she can stage the typo fix, commit it, then stage the feature work for a second commit."
   wrong:
-    a: "Deleting the working file throws away the uncommitted work she wants to keep. Nothing about a remote branch separates changes inside one file."
+    a: "Staging the whole working directory includes both the typo fix and the feature work, so it does not separate them into two commits."
     c: "A pull request is a review and merge request for a whole branch. It does not split one working directory into two commits."
     d: "Branch protection governs merges on the server. It has no role in selecting which lines of a local file enter a commit."
 sources:

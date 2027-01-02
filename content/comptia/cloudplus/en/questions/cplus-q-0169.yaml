@@ -1,0 +1,46 @@
+id: cplus-q-0169
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A private application endpoint answers correctly when a technician connects to its IP address.
+  Users in one subnet cannot open it by the internal hostname. A packet capture shows that their clients
+  send DNS queries, but no reply arrives. The route to the resolver is reachable from that subnet.
+question: Which fault should the team investigate first?
+options:
+- id: a
+  text: The application listener is bound only to the loopback address on every client workstation.
+- id: b
+  text: The subnet has exhausted its private IPv4 address range, preventing DNS replies from being delivered.
+- id: c
+  text: The DNS resolver or its return path is failing to answer the clients' name queries.
+- id: d
+  text: The application server has selected an obsolete TLS cipher suite for the hostname.
+answer:
+- c
+explanation:
+  correct: Name resolution depends on a resolver answering the client's query. Since direct IP access
+    works and the query receives no reply, inspect the resolver service and its return path before changing
+    the application.
+  wrong:
+    a: The failure is observed for hostname resolution, while direct IP access succeeds. A loopback-only
+      application listener does not explain the missing DNS response.
+    b: The evidence does not show address allocation failure. The reported failure is that DNS queries
+      receive no reply.
+    d: A TLS cipher mismatch occurs after name resolution and connection setup. It does not explain the
+      missing DNS response.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1034
+  title: "RFC 1034, Domain Names: Concepts and Facilities (IETF)"
+  checked: '2027-01-02'
+  expect:
+  - introduction resolvers are programs that interface user programs to domain name servers.
+  - preferred name syntax the dns specifications attempt to be as general as possible in the rules mockapetris [page 10] rfc 1034 domain concepts and facilities november 1987 for constructing domain names.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

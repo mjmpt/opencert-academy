@@ -11,13 +11,13 @@ scenario: Bramble Home Insurance charts average CPU across 40 web servers and se
 question: Which change makes the saturated server visible?
 options:
 - id: a
-  text: Keep the group average and add a log alert for slow checkout requests.
+  text: Keep the group average, add a log alert for slow checkout requests and compare the count with the service target.
 - id: b
   text: Increase the sampling frequency of the existing group average metric.
 - id: c
   text: Move the existing average metric to a store with a longer retention period.
 - id: d
-  text: Publish CPU per instance with an instance label and alert on the maximum.
+  text: Publish a CPU metric for each instance, retain its instance label and alert on the highest value.
 answer:
 - d
 explanation:

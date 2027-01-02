@@ -1,0 +1,41 @@
+id: cplus-q-0122
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud operations team maintains one YAML infrastructure template for test and production. The network layout is the same, but the instance size and replica count differ by environment. Engineers currently edit those values by hand before each deployment, and the two files have started to diverge."
+question: "What should the team change to make deployments repeatable and reduce configuration drift?"
+options:
+  - id: a
+    text: "Create a separate manually maintained template for each environment and compare them during reviews."
+  - id: b
+    text: "Store the environment values in a shared spreadsheet and copy them into the template at deployment time."
+  - id: c
+    text: "Use one versioned template with environment-specific inputs supplied consistently at deployment."
+  - id: d
+    text: "Remove the size and replica settings so the provider selects values independently on each deployment."
+answer: [c]
+explanation:
+  correct: "A reusable template with explicit inputs keeps the common configuration in one versioned definition while allowing environment-specific values to be supplied consistently. This reduces manual edits and divergence."
+  wrong:
+    a: "Separate templates retain duplicated configuration, so the environments can continue to diverge despite review."
+    b: "Copying values from a spreadsheet still relies on manual changes and does not make the deployment definition repeatable."
+    d: "Removing required settings does not preserve the distinct test and production requirements or ensure consistent provisioning."
+sources:
+  - url: https://developer.hashicorp.com/terraform/intro
+    title: "Introduction to Terraform (HashiCorp)"
+    checked: '2027-01-02'
+    expect:
+      - "hashicorp terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share."
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: "What is AWS CloudFormation (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "when you provision your infrastructure with cloudformation, the cloudformation template describes exactly what resources are provisioned and their settings."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

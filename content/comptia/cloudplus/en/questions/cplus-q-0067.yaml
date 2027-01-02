@@ -11,13 +11,13 @@ scenario: Stanhope Air Cargo has a reporting server whose operating system left 
 question: What should the team do with the old server?
 options:
 - id: a
-  text: Confirm the data disposition, remove access, then delete the resource and its volumes.
+  text: Confirm retention or deletion requirements, revoke access, remove dependencies, then delete the server and its volumes.
 - id: b
   text: Apply the latest available patches and keep the server for one more year.
 - id: c
   text: Stop the instance and keep the volumes until the next audit cycle.
 - id: d
-  text: Migrate the server to a newer operating system in the next change window.
+  text: Migrate the server to a newer operating system next window, then keep it until the audit finds the report no longer needed.
 answer:
 - a
 explanation:

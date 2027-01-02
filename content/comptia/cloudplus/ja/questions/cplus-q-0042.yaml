@@ -7,31 +7,32 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: ja
-scenario: "Petrou Motors は Kubernetes 上で部品カタログを動かし、デプロイは 20 レプリカを宣言しています。繁忙なキャンペーン中に、プラットフォーム チームはコンテナ イメージを更新する必要があります。利用可能な Pod を 18 未満に落とさず、同時に 23 を超える Pod も動かさない条件です。チームは変更ウィンドウが開く前に、デプロイ マニフェストの strategy ブロックを編集しています。"
-question: "この上下限を生むローリング更新の設定の組はどれですか？"
+scenario: "Petrou Motors は部品カタログを Kubernetes で運用し、Deployment は 20 レプリカに設定されています。キャンペーン中、チームは利用可能なレプリカを 18 以上に保ち、通常時のアクティブな目標数を 23 以下にする必要があります。容量計画では、置き換え中の Pod と終了処理中の Pod が一時的に重なる可能性を別途見込んでいます。チームは変更ウィンドウの前にローリング更新戦略を設定しています。"
+question: "利用可能数の下限と通常時のアクティブ目標数を満たす設定はどれですか？"
 options:
 - id: a
-  text: "maxUnavailable 4 と maxSurge 0。新しい Pod が始まる前に 4 つの Pod を外します"
+  text: "maxUnavailable 4 と maxSurge 0。置き換え中に利用可能数を 16 まで下げられます"
 - id: b
-  text: "maxUnavailable 0 と maxSurge 6。古い Pod を外す前に 6 つの Pod を追加します"
+  text: "maxUnavailable 0 と maxSurge 6。20 個すべてを利用可能に保ち、アクティブ数を 26 まで許します"
 - id: c
-  text: "maxUnavailable 2 と maxSurge 3。利用可能な Pod を 18 に保ち、合計を 23 で抑えます"
+  text: "maxUnavailable 2 と maxSurge 3。利用可能数を 18 にでき、通常時の目標数は 23 レプリカです"
 - id: d
-  text: "maxUnavailable 25 パーセントと maxSurge 25 パーセント。両方のフィールドで既定値を使います"
+  text: "maxUnavailable 25 パーセントと maxSurge 25 パーセント。既定値で、利用不可 5 と追加 5 を許します"
 answer:
 - c
 explanation:
-  correct: "20 レプリカでは、maxUnavailable 2 が下限を 20 引く 2、つまり利用可能な Pod 18 に定め、maxSurge 3 が上限を 20 足す 3、つまり合計 23 Pod に定めます。この組だけが両方の上下限を満たし、挙げたほかの選択肢は満たしません。"
+  correct: "希望レプリカ数 20 では、maxUnavailable 2 により利用可能数の下限は 18 になり、maxSurge 3 により通常時のアクティブ目標数は 23 になります。この設定は示されたコントローラーの目標を満たします。ただし、終了処理中の Pod が置き換え Pod と重なることがあるため、Pod オブジェクト数やピーク時のリソース使用量の絶対上限を保証するものではありません。"
   wrong:
-    a: "maxUnavailable 4 では、コントローラーが利用可能な Pod を 16 まで落とせます。キャンペーンが許容できる下限より 2 つ下です。"
-    b: "maxSurge 6 では合計 26 Pod を許し、上限より 3 つ上になります。可用性は高いままでもです。"
-    d: "25 パーセントの既定値は、20 レプリカのデプロイで 5 つの利用不可と 5 つのサージに丸められ、両方の上下限を同時に破ります。"
+    a: "maxUnavailable 4 では利用可能数が 16 まで下がり、必要な下限を割ります。maxSurge 0 でもこの不足は補えません。"
+    b: "maxSurge 6 では通常時の目標数が 26 レプリカとなり、上限を超えます。maxUnavailable 0 は利用可能数の下限を守ります。"
+    d: "希望レプリカ数 20 では、25 パーセントの既定値は利用不可 5 とサージ 5 です。利用可能数の下限は 15、通常時の目標数は 25 です。"
 sources:
 - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
   title: Deployments (Kubernetes)
   checked: '2027-01-02'
   expect:
   - updates pods in a rolling update fashion
+  - doesn't count terminating pods when calculating the number of availablereplicas
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }

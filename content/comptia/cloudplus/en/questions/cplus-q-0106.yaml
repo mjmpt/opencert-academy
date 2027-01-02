@@ -17,7 +17,7 @@ options:
 - id: c
   text: "Move the order exports to a new bucket name and keep the same key."
 - id: d
-  text: "Rotate the key immediately, then review access logs and remove the secret from history."
+  text: "Revoke or rotate the key first, then review its use and repository history."
 answer:
 - d
 explanation:

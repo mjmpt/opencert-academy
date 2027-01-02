@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Herriott Optics uploads 900 GB of raw lens test data from its lab to a cloud region every night, and the transfer must finish inside a two hour window that starts at 01:00. An engineer proposes moving the job to a much larger compute instance with more local disk to make it finish faster. The lab's internet link is rated at 1 Gbps, and the upload already saturates it."
+scenario: "Herriott Optics uploads 900 GB of raw lens test data, using decimal units, from its lab to a cloud region every night. The transfer must finish inside a two hour window that starts at 01:00. An engineer proposes moving the job to a much larger compute instance with more local disk. The lab's internet link is rated at 1 Gbps, and the upload already saturates it."
 question: "Which requirement does the engineer's proposal fail to address?"
 options:
 - id: a
@@ -17,11 +17,11 @@ options:
 - id: c
   text: "Encryption at rest, because the larger instance encrypts data before it leaves"
 - id: d
-  text: "Network throughput, because the link caps the transfer at about 125 MB per second"
+  text: "Network throughput, because the saturated link leaves no transfer headroom"
 answer:
 - d
 explanation:
-  correct: "Two hours is 7,200 seconds, and 900 GB over that window needs 125 MB per second, which is 1 Gbps. The link is already saturated, so faster compute cannot shorten the transfer. The requirement is network throughput."
+  correct: "Two hours is 7,200 seconds. With decimal units, 900 GB is 7,200 gigabits, so an ideal 1 Gbps link would need the entire window before protocol overhead. The saturated link has no headroom, and faster compute cannot shorten the transfer. The requirement is network throughput."
   wrong:
     a: "The upload is limited by the link, not by CPU. A larger instance does not add bandwidth to a saturated 1 Gbps connection."
     b: "Durability is not the constraint on a nightly transfer that has to finish within a time window, and extra local disk does not speed the link."
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - build reliable, secure, and performant workloads
-- url: https://cloud.google.com/docs/overview
-  title: Google Cloud documentation overview (Google Cloud)
+- url: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html
+  title: Performance efficiency pillar (AWS Well-Architected)
   checked: '2027-01-02'
   expect:
-  - must belong to a project
+  - latency and throughput requirements
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

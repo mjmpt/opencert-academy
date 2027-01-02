@@ -11,7 +11,7 @@ scenario: "During an incident at Kestrel Insurance an analyst deleted the inboun
 question: "Why did the established session survive the rule deletion?"
 options:
 - id: a
-  text: "The group is stateful and changes apply to new connections, so existing flows continue."
+  text: "The stateful group applies changes to new connections, so this flow continues."
 - id: b
   text: "The group is stateless and keeps no record, so the session was never filtered at all."
 - id: c
@@ -27,12 +27,18 @@ explanation:
     c: "Default rules are evaluated last, not re-evaluated for open flows, and they deny inbound traffic rather than permit SSH."
     d: "Security admin rules are a separate central control and have nothing to do with a connection that was already established."
 sources:
-- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
-  title: "Azure network security overview (Microsoft Learn)"
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
   checked: '2027-01-02'
   expect:
-  - "network security group contains network security rules"
-  - "default security rules applied by azure"
+  - network security group to be stateful
+  - existing connections remain uninterrupted
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/security-overview
+  title: Azure network security overview (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - network security group contains network security rules
+  - default security rules applied by azure
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

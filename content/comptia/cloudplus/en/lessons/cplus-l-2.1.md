@@ -39,21 +39,21 @@ Barrowfield Housing Association keeps its tenant records and finance system on f
 
 ## Naming the models by where the hardware sits
 
-A deployment model answers two questions: who operates the physical hardware, and who else shares it. Public cloud runs hardware owned by a provider and shared with strangers. A private cloud runs hardware operated for one organization. A hybrid deployment connects the two and moves work between them as needed. A community cloud is a private cloud whose tenants are several organizations with a common concern, such as a mission, a regulator or a security policy. On-premises deployment without cloud characteristics is just owned infrastructure; when virtualization and self-service resource management are added, vendors call it a private cloud.
+A deployment model answers who the cloud infrastructure is provisioned for and which organizations share it. A public cloud is provisioned for open use by the general public, with customers separated by the provider's controls. A private cloud is provisioned for the exclusive use of one organization, although a third party may own or operate it. A hybrid cloud connects distinct cloud infrastructures so data or applications can move between them. A community cloud is provisioned for exclusive use by a group of organizations with shared concerns, such as mission, security or compliance requirements. On-premises describes location, not a cloud deployment model by itself. Infrastructure there counts as a private cloud only when it has the cloud characteristics described by NIST.
 
 NIST SP 800-145 gives the reference vocabulary: the cloud model has five essential characteristics and is split into three service models and four deployment models, which are public, private, community and hybrid. AWS describes the same space in plainer terms and adds that on-premises deployment using virtualization is sometimes called the private cloud, while a cloud deployment runs entirely in the cloud and can be built on low-level infrastructure or on higher level managed services.
 
 | Model | Hardware operated by | Tenants | Cost shape | Main risk |
 |---|---|---|---|---|
-| Public | Provider | Unrelated customers | Pay per use, no capital | Provider dependency and quota limits |
-| Private | The organization or a hoster | One organization | Capital up front, fixed run cost | Capacity you pay for but do not use |
+| Public | Provider or provider contractor | Unrelated customers, separated by provider controls | Usage or commitment charges, no customer-owned datacenter required | Provider dependency and quota limits |
+| Private | The organization or a hoster | One organization | Dedicated capacity, with costs based on ownership or contract | Capacity you pay for but do not use |
 | Hybrid | Both, connected | One organization on both sides | Mixed, plus connection cost | Two estates to secure and staff |
 | Community | One member, a hoster or jointly | Organizations with common concerns | Shared between members | Governance between the members |
-| On-premises | The organization | One organization | Capital plus facilities | All duties stay in house |
+| On-premises | The organization | One organization | Capital plus facilities | Customer retains physical facility and infrastructure duties |
 
 ## The responsibility matrix still applies
 
-Ownership of hardware is not the same as ownership of duties. Microsoft's shared responsibility page compares on-premises, IaaS, PaaS and SaaS stacks and shows which party handles each area. Customer data, configurations and settings, and identities and users stay with the customer in every column. Physical hosts, the physical network and the physical datacenter move to the provider in every cloud column. Where the customer owns the floor and the racks, every row of that table belongs to the customer, so no failure is ever someone else's to fix.
+Ownership of hardware is not the same as ownership of duties. Microsoft's shared responsibility page compares on-premises, IaaS, PaaS and SaaS stacks and shows which party handles each area. In that matrix, customer data, configurations and settings, and identities and users stay with the customer. Microsoft manages physical hosts, the physical network and the physical datacenter for its IaaS, PaaS and SaaS offerings. This Azure-specific division does not define the responsibilities for every provider or privately operated cloud.
 
 That is why the auditor's question has a two-part answer. Under a public deployment of the records platform, the housing associations can no longer produce the machines, but they still own and must produce the data and the access records. Under on-premises deployment, both the machines and the data sit in Barrowfield's own hands, along with every patch, door lock and cooling unit. Moving a workload changes which failures the provider absorbs, not who is accountable for the records.
 
@@ -94,7 +94,7 @@ community_cloud (3 tenants, one build)
   total        2133 + 4000                   = 6133 per year
 ```
 
-The community shape is cheapest per association, and it is the only shape whose price falls if a fourth member joins. It is also the only shape that requires the governance agreement from the section above. Cost comparisons between models are meaningless until they include staff time and the connection cost for hybrid, which is why the committee sees all three lines, not just the hosting quote.
+The community shape is cheapest per association in this example, and its allocated cost falls if a fourth member shares the same total cost. It is also the only shape that requires the governance agreement from the section above. Cost comparisons between models are meaningless until they include staff time and the connection cost for hybrid, which is why the committee sees all three lines, not just the hosting quote.
 
 :::exam-lens Picking a deployment model from a scenario
 
@@ -104,4 +104,4 @@ Objective 2.1 asks you to compare deployment models and place a workload. The de
 
 ## Back to the grant
 
-The three boards fund a community platform operated by a county hoster under a joint agreement, with Barrowfield's laundry room servers retired after the records migrate. The auditor's letter gets a two-line answer: the hoster owns the machines, the associations jointly own the platform and fully own their data, and each association can produce its own records within one working day. Naming the model did not move a single server, but it settled the question the grant depended on.
+The three boards fund a community platform operated by a county hoster under a joint agreement, with Barrowfield's laundry room servers retired after the records migrate. The auditor's letter gets a two-line answer: the hoster operates the machines, the associations govern the shared platform under their agreement and remain responsible for their data, and each association can produce its own records within one working day. Naming the model did not move a single server, but it settled the question the grant depended on.

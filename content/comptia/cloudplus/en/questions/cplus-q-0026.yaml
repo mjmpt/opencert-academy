@@ -15,7 +15,7 @@ options:
 - id: b
   text: "Spot capacity for the whole fleet, replaced automatically whenever the provider reclaims it."
 - id: c
-  text: "Pay as you go for all 30 machines, because the count of machines never changes."
+  text: "Pay as you go for all 30 machines because the count stays fixed, even though the approved plan could discount that baseline."
 - id: d
   text: "A dedicated host per machine, because a host fixes the price for a full year."
 answer:
@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: "A commitment converts a steady, predictable load into a lower rate. A one or three year reservation or savings plan provides savings beyond on-demand rates, and buying it for the measured baseline leaves only growth exposed to the on-demand price. The ordering system keeps running because a commitment changes the price, not the resource."
   wrong:
-    b: "Spot capacity can be reclaimed with a two minute warning, which the ordering system cannot absorb. It also sits outside the commitment system, so spot spend would not count toward a plan."
+    b: "Spot capacity can be reclaimed with a two minute warning, which the ordering system cannot absorb. A price commitment does not make an interruptible instance reliable."
     c: "A flat count is exactly what a commitment is priced for. Paying the on-demand rate for two years of round-the-clock load leaves the discount unclaimed."
     d: "A dedicated host is sold for isolation and licensing, and it is billed for the host whether or not the machines use it. It is not a discount instrument for a 30 machine baseline."
 sources:
@@ -37,6 +37,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - "provide a billing discount"
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html
+  title: "Use Spot Instances (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "two-minute warning before it is interrupted"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }

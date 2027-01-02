@@ -1,0 +1,45 @@
+id: cplus-q-0145
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: >-
+  データベースの復元ジョブはエラーなしで終了しましたが、復旧後にアプリケーションで行の欠落が報告されました。バックアップ カタログには想定した復旧ポイントが記載されていますが、このデータベースで復元手順書を実行したことはありません。
+question: >-
+  バックアップから復旧可能と判断する前に、チームが行うべきことは何ですか？
+options:
+  - id: a
+    text: "同じ復旧ポイントをより長期間利用できるよう、バックアップの保持期間を延ばす。"
+  - id: b
+    text: "別のフル バックアップを作成し、完了状態から復旧可能と推測する。"
+  - id: c
+    text: "隔離環境でコピーを復元し、データベースの整合性と必要なレコードを検証する。"
+  - id: d
+    text: "復元テストを行わずに、バックアップを別の場所へ複製する。"
+answer: [c]
+explanation:
+  correct: "ジョブの完了とカタログへの記録だけでは、データベースを正しく復元できるとは限りません。隔離環境で復旧を試し、バックアップに依存する前に整合性と必要なデータを確認します。"
+  wrong:
+    a: "保持期間を延ばすと復旧ポイントは保管できますが、有効なデータに復元できる証拠にはなりません。"
+    b: "新しいジョブの完了状態だけでは、復元手順や復旧後のデータベース内容を検証できません。"
+    d: "別の場所へのコピーは場所に対する耐障害性を高めますが、未テストのコピーでは復旧可能性が未確認のままです。"
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    title: "Azure Backup overview (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "stores recovery points"
+      - "centralized monitoring and management"
+  - url: https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery
+    title: "Backup and recovery (Microsoft Learn)"
+    checked: '2027-01-02'
+    expect:
+      - "regularly test restores to validate backups"
+      - "recovery time objective (rto) the maximum acceptable time to restore business operations after a disaster occurs."
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

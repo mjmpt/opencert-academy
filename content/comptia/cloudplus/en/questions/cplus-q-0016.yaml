@@ -13,7 +13,7 @@ options:
 - id: a
   text: "One Zone-IA spreads objects across three zones, so a single zone loss is harmless."
 - id: b
-  text: "One Zone-IA is meant for data that can be recreated, and it is less resilient than Standard-IA."
+  text: One Zone-IA suits data that can be recreated, with less resilience than Standard-IA.
 - id: c
   text: "One Zone-IA is cheaper because it stores fewer copies inside the same three zones."
 - id: d

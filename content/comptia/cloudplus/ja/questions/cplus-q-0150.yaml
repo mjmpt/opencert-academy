@@ -1,0 +1,39 @@
+id: cplus-q-0150
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: >-
+  クラウド運用チームには 2 つの拠点の従業員がおり、中央 ID プロバイダーを利用しています。セキュリティ チームは、既存の組織アカウントでサインインし、ID ワークフローで MFA を適用しながら、クラウドへの一時的な認証情報を受け取れるようにしたいと考えています。
+question: >-
+  この要件に最も適合するアクセス設計はどれですか？
+options:
+  - id: a
+    text: "従業員ごとに長期アクセス キーを作成し、手動でローテーションする。"
+  - id: b
+    text: "ローカル管理者アカウントを共有し、その使用を監査ログに記録する。"
+  - id: c
+    text: "従業員ごとに永続的なローカル アカウントを作り、後で MFA を有効にするよう依頼する。"
+  - id: d
+    text: "ID プロバイダー経由で従業員をフェデレーションし、一時的なロール認証情報を発行する。"
+answer: [d]
+explanation:
+  correct: "フェデレーションにより従業員のアクセスを組織の ID プロバイダーに連携できます。ロールベースの一時的な認証情報を使えば、通常のアクセスで長期キーに依存せずに済みます。サインイン フローで MFA を必須にできます。"
+  wrong:
+    a: "長期キーは永続的な認証情報と手動のローテーション作業を生み、指定された ID プロバイダーと一時アクセスの方式を使いません。"
+    b: "共有ローカル アカウントでは個人単位の利用者特定が弱まり、フェデレーションによる従業員サインインの要件も満たしません。"
+    c: "永続的なローカル アカウントは中央 ID プロバイダーを使いません。また、後で MFA を任意で有効にする方法では、適用するという要件を満たしません。"
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "require human users to use federation with an identity provider to access aws using temporary credentials"
+      - "require multi-factor authentication (mfa)"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

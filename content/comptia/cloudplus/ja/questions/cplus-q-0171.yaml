@@ -1,0 +1,40 @@
+id: cplus-q-0171
+exam: cloudplus
+exam_version: V4 (CV0-004), launched 2024-09-24
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: データ処理 VM のデプロイは、チームが Azure のサイズを変更したあと起動時のヘルス チェックに失敗します。アプリケーションには 24 GiB のメモリが必要ですが、選択したサイズは
+  16 GiB です。CPU 使用率は低く、イメージとネットワーク設定は変わっていません。
+question: どの修正が証拠に対応していますか？
+options:
+- id: a
+  text: 必要なメモリ以上を提供する VM サイズを選び、デプロイのヘルス チェックを再実行する。
+- id: b
+  text: サブネットに 2 つ目の DNS サーバーを追加し、既存の VM サイズを維持する。
+- id: c
+  text: メモリ割り当てを変えずに VM が起動を完了できるよう、アプリケーションの要求タイムアウトを延ばす。
+- id: d
+  text: ディスク スループットで不足するメモリを補うため、VM をより大きなディスク タイプに変更する。
+answer:
+- a
+explanation:
+  correct: 選択した VM サイズは、明記されたワークロード要件よりメモリが少ないため、十分なメモリを持つサイズに変更し、デプロイを再確認します。
+  wrong:
+    b: 問題はメモリ不足であり、名前解決の失敗ではありません。リゾルバーを増やしても VM のメモリは増えません。
+    c: タイムアウトを延ばしても、ワークロードに必要なメモリは供給されません。
+    d: ディスクの種類はストレージ特性に影響しますが、VM に割り当てるシステム メモリではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview
+  title: Sizes for virtual machines in Azure (Microsoft Learn)
+  checked: '2027-01-02'
+  expect:
+  - the 'e' family of vm size series are one of azure's memory-optimized vm instances.
+  - the 'eb' family of vm size series are one of azure's memory-optimized vm instances.
+review:
+  expert: { by: "Luna high AI N9", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ163", date: "2027-01-02" }
+status: published

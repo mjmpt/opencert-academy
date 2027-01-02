@@ -1,0 +1,39 @@
+id: cplus-q-0185
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "Pinecrest Shipping は夜間のラベル印刷ジョブから Amazon API Gateway の REST API を短い間隔で呼び出しています。ジョブは 30 秒ごとに 270 件を一度に送り、失敗をすぐに再試行します。ゲートウェイはバーストの大部分に 429 応答を返し、バックエンド サーバーの CPU は低いままです。ステージの目標レートは毎秒 18 件、バースト容量は 54 件です。"
+question: "429 応答の原因に対処する変更はどれですか？"
+options:
+- id: a
+  text: "ジョブの間隔を空け、遅延付きの再試行を設定して、リクエストがステージのスロットル レート内に収まるようにする。"
+- id: b
+  text: "バックエンド インスタンスのサイズを上げ、サーバーがより多くの同時リクエストを受け付けられるようにする。"
+- id: c
+  text: "アカウント レベルのより高いスロットリング上限を得るため、API を別の AWS リージョンに移す。"
+- id: d
+  text: "429 応答はクライアント別の上限だけで起き、ステージのスロットルでは返らないため、使用量プランと API キーを無効にする。"
+answer:
+- a
+explanation:
+  correct: "API Gateway は、トラフィックがバックエンドに届く前にステージとメソッドのレベルでトークン バケットのスロットリングを適用します。270 件のバーストは指定容量の 54 件を超え、即時再試行は毎秒 18 個の補充中にリクエストをさらに増やします。正常なバックエンドをサイズ変更せず、ジョブの送信間隔を空けて遅延付きで再試行します。"
+  wrong:
+    b: "バックエンドの CPU は低く、サーバーはボトルネックではありません。スロットルは API Gateway がリクエストの到達前に適用します。"
+    c: "リージョンを移しても設定したスロットルを守る必要はなくならず、理由なく遅延とデータの配置を変えることになります。"
+    d: "クライアント別の使用量プランの上限は 1 つの層ですが、ステージとアカウントのスロットルも適用されます。キーを無効にすると上限を上げるのではなくクライアントの識別を失います。"
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: "Throttling for APIs in API Gateway (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "token bucket algorithm"
+  - "429 too many requests error responses"
+review:
+  expert: { by: "Astra AI technical correction", date: "2027-01-02" }
+  second: { by: "Luna high AI RS", date: "2027-01-02" }
+status: published

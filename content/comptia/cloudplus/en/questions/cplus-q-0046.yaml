@@ -7,31 +7,32 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "An inventory review at Stanton Racecourses finds six applications, on 18 virtual machines, whose average CPU and memory use has stayed below 5 percent for 90 days. Nothing external has connected to four of them in that period, two are duplicates bought by different departments, and none has a named business owner. The migration program is deciding what to do with this group before any wave planning starts."
-question: "Which migration strategy applies to these applications first?"
+scenario: "An inventory review at Stanton Racecourses finds a legacy vendor portal that has had no active users for 14 months. Business and technical owners check its dependencies, records, contracts, and regulatory duties. They confirm reports have been retained, no workload depends on the portal, and there is no continuing business value or obligation. The owners approve decommissioning before migration wave planning."
+question: "Which migration strategy fits the validated disposition?"
 options:
 - id: a
-  text: "Rehost, because the virtual machines can be migrated as they are to the cloud"
+  text: "Rehost, moving the virtual machines unchanged because their low utilization does not alter the migration method"
 - id: b
-  text: "Replatform, because the low utilization shows the workloads are easy to reshape"
+  text: "Replatform, making a small runtime or service change while keeping the applications in use"
 - id: c
-  text: "Retain, because keeping them in place avoids touching working systems"
+  text: "Retain, leaving the applications in place when a dependency or obligation requires them to stay"
 - id: d
-  text: "Retire, because decommissioning applications with no business value removes their cost"
+  text: "Retire, decommissioning the applications after owners confirmed no business value or continuing obligation"
 answer:
 - d
 explanation:
-  correct: "Applications averaging below 5 percent CPU and memory are classified as zombie applications, and AWS guidance points them at the retire strategy. Decommissioning them removes hosting and security cost before the migration spends effort moving workloads nobody owns."
+  correct: "Low utilization alone does not establish that an application has no business value. Here, owners checked dependencies, records, contracts, and regulatory duties, then confirmed there is no value or continuing obligation and approved decommissioning. AWS guidance describes retire for applications selected for decommissioning or archiving, including those with no business value."
   wrong:
-    a: "Rehosting moves the machines unchanged and carries their cost and their unpatched risk straight into the new environment."
-    b: "Replatform optimizes how a workload runs, which still spends effort on applications with no owner and no value."
-    c: "Retain is for workloads the organization is not ready to migrate or must keep for a rule. Nothing here says the applications must survive."
+    a: "Rehost moves an application with little or no change. It would still migrate workloads the owners have approved for decommissioning."
+    b: "Replatform changes how an application runs while keeping it in use. The validated disposition is to decommission these applications, not optimize them."
+    c: "Retain applies when a workload must stay or is not ready to move. The owners found no dependency or obligation requiring these applications to remain."
 sources:
 - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
   title: Migration strategies (AWS Prescriptive Guidance)
   checked: '2027-01-02'
   expect:
-  - the migration strategy for the applications
+  - retire this is the migration strategy for the applications that you want to decommission or archive
+  - there is no business value in retaining the application or moving it to cloud
 - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/
   title: Migration in the Cloud Adoption Framework (Microsoft Learn)
   checked: '2027-01-02'

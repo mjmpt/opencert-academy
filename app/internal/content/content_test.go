@@ -138,6 +138,41 @@ func TestCheckAcceptsGoodItem(t *testing.T) {
 	}
 }
 
+func TestCheckAcceptsWithdrawnSavedQuestionWithoutAnswer(t *testing.T) {
+	body := strings.Replace(goodQ, "answer: [a]", "answer: []\nwithdrawn: true\nsaved_attempts_only: true", 1)
+	body = strings.Replace(body, "correct: Because.", "correct: Withdrawn. The old scenario has no valid answer.", 1)
+	body = strings.Replace(body, "{ b: No., c: No. }", "{ a: No., b: No., c: No. }", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": body})
+	if problems := lib.Check(); len(problems) != 0 {
+		t.Fatalf("withdrawn saved item rejected: %v", problems)
+	}
+}
+
+func TestCheckRejectsWithdrawnQuestionWithoutSavedOnly(t *testing.T) {
+	body := strings.Replace(goodQ, "answer: [a]", "answer: []\nwithdrawn: true", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": body})
+	if problems := lib.Check(); !hasProblem(problems, "withdrawn question must be saved-attempts-only") {
+		t.Fatalf("want withdrawn restriction error, got %v", problems)
+	}
+}
+
+func TestCheckRejectsAnsweredWithdrawnQuestion(t *testing.T) {
+	body := strings.Replace(goodQ, "answer: [a]", "answer: [a]\nwithdrawn: true\nsaved_attempts_only: true", 1)
+	lib := writeLib(t, map[string]string{"v/ex/en/q1.yaml": body})
+	if problems := lib.Check(); !hasProblem(problems, "withdrawn question must not have an answer") {
+		t.Fatalf("want withdrawn answer error, got %v", problems)
+	}
+}
+
+func hasProblem(problems []Problem, text string) bool {
+	for _, problem := range problems {
+		if strings.Contains(problem.Msg, text) {
+			return true
+		}
+	}
+	return false
+}
+
 func TestCheckSourceURLVendorDomains(t *testing.T) {
 	allowed := []string{
 		"https://scrum.org/",
@@ -311,6 +346,13 @@ func TestQuestionPoolExcludesRecheck(t *testing.T) {
 	}
 	if n := len(lib.QuestionPool("ex-1", false)); n != 0 {
 		t.Errorf("pool without drafts = %d, want 0", n)
+	}
+}
+
+func TestWithdrawnNeverScores(t *testing.T) {
+	q := Question{Withdrawn: true, SavedAttemptsOnly: true}
+	if q.IsCorrect(nil) || q.IsCorrect([]string{"a"}) {
+		t.Fatal("withdrawn item earned credit")
 	}
 }
 

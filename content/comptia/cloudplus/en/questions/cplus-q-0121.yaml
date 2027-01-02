@@ -1,0 +1,36 @@
+id: cplus-q-0121
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An online publisher is moving a self-managed database application to a cloud provider. The database engine remains compatible, but the team plans to replace its database VM with the provider's managed database service and update the connection endpoint. It does not plan to redesign the application or split it into services."
+question: "Which migration strategy best describes the planned change?"
+options:
+  - id: a
+    text: "Rehost the complete database stack on an equivalent cloud VM without changing its platform."
+  - id: b
+    text: "Replatform the database to a managed service with limited changes to the application."
+  - id: c
+    text: "Refactor the application into services and redesign its data access layer."
+  - id: d
+    text: "Retain the database on premises and move only the publisher's web tier."
+answer: [b]
+explanation:
+  correct: "Replatforming changes part of the underlying platform, such as moving from a self-managed database VM to a managed database service, while making limited application changes."
+  wrong:
+    a: "Rehosting would move the existing stack with little platform change. The plan explicitly replaces the VM with a managed database service."
+    c: "Refactoring redesigns the application. The scenario says the team will not split or redesign it."
+    d: "Retaining leaves the database in its current location, contrary to the planned database move to the provider service."
+sources:
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: '2027-01-02'
+    expect:
+      - "for a list of migration patterns for the replatform migration strategy, see replatform on the aws prescriptive guidance website."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

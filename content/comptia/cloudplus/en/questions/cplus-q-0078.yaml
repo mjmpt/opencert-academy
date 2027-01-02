@@ -7,37 +7,43 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A developer at Northgale Credit Union committed a database password to a configuration file in a public mirror eight months ago. A scan found the string this week and the credential still works. The security lead wants the class of mistake removed, not just this one value."
-question: "Which change most directly removes the risk of live credentials stored in source files?"
+scenario: "A developer at Northgale Credit Union committed a database password to a configuration file in a public mirror eight months ago. The security team revoked and rotated that password yesterday, updated the application, and verified that authentication with the old value now fails. They want to prevent the same class of mistake in future commits."
+question: "Which change best prevents future credentials from being stored in source files?"
 options:
 - id: a
-  text: "Applying the CIS benchmark to the repository host and rescoring the server each quarter."
+  text: "Apply the CIS benchmark to the repository host, verify scan scope, then rescore server configuration quarterly."
 - id: b
-  text: "Moving the secret into a managed secrets store and injecting it at runtime."
+  text: "Store future credentials in a managed secrets store and inject them at runtime."
 - id: c
-  text: "Enabling encryption at rest on the database volume that stores the member records."
+  text: "Enable at-rest encryption on the database volume that stores the member records."
 - id: d
-  text: "Placing a web application firewall in front of the build dashboard."
+  text: "Place a web application firewall in front of the build dashboard."
 answer:
 - b
 explanation:
-  correct: "A managed secrets store holds the value outside the repository, and the pipeline fetches it at runtime, so a commit no longer contains a working credential. Rotation becomes one change in the store. Benchmark scoring and encryption protect other things."
+  correct: "The team revoked and rotated the exposed password, updated the dependent application, and verified that authentication with the old value fails. For future commits, a managed secrets store keeps replacements out of source and provides them to the authorized job at runtime."
   wrong:
     a: "A benchmark score measures the configuration of the host. It would not find a secret committed to a repository, and it does not stop the next one from being committed."
-    c: "Encryption at rest protects the stored database files. The password is what opens a normal login, so encryption leaves the leaked credential valid."
+    c: "Encryption at rest protects database files. It does not keep credentials out of future source commits or provide a managed runtime retrieval path."
     d: "A web application firewall inspects HTTP requests to a web resource and has no view of a password stored in a git repository."
 sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded.html
+  title: Move hardcoded secrets to AWS Secrets Manager
+  checked: '2027-01-02'
+  expect:
+  - we recommend that you rotate them and store them in secrets manager
+  - retrieves the secret directly from secrets manager
 - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
-  title: "Security best practices in IAM (AWS)"
+  title: Security best practices in IAM (AWS)
   checked: '2027-01-02'
   expect:
-  - "use temporary credentials"
+  - use temporary credentials
 - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
-  title: "What is AWS KMS (AWS)"
+  title: What is AWS KMS (AWS)
   checked: '2027-01-02'
   expect:
-  - "protect your encryption key"
+  - protect your encryption key
 review:
-  expert: { by: "Hermes technical review AI", date: "2027-01-02" }
-  second: { by: "Hermes editorial review AI", date: "2027-01-02" }
+  expert: { by: "Luna high AI Q5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ72", date: "2027-01-02" }
 status: published

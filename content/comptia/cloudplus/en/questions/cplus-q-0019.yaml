@@ -21,17 +21,22 @@ options:
 answer:
 - a
 explanation:
-  correct: "Fan-out multiplies latency: the caller waits for every synchronous call it makes. Moving notification and archive onto a queue keeps the response time tied to the work that must finish before the user is answered, and the queued steps drain in their own time."
+  correct: "With synchronous fan-out, the caller waits for the required calls to finish, so one slow dependency can delay the response. Keep validation synchronous if the upload depends on its result. Queue notification and archive only if the caller needs an acknowledgement rather than their immediate results."
   wrong:
     b: "A longer timeout makes the caller wait longer, not less, and it hides the slow dependency."
     c: "Retrying adds load and delays the response further. Retries belong on queued work, with backoff."
     d: "A second address for the same service does not reduce the latency of the call, and the stem describes one slow dependency."
 sources:
-- url: https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html
-  title: "Microservices on AWS (AWS whitepaper)"
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+  title: "What is Amazon Simple Queue Service? (AWS)"
   checked: '2027-01-02'
   expect:
-  - "event driven architecture (eda)"
+  - "decouple distributed software systems and components"
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp02.html
+  title: "REL04-BP02 Implement loosely coupled dependencies (AWS Well-Architected Framework)"
+  checked: '2027-01-02'
+  expect:
+  - "components that do not need an immediate response"
 - url: https://kubernetes.io/docs/concepts/services-networking/service/
   title: "Service (Kubernetes)"
   checked: '2027-01-02'

@@ -1,0 +1,44 @@
+id: cplus-q-0159
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "クラウド運用チームが分析用 VM のアラートを受け取りました。外向き DNS 問い合わせにマイニング プールのドメインが現れ、VM の GPU 使用率は予定されたバッチ処理時間外に急上昇しています。デプロイ記録にはマイニング処理がなく、アカウントの通常ベースラインにも同様の動きはありません。"
+question: "疑わしい活動への最適な初動は何ですか？"
+options:
+- id: a
+  text: "分析ジョブを完了できるよう、マイニング プールのドメインを通常の許可リストに追加する。"
+- id: b
+  text: "VM の GPU クォータを増やし、異常な使用率が続くか監視する。"
+- id: c
+  text: "DNS とプロセスの証拠を監査イベントと照合し、インスタンスで承認されたワークロードか確認する。"
+- id: d
+  text: "VM と接続ディスクを直ちに削除し、解決済みとしてアラートを閉じる。"
+answer:
+- c
+explanation:
+  correct: "マイニング プール関連の DNS 通信、予期しない GPU 使用率、ベースラインからの逸脱は、疑わしいクリプトマイニングのパターンに合致します。プロセスと DNS の証拠をクラウド監査イベントおよびデプロイ記録と照合し、ワークロードの起動経路と承認状況を確認します。"
+  wrong:
+    a: "宛先を許可リストに入れると、疑わしい通信を止めたり、予期しない処理の原因を調べたりせずに許可してしまいます。"
+    b: "容量を増やすと、疑われる不正処理を支える可能性があり、処理が現れた理由も分かりません。"
+    d: "直ちに削除すると証拠が失われる可能性があり、他のリソースや資格情報が影響を受けたかも確認できません。"
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: "What is Amazon GuardDuty (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "unauthorized cryptomining activity"
+  - "guardduty is a threat detection service"
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: "What is AWS CloudTrail (AWS)"
+  checked: '2027-01-02'
+  expect:
+  - "actions taken by a user, role, or an aws service are recorded as events in cloudtrail"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

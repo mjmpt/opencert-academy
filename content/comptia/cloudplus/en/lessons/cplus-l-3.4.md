@@ -8,6 +8,10 @@ title: "Patching, updates and the end of a resource's life"
 summary: "Covers patch and update management by severity and version change, the data and billing consequences of each instance state, and the decommissioning steps that separate end of support from end of life."
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/serverupgrade.html
+    title: "Upgrade an EC2 Windows instance (AWS)"
+    checked: 2027-01-02
+    expect: ["an in-place upgrade operates on an existing instance"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
     title: "EC2 instance state changes (AWS)"
     checked: 2027-01-02
@@ -58,7 +62,7 @@ One warning belongs in every plan. The Patch Manager page states that AWS does n
 
 A minor update stays inside the same major version: a security fix, a service pack, a point release. Patch Manager installs service packs on Windows and minor version upgrades on Linux. A major upgrade moves to a new release with a different support timeline, and Patch Manager does not do it at all. Its documentation names the boundary: Windows Server 2016 to 2019, or Red Hat Enterprise Linux 7 to 8, are outside its scope.
 
-That boundary changes the work. A minor update is a maintenance window. A major upgrade is a rebuild: build a new image, deploy it beside the old fleet, move traffic, keep the old fleet until the rollback window closes. It is closer to a migration than to a patch and needs its own test plan.
+A major version change needs its own test and rollback plan. For Windows Server on EC2, check whether the source and target versions, roles and applications support an in-place upgrade. If they do, test that path on a copy. For a side-by-side migration, deploy a new image, transfer settings and data, verify the application and switch traffic. Keep the old fleet until the rollback window closes.
 
 Testing works as a sequence of rings. The canary ring is small and runs first, the second ring covers a representative slice, and the last ring is everything else. The window has to fit the slowest ring, not the average one. Here is the arithmetic for a 220 node fleet, 12 minutes per node, 8 nodes in parallel:
 
@@ -108,7 +112,7 @@ The Pinehurst server that has been stopped since March is the classic case. Its 
 
 The distinction that drives most patching decisions is whether the data survives the operation. Ephemeral storage is tied to the instance: instance store volumes are lost when an instance is stopped and started, because the instance may land on different hardware. Persistent storage outlives the instance: an EBS volume, an Azure managed disk, a shared file system or an object bucket.
 
-That has two consequences. First, a rebuild is cheap for a stateless tier and expensive for anything holding state in the wrong place. A server that writes uploads to its local disk will lose them on the next stop, so the upgrade plan has to move that data first or accept the loss. Second, a stopped instance is not a data protection strategy. The volume is still there and still costs money, but it is also still exposed to the same account, the same region and the same deletion risk as the production data.
+That has two consequences. First, a rebuild is cheap for a stateless tier and expensive for anything holding state in the wrong place. A server that writes uploads to EC2 instance store will lose them on the next stop, so the upgrade plan has to move that data first or accept the loss. Second, a stopped instance is not a data protection strategy. The volume is still there and still costs money, but it is also still exposed to the same account, the same region and the same deletion risk as the production data.
 
 Containers sharpen the same point. A container image is rebuilt from a definition, and its writable layer disappears with the container. Anything that must survive belongs in a mounted persistent volume, which is also the reason a container platform can patch by replacing containers rather than by patching inside them. For a fleet built that way, the patch is a new image tag and a rolling replacement, and the window is measured in minutes rather than in hours.
 
@@ -122,7 +126,7 @@ That last step is what turns a clean-up into an auditable retirement. It also ca
 
 :::exam-lens Version change, state change, life cycle
 
-Three things here look like maintenance and are not. The first is the size of the change: a minor update or service pack stays inside a release and can be automated, while a major upgrade crosses a support boundary and usually means a rebuild. The second is the resource state: a stopped instance costs nothing for compute, still costs for its volumes, and has lost any instance store data. The third is the life cycle decision: end of support is a vendor date, end of life is yours, and decommissioning needs a data disposition and evidence record. The common wrong turn is assuming a patch tool performs a major upgrade, or that a stopped instance protects its local disks.
+Three things here look like maintenance and are not. The first is the size of the change: a minor update or service pack stays inside a release and can be automated, while a major upgrade crosses a support boundary and requires a supported upgrade or migration path. The second is the resource state: a stopped instance costs nothing for compute, still costs for its volumes, and has lost any instance store data. The third is the life cycle decision: end of support is a vendor date, end of life is yours, and decommissioning needs a data disposition and evidence record. The common wrong turn is assuming a patch tool performs a major upgrade, or that a stopped instance protects its local disks.
 
 :::
 
@@ -134,6 +138,6 @@ A team stops a development server before a holiday, intending to start it again 
 
 ## Back to the audit finding
 
-Pinehurst retires the stopped server first, because it is the cheapest finding to close: the data is exported to the archive tier, the volumes are deleted, and the charge disappears from the next invoice. Of the six unsupported servers, two run a workload that can move to a managed platform and are scheduled for retirement instead of an upgrade. The remaining four get a new image, a canary ring on a Tuesday night, and a full window the following week measured from the arithmetic above.
+Pinehurst accounts for all six servers. After the owner confirms the retention policy, the team archives the stopped server’s records, verifies the archive and deletes the old volumes. Two workloads move to a managed platform, freeing two more servers for retirement. The remaining three servers get a new image. The team tests it on one server on Tuesday night and schedules the last two after checking the canary results.
 
 The examination report records the dates, the approvers and the cost lines that stopped. The next finding is already predictable: the fleet will need another upgrade before the next audit cycle, and the calendar entry exists now, which is the difference between a maintenance program and a scramble.

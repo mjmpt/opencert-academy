@@ -1,0 +1,40 @@
+id: cplus-q-0157
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "公開リポジトリのビルド ログに長期間有効な API 資格情報が含まれていました。リポジトリのシークレット スキャナーがアラートを出し、クラウド監査ログにはビルド以降の利用がありません。リリース チームは現行ブランチから文字列を削除しましたが、古いコミットには引き続きアクセスできます。"
+question: "露出した資格情報への必要な初動は何ですか？"
+options:
+- id: a
+  text: "失効またはローテーションし、依存システムを更新して、旧値が拒否されることを確認する。"
+- id: b
+  text: "監査ログに最近の利用がないため、リポジトリ履歴の書き換えが終わるまで資格情報を有効なままにする。"
+- id: c
+  text: "同じ資格情報をシークレット マネージャーに移し、次のスキャン後にアラートを閉じる。"
+- id: d
+  text: "リポジトリをプライベートに変更し、次回の定期アクセス レビューを待つ。"
+answer:
+- a
+explanation:
+  correct: "アクセス可能なリポジトリに露出した資格情報は、利用ログに最近の記録がなくても侵害されたものとして扱います。失効またはローテーションし、依存システムを更新して旧値が拒否されることをテストします。現行ブランチや履歴から文字列を削除しても資格情報自体は無効になりません。"
+  wrong:
+    b: "静かな監査ログでも、資格情報がコピーされたり別の場所で使われたりしていないとは証明できません。履歴を書き換えても失効しません。"
+    c: "露出した値を安全に保管し直しても、旧値が安全になるわけではありません。新しい値に依存する前に旧値を無効にします。"
+    d: "リポジトリをプライベートにしても、すでに露出した資格情報は無効になりません。待つ間も利用可能なままです。"
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: "About secret scanning (GitHub Docs)"
+  checked: '2027-01-02'
+  expect:
+  - "secret scanning automatically detects credential leaks"
+  - "they become targets for unauthorized access"
+  - "rotate the affected credential immediately to prevent unauthorized access"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

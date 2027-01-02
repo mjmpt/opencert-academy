@@ -1,0 +1,43 @@
+id: cplus-q-0151
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A reporting service stores nightly exports in encrypted object storage. It
+  sends a copy to a partner's Amazon S3 bucket, and the client currently accepts
+  both HTTP and HTTPS. The security requirement protects report contents while
+  they cross the network.
+question: >-
+  Which change best meets the transit-protection requirement?
+options:
+  - id: a
+    text: "Use an S3 bucket policy to require HTTPS for every transfer and deny requests sent over plain HTTP."
+  - id: b
+    text: "Keep HTTP enabled because the stored objects already use server-side encryption."
+  - id: c
+    text: "Allow the transfer only from the partner's fixed IP address, without changing its protocol."
+  - id: d
+    text: "Add a checksum to each export and verify it after transfer, while continuing to allow HTTP."
+answer: [a]
+explanation:
+  correct: "HTTPS uses TLS to encrypt data in transit. Requiring HTTPS and denying HTTP protects the transfer path; encryption of the stored object does not protect a plaintext HTTP transfer."
+  wrong:
+    b: "Server-side encryption protects stored objects, but it does not encrypt the separate HTTP transfer."
+    c: "An IP restriction narrows which source can connect, but it leaves report contents unencrypted in transit over HTTP."
+    d: "A checksum can help detect a changed file, but it does not encrypt its contents while HTTP carries them."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+    title: "Protecting data in transit with encryption (Amazon S3)"
+    checked: '2027-01-02'
+    expect:
+      - "http transmits data in plain text"
+      - "https adds a security layer by encrypting data using transport layer security (tls)."
+      - "enforce encryption of data in transit to amazon s3"
+review:
+  expert: { by: "Luna high AI N6", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

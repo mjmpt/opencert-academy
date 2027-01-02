@@ -13,7 +13,7 @@ options:
 - id: a
   text: "A public cloud tenancy shared with unrelated commercial customers of the provider"
 - id: b
-  text: "A hybrid deployment that connects each forwarder's own systems to a provider network"
+  text: "A hybrid deployment that connects the forwarders' systems to a provider network"
 - id: c
   text: "A community cloud shared by organizations with a common mission and compliance needs"
 - id: d

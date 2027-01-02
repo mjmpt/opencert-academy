@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Keep one unit and add a second weekly release window for the payments team."
 - id: b
-  text: "Split into small, loosely coupled services with well-defined APIs, owned by autonomous teams."
+  text: "Use small, loosely coupled services with defined APIs; autonomous teams own them."
 - id: c
   text: "Move the whole application to a managed platform so both teams share one release."
 - id: d

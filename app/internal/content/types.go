@@ -262,6 +262,8 @@ type Question struct {
 	// SavedAttemptsOnly keeps a previously published item available for replay
 	// after a materially different replacement is assigned a new question ID.
 	SavedAttemptsOnly bool `yaml:"saved_attempts_only,omitempty"`
+	// Withdrawn marks a saved question whose historical key is no longer valid.
+	Withdrawn bool `yaml:"withdrawn,omitempty"`
 	// Translations records review state per language, e.g.
 	// pt-br: { status: machine, reviewed_by: "" }.
 	Translations map[string]TranslationState `yaml:"translations"`
@@ -276,7 +278,7 @@ type TranslationState struct {
 
 // IsCorrect reports whether the picked option IDs match the answer exactly.
 func (q *Question) IsCorrect(picked []string) bool {
-	if len(picked) != len(q.Answer) {
+	if q.Withdrawn || len(picked) != len(q.Answer) {
 		return false
 	}
 	want := map[string]bool{}

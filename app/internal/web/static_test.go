@@ -14,6 +14,29 @@ import (
 	"opencertacademy.com/oca/internal/store"
 )
 
+func TestStaticQuestionFileMarksOnlySavedWithdrawnQuestions(t *testing.T) {
+	data, err := json.Marshal(staticQuestionFile{
+		Questions: []staticQuestion{{ID: "active"}},
+		Saved:     []staticQuestion{{ID: "withdrawn", Withdrawn: true}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var file struct {
+		Questions []map[string]any `json:"questions"`
+		Saved     []map[string]any `json:"saved"`
+	}
+	if err := json.Unmarshal(data, &file); err != nil {
+		t.Fatal(err)
+	}
+	if _, present := file.Questions[0]["w"]; present {
+		t.Fatal("active question JSON unexpectedly exposes withdrawal flag")
+	}
+	if file.Saved[0]["w"] != true {
+		t.Fatal("saved question JSON is missing withdrawal flag")
+	}
+}
+
 func staticEnv(t *testing.T) *env {
 	t.Helper()
 	return newEnvWith(t, false, func(c *Config) {

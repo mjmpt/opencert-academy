@@ -1,0 +1,39 @@
+id: cplus-q-0112
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: >
+  Aster Biomed はクラウド費用をリソース タグで月次出力しています。あるサービス チームはキーに `CostCenter` を使い、別のチームは `costcenter` を使っています。両チームは同じ配賦コードを意図していますが、財務レポートでは別々の区分として扱われています。
+question: >
+  クラウド管理者が最初に変更すべきものはどれですか？
+options:
+  - id: a
+    text: "月次予算のしきい値を上げ、レポートが両方の区分を自動的にまとめるようにする。"
+  - id: b
+    text: "費用出力を利用状況ダッシュボードに置き換え、サービス名でリソースをグループ化する。"
+  - id: c
+    text: "次の請求期間が始まる前に、両チームのコンピューティング契約をより大きなものに変更する。"
+  - id: d
+    text: "タグ キーの表記を標準化し、対象リソースのキーを同じ表記に更新する。"
+answer: [d]
+explanation:
+  correct: "2 つのキーは大文字と小文字の表記が異なります。AWS のタグ キーは大文字と小文字を区別するため、レポートと配賦に使うキーを統一し、既存リソースも更新します。"
+  wrong:
+    a: "予算のしきい値を変えても、表記の異なるタグ キーが費用レポートで分類される方法は変わりません。"
+    b: "サービス名の表示では、費用レポートの配賦メタデータの不一致は修正されません。"
+    c: "コンピューティング契約を変えても、チーム間の費用区分に使うタグは修正されません。"
+sources:
+  - url: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+    title: "Tagging AWS resources (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "tags are key and value pairs"
+      - "tag keys are case sensitive."
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

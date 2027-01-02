@@ -1,0 +1,36 @@
+id: cplus-q-0120
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payroll provider must update a stateless web service on a fleet of instances. The service can run old and new instances together, and the operations team requires every batch to pass a health check before the next batch starts. There is no separate environment available for a traffic switch."
+question: "Which deployment strategy should the team select?"
+options:
+  - id: a
+    text: "Use a rolling deployment, replacing instances in controlled batches after health checks."
+  - id: b
+    text: "Use a canary deployment, sending a measured fraction of requests to a new version."
+  - id: c
+    text: "Use a blue-green deployment, prepare a second environment and switch traffic to it."
+  - id: d
+    text: "Use an in-place deployment, update every instance before checking service health."
+answer: [a]
+explanation:
+  correct: "A rolling deployment updates instances in batches. The health check between batches matches the stated control, and old and new instances can coexist during the rollout."
+  wrong:
+    b: "A canary limits traffic sent to a new version, but the requirement is batch replacement with a health gate between batches."
+    c: "Blue-green requires a second prepared environment for the traffic switch, which the scenario says is unavailable."
+    d: "The team requires health checks before moving to the next batch, not a fleet-wide update before checking health."
+sources:
+  - url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: "Deployments (Kubernetes)"
+    checked: '2027-01-02'
+    expect:
+      - "rolling update deployment the deployment updates pods in a rolling update fashion (gradually scale down the old replicasets and scale up the new one) when .spec.strategy.type==rollingupdate ."
+review:
+  expert: { by: "Luna high AI N2", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

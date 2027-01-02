@@ -1,0 +1,48 @@
+id: cplus-q-0146
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >-
+  A scheduled maintenance report lists 14 VMs as patched. The service dashboard
+  confirms updates on 11, but three VMs show an old agent version and no recent
+  check-in. Their workloads are still serving traffic. The change ticket closes
+  in one hour.
+question: >-
+  Which action provides the soundest lifecycle record?
+options:
+  - id: a
+    text: "Close the ticket because most of the fleet reports the expected update."
+  - id: b
+    text: "Delete the three VMs from inventory so the patch count matches the report."
+  - id: c
+    text: "Restart the three VMs and record the maintenance as successful."
+  - id: d
+    text: "Track exceptions, restore check-in, and verify patch state."
+answer: [d]
+explanation:
+  correct: "The three systems have no current evidence of patch state. Track them as exceptions, regain management visibility, and verify installation before closing the change."
+  wrong:
+    a: "A majority result does not verify the remaining systems or satisfy an inventory-wide change record."
+    b: "Removing live workloads from inventory hides the discrepancy rather than resolving their lifecycle state."
+    c: "A restart does not prove that the patch was installed, and a successful record would misstate the available evidence."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "identifying, prioritizing, acquiring, installing, and verifying the installation"
+      - "enterprise patch management"
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+    title: "AWS Systems Manager Patch Manager (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "patching managed nodes"
+      - "predefined patch baselines"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

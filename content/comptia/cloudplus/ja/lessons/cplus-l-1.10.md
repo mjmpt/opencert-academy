@@ -26,6 +26,12 @@ sources:
     expect:
       - "up to 30 minutes per invocation"
       - "you write a handler function"
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+    title: "Understanding the Lambda execution environment lifecycle (AWS)"
+    checked: 2027-01-02
+    expect:
+      - "Lambda can reuse the environment"
+      - "You should not assume that the execution environment will persist indefinitely"
 review:
   expert: { by: "Hermes Japanese translation AI", date: "2027-01-02" }
   second: { by: "Hermes Japanese editorial AI", date: "2027-01-02" }
@@ -48,7 +54,7 @@ AWS の性能効率のガイダンスは、要件を検証し、ビジネス ニ
 
 3 つの形は、OS を誰が持つかと、スケーリングの単位が何かで異なります。仮想マシンはゲスト OS 全体を渡すので何でも入れられ、何でも自分でパッチを当てます。コンテナーはホストのカーネルを共有し、約 1 秒で起動し、アプリケーションを依存関係ごとまとめるので単位は小さく、ホストの保守は残ります。サーバーレス関数はパッチを当てるサーバーがありません。ハンドラーを書き、トリガーを結び、プラットフォームが実行します。
 
-Lambda のドキュメントは 3 つのコンピューティング基本要素を説明します。イベント関数はイベントか API 呼び出しでコードを実行し、サーバーは管理不要で、呼び出しごとに独立し、実行の間に何も残しません。Web 関数は HTTP サーバーを動かし、実行環境ごとに同時リクエストを処理します。マイクロ VM はユーザーかジョブごとに隔離環境を提供し、寿命は最大 8 時間です。イベント関数は 1 回の呼び出しに最大 30 分です。これらの上限が配置を決めます。40 分の写真測量は 30 分の呼び出しに収まらないので仮想マシンかコンテナーに置き、ジョブ投入と通知の手順は関数で足ります。
+Lambda のドキュメントは、イベント関数、Web 関数、マイクロ VM を異なるコンピューティング要素として説明します。イベント関数はイベントまたは API 呼び出しに応じてコードを実行します。実行環境が再利用される場合はありますが、呼び出しをまたいでローカル状態が残ることを前提にしてはいけません。Web 関数は HTTP サーバーを動かし、実行環境ごとに同時リクエストを処理します。マイクロ VM はユーザーまたはジョブごとに隔離環境を提供します。AWS はイベント関数の呼び出しを最大 30 分、マイクロ VM を最大 8 時間としています。これらの上限が配置を決めます。40 分の写真測量はイベント関数の呼び出しに収まらないので VM かコンテナーに置き、ジョブ投入と通知は関数で処理できます。
 
 | 形 | 起動時間 | 実行間の状態 | スケーリング単位 | パッチ |
 |---|---|---|---|---|
@@ -80,15 +86,15 @@ policy: when average CPU over 5 minutes is above 70 percent, add 2 instances
 
 ## ストレージ: IOPS とスループットは別の予算
 
-IOPS は 1 秒あたりの操作数、スループットは 1 秒あたりのバイト数です。4 KB のレコードをランダムに読むワークロードは IOPS で制限され、4 MB のフレームを流すワークロードはスループットで制限されます。同じデバイスが片方に速く他方に遅いことがあります。各操作には固定のオーバーヘッドがあり、大きな転送がそれを薄めるからです。
+IOPS は 1 秒あたりの操作数、スループットは 1 秒あたりのバイト数です。4 KiB のレコードをランダムに読むワークロードは IOPS が律速になりえます。4 MiB のフレームを連続して流すワークロードはスループットが律速になりえます。同じデバイスでも、一方のパターンには速く、もう一方には遅い場合があります。各操作には固定のオーバーヘッドがあり、大きな転送ではその比率が小さくなるからです。
 
 ```text
-random 4 KB reads at 3,000 IOPS
-  = 3,000 x 4 KB per second
-  = 12,000 KB per second
-  = about 11.7 MB per second
+random 4 KiB reads at 3,000 IOPS
+  = 3,000 x 4 KiB per second
+  = 12,000 KiB per second
+  = about 11.7 MiB per second
 
-sequential 1 MB reads at 3,000 IOPS would be 3,000 MB per second,
+sequential 1 MiB reads at 3,000 IOPS would be 3,000 MiB per second,
 which most single volumes cannot deliver, so the limit moves to throughput.
 ```
 

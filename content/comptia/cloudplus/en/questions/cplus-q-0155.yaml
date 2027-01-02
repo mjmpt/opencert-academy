@@ -1,0 +1,39 @@
+id: cplus-q-0155
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids:
+- cplus-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regional payment platform sends an annual PCI DSS attestation to a retailer. The retailer's architecture inventory also shows that a separate support vendor can view payment dispute records, but the attestation lists only the platform and the retailer. The records may include account data, and no data-flow diagram or service-provider responsibility statement is attached."
+question: "What should the retailer verify before relying on the attestation?"
+options:
+- id: a
+  text: "Whether the assessment covers the support vendor's access and data flow, with responsibilities documented."
+- id: b
+  text: "Whether the platform's attestation has a newer signature date than the retailer's most recent internal audit."
+- id: c
+  text: "Whether the support vendor uses the same cloud provider and region as the payment platform."
+- id: d
+  text: "Whether the retailer can treat the platform's attestation as proof that every connected service is compliant."
+answer:
+- a
+explanation:
+  correct: "The inventory identifies another party with access to records that may contain account data. Before relying on the attestation, establish whether that party and the relevant data flow are covered, and identify the documented division of responsibilities. The PCI DSS source says its requirements are designed to protect payment account data and apply to entities involved in payment card processing."
+  wrong:
+    b: "A more recent signature date does not show which parties, systems, or data flows the assessment covers."
+    c: "Using the same provider or region does not establish that the support vendor's access is assessed or that responsibilities are assigned."
+    d: "An attestation for named parties cannot by itself prove that every connected service is included or compliant."
+sources:
+- url: https://www.pcisecuritystandards.org/standards/pci-dss/
+  title: "PCI DSS (PCI Security Standards Council)"
+  checked: '2027-01-02'
+  expect:
+  - "pci dss provides a baseline of technical and operational requirements"
+  - "entities involved in payment card processing"
+review:
+  expert: { by: "Luna high AI N7", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ145", date: "2027-01-02" }
+status: published

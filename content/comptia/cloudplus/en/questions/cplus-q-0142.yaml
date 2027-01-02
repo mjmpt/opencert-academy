@@ -1,0 +1,47 @@
+id: cplus-q-0142
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >-
+  A production VM patch window reports success, but the management console shows
+  the guest agent as disconnected. The patch inventory still lists the prior
+  kernel version, and the next deployment is scheduled tonight. The team needs
+  evidence that the security update is installed before proceeding.
+question: >-
+  What is the best next action?
+options:
+  - id: a
+    text: "Mark the update complete because the patch job returned success."
+  - id: b
+    text: "Restart the VM now and assume the kernel update took effect."
+  - id: c
+    text: "Deploy the same update to every production VM before checking status."
+  - id: d
+    text: "Restore agent visibility, inspect patch state, and verify the installed version."
+answer: [d]
+explanation:
+  correct: "A successful orchestration job is not proof that the guest installed the update. Restore the management signal, inspect the patch state, and verify the resulting version before relying on it."
+  wrong:
+    a: "The inventory still shows the old kernel, and the disconnected agent leaves guest state unconfirmed."
+    b: "A restart alone does not establish that the package was installed. Verify installation state and version."
+    c: "Expanding an unverified change to all production systems increases risk without resolving the missing evidence."
+sources:
+  - url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+    title: "AWS Systems Manager Patch Manager (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "automates the process of patching managed nodes"
+      - "aws doesn't test patches before making them available"
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "Guide for Enterprise Patch Management Planning (NIST SP 800-40 Rev. 4)"
+    checked: '2027-01-02'
+    expect:
+      - "identifying, prioritizing, acquiring, installing, and verifying the installation"
+review:
+  expert: { by: "Luna high AI N5", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ127", date: "2027-01-02" }
+status: published

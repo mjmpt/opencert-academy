@@ -1,0 +1,42 @@
+id: cplus-q-0112
+exam: cloudplus
+exam_version: "V4 (CV0-004), launched 2024-09-24"
+objective_ids: [cplus-1.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Aster Biomed exports monthly cloud costs by resource tag. One service team
+  uses the key `CostCenter`, while another uses `costcenter`. The finance
+  report treats them as separate categories, although both teams intend the
+  same allocation code.
+question: >
+  What should the cloud administrator change first?
+options:
+  - id: a
+    text: "Increase the monthly budget threshold so the report combines both categories automatically."
+  - id: b
+    text: "Replace the cost export with a utilization dashboard that groups resources by service name."
+  - id: c
+    text: "Move both teams to a larger compute commitment before the next billing period."
+  - id: d
+    text: "Standardize the tag key spelling and update the affected resources to use the same key."
+answer: [d]
+explanation:
+  correct: "The two keys differ in capitalization. AWS tag keys are case-sensitive, so the reporting and allocation process should use a consistent key and update existing resources accordingly."
+  wrong:
+    a: "A larger budget threshold changes alerting, not how differently spelled tag keys are categorized."
+    b: "A service-name view does not correct the inconsistent allocation metadata used by the cost report."
+    c: "A compute commitment changes purchasing, not the tags that divide costs between teams."
+sources:
+  - url: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+    title: "Tagging AWS resources (AWS)"
+    checked: '2027-01-02'
+    expect:
+      - "tags are key and value pairs"
+      - "tag keys are case sensitive."
+review:
+  expert: { by: "Luna high AI N1", date: "2027-01-02" }
+  second: { by: "Luna high AI RQ109", date: "2027-01-02" }
+status: published

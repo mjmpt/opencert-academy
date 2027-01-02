@@ -11,9 +11,9 @@ scenario: Arden Tool Hire sends every monitoring alert to a shared mailbox. On a
 question: Which change best restores the value of alerting?
 options:
 - id: a
-  text: Lower the threshold to 50 percent so the team hears about problems earlier.
+  text: Lower the shared threshold to 50 percent so every service reports a condition sooner.
 - id: b
-  text: Set thresholds with an owner and route them to an on-call target with a first check.
+  text: Use actionable thresholds, name a responder, and route alerts to on-call with a first check.
 - id: c
   text: Turn off alerting and have someone review the dashboards each morning.
 - id: d

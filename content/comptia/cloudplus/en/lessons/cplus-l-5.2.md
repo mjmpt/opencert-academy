@@ -20,11 +20,35 @@ sources:
     expect:
       - "the .gitlab-ci.yml file defines the stages, jobs, and scripts that make up your ci/cd pipeline, including variables, job dependencies, and when and how each job runs."
       - "a runner then executes the pipeline's jobs."
+  - url: https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/
+    title: "Merge request pipelines (GitLab Docs)"
+    checked: 2027-01-02
+    expect:
+      - "run on the contents of the source branch only"
+      - "tests the result of merging the source and target branches together"
+  - url: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+    title: "Store and share data with workflow artifacts (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "passing data between jobs in a workflow"
+      - "upload-artifact and download-artifact actions"
   - url: https://docs.gitlab.com/ci/jobs/job_artifacts/
     title: "Job artifacts (GitLab Docs)"
     checked: 2027-01-02
     expect:
       - "report artifacts (for example, junit test results) are not included in the artifacts archive downloaded by job name and branch."
+  - url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication
+    title: "Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)"
+    checked: 2027-01-02
+    expect:
+      - "permissions:"
+      - "contents: read"
+  - url: https://docs.gitlab.com/ci/variables/
+    title: "CI/CD variables (GitLab Docs)"
+    checked: 2027-01-02
+    expect:
+      - "code pushed to the .gitlab-ci.yml file could compromise your variables."
+      - "connect with an external secrets management provider"
   - url: https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html
     title: "Package management basics (Debian)"
     checked: 2027-01-02
@@ -54,7 +78,11 @@ Continuous integration is the habit of merging small changes often and letting a
 
 Automation is what makes the loop dependable. A build that works only on one laptop has hidden inputs: a tool version, an environment variable, a file left from an earlier experiment. A runner starts from a known image, so those hidden inputs have to be declared in the pipeline definition. That declaration is also the documentation, because the next engineer reads the same file the runner reads.
 
-Code integration also covers the join point. Two branches that each pass their own tests can still conflict when combined, so the pipeline should build the merge result, not only the branch in isolation. On GitHub and GitLab this happens when the pull request or merge request opens or updates.
+## Check the commit that will actually be merged
+
+A pipeline triggered by a push to a source branch checks that branch's commit. That is useful feedback, but it does not prove that the branch will pass after the target branch changes. GitLab makes the distinction explicit: a merge request pipeline runs on source-branch contents and ignores the target branch, while a merged results pipeline tests a temporary merge of source and target. The latter is a configured option, not an automatic property of every merge request pipeline. GitHub Actions can run workflows for pull request events, but the workflow trigger alone does not establish which commit or merge result a check evaluates. Inspect the event and checked-out ref before treating a green result as proof about the merge candidate.
+
+Two branches that each pass their own tests can still conflict when combined. A target-branch change can also invalidate an assumption in the source branch. Choose a merge-result or merged-results check when the platform and project configuration support it, and confirm the status belongs to the current candidate. Keep a source-branch run as fast feedback, but do not describe it as a tested merge result.
 
 ## Jobs, runners and where the pipeline is defined
 
@@ -95,7 +123,7 @@ build:
       - dist/
 ```
 
-The two snippets describe the same idea in different syntax. A trigger starts the pipeline, a stage orders the work, and each job runs in a fresh environment unless it declares a dependency. The build job waits for the test job through a declared dependency rather than through hope.
+The two snippets describe the same idea in different syntax. A trigger starts the pipeline, and stages or job dependencies control ordering. A dependency such as `needs: test` makes `build` wait for `test`; it does not make both jobs use the same runner or filesystem. GitHub-hosted jobs normally run on separate runner instances. To pass a file between jobs, upload it as an artifact in the producing job and download it in the consuming job. The GitLab equivalent is to declare `artifacts:paths` in the producer and a dependency or `needs` relationship that makes the artifact available to the consumer. Declare the path and producer explicitly. A job that merely runs later cannot assume the prior job's workspace still exists.
 
 Hosted runners are the default because they need no maintenance. Self-hosted runners matter when a job needs a private network path, a licensed tool, or more memory than the hosted size offers. The trade is operational: a self-hosted runner is a machine the team must patch, scale and secure, and a compromised runner can reach whatever the network allows.
 
@@ -138,7 +166,91 @@ That arithmetic is why retention settings belong in the pipeline design. Keep ar
 
 The registry or repository that holds artifacts and packages has a visibility setting, and it decides who can pull. A public repository lets anyone read and download images or packages, which suits open source projects and base images. A private repository requires credentials, which suits internal builds and anything that embeds customer data or proprietary code.
 
-Visibility is not the only control. Access tokens granted to a pipeline are usually scoped to push only the repository the job builds for, and they are short-lived. Immutable tags tied to a commit identifier let a deployment refer to a specific build without ambiguity, while a moving tag such as latest can point to a different image between the test and the deploy. A public repository also makes every published layer visible, so a secret accidentally baked into an image is a public disclosure, not an internal mistake.
+Visibility is not the only control. Give a workflow token only the permissions its jobs need, and keep credential values in protected secrets or an external secret store rather than the workflow file. GitHub Actions supports explicit token permissions. GitLab warns that changes to `.gitlab-ci.yml` can expose variables and documents external secret providers. Credential lifetime and scope depend on the provider and configuration, so verify them instead of assuming they are short-lived or narrowly scoped. Immutable tags tied to a commit identifier let a deployment refer to a specific build without ambiguity, while a moving tag such as latest can point to a different image between the test and the deploy. A public repository also makes every published layer visible, so a secret accidentally baked into an image is a public disclosure, not an internal mistake.
+
+```oca-lab
+{
+  "id": "cplus-l-5.2-pipeline-check",
+  "type": "branch",
+  "title": "Trace the pipeline evidence",
+  "prompt": "Follow the visible pipeline results and identify what each one does and does not prove.",
+  "trademark": "Illustrative GitHub Actions and GitLab CI/CD exercise based on public product documentation. OpenCert Academy is independent of these vendors.",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "A source-branch pipeline is green. The target branch changed after that run. What evidence should you check before approving the merge?",
+      "choices": [
+        {
+          "label": "Treat the source-branch result as proof because both branches passed separately, without checking their combined revision.",
+          "verdict": "avoid",
+          "outcome": "The combined candidate has not been tested by those two separate runs.",
+          "explain": "Passing commits independently does not prove their combination passes."
+        },
+        {
+          "label": "Check whether a current merge-result pipeline tested the source together with the changed target.",
+          "verdict": "best",
+          "outcome": "You are checking evidence for the current merge candidate.",
+          "explain": "A source-branch result alone does not include later target-branch changes.",
+          "next": "result"
+        },
+        {
+          "label": "Approve because the pull request is open and the pipeline started, before its final status is known.",
+          "verdict": "avoid",
+          "outcome": "A started run is not a successful check of the current candidate.",
+          "explain": "Verify both the final status and which revision the run evaluated."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "The project uses GitLab. Its green merge request pipeline ran on source-branch contents only. What does that establish?",
+      "choices": [
+        {
+          "label": "It establishes that production deployment succeeded because the checks were green, even though no deployment job ran.",
+          "verdict": "avoid",
+          "outcome": "A passing test pipeline is not evidence that deployment ran or succeeded.",
+          "explain": "Build, test, publish, and deploy are distinct pipeline activities."
+        },
+        {
+          "label": "It establishes that the target branch was included because the pipeline belongs to a merge request, regardless of pipeline type.",
+          "verdict": "avoid",
+          "outcome": "The pipeline type, not the merge request label, defines the tested content.",
+          "explain": "Source-branch merge request pipelines ignore target-branch content."
+        },
+        {
+          "label": "It establishes that this source-branch revision passed its configured jobs, not that the source plus target merge result passed.",
+          "verdict": "best",
+          "outcome": "The conclusion is limited to the revision the pipeline actually ran.",
+          "explain": "A merged results pipeline is a separate configured path for testing a temporary merge result.",
+          "next": "handoff"
+        }
+      ]
+    },
+    "handoff": {
+      "prompt": "The test job creates `dist/app.tar`. A later build job has `needs: test` and runs on another runner. How should the file be made available?",
+      "choices": [
+        {
+          "label": "Upload `dist/app.tar` from test as an artifact, then configure the later job to download it.",
+          "verdict": "best",
+          "outcome": "The required file transfer is explicit and can be checked in the pipeline definition.",
+          "explain": "Job ordering does not transfer a runner's local workspace."
+        },
+        {
+          "label": "Keep `needs: test` and assume the later runner can read the earlier runner's filesystem because the test job completed first.",
+          "verdict": "avoid",
+          "outcome": "The dependency orders jobs but does not share the runner workspace.",
+          "explain": "Declare an artifact path and its producing job."
+        },
+        {
+          "label": "Rebuild a file with the same name in the later job and call it tested without verifying that its contents match.",
+          "verdict": "avoid",
+          "outcome": "The second output may differ from the file tested earlier.",
+          "explain": "Transfer the tested output when the deployment must use that exact artifact."
+        }
+      ]
+    }
+  }
+}
+```
 
 :::exam-lens Pipeline parts and their names
 

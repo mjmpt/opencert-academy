@@ -13,7 +13,7 @@ options:
 - id: a
   text: Azure SQL Managed Instance。CLR とインスタンス スコープの機能をサポートするプラットフォーム サービス。
 - id: b
-  text: Azure SQL Database の単一データベース。同じエンジン面を持つプラットフォーム サービス。
+  text: Azure SQL Database の単一データベース。OS のパッチを任せられるマネージド サービスだが、CLR はサポートしない。
 - id: c
   text: Azure SQL Database のエラスティック プール。多数のデータベースがリソースを共有するプラットフォーム サービス。
 - id: d
@@ -32,11 +32,11 @@ sources:
   checked: '2027-01-02'
   expect:
   - full sql server access and feature compatibility
-- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview
-  title: What is Azure SQL Database (Microsoft Learn)
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison
+  title: "Compare SQL Database Engine Features (Microsoft Learn)"
   checked: '2027-01-02'
   expect:
-  - is a multi-model database
+  - common language runtime
 review:
   expert:
     by: Hermes Japanese translation AI

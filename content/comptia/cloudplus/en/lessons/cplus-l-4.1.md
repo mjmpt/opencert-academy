@@ -28,6 +28,20 @@ sources:
     expect:
       - "a catalog of security and privacy controls"
       - "the controls are flexible and customizable"
+  - url: https://docs.aws.amazon.com/inspector/latest/user/findings-types.html
+    title: "Amazon Inspector finding types (AWS)"
+    checked: 2027-01-02
+    expect: ["the cve system is a reference method"]
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2027-01-02
+    expect: ["produce a numerical score reflecting its severity"]
+  - url: https://access.redhat.com/security/updates/backporting
+    title: "Security Backporting (Red Hat)"
+    checked: 2027-01-02
+    expect:
+      - "backporting is common among vendors like red hat"
+      - "apply the fixes to our previously released versions"
 review:
   expert: { by: "Hermes technical review AI", date: "2027-01-02" }
   second: { by: "Hermes editorial review AI", date: "2027-01-02" }
@@ -64,21 +78,21 @@ Pemberton's export came from agents on 288 of the 320 hosts. The other 32 were p
 
 ## A finding is an asset and a CVE, not a score
 
-Identification turns scan output into findings a person can act on. A finding names a pair: this asset, this weakness. The weakness is usually labeled with a CVE identifier, a public name for one disclosed flaw in one product. A CVE describes the product and the affected versions. It says nothing about your host, your data or your network, and it carries no priority of its own.
+Identification turns scan output into findings a person can act on. A finding names a pair: this asset, this weakness. A CVE ID is a standardized identifier for a publicly disclosed vulnerability, and its record describes the issue and references. A record can include affected or fixed product versions. The identifier itself is not a severity score, and a CVSS base score describes severity, not the risk to this particular host.
 
-Two consequences follow. One CVE can appear on many hosts, so a long export collapses into far fewer decisions. And a version match is a clue rather than proof: distributions often backport a fix while keeping the upstream version string, and scanners also flag components that exist on disk but are never loaded.
+Two consequences follow. One CVE can appear on many hosts, so a long export collapses into far fewer decisions. Red Hat documents that vendors backport security fixes to previously released package versions. Check the vendor advisory and package build rather than relying on an upstream version string alone.
 
 ```json
 {
   "finding_id": "VULN-2027-0142",
   "asset": "grain-intake-07",
   "account": "prod-eu",
-  "cve": "CVE-2026-XXXX",
+  "cve": "CVE-YYYY-NNNN (illustrative placeholder)",
   "package": "libtiff 4.4.0-1ubuntu3",
   "fixed_in": "4.4.0-1ubuntu4",
   "base_score": 8.8,
   "reachable_from_internet": false,
-  "first_seen": "2027-01-05",
+  "first_seen": "2026-10-07",
   "owner": "operations-platform"
 }
 ```
@@ -95,6 +109,7 @@ NIST SP 800-53 revision 5 is a catalog of security and privacy controls organize
 critical pairs = 12
 critical pairs on hosts reachable from the internet = 5
 critical pairs open longer than one monthly window = 8
+of those eight, pairs on internet-reachable hosts = 5
 share past one cycle = 8 / 12 = 67 percent
 ```
 
@@ -140,4 +155,4 @@ A proof-of-concept account opened with a personal card is invisible to a scanner
 
 The repair fits on one page. Scope becomes a tag query over all four accounts plus a weekly inventory diff. The export is deduplicated by asset and CVE before anyone reads it, and the owner field is filled from the same tags. Assessment records exposure beside the score, so the five exposed critical pairs lead the list. Each pair gets a treatment, a named owner and a date. Verification requires a rescan before the ticket closes, and the 32 hosts without an agent become their own ticket.
 
-The numbers move in a way that is easy to defend. The same 610 pairs and 74 CVE identifiers exist, and the queue shrinks because the order is now arguable. When the auditor returns, the cooperative can show the scope statement, the exposure reasoning, the evidence for each install and the reason for each accepted risk. That is the difference between a scanner that produces rows and a program that reduces risk.
+Prioritization changes the order, not the count. The queue still contains 610 asset and vulnerability pairs across 74 CVE identifiers. Close a finding only after verifying the fix or documenting another approved disposition. When the auditor returns, the cooperative can show the scope statement, the exposure reasoning, the evidence for each install and the reason for each accepted risk. That is the difference between a scanner that produces rows and a program that reduces risk.
